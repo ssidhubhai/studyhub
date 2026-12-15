@@ -1,0 +1,3249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Hub</title>
+  <meta name="description" content="Personal GitHub Pages study library for hosting and organizing interactive HTML modules, mock tests, and PDF notes with built-in drag-and-drop publishing." />
+  <meta property="og:title" content="Study Hub" />
+  <meta property="og:description" content="Personal GitHub Pages study library for hosting and organizing interactive HTML modules, mock tests, and PDF notes with built-in drag-and-drop publishing." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23254EDB'/%3E%3Cpath d='M9 10.5A2.5 2.5 0 0 1 11.5 8H15v15h-3.5A2.5 2.5 0 0 0 9 25.5V10.5Zm14 0A2.5 2.5 0 0 0 20.5 8H17v15h3.5a2.5 2.5 0 0 1 2.5 2.5V10.5Z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('studyhub_theme_v1');
+        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-subtle: #f0f2f6;
+      --surface-hover: #f9fafb;
+      --border: #e3e7ee;
+      --border-strong: #cbd2df;
+      --ink: #101828;
+      --ink-secondary: #475467;
+      --ink-muted: #667085;
+      --accent: #254edb;
+      --accent-hover: #1d40b8;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(37, 78, 219, 0.09);
+      --accent-border: rgba(37, 78, 219, 0.28);
+      --success: #047857;
+      --success-soft: rgba(4, 120, 87, 0.09);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.1);
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 12px 32px -8px rgba(16, 24, 40, 0.14);
+      --backdrop: rgba(15, 23, 42, 0.48);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b111e;
+      --surface: #131b2c;
+      --surface-subtle: #192338;
+      --surface-hover: #1a243a;
+      --border: #232f46;
+      --border-strong: #334361;
+      --ink: #f2f5fa;
+      --ink-secondary: #adb9ce;
+      --ink-muted: #7f8ea8;
+      --accent: #3b66f5;
+      --accent-hover: #537af7;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(91, 130, 246, 0.16);
+      --accent-border: rgba(91, 130, 246, 0.42);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-hover: #ef4444;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 20px 44px -10px rgba(0, 0, 0, 0.55);
+      --backdrop: rgba(2, 6, 23, 0.72);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [data-theme="dark"] body {
+      letter-spacing: 0.008em;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .brand-icon {
+      color: #ffffff;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: transparent;
+      color: var(--ink);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .icon-btn.icon-btn-danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Main Layout */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      flex: 1;
+    }
+
+    /* Owner Uploader Panel */
+    .uploader-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+
+    .uploader-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .uploader-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .uploader-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .uploader-target {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .uploader-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      padding: 26px 20px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      cursor: pointer;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .dropzone:hover,
+    .dropzone.is-dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone-icon {
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .dropzone-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .dropzone-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .upload-queue {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .queue-item {
+      border-top: 1px solid var(--border);
+      padding: 16px 0 4px;
+      background: transparent;
+    }
+
+    .queue-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .queue-filename {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .queue-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.1fr 1.4fr;
+      gap: 12px;
+    }
+
+    .queue-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .queue-summary {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .queue-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Progress & Alerts */
+    .upload-progress {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .upload-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .upload-progress-pct {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 220ms var(--ease);
+    }
+
+    .progress-fill.is-done {
+      background: var(--success);
+    }
+
+    .alert-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .alert-box svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(4, 120, 87, 0.22);
+    }
+
+    .alert-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid rgba(180, 83, 9, 0.24);
+    }
+
+    /* Hero / Library Header */
+    .library-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .library-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .library-meta {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      flex-shrink: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.92rem;
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subject-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.78;
+    }
+
+    .toolbar-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .seg-btn {
+      min-height: 34px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.83rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Study Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .study-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: border-color 160ms var(--ease), transform 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .study-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-body {
+      position: relative;
+      padding: 20px 20px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-kicker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .card-type-icon {
+      display: inline-flex;
+      align-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .card-type-icon.is-pdf {
+      color: var(--danger);
+    }
+
+    .card-type-icon.is-test {
+      color: var(--warning);
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .card-title-link {
+      display: block;
+      color: inherit;
+    }
+
+    .card-title-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .study-card:hover .card-title-link {
+      color: var(--accent);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    .card-tag-sep {
+      opacity: 0.45;
+      user-select: none;
+    }
+
+    .card-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px 12px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Empty & Loading States */
+    .state-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .state-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .state-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .state-desc {
+      margin: 0;
+      max-width: 440px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .state-action {
+      margin-top: 8px;
+    }
+
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      height: 176px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skel-line {
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      height: 14px;
+    }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .field-input {
+      padding-right: 42px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 4px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .password-toggle:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-owner-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .footer-owner-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .footer-owner-btn.is-unlocked {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms var(--ease);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 500px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      transform: translateY(8px);
+      transition: transform 180ms var(--ease);
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 16px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .modal-foot-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 360px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      animation: toast-in 180ms var(--ease);
+    }
+
+    .toast.is-error {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .queue-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 0 16px;
+        height: 56px;
+      }
+      .container {
+        padding: 20px 16px 48px;
+      }
+      .uploader-panel {
+        padding: 16px;
+      }
+      .queue-grid,
+      .modal-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .library-head {
+        align-items: stretch;
+      }
+      .search-wrap {
+        max-width: none;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        padding: 14px 16px;
+      }
+      .toast-region {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+      .toast {
+        max-width: none;
+        width: 100%;
+      }
+      .btn, .filter-pill {
+        min-height: 44px;
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand" aria-label="Study Hub home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </span>
+        <span>Study Hub</span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" id="themeToggleBtn" class="btn" aria-label="Switch to dark mode">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Owner Mode Drag-and-Drop Uploader (Hidden in Public View) -->
+    <section id="ownerUploaderSection" class="uploader-panel" aria-label="Upload study materials" hidden>
+      <div class="uploader-header">
+        <div class="uploader-title-group">
+          <h2 class="uploader-heading">Upload Study Materials</h2>
+          <span id="uploaderRepoTarget" class="uploader-target"></span>
+        </div>
+        <div class="uploader-header-actions">
+          <button type="button" id="uploaderSettingsBtn" class="btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+            <span>Owner Settings</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop HTML or PDF files here, or click to select files">
+        <input type="file" id="fileInput" accept=".html,.htm,.pdf,text/html,application/pdf" multiple class="sr-only" />
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <div class="dropzone-title">Drop .html, .htm, or .pdf files here, or click to browse</div>
+        <div class="dropzone-sub">Single or multi-file queue · Up to 25 MB per file · UTF-8 &amp; binary safe</div>
+      </div>
+
+      <div id="uploadValidationAlert" class="alert-box alert-warning" role="alert" hidden></div>
+
+      <div id="uploadQueueWrap" class="upload-queue" hidden>
+        <div id="uploadQueueList" class="upload-queue" style="margin-top:0"></div>
+        <div class="queue-actions">
+          <span id="queueSummary" class="queue-summary"></span>
+          <div class="queue-action-btns">
+            <button type="button" id="clearQueueBtn" class="btn">Clear Queue</button>
+            <button type="button" id="publishQueueBtn" class="btn btn-primary">Publish to GitHub</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="uploadProgressWrap" class="upload-progress" hidden>
+        <div class="upload-progress-row">
+          <span id="uploadProgressStatus">Uploading file...</span>
+          <span id="uploadProgressPct" class="upload-progress-pct">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="uploadProgressBar">
+          <div id="uploadProgressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="uploadResultAlert" class="alert-box" role="status" hidden></div>
+    </section>
+
+    <!-- Library Heading & Search -->
+    <section class="library-head" aria-label="Library overview and search">
+      <div>
+        <h1 class="library-title">Study Library</h1>
+        <p id="libraryMetaText" class="library-meta">Loading study materials...</p>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search title, subject, or tags..."
+          aria-label="Search study materials by title, subject, or tags"
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search" hidden>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Subject, Type & Sort Filters -->
+    <section class="toolbar" aria-label="Filter and sort study materials">
+      <nav id="subjectFilters" class="subject-pills" aria-label="Filter by subject"></nav>
+      <div class="toolbar-secondary">
+        <div id="typeFilters" class="segmented" role="group" aria-label="Filter by material type"></div>
+        <div id="sortControls" class="segmented" role="group" aria-label="Sort study materials">
+          <button type="button" class="seg-btn" data-sort="newest" aria-pressed="true">Newest</button>
+          <button type="button" class="seg-btn" data-sort="az" aria-pressed="false">A–Z</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Library Grid & States -->
+    <section aria-label="Study materials list">
+      <div id="libraryGrid" class="cards-grid" data-testid="library-grid"></div>
+      <div id="libraryStatePanel" class="state-panel" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Study Hub · Self-hosted on GitHub Pages</span>
+      <button type="button" id="ownerTriggerBtn" class="footer-owner-btn" aria-label="Owner Mode settings" title="Owner Mode (Ctrl+Shift+U)">
+        <span id="ownerTriggerIcon" aria-hidden="true"></span>
+        <span id="ownerTriggerLabel" class="sr-only">Owner Mode</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Owner Setup Modal -->
+  <div id="ownerModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="ownerModalTitle">
+      <div class="modal-head">
+        <h2 id="ownerModalTitle" class="modal-title">Owner Mode Setup</h2>
+        <button type="button" class="icon-btn" data-close-modal="ownerModalBackdrop" aria-label="Close Owner Mode setup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="ownerSetupForm" novalidate>
+        <div class="modal-body">
+          <p class="field-hint" style="margin:0">
+            Configure this device once to upload, edit, and delete files directly via the GitHub Contents API. Shortcut: <strong>Ctrl+Shift+U</strong> or <strong>#admin</strong>.
+          </p>
+          <div class="modal-grid-2">
+            <div class="field">
+              <label for="ghOwnerInput" class="field-label">GitHub Username</label>
+              <input id="ghOwnerInput" name="owner" type="text" class="field-input" placeholder="e.g. alex-chen" required autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="ghRepoInput" class="field-label">Repository Name</label>
+              <input id="ghRepoInput" name="repo" type="text" class="field-input" placeholder="e.g. study-hub" required autocomplete="off" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ghBranchInput" class="field-label">Branch</label>
+            <input id="ghBranchInput" name="branch" type="text" class="field-input" value="main" placeholder="main" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="ghTokenInput" class="field-label">GitHub Fine-Grained Personal Access Token</label>
+            <div class="password-wrap">
+              <input id="ghTokenInput" name="token" type="password" class="field-input" placeholder="github_pat_..." required autocomplete="off" spellcheck="false" />
+              <button type="button" id="toggleTokenVisibilityBtn" class="password-toggle" aria-label="Show token">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <span class="field-hint">Scope to <strong>Contents: Read &amp; Write</strong> for this repository only. Saved strictly in this browser's localStorage.</span>
+          </div>
+          <div id="ownerModalStatus" class="alert-box" role="status" hidden></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="lockOwnerBtn" class="btn btn-ghost" hidden>Lock / Clear Key</button>
+          <div class="modal-foot-right">
+            <button type="button" id="testConnectionBtn" class="btn">Test Connection</button>
+            <button type="submit" id="saveOwnerBtn" class="btn btn-primary">Save &amp; Unlock</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Item Modal -->
+  <div id="editModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-head">
+        <h2 id="editModalTitle" class="modal-title">Edit Study Material</h2>
+        <button type="button" class="icon-btn" data-close-modal="editModalBackdrop" aria-label="Close edit dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="editItemForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="editItemId" />
+          <div class="field">
+            <label for="editTitleInput" class="field-label">Title</label>
+            <input id="editTitleInput" type="text" class="field-input" required />
+          </div>
+          <div class="modal-grid-2">
+            <div class="field">
+              <label for="editSubjectSelect" class="field-label">Subject</label>
+              <select id="editSubjectSelect" class="field-select"></select>
+            </div>
+            <div class="field">
+              <label for="editTypeSelect" class="field-label">Type</label>
+              <select id="editTypeSelect" class="field-select"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="editTagsInput" class="field-label">Tags (comma-separated)</label>
+            <input id="editTagsInput" type="text" class="field-input" placeholder="e.g. revision, formulas, jee-adv" />
+          </div>
+          <div id="editModalStatus" class="alert-box alert-error" role="alert" hidden></div>
+        </div>
+        <div class="modal-foot">
+          <div class="modal-foot-right">
+            <button type="button" class="btn" data-close-modal="editModalBackdrop">Cancel</button>
+            <button type="submit" id="saveEditBtn" class="btn btn-primary">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal-head">
+        <h2 id="deleteModalTitle" class="modal-title">Delete Study Material</h2>
+        <button type="button" class="icon-btn" data-close-modal="deleteModalBackdrop" aria-label="Close delete dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;color:var(--ink-secondary)">
+          Are you sure you want to permanently delete <strong id="deleteItemTitle" style="color:var(--ink)"></strong>?
+        </p>
+        <p class="field-hint" style="margin:0">
+          This removes <code id="deleteItemPath" style="font-family:var(--font-mono)"></code> from your repository and removes its entry from <code style="font-family:var(--font-mono)">data/manifest.json</code>.
+        </p>
+        <div id="deleteModalStatus" class="alert-box alert-error" role="alert" hidden></div>
+      </div>
+      <div class="modal-foot">
+        <div class="modal-foot-right">
+          <button type="button" class="btn" data-close-modal="deleteModalBackdrop">Cancel</button>
+          <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete Permanently</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Region -->
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script id="studyhub-app-script">
+    (function (global) {
+      'use strict';
+
+      /* ======================================================================
+         1. PURE CORE LOGIC (Exposed on window.StudyHubCore for unit testing)
+      ====================================================================== */
+      const SUBJECTS = [
+        'Physics',
+        'Organic',
+        'Physical & Inorganic',
+        'Maths',
+        'Mock Tests',
+        'Other'
+      ];
+
+      const MATERIAL_TYPES = [
+        'Interactive HTML',
+        'Mock Test',
+        'PDF Notes'
+      ];
+
+      const TYPE_FILTER_CHIPS = [
+        { id: 'All', label: 'All' },
+        { id: 'Interactive HTML', label: 'Interactive HTML' },
+        { id: 'Mock Test', label: 'Mock Test' },
+        { id: 'PDF', label: 'PDF' }
+      ];
+
+      const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB GitHub API safeguard
+      const ALLOWED_EXTENSIONS = ['.html', '.htm', '.pdf'];
+      const STORAGE_KEYS = {
+        OWNER: 'studyhub_owner_config_v1',
+        THEME: 'studyhub_theme_v1'
+      };
+      const MANIFEST_PATH = 'data/manifest.json';
+
+      const ACRONYMS = new Set([
+        'JEE', 'NEET', 'NCERT', 'PDF', 'HTML', 'MCQ', 'PYQ', 'PYQS',
+        'SN1', 'SN2', 'E1', 'E2', 'IUPAC', 'CFT', 'VSEPR', 'MOT',
+        'GOC', 'PCM', 'PCB', 'SHM', 'AC', 'DC', 'EM', 'EMF', '3D', '2D',
+        'DNA', 'RNA', 'ATP', 'PH', 'STP', 'NTP'
+      ]);
+
+      function getFileExtension(filename) {
+        const lower = String(filename || '').trim().toLowerCase();
+        const dot = lower.lastIndexOf('.');
+        return dot >= 0 ? lower.slice(dot) : '';
+      }
+
+      function sanitizeFilename(filename) {
+        const raw = String(filename || 'untitled.html').trim();
+        const ext = getFileExtension(raw);
+        const base = ext ? raw.slice(0, -ext.length) : raw;
+        const cleanedBase = base
+          .normalize('NFKD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 80) || 'study-material';
+        const safeExt = ALLOWED_EXTENSIONS.includes(ext) ? ext : (ext.replace(/[^a-z0-9.]/g, '') || '.html');
+        return cleanedBase + safeExt;
+      }
+
+      function titleFromFilename(filename) {
+        const raw = String(filename || '').trim();
+        const ext = getFileExtension(raw);
+        const base = ext ? raw.slice(0, -ext.length) : raw;
+        const cleaned = base
+          .replace(/^\d{10,14}[-_]+/, '')
+          .replace(/[_-]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!cleaned) return 'Untitled Study Material';
+        return cleaned
+          .split(' ')
+          .map((word) => {
+            const upper = word.toUpperCase();
+            if (upper === 'PH') return 'pH';
+            if (ACRONYMS.has(upper)) return upper;
+            if (/^[a-zA-Z]/.test(word)) {
+              return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+            }
+            return word;
+          })
+          .join(' ');
+      }
+
+      function detectFileType(filename) {
+        const lower = String(filename || '').toLowerCase();
+        const ext = getFileExtension(lower);
+        if (ext === '.pdf') return 'PDF Notes';
+        if (/(mock|test|quiz|exam|paper|mcq|pyq|drill|assessment)/i.test(lower)) {
+          return 'Mock Test';
+        }
+        return 'Interactive HTML';
+      }
+
+      function guessSubject(filename) {
+        const lower = String(filename || '').toLowerCase();
+        if (/(mock[\s_-]?test|full[\s_-]?syllabus|grand[\s_-]?test|sample[\s_-]?paper)/i.test(lower)) {
+          return 'Mock Tests';
+        }
+        if (/(physics|electrostat|magnet|optics|mechanics|kinematics|rotational|gravitation|waves|capacitor|current|modern[\s_-]?phys|shm|semiconductor)/i.test(lower)) {
+          return 'Physics';
+        }
+        if (/(organic|alkane|alkene|alkyne|aldehyde|ketone|amine|aromatic|benzene|sn1|sn2|goc|isomer|biomolecule|polymer|halide|alcohol|phenol|ether|carboxylic)/i.test(lower)) {
+          return 'Organic';
+        }
+        if (/(inorganic|physical|thermo|enthalpy|entropy|equilibrium|kinetics|electrochem|solution|coordination|periodic|bonding|p[\s_-]?block|d[\s_-]?block|s[\s_-]?block|metallurgy|atomic|mole)/i.test(lower)) {
+          return 'Physical & Inorganic';
+        }
+        if (/(math|calculus|integrat|differentiat|matrix|matrices|determinant|vector|3d|conic|parabola|ellipse|hyperbola|circle|trig|algebra|probab|complex|binomial|sequence|limit|function)/i.test(lower)) {
+          return 'Maths';
+        }
+        return 'Other';
+      }
+
+      function detectGitHubRepo(hostname, pathname) {
+        const host = String(hostname || '').toLowerCase().trim();
+        const path = String(pathname || '').trim();
+        if (!host.endsWith('.github.io')) {
+          return { owner: '', repo: '' };
+        }
+        const owner = host.slice(0, -'.github.io'.length);
+        const segments = path.split('/').filter(Boolean);
+        let repo = segments.length > 0 ? segments[0] : (owner + '.github.io');
+        if (repo === 'index.html') {
+          repo = owner + '.github.io';
+        }
+        return { owner, repo };
+      }
+
+      function stripDataUrlBase64(dataUrl) {
+        const str = String(dataUrl || '');
+        const commaIdx = str.indexOf(',');
+        if (commaIdx === -1) return str.trim();
+        return str.slice(commaIdx + 1).trim();
+      }
+
+      function utf8ToBase64(text) {
+        const bytes = new TextEncoder().encode(String(text));
+        let binary = '';
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          const chunk = bytes.subarray(i, i + chunkSize);
+          binary += String.fromCharCode.apply(null, chunk);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(base64) {
+        const clean = String(base64 || '').replace(/\s+/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function parseTags(rawTags) {
+        if (Array.isArray(rawTags)) {
+          return Array.from(new Set(rawTags.map((t) => String(t).trim()).filter(Boolean)));
+        }
+        return Array.from(
+          new Set(
+            String(rawTags || '')
+              .split(',')
+              .map((t) => t.trim())
+              .filter(Boolean)
+          )
+        );
+      }
+
+      function formatFileSize(bytes) {
+        const num = Number(bytes);
+        if (!Number.isFinite(num) || num < 0) return '0 B';
+        if (num < 1024) return num + ' B';
+        if (num < 1024 * 1024) return (num / 1024).toFixed(1).replace(/\.0$/, '') + ' KB';
+        return (num / (1024 * 1024)).toFixed(2).replace(/\.00$/, '') + ' MB';
+      }
+
+      function formatDate(isoString) {
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return 'Recent';
+        return d.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      function isSafeRelativePath(pathStr) {
+        const p = String(pathStr || '').trim();
+        if (!p) return false;
+        if (/^(javascript|data|vbscript|file):/i.test(p)) return false;
+        if (/^https?:\/\//i.test(p) || p.startsWith('//')) return false;
+        if (p.includes('..')) return false;
+        return true;
+      }
+
+      function validateUploadFile(file) {
+        if (!file || typeof file.name !== 'string') {
+          return { ok: false, error: 'Invalid file object.' };
+        }
+        const ext = getFileExtension(file.name);
+        if (!ALLOWED_EXTENSIONS.includes(ext)) {
+          return {
+            ok: false,
+            error: `"${file.name}" is not supported. Only .html, .htm, and .pdf files can be uploaded.`
+          };
+        }
+        if (typeof file.size === 'number' && file.size > MAX_FILE_BYTES) {
+          return {
+            ok: false,
+            error: `"${file.name}" (${formatFileSize(file.size)}) exceeds the 25 MB GitHub API upload limit.`
+          };
+        }
+        return { ok: true, error: null };
+      }
+
+      function matchesTypeFilter(itemType, selectedType) {
+        if (!selectedType || selectedType === 'All') return true;
+        if (selectedType === 'PDF') {
+          return itemType === 'PDF Notes' || itemType === 'PDF';
+        }
+        return itemType === selectedType;
+      }
+
+      function filterAndSortItems(items, options) {
+        const list = Array.isArray(items) ? items : [];
+        const query = String((options && options.query) || '').trim().toLowerCase();
+        const subject = (options && options.subject) || 'All';
+        const type = (options && options.type) || 'All';
+        const sort = (options && options.sort) || 'newest';
+
+        const filtered = list.filter((item) => {
+          if (!item || typeof item !== 'object') return false;
+          if (subject !== 'All' && item.subject !== subject) return false;
+          if (!matchesTypeFilter(item.type, type)) return false;
+          if (query) {
+            const titleMatch = String(item.title || '').toLowerCase().includes(query);
+            const subjectMatch = String(item.subject || '').toLowerCase().includes(query);
+            const typeMatch = String(item.type || '').toLowerCase().includes(query);
+            const tagsMatch = Array.isArray(item.tags) && item.tags.some((t) => String(t).toLowerCase().includes(query));
+            if (!titleMatch && !subjectMatch && !typeMatch && !tagsMatch) return false;
+          }
+          return true;
+        });
+
+        return filtered.slice().sort((a, b) => {
+          if (sort === 'az') {
+            return String(a.title || '').localeCompare(String(b.title || ''), undefined, { sensitivity: 'base' });
+          }
+          const ta = new Date(a.createdAt || 0).getTime() || 0;
+          const tb = new Date(b.createdAt || 0).getTime() || 0;
+          return tb - ta;
+        });
+      }
+
+      function computeSubjectCounts(items) {
+        const list = Array.isArray(items) ? items : [];
+        const counts = { All: list.length };
+        for (const sub of SUBJECTS) counts[sub] = 0;
+        for (const item of list) {
+          if (!item) continue;
+          const sub = SUBJECTS.includes(item.subject) ? item.subject : 'Other';
+          counts[sub] = (counts[sub] || 0) + 1;
+        }
+        return counts;
+      }
+
+      async function retryOnConflict(fn, maxAttempts, delayMs) {
+        const attempts = typeof maxAttempts === 'number' && maxAttempts > 0 ? maxAttempts : 3;
+        const baseDelay = typeof delayMs === 'number' ? delayMs : 350;
+        let lastError = null;
+        for (let attempt = 1; attempt <= attempts; attempt++) {
+          try {
+            return await fn(attempt);
+          } catch (err) {
+            lastError = err;
+            const status = err && typeof err.status === 'number' ? err.status : 0;
+            const isConflict = status === 409 || (status === 422 && /sha/i.test(String(err.message || '')));
+            if (!isConflict || attempt >= attempts) {
+              throw err;
+            }
+            if (baseDelay > 0) {
+              await new Promise((resolve) => setTimeout(resolve, baseDelay * attempt));
+            }
+          }
+        }
+        throw lastError;
+      }
+
+      function generateId() {
+        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+          return crypto.randomUUID();
+        }
+        return 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+      }
+
+      const StudyHubCore = {
+        SUBJECTS,
+        MATERIAL_TYPES,
+        TYPE_FILTER_CHIPS,
+        MAX_FILE_BYTES,
+        ALLOWED_EXTENSIONS,
+        getFileExtension,
+        sanitizeFilename,
+        titleFromFilename,
+        detectFileType,
+        guessSubject,
+        detectGitHubRepo,
+        stripDataUrlBase64,
+        utf8ToBase64,
+        base64ToUtf8,
+        parseTags,
+        formatFileSize,
+        formatDate,
+        isSafeRelativePath,
+        validateUploadFile,
+        matchesTypeFilter,
+        filterAndSortItems,
+        computeSubjectCounts,
+        retryOnConflict,
+        generateId
+      };
+
+      global.StudyHubCore = StudyHubCore;
+
+      if (typeof document === 'undefined' || !document.getElementById('libraryGrid')) {
+        return;
+      }
+
+      /* ======================================================================
+         2. INLINE SVG ICONS
+      ====================================================================== */
+      const ICONS = {
+        sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+        moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+        lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+        unlock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
+        html: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+        test: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        pdf: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+        link: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+        download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+        edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+        trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        alert: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+        bookEmpty: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+        searchEmpty: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+        x: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+      };
+
+      /* ======================================================================
+         3. APPLICATION STATE & DOM REFERENCES
+      ====================================================================== */
+      const state = {
+        items: [],
+        loading: true,
+        loadError: null,
+        query: '',
+        subject: 'All',
+        type: 'All',
+        sort: 'newest',
+        ownerConfig: null,
+        queue: [],
+        isPublishing: false,
+        deleteTarget: null,
+        activeModalId: null
+      };
+
+      const els = {
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIcon: document.getElementById('themeIcon'),
+        themeLabel: document.getElementById('themeLabel'),
+
+        ownerUploaderSection: document.getElementById('ownerUploaderSection'),
+        uploaderRepoTarget: document.getElementById('uploaderRepoTarget'),
+        uploaderSettingsBtn: document.getElementById('uploaderSettingsBtn'),
+        dropzone: document.getElementById('dropzone'),
+        fileInput: document.getElementById('fileInput'),
+        uploadValidationAlert: document.getElementById('uploadValidationAlert'),
+        uploadQueueWrap: document.getElementById('uploadQueueWrap'),
+        uploadQueueList: document.getElementById('uploadQueueList'),
+        queueSummary: document.getElementById('queueSummary'),
+        clearQueueBtn: document.getElementById('clearQueueBtn'),
+        publishQueueBtn: document.getElementById('publishQueueBtn'),
+        uploadProgressWrap: document.getElementById('uploadProgressWrap'),
+        uploadProgressStatus: document.getElementById('uploadProgressStatus'),
+        uploadProgressPct: document.getElementById('uploadProgressPct'),
+        uploadProgressBar: document.getElementById('uploadProgressBar'),
+        uploadProgressFill: document.getElementById('uploadProgressFill'),
+        uploadResultAlert: document.getElementById('uploadResultAlert'),
+
+        libraryMetaText: document.getElementById('libraryMetaText'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        subjectFilters: document.getElementById('subjectFilters'),
+        typeFilters: document.getElementById('typeFilters'),
+        sortControls: document.getElementById('sortControls'),
+        libraryGrid: document.getElementById('libraryGrid'),
+        libraryStatePanel: document.getElementById('libraryStatePanel'),
+
+        ownerTriggerBtn: document.getElementById('ownerTriggerBtn'),
+        ownerTriggerIcon: document.getElementById('ownerTriggerIcon'),
+        ownerTriggerLabel: document.getElementById('ownerTriggerLabel'),
+
+        ownerModalBackdrop: document.getElementById('ownerModalBackdrop'),
+        ownerSetupForm: document.getElementById('ownerSetupForm'),
+        ghOwnerInput: document.getElementById('ghOwnerInput'),
+        ghRepoInput: document.getElementById('ghRepoInput'),
+        ghBranchInput: document.getElementById('ghBranchInput'),
+        ghTokenInput: document.getElementById('ghTokenInput'),
+        toggleTokenVisibilityBtn: document.getElementById('toggleTokenVisibilityBtn'),
+        ownerModalStatus: document.getElementById('ownerModalStatus'),
+        testConnectionBtn: document.getElementById('testConnectionBtn'),
+        saveOwnerBtn: document.getElementById('saveOwnerBtn'),
+        lockOwnerBtn: document.getElementById('lockOwnerBtn'),
+
+        editModalBackdrop: document.getElementById('editModalBackdrop'),
+        editItemForm: document.getElementById('editItemForm'),
+        editItemId: document.getElementById('editItemId'),
+        editTitleInput: document.getElementById('editTitleInput'),
+        editSubjectSelect: document.getElementById('editSubjectSelect'),
+        editTypeSelect: document.getElementById('editTypeSelect'),
+        editTagsInput: document.getElementById('editTagsInput'),
+        editModalStatus: document.getElementById('editModalStatus'),
+        saveEditBtn: document.getElementById('saveEditBtn'),
+
+        deleteModalBackdrop: document.getElementById('deleteModalBackdrop'),
+        deleteItemTitle: document.getElementById('deleteItemTitle'),
+        deleteItemPath: document.getElementById('deleteItemPath'),
+        deleteModalStatus: document.getElementById('deleteModalStatus'),
+        confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+
+        toastRegion: document.getElementById('toastRegion')
+      };
+
+      /* ======================================================================
+         4. STORAGE & THEME HELPERS
+      ====================================================================== */
+      function loadOwnerConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.OWNER);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.owner && parsed.repo && parsed.token) {
+            return {
+              owner: String(parsed.owner).trim(),
+              repo: String(parsed.repo).trim(),
+              branch: String(parsed.branch || 'main').trim() || 'main',
+              token: String(parsed.token).trim()
+            };
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function saveOwnerConfig(cfg) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.OWNER, JSON.stringify(cfg));
+        } catch (e) {
+          throw new Error('Could not save settings to localStorage (browser storage may be blocked).');
+        }
+      }
+
+      function clearOwnerConfig() {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.OWNER);
+        } catch (e) {}
+      }
+
+      function getCurrentTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+
+      function applyTheme(theme) {
+        const next = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        document.documentElement.classList.toggle('dark', next === 'dark');
+        try {
+          localStorage.setItem(STORAGE_KEYS.THEME, next);
+        } catch (e) {}
+        if (next === 'dark') {
+          els.themeIcon.innerHTML = ICONS.sun;
+          els.themeLabel.textContent = 'Light';
+          els.themeToggleBtn.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          els.themeIcon.innerHTML = ICONS.moon;
+          els.themeLabel.textContent = 'Dark';
+          els.themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      function showToast(message, variant) {
+        const toast = document.createElement('div');
+        toast.className = 'toast' + (variant === 'error' ? ' is-error' : '');
+        const iconSpan = document.createElement('span');
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.innerHTML = variant === 'error' ? ICONS.alert : ICONS.check;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = message;
+        toast.appendChild(iconSpan);
+        toast.appendChild(textSpan);
+        els.toastRegion.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 180ms ease';
+          setTimeout(() => toast.remove(), 200);
+        }, 3200);
+      }
+
+      function setAlertBox(el, type, message) {
+        if (!message) {
+          el.hidden = true;
+          el.textContent = '';
+          return;
+        }
+        el.hidden = false;
+        el.className = 'alert-box ' + (type === 'success' ? 'alert-success' : type === 'warning' ? 'alert-warning' : 'alert-error');
+        el.textContent = '';
+        const iconWrap = document.createElement('span');
+        iconWrap.setAttribute('aria-hidden', 'true');
+        iconWrap.innerHTML = type === 'success' ? ICONS.check : ICONS.alert;
+        const msgWrap = document.createElement('span');
+        msgWrap.textContent = message;
+        el.appendChild(iconWrap);
+        el.appendChild(msgWrap);
+      }
+
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return;
+          } catch (e) {
+            // Fall through to legacy textarea copy (needed in iframes / restricted contexts)
+          }
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const copied = document.execCommand('copy');
+        ta.remove();
+        if (!copied) {
+          throw new Error('Clipboard copy failed');
+        }
+      }
+
+      /* ======================================================================
+         5. GITHUB CONTENTS API LAYER
+      ====================================================================== */
+      function encodePathSegments(repoPath) {
+        return String(repoPath || '')
+          .split('/')
+          .filter(Boolean)
+          .map(encodeURIComponent)
+          .join('/');
+      }
+
+      function githubHeaders(token, includeJson) {
+        const headers = {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': 'Bearer ' + token,
+          'X-GitHub-Api-Version': '2022-11-28'
+        };
+        if (includeJson) {
+          headers['Content-Type'] = 'application/json';
+        }
+        return headers;
+      }
+
+      async function parseGitHubError(res, fallback) {
+        let apiMsg = '';
+        try {
+          const data = await res.json();
+          if (data && data.message) apiMsg = data.message;
+        } catch (e) {}
+
+        let msg = fallback || ('GitHub API error (' + res.status + ')');
+        if (res.status === 401) {
+          msg = 'Invalid or expired GitHub token (401). Please verify your Personal Access Token.';
+        } else if (res.status === 403) {
+          msg = 'Permission denied or rate limit reached (403). Ensure your fine-grained token has Contents: Read & Write for this repo.';
+        } else if (res.status === 404) {
+          msg = 'Repository, branch, or file not found (404). Check Username, Repository Name, and Branch.';
+        } else if (res.status === 409) {
+          msg = 'Concurrent update conflict (409 SHA mismatch).';
+        } else if (res.status === 413) {
+          msg = 'File is too large for the GitHub Contents API (413). Keep files under 25 MB.';
+        } else if (res.status === 422) {
+          msg = apiMsg ? ('GitHub rejected the request (422): ' + apiMsg) : 'Validation failed on GitHub API (422).';
+        } else if (apiMsg) {
+          msg = apiMsg + ' (' + res.status + ')';
+        }
+
+        const err = new Error(msg);
+        err.status = res.status;
+        return err;
+      }
+
+      async function testGitHubConnection(cfg) {
+        const repoUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`;
+        const repoRes = await fetch(repoUrl, {
+          headers: githubHeaders(cfg.token, false),
+          cache: 'no-store'
+        });
+        if (!repoRes.ok) {
+          throw await parseGitHubError(repoRes);
+        }
+        const repoData = await repoRes.json();
+        if (repoData.permissions && repoData.permissions.push === false) {
+          const err = new Error('Token only has read access. Grant Contents: Read & Write permission.');
+          err.status = 403;
+          throw err;
+        }
+
+        const branchUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/branches/${encodeURIComponent(cfg.branch)}`;
+        const branchRes = await fetch(branchUrl, {
+          headers: githubHeaders(cfg.token, false),
+          cache: 'no-store'
+        });
+        if (!branchRes.ok) {
+          if (branchRes.status === 404) {
+            throw new Error(`Branch "${cfg.branch}" was not found in ${repoData.full_name}. Default branch is "${repoData.default_branch || 'main'}".`);
+          }
+          throw await parseGitHubError(branchRes);
+        }
+        return {
+          fullName: repoData.full_name || `${cfg.owner}/${cfg.repo}`,
+          branch: cfg.branch
+        };
+      }
+
+      async function fetchManifestFromGitHub(cfg) {
+        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePathSegments(MANIFEST_PATH)}?ref=${encodeURIComponent(cfg.branch)}`;
+        const res = await fetch(url, {
+          headers: githubHeaders(cfg.token, false),
+          cache: 'no-store'
+        });
+        if (res.status === 404) {
+          return { items: [], sha: null };
+        }
+        if (!res.ok) {
+          throw await parseGitHubError(res, 'Failed to fetch data/manifest.json from GitHub.');
+        }
+        const data = await res.json();
+        const decoded = data.content ? base64ToUtf8(data.content) : '[]';
+        let parsed = [];
+        try {
+          const json = JSON.parse(decoded);
+          parsed = Array.isArray(json) ? json : [];
+        } catch (e) {
+          parsed = [];
+        }
+        return { items: parsed, sha: data.sha || null };
+      }
+
+      async function putFileToGitHub(cfg, repoPath, base64Content, commitMessage, sha) {
+        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePathSegments(repoPath)}`;
+        const payload = {
+          message: commitMessage,
+          content: base64Content,
+          branch: cfg.branch
+        };
+        if (sha) {
+          payload.sha = sha;
+        }
+        const res = await fetch(url, {
+          method: 'PUT',
+          headers: githubHeaders(cfg.token, true),
+          cache: 'no-store',
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          throw await parseGitHubError(res, `Failed to write ${repoPath}.`);
+        }
+        return res.json();
+      }
+
+      async function deleteFileFromGitHub(cfg, repoPath, commitMessage) {
+        const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePathSegments(repoPath)}`;
+        const getRes = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, {
+          headers: githubHeaders(cfg.token, false),
+          cache: 'no-store'
+        });
+        if (getRes.status === 404) {
+          return; // File already gone; proceed to clean manifest
+        }
+        if (!getRes.ok) {
+          throw await parseGitHubError(getRes, `Could not inspect ${repoPath} before deleting.`);
+        }
+        const fileInfo = await getRes.json();
+        const delRes = await fetch(url, {
+          method: 'DELETE',
+          headers: githubHeaders(cfg.token, true),
+          cache: 'no-store',
+          body: JSON.stringify({
+            message: commitMessage,
+            sha: fileInfo.sha,
+            branch: cfg.branch
+          })
+        });
+        if (!delRes.ok && delRes.status !== 404) {
+          throw await parseGitHubError(delRes, `Failed to delete ${repoPath}.`);
+        }
+      }
+
+      async function updateManifestWithRetry(cfg, transformFn, commitMessage) {
+        return retryOnConflict(async () => {
+          const { items, sha } = await fetchManifestFromGitHub(cfg);
+          const updatedItems = transformFn(items.slice());
+          const contentBase64 = utf8ToBase64(JSON.stringify(updatedItems, null, 2) + '\n');
+          await putFileToGitHub(cfg, MANIFEST_PATH, contentBase64, commitMessage, sha);
+          return updatedItems;
+        }, 3, 350);
+      }
+
+      function readFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+            resolve(stripDataUrlBase64(dataUrl));
+          };
+          reader.onerror = () => reject(new Error(`Failed to read "${file.name}".`));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* ======================================================================
+         6. DATA LOADING
+      ====================================================================== */
+      async function loadLibrary() {
+        state.loading = true;
+        state.loadError = null;
+        renderLibrary();
+
+        try {
+          const res = await fetch(`./data/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.status === 404) {
+            state.items = [];
+          } else if (!res.ok) {
+            throw new Error(`Could not load study library (HTTP ${res.status}).`);
+          } else {
+            const text = await res.text();
+            if (!text.trim()) {
+              state.items = [];
+            } else {
+              const parsed = JSON.parse(text);
+              state.items = Array.isArray(parsed) ? parsed : [];
+            }
+          }
+        } catch (err) {
+          state.loadError = err && err.message ? err.message : 'Unable to fetch study library.';
+          state.items = [];
+        } finally {
+          state.loading = false;
+          renderAll();
+        }
+      }
+
+      /* ======================================================================
+         7. RENDERING
+      ====================================================================== */
+      function renderOwnerChrome() {
+        const unlocked = Boolean(state.ownerConfig);
+        els.ownerUploaderSection.hidden = !unlocked;
+        if (unlocked) {
+          els.uploaderRepoTarget.textContent = `${state.ownerConfig.owner}/${state.ownerConfig.repo} · ${state.ownerConfig.branch}`;
+          els.ownerTriggerIcon.innerHTML = ICONS.unlock;
+          els.ownerTriggerLabel.textContent = 'Owner Mode';
+          els.ownerTriggerLabel.classList.remove('sr-only');
+          els.ownerTriggerBtn.classList.add('is-unlocked');
+          els.ownerTriggerBtn.setAttribute('aria-label', 'Owner Mode unlocked — open settings');
+        } else {
+          els.uploaderRepoTarget.textContent = '';
+          els.ownerTriggerIcon.innerHTML = ICONS.lock;
+          els.ownerTriggerLabel.textContent = 'Owner Mode';
+          els.ownerTriggerLabel.classList.add('sr-only');
+          els.ownerTriggerBtn.classList.remove('is-unlocked');
+          els.ownerTriggerBtn.setAttribute('aria-label', 'Owner Mode settings');
+        }
+      }
+
+      function renderSummaryMeta() {
+        if (state.loading) {
+          els.libraryMetaText.textContent = 'Loading study materials...';
+          return;
+        }
+        const total = state.items.length;
+        if (total === 0) {
+          els.libraryMetaText.textContent = '0 study materials indexed';
+          return;
+        }
+        const htmlCount = state.items.filter((i) => i.type === 'Interactive HTML').length;
+        const testCount = state.items.filter((i) => i.type === 'Mock Test').length;
+        const pdfCount = state.items.filter((i) => matchesTypeFilter(i.type, 'PDF')).length;
+        const parts = [`${total} ${total === 1 ? 'material' : 'materials'}`];
+        if (htmlCount) parts.push(`${htmlCount} interactive`);
+        if (testCount) parts.push(`${testCount} ${testCount === 1 ? 'test' : 'tests'}`);
+        if (pdfCount) parts.push(`${pdfCount} ${pdfCount === 1 ? 'PDF' : 'PDFs'}`);
+        els.libraryMetaText.textContent = parts.join(' · ');
+      }
+
+      function renderSubjectFilters() {
+        const counts = computeSubjectCounts(state.items);
+        const list = ['All', ...SUBJECTS];
+        els.subjectFilters.textContent = '';
+
+        for (const sub of list) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill';
+          btn.setAttribute('aria-pressed', String(state.subject === sub));
+          btn.dataset.subject = sub;
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = sub;
+          const countSpan = document.createElement('span');
+          countSpan.className = 'pill-count';
+          countSpan.textContent = String(counts[sub] || 0);
+
+          btn.appendChild(labelSpan);
+          btn.appendChild(countSpan);
+          btn.addEventListener('click', () => {
+            state.subject = sub;
+            renderSubjectFilters();
+            renderLibrary();
+          });
+          els.subjectFilters.appendChild(btn);
+        }
+      }
+
+      function renderTypeFilters() {
+        els.typeFilters.textContent = '';
+        for (const chip of TYPE_FILTER_CHIPS) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'seg-btn';
+          btn.textContent = chip.label;
+          btn.setAttribute('aria-pressed', String(state.type === chip.id));
+          btn.addEventListener('click', () => {
+            state.type = chip.id;
+            renderTypeFilters();
+            renderLibrary();
+          });
+          els.typeFilters.appendChild(btn);
+        }
+      }
+
+      function renderSortControls() {
+        const buttons = els.sortControls.querySelectorAll('button[data-sort]');
+        buttons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.sort === state.sort));
+        });
+      }
+
+      function createStudyCard(item) {
+        const card = document.createElement('article');
+        card.className = 'study-card';
+
+        const safePath = isSafeRelativePath(item.path) ? './' + item.path.replace(/^\.?\//, '') : '#';
+        const isPdf = matchesTypeFilter(item.type, 'PDF') || getFileExtension(item.path) === '.pdf';
+        const isTest = item.type === 'Mock Test';
+        const itemTitle = item.title || 'Untitled Material';
+
+        // Card Body (Primary clickable surface)
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const kicker = document.createElement('div');
+        kicker.className = 'card-kicker';
+
+        const typeIcon = document.createElement('span');
+        typeIcon.className = 'card-type-icon' + (isPdf ? ' is-pdf' : isTest ? ' is-test' : '');
+        typeIcon.setAttribute('aria-hidden', 'true');
+        typeIcon.innerHTML = isPdf ? ICONS.pdf : isTest ? ICONS.test : ICONS.html;
+
+        const kickerText = document.createElement('span');
+        kickerText.textContent = `${item.type || 'Interactive HTML'} · ${item.subject || 'Other'}`;
+
+        kicker.appendChild(typeIcon);
+        kicker.appendChild(kickerText);
+
+        const h3 = document.createElement('h3');
+        h3.className = 'card-title';
+        const link = document.createElement('a');
+        link.className = 'card-title-link';
+        link.href = safePath;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = itemTitle;
+        h3.appendChild(link);
+
+        body.appendChild(kicker);
+        body.appendChild(h3);
+
+        const tags = Array.isArray(item.tags) ? item.tags.filter(Boolean) : [];
+        if (tags.length > 0) {
+          const tagsRow = document.createElement('div');
+          tagsRow.className = 'card-tags';
+          tags.forEach((tag, idx) => {
+            if (idx > 0) {
+              const sep = document.createElement('span');
+              sep.className = 'card-tag-sep';
+              sep.setAttribute('aria-hidden', 'true');
+              sep.textContent = '·';
+              tagsRow.appendChild(sep);
+            }
+            const tagSpan = document.createElement('span');
+            tagSpan.textContent = '#' + tag;
+            tagsRow.appendChild(tagSpan);
+          });
+          body.appendChild(tagsRow);
+        }
+
+        // Card Footer (Metadata + Action Buttons)
+        const footer = document.createElement('div');
+        footer.className = 'card-footer';
+
+        const meta = document.createElement('span');
+        meta.className = 'card-meta';
+        meta.textContent = `${formatFileSize(item.size)} · ${formatDate(item.createdAt)}`;
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        // Copy Direct Link button
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'icon-btn';
+        copyBtn.title = 'Copy direct link';
+        copyBtn.setAttribute('aria-label', `Copy direct link to ${itemTitle}`);
+        copyBtn.innerHTML = ICONS.link;
+        copyBtn.addEventListener('click', async () => {
+          try {
+            const fullUrl = new URL(safePath, window.location.href).href;
+            await copyTextToClipboard(fullUrl);
+            showToast('Direct link copied to clipboard');
+          } catch (e) {
+            showToast('Could not copy link to clipboard', 'error');
+          }
+        });
+        actions.appendChild(copyBtn);
+
+        // Secondary Download button for PDFs
+        if (isPdf) {
+          const dlLink = document.createElement('a');
+          dlLink.className = 'icon-btn';
+          dlLink.href = safePath;
+          dlLink.download = item.filename || 'notes.pdf';
+          dlLink.title = 'Download PDF';
+          dlLink.setAttribute('aria-label', `Download ${itemTitle}`);
+          dlLink.innerHTML = ICONS.download;
+          actions.appendChild(dlLink);
+        }
+
+        // Owner Mode Edit & Delete actions
+        if (state.ownerConfig) {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'icon-btn';
+          editBtn.title = 'Edit details';
+          editBtn.setAttribute('aria-label', `Edit ${itemTitle}`);
+          editBtn.innerHTML = ICONS.edit;
+          editBtn.addEventListener('click', () => openEditModal(item));
+          actions.appendChild(editBtn);
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'icon-btn icon-btn-danger';
+          deleteBtn.title = 'Delete item';
+          deleteBtn.setAttribute('aria-label', `Delete ${itemTitle}`);
+          deleteBtn.innerHTML = ICONS.trash;
+          deleteBtn.addEventListener('click', () => openDeleteModal(item));
+          actions.appendChild(deleteBtn);
+        }
+
+        footer.appendChild(meta);
+        footer.appendChild(actions);
+
+        card.appendChild(body);
+        card.appendChild(footer);
+        return card;
+      }
+
+      function renderStatePanel(iconHtml, title, desc, buttonText, onButtonClick) {
+        els.libraryGrid.hidden = true;
+        els.libraryStatePanel.hidden = false;
+        els.libraryStatePanel.textContent = '';
+
+        const iconWrap = document.createElement('div');
+        iconWrap.className = 'state-icon';
+        iconWrap.setAttribute('aria-hidden', 'true');
+        iconWrap.innerHTML = iconHtml;
+
+        const h2 = document.createElement('h2');
+        h2.className = 'state-title';
+        h2.textContent = title;
+
+        const p = document.createElement('p');
+        p.className = 'state-desc';
+        p.textContent = desc;
+
+        els.libraryStatePanel.appendChild(iconWrap);
+        els.libraryStatePanel.appendChild(h2);
+        els.libraryStatePanel.appendChild(p);
+
+        if (buttonText && onButtonClick) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-primary state-action';
+          btn.textContent = buttonText;
+          btn.addEventListener('click', onButtonClick);
+          els.libraryStatePanel.appendChild(btn);
+        }
+      }
+
+      function renderLibrary() {
+        els.libraryGrid.textContent = '';
+
+        if (state.loading) {
+          els.libraryStatePanel.hidden = true;
+          els.libraryGrid.hidden = false;
+          for (let i = 0; i < 6; i++) {
+            const sk = document.createElement('div');
+            sk.className = 'skeleton-card';
+            sk.setAttribute('aria-hidden', 'true');
+            sk.innerHTML = '<div class="skel-line" style="width:42%"></div><div class="skel-line" style="width:88%;height:18px"></div><div class="skel-line" style="width:65%"></div><div class="skel-line" style="width:52%;margin-top:auto"></div>';
+            els.libraryGrid.appendChild(sk);
+          }
+          return;
+        }
+
+        if (state.loadError) {
+          renderStatePanel(
+            ICONS.alert,
+            'Could not load library',
+            state.loadError,
+            'Retry',
+            () => loadLibrary()
+          );
+          return;
+        }
+
+        if (state.items.length === 0) {
+          renderStatePanel(
+            ICONS.bookEmpty,
+            'No study materials yet',
+            state.ownerConfig
+              ? 'Drag and drop your first .html study module, mock test, or .pdf notes in the uploader above.'
+              : 'Interactive study modules, mock tests, and PDF notes published to this library will appear here.',
+            state.ownerConfig ? 'Select Files to Upload' : null,
+            state.ownerConfig ? () => els.fileInput.click() : null
+          );
+          return;
+        }
+
+        const visible = filterAndSortItems(state.items, {
+          query: state.query,
+          subject: state.subject,
+          type: state.type,
+          sort: state.sort
+        });
+
+        if (visible.length === 0) {
+          renderStatePanel(
+            ICONS.searchEmpty,
+            'No matching materials',
+            'Try adjusting your search query, subject pill, or material type filter.',
+            'Reset Filters',
+            () => {
+              state.query = '';
+              state.subject = 'All';
+              state.type = 'All';
+              els.searchInput.value = '';
+              els.clearSearchBtn.hidden = true;
+              renderSubjectFilters();
+              renderTypeFilters();
+              renderLibrary();
+            }
+          );
+          return;
+        }
+
+        els.libraryStatePanel.hidden = true;
+        els.libraryGrid.hidden = false;
+        const frag = document.createDocumentFragment();
+        for (const item of visible) {
+          frag.appendChild(createStudyCard(item));
+        }
+        els.libraryGrid.appendChild(frag);
+      }
+
+      function renderUploadQueue() {
+        const count = state.queue.length;
+        els.uploadQueueWrap.hidden = count === 0;
+        els.uploadQueueList.textContent = '';
+
+        if (count === 0) return;
+
+        let totalBytes = 0;
+        state.queue.forEach((entry, index) => {
+          totalBytes += entry.file.size || 0;
+          const row = document.createElement('div');
+          row.className = 'queue-item';
+
+          const top = document.createElement('div');
+          top.className = 'queue-item-top';
+
+          const fn = document.createElement('span');
+          fn.className = 'queue-filename';
+          fn.textContent = `${entry.file.name} · ${formatFileSize(entry.file.size)}`;
+
+          const rmBtn = document.createElement('button');
+          rmBtn.type = 'button';
+          rmBtn.className = 'icon-btn';
+          rmBtn.setAttribute('aria-label', `Remove ${entry.file.name} from queue`);
+          rmBtn.innerHTML = ICONS.x;
+          rmBtn.disabled = state.isPublishing;
+          rmBtn.addEventListener('click', () => {
+            state.queue.splice(index, 1);
+            renderUploadQueue();
+          });
+
+          top.appendChild(fn);
+          top.appendChild(rmBtn);
+
+          const grid = document.createElement('div');
+          grid.className = 'queue-grid';
+
+          // Title input
+          const titleField = document.createElement('div');
+          titleField.className = 'field';
+          const titleLbl = document.createElement('label');
+          titleLbl.className = 'field-label';
+          titleLbl.htmlFor = `q-title-${entry.queueId}`;
+          titleLbl.textContent = 'Title';
+          const titleInp = document.createElement('input');
+          titleInp.id = `q-title-${entry.queueId}`;
+          titleInp.type = 'text';
+          titleInp.className = 'field-input';
+          titleInp.value = entry.title;
+          titleInp.disabled = state.isPublishing;
+          titleInp.addEventListener('input', (e) => {
+            entry.title = e.target.value;
+          });
+          titleField.appendChild(titleLbl);
+          titleField.appendChild(titleInp);
+
+          // Subject select
+          const subField = document.createElement('div');
+          subField.className = 'field';
+          const subLbl = document.createElement('label');
+          subLbl.className = 'field-label';
+          subLbl.htmlFor = `q-sub-${entry.queueId}`;
+          subLbl.textContent = 'Subject';
+          const subSel = document.createElement('select');
+          subSel.id = `q-sub-${entry.queueId}`;
+          subSel.className = 'field-select';
+          subSel.disabled = state.isPublishing;
+          SUBJECTS.forEach((s) => {
+            const opt = document.createElement('option');
+            opt.value = s;
+            opt.textContent = s;
+            if (s === entry.subject) opt.selected = true;
+            subSel.appendChild(opt);
+          });
+          subSel.addEventListener('change', (e) => {
+            entry.subject = e.target.value;
+          });
+          subField.appendChild(subLbl);
+          subField.appendChild(subSel);
+
+          // Type select
+          const typeField = document.createElement('div');
+          typeField.className = 'field';
+          const typeLbl = document.createElement('label');
+          typeLbl.className = 'field-label';
+          typeLbl.htmlFor = `q-type-${entry.queueId}`;
+          typeLbl.textContent = 'Type';
+          const typeSel = document.createElement('select');
+          typeSel.id = `q-type-${entry.queueId}`;
+          typeSel.className = 'field-select';
+          typeSel.disabled = state.isPublishing;
+          MATERIAL_TYPES.forEach((t) => {
+            const opt = document.createElement('option');
+            opt.value = t;
+            opt.textContent = t;
+            if (t === entry.type) opt.selected = true;
+            typeSel.appendChild(opt);
+          });
+          typeSel.addEventListener('change', (e) => {
+            entry.type = e.target.value;
+          });
+          typeField.appendChild(typeLbl);
+          typeField.appendChild(typeSel);
+
+          // Tags input
+          const tagsField = document.createElement('div');
+          tagsField.className = 'field';
+          const tagsLbl = document.createElement('label');
+          tagsLbl.className = 'field-label';
+          tagsLbl.htmlFor = `q-tags-${entry.queueId}`;
+          tagsLbl.textContent = 'Tags (optional)';
+          const tagsInp = document.createElement('input');
+          tagsInp.id = `q-tags-${entry.queueId}`;
+          tagsInp.type = 'text';
+          tagsInp.className = 'field-input';
+          tagsInp.placeholder = 'revision, formulas';
+          tagsInp.value = entry.tagsText;
+          tagsInp.disabled = state.isPublishing;
+          tagsInp.addEventListener('input', (e) => {
+            entry.tagsText = e.target.value;
+          });
+          tagsField.appendChild(tagsLbl);
+          tagsField.appendChild(tagsInp);
+
+          grid.appendChild(titleField);
+          grid.appendChild(subField);
+          grid.appendChild(typeField);
+          grid.appendChild(tagsField);
+
+          row.appendChild(top);
+          row.appendChild(grid);
+          els.uploadQueueList.appendChild(row);
+        });
+
+        els.queueSummary.textContent = `${count} ${count === 1 ? 'file' : 'files'} queued · ${formatFileSize(totalBytes)}`;
+        els.publishQueueBtn.textContent = state.isPublishing
+          ? 'Publishing...'
+          : (count === 1 ? 'Publish 1 File' : `Publish ${count} Files`);
+        els.publishQueueBtn.disabled = state.isPublishing;
+        els.clearQueueBtn.disabled = state.isPublishing;
+      }
+
+      function renderAll() {
+        renderOwnerChrome();
+        renderSummaryMeta();
+        renderSubjectFilters();
+        renderTypeFilters();
+        renderSortControls();
+        renderLibrary();
+        renderUploadQueue();
+      }
+
+      /* ======================================================================
+         8. MODALS MANAGEMENT
+      ====================================================================== */
+      function openModal(backdropId) {
+        const el = document.getElementById(backdropId);
+        if (!el) return;
+        state.activeModalId = backdropId;
+        el.hidden = false;
+        requestAnimationFrame(() => el.classList.add('is-open'));
+      }
+
+      function closeModal(backdropId) {
+        const el = document.getElementById(backdropId);
+        if (!el) return;
+        el.classList.remove('is-open');
+        if (state.activeModalId === backdropId) {
+          state.activeModalId = null;
+        }
+        setTimeout(() => {
+          if (!el.classList.contains('is-open')) {
+            el.hidden = true;
+          }
+        }, 170);
+
+        if (backdropId === 'ownerModalBackdrop' && window.location.hash === '#admin') {
+          try {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          } catch (e) {}
+        }
+      }
+
+      function openOwnerModal() {
+        setAlertBox(els.ownerModalStatus, null, '');
+        const existing = state.ownerConfig;
+        const detected = detectGitHubRepo(window.location.hostname, window.location.pathname);
+
+        els.ghOwnerInput.value = existing ? existing.owner : detected.owner;
+        els.ghRepoInput.value = existing ? existing.repo : detected.repo;
+        els.ghBranchInput.value = existing ? existing.branch : 'main';
+        els.ghTokenInput.value = existing ? existing.token : '';
+        els.ghTokenInput.type = 'password';
+        els.toggleTokenVisibilityBtn.setAttribute('aria-label', 'Show token');
+        els.lockOwnerBtn.hidden = !existing;
+
+        openModal('ownerModalBackdrop');
+        setTimeout(() => {
+          if (!els.ghOwnerInput.value) els.ghOwnerInput.focus();
+          else if (!els.ghRepoInput.value) els.ghRepoInput.focus();
+          else els.ghTokenInput.focus();
+        }, 50);
+      }
+
+      function populateSelect(selectEl, options, selectedVal) {
+        selectEl.textContent = '';
+        options.forEach((optVal) => {
+          const opt = document.createElement('option');
+          opt.value = optVal;
+          opt.textContent = optVal;
+          if (optVal === selectedVal) opt.selected = true;
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function openEditModal(item) {
+        setAlertBox(els.editModalStatus, null, '');
+        els.editItemId.value = item.id;
+        els.editTitleInput.value = item.title || '';
+        populateSelect(els.editSubjectSelect, SUBJECTS, SUBJECTS.includes(item.subject) ? item.subject : 'Other');
+        populateSelect(els.editTypeSelect, MATERIAL_TYPES, MATERIAL_TYPES.includes(item.type) ? item.type : 'Interactive HTML');
+        els.editTagsInput.value = Array.isArray(item.tags) ? item.tags.join(', ') : '';
+        openModal('editModalBackdrop');
+        setTimeout(() => els.editTitleInput.focus(), 50);
+      }
+
+      function openDeleteModal(item) {
+        state.deleteTarget = item;
+        setAlertBox(els.deleteModalStatus, null, '');
+        els.deleteItemTitle.textContent = item.title || item.filename || 'this item';
+        els.deleteItemPath.textContent = item.path || '';
+        openModal('deleteModalBackdrop');
+      }
+
+      /* ======================================================================
+         9. UPLOAD, EDIT, DELETE HANDLERS
+      ====================================================================== */
+      function setProgress(pct, statusText, isDone) {
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        els.uploadProgressWrap.hidden = false;
+        els.uploadProgressStatus.textContent = statusText;
+        els.uploadProgressPct.textContent = clamped + '%';
+        els.uploadProgressBar.setAttribute('aria-valuenow', String(clamped));
+        els.uploadProgressFill.style.width = clamped + '%';
+        els.uploadProgressFill.classList.toggle('is-done', Boolean(isDone));
+      }
+
+      function stageFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (files.length === 0) return;
+
+        setAlertBox(els.uploadResultAlert, null, '');
+        const errors = [];
+
+        for (const file of files) {
+          const check = validateUploadFile(file);
+          if (!check.ok) {
+            errors.push(check.error);
+            continue;
+          }
+          state.queue.push({
+            queueId: generateId(),
+            file,
+            title: titleFromFilename(file.name),
+            subject: guessSubject(file.name),
+            type: detectFileType(file.name),
+            tagsText: ''
+          });
+        }
+
+        setAlertBox(els.uploadValidationAlert, 'warning', errors.join(' '));
+        renderUploadQueue();
+      }
+
+      async function publishQueue() {
+        if (!state.ownerConfig || state.queue.length === 0 || state.isPublishing) return;
+
+        // Validate non-empty titles before touching GitHub
+        for (const entry of state.queue) {
+          if (!String(entry.title || '').trim()) {
+            setAlertBox(els.uploadValidationAlert, 'warning', 'Please enter a title for every queued file before publishing.');
+            return;
+          }
+        }
+
+        state.isPublishing = true;
+        setAlertBox(els.uploadValidationAlert, null, '');
+        setAlertBox(els.uploadResultAlert, null, '');
+        renderUploadQueue();
+
+        const cfg = state.ownerConfig;
+        const batch = state.queue.slice();
+        const newlyUploaded = [];
+
+        try {
+          const total = batch.length;
+          for (let i = 0; i < total; i++) {
+            const entry = batch[i];
+            const stepPrefix = total > 1 ? ` (${i + 1}/${total})` : '';
+            const basePct = (i / (total + 1)) * 100;
+
+            setProgress(Math.max(8, basePct + 4), `Reading file${stepPrefix}...`, false);
+            const base64Content = await readFileAsBase64(entry.file);
+
+            const timestamp = Date.now() + i;
+            const sanitized = sanitizeFilename(entry.file.name);
+            const repoPath = `files/${timestamp}-${sanitized}`;
+
+            setProgress(Math.max(18, ((i + 0.5) / (total + 1)) * 100), `Uploading file${stepPrefix}...`, false);
+            await putFileToGitHub(
+              cfg,
+              repoPath,
+              base64Content,
+              `Add study material: ${entry.title.trim()}`
+            );
+
+            newlyUploaded.push({
+              id: generateId(),
+              title: entry.title.trim(),
+              subject: entry.subject,
+              type: entry.type,
+              filename: sanitized,
+              path: repoPath,
+              size: entry.file.size || 0,
+              createdAt: new Date().toISOString(),
+              tags: parseTags(entry.tagsText)
+            });
+          }
+
+          setProgress(86, 'Updating library index...', false);
+          const orderedNew = [...newlyUploaded].reverse();
+          const updatedManifest = await updateManifestWithRetry(
+            cfg,
+            (existingItems) => [...orderedNew, ...existingItems],
+            newlyUploaded.length === 1
+              ? `Index study material: ${newlyUploaded[0].title}`
+              : `Index ${newlyUploaded.length} study materials`
+          );
+
+          state.items = updatedManifest;
+          state.queue = [];
+          setProgress(100, 'Published! Live on GitHub Pages in ~30 seconds', true);
+          setAlertBox(
+            els.uploadResultAlert,
+            'success',
+            'Published! Live on GitHub Pages in ~30 seconds'
+          );
+          showToast(
+            newlyUploaded.length === 1
+              ? `Published "${newlyUploaded[0].title}"`
+              : `Published ${newlyUploaded.length} study materials`
+          );
+        } catch (err) {
+          setProgress(0, 'Upload failed', false);
+          els.uploadProgressWrap.hidden = true;
+          setAlertBox(
+            els.uploadResultAlert,
+            'error',
+            err && err.message ? err.message : 'Upload failed while contacting GitHub.'
+          );
+        } finally {
+          state.isPublishing = false;
+          renderAll();
+        }
+      }
+
+      async function handleSaveEdit(e) {
+        e.preventDefault();
+        if (!state.ownerConfig) return;
+
+        const id = els.editItemId.value;
+        const title = els.editTitleInput.value.trim();
+        const subject = els.editSubjectSelect.value;
+        const type = els.editTypeSelect.value;
+        const tags = parseTags(els.editTagsInput.value);
+
+        if (!title) {
+          setAlertBox(els.editModalStatus, 'error', 'Title cannot be empty.');
+          return;
+        }
+
+        els.saveEditBtn.disabled = true;
+        els.saveEditBtn.textContent = 'Saving...';
+        setAlertBox(els.editModalStatus, null, '');
+
+        try {
+          const updatedItems = await updateManifestWithRetry(
+            state.ownerConfig,
+            (items) => items.map((it) => (it.id === id ? { ...it, title, subject, type, tags } : it)),
+            `Update metadata: ${title}`
+          );
+          state.items = updatedItems;
+          closeModal('editModalBackdrop');
+          renderAll();
+          showToast('Item updated in library index');
+        } catch (err) {
+          setAlertBox(els.editModalStatus, 'error', err && err.message ? err.message : 'Failed to update item.');
+        } finally {
+          els.saveEditBtn.disabled = false;
+          els.saveEditBtn.textContent = 'Save Changes';
+        }
+      }
+
+      async function handleConfirmDelete() {
+        const target = state.deleteTarget;
+        if (!state.ownerConfig || !target) return;
+
+        els.confirmDeleteBtn.disabled = true;
+        els.confirmDeleteBtn.textContent = 'Deleting...';
+        setAlertBox(els.deleteModalStatus, null, '');
+
+        try {
+          if (target.path) {
+            await deleteFileFromGitHub(
+              state.ownerConfig,
+              target.path,
+              `Delete file: ${target.title || target.filename}`
+            );
+          }
+          const updatedItems = await updateManifestWithRetry(
+            state.ownerConfig,
+            (items) => items.filter((it) => it.id !== target.id),
+            `Remove from library: ${target.title || target.filename}`
+          );
+          state.items = updatedItems;
+          state.deleteTarget = null;
+          els.deleteItemTitle.textContent = '';
+          els.deleteItemPath.textContent = '';
+          closeModal('deleteModalBackdrop');
+          renderAll();
+          showToast('Deleted from repository and library');
+        } catch (err) {
+          setAlertBox(els.deleteModalStatus, 'error', err && err.message ? err.message : 'Failed to delete item.');
+        } finally {
+          els.confirmDeleteBtn.disabled = false;
+          els.confirmDeleteBtn.textContent = 'Delete Permanently';
+        }
+      }
+
+      /* ======================================================================
+         10. EVENT WIRING
+      ====================================================================== */
+      function readOwnerFormFields() {
+        return {
+          owner: els.ghOwnerInput.value.trim(),
+          repo: els.ghRepoInput.value.trim(),
+          branch: els.ghBranchInput.value.trim() || 'main',
+          token: els.ghTokenInput.value.trim()
+        };
+      }
+
+      function validateOwnerFields(cfg) {
+        if (!cfg.owner) return 'Please enter your GitHub Username.';
+        if (!cfg.repo) return 'Please enter your Repository Name.';
+        if (!cfg.branch) return 'Please enter a Branch name (e.g. main).';
+        if (!cfg.token) return 'Please enter your GitHub Fine-Grained Personal Access Token.';
+        return null;
+      }
+
+      function wireEvents() {
+        // Theme toggle
+        els.themeToggleBtn.addEventListener('click', () => {
+          applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
+        });
+
+        // Search input
+        els.searchInput.addEventListener('input', (e) => {
+          state.query = e.target.value;
+          els.clearSearchBtn.hidden = !state.query;
+          renderLibrary();
+        });
+
+        els.clearSearchBtn.addEventListener('click', () => {
+          state.query = '';
+          els.searchInput.value = '';
+          els.clearSearchBtn.hidden = true;
+          els.searchInput.focus();
+          renderLibrary();
+        });
+
+        // Sort toggle
+        els.sortControls.querySelectorAll('button[data-sort]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.sort = btn.dataset.sort;
+            renderSortControls();
+            renderLibrary();
+          });
+        });
+
+        // Owner Mode triggers (footer button, uploader settings button, Ctrl+Shift+U, #admin hash)
+        els.ownerTriggerBtn.addEventListener('click', openOwnerModal);
+        els.uploaderSettingsBtn.addEventListener('click', openOwnerModal);
+
+        window.addEventListener('hashchange', () => {
+          if (window.location.hash === '#admin') {
+            openOwnerModal();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'u') {
+            e.preventDefault();
+            openOwnerModal();
+            return;
+          }
+          if (e.key === 'Escape' && state.activeModalId) {
+            e.preventDefault();
+            closeModal(state.activeModalId);
+            return;
+          }
+          if (
+            e.key === '/' &&
+            !state.activeModalId &&
+            document.activeElement &&
+            !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
+          ) {
+            e.preventDefault();
+            els.searchInput.focus();
+          }
+        });
+
+        // Modal close buttons & backdrop clicks
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+
+        [els.ownerModalBackdrop, els.editModalBackdrop, els.deleteModalBackdrop].forEach((backdrop) => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal(backdrop.id);
+          });
+        });
+
+        // Token visibility toggle
+        els.toggleTokenVisibilityBtn.addEventListener('click', () => {
+          const isPwd = els.ghTokenInput.type === 'password';
+          els.ghTokenInput.type = isPwd ? 'text' : 'password';
+          els.toggleTokenVisibilityBtn.setAttribute('aria-label', isPwd ? 'Hide token' : 'Show token');
+        });
+
+        // Test Connection button
+        els.testConnectionBtn.addEventListener('click', async () => {
+          const cfg = readOwnerFormFields();
+          const err = validateOwnerFields(cfg);
+          if (err) {
+            setAlertBox(els.ownerModalStatus, 'error', err);
+            return;
+          }
+          els.testConnectionBtn.disabled = true;
+          els.testConnectionBtn.textContent = 'Testing...';
+          setAlertBox(els.ownerModalStatus, null, '');
+          try {
+            const info = await testGitHubConnection(cfg);
+            setAlertBox(
+              els.ownerModalStatus,
+              'success',
+              `Connected to ${info.fullName} (branch: ${info.branch}). Ready to publish.`
+            );
+          } catch (apiErr) {
+            setAlertBox(
+              els.ownerModalStatus,
+              'error',
+              apiErr && apiErr.message ? apiErr.message : 'Connection test failed.'
+            );
+          } finally {
+            els.testConnectionBtn.disabled = false;
+            els.testConnectionBtn.textContent = 'Test Connection';
+          }
+        });
+
+        // Save & Unlock Owner Mode
+        els.ownerSetupForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cfg = readOwnerFormFields();
+          const err = validateOwnerFields(cfg);
+          if (err) {
+            setAlertBox(els.ownerModalStatus, 'error', err);
+            return;
+          }
+          try {
+            saveOwnerConfig(cfg);
+            state.ownerConfig = cfg;
+            closeModal('ownerModalBackdrop');
+            renderAll();
+            showToast('Owner Mode unlocked on this device');
+          } catch (storageErr) {
+            setAlertBox(els.ownerModalStatus, 'error', storageErr.message);
+          }
+        });
+
+        // Lock / Clear Key
+        els.lockOwnerBtn.addEventListener('click', () => {
+          clearOwnerConfig();
+          state.ownerConfig = null;
+          state.queue = [];
+          els.uploadProgressWrap.hidden = true;
+          setAlertBox(els.uploadValidationAlert, null, '');
+          setAlertBox(els.uploadResultAlert, null, '');
+          closeModal('ownerModalBackdrop');
+          renderAll();
+          showToast('Owner Mode locked and key cleared');
+        });
+
+        // Drag-and-drop uploader
+        els.dropzone.addEventListener('click', () => {
+          if (!state.isPublishing) els.fileInput.click();
+        });
+        els.dropzone.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && !state.isPublishing) {
+            e.preventDefault();
+            els.fileInput.click();
+          }
+        });
+        els.fileInput.addEventListener('change', (e) => {
+          stageFiles(e.target.files);
+          els.fileInput.value = '';
+        });
+
+        ['dragenter', 'dragover'].forEach((evt) => {
+          els.dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!state.isPublishing) els.dropzone.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evt) => {
+          els.dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            els.dropzone.classList.remove('is-dragover');
+          });
+        });
+        els.dropzone.addEventListener('drop', (e) => {
+          if (!state.isPublishing && e.dataTransfer && e.dataTransfer.files) {
+            stageFiles(e.dataTransfer.files);
+          }
+        });
+
+        els.clearQueueBtn.addEventListener('click', () => {
+          state.queue = [];
+          setAlertBox(els.uploadValidationAlert, null, '');
+          renderUploadQueue();
+        });
+
+        els.publishQueueBtn.addEventListener('click', publishQueue);
+
+        // Edit & Delete modals
+        els.editItemForm.addEventListener('submit', handleSaveEdit);
+        els.confirmDeleteBtn.addEventListener('click', handleConfirmDelete);
+      }
+
+      /* ======================================================================
+         11. BOOTSTRAP
+      ====================================================================== */
+      function init() {
+        applyTheme(getCurrentTheme());
+        state.ownerConfig = loadOwnerConfig();
+        wireEvents();
+        renderAll();
+        loadLibrary();
+
+        if (window.location.hash === '#admin') {
+          openOwnerModal();
+        }
+      }
+
+      init();
+    })(window);
+  </script>
+</body>
+</html>

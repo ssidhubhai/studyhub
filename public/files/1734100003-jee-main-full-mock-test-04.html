@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE Main Full Syllabus Mock Test 04</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; padding: 24px; }
+    main { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; }
+    .q { margin: 20px 0; padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; }
+    button { background: #254edb; color: #fff; border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    label { display: block; margin: 8px 0; cursor: pointer; }
+    #result { margin-top: 16px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>JEE Main Full Syllabus Mock Test 04 (Quick Check)</h1>
+    <div class="q">
+      <strong>Q1.</strong> For a reversible adiabatic expansion of an ideal gas, ΔS equals:
+      <label><input type="radio" name="q1" value="a" /> Positive</label>
+      <label><input type="radio" name="q1" value="b" /> Zero</label>
+      <label><input type="radio" name="q1" value="c" /> Negative</label>
+    </div>
+    <div class="q">
+      <strong>Q2.</strong> The value of ∫₀^(π/2) sin(x) / (sin(x) + cos(x)) dx is:
+      <label><input type="radio" name="q2" value="a" /> π/4</label>
+      <label><input type="radio" name="q2" value="b" /> π/2</label>
+      <label><input type="radio" name="q2" value="c" /> 1</label>
+    </div>
+    <button id="grade">Submit &amp; Score</button>
+    <div id="result"></div>
+  </main>
+  <script>
+    document.getElementById('grade').addEventListener('click', () => {
+      let score = 0;
+      if (document.querySelector('input[name="q1"]:checked')?.value === 'b') score += 4;
+      if (document.querySelector('input[name="q2"]:checked')?.value === 'a') score += 4;
+      document.getElementById('result').textContent = 'Score: ' + score + ' / 8';
+    });
+  </script>
+</body>
+</html>
