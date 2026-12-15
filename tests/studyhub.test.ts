@@ -188,3 +188,47 @@ test('parseManifestText gracefully handles empty responses and SPA HTML fallback
   assert.equal(parsed[0].title, 'Notes');
   assert.throws(() => core.parseManifestText('{bad json', 'application/json'));
 });
+
+test('public/ path mapping targets public/ in GitHub repo and root-relative files/ in browser', () => {
+  assert.equal(core.MANIFEST_PATH, 'public/data/manifest.json');
+  assert.equal(core.toRepoPath('files/1734-notes.pdf'), 'public/files/1734-notes.pdf');
+  assert.equal(core.toRepoPath('./files/1734-notes.pdf'), 'public/files/1734-notes.pdf');
+  assert.equal(core.toRepoPath('public/files/1734-notes.pdf'), 'public/files/1734-notes.pdf');
+
+  assert.equal(core.toPublicPath('files/1734-notes.pdf'), 'files/1734-notes.pdf');
+  assert.equal(core.toPublicPath('public/files/1734-notes.pdf'), 'files/1734-notes.pdf');
+  assert.equal(core.toPublicPath('./public/files/1734-notes.pdf'), 'files/1734-notes.pdf');
+});
+
+test('resolveDefaultOwnerConfig defaults to ssidhubhai/studyhub/main on Vercel and localhost', () => {
+  assert.deepEqual(
+    { ...core.resolveDefaultOwnerConfig('studyhub.vercel.app', '/') },
+    { owner: 'ssidhubhai', repo: 'studyhub', branch: 'main' }
+  );
+  assert.deepEqual(
+    { ...core.resolveDefaultOwnerConfig('localhost', '/') },
+    { owner: 'ssidhubhai', repo: 'studyhub', branch: 'main' }
+  );
+  assert.deepEqual(
+    { ...core.resolveDefaultOwnerConfig('alex-dev.github.io', '/notes-hub/') },
+    { owner: 'alex-dev', repo: 'notes-hub', branch: 'main' }
+  );
+});
+
+test('public/data/manifest.json has valid schema and every referenced file exists in public/files/', () => {
+  const manifestAbs = path.resolve(process.cwd(), 'public/data/manifest.json');
+  assert.ok(fs.existsSync(manifestAbs), 'public/data/manifest.json must exist');
+  const raw = fs.readFileSync(manifestAbs, 'utf8');
+  const items = JSON.parse(raw);
+  assert.ok(Array.isArray(items), 'manifest.json must be a JSON array');
+
+  const requiredKeys = ['id', 'title', 'subject', 'type', 'filename', 'path', 'size', 'createdAt', 'tags'];
+  for (const item of items) {
+    for (const key of requiredKeys) {
+      assert.ok(key in item, `Manifest item missing required field "${key}"`);
+    }
+    assert.ok(!String(item.path).startsWith('public/'), 'Manifest path must be root-relative (files/...), not public/files/...');
+    const diskPath = path.resolve(process.cwd(), core.toRepoPath(item.path));
+    assert.ok(fs.existsSync(diskPath), `Referenced file missing on disk: ${diskPath}`);
+  }
+});

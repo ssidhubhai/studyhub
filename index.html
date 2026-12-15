@@ -1356,11 +1356,11 @@
           <div class="modal-grid-2">
             <div class="field">
               <label for="ghOwnerInput" class="field-label">GitHub Username</label>
-              <input id="ghOwnerInput" name="owner" type="text" class="field-input" placeholder="e.g. alex-chen" required autocomplete="off" />
+              <input id="ghOwnerInput" name="owner" type="text" class="field-input" value="ssidhubhai" placeholder="ssidhubhai" required autocomplete="off" />
             </div>
             <div class="field">
               <label for="ghRepoInput" class="field-label">Repository Name</label>
-              <input id="ghRepoInput" name="repo" type="text" class="field-input" placeholder="e.g. study-hub" required autocomplete="off" />
+              <input id="ghRepoInput" name="repo" type="text" class="field-input" value="studyhub" placeholder="studyhub" required autocomplete="off" />
             </div>
           </div>
           <div class="field">
@@ -1455,7 +1455,7 @@
           Are you sure you want to permanently delete <strong id="deleteItemTitle" style="color:var(--ink)"></strong>?
         </p>
         <p class="field-hint" style="margin:0">
-          This removes <code id="deleteItemPath" style="font-family:var(--font-mono)"></code> from your repository and removes its entry from <code style="font-family:var(--font-mono)">data/manifest.json</code>.
+          This removes <code id="deleteItemPath" style="font-family:var(--font-mono)"></code> from your repository and removes its entry from <code style="font-family:var(--font-mono)">public/data/manifest.json</code>.
         </p>
         <div id="deleteModalStatus" class="alert-box alert-error" role="alert" hidden></div>
       </div>
@@ -1506,7 +1506,12 @@
         OWNER: 'studyhub_owner_config_v1',
         THEME: 'studyhub_theme_v1'
       };
-      const MANIFEST_PATH = 'data/manifest.json';
+      const DEFAULT_OWNER_CONFIG = {
+        owner: 'ssidhubhai',
+        repo: 'studyhub',
+        branch: 'main'
+      };
+      const MANIFEST_PATH = 'public/data/manifest.json';
 
       const ACRONYMS = new Set([
         'JEE', 'NEET', 'NCERT', 'PDF', 'HTML', 'MCQ', 'PYQ', 'PYQS',
@@ -1774,6 +1779,30 @@
         return 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
       }
 
+      function toPublicPath(pathStr) {
+        const clean = String(pathStr || '')
+          .trim()
+          .replace(/^\.?\//, '')
+          .replace(/^public\//i, '');
+        return clean;
+      }
+
+      function toRepoPath(pathStr) {
+        const clean = String(pathStr || '').trim().replace(/^\.?\//, '');
+        if (!clean) return '';
+        if (/^public\//i.test(clean)) return clean;
+        return 'public/' + clean;
+      }
+
+      function resolveDefaultOwnerConfig(hostname, pathname) {
+        const detected = detectGitHubRepo(hostname, pathname);
+        return {
+          owner: detected.owner || DEFAULT_OWNER_CONFIG.owner,
+          repo: detected.repo || DEFAULT_OWNER_CONFIG.repo,
+          branch: DEFAULT_OWNER_CONFIG.branch
+        };
+      }
+
       function parseManifestText(text, contentType) {
         const trimmed = String(text || '').trim();
         const ct = String(contentType || '').toLowerCase();
@@ -1791,12 +1820,17 @@
         TYPE_FILTER_CHIPS,
         MAX_FILE_BYTES,
         ALLOWED_EXTENSIONS,
+        DEFAULT_OWNER_CONFIG,
+        MANIFEST_PATH,
         getFileExtension,
         sanitizeFilename,
         titleFromFilename,
         detectFileType,
         guessSubject,
         detectGitHubRepo,
+        resolveDefaultOwnerConfig,
+        toPublicPath,
+        toRepoPath,
         stripDataUrlBase64,
         utf8ToBase64,
         base64ToUtf8,
@@ -2105,8 +2139,9 @@
           throw await parseGitHubError(repoRes);
         }
         const repoData = await repoRes.json();
-        if (repoData.permissions && repoData.permissions.push === false) {
-          const err = new Error('Token only has read access. Grant Contents: Read & Write permission.');
+        const hasPushAccess = repoData && repoData.permissions ? Boolean(repoData.permissions.push) : false;
+        if (!hasPushAccess) {
+          const err = new Error('Token does not have write access to this repository. Grant "Contents: Read and write" permission.');
           err.status = 403;
           throw err;
         }
@@ -2122,6 +2157,16 @@
           }
           throw await parseGitHubError(branchRes);
         }
+
+        const manifestCheckUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePathSegments(MANIFEST_PATH)}?ref=${encodeURIComponent(cfg.branch)}`;
+        const manifestCheckRes = await fetch(manifestCheckUrl, {
+          headers: githubHeaders(cfg.token, false),
+          cache: 'no-store'
+        });
+        if (!manifestCheckRes.ok && manifestCheckRes.status !== 404) {
+          throw await parseGitHubError(manifestCheckRes, 'Token cannot access repository contents.');
+        }
+
         return {
           fullName: repoData.full_name || `${cfg.owner}/${cfg.repo}`,
           branch: cfg.branch
@@ -2138,7 +2183,7 @@
           return { items: [], sha: null };
         }
         if (!res.ok) {
-          throw await parseGitHubError(res, 'Failed to fetch data/manifest.json from GitHub.');
+          throw await parseGitHubError(res, 'Failed to fetch public/data/manifest.json from GitHub.');
         }
         const data = await res.json();
         const decoded = data.content ? base64ToUtf8(data.content) : '[]';
@@ -2368,8 +2413,9 @@
         const card = document.createElement('article');
         card.className = 'study-card';
 
-        const safePath = isSafeRelativePath(item.path) ? './' + item.path.replace(/^\.?\//, '') : '#';
-        const isPdf = matchesTypeFilter(item.type, 'PDF') || getFileExtension(item.path) === '.pdf';
+        const publicRelPath = toPublicPath(item.path);
+        const safePath = isSafeRelativePath(publicRelPath) ? './' + publicRelPath : '#';
+        const isPdf = matchesTypeFilter(item.type, 'PDF') || getFileExtension(publicRelPath) === '.pdf';
         const isTest = item.type === 'Mock Test';
         const itemTitle = item.title || 'Untitled Material';
 
@@ -2787,11 +2833,11 @@
       function openOwnerModal() {
         setAlertBox(els.ownerModalStatus, null, '');
         const existing = state.ownerConfig;
-        const detected = detectGitHubRepo(window.location.hostname, window.location.pathname);
+        const defaults = resolveDefaultOwnerConfig(window.location.hostname, window.location.pathname);
 
-        els.ghOwnerInput.value = existing ? existing.owner : detected.owner;
-        els.ghRepoInput.value = existing ? existing.repo : detected.repo;
-        els.ghBranchInput.value = existing ? existing.branch : 'main';
+        els.ghOwnerInput.value = existing ? existing.owner : defaults.owner;
+        els.ghRepoInput.value = existing ? existing.repo : defaults.repo;
+        els.ghBranchInput.value = existing ? existing.branch : defaults.branch;
         els.ghTokenInput.value = existing ? existing.token : '';
         els.ghTokenInput.type = 'password';
         els.toggleTokenVisibilityBtn.setAttribute('aria-label', 'Show token');
@@ -2831,7 +2877,7 @@
         state.deleteTarget = item;
         setAlertBox(els.deleteModalStatus, null, '');
         els.deleteItemTitle.textContent = item.title || item.filename || 'this item';
-        els.deleteItemPath.textContent = item.path || '';
+        els.deleteItemPath.textContent = toRepoPath(item.path || '');
         openModal('deleteModalBackdrop');
       }
 
@@ -2907,7 +2953,8 @@
 
             const timestamp = Date.now() + i;
             const sanitized = sanitizeFilename(entry.file.name);
-            const repoPath = `files/${timestamp}-${sanitized}`;
+            const publicPath = `files/${timestamp}-${sanitized}`;
+            const repoPath = toRepoPath(publicPath);
 
             setProgress(Math.max(18, ((i + 0.5) / (total + 1)) * 100), `Uploading file${stepPrefix}...`, false);
             await putFileToGitHub(
@@ -2923,7 +2970,7 @@
               subject: entry.subject,
               type: entry.type,
               filename: sanitized,
-              path: repoPath,
+              path: publicPath,
               size: entry.file.size || 0,
               createdAt: new Date().toISOString(),
               tags: parseTags(entry.tagsText)
@@ -2942,11 +2989,11 @@
 
           state.items = updatedManifest;
           state.queue = [];
-          setProgress(100, 'Published! Live on GitHub Pages in ~30 seconds', true);
+          setProgress(100, 'Published! Live in ~30 seconds after Vercel redeploys', true);
           setAlertBox(
             els.uploadResultAlert,
             'success',
-            'Published! Live on GitHub Pages in ~30 seconds'
+            'Published! Live in ~30 seconds after Vercel redeploys'
           );
           showToast(
             newlyUploaded.length === 1
@@ -3016,7 +3063,7 @@
           if (target.path) {
             await deleteFileFromGitHub(
               state.ownerConfig,
-              target.path,
+              toRepoPath(target.path),
               `Delete file: ${target.title || target.filename}`
             );
           }
@@ -3156,7 +3203,7 @@
             setAlertBox(
               els.ownerModalStatus,
               'success',
-              `Connected to ${info.fullName} (branch: ${info.branch}). Ready to publish.`
+              `Connected to ${info.fullName} (branch: ${info.branch}, write access verified). Ready to publish.`
             );
           } catch (apiErr) {
             setAlertBox(

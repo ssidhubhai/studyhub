@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(rootDir, 'dist');
+const publicDir = path.join(rootDir, 'public');
 
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
@@ -15,6 +16,14 @@ if (!fs.existsSync(indexSrc)) {
 }
 fs.copyFileSync(indexSrc, path.join(distDir, 'index.html'));
 
+// Copy everything inside public/ to dist/ root (matching Vite behavior:
+// public/data/manifest.json -> dist/data/manifest.json,
+// public/files/* -> dist/files/*).
+if (fs.existsSync(publicDir)) {
+  fs.cpSync(publicDir, distDir, { recursive: true, force: true });
+}
+
+// Also support legacy root-level data/ or files/ folders if present.
 for (const folder of ['data', 'files']) {
   const srcFolder = path.join(rootDir, folder);
   if (fs.existsSync(srcFolder)) {
