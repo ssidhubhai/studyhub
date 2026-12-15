@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NTA CBT Exam — Revision KPP 01: Unit &amp; Dimension and Error (92 PYQs)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+    }
+    /* Clean inline math styling */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.92em;
+    }
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 1px 3px 0;
+      text-align: center;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .sqrt .rad {
+      font-size: 1.15em;
+      line-height: 1;
+      padding-right: 1px;
+    }
+    .sqrt .rad-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 3px 0;
+      display: inline-flex;
+      align-items: center;
+    }
+    .match-table {
+      width: 100%;
+      max-width: 560px;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+    .match-table th, .match-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 11px;
+      text-align: left;
+    }
+    .match-table th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    /* NTA Palette status shapes */
+    .q-btn {
+      position: relative;
+      width: 40px;
+      height: 36px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      user-select: none;
+    }
+    .q-btn:hover { transform: translateY(-1px); }
+    .q-btn.current {
+      box-shadow: 0 0 0 2.5px #1d4ed8, 0 2px 6px rgba(29, 78, 216, 0.35);
+      z-index: 2;
+    }
+    .st-not-visited {
+      background: #e2e8f0;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    .st-not-answered {
+      background: #ef4444;
+      color: #ffffff;
+      border-radius: 6px 6px 14px 14px;
+    }
+    .st-answered {
+      background: #16a34a;
+      color: #ffffff;
+      border-radius: 14px 14px 6px 6px;
+    }
+    .st-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+    }
+    .st-ans-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+    }
+    .st-ans-marked::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: #22c55e;
+      border: 2px solid #ffffff;
+    }
+    .overtime-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+      line-height: 1;
+    }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+    }
+    .pulse-overtime {
+      animation: pulseBorder 1.5s infinite;
+    }
+    @keyframes slideInToast {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideInToast 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- NON-BLOCKING FLOATING TOAST CONTAINER (bottom-right, never covers question text) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== 1. START / CONFIG SCREEN ==================== -->
+  <section id="view-start" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-3xl bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+      <div class="bg-[#0f294a] text-white px-6 py-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-300">
+            <span>Lakshya JEE 2027</span>
+            <span>&bull;</span>
+            <span>NTA CBT Exam Mode</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Revision KPP 01: Unit &amp; Dimension + Error</h1>
+          <p class="text-slate-300 text-xs sm:text-sm mt-0.5">92 JEE Main PYQs (84 MCQs + 8 Numericals) &bull; Official Solutions Unlocked After Submit</p>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-xl px-3.5 py-2 text-right">
+          <div class="text-[11px] uppercase tracking-wide text-sky-200 font-semibold">Marking Scheme</div>
+          <div class="text-sm font-bold text-white">+4 Correct &nbsp;|&nbsp; &minus;1 Wrong</div>
+          <div class="text-[11px] text-slate-300">Applies to MCQs &amp; Numericals</div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Resume Banner if saved -->
+        <div id="resume-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold text-amber-900">Unfinished Exam Session Found</div>
+            <div id="resume-meta" class="text-xs text-amber-800 mt-0.5"></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-resume-saved" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">Resume Exam</button>
+            <button id="btn-discard-saved" class="px-3 py-2 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition">Discard</button>
+          </div>
+        </div>
+
+        <!-- Scope Selection -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">1. Select Question Set</label>
+            <button type="button" id="toggle-exclude-2026" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">
+              <span id="exclude-2026-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span id="exclude-2026-label">2026 PYQs Excluded (Saved for PYP)</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="scope-grid">
+            <button type="button" data-scope="all" class="scope-card text-left p-3.5 rounded-xl border-2 border-blue-600 bg-blue-50/60 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-sm text-slate-900">Full KPP 01</span>
+                <span id="badge-scope-all" class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">68 Qs</span>
+              </div>
+              <p id="desc-scope-all" class="text-xs text-slate-600 mt-1">36 Unit &amp; Dimension + 32 Error PYQs</p>
+            </button>
+            <button type="button" data-scope="ud" class="scope-card text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-sm text-slate-900">Unit &amp; Dimension</span>
+                <span id="badge-scope-ud" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">36 Qs</span>
+              </div>
+              <p id="desc-scope-ud" class="text-xs text-slate-600 mt-1">35 MCQs + 1 Numerical</p>
+            </button>
+            <button type="button" data-scope="err" class="scope-card text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-sm text-slate-900">Error Analysis</span>
+                <span id="badge-scope-err" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">32 Qs</span>
+              </div>
+              <p id="desc-scope-err" class="text-xs text-slate-600 mt-1">25 MCQs + 7 Numericals</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Per-Question Time Limit -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">2. Per-Question Time Limit (Non-Blocking Warning &amp; Overtime Flag)</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="limit-grid">
+            <button type="button" data-limit="120" class="limit-card p-3 rounded-xl border-2 border-blue-600 bg-blue-50/60 text-left transition">
+              <div class="text-sm font-extrabold text-slate-900">2:00 min</div>
+              <div class="text-[11px] text-blue-700 font-semibold">Physics / Chem</div>
+            </button>
+            <button type="button" data-limit="240" class="limit-card p-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition">
+              <div class="text-sm font-extrabold text-slate-900">4:00 min</div>
+              <div class="text-[11px] text-slate-600 font-semibold">Math Pace</div>
+            </button>
+            <button type="button" data-limit="90" class="limit-card p-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition">
+              <div class="text-sm font-extrabold text-slate-900">1:30 min</div>
+              <div class="text-[11px] text-slate-600 font-semibold">Speed Drill</div>
+            </button>
+            <div class="p-2.5 rounded-xl border-2 border-slate-200 bg-white flex flex-col justify-center">
+              <label for="custom-limit-sec" class="text-[11px] font-semibold text-slate-500">Custom (sec)</label>
+              <input id="custom-limit-sec" type="number" min="15" max="600" placeholder="e.g. 150" class="mt-0.5 w-full text-sm font-bold text-slate-900 outline-none border-b border-slate-300 focus:border-blue-600 py-0.5" />
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">
+            At <b>75%</b> of limit you get a subtle amber heads-up toast; at <b>100%</b> a non-blocking red toast alerts you and flags the question as <b>Overtime</b> without blocking visibility or skipping.
+          </p>
+        </div>
+
+        <!-- Total Time + Options Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-slate-700">Total Exam Duration (min)</div>
+              <div class="text-[11px] text-slate-500">Auto-set to Qs &times; per-Q limit</div>
+            </div>
+            <input id="total-duration-min" type="number" min="5" max="480" value="184" class="w-20 text-center font-extrabold text-sm bg-white border border-slate-300 rounded-lg py-1.5 px-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-slate-700">Subtle Audio Chime</div>
+              <div class="text-[11px] text-slate-500">Soft beep on 75% &amp; 100% alert</div>
+            </div>
+            <button type="button" id="toggle-sound-start" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">Sound: ON</button>
+          </div>
+        </div>
+
+        <button id="btn-start-exam" class="w-full py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-base shadow-md transition flex items-center justify-center gap-2">
+          <span>Start NTA CBT Exam</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. NTA CBT EXAM SCREEN ==================== -->
+  <section id="view-exam" class="hidden flex-1 flex flex-col h-screen max-h-screen overflow-hidden">
+    <!-- Top NTA Bar -->
+    <header class="bg-[#0f294a] text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shrink-0 shadow">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[11px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wide shrink-0">NTA CBT</span>
+        <h2 id="exam-header-title" class="text-sm sm:text-base font-bold truncate">Revision KPP 01 — Physics</h2>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Per-Question Timer Pill -->
+        <div id="q-timer-pill" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-xs sm:text-sm font-mono font-bold transition">
+          <span class="text-[10px] uppercase font-sans font-semibold text-slate-300 hidden sm:inline">Q Time</span>
+          <span id="q-timer-display">00:00</span>
+          <span class="text-slate-400 text-xs">/</span>
+          <span id="q-limit-display" class="text-slate-300 text-xs">02:00</span>
+        </div>
+
+        <!-- Overall Countdown -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-xs sm:text-sm font-mono font-bold">
+          <span class="text-[10px] uppercase font-sans font-semibold text-sky-200 hidden md:inline">Left</span>
+          <span id="total-timer-display">03:04:00</span>
+        </div>
+
+        <button id="btn-pause" title="Pause / Resume Timer" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition">Pause</button>
+        <button id="btn-sound-exam" title="Toggle Warning Chime" class="px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition hidden sm:inline-flex">🔔</button>
+        <button id="btn-palette-mobile" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold">Palette</button>
+        <button id="btn-submit-top" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition">Submit</button>
+      </div>
+    </header>
+
+    <!-- Section Tabs Bar -->
+    <div class="bg-white border-b border-slate-200 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2 shrink-0">
+      <div id="section-tabs" class="flex items-center gap-2 overflow-x-auto"></div>
+      <div class="flex items-center gap-3 text-xs font-semibold text-slate-600 shrink-0">
+        <span class="hidden sm:inline">Marking: <b class="text-emerald-700">+4</b> / <b class="text-red-600">&minus;1</b></span>
+        <span id="overtime-counter-badge" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">Overtime: 0</span>
+      </div>
+    </div>
+
+    <!-- Main Split Body -->
+    <div class="flex-1 flex min-h-0 overflow-hidden relative">
+      <!-- Left: Question Panel -->
+      <main class="flex-1 flex flex-col min-w-0 bg-white overflow-hidden">
+        <!-- Question Subheader -->
+        <div class="px-4 sm:px-6 py-2.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="q-number-label" class="text-sm sm:text-base font-extrabold text-slate-900">Question 1</span>
+            <span id="q-section-pill" class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Unit and Dimension</span>
+            <span id="q-type-pill" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Single Choice MCQ</span>
+            <span id="q-overtime-flag" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded bg-red-100 text-red-700 border border-red-300">FLAGGED: OVERTIME</span>
+          </div>
+          <span id="q-pyq-tag" class="text-xs font-semibold text-slate-500"></span>
+        </div>
+
+        <!-- Scrollable Question Content -->
+        <div id="q-scroll-area" class="flex-1 overflow-y-auto px-4 sm:px-7 py-5">
+          <div id="q-text" class="text-base sm:text-[17px] leading-relaxed text-slate-900 font-medium"></div>
+
+          <!-- MCQ Options Container -->
+          <div id="mcq-options" class="mt-5 space-y-2.5 max-w-2xl"></div>
+
+          <!-- Numerical Input + NTA Keypad Container -->
+          <div id="num-container" class="hidden mt-5 max-w-sm">
+            <label for="num-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Enter Numerical Answer (+4 / &minus;1)</label>
+            <input id="num-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Type integer / decimal..." class="w-full px-4 py-3 text-lg font-mono font-bold border-2 border-slate-300 rounded-xl focus:outline-none focus:border-blue-600 bg-slate-50" />
+            <div id="nta-keypad" class="grid grid-cols-3 gap-2 mt-3 bg-slate-100 p-3 rounded-xl border border-slate-200">
+              <button type="button" data-key="7" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">7</button>
+              <button type="button" data-key="8" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">8</button>
+              <button type="button" data-key="9" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">9</button>
+              <button type="button" data-key="4" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">4</button>
+              <button type="button" data-key="5" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">5</button>
+              <button type="button" data-key="6" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">6</button>
+              <button type="button" data-key="1" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">1</button>
+              <button type="button" data-key="2" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">2</button>
+              <button type="button" data-key="3" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">3</button>
+              <button type="button" data-key="-" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">&minus;</button>
+              <button type="button" data-key="0" class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">0</button>
+              <button type="button" data-key="." class="kp-btn py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-300 font-bold text-slate-800 shadow-sm">.</button>
+              <button type="button" data-key="BACK" class="kp-btn col-span-2 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 font-bold text-amber-900 text-xs">Backspace</button>
+              <button type="button" data-key="CLEAR" class="kp-btn py-2 rounded-lg bg-red-100 hover:bg-red-200 border border-red-300 font-bold text-red-800 text-xs">Clear</button>
+            </div>
+          </div>
+
+          <div class="mt-6 text-[11px] text-slate-400 hidden sm:block">
+            Shortcuts: <b>1–4</b> select option &bull; <b>&larr; / &rarr;</b> Prev/Next &bull; <b>Enter</b> Save &amp; Next
+          </div>
+        </div>
+
+        <!-- Bottom NTA Action Bar -->
+        <footer class="px-3 sm:px-6 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-save-next" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">Save &amp; Next</button>
+            <button id="btn-save-mark" class="px-3.5 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">Save &amp; Mark for Review</button>
+            <button id="btn-mark-next" class="px-3 py-2 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs sm:text-sm font-bold transition">Mark for Review &amp; Next</button>
+            <button id="btn-clear" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition">Clear</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-prev" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition">&larr; Prev</button>
+            <button id="btn-next" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold transition">Next &rarr;</button>
+          </div>
+        </footer>
+      </main>
+
+      <!-- Right: NTA Question Palette Sidebar -->
+      <aside id="palette-sidebar" class="hidden lg:flex flex-col w-72 xl:w-80 bg-slate-50 border-l border-slate-200 shrink-0 overflow-hidden z-30">
+        <div class="p-3.5 border-b border-slate-200 bg-white">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Question Palette</span>
+            <button id="btn-close-palette" class="lg:hidden text-xs font-bold text-slate-500 hover:text-slate-800 px-2 py-0.5 rounded bg-slate-100">Close &times;</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] font-semibold text-slate-700">
+            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-green-600 text-white text-[10px] flex items-center justify-center font-bold" id="cnt-answered">0</span> Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-red-500 text-white text-[10px] flex items-center justify-center font-bold" id="cnt-not-answered">0</span> Not Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-slate-300 text-slate-800 text-[10px] flex items-center justify-center font-bold" id="cnt-not-visited">0</span> Not Visited</div>
+            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-violet-600 text-white text-[10px] flex items-center justify-center font-bold" id="cnt-marked">0</span> Marked</div>
+            <div class="flex items-center gap-1.5 col-span-2"><span class="w-4 h-4 rounded-full bg-red-600 text-white text-[9px] flex items-center justify-center font-bold">!</span> Red badge = Overtime (&gt; limit)</div>
+          </div>
+        </div>
+        <div id="palette-grid" class="flex-1 overflow-y-auto p-3.5 flex flex-wrap content-start gap-2"></div>
+        <div class="p-3.5 border-t border-slate-200 bg-white">
+          <button id="btn-submit-palette" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">Submit Exam</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== 3. RESULTS & ANALYTICS SCREEN ==================== -->
+  <section id="view-results" class="hidden flex-1 py-6 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <!-- Top Score Card -->
+      <div class="bg-[#0f294a] text-white rounded-2xl p-6 shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-300">Exam Completed &bull; Performance Report</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Score: <span id="res-score">0 / 0</span></h1>
+          <p id="res-subtitle" class="text-slate-300 text-sm mt-1"></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-redo-weak" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm transition">Redo Wrong &amp; Overtime Qs</button>
+          <button id="btn-new-exam" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/20 transition">New Test Setup</button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3" id="res-kpis"></div>
+
+      <!-- Analytics Row: Section Breakdown + Speed/Accuracy Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-3">Section-Wise Breakdown</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 pr-2">Section</th>
+                  <th class="py-2 px-2 text-center">Score</th>
+                  <th class="py-2 px-2 text-center">Acc%</th>
+                  <th class="py-2 px-2 text-center">Avg Time</th>
+                  <th class="py-2 pl-2 text-center">Overtime</th>
+                </tr>
+              </thead>
+              <tbody id="res-section-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-3">Speed vs. Accuracy Breakdown</h3>
+          <div class="relative h-64">
+            <canvas id="res-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Question-by-Question Review -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-base font-extrabold text-slate-900">Detailed Solution &amp; Time Review</h3>
+          <div id="review-filters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="review-list" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODALS (In-Page, No alert/confirm) ==================== -->
+  <!-- Submit Confirmation Modal -->
+  <div id="modal-submit" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Submit Exam?</h3>
+      <p class="text-xs text-slate-500 mt-1">Once submitted, your answers will be evaluated (+4 / &minus;1) and all official solutions will unlock.</p>
+      <div id="modal-submit-stats" class="grid grid-cols-2 gap-2.5 my-4 text-xs"></div>
+      <div class="flex justify-end gap-2.5 mt-5">
+        <button id="btn-cancel-submit" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm">Keep Solving</button>
+        <button id="btn-confirm-submit" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay Modal -->
+  <div id="modal-pause" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <div class="text-3xl mb-2">⏸️</div>
+      <h3 class="text-lg font-extrabold text-slate-900">Exam Paused</h3>
+      <p class="text-xs text-slate-500 mt-1">Both overall and per-question timers are paused. Question view is hidden to keep timing fair.</p>
+      <button id="btn-resume-pause" class="mt-5 w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-sm">Resume Exam</button>
+    </div>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [{"id": "UD-1", "section": "Unit and Dimension", "num": 1, "type": "mcq", "tag": "JM 08 April, 2026 (II)", "q": "A new unit (&alpha;) of length is chosen such that it is equal to the speed of light in vacuum. What is the distance between Venus and Earth in terms of &alpha; units if light takes 6 min. 40 s to cover this distance?", "options": ["200&alpha;", "400&alpha;", "300&alpha;", "500&alpha;"], "ans": "2", "sol": "1&alpha; = c &times; (1 s). Total time t = 6 min 40 s = 360 s + 40 s = 400 s.<br>Distance = c &times; t = c &times; 400 s = 400 &times; (c &times; 1 s) = <b>400&alpha;</b>."}, {"id": "UD-2", "section": "Unit and Dimension", "num": 2, "type": "mcq", "tag": "JM 02 April, 2025 (II)", "q": "Match List-I with List-II.<table class=\"match-table\"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Heat capacity of body</td><td>(I) J kg<sup>&minus;1</sup></td></tr><tr><td>(B) Specific heat capacity of body</td><td>(II) J K<sup>&minus;1</sup></td></tr><tr><td>(C) Latent heat</td><td>(III) J kg<sup>&minus;1</sup> K<sup>&minus;1</sup></td></tr><tr><td>(D) Thermal conductivity</td><td>(IV) J m<sup>&minus;1</sup> K<sup>&minus;1</sup> s<sup>&minus;1</sup></td></tr></tbody></table>Choose the <b>correct</b> answer from the options given below:", "options": ["(A)-(III), (B)-(I), (C)-(II), (D)-(IV)", "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)", "(A)-(III), (B)-(IV), (C)-(I), (D)-(II)", "(A)-(II), (B)-(III), (C)-(I), (D)-(IV)"], "ans": "4", "sol": "Heat capacity C' = &Delta;Q/&Delta;T = J K<sup>&minus;1</sup> &rarr; (II)<br>Specific heat capacity S = &Delta;Q/(m&Delta;T) = J kg<sup>&minus;1</sup> K<sup>&minus;1</sup> &rarr; (III)<br>Latent heat L = &Delta;Q/m = J kg<sup>&minus;1</sup> &rarr; (I)<br>Thermal conductivity K = (&Delta;Q&middot;L)/(A&Delta;T&middot;t) = J m<sup>&minus;1</sup> K<sup>&minus;1</sup> s<sup>&minus;1</sup> &rarr; (IV)."}, {"id": "UD-3", "section": "Unit and Dimension", "num": 3, "type": "mcq", "tag": "JM 25 Jan, 2023 (I)", "q": "Match List-I with List-II.<table class=\"match-table\"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Surface tension</td><td>(I) kg m<sup>&minus;1</sup> s<sup>&minus;1</sup></td></tr><tr><td>(B) Pressure</td><td>(II) kg m s<sup>&minus;1</sup></td></tr><tr><td>(C) Viscosity</td><td>(III) kg m<sup>&minus;1</sup> s<sup>&minus;2</sup></td></tr><tr><td>(D) Impulse</td><td>(IV) kg s<sup>&minus;2</sup></td></tr></tbody></table>Choose the <b>correct</b> answer from the options given below:", "options": ["A-IV, B-III, C-II, D-I", "A-IV, B-III, C-I, D-II", "A-III, B-IV, C-I, D-II", "A-II, B-I, C-III, D-IV"], "ans": "2", "sol": "(A) Surface Tension = F/l = [MLT<sup>&minus;2</sup>]/[L] = [MT<sup>&minus;2</sup>] = kg s<sup>&minus;2</sup> &rarr; (IV)<br>(B) Pressure = F/A = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>] = kg m<sup>&minus;1</sup> s<sup>&minus;2</sup> &rarr; (III)<br>(C) Viscosity &eta; = F / (A dv/dz) = [ML<sup>&minus;1</sup>T<sup>&minus;1</sup>] = kg m<sup>&minus;1</sup> s<sup>&minus;1</sup> &rarr; (I)<br>(D) Impulse = &int;F dt = [MLT<sup>&minus;1</sup>] = kg m s<sup>&minus;1</sup> &rarr; (II)."}, {"id": "UD-4", "section": "Unit and Dimension", "num": 4, "type": "mcq", "tag": "JM 29 July, 2022 (II)", "q": "Match List-I with List-II.<table class=\"match-table\"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Torque</td><td>(I) N m s<sup>&minus;1</sup></td></tr><tr><td>(B) Stress</td><td>(II) J kg<sup>&minus;1</sup></td></tr><tr><td>(C) Latent Heat</td><td>(III) N m</td></tr><tr><td>(D) Power</td><td>(IV) N m<sup>&minus;2</sup></td></tr></tbody></table>Choose the <b>correct</b> answer from the options given below:", "options": ["A-III, B-II, C-I, D-IV", "A-III, B-IV, C-II, D-I", "A-IV, B-I, C-III, D-II", "A-II, B-III, C-I, D-IV"], "ans": "2", "sol": "Torque = F &times; r<sub>&perp;</sub> &rarr; N m (III)<br>Stress = Force / Area &rarr; N m<sup>&minus;2</sup> (IV)<br>Latent Heat = Energy / Mass &rarr; J kg<sup>&minus;1</sup> (II)<br>Power = Work / Time &rarr; N m s<sup>&minus;1</sup> (I)."}, {"id": "UD-5", "section": "Unit and Dimension", "num": 5, "type": "mcq", "tag": "JM 10 Jan, 2019 (I)", "q": "The density of a material in SI unit is 128 kg m<sup>&minus;3</sup>. In certain units in which the unit of length is 25 cm and the unit of mass is 50 g, the numerical value of density of the material is:", "options": ["40", "16", "640", "410"], "ans": "1", "sol": "Using n<sub>1</sub>u<sub>1</sub> = n<sub>2</sub>u<sub>2</sub>:<br>128 &times; <span class=\"frac\"><span class=\"num\">1000 g</span><span class=\"den\">(100 cm)<sup>3</sup></span></span> = n<sub>2</sub> &times; <span class=\"frac\"><span class=\"num\">50 g</span><span class=\"den\">(25 cm)<sup>3</sup></span></span><br>&rArr; n<sub>2</sub> = 128 &times; <span class=\"frac\"><span class=\"num\">1000</span><span class=\"den\">50</span></span> &times; (<span class=\"frac\"><span class=\"num\">25</span><span class=\"den\">100</span></span>)<sup>3</sup> = 128 &times; 20 &times; <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">64</span></span> = <b>40</b>."}, {"id": "UD-6", "section": "Unit and Dimension", "num": 6, "type": "mcq", "tag": "JEE Mains: 06 April, 2026 (II)", "q": "Match List-I with List-II.<table class=\"match-table\"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Boltzmann constant</td><td>I. [M<sup>&minus;1</sup> L<sup>3</sup> T<sup>&minus;2</sup>]</td></tr><tr><td>B. Stefan's constant</td><td>II. [ML<sup>2</sup> T<sup>&minus;1</sup>]</td></tr><tr><td>C. Planck's constant</td><td>III. [ML<sup>2</sup> T<sup>&minus;2</sup> K<sup>&minus;1</sup>]</td></tr><tr><td>D. Gravitational constant</td><td>IV. [ML<sup>0</sup> T<sup>&minus;3</sup> K<sup>&minus;4</sup>]</td></tr></tbody></table>Choose the correct answer from the options given below:", "options": ["A-I, B-II, C-III, D-IV", "A-IV, B-III, C-II, D-I", "A-III, B-IV, C-II, D-I", "A-II, B-I, C-IV, D-III"], "ans": "3", "sol": "Boltzmann constant k<sub>B</sub> = Energy/Temperature = [ML<sup>2</sup>T<sup>&minus;2</sup>K<sup>&minus;1</sup>] &rarr; III<br>Stefan's constant &sigma; = Power/(Area &middot; K<sup>4</sup>) = [ML<sup>0</sup>T<sup>&minus;3</sup>K<sup>&minus;4</sup>] &rarr; IV<br>Planck's constant h = E/&nu; = [ML<sup>2</sup>T<sup>&minus;1</sup>] &rarr; II<br>Gravitational constant G = Fr<sup>2</sup>/m<sup>2</sup> = [M<sup>&minus;1</sup>L<sup>3</sup>T<sup>&minus;2</sup>] &rarr; I."}, {"id": "UD-7", "section": "Unit and Dimension", "num": 7, "type": "mcq", "tag": "JEE Mains: 06 April, 2026 (I)", "q": "The potential energy of a particle changes with distance x from a fixed origin as V = <span class=\"frac\"><span class=\"num\">A<span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\">x</span></span></span><span class=\"den\">x + B</span></span>, where A and B are constant with appropriate dimensions. The dimensions of AB are ____.", "options": ["[M<sup>1</sup> L<sup>5/2</sup> T<sup>&minus;2</sup>]", "[M<sup>3/2</sup> L<sup>5/2</sup> T<sup>&minus;2</sup>]", "[M<sup>1</sup> L<sup>2</sup> T<sup>&minus;2</sup>]", "[M<sup>1</sup> L<sup>7/2</sup> T<sup>&minus;2</sup>]"], "ans": "4", "sol": "[B] = [x] = [L]. Since [V] = [ML<sup>2</sup>T<sup>&minus;2</sup>]:<br>[A] = <span class=\"frac\"><span class=\"num\">[V][x + B]</span><span class=\"den\">[<span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\">x</span></span>]</span></span> = <span class=\"frac\"><span class=\"num\">[ML<sup>2</sup>T<sup>&minus;2</sup>][L]</span><span class=\"den\">[L<sup>1/2</sup>]</span></span> = [M<sup>1</sup>L<sup>5/2</sup>T<sup>&minus;2</sup>].<br>Therefore, [AB] = [M<sup>1</sup>L<sup>5/2</sup>T<sup>&minus;2</sup>][L] = <b>[M<sup>1</sup>L<sup>7/2</sup>T<sup>&minus;2</sup>]</b>."}, {"id": "UD-8", "section": "Unit and Dimension", "num": 8, "type": "mcq", "tag": "JEE Mains: 05 April, 2026 (II)", "q": "Match List-I with List-II.<table class=\"match-table\"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Meter (L)</td><td>I. <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">hc</span><span class=\"den\">G</span></span></span></span></td></tr><tr><td>B. Second (S)</td><td>II. <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">Gh</span><span class=\"den\">c<sup>5</sup></span></span></span></span></td></tr><tr><td>C. Kilogram (M)</td><td>III. <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">K<sup>2</sup>L<sup>2</sup>c<sup>3</sup></span><span class=\"den\">Gh</span></span></span></span></td></tr><tr><td>D. Kelvin (K)</td><td>IV. <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">Gh</span><span class=\"den\">c<sup>3</sup></span></span></span></span></td></tr></tbody></table>where h (Planck's constant), G (gravitational constant) and c (speed of light in vacuum) as fundamental units. Choose the correct answer from the options given below:", "options": ["A-II, B-IV, C-I, D-III", "A-IV, B-II, C-I, D-III", "A-IV, B-I, C-II, D-III", "A-III, B-I, C-II, D-IV"], "ans": "2", "sol": "Using [c] = [LT<sup>&minus;1</sup>], [h] = [ML<sup>2</sup>T<sup>&minus;1</sup>], [G] = [M<sup>&minus;1</sup>L<sup>3</sup>T<sup>&minus;2</sup>]:<br>A. Meter (Planck length) &rarr; <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">Gh</span><span class=\"den\">c<sup>3</sup></span></span></span></span> (IV)<br>B. Second (Planck time) &rarr; <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">Gh</span><span class=\"den\">c<sup>5</sup></span></span></span></span> (II)<br>C. Kilogram (Planck mass) &rarr; <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">hc</span><span class=\"den\">G</span></span></span></span> (I)<br>D. Kelvin &rarr; (III)."}, {"id": "UD-9", "section": "Unit and Dimension", "num": 9, "type": "mcq", "tag": "JEE Mains: 21 Jan, 2026 (I)", "q": "Consider a modified Bernoulli equation:<br>(P + <span class=\"frac\"><span class=\"num\">A</span><span class=\"den\">Bt<sup>2</sup></span></span>) + &rho;g(h + Bt) + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>&rho;V<sup>2</sup> = constant<br>If t has the dimension of time then the dimensions of A and B are ____ respectively.", "options": ["[ML<sup>0</sup> T<sup>&minus;1</sup>] and [M<sup>0</sup>LT]", "[ML<sup>0</sup> T<sup>&minus;2</sup>] and [M<sup>0</sup>LT<sup>&minus;1</sup>]", "[ML<sup>0</sup> T<sup>&minus;2</sup>] and [M<sup>0</sup>LT<sup>&minus;2</sup>]", "[ML<sup>0</sup> T<sup>&minus;1</sup>] and [M<sup>0</sup>LT<sup>&minus;1</sup>]"], "ans": "4", "sol": "From (h + Bt), [Bt] = [L] &rArr; [B] = [LT<sup>&minus;1</sup>] = [M<sup>0</sup>LT<sup>&minus;1</sup>].<br>From (P + A/Bt<sup>2</sup>), [A / Bt<sup>2</sup>] = [P] = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>].<br>&rArr; [A] = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>][LT<sup>&minus;1</sup>][T<sup>2</sup>] = <b>[ML<sup>0</sup>T<sup>&minus;1</sup>]</b>."}, {"id": "UD-10", "section": "Unit and Dimension", "num": 10, "type": "mcq", "tag": "JM 02 April, 2025 (I)", "q": "The equation for real gas is given by (P + <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">V<sup>2</sup></span></span>)(V &minus; b) = RT, where P, V, T and R are the pressure, volume, temperature and gas constant, respectively. The dimension of ab<sup>&minus;2</sup> is equivalent to that of:", "options": ["Planck's constant", "Compressibility", "Strain", "Energy density"], "ans": "4", "sol": "[a] = [PV<sup>2</sup>] = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>][L<sup>6</sup>] = [ML<sup>5</sup>T<sup>&minus;2</sup>], and [b] = [V] = [L<sup>3</sup>].<br>[ab<sup>&minus;2</sup>] = [ML<sup>5</sup>T<sup>&minus;2</sup>][L<sup>&minus;6</sup>] = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>] = Dimension of Pressure / <b>Energy density</b>."}, {"id": "UD-11", "section": "Unit and Dimension", "num": 11, "type": "mcq", "tag": "JM 2 April, 2025 (I)", "q": "Match List-I with List-II.<table class=\"match-table\"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Coefficient of viscosity</td><td>(I) [ML<sup>0</sup>T<sup>&minus;3</sup>]</td></tr><tr><td>(B) Intensity of wave</td><td>(II) [ML<sup>&minus;2</sup>T<sup>&minus;2</sup>]</td></tr><tr><td>(C) Pressure gradient</td><td>(III) [M<sup>&minus;1</sup>LT<sup>2</sup>]</td></tr><tr><td>(D) Compressibility</td><td>(IV) [ML<sup>&minus;1</sup>T<sup>&minus;1</sup>]</td></tr></tbody></table>Choose the <b>correct</b> answer from the options given below:", "options": ["A-I, B-IV, C-III, D-II", "A-IV, B-I, C-II, D-III", "A-IV, B-II, C-I, D-III", "A-II, B-III, C-IV, D-I"], "ans": "2", "sol": "(A) Viscosity &eta; = [ML<sup>&minus;1</sup>T<sup>&minus;1</sup>] &rarr; (IV)<br>(B) Intensity I = Power/Area = [MT<sup>&minus;3</sup>] = [ML<sup>0</sup>T<sup>&minus;3</sup>] &rarr; (I)<br>(C) Pressure gradient = P/L = [ML<sup>&minus;2</sup>T<sup>&minus;2</sup>] &rarr; (II)<br>(D) Compressibility K = 1/Bulk modulus = [M<sup>&minus;1</sup>LT<sup>2</sup>] &rarr; (III)."}, {"id": "UD-12", "section": "Unit and Dimension", "num": 12, "type": "num", "tag": "JM 28 Jan, 2025 (I)", "q": "In a measurement, it is asked to find modulus of elasticity per unit torque applied on the system. The measured quantity has dimension of [M<sup>a</sup> L<sup>b</sup> T<sup>c</sup>]. If b = 3 (magnitude), the value of c is ______ .", "options": [], "ans": "0", "sol": "[Modulus of elasticity] = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>], [Torque] = [ML<sup>2</sup>T<sup>&minus;2</sup>].<br>Ratio = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>] / [ML<sup>2</sup>T<sup>&minus;2</sup>] = [M<sup>0</sup>L<sup>&minus;3</sup>T<sup>0</sup>].<br>Hence <b>c = 0</b>."}, {"id": "UD-13", "section": "Unit and Dimension", "num": 13, "type": "mcq", "tag": "JM 23 Jan, 2025 (I)", "q": "The position of a particle moving on x-axis is given by x(t) = A sin t + B cos<sup>2</sup> t + Ct<sup>2</sup> + D, where t is time. The dimension of <span class=\"frac\"><span class=\"num\">ABC</span><span class=\"den\">D</span></span> is:", "options": ["L", "L<sup>3</sup>T<sup>&minus;2</sup>", "L<sup>2</sup>T<sup>&minus;2</sup>", "L<sup>2</sup>"], "ans": "3", "sol": "By principle of homogeneity: [A] = [L], [B] = [L], [C] = [L/T<sup>2</sup>] = [LT<sup>&minus;2</sup>], [D] = [L].<br>[<span class=\"frac\"><span class=\"num\">ABC</span><span class=\"den\">D</span></span>] = <span class=\"frac\"><span class=\"num\">[L][L][LT<sup>&minus;2</sup>]</span><span class=\"den\">[L]</span></span> = <b>[L<sup>2</sup>T<sup>&minus;2</sup>]</b>."}, {"id": "UD-14", "section": "Unit and Dimension", "num": 14, "type": "mcq", "tag": "JM 5 April, 2024 (I)", "q": "If G be the gravitational constant and u be the energy density then which of the following quantity have the dimension as that of <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\">uG</span></span>:", "options": ["Pressure gradient per unit mass", "Force per unit mass", "Gravitational potential", "Energy per unit mass"], "ans": "2", "sol": "[uG] = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>][M<sup>&minus;1</sup>L<sup>3</sup>T<sup>&minus;2</sup>] = [M<sup>0</sup>L<sup>2</sup>T<sup>&minus;4</sup>].<br>[<span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\">uG</span></span>] = [LT<sup>&minus;2</sup>] = acceleration = <b>Force per unit mass</b>."}, {"id": "UD-15", "section": "Unit and Dimension", "num": 15, "type": "mcq", "tag": "JM 5 April, 2024 (II)", "q": "What is the dimensional formula of ab<sup>&minus;1</sup> in the equation (P + <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">V<sup>2</sup></span></span>)(V &minus; b) = RT, where letters have their usual meaning?", "options": ["[M<sup>0</sup>L<sup>3</sup>T<sup>&minus;2</sup>]", "[ML<sup>2</sup>T<sup>&minus;2</sup>]", "[M<sup>&minus;1</sup>L<sup>5</sup>T<sup>3</sup>]", "[M<sup>6</sup>L<sup>7</sup>T<sup>4</sup>]"], "ans": "2", "sol": "[b] = [V] and [a] = [PV<sup>2</sup>].<br>[ab<sup>&minus;1</sup>] = [a/b] = [PV<sup>2</sup>/V] = [PV] = [Work] = <b>[ML<sup>2</sup>T<sup>&minus;2</sup>]</b>."}, {"id": "UD-16", "section": "Unit and Dimension", "num": 16, "type": "mcq", "tag": "JM 4 April, 2024 (I)", "q": "The equation of stationary wave is: y = 2a sin(<span class=\"frac\"><span class=\"num\">2&pi;nt</span><span class=\"den\">&lambda;</span></span>) cos(<span class=\"frac\"><span class=\"num\">2&pi;x</span><span class=\"den\">&lambda;</span></span>).<br>Which of the following is <b>NOT</b> correct?", "options": ["The dimensions of nt is [L]", "The dimensions of n is [LT<sup>&minus;1</sup>]", "The dimensions of n/&lambda; is [T]", "The dimensions of x is [L]"], "ans": "3", "sol": "Comparing with standard wave: 2&pi;nt/&lambda; is dimensionless &rArr; [nt] = [&lambda;] = [L], [n] = [LT<sup>&minus;1</sup>], and [n/&lambda;] = [T<sup>&minus;1</sup>] (frequency), NOT [T]. Hence option (3) is NOT correct."}, {"id": "UD-17", "section": "Unit and Dimension", "num": 17, "type": "mcq", "tag": "JM 4 April, 2024 (II)", "q": "Applying the principle of homogeneity of dimensions, determine which one is correct. Where T is time period, G is gravitational constant, M is mass, r is radius of orbit.", "options": ["T<sup>2</sup> = <span class=\"frac\"><span class=\"num\">4&pi;<sup>2</sup>r</span><span class=\"den\">GM<sup>2</sup></span></span>", "T<sup>2</sup> = 4&pi;<sup>2</sup>r<sup>3</sup>", "T<sup>2</sup> = <span class=\"frac\"><span class=\"num\">4&pi;<sup>2</sup>r<sup>3</sup></span><span class=\"den\">GM</span></span>", "T<sup>2</sup> = <span class=\"frac\"><span class=\"num\">4&pi;<sup>2</sup>r<sup>2</sup></span><span class=\"den\">GM</span></span>"], "ans": "3", "sol": "Checking option (3): [<span class=\"frac\"><span class=\"num\">r<sup>3</sup></span><span class=\"den\">GM</span></span>] = <span class=\"frac\"><span class=\"num\">[L<sup>3</sup>]</span><span class=\"den\">[M<sup>&minus;1</sup>L<sup>3</sup>T<sup>&minus;2</sup>][M]</span></span> = [T<sup>2</sup>] = [LHS]. (Kepler's Third Law)."}, {"id": "UD-18", "section": "Unit and Dimension", "num": 18, "type": "mcq", "tag": "JM 31 Jan, 2024 (I)", "q": "A force is represented by F = ax<sup>2</sup> + bt<sup>1/2</sup> where x = distance and t = time. The dimensions of b<sup>2</sup>/a are:", "options": ["[ML<sup>2</sup>T<sup>&minus;3</sup>]", "[ML<sup>3</sup>T<sup>&minus;3</sup>]", "[ML<sup>&minus;1</sup>T<sup>&minus;1</sup>]", "[MLT<sup>&minus;2</sup>]"], "ans": "2", "sol": "[a] = [F/x<sup>2</sup>] = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>]; [b] = [F/t<sup>1/2</sup>] = [MLT<sup>&minus;5/2</sup>].<br>[b<sup>2</sup>/a] = [M<sup>2</sup>L<sup>2</sup>T<sup>&minus;5</sup>] / [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>] = <b>[ML<sup>3</sup>T<sup>&minus;3</sup>]</b>."}, {"id": "UD-19", "section": "Unit and Dimension", "num": 19, "type": "mcq", "tag": "JM 31 Jan, 2024 (II)", "q": "Consider two physical quantities A and B related to each other as E = <span class=\"frac\"><span class=\"num\">B &minus; x<sup>2</sup></span><span class=\"den\">At</span></span> where E, x and t have dimensions of energy, length and time respectively. The dimension of AB is:", "options": ["L<sup>&minus;2</sup>M<sup>1</sup>T<sup>0</sup>", "L<sup>2</sup>M<sup>&minus;1</sup>T<sup>1</sup>", "L<sup>&minus;2</sup>M<sup>&minus;1</sup>T<sup>1</sup>", "L<sup>0</sup>M<sup>&minus;1</sup>T<sup>1</sup>"], "ans": "2", "sol": "By homogeneity, [B] = [x<sup>2</sup>] = [L<sup>2</sup>].<br>[A] = [x<sup>2</sup>/(Et)] = [L<sup>2</sup>] / ([ML<sup>2</sup>T<sup>&minus;2</sup>][T]) = [M<sup>&minus;1</sup>T].<br>[AB] = <b>[L<sup>2</sup>M<sup>&minus;1</sup>T<sup>1</sup>]</b>."}, {"id": "UD-20", "section": "Unit and Dimension", "num": 20, "type": "mcq", "tag": "JM 30 Jan, 2024 (I)", "q": "Match List-I with List-II:<table class=\"match-table\"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Coefficient of viscosity</td><td>(I) [ML<sup>2</sup>T<sup>&minus;2</sup>]</td></tr><tr><td>(B) Surface tension</td><td>(II) [ML<sup>2</sup>T<sup>&minus;1</sup>]</td></tr><tr><td>(C) Angular momentum</td><td>(III) [ML<sup>&minus;1</sup>T<sup>&minus;1</sup>]</td></tr><tr><td>(D) Rotational kinetic energy</td><td>(IV) [ML<sup>0</sup>T<sup>&minus;2</sup>]</td></tr></tbody></table>Choose the correct answer from the options given below:", "options": ["(A)-(II), (B)-(I), (C)-(IV), (D)-(III)", "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)", "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)", "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)"], "ans": "3", "sol": "(A) Viscosity = [ML<sup>&minus;1</sup>T<sup>&minus;1</sup>] &rarr; (III)<br>(B) Surface tension = [ML<sup>0</sup>T<sup>&minus;2</sup>] &rarr; (IV)<br>(C) Angular momentum L = mvr = [ML<sup>2</sup>T<sup>&minus;1</sup>] &rarr; (II)<br>(D) Rotational K.E. = [ML<sup>2</sup>T<sup>&minus;2</sup>] &rarr; (I)."}, {"id": "UD-21", "section": "Unit and Dimension", "num": 21, "type": "mcq", "tag": "JM 15 April, 2023 (I)", "q": "The speed of a wave produced in water is given by v = &lambda;<sup>a</sup> g<sup>b</sup> &rho;<sup>c</sup>. Where, &lambda;, g and &rho; are wavelength of wave, acceleration due to gravity and density of water respectively. The values of a, b and c respectively, are:", "options": ["<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>, <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>, 0", "1, 1, 0", "1, &minus;1, 0", "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>, 0, <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>"], "ans": "1", "sol": "[M<sup>0</sup>L<sup>1</sup>T<sup>&minus;1</sup>] = [L]<sup>a</sup>[LT<sup>&minus;2</sup>]<sup>b</sup>[ML<sup>&minus;3</sup>]<sup>c</sup> = [M<sup>c</sup> L<sup>a+b&minus;3c</sup> T<sup>&minus;2b</sup>].<br>Comparing powers: c = 0, &minus;2b = &minus;1 &rArr; b = 1/2, a + b &minus; 3c = 1 &rArr; a = 1/2."}, {"id": "UD-22", "section": "Unit and Dimension", "num": 22, "type": "mcq", "tag": "JM 1 Feb, 2023 (I)", "q": "(P + <span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">V<sup>2</sup></span></span>)(V &minus; b) = RT represents the equation of state of some gases. Where P is the pressure, V is the volume, T is the temperature and a, b, R are the constants. The physical quantity, which has dimensional formula as that of <span class=\"frac\"><span class=\"num\">b<sup>2</sup></span><span class=\"den\">a</span></span> will be:", "options": ["Bulk modulus", "Modulus of rigidity", "Energy density", "Compressibility"], "ans": "4", "sol": "[b] = [V] and [P] = [a/V<sup>2</sup>] = [a/b<sup>2</sup>].<br>Therefore [b<sup>2</sup>/a] = [1/P] = [1/Bulk modulus] = <b>Compressibility</b>."}, {"id": "UD-23", "section": "Unit and Dimension", "num": 23, "type": "mcq", "tag": "JM 24 Jan, 2023 (II)", "q": "The frequency (&nu;) of an oscillating liquid drop may depend upon radius (r) of the drop, density (&rho;) of liquid and the surface tension (s) of the liquid as &nu; = r<sup>a</sup> &rho;<sup>b</sup> s<sup>c</sup>. The values of a, b and c respectively are:", "options": ["(&minus;<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span>, &minus;<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>, <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>)", "(<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span>, &minus;<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>, <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>)", "(<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span>, <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>, &minus;<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>)", "(&minus;<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span>, <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>, <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>)"], "ans": "1", "sol": "[T<sup>&minus;1</sup>] = [L]<sup>a</sup> [ML<sup>&minus;3</sup>]<sup>b</sup> [MT<sup>&minus;2</sup>]<sup>c</sup> = [M<sup>b+c</sup> L<sup>a&minus;3b</sup> T<sup>&minus;2c</sup>].<br>&minus;2c = &minus;1 &rArr; c = 1/2; b + c = 0 &rArr; b = &minus;1/2; a &minus; 3b = 0 &rArr; a = &minus;3/2."}, {"id": "UD-24", "section": "Unit and Dimension", "num": 24, "type": "mcq", "tag": "JM 28 July, 2022 (II)", "q": "Consider the efficiency of Carnot's engine is given by &eta; = <span class=\"frac\"><span class=\"num\">&alpha;&beta;</span><span class=\"den\">sin &theta;</span></span> log<sub>e</sub>(<span class=\"frac\"><span class=\"num\">&beta;x</span><span class=\"den\">kT</span></span>), where &alpha; and &beta; are constants. If T is temperature, k is Boltzmann constant, &theta; is angle, choose the <b>incorrect</b> option:", "options": ["Dimensions of &beta; is same as that of force", "Dimensions of &alpha;<sup>&minus;1</sup>x is same as that of energy", "Dimensions of &eta;<sup>&minus;1</sup> sin &theta; is same as that of &alpha;&beta;", "Dimensions of &alpha; is same as that of &beta;"], "ans": "4", "sol": "Since &eta; and sin &theta; are dimensionless, [&alpha;&beta;] = 1 &rArr; [&alpha;] = 1/[&beta;] &rArr; [&alpha;] &ne; [&beta;]. Thus option (4) is incorrect."}, {"id": "UD-25", "section": "Unit and Dimension", "num": 25, "type": "mcq", "tag": "JM 27 July, 2022 (II)", "q": "An expression of energy density is given by u = <span class=\"frac\"><span class=\"num\">&alpha;</span><span class=\"den\">&beta;</span></span> sin(<span class=\"frac\"><span class=\"num\">&alpha;x</span><span class=\"den\">kt</span></span>), where &alpha;, &beta; are constants, x is displacement, k is Boltzmann constant and t is the temperature. The dimensions of &beta; will be:", "options": ["[ML<sup>2</sup>T<sup>&minus;2</sup>&theta;<sup>&minus;1</sup>]", "[M<sup>0</sup>L<sup>2</sup>T<sup>&minus;2</sup>]", "[M<sup>0</sup>L<sup>0</sup>T<sup>0</sup>]", "[M<sup>0</sup>L<sup>2</sup>T<sup>0</sup>]"], "ans": "4", "sol": "[&alpha;x / kt] = 1 &rArr; [&alpha;] = [ML<sup>2</sup>T<sup>&minus;2</sup>]/[L] = [MLT<sup>&minus;2</sup>].<br>[&alpha;/&beta;] = [Energy/Volume] = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>] &rArr; [&beta;] = [MLT<sup>&minus;2</sup>]/[ML<sup>&minus;1</sup>T<sup>&minus;2</sup>] = <b>[M<sup>0</sup>L<sup>2</sup>T<sup>0</sup>]</b>."}, {"id": "UD-26", "section": "Unit and Dimension", "num": 26, "type": "mcq", "tag": "JM 26 June, 2022 (I)", "q": "An expression for a dimensionless quantity P is given by P = <span class=\"frac\"><span class=\"num\">&alpha;</span><span class=\"den\">&beta;</span></span> log<sub>e</sub>(<span class=\"frac\"><span class=\"num\">kt</span><span class=\"den\">&beta;x</span></span>) where &alpha; and &beta; are constants, x is distance, k is Boltzmann constant and t is the temperature. Then the dimensions of &alpha; will be:", "options": ["[M<sup>0</sup>L<sup>&minus;1</sup>T<sup>0</sup>]", "[ML<sup>0</sup>T<sup>&minus;2</sup>]", "[MLT<sup>&minus;2</sup>]", "[ML<sup>2</sup>T<sup>&minus;2</sup>]"], "ans": "3", "sol": "[kt / (&beta;x)] = 1 &rArr; [&beta;] = [kt/x] = [ML<sup>2</sup>T<sup>&minus;2</sup>]/[L] = [MLT<sup>&minus;2</sup>].<br>Since P is dimensionless, [&alpha;] = [&beta;] = <b>[MLT<sup>&minus;2</sup>]</b>."}, {"id": "UD-27", "section": "Unit and Dimension", "num": 27, "type": "mcq", "tag": "JM 31 Aug, 2021 (I)", "q": "Which of the following equations is dimensionally incorrect? Where t = time, h = height, s = surface tension, &theta; = angle, &rho; = density, r = radius, g = acceleration due to gravity, v = velocity, p = pressure, W = work done, &epsilon; = permittivity, E = electric field, J = current density, L = length, &tau; = torque:", "options": ["v = <span class=\"frac\"><span class=\"num\">&pi;pa<sup>4</sup></span><span class=\"den\">8&eta;L</span></span>", "h = <span class=\"frac\"><span class=\"num\">2s cos &theta;</span><span class=\"den\">&rho;rg</span></span>", "J = &epsilon; <span class=\"frac\"><span class=\"num\">&part;E</span><span class=\"den\">&part;t</span></span>", "W = &tau;&theta;"], "ans": "1", "sol": "By Poiseuille's law, <span class=\"frac\"><span class=\"num\">&pi;pa<sup>4</sup></span><span class=\"den\">8&eta;L</span></span> = dV/dt (volumetric flow rate, [L<sup>3</sup>T<sup>&minus;1</sup>]), NOT velocity v ([LT<sup>&minus;1</sup>]). Hence option (1) is dimensionally incorrect."}, {"id": "UD-28", "section": "Unit and Dimension", "num": 28, "type": "mcq", "tag": "JM 31 Aug, 2021 (II)", "q": "If velocity [V], time [T] and force [F] are chosen as the base quantities, the dimensions of the mass will be:", "options": ["[FT<sup>&minus;1</sup>V<sup>&minus;1</sup>]", "[FTV<sup>&minus;1</sup>]", "[FT<sup>2</sup>V]", "[FVT<sup>&minus;1</sup>]"], "ans": "2", "sol": "Force F = m &middot; a = m &middot; (V/T) &rArr; m = F &middot; T / V &rArr; [M] = <b>[FTV<sup>&minus;1</sup>]</b>."}, {"id": "UD-29", "section": "Unit and Dimension", "num": 29, "type": "mcq", "tag": "JM 27 Aug, 2021 (II)", "q": "If force (F), length (L) and time (T) are taken as the fundamental quantities, then what will be the dimension of density?", "options": ["[FL<sup>&minus;4</sup>T<sup>2</sup>]", "[FL<sup>&minus;3</sup>T<sup>2</sup>]", "[FL<sup>&minus;5</sup>T<sup>2</sup>]", "[FL<sup>&minus;3</sup>T<sup>3</sup>]"], "ans": "1", "sol": "[M] = [F / (LT<sup>&minus;2</sup>)] = [FL<sup>&minus;1</sup>T<sup>2</sup>].<br>Density = M / L<sup>3</sup> = [FL<sup>&minus;1</sup>T<sup>2</sup>] / [L<sup>3</sup>] = <b>[FL<sup>&minus;4</sup>T<sup>2</sup>]</b>."}, {"id": "UD-30", "section": "Unit and Dimension", "num": 30, "type": "mcq", "tag": "JM 25 July, 2021 (II)", "q": "The force is given in terms of time t and displacement x by the equation F = A cos Bx + C sin Dt. The dimensional formula of <span class=\"frac\"><span class=\"num\">AD</span><span class=\"den\">B</span></span> is:", "options": ["[M<sup>0</sup>LT<sup>&minus;1</sup>]", "[ML<sup>2</sup>T<sup>&minus;3</sup>]", "[M<sup>1</sup>L<sup>1</sup>T<sup>&minus;2</sup>]", "[M<sup>2</sup>L<sup>2</sup>T<sup>&minus;3</sup>]"], "ans": "2", "sol": "[A] = [F] = [MLT<sup>&minus;2</sup>], [B] = [x<sup>&minus;1</sup>] = [L<sup>&minus;1</sup>], [D] = [t<sup>&minus;1</sup>] = [T<sup>&minus;1</sup>].<br>[<span class=\"frac\"><span class=\"num\">AD</span><span class=\"den\">B</span></span>] = <span class=\"frac\"><span class=\"num\">[MLT<sup>&minus;2</sup>][T<sup>&minus;1</sup>]</span><span class=\"den\">[L<sup>&minus;1</sup>]</span></span> = <b>[ML<sup>2</sup>T<sup>&minus;3</sup>]</b>."}, {"id": "UD-31", "section": "Unit and Dimension", "num": 31, "type": "mcq", "tag": "JM 26 Feb, 2021 (I)", "q": "In a typical combustion engine the work done by a gas molecule is given by W = &alpha;<sup>2</sup>&beta; e<sup>&minus;&beta;x<sup>2</sup> / (kT)</sup>, where x is the displacement, k is the Boltzmann constant and T is the temperature. If &alpha; and &beta; are constants, dimensions of &alpha; will be:", "options": ["[MLT<sup>&minus;1</sup>]", "[M<sup>0</sup>LT<sup>0</sup>]", "[MLT<sup>&minus;2</sup>]", "[M<sup>2</sup>LT<sup>&minus;2</sup>]"], "ans": "2", "sol": "Exponent is dimensionless: [&beta;] = [kT / x<sup>2</sup>] = [ML<sup>2</sup>T<sup>&minus;2</sup>]/[L<sup>2</sup>] = [MT<sup>&minus;2</sup>].<br>[&alpha;<sup>2</sup>&beta;] = [W] = [ML<sup>2</sup>T<sup>&minus;2</sup>] &rArr; [&alpha;<sup>2</sup>] = [L<sup>2</sup>] &rArr; [&alpha;] = <b>[M<sup>0</sup>LT<sup>0</sup>]</b>."}, {"id": "UD-32", "section": "Unit and Dimension", "num": 32, "type": "mcq", "tag": "JM 02 Sep., 2020 (I)", "q": "If speed V, area A and force F are chosen as fundamental units, then the dimension of Young's modulus will be:", "options": ["FA<sup>2</sup>V<sup>&minus;1</sup>", "FA<sup>2</sup>V<sup>&minus;3</sup>", "FA<sup>2</sup>V<sup>&minus;2</sup>", "FA<sup>&minus;1</sup>V<sup>0</sup>"], "ans": "4", "sol": "Young's modulus Y = Stress / Strain = (F/A) / (&Delta;l/l) &rArr; [Y] = <b>[FA<sup>&minus;1</sup>V<sup>0</sup>]</b>."}, {"id": "UD-33", "section": "Unit and Dimension", "num": 33, "type": "mcq", "tag": "JM 9 Jan. 2019 (I)", "q": "A quantity f is given by f = <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">hc<sup>5</sup></span><span class=\"den\">G</span></span></span></span> where c is speed of light, G universal gravitational constant and h is the Planck's constant. Dimension of f is same as that of:", "options": ["area", "energy", "momentum", "volume"], "ans": "2", "sol": "[hc<sup>5</sup>/G] = [ML<sup>2</sup>T<sup>&minus;1</sup>][L<sup>5</sup>T<sup>&minus;5</sup>] / [M<sup>&minus;1</sup>L<sup>3</sup>T<sup>&minus;2</sup>] = [M<sup>2</sup>L<sup>4</sup>T<sup>&minus;4</sup>].<br>Taking square root: [f] = [ML<sup>2</sup>T<sup>&minus;2</sup>] = <b>energy</b>."}, {"id": "UD-34", "section": "Unit and Dimension", "num": 34, "type": "mcq", "tag": "JM 22 Jan, 2026 (II)", "q": "If &epsilon;, E and t represent the free space permittivity, electric field and time respectively, then the unit of <span class=\"frac\"><span class=\"num\">&epsilon;E</span><span class=\"den\">t</span></span> will be:", "options": ["A m", "A/m", "A/m<sup>2</sup>", "A m<sup>2</sup>"], "ans": "3", "sol": "Displacement current density J<sub>d</sub> = &epsilon;<sub>0</sub>(dE/dt).<br>Unit of &epsilon;E/t = (C<sup>2</sup> N<sup>&minus;1</sup> m<sup>&minus;2</sup>)(N C<sup>&minus;1</sup>)(s<sup>&minus;1</sup>) = C / (s &middot; m<sup>2</sup>) = <b>A/m<sup>2</sup></b>."}, {"id": "UD-35", "section": "Unit and Dimension", "num": 35, "type": "mcq", "tag": "JM 7 April, 2025 (II)", "q": "The unit of <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">2I</span><span class=\"den\">&epsilon;<sub>0</sub>c</span></span></span></span> is:<br>(I = intensity of an electromagnetic wave, c = speed of light)", "options": ["V m", "N C", "N m", "N C<sup>&minus;1</sup>"], "ans": "4", "sol": "Intensity of EM wave I = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>&epsilon;<sub>0</sub>E<sub>0</sub><sup>2</sup>c &rArr; E<sub>0</sub> = <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">2I</span><span class=\"den\">&epsilon;<sub>0</sub>c</span></span></span></span>.<br>Unit of electric field E<sub>0</sub> is <b>N C<sup>&minus;1</sup></b>."}, {"id": "UD-36", "section": "Unit and Dimension", "num": 36, "type": "mcq", "tag": "JM 29 Jan, 2025 (II)", "q": "Match List-I with List-II.<table class=\"match-table\"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Magnetic induction</td><td>(I) Ampere-metre<sup>2</sup></td></tr><tr><td>(B) Magnetic intensity</td><td>(II) Weber</td></tr><tr><td>(C) Magnetic flux</td><td>(III) Gauss</td></tr><tr><td>(D) Magnetic moment</td><td>(IV) Ampere/metre</td></tr></tbody></table>Choose the correct answer from the options given below:", "options": ["(A)-(III), (B)-(IV), (C)-(I), (D)-(II)", "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)", "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)", "(A)-(III), (B)-(II), (C)-(I), (D)-(IV)"], "ans": "2", "sol": "(A) Magnetic induction (B) &rarr; Gauss (III)<br>(B) Magnetic intensity (H) &rarr; Ampere/metre (IV)<br>(C) Magnetic flux (&Phi;) &rarr; Weber (II)<br>(D) Magnetic moment (M = iA) &rarr; Ampere-metre<sup>2</sup> (I)."}, {"id": "UD-37", "section": "Unit and Dimension", "num": 37, "type": "mcq", "tag": "JEE Mains: 08 April, 2026 (II)", "q": "Consider the equation H = <span class=\"frac\"><span class=\"num\">x<sup>p</sup> &epsilon;<sup>q</sup> E<sup>r</sup></span><span class=\"den\">t<sup>s</sup></span></span><br>Where H = magnetic field intensity, E = electric field, &epsilon; = permittivity, x = distance, t = time. The values of p, q, r and s respectively are:", "options": ["1, 1, 1, 1", "&minus;1, 1, 2, 1", "1, &minus;1, &minus;2, 1", "&minus;1, &minus;2, &minus;2, 1"], "ans": "1", "sol": "[H] = [L<sup>&minus;1</sup>A], [&epsilon;] = [M<sup>&minus;1</sup>L<sup>&minus;3</sup>T<sup>4</sup>A<sup>2</sup>], [E] = [MLT<sup>&minus;3</sup>A<sup>&minus;1</sup>].<br>Equating powers of M, L, T, A:<br>&minus;q + r = 0 &rArr; q = r; 2q &minus; r = 1 &rArr; q = 1, r = 1.<br>p &minus; 3q + r = &minus;1 &rArr; p = 1; 4q &minus; 3r &minus; s = 0 &rArr; s = 1.<br>Hence <b>(1, 1, 1, 1)</b>."}, {"id": "UD-38", "section": "Unit and Dimension", "num": 38, "type": "mcq", "tag": "JEE Mains: 04 April, 2026 (II)", "q": "Match the List-I with List-II.<table class=\"match-table\"><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>A. Planck's constant</td><td>I. ML<sup>2</sup>T<sup>&minus;2</sup></td></tr><tr><td>B. Stopping potential</td><td>II. T<sup>&minus;1</sup></td></tr><tr><td>C. Work function</td><td>III. ML<sup>2</sup>T<sup>&minus;1</sup></td></tr><tr><td>D. Threshold frequency</td><td>IV. ML<sup>2</sup>T<sup>&minus;3</sup>A<sup>&minus;1</sup></td></tr></tbody></table>Choose the correct answer from the options given below:", "options": ["A-III, B-IV, C-I, D-II", "A-I, B-II, C-III, D-IV", "A-IV, B-III, C-I, D-II", "A-I, B-IV, C-III, D-II"], "ans": "1", "sol": "A. Planck's constant h = E/&nu; = [ML<sup>2</sup>T<sup>&minus;1</sup>] &rarr; III<br>B. Stopping potential V<sub>0</sub> = E/q = [ML<sup>2</sup>T<sup>&minus;3</sup>A<sup>&minus;1</sup>] &rarr; IV<br>C. Work function &phi; = Energy = [ML<sup>2</sup>T<sup>&minus;2</sup>] &rarr; I<br>D. Threshold frequency &nu;<sub>0</sub> = [T<sup>&minus;1</sup>] &rarr; II."}, {"id": "UD-39", "section": "Unit and Dimension", "num": 39, "type": "mcq", "tag": "JEE Mains: 02 April, 2026 (I)", "q": "The dimensional formula of <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>&epsilon;<sub>0</sub>E<sup>2</sup> (&epsilon;<sub>0</sub> = permittivity of vacuum and E = electric field) is M<sup>a</sup>L<sup>b</sup>T<sup>c</sup>. The value of 2a &minus; b + c = ____ .", "options": ["0", "1", "&minus;1", "2"], "ans": "2", "sol": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>&epsilon;<sub>0</sub>E<sup>2</sup> = Energy density = [ML<sup>2</sup>T<sup>&minus;2</sup>]/[L<sup>3</sup>] = [ML<sup>&minus;1</sup>T<sup>&minus;2</sup>].<br>So a = 1, b = &minus;1, c = &minus;2.<br>2a &minus; b + c = 2(1) &minus; (&minus;1) + (&minus;2) = <b>1</b>."}, {"id": "UD-40", "section": "Unit and Dimension", "num": 40, "type": "mcq", "tag": "JM 07 April, 2025 (I)", "q": "If &epsilon;<sub>0</sub> denotes the permittivity of free space and &phi;<sub>E</sub> is the flux of the electric field through the area bounded by the closed surface, then dimension of (&epsilon;<sub>0</sub> <span class=\"frac\"><span class=\"num\">d&phi;<sub>E</sub></span><span class=\"den\">dt</span></span>) are that of:", "options": ["Electric field", "Electric potential", "Electric charge", "Electric current"], "ans": "4", "sol": "Displacement current I<sub>d</sub> = &epsilon;<sub>0</sub>(d&phi;<sub>E</sub>/dt). Hence its dimensions are that of <b>Electric current</b>."}, {"id": "UD-41", "section": "Unit and Dimension", "num": 41, "type": "mcq", "tag": "JM 02 April, 2025 (II)", "q": "If &mu;<sub>0</sub> and &epsilon;<sub>0</sub> are the permeability and permittivity of free space, respectively, then the dimension of (<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">&mu;<sub>0</sub>&epsilon;<sub>0</sub></span></span>) is:", "options": ["L/T<sup>2</sup>", "L<sup>2</sup>/T<sup>2</sup>", "T<sup>2</sup>/L", "T<sup>2</sup>/L<sup>2</sup>"], "ans": "2", "sol": "Speed of light c = 1/<span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\">&mu;<sub>0</sub>&epsilon;<sub>0</sub></span></span> &rArr; 1/(&mu;<sub>0</sub>&epsilon;<sub>0</sub>) = c<sup>2</sup> = <b>L<sup>2</sup>/T<sup>2</sup></b>."}, {"id": "UD-42", "section": "Unit and Dimension", "num": 42, "type": "mcq", "tag": "JM 23 Jan, 2025 (I)", "q": "The electric flux is &phi; = &alpha;&sigma; + &beta;&lambda; where &lambda; and &sigma; are linear and surface charge density, respectively. (<span class=\"frac\"><span class=\"num\">&alpha;</span><span class=\"den\">&beta;</span></span>) represents:", "options": ["charge", "electric field", "displacement", "area"], "ans": "3", "sol": "By homogeneity, [&alpha;&sigma;] = [&beta;&lambda;] &rArr; [&alpha;/&beta;] = [&lambda;/&sigma;] = [Q/L] / [Q/A] = [Area/Length] = [L] = <b>displacement</b>."}, {"id": "UD-43", "section": "Unit and Dimension", "num": 43, "type": "mcq", "tag": "JM 22 Jan, 2025 (I)", "q": "If B is magnetic field and &mu;<sub>0</sub> is permeability of free space, then the dimensions of (B/&mu;<sub>0</sub>) is:", "options": ["MT<sup>2</sup>A<sup>&minus;1</sup>", "L<sup>&minus;1</sup>A", "LT<sup>2</sup>A<sup>&minus;1</sup>", "ML<sup>2</sup>T<sup>&minus;2</sup>A<sup>&minus;1</sup>"], "ans": "2", "sol": "From solenoid formula B = &mu;<sub>0</sub>ni &rArr; [B/&mu;<sub>0</sub>] = [ni] = <b>[L<sup>&minus;1</sup>A]</b>."}, {"id": "UD-44", "section": "Unit and Dimension", "num": 44, "type": "mcq", "tag": "JM 9 April, 2024 (II)", "q": "The de-Broglie wavelength associated with a particle of mass m and energy E is <span class=\"frac\"><span class=\"num\">h</span><span class=\"den\"><span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\">2mE</span></span></span></span>. The dimensional formula for Planck's constant is:", "options": ["[ML<sup>&minus;1</sup>T<sup>&minus;2</sup>]", "[ML<sup>2</sup>T<sup>&minus;1</sup>]", "[MLT<sup>&minus;2</sup>]", "[M<sup>2</sup>L<sup>2</sup>T<sup>&minus;2</sup>]"], "ans": "2", "sol": "E = h&nu; &rArr; [h] = [E/&nu;] = [ML<sup>2</sup>T<sup>&minus;2</sup>]/[T<sup>&minus;1</sup>] = <b>[ML<sup>2</sup>T<sup>&minus;1</sup>]</b>."}, {"id": "UD-45", "section": "Unit and Dimension", "num": 45, "type": "mcq", "tag": "JM 8 April, 2024 (II)", "q": "If &epsilon;<sub>0</sub> is the permittivity of free space and E is the electric field, then &epsilon;<sub>0</sub>E<sup>2</sup> has the dimensions:", "options": ["[M<sup>0</sup>L<sup>&minus;2</sup>TA]", "[ML<sup>&minus;1</sup>T<sup>&minus;2</sup>]", "[M<sup>&minus;1</sup>L<sup>&minus;3</sup>T<sup>4</sup>A<sup>2</sup>]", "[ML<sup>2</sup>T<sup>&minus;2</sup>]"], "ans": "2", "sol": "&epsilon;<sub>0</sub>E<sup>2</sup> has dimensions of energy density = [Energy]/[Volume] = [ML<sup>2</sup>T<sup>&minus;2</sup>]/[L<sup>3</sup>] = <b>[ML<sup>&minus;1</sup>T<sup>&minus;2</sup>]</b>."}, {"id": "ERR-1", "section": "Error", "num": 1, "type": "mcq", "tag": "JEE Mains: 06 April, 2026 (II)", "q": "The percentage error in the calculated volume of a sphere, if there is 2% error in its diameter measurement, is ____ .", "options": ["1", "2", "6", "8"], "ans": "3", "sol": "Volume V &prop; d<sup>3</sup>. Percentage error in V = 3 &times; (% error in d) = 3 &times; 2% = <b>6%</b>."}, {"id": "ERR-2", "section": "Error", "num": 2, "type": "mcq", "tag": "JEE Mains: 06 April, 2026 (I)", "q": "The density &rho; of a uniform cylinder is determined by measuring its mass m, length l and diameter d. The measured values of m, l and d are 97.42 &plusmn; 0.02 g, 8.35 &plusmn; 0.05 mm and 20.20 &plusmn; 0.02 mm, respectively. Calculated percentage fractional error in &rho; is ____ .", "options": ["0.63%", "0.82%", "0.72%", "0.25%"], "ans": "2", "sol": "<span class=\"frac\"><span class=\"num\">&Delta;&rho;</span><span class=\"den\">&rho;</span></span> = <span class=\"frac\"><span class=\"num\">&Delta;m</span><span class=\"den\">m</span></span> + 2<span class=\"frac\"><span class=\"num\">&Delta;d</span><span class=\"den\">d</span></span> + <span class=\"frac\"><span class=\"num\">&Delta;l</span><span class=\"den\">l</span></span> = <span class=\"frac\"><span class=\"num\">0.02</span><span class=\"den\">97.42</span></span> + 2(<span class=\"frac\"><span class=\"num\">0.02</span><span class=\"den\">20.20</span></span>) + <span class=\"frac\"><span class=\"num\">0.05</span><span class=\"den\">8.35</span></span><br>= 0.0002053 + 0.0019802 + 0.0059880 = 0.0081735 &rArr; <b>0.82%</b>."}, {"id": "ERR-3", "section": "Error", "num": 3, "type": "mcq", "tag": "JEE Mains: 21 Jan, 2026 (II)", "q": "Keeping the significant figures in view, the sum of the physical quantities 52.01 m, 153.2 m and 0.123 m is:", "options": ["205.3 m", "205 m", "205.333 m", "205.33 m"], "ans": "1", "sol": "52.01 + 153.2 + 0.123 = 205.333 m. In addition, round to least decimal places (1 decimal place from 153.2 m) &rArr; <b>205.3 m</b>."}, {"id": "ERR-4", "section": "Error", "num": 4, "type": "mcq", "tag": "JEE Mains: 23 Jan, 2026 (I)", "q": "Four persons measure the length of a rod as 20.00 cm, 19.75 cm, 17.01 cm and 18.25 cm. The relative error in the measurement of average length of the rod is:", "options": ["0.18", "0.24", "0.06", "0.08"], "ans": "3", "sol": "Mean x&#772; = (20.00 + 19.75 + 17.01 + 18.25)/4 = 18.7525 &approx; 18.75 cm.<br>Absolute errors: 1.25, 1.00, 1.74, 0.50 &rArr; Mean absolute error &Delta;x&#772; = 4.49/4 = 1.1225 cm.<br>Relative error = 1.1225 / 18.7525 &approx; 0.0598 &approx; <b>0.06</b>."}, {"id": "ERR-5", "section": "Error", "num": 5, "type": "mcq", "tag": "JM April 8, 2025 (II)", "q": "A quantity Q is formulated as X<sup>&minus;2</sup> Y<sup>+3/2</sup> Z<sup>&minus;2/5</sup>. X, Y and Z are independent parameters which have fractional errors of 0.1, 0.2 and 0.5, respectively in measurement. The maximum fractional error of Q is:", "options": ["0.1", "0.8", "0.7", "0.6"], "ans": "3", "sol": "Fractional error = 2(0.1) + <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span>(0.2) + <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span>(0.5) = 0.2 + 0.3 + 0.2 = <b>0.7</b>."}, {"id": "ERR-6", "section": "Error", "num": 6, "type": "num", "tag": "JM April 3, 2025 (II)", "q": "A physical quantity C is related to four other quantities p, q, r and s as follows: C = <span class=\"frac\"><span class=\"num\">pq<sup>2</sup></span><span class=\"den\">r<sup>3</sup><span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\">s</span></span></span></span>.<br>The percentage errors in the measurement of p, q, r and s are 1%, 2%, 3% and 2% respectively. The percentage error in the measurement of C will be ____ %.", "options": [], "ans": "15", "sol": "% error in C = 1% + 2(2%) + 3(3%) + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(2%) = 1 + 4 + 9 + 1 = <b>15%</b>."}, {"id": "ERR-7", "section": "Error", "num": 7, "type": "mcq", "tag": "JM April 3, 2025 (I)", "q": "A person measures mass of 3 different particles as 435.42 g, 226.3 g and 0.125 g. According to the rules for arithmetic operations with significant figures, the addition of the masses of 3 particles will be:", "options": ["661.845 g", "662 g", "661.8 g", "661.84 g"], "ans": "3", "sol": "435.42 + 226.3 + 0.125 = 661.845 g. Least decimal places is 1 (from 226.3 g) &rArr; <b>661.8 g</b>."}, {"id": "ERR-8", "section": "Error", "num": 8, "type": "mcq", "tag": "JM Jan. 24, 2025 (I)", "q": "For an experimental expression y = <span class=\"frac\"><span class=\"num\">32.3 &times; 1125</span><span class=\"den\">27.4</span></span>, where all the digits are significant. Then to report the value of y we should write:", "options": ["y = 1326.2", "y = 1326.19", "y = 1326.186", "y = 1330"], "ans": "4", "sol": "y = 1326.186. Least significant figures among inputs is 3 (32.3 and 27.4). Rounding to 3 significant digits gives <b>y = 1330</b>."}, {"id": "ERR-9", "section": "Error", "num": 9, "type": "mcq", "tag": "JM Feb. 1, 2024 (II)", "q": "Match List-I with List-II:<table class=\"match-table\"><thead><tr><th>List-I (Number)</th><th>List-II (Significant figure)</th></tr></thead><tbody><tr><td>(A) 1001</td><td>(I) 3</td></tr><tr><td>(B) 010.0</td><td>(II) 4</td></tr><tr><td>(C) 100.100</td><td>(III) 5</td></tr><tr><td>(D) 0.0010010</td><td>(IV) 6</td></tr></tbody></table>Choose the most appropriate answer from the options given below:", "options": ["(A)-(II), (B)-(I), (C)-(IV), (D)-(III)", "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)", "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)", "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)"], "ans": "1", "sol": "(A) 1001 &rarr; 4 SF (II); (B) 010.0 &rarr; 3 SF (I); (C) 100.100 &rarr; 6 SF (IV); (D) 0.0010010 &rarr; 5 SF (III)."}, {"id": "ERR-10", "section": "Error", "num": 10, "type": "mcq", "tag": "JM Jan. 31, 2024 (I)", "q": "If the percentage errors in measuring the length and the diameter of a wire are 0.1% each, the percentage error in measuring its resistance will be:", "options": ["0.2%", "0.144%", "0.3%", "0.1%"], "ans": "3", "sol": "R = <span class=\"frac\"><span class=\"num\">4&rho;l</span><span class=\"den\">&pi;d<sup>2</sup></span></span> &rArr; % error in R = % error in l + 2(% error in d) = 0.1% + 2(0.1%) = <b>0.3%</b>."}, {"id": "ERR-11", "section": "Error", "num": 11, "type": "mcq", "tag": "JM Jan. 29, 2024 (I)", "q": "The resistance R = <span class=\"frac\"><span class=\"num\">V</span><span class=\"den\">I</span></span> where V = (200 &plusmn; 5) V and I = (20 &plusmn; 0.2) A, the percentage error in the measurement of R is:", "options": ["3.5%", "5.5%", "7%", "3%"], "ans": "1", "sol": "<span class=\"frac\"><span class=\"num\">&Delta;R</span><span class=\"den\">R</span></span>&times;100 = (<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">200</span></span> + <span class=\"frac\"><span class=\"num\">0.2</span><span class=\"den\">20</span></span>)&times;100 = (2.5 + 1)% = <b>3.5%</b>."}, {"id": "ERR-12", "section": "Error", "num": 12, "type": "mcq", "tag": "JM Jan. 29, 2024 (II)", "q": "A physical quantity Q is found to depend on quantities a, b, c by the relation Q = <span class=\"frac\"><span class=\"num\">a<sup>4</sup>b<sup>3</sup></span><span class=\"den\">c<sup>2</sup></span></span>. The percentage error in a, b and c are 3%, 4% and 5% respectively. Then, the percentage error in Q is:", "options": ["66%", "14%", "34%", "43%"], "ans": "3", "sol": "% error in Q = 4(3%) + 3(4%) + 2(5%) = 12% + 12% + 10% = <b>34%</b>."}, {"id": "ERR-13", "section": "Error", "num": 13, "type": "mcq", "tag": "JM April 13, 2023 (I)", "q": "A body of mass (5 &plusmn; 0.5) kg is moving with a velocity of (20 &plusmn; 0.4) m/s. Its kinetic energy will be:", "options": ["(1000 &plusmn; 140) J", "(1000 &plusmn; 0.14) J", "(500 &plusmn; 0.14) J", "(500 &plusmn; 140) J"], "ans": "1", "sol": "K = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mv<sup>2</sup> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(5)(400) = 1000 J.<br>&Delta;K/K = 0.5/5 + 2(0.4/20) = 0.1 + 0.04 = 0.14 &rArr; &Delta;K = 140 J.<br>Hence K = <b>(1000 &plusmn; 140) J</b>."}, {"id": "ERR-14", "section": "Error", "num": 14, "type": "mcq", "tag": "JM April 8, 2023 (I)", "q": "A cylindrical wire of mass (0.4 &plusmn; 0.01) g has length (8 &plusmn; 0.04) cm and radius (6 &plusmn; 0.03) mm. The maximum error in its density will be:", "options": ["1%", "3.5%", "4%", "5%"], "ans": "3", "sol": "&rho; = m/(&pi;r<sup>2</sup>l) &rArr; % error = (<span class=\"frac\"><span class=\"num\">0.01</span><span class=\"den\">0.4</span></span> + 2&times;<span class=\"frac\"><span class=\"num\">0.03</span><span class=\"den\">6</span></span> + <span class=\"frac\"><span class=\"num\">0.04</span><span class=\"den\">8</span></span>)&times;100 = (2.5 + 1 + 0.5)% = <b>4%</b>."}, {"id": "ERR-15", "section": "Error", "num": 15, "type": "mcq", "tag": "JM July 27, 2022 (I)", "q": "A torque meter is calibrated to reference standards of mass, length and time each with 5% accuracy. After calibration, the measured torque with this torque meter will have net accuracy of:", "options": ["15%", "25%", "75%", "5%"], "ans": "2", "sol": "[&tau;] = [ML<sup>2</sup>T<sup>&minus;2</sup>] &rArr; % error in &tau; = 1(5%) + 2(5%) + 2(5%) = <b>25%</b>."}, {"id": "ERR-16", "section": "Error", "num": 16, "type": "mcq", "tag": "JM July 25, 2022 (II)", "q": "The maximum error in the measurement of resistance, current and time for which current flows in an electrical circuit are 1%, 2% and 3% respectively. The maximum percentage error in the detection of the dissipated heat will be:", "options": ["2", "4", "6", "8"], "ans": "4", "sol": "H = I<sup>2</sup>Rt &rArr; % error in H = 2(%I) + %R + %t = 2(2%) + 1% + 3% = <b>8%</b>."}, {"id": "ERR-17", "section": "Error", "num": 17, "type": "mcq", "tag": "JM June 27, 2022 (I)", "q": "A silver wire has mass (0.6 &plusmn; 0.006) g, radius (0.5 &plusmn; 0.005) mm and length (4 &plusmn; 0.04) cm. The maximum percentage error in the measurement of its density will be:", "options": ["4%", "3%", "6%", "7%"], "ans": "1", "sol": "% error = (<span class=\"frac\"><span class=\"num\">0.006</span><span class=\"den\">0.6</span></span> + 2&times;<span class=\"frac\"><span class=\"num\">0.005</span><span class=\"den\">0.5</span></span> + <span class=\"frac\"><span class=\"num\">0.04</span><span class=\"den\">4</span></span>)&times;100 = (1 + 2 + 1)% = <b>4%</b>."}, {"id": "ERR-18", "section": "Error", "num": 18, "type": "num", "tag": "JM June 25, 2022 (II)", "q": "For z = a<sup>2</sup> x<sup>3</sup> y<sup>1/2</sup>, where 'a' is a constant. If percentage error in measurement of 'x' and 'y' are 4% and 12%, respectively, then the percentage error for 'z' will be ____ %.", "options": [], "ans": "18", "sol": "Since a is constant (&Delta;a = 0), % error in z = 3(4%) + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(12%) = 12% + 6% = <b>18%</b>."}, {"id": "ERR-19", "section": "Error", "num": 19, "type": "num", "tag": "JM March 18, 2021 (II)", "q": "The radius of a sphere is measured to be (7.50 &plusmn; 0.85) cm. Suppose the percentage error in its volume is x. The value of x, to the nearest integer, is ____ .", "options": [], "ans": "34", "sol": "% error in V = 3 &times; (<span class=\"frac\"><span class=\"num\">0.85</span><span class=\"den\">7.50</span></span>) &times; 100 = <b>34%</b>."}, {"id": "ERR-20", "section": "Error", "num": 20, "type": "num", "tag": "JM March 16, 2021 (I)", "q": "The resistance R = <span class=\"frac\"><span class=\"num\">V</span><span class=\"den\">I</span></span>, where V = (50 &plusmn; 2) V and I = (20 &plusmn; 0.2) A. The percentage error in R is 'x'%. The value of 'x' to the nearest integer is ____ .", "options": [], "ans": "5", "sol": "% error in R = (<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">50</span></span> + <span class=\"frac\"><span class=\"num\">0.2</span><span class=\"den\">20</span></span>) &times; 100 = (4 + 1)% = <b>5%</b>."}, {"id": "ERR-21", "section": "Error", "num": 21, "type": "num", "tag": "JM Sep. 06, 2020 (I)", "q": "The density of a solid metal sphere is determined by measuring its mass and its diameter. The maximum error in the density of the sphere is (<span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">100</span></span>)%. If the relative errors in measuring the mass and the diameter are 6.0% and 1.5% respectively, the value of x is ____ .", "options": [], "ans": "1050", "sol": "&rho; &prop; MD<sup>&minus;3</sup> &rArr; % error in &rho; = 6.0% + 3(1.5%) = 10.5% = <span class=\"frac\"><span class=\"num\">1050</span><span class=\"den\">100</span></span>% &rArr; <b>x = 1050</b>."}, {"id": "ERR-22", "section": "Error", "num": 22, "type": "mcq", "tag": "JM Sep. 05, 2020 (I)", "q": "A physical quantity z depends on four observables a, b, c and d, as z = <span class=\"frac\"><span class=\"num\">a<sup>2</sup> b<sup>2/3</sup></span><span class=\"den\"><span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\">c</span></span> d<sup>3</sup></span></span>. The percentages of error in the measurement of a, b, c and d are 2%, 1.5%, 4% and 2.5% respectively. The percentage of error in z is:", "options": ["12.25%", "16.5%", "13.5%", "14.5%"], "ans": "4", "sol": "% error in z = 2(2%) + <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>(1.5%) + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(4%) + 3(2.5%) = 4 + 1 + 2 + 7.5 = <b>14.5%</b>."}, {"id": "ERR-23", "section": "Error", "num": 23, "type": "mcq", "tag": "JM 9 April, 2019 (II)", "q": "The area of a square is 5.29 cm<sup>2</sup>. The area of 7 such squares taking into account the significant figures is:", "options": ["37 cm<sup>2</sup>", "37.030 cm<sup>2</sup>", "37.03 cm<sup>2</sup>", "37.0 cm<sup>2</sup>"], "ans": "4", "sol": "7 is an exact integer (infinite SF), 5.29 has 3 SF. 7 &times; 5.29 = 37.03 cm<sup>2</sup> &rarr; rounded to 3 SF = <b>37.0 cm<sup>2</sup></b>."}, {"id": "ERR-24", "section": "Error", "num": 24, "type": "mcq", "tag": "JM 2016", "q": "A student measures the time period of 100 oscillations of a simple pendulum four times. The data set is 90 s, 91 s, 95 s, and 92 s. If the minimum division in the measuring clock is 1 s, then the reported mean time should be:", "options": ["92 &plusmn; 1.8 s", "92 &plusmn; 3 s", "92 &plusmn; 2 s", "92 &plusmn; 5.0 s"], "ans": "3", "sol": "Mean = (90+91+95+92)/4 = 92 s. Mean absolute error = (2+1+3+0)/4 = 1.5 s.<br>Clock resolution is 1 s, so round 1.5 s to 2 s &rArr; <b>92 &plusmn; 2 s</b>."}, {"id": "ERR-25", "section": "Error", "num": 25, "type": "mcq", "tag": "JM 2012", "q": "Resistance of a given wire is obtained by measuring the current flowing in it and the voltage difference applied across it. If the percentage errors in the measurement of the current and the voltage difference are 3% each, then error in the value of resistance of the wire is:", "options": ["6%", "zero", "1%", "3%"], "ans": "1", "sol": "R = V/I &rArr; % error in R = % error in V + % error in I = 3% + 3% = <b>6%</b>."}, {"id": "ERR-26", "section": "Error", "num": 26, "type": "mcq", "tag": "JM 2010", "q": "The respective number of significant figures for the numbers 23.023, 0.0003 and 2.1 &times; 10<sup>&minus;3</sup> are:", "options": ["5, 1, 2", "5, 1, 5", "5, 5, 2", "4, 4, 2"], "ans": "1", "sol": "23.023 &rarr; 5 SF; 0.0003 &rarr; 1 SF; 2.1 &times; 10<sup>&minus;3</sup> &rarr; 2 SF. Hence <b>5, 1, 2</b>."}, {"id": "ERR-27", "section": "Error", "num": 27, "type": "mcq", "tag": "JM 2008", "q": "A body of mass m = 3.513 kg is moving along the x-axis with a speed of 5.00 m s<sup>&minus;1</sup>. The magnitude of its momentum is recorded as:", "options": ["17.6 kg m s<sup>&minus;1</sup>", "17.565 kg m s<sup>&minus;1</sup>", "17.56 kg m s<sup>&minus;1</sup>", "17.57 kg m s<sup>&minus;1</sup>"], "ans": "1", "sol": "p = 3.513 &times; 5.00 = 17.565 kg m s<sup>&minus;1</sup>. Rounding to 3 SF (from 5.00) gives <b>17.6 kg m s<sup>&minus;1</sup></b>."}, {"id": "ERR-28", "section": "Error", "num": 28, "type": "mcq", "tag": "JEE Mains: 05 April, 2026 (II)", "q": "In an experiment to determine the resistance of a given wire using Ohm's law, the voltmeter and ammeter readings are noted as 10 V and 5 A, respectively. The least counts of voltmeter and ammeter are 500 mV and 200 mA, respectively. The estimated error in the resistance measurement is ____ &Omega;.", "options": ["0.25", "2", "2.5", "0.18"], "ans": "4", "sol": "R = 10/5 = 2 &Omega;. &Delta;V = 0.5 V, &Delta;I = 0.2 A.<br>&Delta;R = R(&Delta;V/V + &Delta;I/I) = 2(0.5/10 + 0.2/5) = 2(0.05 + 0.04) = <b>0.18 &Omega;</b>."}, {"id": "ERR-29", "section": "Error", "num": 29, "type": "mcq", "tag": "JEE Mains: 02 April, 2026 (I)", "q": "The diameter of a wire measured by a screw gauge of least count 0.001 cm is 0.08 cm. The length measured by a scale of least count 0.1 cm is 150 cm. When a weight of 100 N is applied to the wire, the extension in length is 0.5 cm, measured by a micrometer of least count 0.001 cm. The error in the measured Young's modulus is &alpha; &times; 10<sup>9</sup> N/m<sup>2</sup>. The value of &alpha; is ____ .<br>(Ignore the contribution of the load to Young's modulus error calculation).", "options": ["1.3", "1.65", "0.13", "0.25"], "ans": "2", "sol": "<span class=\"frac\"><span class=\"num\">&Delta;Y</span><span class=\"den\">Y</span></span> = <span class=\"frac\"><span class=\"num\">0.1</span><span class=\"den\">150</span></span> + 2(<span class=\"frac\"><span class=\"num\">0.001</span><span class=\"den\">0.08</span></span>) + <span class=\"frac\"><span class=\"num\">0.001</span><span class=\"den\">0.5</span></span> = 0.00067 + 0.025 + 0.002 = 0.02767.<br>Y = <span class=\"frac\"><span class=\"num\">100 &times; 1.5</span><span class=\"den\">(&pi;/4)(8&times;10<sup>&minus;4</sup>)<sup>2</sup>(5&times;10<sup>&minus;3</sup>)</span></span> &approx; 5.97 &times; 10<sup>10</sup> N/m<sup>2</sup>.<br>&Delta;Y = 5.97&times;10<sup>10</sup> &times; 0.02767 &approx; <b>1.65 &times; 10<sup>9</sup> N/m<sup>2</sup></b> &rArr; &alpha; = 1.65."}, {"id": "ERR-30", "section": "Error", "num": 30, "type": "mcq", "tag": "JEE Mains: 21 Jan, 2026 (I)", "q": "In an experiment the values of two spring constants were measured as k<sub>1</sub> = (10 &plusmn; 0.2) N/m and k<sub>2</sub> = (20 &plusmn; 0.3) N/m. If these springs are connected in parallel, then the percentage error in equivalent spring constant is:", "options": ["1.33%", "2.67%", "1.67%", "2.33%"], "ans": "3", "sol": "In parallel, k<sub>eq</sub> = k<sub>1</sub> + k<sub>2</sub> = 30 N/m and &Delta;k<sub>eq</sub> = 0.2 + 0.3 = 0.5 N/m.<br>% error = (0.5 / 30) &times; 100% = <b>1.67%</b>."}, {"id": "ERR-31", "section": "Error", "num": 31, "type": "mcq", "tag": "JEE Mains: 28 Jan, 2026 (II)", "q": "The time period of a simple harmonic oscillator is T = 2&pi;<span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">m</span></span></span></span> (as given in question). Measured value of mass (m) of the object is 10 g with an accuracy of 10 mg and time for 50 oscillations of the spring is found to be 60 s using a watch of 2 s resolution. Percentage error in determination of spring constant (k) is ____ %.", "options": ["3.43", "7.60", "3.35", "6.76"], "ans": "4", "sol": "% error in k = (% error in m) + 2(% error in t)<br>= (<span class=\"frac\"><span class=\"num\">0.01</span><span class=\"den\">10</span></span>&times;100)% + 2(<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">60</span></span>&times;100)% = 0.1% + 6.66% = <b>6.76%</b>."}, {"id": "ERR-32", "section": "Error", "num": 32, "type": "mcq", "tag": "JEE Mains: 28 Jan, 2026 (II)", "q": "The speed of a longitudinal wave in a metallic bar is 400 m/s. If the density and Young's modulus of the bar material are increased by 0.5% and 1%, respectively then the speed of the wave is changed approximately to ____ m/s.", "options": ["398", "402", "401", "399"], "ans": "3", "sol": "v = <span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">Y</span><span class=\"den\">&rho;</span></span></span></span> &rArr; <span class=\"frac\"><span class=\"num\">&Delta;v</span><span class=\"den\">v</span></span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span><span class=\"frac\"><span class=\"num\">&Delta;Y</span><span class=\"den\">Y</span></span> &minus; <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span><span class=\"frac\"><span class=\"num\">&Delta;&rho;</span><span class=\"den\">&rho;</span></span> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(1%) &minus; <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(0.5%) = +0.25%.<br>v' = 400 + 0.25% of 400 = 400 + 1 = <b>401 m/s</b>."}, {"id": "ERR-33", "section": "Error", "num": 33, "type": "num", "tag": "JM Jan. 29, 2025 (II)", "q": "A physical quantity Q is related to four observables a, b, c, d as follows: Q = <span class=\"frac\"><span class=\"num\">ab<sup>4</sup></span><span class=\"den\">cd</span></span>, where a = (60 &plusmn; 3) Pa, b = (20 &plusmn; 0.1) m, c = (40 &plusmn; 0.2) N s m<sup>&minus;2</sup> and d = (50 &plusmn; 0.1) m, then the percentage error in Q is <span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">1000</span></span>, where x = ____ .", "options": [], "ans": "77", "sol": "<span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">1000</span></span> = [<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">60</span></span> + 4(<span class=\"frac\"><span class=\"num\">0.1</span><span class=\"den\">20</span></span>) + <span class=\"frac\"><span class=\"num\">0.2</span><span class=\"den\">40</span></span> + <span class=\"frac\"><span class=\"num\">0.1</span><span class=\"den\">50</span></span>] &times; 100%<br>= (0.05 + 0.02 + 0.005 + 0.002) &times; 100 = 7.7%? Note: PDF evaluates fractional sum = 0.077 = 77/1000 &rArr; <b>x = 77</b>."}, {"id": "ERR-34", "section": "Error", "num": 34, "type": "mcq", "tag": "JM Jan. 22, 2025 (II)", "q": "The maximum percentage error in the measurement of density of a wire is:<br>[Given, mass of wire = (0.60 &plusmn; 0.003) g, radius of wire = (0.50 &plusmn; 0.01) cm, length of wire = (10.00 &plusmn; 0.05) cm]", "options": ["4%", "5%", "8%", "7%"], "ans": "2", "sol": "% error = (<span class=\"frac\"><span class=\"num\">0.003</span><span class=\"den\">0.60</span></span> + 2&times;<span class=\"frac\"><span class=\"num\">0.01</span><span class=\"den\">0.50</span></span> + <span class=\"frac\"><span class=\"num\">0.05</span><span class=\"den\">10.00</span></span>) &times; 100 = (0.5 + 4 + 0.5)% = <b>5%</b>."}, {"id": "ERR-35", "section": "Error", "num": 35, "type": "mcq", "tag": "JM April 6, 2024 (I)", "q": "To find the spring constant (k) of a spring experimentally, a student commits 2% positive error in the measurement of time and 1% negative error in measurement of mass. The percentage error in determining value of k is:", "options": ["3%", "1%", "4%", "5%"], "ans": "4", "sol": "T = 2&pi;<span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">m</span><span class=\"den\">k</span></span></span></span> &rArr; k &prop; m/T<sup>2</sup>.<br><span class=\"frac\"><span class=\"num\">&Delta;k</span><span class=\"den\">k</span></span> = <span class=\"frac\"><span class=\"num\">&Delta;m</span><span class=\"den\">m</span></span> &minus; 2<span class=\"frac\"><span class=\"num\">&Delta;T</span><span class=\"den\">T</span></span> = (&minus;1%) &minus; 2(+2%) = &minus;5% &rArr; magnitude <b>5%</b>."}, {"id": "ERR-36", "section": "Error", "num": 36, "type": "mcq", "tag": "JM Feb. 1, 2024 (I)", "q": "The radius (r), length (l) and resistance (R) of a metal wire was measured in the laboratory as:<br>r = (0.35 &plusmn; 0.05) cm, R = (100 &plusmn; 10) ohm, l = (15 &plusmn; 0.2) cm.<br>The percentage error in resistivity of the material of the wire is:", "options": ["25.6%", "39.93%", "37.3%", "35.6%"], "ans": "2", "sol": "&rho; = R&pi;r<sup>2</sup>/l &rArr; % error = (<span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">100</span></span> + 2&times;<span class=\"frac\"><span class=\"num\">0.05</span><span class=\"den\">0.35</span></span> + <span class=\"frac\"><span class=\"num\">0.2</span><span class=\"den\">15</span></span>)&times;100 = (10 + 28.57 + 1.33)% &approx; <b>39.93%</b>."}, {"id": "ERR-37", "section": "Error", "num": 37, "type": "mcq", "tag": "JM April 6, 2023 (I)", "q": "Two resistances are given as R<sub>1</sub> = (10 &plusmn; 0.5) &Omega; and R<sub>2</sub> = (15 &plusmn; 0.5) &Omega;. The percentage error in the measurement of equivalent resistance when they are connected in parallel is:", "options": ["6.33", "2.33", "4.33", "5.33"], "ans": "3", "sol": "R<sub>eq</sub> = (10&times;15)/(10+15) = 6 &Omega;.<br><span class=\"frac\"><span class=\"num\">&Delta;R<sub>eq</sub></span><span class=\"den\">R<sub>eq</sub></span></span> = R<sub>eq</sub>(<span class=\"frac\"><span class=\"num\">&Delta;R<sub>1</sub></span><span class=\"den\">R<sub>1</sub><sup>2</sup></span></span> + <span class=\"frac\"><span class=\"num\">&Delta;R<sub>2</sub></span><span class=\"den\">R<sub>2</sub><sup>2</sup></span></span>) = 6(<span class=\"frac\"><span class=\"num\">0.5</span><span class=\"den\">100</span></span> + <span class=\"frac\"><span class=\"num\">0.5</span><span class=\"den\">225</span></span>) = <span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">300</span></span>.<br>% error = (13/300)&times;100 = <b>4.33%</b>."}, {"id": "ERR-38", "section": "Error", "num": 38, "type": "num", "tag": "JM July 28, 2022 (II)", "q": "In an experiment to find acceleration due to gravity (g) using simple pendulum, time period of 0.5 s is measured from time of 100 oscillations with a watch of 1 s resolution. If measured value of length is 10 cm known to 1 mm accuracy, the accuracy in the determination of g is found to be x%. The value of x is ____ .", "options": [], "ans": "5", "sol": "g = 4&pi;<sup>2</sup>l/T<sup>2</sup> &rArr; <span class=\"frac\"><span class=\"num\">&Delta;g</span><span class=\"den\">g</span></span> = <span class=\"frac\"><span class=\"num\">&Delta;l</span><span class=\"den\">l</span></span> + 2<span class=\"frac\"><span class=\"num\">&Delta;t</span><span class=\"den\">t</span></span> = <span class=\"frac\"><span class=\"num\">0.1</span><span class=\"den\">10</span></span> + 2(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">100&times;0.5</span></span>) = 0.01 + 0.04 = 0.05 = <b>5%</b>."}, {"id": "ERR-39", "section": "Error", "num": 39, "type": "mcq", "tag": "JM 8 Jan. 2020 (II)", "q": "A simple pendulum is being used to determine the value of gravitational acceleration g at a certain place. The length of the pendulum is 25.0 cm and a stop watch with 1 s resolution measures the time taken for 40 oscillations to be 50 s. The accuracy in g is:", "options": ["5.40%", "3.40%", "4.40%", "2.40%"], "ans": "3", "sol": "<span class=\"frac\"><span class=\"num\">&Delta;g</span><span class=\"den\">g</span></span> = <span class=\"frac\"><span class=\"num\">0.1</span><span class=\"den\">25.0</span></span> + 2(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">50</span></span>) = 0.004 + 0.04 = 0.044 &rArr; <b>4.40%</b>."}, {"id": "ERR-40", "section": "Error", "num": 40, "type": "mcq", "tag": "JM 2015", "q": "The period of oscillation of a simple pendulum is T = 2&pi;<span class=\"sqrt\"><span class=\"rad\">&radic;</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">g</span></span></span></span>. Measured value of L is 20.0 cm known to 1 mm accuracy and time for 100 oscillations of the pendulum is found to be 90 s using a wrist watch of 1 s resolution. The accuracy in the determination of g is:", "options": ["1%", "5%", "2%", "3%"], "ans": "4", "sol": "% error in g = (<span class=\"frac\"><span class=\"num\">0.1</span><span class=\"den\">20.0</span></span> + 2&times;<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">90</span></span>)&times;100 = 0.5% + 2.22% = 2.72% &approx; <b>3%</b>."}, {"id": "ERR-41", "section": "Error", "num": 41, "type": "mcq", "tag": "JEE Mains: 05 April, 2026 (I)", "q": "In a Vernier calipers, when both jaws touch each other, zero of the Vernier scale is shifted to the right of zero of the main scale and 7<sup>th</sup> Vernier division coincides with a main scale reading. If the value of 1 main scale division is 1 mm and there are 10 Vernier scale divisions, then the Vernier caliper has:", "options": ["0.07 cm negative zero error", "0.7 cm negative zero error", "0.07 cm positive zero error", "0.7 cm positive zero error"], "ans": "3", "sol": "LC = 1 mm / 10 = 0.1 mm. Zero of Vernier is to the right &rArr; positive zero error.<br>Zero error = +(7 &times; 0.1 mm) = +0.7 mm = <b>0.07 cm positive zero error</b>."}, {"id": "ERR-42", "section": "Error", "num": 42, "type": "mcq", "tag": "JEE Mains: 04 April, 2026 (I)", "q": "In a screw gauge when the circular scale is given five complete rotations it moves linearly by 2.5 mm. If the circular scale has 100 divisions, the least count of screw gauge is ____ mm.", "options": ["1 &times; 10<sup>&minus;2</sup>", "1 &times; 10<sup>&minus;3</sup>", "5 &times; 10<sup>&minus;2</sup>", "5 &times; 10<sup>&minus;3</sup>"], "ans": "4", "sol": "Pitch = 2.5 mm / 5 = 0.5 mm.<br>LC = Pitch / 100 = 0.5 / 100 = 0.005 mm = <b>5 &times; 10<sup>&minus;3</sup> mm</b>."}, {"id": "ERR-43", "section": "Error", "num": 43, "type": "mcq", "tag": "JEE Mains: 02 April, 2026 (II)", "q": "In a screw gauge the zero of main scale reference line coincides with the fifth division of the circular scale when two studs are in contact. There are 100 divisions in circular scale and pitch of screw gauge is 0.1 mm. When diameter of a sphere is measured, the reading of main scale is 5 mm and 50<sup>th</sup> division of circular scale coincides with the reference line of main scale. The diameter of sphere is ____ mm.", "options": ["5.045", "5.055", "5.450", "5.550"], "ans": "1", "sol": "LC = 0.1 mm / 100 = 0.001 mm. Positive zero error = +5 &times; 0.001 = +0.005 mm.<br>Observed reading = 5 + 50(0.001) = 5.050 mm.<br>True diameter = 5.050 &minus; 0.005 = <b>5.045 mm</b>."}, {"id": "ERR-44", "section": "Error", "num": 44, "type": "mcq", "tag": "JEE Mains: 28 Jan, 2026 (I)", "q": "When both jaws of vernier callipers touch each other, zero mark of the vernier scale is right to zero mark of main scale, 4<sup>th</sup> mark on vernier scale coincides with certain mark on the main scale. While measuring the length of a cylinder, observer observes 15 divisions on main scale and 5<sup>th</sup> division of vernier scale coincides with a main scale division. Measured length of cylinder is ____ mm.<br>(Least count of Vernier calliper = 0.1 mm).", "options": ["15.5", "15.4", "15.9", "15.1"], "ans": "4", "sol": "Positive zero error = +(4 &times; 0.1) = +0.4 mm.<br>Observed reading = 15 mm + 5(0.1 mm) = 15.5 mm.<br>True length = 15.5 &minus; 0.4 = <b>15.1 mm</b>."}, {"id": "ERR-45", "section": "Error", "num": 45, "type": "mcq", "tag": "JEE Mains: 24 Jan, 2026 (II)", "q": "In a vernier callipers, 50 vernier scale divisions are equal to 48 main scale divisions. If one main scale division = 0.05 mm, then the least count of the vernier callipers is ____ mm.", "options": ["0.002", "0.02", "0.05", "0.005"], "ans": "1", "sol": "1 VSD = (48/50) MSD.<br>LC = 1 MSD &minus; 1 VSD = (2/50) MSD = (2/50) &times; 0.05 mm = <b>0.002 mm</b>."}, {"id": "ERR-46", "section": "Error", "num": 46, "type": "mcq", "tag": "JEE Mains: 23 Jan, 2026 (I)", "q": "In a screw gauge, the zero of the circular scale lies 3 divisions above the horizontal pitch line when their metallic studs are brought in contact. Using this instrument thickness of a sheet is measured. If pitch scale reading is 1 mm and the circular scale reading is 51 then the correct thickness of the sheet is ____ mm. [Assume least count is 0.01 mm].", "options": ["1.54", "1.50", "1.51", "1.48"], "ans": "1", "sol": "Zero above pitch line &rArr; negative zero error = &minus;(3 &times; 0.01) = &minus;0.03 mm.<br>Observed reading = 1 + 51(0.01) = 1.51 mm.<br>Correct thickness = 1.51 &minus; (&minus;0.03) = <b>1.54 mm</b>."}, {"id": "ERR-47", "section": "Error", "num": 47, "type": "mcq", "tag": "JM Jan. 23, 2025 (II)", "q": "The energy of a system is given as E(t) = &alpha;<sup>3</sup> e<sup>&minus;&beta;t</sup>, where t is the time and &beta; = 0.3 s<sup>&minus;1</sup>. The errors in the measurement of &alpha; and t are 1.2% and 1.6%, respectively. At t = 5 s, maximum percentage error in the energy is:", "options": ["4%", "11.6%", "6%", "8.4%"], "ans": "3", "sol": "ln E = 3 ln &alpha; &minus; &beta;t &rArr; (dE/E)<sub>max</sub> = 3(d&alpha;/&alpha;) + &beta;t(dt/t).<br>% error = 3(1.2%) + (0.3 &times; 5)(1.6%) = 3.6% + 2.4% = <b>6%</b>."}];
+    const STORAGE_KEY = 'nta_kpp01_units_error_state_v1';
+
+    // App State
+    let config = {
+      scope: 'all',
+      exclude2026: true,
+      perQLimitSec: 120,
+      totalMinutes: 136,
+      soundOn: true
+    };
+
+    let exam = null; // Active exam state
+    let timerInterval = null;
+    let resChartInstance = null;
+    let audioCtx = null;
+
+    // DOM Helpers
+    const $ = (id) => document.getElementById(id);
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      if (h > 0) {
+        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function playChime(type) {
+      if (!config.soundOn) return;
+      try {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.value = type === 'overtime' ? 660 : 520;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (type === 'overtime' ? 0.35 : 0.2));
+        osc.start();
+        osc.stop(audioCtx.currentTime + (type === 'overtime' ? 0.36 : 0.22));
+      } catch (e) {}
+    }
+
+    // Non-blocking floating toast (bottom-right, never obscures question)
+    function showToast(title, body, variant) {
+      const container = $('toast-container');
+      const el = document.createElement('div');
+      const colors = variant === 'danger'
+        ? 'bg-red-600 text-white border-red-700'
+        : variant === 'warn'
+        ? 'bg-amber-500 text-slate-950 border-amber-600'
+        : 'bg-slate-800 text-white border-slate-700';
+      el.className = `toast-enter pointer-events-auto rounded-xl border shadow-lg px-3.5 py-2.5 flex items-start gap-2.5 ${colors}`;
+      el.innerHTML = `
+        <div class="text-base leading-none mt-0.5">${variant === 'danger' ? '⏱️' : variant === 'warn' ? '⚠️' : 'ℹ️'}</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs font-extrabold leading-tight">${title}</div>
+          <div class="text-[11px] opacity-95 mt-0.5 leading-snug">${body}</div>
+        </div>
+        <button type="button" class="toast-close text-xs font-bold opacity-80 hover:opacity-100 px-1">&times;</button>
+      `;
+      el.querySelector('.toast-close').addEventListener('click', () => el.remove());
+      container.appendChild(el);
+      const ttl = variant === 'danger' ? 6000 : 4200;
+      setTimeout(() => { if (el.parentNode) el.remove(); }, ttl);
+    }
+
+    function saveState() {
+      if (!exam || exam.submitted) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ config, exam }));
+      } catch (e) {}
+    }
+
+    function clearSavedState() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function checkSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.exam && !parsed.exam.submitted && Array.isArray(parsed.exam.questions) && parsed.exam.questions.length > 0) {
+          const answeredCount = parsed.exam.states.filter(s => s.ans !== '').length;
+          $('resume-meta').textContent = `${parsed.exam.title} • ${answeredCount}/${parsed.exam.questions.length} answered • ${formatClock(parsed.exam.remainingSec)} left`;
+          $('resume-banner').classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    // ==================== START SCREEN LOGIC ====================
+    function is2026Question(q) {
+      return typeof q.tag === 'string' && q.tag.includes('2026');
+    }
+
+    function getBasePool() {
+      return config.exclude2026
+        ? ALL_QUESTIONS.filter(q => !is2026Question(q))
+        : ALL_QUESTIONS.slice();
+    }
+
+    function getQuestionCountForScope(scope) {
+      const pool = getBasePool();
+      if (scope === 'ud') return pool.filter(q => q.section === 'Unit and Dimension').length;
+      if (scope === 'err') return pool.filter(q => q.section === 'Error').length;
+      return pool.length;
+    }
+
+    function syncExclude2026UI() {
+      const btn = $('toggle-exclude-2026');
+      const dot = $('exclude-2026-dot');
+      const lbl = $('exclude-2026-label');
+      if (config.exclude2026) {
+        btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600';
+        lbl.textContent = '2026 PYQs Excluded (Saved for PYP)';
+      } else {
+        btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+        lbl.textContent = 'Include 2026 PYQs (All Years)';
+      }
+
+      const pool = getBasePool();
+      const ud = pool.filter(q => q.section === 'Unit and Dimension');
+      const err = pool.filter(q => q.section === 'Error');
+      const udNum = ud.filter(q => q.type === 'num').length;
+      const errNum = err.filter(q => q.type === 'num').length;
+
+      $('badge-scope-all').textContent = `${pool.length} Qs`;
+      $('desc-scope-all').textContent = `${ud.length} Unit & Dimension + ${err.length} Error PYQs`;
+      $('badge-scope-ud').textContent = `${ud.length} Qs`;
+      $('desc-scope-ud').textContent = `${ud.length - udNum} MCQs + ${udNum} Numerical`;
+      $('badge-scope-err').textContent = `${err.length} Qs`;
+      $('desc-scope-err').textContent = `${err.length - errNum} MCQs + ${errNum} Numericals`;
+
+      updateAutoTotalDuration();
+    }
+
+    $('toggle-exclude-2026').addEventListener('click', () => {
+      config.exclude2026 = !config.exclude2026;
+      syncExclude2026UI();
+    });
+
+    function updateAutoTotalDuration() {
+      const qCount = getQuestionCountForScope(config.scope);
+      const mins = Math.max(5, Math.round((qCount * config.perQLimitSec) / 60));
+      config.totalMinutes = mins;
+      $('total-duration-min').value = mins;
+    }
+
+    document.querySelectorAll('.scope-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        config.scope = btn.dataset.scope;
+        document.querySelectorAll('.scope-card').forEach(b => {
+          b.classList.remove('border-blue-600', 'bg-blue-50/60');
+          b.classList.add('border-slate-200', 'bg-white');
+        });
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-blue-600', 'bg-blue-50/60');
+        updateAutoTotalDuration();
+      });
+    });
+
+    document.querySelectorAll('.limit-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        config.perQLimitSec = parseInt(btn.dataset.limit, 10);
+        $('custom-limit-sec').value = '';
+        document.querySelectorAll('.limit-card').forEach(b => {
+          b.classList.remove('border-blue-600', 'bg-blue-50/60');
+          b.classList.add('border-slate-200', 'bg-white');
+        });
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-blue-600', 'bg-blue-50/60');
+        updateAutoTotalDuration();
+      });
+    });
+
+    $('custom-limit-sec').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!isNaN(val) && val >= 15 && val <= 600) {
+        config.perQLimitSec = val;
+        document.querySelectorAll('.limit-card').forEach(b => {
+          b.classList.remove('border-blue-600', 'bg-blue-50/60');
+          b.classList.add('border-slate-200', 'bg-white');
+        });
+        updateAutoTotalDuration();
+      }
+    });
+
+    $('total-duration-min').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!isNaN(val) && val >= 5 && val <= 480) {
+        config.totalMinutes = val;
+      }
+    });
+
+    function syncSoundButtons() {
+      $('toggle-sound-start').textContent = config.soundOn ? 'Sound: ON' : 'Sound: OFF';
+      $('toggle-sound-start').className = config.soundOn
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-300 text-slate-800 transition';
+      $('btn-sound-exam').textContent = config.soundOn ? '🔔' : '🔕';
+    }
+
+    $('toggle-sound-start').addEventListener('click', () => {
+      config.soundOn = !config.soundOn;
+      syncSoundButtons();
+    });
+
+    $('btn-sound-exam').addEventListener('click', () => {
+      config.soundOn = !config.soundOn;
+      syncSoundButtons();
+    });
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestionList(scope) {
+      const pool = getBasePool();
+      if (scope === 'ud') return pool.filter(q => q.section === 'Unit and Dimension');
+      if (scope === 'err') return pool.filter(q => q.section === 'Error');
+      return pool;
+    }
+
+    function launchExam(questionList, title) {
+      const totalSec = Math.max(300, Math.round(config.totalMinutes * 60));
+      exam = {
+        title: title,
+        questions: questionList,
+        perQLimitSec: config.perQLimitSec,
+        totalSec: totalSec,
+        remainingSec: totalSec,
+        currentIdx: 0,
+        paused: false,
+        submitted: false,
+        states: questionList.map(() => ({
+          visited: false,
+          ans: '',
+          marked: false,
+          timeSec: 0,
+          warn75Shown: false,
+          overtimeFlag: false
+        }))
+      };
+      exam.states[0].visited = true;
+      enterExamView();
+    }
+
+    $('btn-start-exam').addEventListener('click', () => {
+      const qList = buildQuestionList(config.scope);
+      const suffix = config.exclude2026 ? ' • No 2026' : '';
+      const titles = {
+        all: `Full KPP 01 (${qList.length} PYQs${suffix})`,
+        ud: `Unit & Dimension (${qList.length} PYQs${suffix})`,
+        err: `Error Analysis (${qList.length} PYQs${suffix})`
+      };
+      launchExam(qList, titles[config.scope] || 'Revision KPP 01');
+    });
+
+    $('btn-resume-saved').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (parsed && parsed.exam) {
+          config = parsed.config || config;
+          exam = parsed.exam;
+          exam.paused = false;
+          syncSoundButtons();
+          enterExamView();
+        }
+      } catch (e) {}
+    });
+
+    $('btn-discard-saved').addEventListener('click', () => {
+      clearSavedState();
+      $('resume-banner').classList.add('hidden');
+    });
+
+    // ==================== EXAM ENGINE ====================
+    function enterExamView() {
+      $('view-start').classList.add('hidden');
+      $('view-results').classList.add('hidden');
+      $('view-exam').classList.remove('hidden');
+      $('exam-header-title').textContent = exam.title;
+      $('q-limit-display').textContent = formatClock(exam.perQLimitSec);
+      syncSoundButtons();
+      renderSectionTabs();
+      renderCurrentQuestion();
+      renderPalette();
+      startExamTimer();
+      saveState();
+    }
+
+    function startExamTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplays();
+      timerInterval = setInterval(() => {
+        if (!exam || exam.paused || exam.submitted) return;
+        exam.remainingSec = Math.max(0, exam.remainingSec - 1);
+        const st = exam.states[exam.currentIdx];
+        st.timeSec += 1;
+
+        const lim = exam.perQLimitSec;
+        const warnAt = Math.floor(lim * 0.75);
+
+        // 75% Heads-Up Warning (non-blocking toast)
+        if (!st.warn75Shown && st.timeSec >= warnAt && st.timeSec < lim) {
+          st.warn75Shown = true;
+          const left = lim - st.timeSec;
+          playChime('warn');
+          showToast(
+            `Pace Check — Q${exam.currentIdx + 1}`,
+            `${left}s remaining before your ${formatClock(lim)} per-question limit.`,
+            'warn'
+          );
+        }
+
+        // 100% Overtime Warning & Auto-Flag (non-blocking toast)
+        if (!st.overtimeFlag && st.timeSec >= lim) {
+          st.overtimeFlag = true;
+          playChime('overtime');
+          showToast(
+            `Time Limit Exceeded — Q${exam.currentIdx + 1}`,
+            `Crossed ${formatClock(lim)} limit. Question flagged as Overtime (you can keep solving).`,
+            'danger'
+          );
+          $('q-overtime-flag').classList.remove('hidden');
+          renderPalette();
+        }
+
+        updateTimerDisplays();
+        if (exam.remainingSec % 5 === 0) saveState();
+
+        if (exam.remainingSec <= 0) {
+          showToast('Time Up!', 'Overall exam timer reached 00:00. Auto-submitting your test.', 'danger');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplays() {
+      if (!exam) return;
+      $('total-timer-display').textContent = formatClock(exam.remainingSec);
+      const st = exam.states[exam.currentIdx];
+      $('q-timer-display').textContent = formatClock(st.timeSec);
+
+      const pill = $('q-timer-pill');
+      const lim = exam.perQLimitSec;
+      pill.classList.remove('bg-slate-800', 'border-slate-600', 'bg-amber-500', 'text-slate-950', 'border-amber-400', 'bg-red-600', 'text-white', 'border-red-400', 'pulse-overtime');
+
+      if (st.timeSec >= lim) {
+        pill.classList.add('bg-red-600', 'text-white', 'border-red-400', 'pulse-overtime');
+      } else if (st.timeSec >= Math.floor(lim * 0.75)) {
+        pill.classList.add('bg-amber-500', 'text-slate-950', 'border-amber-400');
+      } else {
+        pill.classList.add('bg-slate-800', 'border-slate-600');
+      }
+
+      const overtimeTotal = exam.states.filter(s => s.overtimeFlag).length;
+      const otBadge = $('overtime-counter-badge');
+      otBadge.textContent = `Overtime: ${overtimeTotal}`;
+      if (overtimeTotal > 0) {
+        otBadge.className = 'px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold border border-red-200';
+      } else {
+        otBadge.className = 'px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold';
+      }
+    }
+
+    function renderSectionTabs() {
+      const container = $('section-tabs');
+      const sections = [];
+      exam.questions.forEach((q, idx) => {
+        if (!sections.some(s => s.name === q.section)) {
+          sections.push({ name: q.section, firstIdx: idx, count: 0 });
+        }
+        sections.find(s => s.name === q.section).count++;
+      });
+
+      const currentSection = exam.questions[exam.currentIdx].section;
+      container.innerHTML = sections.map(sec => {
+        const active = sec.name === currentSection;
+        return `<button type="button" data-idx="${sec.firstIdx}" class="sec-tab px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition ${active ? 'bg-blue-700 text-white shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">${sec.name} (${sec.count})</button>`;
+      }).join('');
+
+      container.querySelectorAll('.sec-tab').forEach(btn => {
+        btn.addEventListener('click', () => goToQuestion(parseInt(btn.dataset.idx, 10)));
+      });
+    }
+
+    function goToQuestion(idx) {
+      if (!exam || idx < 0 || idx >= exam.questions.length) return;
+      exam.currentIdx = idx;
+      exam.states[idx].visited = true;
+      renderSectionTabs();
+      renderCurrentQuestion();
+      renderPalette();
+      updateTimerDisplays();
+      saveState();
+    }
+
+    function renderCurrentQuestion() {
+      const q = exam.questions[exam.currentIdx];
+      const st = exam.states[exam.currentIdx];
+
+      $('q-number-label').textContent = `Question ${exam.currentIdx + 1} of ${exam.questions.length}`;
+      $('q-section-pill').textContent = q.section;
+      $('q-type-pill').textContent = q.type === 'mcq' ? 'Single Choice MCQ (+4 / −1)' : 'Numerical Value (+4 / −1)';
+      $('q-pyq-tag').textContent = q.tag ? `[${q.tag}]` : '';
+      $('q-overtime-flag').classList.toggle('hidden', !st.overtimeFlag);
+
+      $('q-text').innerHTML = q.q;
+      $('q-scroll-area').scrollTop = 0;
+
+      if (q.type === 'mcq') {
+        $('num-container').classList.add('hidden');
+        const optContainer = $('mcq-options');
+        optContainer.classList.remove('hidden');
+        optContainer.innerHTML = q.options.map((optHtml, i) => {
+          const optVal = String(i + 1);
+          const selected = st.ans === optVal;
+          return `
+            <button type="button" data-opt="${optVal}" class="opt-btn w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${selected ? 'border-blue-600 bg-blue-50/80 shadow-sm' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+              <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${selected ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 text-slate-600'}">${optVal}</span>
+              <span class="text-sm sm:text-base text-slate-800 leading-snug">${optHtml}</span>
+            </button>
+          `;
+        }).join('');
+
+        optContainer.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            st.ans = btn.dataset.opt;
+            renderCurrentQuestion();
+            renderPalette();
+            saveState();
+          });
+        });
+      } else {
+        $('mcq-options').classList.add('hidden');
+        $('num-container').classList.remove('hidden');
+        $('num-input').value = st.ans;
+      }
+
+      $('btn-prev').disabled = exam.currentIdx === 0;
+      $('btn-prev').classList.toggle('opacity-40', exam.currentIdx === 0);
+      $('btn-next').disabled = exam.currentIdx === exam.questions.length - 1;
+      $('btn-next').classList.toggle('opacity-40', exam.currentIdx === exam.questions.length - 1);
+    }
+
+    function getStatusClass(st) {
+      if (!st.visited) return 'st-not-visited';
+      if (st.ans !== '' && st.marked) return 'st-ans-marked';
+      if (st.marked) return 'st-marked';
+      if (st.ans !== '') return 'st-answered';
+      return 'st-not-answered';
+    }
+
+    function renderPalette() {
+      let cAns = 0, cNotAns = 0, cNotVis = 0, cMarked = 0;
+      const html = exam.states.map((st, idx) => {
+        const cls = getStatusClass(st);
+        if (cls === 'st-not-visited') cNotVis++;
+        else if (cls === 'st-not-answered') cNotAns++;
+        else if (cls === 'st-answered') cAns++;
+        else if (cls === 'st-marked' || cls === 'st-ans-marked') {
+          cMarked++;
+          if (cls === 'st-ans-marked') cAns++;
+        }
+        const curCls = idx === exam.currentIdx ? 'current' : '';
+        const otBadge = st.overtimeFlag ? '<span class="overtime-dot" title="Exceeded per-question time limit">!</span>' : '';
+        return `<button type="button" data-idx="${idx}" class="q-btn ${cls} ${curCls}">${idx + 1}${otBadge}</button>`;
+      }).join('');
+
+      $('cnt-answered').textContent = cAns;
+      $('cnt-not-answered').textContent = cNotAns;
+      $('cnt-not-visited').textContent = cNotVis;
+      $('cnt-marked').textContent = cMarked;
+
+      const grid = $('palette-grid');
+      grid.innerHTML = html;
+      grid.querySelectorAll('.q-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          goToQuestion(parseInt(btn.dataset.idx, 10));
+          // Close mobile drawer if open
+          if (window.innerWidth < 1024) {
+            $('palette-sidebar').classList.add('hidden');
+            $('palette-sidebar').classList.remove('fixed', 'inset-y-0', 'right-0', 'flex', 'shadow-2xl');
+          }
+        });
+      });
+    }
+
+    // Numerical Input & Keypad
+    $('num-input').addEventListener('input', (e) => {
+      if (!exam) return;
+      const cleaned = e.target.value.replace(/[^0-9.\-]/g, '');
+      e.target.value = cleaned;
+      exam.states[exam.currentIdx].ans = cleaned.trim();
+      renderPalette();
+      saveState();
+    });
+
+    document.querySelectorAll('.kp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!exam) return;
+        const key = btn.dataset.key;
+        const inp = $('num-input');
+        let v = inp.value;
+        if (key === 'CLEAR') v = '';
+        else if (key === 'BACK') v = v.slice(0, -1);
+        else if (key === '.' && v.includes('.')) return;
+        else if (key === '-' && v.length > 0) return;
+        else v += key;
+        inp.value = v;
+        exam.states[exam.currentIdx].ans = v.trim();
+        renderPalette();
+        saveState();
+      });
+    });
+
+    // Bottom Action Buttons
+    $('btn-save-next').addEventListener('click', () => {
+      exam.states[exam.currentIdx].marked = false;
+      if (exam.currentIdx < exam.questions.length - 1) goToQuestion(exam.currentIdx + 1);
+      else { renderPalette(); saveState(); showToast('Last Question', 'You are on the final question. Click Submit when ready.', 'info'); }
+    });
+
+    $('btn-save-mark').addEventListener('click', () => {
+      exam.states[exam.currentIdx].marked = true;
+      if (exam.currentIdx < exam.questions.length - 1) goToQuestion(exam.currentIdx + 1);
+      else { renderPalette(); saveState(); }
+    });
+
+    $('btn-mark-next').addEventListener('click', () => {
+      exam.states[exam.currentIdx].marked = true;
+      if (exam.currentIdx < exam.questions.length - 1) goToQuestion(exam.currentIdx + 1);
+      else { renderPalette(); saveState(); }
+    });
+
+    $('btn-clear').addEventListener('click', () => {
+      const st = exam.states[exam.currentIdx];
+      st.ans = '';
+      st.marked = false;
+      renderCurrentQuestion();
+      renderPalette();
+      saveState();
+    });
+
+    $('btn-prev').addEventListener('click', () => goToQuestion(exam.currentIdx - 1));
+    $('btn-next').addEventListener('click', () => goToQuestion(exam.currentIdx + 1));
+
+    // Mobile Palette Drawer
+    $('btn-palette-mobile').addEventListener('click', () => {
+      const sb = $('palette-sidebar');
+      sb.classList.remove('hidden');
+      sb.classList.add('fixed', 'inset-y-0', 'right-0', 'flex', 'shadow-2xl');
+    });
+    $('btn-close-palette').addEventListener('click', () => {
+      const sb = $('palette-sidebar');
+      sb.classList.add('hidden');
+      sb.classList.remove('fixed', 'inset-y-0', 'right-0', 'flex', 'shadow-2xl');
+    });
+
+    // Pause / Resume
+    $('btn-pause').addEventListener('click', () => {
+      if (!exam || exam.submitted) return;
+      exam.paused = true;
+      $('modal-pause').classList.remove('hidden');
+    });
+    $('btn-resume-pause').addEventListener('click', () => {
+      if (!exam) return;
+      exam.paused = false;
+      $('modal-pause').classList.add('hidden');
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (!exam || exam.submitted || exam.paused) return;
+      if (!$('modal-submit').classList.contains('hidden')) return;
+      const q = exam.questions[exam.currentIdx];
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+
+      if (q.type === 'mcq' && ['1', '2', '3', '4'].includes(e.key) && activeTag !== 'INPUT') {
+        exam.states[exam.currentIdx].ans = e.key;
+        renderCurrentQuestion();
+        renderPalette();
+        saveState();
+      } else if (e.key === 'ArrowRight' && activeTag !== 'INPUT') {
+        goToQuestion(exam.currentIdx + 1);
+      } else if (e.key === 'ArrowLeft' && activeTag !== 'INPUT') {
+        goToQuestion(exam.currentIdx - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        $('btn-save-next').click();
+      }
+    });
+
+    // Submit Flow
+    function openSubmitModal() {
+      const answered = exam.states.filter(s => s.ans !== '').length;
+      const unanswered = exam.questions.length - answered;
+      const marked = exam.states.filter(s => s.marked).length;
+      const overtime = exam.states.filter(s => s.overtimeFlag).length;
+      $('modal-submit-stats').innerHTML = `
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-slate-500">Answered</div><div class="text-lg font-extrabold text-emerald-700">${answered}</div></div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500">Unanswered</div><div class="text-lg font-extrabold text-slate-700">${unanswered}</div></div>
+        <div class="p-3 rounded-xl bg-violet-50 border border-violet-200"><div class="text-slate-500">Marked for Review</div><div class="text-lg font-extrabold text-violet-700">${marked}</div></div>
+        <div class="p-3 rounded-xl bg-red-50 border border-red-200"><div class="text-slate-500">Overtime Flagged</div><div class="text-lg font-extrabold text-red-700">${overtime}</div></div>
+      `;
+      $('modal-submit').classList.remove('hidden');
+    }
+
+    $('btn-submit-top').addEventListener('click', openSubmitModal);
+    $('btn-submit-palette').addEventListener('click', openSubmitModal);
+    $('btn-cancel-submit').addEventListener('click', () => $('modal-submit').classList.add('hidden'));
+    $('btn-confirm-submit').addEventListener('click', () => {
+      $('modal-submit').classList.add('hidden');
+      submitExam();
+    });
+
+    // ==================== EVALUATION & ANALYTICS ====================
+    function isAnswerCorrect(q, userAns) {
+      if (userAns === '') return false;
+      if (q.type === 'mcq') return userAns === q.ans;
+      const u = parseFloat(userAns);
+      const c = parseFloat(q.ans);
+      if (isNaN(u) || isNaN(c)) return userAns.trim() === q.ans.trim();
+      return Math.abs(u - c) < 1e-4;
+    }
+
+    function submitExam() {
+      if (!exam) return;
+      exam.submitted = true;
+      if (timerInterval) clearInterval(timerInterval);
+      clearSavedState();
+
+      $('view-exam').classList.add('hidden');
+      $('view-results').classList.remove('hidden');
+      window.scrollTo(0, 0);
+
+      renderResults();
+    }
+
+    function renderResults() {
+      const N = exam.questions.length;
+      const maxScore = N * 4;
+      let score = 0, correct = 0, wrong = 0, unattempted = 0, overtime = 0;
+      let fastCorrect = 0, slowCorrect = 0, fastWrong = 0, slowWrong = 0;
+      let totalTimeSpent = 0;
+
+      const secStats = {};
+      const evaluated = exam.questions.map((q, idx) => {
+        const st = exam.states[idx];
+        totalTimeSpent += st.timeSec;
+        if (st.overtimeFlag) overtime++;
+
+        let status = 'unattempted';
+        let marks = 0;
+        if (st.ans !== '') {
+          if (isAnswerCorrect(q, st.ans)) {
+            status = 'correct';
+            marks = 4;
+            correct++;
+            if (st.overtimeFlag) slowCorrect++;
+            else fastCorrect++;
+          } else {
+            status = 'wrong';
+            marks = -1;
+            wrong++;
+            if (st.overtimeFlag) slowWrong++;
+            else fastWrong++;
+          }
+        } else {
+          unattempted++;
+        }
+        score += marks;
+
+        if (!secStats[q.section]) {
+          secStats[q.section] = { count: 0, correct: 0, wrong: 0, score: 0, time: 0, overtime: 0 };
+        }
+        const ss = secStats[q.section];
+        ss.count++;
+        ss.score += marks;
+        ss.time += st.timeSec;
+        if (status === 'correct') ss.correct++;
+        if (status === 'wrong') ss.wrong++;
+        if (st.overtimeFlag) ss.overtime++;
+
+        return { idx, q, st, status, marks };
+      });
+
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const avgTime = N > 0 ? Math.round(totalTimeSpent / N) : 0;
+
+      $('res-score').textContent = `${score} / ${maxScore}`;
+      $('res-subtitle').textContent = `${exam.title} • Per-Q Limit: ${formatClock(exam.perQLimitSec)} • Total Time Spent: ${formatClock(totalTimeSpent)}`;
+
+      $('res-kpis').innerHTML = [
+        { label: 'Accuracy', val: `${accuracy}%`, cls: 'text-blue-700' },
+        { label: 'Correct (+4)', val: correct, cls: 'text-emerald-700' },
+        { label: 'Incorrect (−1)', val: wrong, cls: 'text-red-600' },
+        { label: 'Unattempted', val: unattempted, cls: 'text-slate-600' },
+        { label: 'Avg Time / Q', val: formatClock(avgTime), cls: 'text-indigo-700' },
+        { label: 'Overtime Flagged', val: overtime, cls: overtime > 0 ? 'text-red-600' : 'text-emerald-700' }
+      ].map(k => `
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${k.label}</div>
+          <div class="text-xl font-extrabold mt-1 ${k.cls}">${k.val}</div>
+        </div>
+      `).join('');
+
+      // Section table
+      $('res-section-tbody').innerHTML = Object.entries(secStats).map(([name, s]) => {
+        const att = s.correct + s.wrong;
+        const acc = att > 0 ? Math.round((s.correct / att) * 100) : 0;
+        const avg = s.count > 0 ? Math.round(s.time / s.count) : 0;
+        return `
+          <tr>
+            <td class="py-2.5 pr-2 font-bold text-slate-800">${name} <span class="text-slate-400 font-normal">(${s.count})</span></td>
+            <td class="py-2.5 px-2 text-center font-extrabold text-slate-900">${s.score}/${s.count * 4}</td>
+            <td class="py-2.5 px-2 text-center font-semibold text-blue-700">${acc}%</td>
+            <td class="py-2.5 px-2 text-center font-mono text-slate-700">${formatClock(avg)}</td>
+            <td class="py-2.5 pl-2 text-center font-bold ${s.overtime > 0 ? 'text-red-600' : 'text-emerald-700'}">${s.overtime}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Chart.js Quadrant Bar Chart
+      if (resChartInstance) resChartInstance.destroy();
+      const ctx = $('res-chart').getContext('2d');
+      resChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Fast & Correct', 'Slow & Correct', 'Fast & Wrong', 'Slow & Wrong (Trap)', 'Unattempted'],
+          datasets: [{
+            label: 'Questions',
+            data: [fastCorrect, slowCorrect, fastWrong, slowWrong, unattempted],
+            backgroundColor: ['#16a34a', '#eab308', '#f97316', '#dc2626', '#94a3b8'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { precision: 0 } },
+            x: { ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      // Redo Weak / Overtime Button
+      const weakQs = evaluated.filter(e => e.status === 'wrong' || e.st.overtimeFlag).map(e => e.q);
+      const redoBtn = $('btn-redo-weak');
+      if (weakQs.length > 0) {
+        redoBtn.classList.remove('hidden');
+        redoBtn.textContent = `Redo Wrong & Overtime (${weakQs.length} Qs)`;
+        redoBtn.onclick = () => {
+          config.totalMinutes = Math.max(5, Math.round((weakQs.length * config.perQLimitSec) / 60));
+          launchExam(weakQs, `Targeted Redo — Wrong & Overtime (${weakQs.length} Qs)`);
+        };
+      } else {
+        redoBtn.classList.add('hidden');
+      }
+
+      // Filter Pills & Review Cards
+      const filters = [
+        { id: 'all', label: `All (${N})` },
+        { id: 'overtime', label: `Overtime (${overtime})` },
+        { id: 'wrong', label: `Wrong (${wrong})` },
+        { id: 'traps', label: `Time Traps (${slowWrong})` },
+        { id: 'unattempted', label: `Unattempted (${unattempted})` },
+        { id: 'correct', label: `Correct (${correct})` }
+      ];
+      let activeFilter = 'all';
+
+      function renderFilterBar() {
+        $('review-filters').innerHTML = filters.map(f => `
+          <button type="button" data-filter="${f.id}" class="rev-flt px-3 py-1.5 rounded-lg text-xs font-bold transition ${activeFilter === f.id ? 'bg-blue-700 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">${f.label}</button>
+        `).join('');
+        $('review-filters').querySelectorAll('.rev-flt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.dataset.filter;
+            renderFilterBar();
+            renderReviewList();
+          });
+        });
+      }
+
+      function renderReviewList() {
+        const list = evaluated.filter(item => {
+          if (activeFilter === 'overtime') return item.st.overtimeFlag;
+          if (activeFilter === 'wrong') return item.status === 'wrong';
+          if (activeFilter === 'traps') return item.status === 'wrong' && item.st.overtimeFlag;
+          if (activeFilter === 'unattempted') return item.status === 'unattempted';
+          if (activeFilter === 'correct') return item.status === 'correct';
+          return true;
+        });
+
+        if (list.length === 0) {
+          $('review-list').innerHTML = '<div class="text-center py-8 text-sm text-slate-500">No questions match this filter.</div>';
+          return;
+        }
+
+        $('review-list').innerHTML = list.map(item => {
+          const { idx, q, st, status, marks } = item;
+          const borderCls = status === 'correct' ? 'border-emerald-200 bg-emerald-50/20' : status === 'wrong' ? 'border-red-200 bg-red-50/20' : 'border-slate-200 bg-white';
+          const statusBadge = status === 'correct'
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold text-[11px]">CORRECT (+4)</span>'
+            : status === 'wrong'
+            ? '<span class="px-2 py-0.5 rounded bg-red-100 text-red-800 font-extrabold text-[11px]">WRONG (&minus;1)</span>'
+            : '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-extrabold text-[11px]">UNATTEMPTED (0)</span>';
+
+          const otExtra = st.overtimeFlag
+            ? `<span class="px-2 py-0.5 rounded bg-red-600 text-white font-extrabold text-[11px]">OVERTIME (+${formatClock(st.timeSec - exam.perQLimitSec)})</span>`
+            : '';
+
+          let optsBlock = '';
+          if (q.type === 'mcq') {
+            optsBlock = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">' + q.options.map((opt, oi) => {
+              const v = String(oi + 1);
+              const isCorr = v === q.ans;
+              const isUser = v === st.ans;
+              let cls = 'border-slate-200 bg-white text-slate-700';
+              if (isCorr) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+              else if (isUser && !isCorr) cls = 'border-red-400 bg-red-50 text-red-900';
+              return `<div class="p-2.5 rounded-lg border text-xs sm:text-sm flex items-start gap-2 ${cls}"><span class="font-extrabold">(${v})</span><span>${opt}</span></div>`;
+            }).join('') + '</div>';
+          } else {
+            optsBlock = `
+              <div class="mt-3 flex flex-wrap gap-3 text-xs sm:text-sm">
+                <div class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200">Your Answer: <b class="font-mono">${st.ans || '—'}</b></div>
+                <div class="px-3 py-1.5 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900">Correct Answer: <b class="font-mono">${q.ans}</b></div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="rounded-xl border p-4 ${borderCls}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-extrabold text-sm text-slate-900">Q${idx + 1}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${q.section}</span>
+                  ${statusBadge}
+                  ${otExtra}
+                </div>
+                <div class="flex items-center gap-2 text-xs font-mono font-bold ${st.overtimeFlag ? 'text-red-600' : 'text-slate-600'}">
+                  <span>⏱ ${formatClock(st.timeSec)}</span>
+                  <span class="text-slate-400 font-sans font-normal">[${q.tag}]</span>
+                </div>
+              </div>
+              <div class="text-sm sm:text-base text-slate-900 leading-relaxed">${q.q}</div>
+              ${optsBlock}
+              <details class="mt-3 bg-blue-50/70 border border-blue-200 rounded-lg p-3" ${status !== 'correct' ? 'open' : ''}>
+                <summary class="text-xs font-extrabold text-blue-900 cursor-pointer select-none">Official Step-by-Step Solution</summary>
+                <div class="mt-2 text-xs sm:text-sm text-slate-800 leading-relaxed">${q.sol}</div>
+              </details>
+            </article>
+          `;
+        }).join('');
+      }
+
+      renderFilterBar();
+      renderReviewList();
+    }
+
+    $('btn-new-exam').addEventListener('click', () => {
+      $('view-results').classList.add('hidden');
+      $('view-start').classList.remove('hidden');
+      checkSavedState();
+    });
+
+    // Init
+    syncSoundButtons();
+    syncExclude2026UI();
+    checkSavedState();
+  </script>
+</body>
+</html>
