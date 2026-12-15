@@ -1328,7 +1328,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <span>Study Hub · Self-hosted on GitHub Pages</span>
+      <span>Study Hub · Personal Study Library</span>
       <button type="button" id="ownerTriggerBtn" class="footer-owner-btn" aria-label="Owner Mode settings" title="Owner Mode (Ctrl+Shift+U)">
         <span id="ownerTriggerIcon" aria-hidden="true"></span>
         <span id="ownerTriggerLabel" class="sr-only">Owner Mode</span>
@@ -1774,6 +1774,17 @@
         return 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
       }
 
+      function parseManifestText(text, contentType) {
+        const trimmed = String(text || '').trim();
+        const ct = String(contentType || '').toLowerCase();
+        if (!trimmed) return [];
+        if (ct.includes('text/html') || trimmed.startsWith('<')) {
+          return [];
+        }
+        const parsed = JSON.parse(trimmed);
+        return Array.isArray(parsed) ? parsed : [];
+      }
+
       const StudyHubCore = {
         SUBJECTS,
         MATERIAL_TYPES,
@@ -1798,7 +1809,8 @@
         filterAndSortItems,
         computeSubjectCounts,
         retryOnConflict,
-        generateId
+        generateId,
+        parseManifestText
       };
 
       global.StudyHubCore = StudyHubCore;
@@ -2215,6 +2227,18 @@
       /* ======================================================================
          6. DATA LOADING
       ====================================================================== */
+      async function syncOwnerManifestSilently() {
+        if (!state.ownerConfig) return;
+        try {
+          const { items } = await fetchManifestFromGitHub(state.ownerConfig);
+          state.items = items;
+          state.loadError = null;
+          renderAll();
+        } catch (e) {
+          // Silent fallback: keep already-loaded static library state
+        }
+      }
+
       async function loadLibrary() {
         state.loading = true;
         state.loadError = null;
@@ -2228,12 +2252,8 @@
             throw new Error(`Could not load study library (HTTP ${res.status}).`);
           } else {
             const text = await res.text();
-            if (!text.trim()) {
-              state.items = [];
-            } else {
-              const parsed = JSON.parse(text);
-              state.items = Array.isArray(parsed) ? parsed : [];
-            }
+            const contentType = res.headers ? res.headers.get('content-type') : '';
+            state.items = parseManifestText(text, contentType);
           }
         } catch (err) {
           state.loadError = err && err.message ? err.message : 'Unable to fetch study library.';
@@ -2241,6 +2261,10 @@
         } finally {
           state.loading = false;
           renderAll();
+        }
+
+        if (state.ownerConfig) {
+          syncOwnerManifestSilently();
         }
       }
 
@@ -3161,6 +3185,7 @@
             closeModal('ownerModalBackdrop');
             renderAll();
             showToast('Owner Mode unlocked on this device');
+            syncOwnerManifestSilently();
           } catch (storageErr) {
             setAlertBox(els.ownerModalStatus, 'error', storageErr.message);
           }

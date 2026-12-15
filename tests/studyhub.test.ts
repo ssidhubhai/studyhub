@@ -178,3 +178,13 @@ test('retryOnConflict retries HTTP 409 SHA conflicts and fails immediately on 40
   }, /Bad credentials/);
   assert.equal(authCalls, 1);
 });
+
+test('parseManifestText gracefully handles empty responses and SPA HTML fallbacks', () => {
+  assert.deepEqual([...core.parseManifestText('', 'application/json')], []);
+  assert.deepEqual([...core.parseManifestText('<!doctype html><html></html>', 'text/html')], []);
+  assert.deepEqual([...core.parseManifestText('<html>Not found</html>', '')], []);
+  const parsed = core.parseManifestText('[{"id":"1","title":"Notes"}]', 'application/json');
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].title, 'Notes');
+  assert.throws(() => core.parseManifestText('{bad json', 'application/json'));
+});
