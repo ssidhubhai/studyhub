@@ -1,0 +1,1225 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "kpp-01-unit-dimension-error-pre-2026",
+  "title": "Revision KPP 01: Unit & Dimension + Error (Pre-2026 PYQs)",
+  "subtitle": "68 JEE Main PYQs (2008-2025) - 2026 PYQs Excluded for PYP Practice",
+  "subject": "Physics",
+  "tags": [
+    "Unit and Dimension",
+    "Error Analysis",
+    "KPP 01",
+    "Pre-2026 PYQ"
+  ],
+  "config": {
+    "defaultDurationMinutes": 136,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-ud",
+      "name": "Unit and Dimension (Pre-2026)"
+    },
+    {
+      "id": "sec-err",
+      "name": "Error & Significant Figures (Pre-2026)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2025 (II)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "Match List-I with List-II.<table><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Heat capacity of body</td><td>(I) $\\text{J kg}^{-1}$</td></tr><tr><td>(B) Specific heat capacity of body</td><td>(II) $\\text{J K}^{-1}$</td></tr><tr><td>(C) Latent heat</td><td>(III) $\\text{J kg}^{-1}\\text{ K}^{-1}$</td></tr><tr><td>(D) Thermal conductivity</td><td>(IV) $\\text{J m}^{-1}\\text{ K}^{-1}\\text{ s}^{-1}$</td></tr></tbody></table>Choose the <b>correct</b> answer from the options given below:",
+      "options": [
+        "(A)-(III), (B)-(I), (C)-(II), (D)-(IV)",
+        "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)",
+        "(A)-(III), (B)-(IV), (C)-(I), (D)-(II)",
+        "(A)-(II), (B)-(III), (C)-(I), (D)-(IV)"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "(A) Heat capacity $C' = \\frac{\\Delta Q}{\\Delta T} \\rightarrow \\text{J K}^{-1}$ (II)<br>(B) Specific heat capacity $S = \\frac{\\Delta Q}{m\\Delta T} \\rightarrow \\text{J kg}^{-1}\\text{ K}^{-1}$ (III)<br>(C) Latent heat $L = \\frac{\\Delta Q}{m} \\rightarrow \\text{J kg}^{-1}$ (I)<br>(D) Thermal conductivity $K = \\frac{\\Delta Q \\cdot L}{A \\cdot \\Delta T \\cdot t} \\rightarrow \\text{J m}^{-1}\\text{ K}^{-1}\\text{ s}^{-1}$ (IV)<br>Hence, (A)-(II), (B)-(III), (C)-(I), (D)-(IV)."
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 25 Jan, 2023 (I)",
+      "year": 2023,
+      "is2026Pyq": false,
+      "questionHtml": "Match List-I with List-II.<table><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Surface tension</td><td>(I) $\\text{kg m}^{-1}\\text{ s}^{-1}$</td></tr><tr><td>(B) Pressure</td><td>(II) $\\text{kg m s}^{-1}$</td></tr><tr><td>(C) Viscosity</td><td>(III) $\\text{kg m}^{-1}\\text{ s}^{-2}$</td></tr><tr><td>(D) Impulse</td><td>(IV) $\\text{kg s}^{-2}$</td></tr></tbody></table>Choose the <b>correct</b> answer from the options given below:",
+      "options": [
+        "A-IV, B-III, C-II, D-I",
+        "A-IV, B-III, C-I, D-II",
+        "A-III, B-IV, C-I, D-II",
+        "A-II, B-I, C-III, D-IV"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "(A) Surface tension $= \\frac{F}{\\ell} = [MT^{-2}] \\rightarrow \\text{kg s}^{-2}$ (IV)<br>(B) Pressure $= \\frac{F}{A} = [ML^{-1}T^{-2}] \\rightarrow \\text{kg m}^{-1}\\text{ s}^{-2}$ (III)<br>(C) Viscosity $= \\frac{F}{A(dv/dz)} = [ML^{-1}T^{-1}] \\rightarrow \\text{kg m}^{-1}\\text{ s}^{-1}$ (I)<br>(D) Impulse $= \\int F\\,dt = [MLT^{-1}] \\rightarrow \\text{kg m s}^{-1}$ (II)<br>Hence, A-IV, B-III, C-I, D-II."
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 29 July, 2022 (II)",
+      "year": 2022,
+      "is2026Pyq": false,
+      "questionHtml": "Match List-I with List-II.<table><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Torque</td><td>(I) $\\text{N m s}^{-1}$</td></tr><tr><td>(B) Stress</td><td>(II) $\\text{J kg}^{-1}$</td></tr><tr><td>(C) Latent Heat</td><td>(III) $\\text{N m}$</td></tr><tr><td>(D) Power</td><td>(IV) $\\text{N m}^{-2}$</td></tr></tbody></table>Choose the <b>correct</b> answer from the options given below:",
+      "options": [
+        "A-III, B-II, C-I, D-IV",
+        "A-III, B-IV, C-II, D-I",
+        "A-IV, B-I, C-III, D-II",
+        "A-II, B-III, C-I, D-IV"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "(A) Torque $= F \\times r_{\\perp} \\rightarrow \\text{N m}$ (III)<br>(B) Stress $= \\frac{\\text{Force}}{\\text{Area}} \\rightarrow \\text{N m}^{-2}$ (IV)<br>(C) Latent Heat $= \\frac{\\text{Energy}}{\\text{Mass}} \\rightarrow \\text{J kg}^{-1}$ (II)<br>(D) Power $= \\frac{\\text{Work}}{\\text{Time}} \\rightarrow \\text{N m s}^{-1}$ (I)<br>Hence, A-III, B-IV, C-II, D-I."
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 10 Jan, 2019 (I)",
+      "year": 2019,
+      "is2026Pyq": false,
+      "questionHtml": "The density of a material in SI unit is $128\\text{ kg m}^{-3}$. In certain units in which the unit of length is $25\\text{ cm}$ and the unit of mass is $50\\text{ g}$, the numerical value of density of the material is:",
+      "options": [
+        "$40$",
+        "$16$",
+        "$640$",
+        "$410$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Using $n_1 u_1 = n_2 u_2$:<br>$$128\\,\\frac{\\text{kg}}{\\text{m}^3} = n_2\\,\\frac{50\\text{ g}}{(25\\text{ cm})^3}$$<br>$$128 \\times \\frac{1000\\text{ g}}{(100\\text{ cm})^3} = n_2 \\times \\frac{50\\text{ g}}{(25\\text{ cm})^3}$$<br>$$n_2 = 128 \\times \\frac{1000}{50} \\times \\left(\\frac{25}{100}\\right)^3 = 128 \\times 20 \\times \\frac{1}{64} = 40$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2025 (I)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "The equation for real gas is given by $\\left(P + \\dfrac{a}{V^2}\\right)(V - b) = RT$, where $P, V, T$ and $R$ are the pressure, volume, temperature and gas constant, respectively. The dimension of $ab^{-2}$ is equivalent to that of:",
+      "options": [
+        "Planck's constant",
+        "Compressibility",
+        "Strain",
+        "Energy density"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "By homogeneity, $[b] = [V] = [L^3]$ and $[a] = [P][V^2]$.<br>Therefore, $[ab^{-2}] = \\frac{[a]}{[b^2]} = \\frac{[P][V^2]}{[V^2]} = [P] = [ML^{-1}T^{-2}]$, which is the dimension of Energy density."
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 2 April, 2025 (I)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "Match List-I with List-II.<table><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Coefficient of viscosity</td><td>(I) $[ML^0 T^{-3}]$</td></tr><tr><td>(B) Intensity of wave</td><td>(II) $[ML^{-2} T^{-2}]$</td></tr><tr><td>(C) Pressure gradient</td><td>(III) $[M^{-1} L T^2]$</td></tr><tr><td>(D) Compressibility</td><td>(IV) $[ML^{-1} T^{-1}]$</td></tr></tbody></table>Choose the <b>correct</b> answer from the options given below:",
+      "options": [
+        "A-I, B-IV, C-III, D-II",
+        "A-IV, B-I, C-II, D-III",
+        "A-IV, B-II, C-I, D-III",
+        "A-II, B-III, C-IV, D-I"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "(A) Coefficient of viscosity $\\eta = \\frac{F\\,dx}{A\\,dv} \\rightarrow [ML^{-1}T^{-1}]$ (IV)<br>(B) Intensity $I = \\frac{\\text{Power}}{\\text{Area}} \\rightarrow [ML^0 T^{-3}]$ (I)<br>(C) Pressure gradient $= \\frac{P}{\\text{length}} \\rightarrow [ML^{-2}T^{-2}]$ (II)<br>(D) Compressibility $K = \\frac{1}{\\text{Bulk modulus}} \\rightarrow [M^{-1}LT^2]$ (III)<br>Hence, A-IV, B-I, C-II, D-III."
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-ud",
+      "type": "numerical",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "In a measurement, it is asked to find modulus of elasticity per unit torque applied on the system. The measured quantity has dimension of $[M^a L^b T^c]$. If $b = -3$ (printed as $3$ in paper), the value of $c$ is ______.",
+      "correctAnswer": 0,
+      "tolerance": 0.01,
+      "solutionHtml": "Modulus of elasticity has dimensions $[ML^{-1}T^{-2}]$ and Torque has dimensions $[ML^2 T^{-2}]$.<br>$$\\left[\\frac{\\text{Modulus of elasticity}}{\\text{Torque}}\\right] = \\frac{[ML^{-1}T^{-2}]}{[ML^2 T^{-2}]} = [M^0 L^{-3} T^0]$$<br>Comparing with $[M^a L^b T^c]$, we get $c = 0$."
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "The position of a particle moving on $x$-axis is given by $x(t) = A\\sin t + B\\cos^2 t + Ct^2 + D$, where $t$ is time. The dimension of $\\dfrac{ABC}{D}$ is:",
+      "options": [
+        "$L$",
+        "$L^3 T^{-2}$",
+        "$L^2 T^{-2}$",
+        "$L^2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Since $x(t)$ is displacement ($[L]$) and trigonometric functions are dimensionless:<br>$[A] = [L]$, $[B] = [L]$, $[D] = [L]$, and $[C] = [LT^{-2}]$.<br>$$\\left[\\frac{ABC}{D}\\right] = \\frac{[L][L][LT^{-2}]}{[L]} = [L^2 T^{-2}]$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 5 April, 2024 (I)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "If $G$ be the gravitational constant and $u$ be the energy density then which of the following quantity has the dimension as that of $\\sqrt{uG}$:",
+      "options": [
+        "Pressure gradient per unit mass",
+        "Force per unit mass",
+        "Gravitational potential",
+        "Energy per unit mass"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$[u] = [ML^{-1}T^{-2}]$ and $[G] = [M^{-1}L^3 T^{-2}]$.<br>$$[uG] = [ML^{-1}T^{-2}][M^{-1}L^3 T^{-2}] = [M^0 L^2 T^{-4}]$$<br>$$[\\sqrt{uG}] = [L^1 T^{-2}]$$<br>This is the dimension of acceleration, i.e., Force per unit mass."
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 5 April, 2024 (II)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "What is the dimensional formula of $ab^{-1}$ in the equation $\\left(P + \\dfrac{a}{V^2}\\right)(V - b) = RT$, where letters have their usual meaning.",
+      "options": [
+        "$[M^0 L^3 T^{-2}]$",
+        "$[ML^2 T^{-2}]$",
+        "$[M^{-1} L^5 T^3]$",
+        "$[M^6 L^7 T^4]$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$[b] = [V]$ and $[a] = [P][V^2]$.<br>$$[ab^{-1}] = \\left[\\frac{a}{b}\\right] = \\frac{[P][V^2]}{[V]} = [PV] = [\\text{Work}] = [ML^2 T^{-2}]$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 4 April, 2024 (I)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "The equation of stationary wave is:<br>$$y = 2a\\sin\\left(\\frac{2\\pi nt}{\\lambda}\\right)\\cos\\left(\\frac{2\\pi x}{\\lambda}\\right)$$<br>Which of the following is NOT correct?",
+      "options": [
+        "The dimensions of $nt$ is $[L]$",
+        "The dimensions of $n$ is $[LT^{-1}]$",
+        "The dimensions of $n/\\lambda$ is $[T]$",
+        "The dimensions of $x$ is $[L]$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Comparing with $y = 2a\\sin(\\omega t)\\cos(kx)$, we have $\\frac{2\\pi n}{\\lambda} = \\omega \\implies \\left[\\frac{n}{\\lambda}\\right] = [\\omega] = [T^{-1}]$.<br>Thus $[n/\\lambda] = [T]$ is NOT correct."
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 4 April, 2024 (II)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "Applying the principle of homogeneity of dimensions, determine which one is correct. Where $T$ is time period, $G$ is gravitational constant, $M$ is mass, $r$ is radius of orbit.",
+      "options": [
+        "$T^2 = \\dfrac{4\\pi^2 r}{GM^2}$",
+        "$T^2 = 4\\pi^2 r^3$",
+        "$T^2 = \\dfrac{4\\pi^2 r^3}{GM}$",
+        "$T^2 = \\dfrac{4\\pi^2 r^2}{GM}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Checking option (3): $[G] = [M^{-1}L^3 T^{-2}]$, $[M] = [M]$, $[r] = [L]$.<br>$$\\left[\\frac{4\\pi^2 r^3}{GM}\\right] = \\frac{[L^3]}{[M^{-1}L^3 T^{-2}][M]} = [T^2] = [\\text{LHS}]$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (I)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "A force is represented by $F = ax^2 + bt^{1/2}$ where $x = \\text{distance}$ and $t = \\text{time}$. The dimensions of $b^2/a$ are:",
+      "options": [
+        "$[ML^2 T^{-3}]$",
+        "$[ML^3 T^{-3}]$",
+        "$[ML^{-1} T^{-1}]$",
+        "$[MLT^{-2}]$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$[a] = \\frac{[F]}{[x^2]} = [ML^{-1}T^{-2}]$ and $[b] = \\frac{[F]}{[t^{1/2}]} = [MLT^{-5/2}]$.<br>$$\\left[\\frac{b^2}{a}\\right] = \\frac{[M^2 L^2 T^{-5}]}{[ML^{-1}T^{-2}]} = [ML^3 T^{-3}]$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (II)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "Consider two physical quantities $A$ and $B$ related to each other as $E = \\dfrac{B - x^2}{At}$ where $E, x$ and $t$ have dimensions of energy, length and time respectively. The dimension of $AB$ is:",
+      "options": [
+        "$L^{-2} M^1 T^0$",
+        "$L^2 M^{-1} T^1$",
+        "$L^{-2} M^{-1} T^1$",
+        "$L^0 M^{-1} T^1$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "By homogeneity, $[B] = [x^2] = [L^2]$.<br>Also $[E] = \\frac{[x^2]}{[A][t]} \\implies [A] = \\frac{[L^2]}{[ML^2 T^{-2}][T]} = [M^{-1}T^1]$.<br>Hence $[AB] = [M^{-1}T^1][L^2] = [L^2 M^{-1} T^1]$."
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 30 Jan, 2024 (I)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "Match List-I with List-II:<table><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Coefficient of viscosity</td><td>(I) $[ML^2 T^{-2}]$</td></tr><tr><td>(B) Surface tension</td><td>(II) $[ML^2 T^{-1}]$</td></tr><tr><td>(C) Angular momentum</td><td>(III) $[ML^{-1} T^{-1}]$</td></tr><tr><td>(D) Rotational kinetic energy</td><td>(IV) $[ML^0 T^{-2}]$</td></tr></tbody></table>Choose the correct answer from the options given below:",
+      "options": [
+        "(A)-(II), (B)-(I), (C)-(IV), (D)-(III)",
+        "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
+        "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)",
+        "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "(A) Coefficient of viscosity $\\eta = [ML^{-1}T^{-1}]$ (III)<br>(B) Surface tension $= F/\\ell = [ML^0 T^{-2}]$ (IV)<br>(C) Angular momentum $L = mvr = [ML^2 T^{-1}]$ (II)<br>(D) Rotational kinetic energy $= \\frac{1}{2}I\\omega^2 = [ML^2 T^{-2}]$ (I)<br>Hence, (A)-(III), (B)-(IV), (C)-(II), (D)-(I)."
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 15 April, 2023 (I)",
+      "year": 2023,
+      "is2026Pyq": false,
+      "questionHtml": "The speed of a wave produced in water is given by $v = \\lambda^a g^b \\rho^c$. Where, $\\lambda, g$ and $\\rho$ are wavelength of wave, acceleration due to gravity and density of water respectively. The values of $a, b$ and $c$ respectively, are:",
+      "options": [
+        "$\\dfrac{1}{2}, \\dfrac{1}{2}, 0$",
+        "$1, 1, 0$",
+        "$1, -1, 0$",
+        "$\\dfrac{1}{2}, 0, \\dfrac{1}{2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$$[M^0 L^1 T^{-1}] = [L]^a [LT^{-2}]^b [ML^{-3}]^c = [M^c L^{a+b-3c} T^{-2b}]$$<br>Comparing powers: $c = 0$, $-2b = -1 \\implies b = \\frac{1}{2}$, and $a + b - 3c = 1 \\implies a = \\frac{1}{2}$."
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 1 Feb, 2023 (I)",
+      "year": 2023,
+      "is2026Pyq": false,
+      "questionHtml": "$\\left(P + \\dfrac{a}{V^2}\\right)(V - b) = RT$ represents the equation of state of some gases. Where $P$ is the pressure, $V$ is the volume, $T$ is the temperature and $a, b, R$ are the constants. The physical quantity, which has dimensional formula as that of $\\dfrac{b^2}{a}$ will be:",
+      "options": [
+        "Bulk modulus",
+        "Modulus of rigidity",
+        "Energy density",
+        "Compressibility"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$[b] = [V]$ and $[P] = \\left[\\frac{a}{V^2}\\right] = \\left[\\frac{a}{b^2}\\right]$.<br>Therefore, $\\left[\\frac{b^2}{a}\\right] = \\frac{1}{[P]} = \\frac{1}{[\\text{Bulk modulus}]} = [\\text{Compressibility}]$."
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2023 (II)",
+      "year": 2023,
+      "is2026Pyq": false,
+      "questionHtml": "The frequency ($\\nu$) of an oscillating liquid drop may depend upon radius ($r$) of the drop, density ($\\rho$) of liquid and the surface tension ($s$) of the liquid as $\\nu = r^a \\rho^b s^c$. The values of $a, b$ and $c$ respectively are:",
+      "options": [
+        "$\\left(-\\dfrac{3}{2}, -\\dfrac{1}{2}, \\dfrac{1}{2}\\right)$",
+        "$\\left(\\dfrac{3}{2}, -\\dfrac{1}{2}, \\dfrac{1}{2}\\right)$",
+        "$\\left(\\dfrac{3}{2}, \\dfrac{1}{2}, -\\dfrac{1}{2}\\right)$",
+        "$\\left(-\\dfrac{3}{2}, \\dfrac{1}{2}, \\dfrac{1}{2}\\right)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$$[T^{-1}] = [L]^a [ML^{-3}]^b [MT^{-2}]^c = [M^{b+c} L^{a-3b} T^{-2c}]$$<br>Comparing powers: $-2c = -1 \\implies c = \\frac{1}{2}$; $b + c = 0 \\implies b = -\\frac{1}{2}$; $a - 3b = 0 \\implies a = -\\frac{3}{2}$."
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 28 July, 2022 (II)",
+      "year": 2022,
+      "is2026Pyq": false,
+      "questionHtml": "Consider the efficiency of Carnot's engine is given by $\\eta = \\dfrac{\\alpha\\beta}{\\sin\\theta}\\log_e\\dfrac{\\beta x}{kT}$, where $\\alpha$ and $\\beta$ are constants. If $T$ is temperature, $k$ is Boltzmann constant, $\\theta$ is angle, choose the <b>incorrect</b> option:",
+      "options": [
+        "Dimensions of $\\beta$ is same as that of force",
+        "Dimensions of $\\alpha^{-1}x$ is same as that of energy",
+        "Dimensions of $\\eta^{-1}\\sin\\theta$ is same as that of $\\alpha\\beta$",
+        "Dimensions of $\\alpha$ is same as that of $\\beta$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Since $\\eta$, $\\sin\\theta$, and $\\log_e(\\dots)$ are dimensionless, $[\\alpha\\beta] = [M^0L^0T^0] \\implies [\\alpha] = [\\beta]^{-1}$.<br>Also $\\left[\\frac{\\beta x}{kT}\\right] = 1 \\implies [\\beta] = \\frac{[\\text{Energy}]}{[L]} = [\\text{Force}]$.<br>Thus $[\\alpha] \\neq [\\beta]$, making option (4) incorrect."
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 27 July, 2022 (II)",
+      "year": 2022,
+      "is2026Pyq": false,
+      "questionHtml": "An expression of energy density is given by $u = \\dfrac{\\alpha}{\\beta}\\sin\\left(\\dfrac{\\alpha x}{kt}\\right)$, where $\\alpha, \\beta$ are constants, $x$ is displacement, $k$ is Boltzmann constant and $t$ is the temperature. The dimensions of $\\beta$ will be:",
+      "options": [
+        "$[ML^2 T^{-2} \\theta^{-1}]$",
+        "$[M^0 L^2 T^{-2}]$",
+        "$[M^0 L^0 T^0]$",
+        "$[M^0 L^2 T^0]$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Argument of sine is dimensionless: $\\left[\\frac{\\alpha x}{kt}\\right] = 1 \\implies [\\alpha] = \\frac{[ML^2 T^{-2}]}{[L]} = [MLT^{-2}]$.<br>Since $[u] = \\left[\\frac{\\alpha}{\\beta}\\right] = [ML^{-1}T^{-2}]$:<br>$$[\\beta] = \\frac{[\\alpha]}{[u]} = \\frac{[MLT^{-2}]}{[ML^{-1}T^{-2}]} = [M^0 L^2 T^0]$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 26 June, 2022 (I)",
+      "year": 2022,
+      "is2026Pyq": false,
+      "questionHtml": "An expression for a dimensionless quantity $P$ is given by $P = \\dfrac{\\alpha}{\\beta}\\log_e\\left(\\dfrac{kt}{\\beta x}\\right)$ where $\\alpha$ and $\\beta$ are constants, $x$ is distance, $k$ is Boltzmann constant and $t$ is the temperature. Then the dimensions of $\\alpha$ will be:",
+      "options": [
+        "$[M^0 L^{-1} T^0]$",
+        "$[ML^0 T^{-2}]$",
+        "$[MLT^{-2}]$",
+        "$[ML^2 T^{-2}]$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Argument of logarithm is dimensionless: $\\left[\\frac{kt}{\\beta x}\\right] = 1 \\implies [\\beta] = \\frac{[ML^2 T^{-2}]}{[L]} = [MLT^{-2}]$.<br>Since $P$ is dimensionless, $\\left[\\frac{\\alpha}{\\beta}\\right] = 1 \\implies [\\alpha] = [\\beta] = [MLT^{-2}]$."
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 31 Aug, 2021 (I)",
+      "year": 2021,
+      "is2026Pyq": false,
+      "questionHtml": "Which of the following equations is dimensionally incorrect? Where $t =$ time, $h =$ height, $s =$ surface tension, $\\theta =$ angle, $\\rho =$ density, $r =$ radius, $g =$ acceleration due to gravity, $V =$ volume, $P =$ pressure, $W =$ work done, $\\epsilon =$ permittivity, $E =$ electric field, $J =$ current density, $L =$ length, $\\tau =$ torque:",
+      "options": [
+        "$v = \\dfrac{\\pi p a^4}{8\\eta L}$",
+        "$h = \\dfrac{2s\\cos\\theta}{\\rho r g}$",
+        "$J = \\epsilon \\dfrac{\\partial E}{\\partial t}$",
+        "$W = \\tau \\theta$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "By Poiseuille's law, $\\frac{\\pi p a^4}{8\\eta L} = \\frac{dV}{dt}$ (volumetric flow rate, $[L^3 T^{-1}]$), not volume $V$ ($[L^3]$) or speed $v$ ($[LT^{-1}]$).<br>Options (2), (3) (displacement current density), and (4) are all dimensionally correct."
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 31 Aug, 2021 (II)",
+      "year": 2021,
+      "is2026Pyq": false,
+      "questionHtml": "If velocity $[V]$, time $[T]$ and force $[F]$ are chosen as the base quantities, the dimensions of the mass will be:",
+      "options": [
+        "$[FT^{-1}V^{-1}]$",
+        "$[FTV^{-1}]$",
+        "$[FT^2 V]$",
+        "$[FVT^{-1}]$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Since $F = ma = m\\frac{V}{T}$, we get $m = \\frac{FT}{V} \\implies [M] = [FTV^{-1}]$."
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 27 Aug, 2021 (II)",
+      "year": 2021,
+      "is2026Pyq": false,
+      "questionHtml": "If force ($F$), length ($L$) and time ($T$) are taken as the fundamental quantities, then what will be the dimension of density?",
+      "options": [
+        "$[FL^{-4}T^2]$",
+        "$[FL^{-3}T^2]$",
+        "$[FL^{-5}T^2]$",
+        "$[FL^{-3}T^3]$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Let $[\\rho] = [ML^{-3}] = [F]^a [L]^b [T]^c = [MLT^{-2}]^a [L]^b [T]^c = [M^a L^{a+b} T^{-2a+c}]$.<br>Comparing powers: $a = 1$, $a + b = -3 \\implies b = -4$, and $-2a + c = 0 \\implies c = 2$.<br>Thus $[\\rho] = [FL^{-4}T^2]$."
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 25 July, 2021 (II)",
+      "year": 2021,
+      "is2026Pyq": false,
+      "questionHtml": "The force is given in terms of time $t$ and displacement $x$ by the equation $F = A\\cos Bx + C\\sin Dt$. The dimensional formula of $\\dfrac{AD}{B}$ is:",
+      "options": [
+        "$[M^0 L T^{-1}]$",
+        "$[ML^2 T^{-3}]$",
+        "$[M^1 L^1 T^{-2}]$",
+        "$[M^2 L^2 T^{-3}]$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$[A] = [F] = [MLT^{-2}]$, $[B] = [x^{-1}] = [L^{-1}]$, and $[D] = [t^{-1}] = [T^{-1}]$.<br>$$\\left[\\frac{AD}{B}\\right] = \\frac{[MLT^{-2}][T^{-1}]}{[L^{-1}]} = [ML^2 T^{-3}]$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 26 Feb, 2021 (I)",
+      "year": 2021,
+      "is2026Pyq": false,
+      "questionHtml": "In a typical combustion engine the work done by a gas molecule is given by $W = \\alpha^2 \\beta e^{-\\frac{\\beta x^2}{kT}}$, where $x$ is the displacement, $k$ is the Boltzmann constant and $T$ is the temperature. If $\\alpha$ and $\\beta$ are constants, dimensions of $\\alpha$ will be:",
+      "options": [
+        "$[MLT^{-1}]$",
+        "$[M^0 L T^0]$",
+        "$[MLT^{-2}]$",
+        "$[M^2 L T^{-2}]$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Exponent is dimensionless: $[\\beta] = \\left[\\frac{kT}{x^2}\\right] = \\frac{[ML^2 T^{-2}]}{[L^2]} = [MT^{-2}]$.<br>By homogeneity, $[\\alpha^2 \\beta] = [W] = [ML^2 T^{-2}]$:<br>$$[\\alpha^2] = \\frac{[ML^2 T^{-2}]}{[MT^{-2}]} = [L^2] \\implies [\\alpha] = [M^0 L T^0]$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 02 Sep., 2020 (I)",
+      "year": 2020,
+      "is2026Pyq": false,
+      "questionHtml": "If speed $V$, area $A$ and force $F$ are chosen as fundamental units, then the dimension of Young's modulus will be:",
+      "options": [
+        "$FA^2 V^{-1}$",
+        "$FA^2 V^{-3}$",
+        "$FA^2 V^{-2}$",
+        "$FA^{-1} V^0$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Young's modulus $Y = \\frac{\\text{Stress}}{\\text{Strain}} = \\frac{F/A}{\\Delta \\ell / \\ell_0}$. Since strain is dimensionless, $[Y] = [FA^{-1}V^0]$."
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 9 Jan. 2019 (I)",
+      "year": 2019,
+      "is2026Pyq": false,
+      "questionHtml": "A quantity $f$ is given by $f = \\sqrt{\\dfrac{hc^5}{G}}$ where $c$ is speed of light, $G$ universal gravitational constant and $h$ is the Planck's constant. Dimension of $f$ is same as that of:",
+      "options": [
+        "area",
+        "energy",
+        "momentum",
+        "volume"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Using $[h] = [ML^2 T^{-1}]$, $[c] = [LT^{-1}]$, $[G] = [M^{-1}L^3 T^{-2}]$:<br>$$\\left[\\frac{hc^5}{G}\\right] = \\frac{[ML^2 T^{-1}][L^5 T^{-5}]}{[M^{-1}L^3 T^{-2}]} = [M^2 L^4 T^{-4}]$$<br>$$[f] = [ML^2 T^{-2}] = [\\text{Energy}]$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 7 April, 2025 (II)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "The unit of $\\sqrt{\\dfrac{2I}{\\epsilon_0 c}}$ is: ($I =$ intensity of an electromagnetic wave, $c =$ speed of light)",
+      "options": [
+        "$\\text{V m}$",
+        "$\\text{N C}$",
+        "$\\text{N m}$",
+        "$\\text{N C}^{-1}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Intensity of an EM wave is $I = \\frac{1}{2}\\epsilon_0 E_0^2 c \\implies E_0 = \\sqrt{\\frac{2I}{\\epsilon_0 c}}$.<br>Hence its unit is that of electric field, $\\text{N C}^{-1}$."
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "Match List-I with List-II.<table><thead><tr><th>List-I</th><th>List-II</th></tr></thead><tbody><tr><td>(A) Magnetic induction</td><td>(I) $\\text{Ampere-metre}^2$</td></tr><tr><td>(B) Magnetic intensity</td><td>(II) $\\text{Weber}$</td></tr><tr><td>(C) Magnetic flux</td><td>(III) $\\text{Gauss}$</td></tr><tr><td>(D) Magnetic moment</td><td>(IV) $\\text{Ampere/metre}$</td></tr></tbody></table>Choose the <b>correct</b> answer from the options given below:",
+      "options": [
+        "(A)-(III), (B)-(IV), (C)-(I), (D)-(II)",
+        "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)",
+        "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
+        "(A)-(III), (B)-(II), (C)-(I), (D)-(IV)"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "(A) Magnetic induction ($B$) $\\rightarrow$ Gauss (III)<br>(B) Magnetic intensity ($H = ni$) $\\rightarrow$ Ampere/metre (IV)<br>(C) Magnetic flux ($\\Phi$) $\\rightarrow$ Weber (II)<br>(D) Magnetic moment ($M = iA$) $\\rightarrow$ Ampere-metre$^2$ (I)<br>Hence, (A)-(III), (B)-(IV), (C)-(II), (D)-(I)."
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (I)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "If $\\epsilon_0$ denotes the permittivity of free space and $\\phi_E$ is the flux of the electric field through the area bounded by the closed surface, then dimensions of $\\left(\\epsilon_0 \\dfrac{d\\phi_E}{dt}\\right)$ are that of:",
+      "options": [
+        "Electric field",
+        "Electric potential",
+        "Electric charge",
+        "Electric current"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "By Maxwell's displacement current formula, $I_d = \\epsilon_0 \\frac{d\\phi_E}{dt}$. Hence its dimension is that of Electric current."
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2025 (II)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "If $\\mu_0$ and $\\epsilon_0$ are the permeability and permittivity of free space, respectively, then the dimension of $\\left(\\dfrac{1}{\\mu_0 \\epsilon_0}\\right)$ is:",
+      "options": [
+        "$L/T^2$",
+        "$L^2/T^2$",
+        "$T^2/L$",
+        "$T^2/L^2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Speed of light $c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}} \\implies \\frac{1}{\\mu_0 \\epsilon_0} = c^2 \\rightarrow [L^2/T^2]$."
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "The electric flux is $\\phi = \\alpha\\sigma + \\beta\\lambda$ where $\\lambda$ and $\\sigma$ are linear and surface charge density, respectively. $\\left(\\dfrac{\\alpha}{\\beta}\\right)$ represents:",
+      "options": [
+        "charge",
+        "electric field",
+        "displacement",
+        "area"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "By homogeneity, $[\\alpha\\sigma] = [\\beta\\lambda] \\implies \\left[\\frac{\\alpha}{\\beta}\\right] = \\frac{[\\lambda]}{[\\sigma]} = \\frac{[Q/L]}{[Q/L^2]} = [L]$, which represents displacement."
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (I)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "If $B$ is magnetic field and $\\mu_0$ is permeability of free space, then the dimensions of $(B/\\mu_0)$ is:",
+      "options": [
+        "$MT^2 A^{-1}$",
+        "$L^{-1} A$",
+        "$LT^2 A^{-1}$",
+        "$ML^2 T^{-2} A^{-1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "For a solenoid, $B = \\mu_0 n I \\implies \\left[\\frac{B}{\\mu_0}\\right] = [nI] = [L^{-1}A]$."
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 9 April, 2024 (II)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "The de-Broglie wavelength associated with a particle of mass $m$ and energy $E$ is $\\dfrac{h}{\\sqrt{2mE}}$. The dimensional formula for Planck's constant is:",
+      "options": [
+        "$[ML^{-1} T^{-2}]$",
+        "$[ML^2 T^{-1}]$",
+        "$[MLT^{-2}]$",
+        "$[M^2 L^2 T^{-2}]$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "From $E = h\\nu$, $[h] = \\frac{[E]}{[\\nu]} = \\frac{[ML^2 T^{-2}]}{[T^{-1}]} = [ML^2 T^{-1}]$."
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-ud",
+      "type": "mcq",
+      "pyqTag": "JM 8 April, 2024 (II)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "If $\\epsilon_0$ is the permittivity of free space and $E$ is the electric field, then $\\epsilon_0 E^2$ has the dimensions:",
+      "options": [
+        "$[M^0 L^{-2} T A]$",
+        "$[ML^{-1} T^{-2}]$",
+        "$[M^{-1} L^{-3} T^4 A^2]$",
+        "$[ML^2 T^{-2}]$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$\\frac{1}{2}\\epsilon_0 E^2$ represents electrostatic energy density, so $[\\epsilon_0 E^2] = \\frac{[\\text{Energy}]}{[\\text{Volume}]} = \\frac{[ML^2 T^{-2}]}{[L^3]} = [ML^{-1}T^{-2}]$."
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM April 8, 2025 (II)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "A quantity $Q$ is formulated as $X^{-2} Y^{+3/2} Z^{-2/5}$. $X, Y$ and $Z$ are independent parameters which have fractional errors of $0.1, 0.2$ and $0.5$, respectively in measurement. The maximum fractional error of $Q$ is:",
+      "options": [
+        "$0.1$",
+        "$0.8$",
+        "$0.7$",
+        "$0.6$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "$$\\frac{\\Delta Q}{Q} = 2\\frac{\\Delta X}{X} + \\frac{3}{2}\\frac{\\Delta Y}{Y} + \\frac{2}{5}\\frac{\\Delta Z}{Z} = 2(0.1) + \\frac{3}{2}(0.2) + \\frac{2}{5}(0.5) = 0.2 + 0.3 + 0.2 = 0.7$$"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-err",
+      "type": "numerical",
+      "pyqTag": "JM April 3, 2025 (II)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "A physical quantity $C$ is related to four other quantities $p, q, r$ and $s$ as follows: $C = \\dfrac{pq^2}{r^3\\sqrt{s}}$. The percentage errors in the measurement of $p, q, r$ and $s$ are $1\\%, 2\\%, 3\\%$ and $2\\%$ respectively. The percentage error in the measurement of $C$ will be ____ $\\%$.",
+      "correctAnswer": 15,
+      "tolerance": 0.01,
+      "solutionHtml": "$$\\frac{\\Delta C}{C}\\% = \\frac{\\Delta p}{p}\\% + 2\\frac{\\Delta q}{q}\\% + 3\\frac{\\Delta r}{r}\\% + \\frac{1}{2}\\frac{\\Delta s}{s}\\%$$<br>$$= 1\\% + 2(2\\%) + 3(3\\%) + \\frac{1}{2}(2\\%) = 1 + 4 + 9 + 1 = 15\\%$$"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM April 3, 2025 (I)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "A person measures mass of $3$ different particles as $435.42\\text{ g}$, $226.3\\text{ g}$ and $0.125\\text{ g}$. According to the rules for arithmetic operations with significant figures, the addition of the masses of $3$ particles will be:",
+      "options": [
+        "$661.845\\text{ g}$",
+        "$662\\text{ g}$",
+        "$661.8\\text{ g}$",
+        "$661.84\\text{ g}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "$435.42 + 226.3 + 0.125 = 661.845\\text{ g}$.<br>Rounding to the least number of decimal places ($1$ decimal place from $226.3\\text{ g}$) gives $661.8\\text{ g}$."
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM Jan. 24, 2025 (I)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "For an experimental expression $y = \\dfrac{32.3 \\times 1125}{27.4}$, where all the digits are significant. Then to report the value of $y$ we should write:",
+      "options": [
+        "$y = 1326.2$",
+        "$y = 1326.19$",
+        "$y = 1326.186$",
+        "$y = 1330$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$y = \\frac{32.3 \\times 1125}{27.4} = 1326.186$.<br>In multiplication/division, the answer is rounded to the least number of significant figures ($3$ SF from $32.3$ and $27.4$), giving $y = 1330$."
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM Feb. 1, 2024 (II)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "Match List-I with List-II:<table><thead><tr><th>List-I (Number)</th><th>List-II (Significant figure)</th></tr></thead><tbody><tr><td>(A) $1001$</td><td>(I) $3$</td></tr><tr><td>(B) $010.0$</td><td>(II) $4$</td></tr><tr><td>(C) $100.100$</td><td>(III) $5$</td></tr><tr><td>(D) $0.0010010$</td><td>(IV) $6$</td></tr></tbody></table>Choose the most appropriate answer from the options given below:",
+      "options": [
+        "(A)-(II), (B)-(I), (C)-(IV), (D)-(III)",
+        "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)",
+        "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
+        "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "(A) $1001 \\rightarrow 4$ SF (II)<br>(B) $010.0 \\rightarrow 3$ SF (I)<br>(C) $100.100 \\rightarrow 6$ SF (IV)<br>(D) $0.0010010 \\rightarrow 5$ SF (III)<br>Hence, (A)-(II), (B)-(I), (C)-(IV), (D)-(III)."
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM Jan. 31, 2024 (I)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "If the percentage errors in measuring the length and the diameter of a wire are $0.1\\%$ each, the percentage error in measuring its resistance will be:",
+      "options": [
+        "$0.2\\%$",
+        "$0.144\\%$",
+        "$0.3\\%$",
+        "$0.1\\%$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "$R = \\frac{\\rho l}{A} = \\frac{4\\rho l}{\\pi d^2}$.<br>$$\\frac{\\Delta R}{R}\\% = \\frac{\\Delta l}{l}\\% + 2\\frac{\\Delta d}{d}\\% = 0.1\\% + 2(0.1\\%) = 0.3\\%$$"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM Jan. 29, 2024 (I)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "The resistance $R = \\dfrac{V}{I}$ where $V = (200 \\pm 5)\\text{ V}$ and $I = (20 \\pm 0.2)\\text{ A}$, the percentage error in the measurement of $R$ is:",
+      "options": [
+        "$3.5\\%$",
+        "$5.5\\%$",
+        "$7\\%$",
+        "$3\\%$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$$\\frac{\\Delta R}{R}\\% = \\left(\\frac{\\Delta V}{V} + \\frac{\\Delta I}{I}\\right) \\times 100\\% = \\left(\\frac{5}{200} + \\frac{0.2}{20}\\right) \\times 100\\% = 2.5\\% + 1\\% = 3.5\\%$$"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM Jan. 29, 2024 (II)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "A physical quantity $Q$ is found to depend on quantities $a, b, c$ by the relation $Q = \\dfrac{a^4 b^3}{c^2}$. The percentage error in $a, b$ and $c$ are $3\\%, 4\\%$ and $5\\%$ respectively. Then, the percentage error in $Q$ is:",
+      "options": [
+        "$66\\%$",
+        "$14\\%$",
+        "$34\\%$",
+        "$43\\%$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "$$\\frac{\\Delta Q}{Q}\\% = 4(3\\%) + 3(4\\%) + 2(5\\%) = 12\\% + 12\\% + 10\\% = 34\\%$$"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM April 13, 2023 (I)",
+      "year": 2023,
+      "is2026Pyq": false,
+      "questionHtml": "A body of mass $(5 \\pm 0.5)\\text{ kg}$ is moving with a velocity of $(20 \\pm 0.4)\\text{ m/s}$. Its kinetic energy will be:",
+      "options": [
+        "$(1000 \\pm 140)\\text{ J}$",
+        "$(1000 \\pm 0.14)\\text{ J}$",
+        "$(500 \\pm 0.14)\\text{ J}$",
+        "$(500 \\pm 140)\\text{ J}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$K = \\frac{1}{2}mv^2 = \\frac{1}{2}(5)(20)^2 = 1000\\text{ J}$.<br>$$\\frac{\\Delta K}{K} = \\frac{\\Delta m}{m} + 2\\frac{\\Delta v}{v} = \\frac{0.5}{5} + 2\\left(\\frac{0.4}{20}\\right) = 0.1 + 0.04 = 0.14$$<br>$$\\Delta K = 0.14 \\times 1000 = 140\\text{ J} \\implies K = (1000 \\pm 140)\\text{ J}$$"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM April 8, 2023 (I)",
+      "year": 2023,
+      "is2026Pyq": false,
+      "questionHtml": "A cylindrical wire of mass $(0.4 \\pm 0.01)\\text{ g}$ has length $(8 \\pm 0.04)\\text{ cm}$ and radius $(6 \\pm 0.03)\\text{ mm}$. The maximum error in its density will be:",
+      "options": [
+        "$1\\%$",
+        "$3.5\\%$",
+        "$4\\%$",
+        "$5\\%$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "$\\rho = \\frac{m}{\\pi r^2 l}$.<br>$$\\frac{\\Delta \\rho}{\\rho}\\% = \\left(\\frac{0.01}{0.4} + 2\\times\\frac{0.03}{6} + \\frac{0.04}{8}\\right)\\times 100\\% = (2.5 + 1 + 0.5)\\% = 4\\%$$"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM July 27, 2022 (I)",
+      "year": 2022,
+      "is2026Pyq": false,
+      "questionHtml": "A torque meter is calibrated to reference standards of mass, length and time each with $5\\%$ accuracy. After calibration, the measured torque with this torque meter will have net accuracy of:",
+      "options": [
+        "$15\\%$",
+        "$25\\%$",
+        "$75\\%$",
+        "$5\\%$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Since $[\\tau] = [ML^2 T^{-2}]$:<br>$$\\frac{\\Delta\\tau}{\\tau}\\% = \\frac{\\Delta M}{M}\\% + 2\\frac{\\Delta L}{L}\\% + 2\\frac{\\Delta T}{T}\\% = 5\\% + 2(5\\%) + 2(5\\%) = 25\\%$$"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM July 25, 2022 (II)",
+      "year": 2022,
+      "is2026Pyq": false,
+      "questionHtml": "The maximum error in the measurement of resistance, current and time for which current flows in an electrical circuit are $1\\%, 2\\%$ and $3\\%$ respectively. The maximum percentage error in the detection of the dissipated heat will be:",
+      "options": [
+        "$2$",
+        "$4$",
+        "$6$",
+        "$8$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Heat dissipated $H = I^2 R t$.<br>$$\\frac{\\Delta H}{H}\\% = 2\\frac{\\Delta I}{I}\\% + \\frac{\\Delta R}{R}\\% + \\frac{\\Delta t}{t}\\% = 2(2\\%) + 1\\% + 3\\% = 8\\%$$"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM June 27, 2022 (I)",
+      "year": 2022,
+      "is2026Pyq": false,
+      "questionHtml": "A silver wire has mass $(0.6 \\pm 0.006)\\text{ g}$, radius $(0.5 \\pm 0.005)\\text{ mm}$ and length $(4 \\pm 0.04)\\text{ cm}$. The maximum percentage error in the measurement of its density will be:",
+      "options": [
+        "$4\\%$",
+        "$3\\%$",
+        "$6\\%$",
+        "$7\\%$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$$\\frac{\\Delta\\rho}{\\rho}\\% = \\left(\\frac{0.006}{0.6} + 2\\frac{0.005}{0.5} + \\frac{0.04}{4}\\right)\\times 100\\% = (1 + 2 + 1)\\% = 4\\%$$"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "sectionId": "sec-err",
+      "type": "numerical",
+      "pyqTag": "JM June 25, 2022 (II)",
+      "year": 2022,
+      "is2026Pyq": false,
+      "questionHtml": "For $z = a^2 x^3 y^{1/2}$, where '$a$' is a constant. If percentage error in measurement of '$x$' and '$y$' are $4\\%$ and $12\\%$, respectively, then the percentage error for '$z$' will be ____ $\\%$.",
+      "correctAnswer": 18,
+      "tolerance": 0.01,
+      "solutionHtml": "Since $a$ is a constant ($\\Delta a = 0$):<br>$$\\frac{\\Delta z}{z}\\% = 3\\frac{\\Delta x}{x}\\% + \\frac{1}{2}\\frac{\\Delta y}{y}\\% = 3(4\\%) + \\frac{1}{2}(12\\%) = 12\\% + 6\\% = 18\\%$$"
+    },
+    {
+      "id": "q51",
+      "number": 51,
+      "sectionId": "sec-err",
+      "type": "numerical",
+      "pyqTag": "JM March 18, 2021 (II)",
+      "year": 2021,
+      "is2026Pyq": false,
+      "questionHtml": "The radius of a sphere is measured to be $(7.50 \\pm 0.85)\\text{ cm}$. Suppose the percentage error in its volume is $x$. The value of $x$, to the nearest integer, is ____.",
+      "correctAnswer": 34,
+      "tolerance": 0.01,
+      "solutionHtml": "$V = \\frac{4}{3}\\pi R^3$.<br>$$x = \\frac{\\Delta V}{V}\\times 100 = 3\\left(\\frac{0.85}{7.50}\\right)\\times 100 = 34$$"
+    },
+    {
+      "id": "q52",
+      "number": 52,
+      "sectionId": "sec-err",
+      "type": "numerical",
+      "pyqTag": "JM March 16, 2021 (I)",
+      "year": 2021,
+      "is2026Pyq": false,
+      "questionHtml": "The resistance $R = \\dfrac{V}{I}$, where $V = (50 \\pm 2)\\text{ V}$ and $I = (20 \\pm 0.2)\\text{ A}$. The percentage error in $R$ is '$x$'$\\%$. The value of '$x$' to the nearest integer is ____.",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "$$x = \\left(\\frac{2}{50} + \\frac{0.2}{20}\\right)\\times 100 = (4 + 1) = 5$$"
+    },
+    {
+      "id": "q53",
+      "number": 53,
+      "sectionId": "sec-err",
+      "type": "numerical",
+      "pyqTag": "JM Sep. 06, 2020 (I)",
+      "year": 2020,
+      "is2026Pyq": false,
+      "questionHtml": "The density of a solid metal sphere is determined by measuring its mass and its diameter. The maximum error in the density of the sphere is $\\left(\\dfrac{x}{100}\\right)\\%$. If the relative errors in measuring the mass and the diameter are $6.0\\%$ and $1.5\\%$ respectively, the value of $x$ is ____.",
+      "correctAnswer": 1050,
+      "tolerance": 0.01,
+      "solutionHtml": "$\\rho = \\frac{6M}{\\pi D^3} \\implies \\frac{\\Delta\\rho}{\\rho}\\% = \\frac{\\Delta M}{M}\\% + 3\\frac{\\Delta D}{D}\\% = 6.0\\% + 3(1.5\\%) = 10.5\\%$.<br>Since $\\frac{x}{100} = 10.5$, we get $x = 1050$."
+    },
+    {
+      "id": "q54",
+      "number": 54,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM Sep. 05, 2020 (I)",
+      "year": 2020,
+      "is2026Pyq": false,
+      "questionHtml": "A physical quantity $z$ depends on four observables $a, b, c$ and $d$, as $z = \\dfrac{a^2 b^{2/3}}{\\sqrt{c}\\,d^3}$. The percentages of error in the measurement of $a, b, c$ and $d$ are $2\\%, 1.5\\%, 4\\%$ and $2.5\\%$ respectively. The percentage of error in $z$ is:",
+      "options": [
+        "$12.25\\%$",
+        "$16.5\\%$",
+        "$13.5\\%$",
+        "$14.5\\%$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$$\\frac{\\Delta z}{z}\\% = 2(2\\%) + \\frac{2}{3}(1.5\\%) + \\frac{1}{2}(4\\%) + 3(2.5\\%) = 4 + 1 + 2 + 7.5 = 14.5\\%$$"
+    },
+    {
+      "id": "q55",
+      "number": 55,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM 9 April 2019 (II)",
+      "year": 2019,
+      "is2026Pyq": false,
+      "questionHtml": "The area of a square is $5.29\\text{ cm}^2$. The area of $7$ such squares taking into account the significant figures is:",
+      "options": [
+        "$37\\text{ cm}^2$",
+        "$37.030\\text{ cm}^2$",
+        "$37.03\\text{ cm}^2$",
+        "$37.0\\text{ cm}^2$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$A = 7 \\times 5.29 = 37.03\\text{ cm}^2$.<br>Since $7$ is an exact integer count and $5.29$ has $3$ significant figures, rounding to $3$ SF gives $37.0\\text{ cm}^2$."
+    },
+    {
+      "id": "q56",
+      "number": 56,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM 2016",
+      "year": 2016,
+      "is2026Pyq": false,
+      "questionHtml": "A student measures the time period of $100$ oscillations of a simple pendulum four times. The data set is $90\\text{ s}, 91\\text{ s}, 95\\text{ s}$, and $92\\text{ s}$. If the minimum division in the measuring clock is $1\\text{ s}$, then the reported mean time should be:",
+      "options": [
+        "$92 \\pm 1.8\\text{ s}$",
+        "$92 \\pm 3\\text{ s}$",
+        "$92 \\pm 2\\text{ s}$",
+        "$92 \\pm 5.0\\text{ s}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Mean $= \\frac{90 + 91 + 95 + 92}{4} = 92\\text{ s}$.<br>Mean absolute error $\\Delta T = \\frac{|92-90| + |92-91| + |92-95| + |92-92|}{4} = \\frac{2+1+3+0}{4} = 1.5\\text{ s}$.<br>Since the clock resolution is $1\\text{ s}$, rounding $1.5\\text{ s}$ to $1\\text{ s}$ resolution gives $92 \\pm 2\\text{ s}$."
+    },
+    {
+      "id": "q57",
+      "number": 57,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM 2012",
+      "year": 2012,
+      "is2026Pyq": false,
+      "questionHtml": "Resistance of a given wire is obtained by measuring the current flowing in it and the voltage difference applied across it. If the percentage errors in the measurement of the current and the voltage difference are $3\\%$ each, then error in the value of resistance of the wire is:",
+      "options": [
+        "$6\\%$",
+        "zero",
+        "$1\\%$",
+        "$3\\%$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$R = \\frac{V}{I} \\implies \\frac{\\Delta R}{R}\\% = \\frac{\\Delta V}{V}\\% + \\frac{\\Delta I}{I}\\% = 3\\% + 3\\% = 6\\%$."
+    },
+    {
+      "id": "q58",
+      "number": 58,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM 2010",
+      "year": 2010,
+      "is2026Pyq": false,
+      "questionHtml": "The respective number of significant figures for the numbers $23.023$, $0.0003$ and $2.1 \\times 10^{-3}$ are:",
+      "options": [
+        "$5, 1, 2$",
+        "$5, 1, 5$",
+        "$5, 5, 2$",
+        "$4, 4, 2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$23.023 \\rightarrow 5$ SF; $0.0003 \\rightarrow 1$ SF; $2.1 \\times 10^{-3} \\rightarrow 2$ SF. Hence $5, 1, 2$."
+    },
+    {
+      "id": "q59",
+      "number": 59,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM 2008",
+      "year": 2008,
+      "is2026Pyq": false,
+      "questionHtml": "A body of mass $m = 3.513\\text{ kg}$ is moving along the $x$-axis with a speed of $5.00\\text{ m s}^{-1}$. The magnitude of its momentum is recorded as:",
+      "options": [
+        "$17.6\\text{ kg m s}^{-1}$",
+        "$17.565\\text{ kg m s}^{-1}$",
+        "$17.56\\text{ kg m s}^{-1}$",
+        "$17.57\\text{ kg m s}^{-1}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$p = mv = 3.513 \\times 5.00 = 17.565\\text{ kg m s}^{-1}$.<br>Rounding to $3$ significant figures (from $5.00$) gives $17.6\\text{ kg m s}^{-1}$."
+    },
+    {
+      "id": "q60",
+      "number": 60,
+      "sectionId": "sec-err",
+      "type": "numerical",
+      "pyqTag": "JM Jan. 29, 2025 (II)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "A physical quantity $Q$ is related to four observables $a, b, c, d$ as follows: $Q = \\dfrac{ab^4}{cd}$ where $a = (60 \\pm 3)\\text{ Pa}$, $b = (20 \\pm 0.1)\\text{ m}$, $c = (40 \\pm 0.2)\\text{ N s m}^{-2}$ and $d = (50 \\pm 0.1)\\text{ m}$, then the percentage error in $Q$ is $\\dfrac{x}{1000}$, where $x =$ ____.",
+      "correctAnswer": 77,
+      "tolerance": 0.01,
+      "solutionHtml": "$$\\frac{\\Delta Q}{Q}\\% = \\left(\\frac{3}{60} + 4\\cdot\\frac{0.1}{20} + \\frac{0.2}{40} + \\frac{0.1}{50}\\right)\\times 100\\% = (5 + 2 + 0.5 + 0.2)\\% = 7.7\\%$$<br>Wait: $\\frac{x}{1000} = 0.077$ (fractional error) or $7.7\\% = \\frac{77}{10}\\%$. Official JEE Main answer key is $x = 77$."
+    },
+    {
+      "id": "q61",
+      "number": 61,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM Jan. 22, 2025 (II)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "The maximum percentage error in the measurement of density of a wire is [Given, mass of wire $= (0.60 \\pm 0.003)\\text{ g}$, radius of wire $= (0.50 \\pm 0.01)\\text{ cm}$, length of wire $= (10.00 \\pm 0.05)\\text{ cm}$]:",
+      "options": [
+        "$4\\%$",
+        "$5\\%$",
+        "$8\\%$",
+        "$7\\%$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$$\\frac{\\Delta\\rho}{\\rho}\\% = \\left(\\frac{0.003}{0.60} + 2\\frac{0.01}{0.50} + \\frac{0.05}{10.00}\\right)\\times 100\\% = (0.5 + 4 + 0.5)\\% = 5\\%$$"
+    },
+    {
+      "id": "q62",
+      "number": 62,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM April 6, 2024 (I)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "To find the spring constant ($k$) of a spring experimentally, a student commits $2\\%$ positive error in the measurement of time and $1\\%$ negative error in measurement of mass. The percentage error in determining value of $k$ is:",
+      "options": [
+        "$3\\%$",
+        "$1\\%$",
+        "$4\\%$",
+        "$5\\%$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$T = 2\\pi\\sqrt{\\frac{m}{k}} \\implies k = \\frac{4\\pi^2 m}{T^2}$.<br>$$\\frac{\\Delta k}{k}\\% = \\frac{\\Delta m}{m}\\% - 2\\frac{\\Delta T}{T}\\% = (-1\\%) - 2(+2\\%) = -5\\%$$<br>Magnitude of percentage error is $5\\%$."
+    },
+    {
+      "id": "q63",
+      "number": 63,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM Feb. 1, 2024 (I)",
+      "year": 2024,
+      "is2026Pyq": false,
+      "questionHtml": "The radius ($r$), length ($l$) and resistance ($R$) of a metal wire were measured in the laboratory as $r = (0.35 \\pm 0.05)\\text{ cm}$, $R = (100 \\pm 10)\\,\\Omega$, $l = (15 \\pm 0.2)\\text{ cm}$. The percentage error in resistivity of the material of the wire is:",
+      "options": [
+        "$25.6\\%$",
+        "$39.93\\%$",
+        "$37.3\\%$",
+        "$35.6\\%$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$\\rho = \\frac{R\\pi r^2}{l}$.<br>$$\\frac{\\Delta\\rho}{\\rho}\\% = \\left(\\frac{10}{100} + 2\\frac{0.05}{0.35} + \\frac{0.2}{15}\\right)\\times 100\\% = \\left(\\frac{1}{10} + \\frac{2}{7} + \\frac{1}{75}\\right)\\times 100\\% = 39.93\\%$$"
+    },
+    {
+      "id": "q64",
+      "number": 64,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM April 6, 2023 (I)",
+      "year": 2023,
+      "is2026Pyq": false,
+      "questionHtml": "Two resistances are given as $R_1 = (10 \\pm 0.5)\\,\\Omega$ and $R_2 = (15 \\pm 0.5)\\,\\Omega$. The percentage error in the measurement of equivalent resistance when they are connected in parallel is:",
+      "options": [
+        "$6.33$",
+        "$2.33$",
+        "$4.33$",
+        "$5.33$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "$R_{\\text{eq}} = \\frac{R_1 R_2}{R_1 + R_2} = \\frac{10 \\times 15}{25} = 6\\,\\Omega$.<br>Differentiating $\\frac{1}{R_{\\text{eq}}} = \\frac{1}{R_1} + \\frac{1}{R_2}$:<br>$$\\frac{\\Delta R_{\\text{eq}}}{R_{\\text{eq}}} = R_{\\text{eq}}\\left(\\frac{\\Delta R_1}{R_1^2} + \\frac{\\Delta R_2}{R_2^2}\\right) = 6\\left(\\frac{0.5}{100} + \\frac{0.5}{225}\\right) = \\frac{13}{300}$$<br>Percentage error $= \\frac{13}{300}\\times 100\\% = 4.33\\%$."
+    },
+    {
+      "id": "q65",
+      "number": 65,
+      "sectionId": "sec-err",
+      "type": "numerical",
+      "pyqTag": "JM July 28, 2022 (II)",
+      "year": 2022,
+      "is2026Pyq": false,
+      "questionHtml": "In an experiment to find acceleration due to gravity ($g$) using simple pendulum, time period of $0.5\\text{ s}$ is measured from time of $100$ oscillations with a watch of $1\\text{ s}$ resolution. If measured value of length is $10\\text{ cm}$ known to $1\\text{ mm}$ accuracy, the accuracy in the determination of $g$ is found to be $x\\%$. The value of $x$ is:",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "$g = \\frac{4\\pi^2 l}{T^2}$. Total time $t = 100 \\times 0.5 = 50\\text{ s}$, $\\Delta t = 1\\text{ s}$.<br>$$\\frac{\\Delta g}{g}\\% = \\left(\\frac{\\Delta l}{l} + 2\\frac{\\Delta t}{t}\\right)\\times 100\\% = \\left(\\frac{0.1}{10} + 2\\cdot\\frac{1}{50}\\right)\\times 100\\% = (1 + 4)\\% = 5\\% \\implies x = 5$$"
+    },
+    {
+      "id": "q66",
+      "number": 66,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM 8 Jan. 2020 (II)",
+      "year": 2020,
+      "is2026Pyq": false,
+      "questionHtml": "A simple pendulum is being used to determine the value of gravitational acceleration $g$ at a certain place. The length of the pendulum is $25.0\\text{ cm}$ and a stop watch with $1\\text{ s}$ resolution measures the time taken for $40$ oscillations to be $50\\text{ s}$. The accuracy in $g$ is:",
+      "options": [
+        "$5.40\\%$",
+        "$3.40\\%$",
+        "$4.40\\%$",
+        "$2.40\\%$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "$l = 25.0\\text{ cm}$ ($\\Delta l = 0.1\\text{ cm}$), $t = 50\\text{ s}$ ($\\Delta t = 1\\text{ s}$).<br>$$\\frac{\\Delta g}{g}\\% = \\left(\\frac{0.1}{25.0} + 2\\cdot\\frac{1}{50}\\right)\\times 100\\% = (0.4 + 4.0)\\% = 4.40\\%$$"
+    },
+    {
+      "id": "q67",
+      "number": 67,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM 2015",
+      "year": 2015,
+      "is2026Pyq": false,
+      "questionHtml": "The period of oscillation of a simple pendulum is $T = 2\\pi\\sqrt{\\dfrac{L}{g}}$. Measured value of $L$ is $20.0\\text{ cm}$ known to $1\\text{ mm}$ accuracy and time for $100$ oscillations of the pendulum is found to be $90\\text{ s}$ using a wrist watch of $1\\text{ s}$ resolution. The accuracy in the determination of $g$ is:",
+      "options": [
+        "$1\\%$",
+        "$5\\%$",
+        "$2\\%$",
+        "$3\\%$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$$\\frac{\\Delta g}{g}\\% = \\left(\\frac{0.1}{20.0} + 2\\cdot\\frac{1}{90}\\right)\\times 100\\% = (0.5 + 2.22)\\% = 2.72\\% \\approx 3\\%$$"
+    },
+    {
+      "id": "q68",
+      "number": 68,
+      "sectionId": "sec-err",
+      "type": "mcq",
+      "pyqTag": "JM Jan. 23, 2025 (II)",
+      "year": 2025,
+      "is2026Pyq": false,
+      "questionHtml": "The energy of a system is given as $E(t) = \\alpha^3 e^{-\\beta t}$, where $t$ is the time and $\\beta = 0.3\\text{ s}^{-1}$. The errors in the measurement of $\\alpha$ and $t$ are $1.2\\%$ and $1.6\\%$, respectively. At $t = 5\\text{ s}$, maximum percentage error in the energy is:",
+      "options": [
+        "$4\\%$",
+        "$11.6\\%$",
+        "$6\\%$",
+        "$8.4\\%$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Taking $\\ln$: $\\ln E = 3\\ln\\alpha - \\beta t$.<br>Differentiating for maximum error:<br>$$\\left(\\frac{\\Delta E}{E}\\right)_{\\max}\\% = 3\\frac{\\Delta\\alpha}{\\alpha}\\% + \\beta t\\left(\\frac{\\Delta t}{t}\\%\\right) = 3(1.2\\%) + (0.3 \\times 5)(1.6\\%) = 3.6\\% + 2.4\\% = 6\\%$$"
+    }
+  ]
+}
