@@ -1,0 +1,467 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "lakshya-jee-2027-physics-test-paper-01",
+  "title": "Lakshya JEE 2027 — Physics Test Paper 01",
+  "subtitle": "30 Questions (25 MCQs + 5 Numericals) • Saleem Ahmed Sir • Complete Solutions Included",
+  "subject": "Physics",
+  "tags": [
+    "Lakshya JEE 2027",
+    "Physics",
+    "Test Paper 01",
+    "Full Syllabus Mix",
+    "Saleem Ahmed Sir"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Section A: Single Choice Questions (Q1–Q25)"
+    },
+    {
+      "id": "sec-2",
+      "name": "Section B: Numerical Value Questions (Q26–Q30)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A current through a wire depends on time as $i = \\alpha_0 t + \\beta t^2$ where $\\alpha_0 = 20\\text{ A/s}$ and $\\beta = 8\\text{ A s}^{-2}$. Find the charge crossed through a section of the wire in $15\\text{ s}$.",
+      "options": [
+        "$2250\\text{ C}$",
+        "$11250\\text{ C}$",
+        "$2100\\text{ C}$",
+        "$260\\text{ C}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Given $i = 20t + 8t^2$. Since $i = \\frac{dq}{dt}$, integrating over $t = 0$ to $t = 15\\text{ s}$:<br>$$q = \\int_0^{15} (20t + 8t^2)\\,dt = \\left[10t^2 + \\frac{8t^3}{3}\\right]_0^{15}$$<br>$$q = 10(15)^2 + \\frac{8(15)^3}{3} = 2250 + 9000 = 11250\\text{ C}.$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Moment of inertia (M.I.) of four bodies, having same mass and radius, are reported as:<br>$I_1 =$ M.I. of thin circular ring about its diameter,<br>$I_2 =$ M.I. of circular disc about an axis perpendicular to the disc and going through the centre,<br>$I_3 =$ M.I. of solid cylinder about its axis, and<br>$I_4 =$ M.I. of solid sphere about its diameter.<br>Then:",
+      "options": [
+        "$I_1 + I_3 < I_2 + I_4$",
+        "$I_1 + I_2 = I_3 + \\frac{5}{2}I_4$",
+        "$I_1 = I_2 = I_3 > I_4$",
+        "$I_1 = I_2 = I_3 < I_4$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "For bodies of equal mass $M$ and radius $R$:<br>• Thin circular ring about diameter: $I_1 = \\frac{MR^2}{2}$<br>• Circular disc about central perpendicular axis: $I_2 = \\frac{MR^2}{2}$<br>• Solid cylinder about its axis: $I_3 = \\frac{MR^2}{2}$<br>• Solid sphere about its diameter: $I_4 = \\frac{2}{5}MR^2$<br>Since $\\frac{1}{2} > \\frac{2}{5}$, we have $I_1 = I_2 = I_3 > I_4$."
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Given below are two statements:<br><strong>Statement-I:</strong> Two photons having equal linear momenta have equal wavelengths.<br><strong>Statement-II:</strong> If the wavelength of photon is decreased, then the momentum and energy of a photon will also decrease.<br>In the light of the above statements, choose the correct answer from the options given below.",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "For a photon, linear momentum is $p = \\frac{h}{\\lambda}$ and energy is $E = \\frac{hc}{\\lambda}$.<br>• If two photons have equal linear momenta, their wavelengths $\\lambda = \\frac{h}{p}$ must also be equal. Thus, <strong>Statement-I is true</strong>.<br>• If wavelength $\\lambda$ is decreased, both $p$ and $E$ <em>increase</em> (inverse proportionality). Thus, <strong>Statement-II is false</strong>."
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "In the given figure, a mass $M$ is attached to a horizontal spring which is fixed on one side to a rigid support. The spring constant of the spring is $k$. The mass oscillates on a frictionless surface with time period $T$ and amplitude $A$. When the mass is in equilibrium position, as shown in the figure, another mass $m$ is gently fixed upon it. The new amplitude of oscillation will be:<svg viewBox=\"0 0 280 120\" width=\"260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:10px auto;max-width:100%;\">\n  <!-- Frictionless floor -->\n  <line x1=\"20\" y1=\"95\" x2=\"235\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <!-- Rigid vertical wall on right -->\n  <line x1=\"235\" y1=\"15\" x2=\"235\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <!-- Wall hatching -->\n  <g stroke=\"#64748b\" stroke-width=\"1.2\">\n    <line x1=\"235\" y1=\"20\" x2=\"245\" y2=\"12\"/>\n    <line x1=\"235\" y1=\"30\" x2=\"245\" y2=\"22\"/>\n    <line x1=\"235\" y1=\"40\" x2=\"245\" y2=\"32\"/>\n    <line x1=\"235\" y1=\"50\" x2=\"245\" y2=\"42\"/>\n    <line x1=\"235\" y1=\"60\" x2=\"245\" y2=\"52\"/>\n    <line x1=\"235\" y1=\"70\" x2=\"245\" y2=\"62\"/>\n    <line x1=\"235\" y1=\"80\" x2=\"245\" y2=\"72\"/>\n    <line x1=\"235\" y1=\"90\" x2=\"245\" y2=\"82\"/>\n  </g>\n  <!-- Mass M -->\n  <rect x=\"45\" y=\"47\" width=\"62\" height=\"48\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <text x=\"76\" y=\"77\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"18\" fill=\"#0f172a\">M</text>\n  <!-- Mass m on top of M -->\n  <rect x=\"57\" y=\"21\" width=\"38\" height=\"26\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"76\" y=\"39\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"16\" fill=\"#0f172a\">m</text>\n  <!-- Horizontal Spring -->\n  <path d=\"M 107 71 L 122 71 L 127 61 L 135 81 L 143 61 L 151 81 L 159 61 L 167 81 L 175 61 L 183 81 L 191 61 L 199 81 L 207 61 L 213 71 L 235 71\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n  <text x=\"171\" y=\"91\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"16\" fill=\"#0f172a\">k</text>\n</svg>",
+      "options": [
+        "$A\\sqrt{\\dfrac{M-m}{M}}$",
+        "$A\\sqrt{\\dfrac{M}{M+m}}$",
+        "$A\\sqrt{\\dfrac{M+m}{M}}$",
+        "$A\\sqrt{\\dfrac{M}{M-m}}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "At the equilibrium (mean) position, no net horizontal external force acts during the gentle placement, so linear momentum is conserved:<br>$$p_i = p_f \\implies M(A\\omega) = (M+m)(A'\\omega')$$<br>Using $\\omega = \\sqrt{\\frac{k}{M}}$ and $\\omega' = \\sqrt{\\frac{k}{M+m}}$:<br>$$MA\\sqrt{\\frac{k}{M}} = (M+m)A'\\sqrt{\\frac{k}{M+m}} \\implies A' = A\\sqrt{\\frac{M}{M+m}}.$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "If $Y$, $K$ and $\\eta$ are the values of Young's modulus, bulk modulus and modulus of rigidity of any material respectively. Choose the correct relation for these parameters.",
+      "options": [
+        "$Y = \\dfrac{9K\\eta}{3K - \\eta}\\text{ N/m}^2$",
+        "$\\eta = \\dfrac{9YK}{9K + Y}\\text{ N/m}^2$",
+        "$Y = \\dfrac{9K\\eta}{2\\eta + 3K}\\text{ N/m}^2$",
+        "$K = \\dfrac{Y\\eta}{9\\eta - 3Y}\\text{ N/m}^2$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "From the standard elastic relations $Y = 3K(1 - 2\\sigma)$ and $Y = 2\\eta(1 + \\sigma)$, eliminating Poisson's ratio $\\sigma$ gives:<br>$$\\frac{9}{Y} = \\frac{3}{\\eta} + \\frac{1}{K} \\implies \\frac{1}{K} = \\frac{9}{Y} - \\frac{3}{\\eta} = \\frac{9\\eta - 3Y}{Y\\eta}$$<br>$$\\implies K = \\frac{Y\\eta}{9\\eta - 3Y}\\text{ N/m}^2.$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Four identical particles of equal masses $1\\text{ kg}$ are made to move along the circumference of a circle of radius $1\\text{ m}$ under the action of their own mutual gravitational attraction. The speed of each particle will be:",
+      "options": [
+        "$\\sqrt{\\dfrac{G}{2}(1 + 2\\sqrt{2})}$",
+        "$\\sqrt{G(1 + 2\\sqrt{2})}$",
+        "$\\sqrt{\\dfrac{G}{2}(2\\sqrt{2} - 1)}$",
+        "$\\dfrac{\\sqrt{G(1 + 2\\sqrt{2})}}{2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "The four particles sit at the vertices of a square inscribed in a circle of radius $R = 1\\text{ m}$.<br>Forces on any particle from the diagonally opposite particle ($2R$ away) and the two adjacent particles ($\\sqrt{2}R$ away, at $45^\\circ$ to the radius):<br>$$F_{\\text{net}} = \\frac{Gm^2}{(2R)^2} + 2\\frac{Gm^2}{(\\sqrt{2}R)^2}\\cos 45^\\circ = \\frac{Gm^2}{R^2}\\left(\\frac{1}{4} + \\frac{1}{\\sqrt{2}}\\right) = \\frac{Gm^2}{4R^2}(1 + 2\\sqrt{2})$$<br>Equating to centripetal force $\\frac{mv^2}{R}$ with $m = 1\\text{ kg}$ and $R = 1\\text{ m}$:<br>$$v^2 = \\frac{G(1 + 2\\sqrt{2})}{4} \\implies v = \\frac{\\sqrt{G(1 + 2\\sqrt{2})}}{2}.$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "In the given figure, the energy levels of hydrogen atom have been shown along with some transitions marked $A$, $B$, $C$, $D$ and $E$. The transitions $A$, $B$ and $C$ respectively represent:<svg viewBox=\"0 0 380 230\" width=\"350\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:10px auto;max-width:100%;\">\n  <defs>\n    <marker id=\"arr-up\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 10 L 5 0 L 10 10 z\" fill=\"#1e293b\"/>\n    </marker>\n    <marker id=\"arr-dn\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 0 L 5 10 L 10 0 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <!-- Continuum band -->\n  <rect x=\"65\" y=\"15\" width=\"240\" height=\"22\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <text x=\"185\" y=\"31\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#0f172a\">Continuum</text>\n  <text x=\"315\" y=\"23\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">+eV</text>\n  <text x=\"315\" y=\"40\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">0 eV</text>\n\n  <!-- Energy levels -->\n  <!-- n=5 -->\n  <line x1=\"65\" y1=\"62\" x2=\"305\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <text x=\"20\" y=\"66\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">n = 5</text>\n  <text x=\"313\" y=\"66\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">-0.54 eV</text>\n\n  <!-- n=4 -->\n  <line x1=\"65\" y1=\"84\" x2=\"305\" y2=\"84\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <text x=\"20\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">n = 4</text>\n  <text x=\"313\" y=\"88\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">-0.85 eV</text>\n\n  <!-- n=3 -->\n  <line x1=\"65\" y1=\"108\" x2=\"305\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <text x=\"20\" y=\"112\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">n = 3</text>\n  <text x=\"313\" y=\"112\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">-1.51 eV</text>\n\n  <!-- n=2 -->\n  <line x1=\"65\" y1=\"148\" x2=\"305\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <text x=\"20\" y=\"152\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">n = 2</text>\n  <text x=\"313\" y=\"152\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">-3.4 eV</text>\n\n  <!-- n=1 -->\n  <line x1=\"65\" y1=\"208\" x2=\"305\" y2=\"208\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"20\" y=\"212\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">n = 1</text>\n  <text x=\"313\" y=\"212\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">-13.6 eV</text>\n\n  <!-- Transition A: n=1 UP to 0 eV (Continuum) -->\n  <line x1=\"105\" y1=\"208\" x2=\"105\" y2=\"41\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"105,37 101,45 109,45\" fill=\"#1e293b\"/>\n  <text x=\"90\" y=\"180\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n\n  <!-- Transition B: n=5 DOWN to n=2 -->\n  <line x1=\"145\" y1=\"62\" x2=\"145\" y2=\"143\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"145,148 141,140 149,140\" fill=\"#1e293b\"/>\n  <text x=\"131\" y=\"132\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n\n  <!-- Transition C: n=5 DOWN to n=3 -->\n  <line x1=\"188\" y1=\"62\" x2=\"188\" y2=\"103\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"188,108 184,100 192,100\" fill=\"#1e293b\"/>\n  <text x=\"174\" y=\"125\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n\n  <!-- Transition D: n=4 DOWN to n=2 -->\n  <line x1=\"230\" y1=\"84\" x2=\"230\" y2=\"143\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"230,148 226,140 234,140\" fill=\"#1e293b\"/>\n  <text x=\"238\" y=\"132\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">D</text>\n\n  <!-- Transition E: n=2 DOWN to n=1 -->\n  <line x1=\"268\" y1=\"148\" x2=\"268\" y2=\"203\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"268,208 264,200 272,200\" fill=\"#1e293b\"/>\n  <text x=\"276\" y=\"182\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">E</text>\n</svg>",
+      "options": [
+        "The ionization potential of hydrogen, second member of Balmer series and third member of Paschen series.",
+        "The first member of the Lyman series, third member of Balmer series and second member of Paschen series.",
+        "The series limit of Lyman series, third member of Balmer series and second member of Paschen series.",
+        "The series limit of Lyman series, second member of Balmer series and second member of Paschen series."
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "From the energy level diagram:<br>• <strong>$A$</strong> ($n = 1 \\to n = \\infty$): corresponds to the <strong>series limit of the Lyman series</strong>.<br>• <strong>$B$</strong> ($n = 5 \\to n = 2$): Balmer series members are $3\\to 2$ (1st), $4\\to 2$ (2nd), $5\\to 2$ (<strong>3rd member of Balmer series</strong>).<br>• <strong>$C$</strong> ($n = 5 \\to n = 3$): Paschen series members are $4\\to 3$ (1st), $5\\to 3$ (<strong>2nd member of Paschen series</strong>)."
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Match List-I with List-II.<table style=\"border-collapse:collapse;width:100%;max-width:460px;margin:10px 0;font-size:0.95em;\">\n  <thead>\n    <tr>\n      <th style=\"border:1px solid #cbd5e1;padding:6px 10px;text-align:left;background:#f1f5f9;\">List-I</th>\n      <th style=\"border:1px solid #cbd5e1;padding:6px 10px;text-align:left;background:#f1f5f9;\">List-II</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td style=\"border:1px solid #cbd5e1;padding:6px 10px;\">(a) Isothermal</td><td style=\"border:1px solid #cbd5e1;padding:6px 10px;\">(i) Pressure constant</td></tr>\n    <tr><td style=\"border:1px solid #cbd5e1;padding:6px 10px;\">(b) Isochoric</td><td style=\"border:1px solid #cbd5e1;padding:6px 10px;\">(ii) Temperature constant</td></tr>\n    <tr><td style=\"border:1px solid #cbd5e1;padding:6px 10px;\">(c) Adiabatic</td><td style=\"border:1px solid #cbd5e1;padding:6px 10px;\">(iii) Volume constant</td></tr>\n    <tr><td style=\"border:1px solid #cbd5e1;padding:6px 10px;\">(d) Isobaric</td><td style=\"border:1px solid #cbd5e1;padding:6px 10px;\">(iv) Heat content is constant</td></tr>\n  </tbody>\n</table>Choose the correct answer from the options given below:",
+      "options": [
+        "(a) $\\to$ (i), (b) $\\to$ (iii), (c) $\\to$ (ii), (d) $\\to$ (iv)",
+        "(a) $\\to$ (ii), (b) $\\to$ (iii), (c) $\\to$ (iv), (d) $\\to$ (i)",
+        "(a) $\\to$ (ii), (b) $\\to$ (iv), (c) $\\to$ (iii), (d) $\\to$ (i)",
+        "(a) $\\to$ (iii), (b) $\\to$ (ii), (c) $\\to$ (i), (d) $\\to$ (iv)"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "• (a) Isothermal $\\implies$ Temperature constant $\\to$ (ii)<br>• (b) Isochoric $\\implies$ Volume constant $\\to$ (iii)<br>• (c) Adiabatic $\\implies \\Delta Q = 0$ (Heat content is constant) $\\to$ (iv)<br>• (d) Isobaric $\\implies$ Pressure constant $\\to$ (i)"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "If the velocity-time graph has the shape $AMB$, what would be the shape of the corresponding acceleration-time graph?<svg viewBox=\"0 0 240 135\" width=\"220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px auto;max-width:100%;\">\n  <!-- Axes -->\n  <line x1=\"35\" y1=\"125\" x2=\"35\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"35,8 31,16 39,16\" fill=\"#1e293b\"/>\n  <text x=\"20\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">V</text>\n\n  <line x1=\"25\" y1=\"78\" x2=\"205\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"210,78 202,74 202,82\" fill=\"#1e293b\"/>\n  <text x=\"172\" y=\"96\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">time (t)</text>\n\n  <!-- Dashed reference lines -->\n  <line x1=\"35\" y1=\"42\" x2=\"155\" y2=\"42\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"65\" y1=\"18\" x2=\"65\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"95\" y1=\"18\" x2=\"95\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"125\" y1=\"18\" x2=\"125\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"155\" y1=\"18\" x2=\"155\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n\n  <!-- V-shape graph AMB -->\n  <polyline points=\"35,42 95,112 155,42\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <text x=\"20\" y=\"46\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <text x=\"100\" y=\"122\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">M</text>\n  <text x=\"160\" y=\"46\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n</svg>",
+      "options": [
+        "<svg viewBox=\"0 0 185 88\" width=\"170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"vertical-align:middle;\">\n  <line x1=\"25\" y1=\"80\" x2=\"25\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"25,8 22,15 28,15\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">a</text>\n  <line x1=\"20\" y1=\"46\" x2=\"168\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"172,46 165,43 165,49\" fill=\"#1e293b\"/>\n  <text x=\"174\" y=\"50\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">t</text>\n  <polyline points=\"25,68 55,68 55,24 85,24 85,68 115,68 115,24 145,24 145,46\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n</svg>",
+        "<svg viewBox=\"0 0 185 88\" width=\"170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"vertical-align:middle;\">\n  <line x1=\"25\" y1=\"80\" x2=\"25\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"25,8 22,15 28,15\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">a</text>\n  <line x1=\"20\" y1=\"46\" x2=\"168\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"172,46 165,43 165,49\" fill=\"#1e293b\"/>\n  <text x=\"174\" y=\"50\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">t</text>\n  <polyline points=\"25,68 85,68 85,24 145,24\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n</svg>",
+        "<svg viewBox=\"0 0 185 88\" width=\"170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"vertical-align:middle;\">\n  <line x1=\"25\" y1=\"80\" x2=\"25\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"25,8 22,15 28,15\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">a</text>\n  <line x1=\"20\" y1=\"46\" x2=\"168\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"172,46 165,43 165,49\" fill=\"#1e293b\"/>\n  <text x=\"174\" y=\"50\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">t</text>\n  <path d=\"M 25 46 Q 55 82 85 46 Q 115 10 145 46\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n</svg>",
+        "<svg viewBox=\"0 0 185 88\" width=\"170\" xmlns=\"http://www.w3.org/2000/svg\" style=\"vertical-align:middle;\">\n  <line x1=\"25\" y1=\"80\" x2=\"25\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"25,8 22,15 28,15\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">a</text>\n  <line x1=\"20\" y1=\"62\" x2=\"168\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"172,62 165,59 165,65\" fill=\"#1e293b\"/>\n  <text x=\"174\" y=\"66\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">t</text>\n  <polyline points=\"25,62 85,20 145,62\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n</svg>"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Acceleration is the slope of the velocity-time graph ($a = \\frac{dv}{dt}$):<br>• Along segment $AM$, the graph is a straight line with a <strong>constant negative slope</strong>, so $a$ is a negative constant.<br>• Along segment $MB$, the graph is a straight line with a <strong>constant positive slope</strong>, so $a$ jumps to a positive constant.<br>This matches option (2)."
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two equal capacitors are first connected in series and then in parallel. The ratio of the equivalent capacities in the two cases will be:",
+      "options": [
+        "$4 : 1$",
+        "$2 : 1$",
+        "$1 : 4$",
+        "$1 : 2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Let each capacitor have capacitance $C$.<br>• In series: $C_s = \\frac{C}{2}$<br>• In parallel: $C_p = 2C$<br>Ratio: $\\dfrac{C_s}{C_p} = \\dfrac{C/2}{2C} = \\dfrac{1}{4} = 1 : 4$."
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "If an emitter current is changed by $4\\text{ mA}$, the collector current changes by $3.5\\text{ mA}$. The value of $\\beta$ will be:",
+      "options": [
+        "$7$",
+        "$0.5$",
+        "$0.875$",
+        "$3.5$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Using $I_E = I_C + I_B \\implies \\Delta I_E = \\Delta I_C + \\Delta I_B$:<br>$$\\Delta I_B = 4\\text{ mA} - 3.5\\text{ mA} = 0.5\\text{ mA}$$<br>Current gain $\\beta = \\dfrac{\\Delta I_C}{\\Delta I_B} = \\dfrac{3.5}{0.5} = 7$."
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Each side of a box made of metal sheet in cubic shape is '$a$' at room temperature '$T$', the coefficient of linear expansion of the metal sheet is '$\\alpha$'. The metal sheet is heated uniformly, by a small temperature $\\Delta T$, so that its new temperature is $T + \\Delta T$. Calculate the increase in the volume of the metal box.",
+      "options": [
+        "$3a^3\\alpha\\Delta T$",
+        "$4a^3\\alpha\\Delta T$",
+        "$4\\pi a^3\\alpha\\Delta T$",
+        "$\\frac{4}{3}\\pi a^3\\alpha\\Delta T$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Initial volume of the cubic box is $V = a^3$, and coefficient of volumetric expansion is $\\gamma = 3\\alpha$.<br>Increase in volume: $\\Delta V = V\\gamma\\Delta T = 3a^3\\alpha\\Delta T$."
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A cell $E_1$ of emf $6\\text{ V}$ and internal resistance $2\\,\\Omega$ is connected with another cell $E_2$ of emf $4\\text{ V}$ and internal resistance $8\\,\\Omega$ (as shown in the figure). The potential difference across points $X$ and $Y$ is:<svg viewBox=\"0 0 280 115\" width=\"260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:10px auto;max-width:100%;\">\n  <!-- Outer loop -->\n  <line x1=\"40\" y1=\"35\" x2=\"90\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"102\" y1=\"35\" x2=\"180\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"192\" y1=\"35\" x2=\"240\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"240\" y1=\"35\" x2=\"240\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"240\" y1=\"95\" x2=\"40\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"40\" y1=\"95\" x2=\"40\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n\n  <!-- Cell E1: + on left, - on right -->\n  <line x1=\"90\" y1=\"20\" x2=\"90\" y2=\"50\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"102\" y1=\"27\" x2=\"102\" y2=\"43\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n  <text x=\"96\" y=\"15\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">E₁</text>\n  <text x=\"96\" y=\"68\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">6V, 2Ω</text>\n\n  <!-- Cell E2: - on left, + on right -->\n  <line x1=\"180\" y1=\"27\" x2=\"180\" y2=\"43\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n  <line x1=\"192\" y1=\"20\" x2=\"192\" y2=\"50\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"186\" y=\"15\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">E₂</text>\n  <text x=\"186\" y=\"68\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">4V, 8Ω</text>\n\n  <!-- Nodes P, X, Y -->\n  <circle cx=\"40\" cy=\"35\" r=\"3\" fill=\"#0f172a\"/>\n  <text x=\"36\" y=\"24\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">P</text>\n  <circle cx=\"141\" cy=\"35\" r=\"3\" fill=\"#0f172a\"/>\n  <text x=\"141\" y=\"24\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">X</text>\n  <circle cx=\"240\" cy=\"35\" r=\"3\" fill=\"#0f172a\"/>\n  <text x=\"244\" y=\"24\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">Y</text>\n</svg>",
+      "options": [
+        "$10.0\\text{ V}$",
+        "$3.6\\text{ V}$",
+        "$5.6\\text{ V}$",
+        "$2.0\\text{ V}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "The two cells oppose each other in the closed loop, so net current is:<br>$$I = \\frac{E_1 - E_2}{r_1 + r_2} = \\frac{6 - 4}{2 + 8} = \\frac{2}{10} = 0.2\\text{ A}$$<br>Current enters the positive terminal of $E_2$ (charging $E_2$), so:<br>$$V_Y - V_X = E_2 + I r_2 = 4 + (0.2)(8) = 4 + 1.6 = 5.6\\text{ V}.$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A cube of side '$a$' has point charges $+Q$ located at each of its vertices except at the origin where the charge is $-Q$. The electric field at the centre of cube is:<svg viewBox=\"0 0 260 220\" width=\"230\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:10px auto;max-width:100%;\">\n  <!-- Axes from origin (105, 145) -->\n  <!-- x-axis (vertical up) -->\n  <line x1=\"105\" y1=\"145\" x2=\"105\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"105,12 101,20 109,20\" fill=\"#1e293b\"/>\n  <text x=\"112\" y=\"22\" font-family=\"serif\" font-style=\"italic\" font-size=\"15\" fill=\"#0f172a\">x</text>\n\n  <!-- z-axis (horizontal right) -->\n  <line x1=\"105\" y1=\"145\" x2=\"225\" y2=\"145\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"231,145 223,141 223,149\" fill=\"#1e293b\"/>\n  <text x=\"234\" y=\"149\" font-family=\"serif\" font-style=\"italic\" font-size=\"15\" fill=\"#0f172a\">z</text>\n\n  <!-- y-axis (down-left) -->\n  <line x1=\"105\" y1=\"145\" x2=\"45\" y2=\"195\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"40,199 44,191 49,197\" fill=\"#1e293b\"/>\n  <text x=\"28\" y=\"206\" font-family=\"serif\" font-style=\"italic\" font-size=\"15\" fill=\"#0f172a\">y</text>\n\n  <!-- Cube edges (side = 80, depth offset = (-35, 30)) -->\n  <!-- Back face: (105,145), (185,145), (185,65), (105,65) -->\n  <rect x=\"105\" y=\"65\" width=\"80\" height=\"80\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <!-- Front face: (70,175), (150,175), (150,95), (70,95) -->\n  <rect x=\"70\" y=\"95\" width=\"80\" height=\"80\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <!-- Connecting edges -->\n  <line x1=\"105\" y1=\"65\" x2=\"70\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <line x1=\"185\" y1=\"65\" x2=\"150\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <line x1=\"185\" y1=\"145\" x2=\"150\" y2=\"175\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n\n  <!-- Charges -->\n  <circle cx=\"105\" cy=\"145\" r=\"3\" fill=\"#dc2626\"/>\n  <text x=\"110\" y=\"160\" font-family=\"serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">-Q</text>\n\n  <circle cx=\"105\" cy=\"65\" r=\"2.8\" fill=\"#0f172a\"/>\n  <text x=\"109\" y=\"59\" font-family=\"serif\" font-size=\"13\" fill=\"#0f172a\">+Q</text>\n\n  <circle cx=\"185\" cy=\"65\" r=\"2.8\" fill=\"#0f172a\"/>\n  <text x=\"189\" y=\"62\" font-family=\"serif\" font-size=\"13\" fill=\"#0f172a\">+Q</text>\n\n  <circle cx=\"185\" cy=\"145\" r=\"2.8\" fill=\"#0f172a\"/>\n  <text x=\"189\" y=\"140\" font-family=\"serif\" font-size=\"13\" fill=\"#0f172a\">+Q</text>\n\n  <circle cx=\"70\" cy=\"95\" r=\"2.8\" fill=\"#0f172a\"/>\n  <text x=\"45\" y=\"95\" font-family=\"serif\" font-size=\"13\" fill=\"#0f172a\">+Q</text>\n\n  <circle cx=\"150\" cy=\"95\" r=\"2.8\" fill=\"#0f172a\"/>\n  <text x=\"155\" y=\"108\" font-family=\"serif\" font-size=\"13\" fill=\"#0f172a\">+Q</text>\n\n  <circle cx=\"70\" cy=\"175\" r=\"2.8\" fill=\"#0f172a\"/>\n  <text x=\"44\" y=\"175\" font-family=\"serif\" font-size=\"13\" fill=\"#0f172a\">+Q</text>\n\n  <circle cx=\"150\" cy=\"175\" r=\"2.8\" fill=\"#0f172a\"/>\n  <text x=\"155\" y=\"186\" font-family=\"serif\" font-size=\"13\" fill=\"#0f172a\">+Q</text>\n\n  <text x=\"110\" y=\"191\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">a</text>\n</svg>",
+      "options": [
+        "$\\dfrac{-Q}{3\\sqrt{3}\\pi\\varepsilon_0 a^2}(\\hat{x} + \\hat{y} + \\hat{z})$",
+        "$\\dfrac{-2Q}{3\\sqrt{3}\\pi\\varepsilon_0 a^2}(\\hat{x} + \\hat{y} + \\hat{z})$",
+        "$\\dfrac{2Q}{3\\sqrt{3}\\pi\\varepsilon_0 a^2}(\\hat{x} + \\hat{y} + \\hat{z})$",
+        "$\\dfrac{Q}{3\\sqrt{3}\\pi\\varepsilon_0 a^2}(\\hat{x} + \\hat{y} + \\hat{z})$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Replace the $-Q$ charge at the origin by the superposition of $+Q$ and $-2Q$.<br>By symmetry, the eight $+Q$ charges at all 8 vertices produce zero net electric field at the centre of the cube. Thus, the field is solely due to $-2Q$ at the origin.<br>Position vector of the centre is $\\vec{r} = \\frac{a}{2}(\\hat{x} + \\hat{y} + \\hat{z})$ with magnitude $r = \\frac{\\sqrt{3}}{2}a$.<br>$$\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{(-2Q)\\vec{r}}{r^3} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{(-2Q)\\cdot \\frac{a}{2}(\\hat{x}+\\hat{y}+\\hat{z})}{\\left(\\frac{\\sqrt{3}}{2}a\\right)^3} = \\frac{-2Q}{3\\sqrt{3}\\pi\\varepsilon_0 a^2}(\\hat{x} + \\hat{y} + \\hat{z}).$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Consider two satellites $S_1$ and $S_2$ with periods of revolution $1\\text{ hr}$ and $8\\text{ hr}$ respectively revolving around a planet in circular orbits. The ratio of angular velocity of satellite $S_1$ to the angular velocity of satellite $S_2$ is:",
+      "options": [
+        "$8 : 1$",
+        "$1 : 4$",
+        "$2 : 1$",
+        "$1 : 8$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Since angular velocity $\\omega = \\frac{2\\pi}{T}$:<br>$$\\frac{\\omega_1}{\\omega_2} = \\frac{T_2}{T_1} = \\frac{8}{1} = 8 : 1.$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The work done by a gas molecule is given by $W = \\alpha^2 \\beta e^{-\\frac{\\beta x^2}{kT}}$, where $x$ is the displacement, $k$ is the Boltzmann constant and $T$ is the temperature. If $\\alpha$ and $\\beta$ are constants, dimensions of $\\alpha$ will be:",
+      "options": [
+        "$[M L^2 T^{-2}]$",
+        "$[M L T^{-2}]$",
+        "$[M^2 L T^2]$",
+        "$[M^0 L T^0]$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "The exponent $\\frac{\\beta x^2}{kT}$ must be dimensionless:<br>$$[\\beta] = \\frac{[kT]}{[x^2]} = \\frac{[M L^2 T^{-2}]}{[L^2]} = [M T^{-2}]$$<br>From the pre-exponential factor, $[W] = [\\alpha^2 \\beta]$:<br>$$[\\alpha^2] = \\frac{[W]}{[\\beta]} = \\frac{[M L^2 T^{-2}]}{[M T^{-2}]} = [L^2] \\implies [\\alpha] = [M^0 L T^0].$$<br><em>Note: The original PDF answer key listed (2) by inadvertently solving the swapped JEE PYQ expression $W = \\alpha\\beta^2 e^{-x^2/(\\alpha kT)}$ for $\\beta$; for the exact expression printed here, Option (4) is mathematically correct.</em>"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "An electric charge $10^{-6}\\,\\mu\\text{C}$ is placed at origin $(0, 0)\\text{ m}$ of $X\\text{–}Y$ co-ordinate system. Two points $P$ and $Q$ are situated at $(\\sqrt{3}, \\sqrt{3})\\text{ m}$ and $(\\sqrt{6}, 0)\\text{ m}$ respectively. The potential difference between the points $P$ and $Q$ will be:",
+      "options": [
+        "$\\sqrt{3}\\text{ V}$",
+        "$\\sqrt{6}\\text{ V}$",
+        "$0\\text{ V}$",
+        "$3\\text{ V}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Distances of points $P$ and $Q$ from the origin:<br>$$r_1 = \\sqrt{(\\sqrt{3})^2 + (\\sqrt{3})^2} = \\sqrt{6}\\text{ m}, \\quad r_2 = \\sqrt{(\\sqrt{6})^2 + 0^2} = \\sqrt{6}\\text{ m}$$<br>Since $r_1 = r_2$, both points lie on the same equipotential surface:<br>$$V_P - V_Q = kQ\\left(\\frac{1}{r_1} - \\frac{1}{r_2}\\right) = 0\\text{ V}.$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two isolated metallic solid spheres of radii $R$ and $2R$ are charged such that both have same charge density $\\sigma$. The spheres are then connected by a thin conducting wire. If the new charge density of the bigger sphere is $\\sigma'$, the ratio $\\dfrac{\\sigma'}{\\sigma}$ is:",
+      "options": [
+        "$9/4$",
+        "$4/3$",
+        "$5/3$",
+        "$5/6$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Initial charges: $Q_1 = 4\\pi R^2\\sigma$ and $Q_2 = 4\\pi(2R)^2\\sigma = 16\\pi R^2\\sigma$.<br>Total charge $Q_{\\text{total}} = 20\\pi R^2\\sigma$.<br>After connecting by a conducting wire, both reach equal potential ($V_1' = V_2'$):<br>$$\\frac{Q_1'}{R} = \\frac{Q_2'}{2R} \\implies Q_2' = 2Q_1'$$<br>By charge conservation, $Q_1' + Q_2' = \\frac{3}{2}Q_2' = 20\\pi R^2\\sigma \\implies Q_2' = \\frac{40}{3}\\pi R^2\\sigma$.<br>New charge density on the bigger sphere:<br>$$\\sigma' = \\frac{Q_2'}{4\\pi(2R)^2} = \\frac{\\frac{40}{3}\\pi R^2\\sigma}{16\\pi R^2} = \\frac{5}{6}\\sigma \\implies \\frac{\\sigma'}{\\sigma} = \\frac{5}{6}.$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A charge $Q$ is distributed over two concentric conducting thin spherical shells of radii $r$ and $R$ ($R > r$). If the surface charge densities on the two shells are equal, the electric potential at the common centre is:",
+      "options": [
+        "$\\dfrac{1}{4\\pi\\varepsilon_0}\\cdot\\dfrac{(R+r)}{2(R^2+r^2)}Q$",
+        "$\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{(2R+r)}{(R^2+r^2)}Q$",
+        "$\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{(R+2r)Q}{2(R^2+r^2)}$",
+        "$\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{(R+r)}{(R^2+r^2)}Q$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Let $\\sigma$ be the common surface charge density. Then $Q_1 = 4\\pi r^2\\sigma$ and $Q_2 = 4\\pi R^2\\sigma$.<br>Total charge $Q = 4\\pi\\sigma(r^2 + R^2) \\implies \\sigma = \\dfrac{Q}{4\\pi(r^2+R^2)}$.<br>Potential at the common centre:<br>$$V_C = \\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{Q_1}{r} + \\frac{Q_2}{R}\\right) = \\frac{1}{4\\pi\\varepsilon_0} \\cdot 4\\pi\\sigma(r + R) = \\frac{1}{4\\pi\\varepsilon_0}\\frac{(R + r)}{(R^2 + r^2)}Q.$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A car accelerates from rest at a constant rate $\\alpha$ for some time after which it decelerates at a constant rate $\\beta$ to come to rest. If the total time elapsed is $t$ seconds, the total distance travelled is:",
+      "options": [
+        "$\\dfrac{4\\alpha\\beta}{(\\alpha + \\beta)}t^2$",
+        "$\\dfrac{2\\alpha\\beta}{(\\alpha + \\beta)}t^2$",
+        "$\\dfrac{\\alpha\\beta}{2(\\alpha + \\beta)}t^2$",
+        "$\\dfrac{\\alpha\\beta}{4(\\alpha + \\beta)}t^2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Let $v_0$ be the maximum velocity attained in time $t_1$, and $t_2$ be the deceleration time.<br>$$v_0 = \\alpha t_1 \\quad \\text{and} \\quad v_0 = \\beta t_2$$<br>Since $t_1 + t_2 = t$:<br>$$v_0\\left(\\frac{1}{\\alpha} + \\frac{1}{\\beta}\\right) = t \\implies v_0 = \\frac{\\alpha\\beta t}{\\alpha + \\beta}$$<br>Total distance equals the area under the triangular $v\\text{–}t$ graph:<br>$$s = \\frac{1}{2} \\times t \\times v_0 = \\frac{\\alpha\\beta}{2(\\alpha + \\beta)}t^2.$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The initial speed of a projectile fired from ground is $u$. At the highest point during its motion, the speed of projectile is $\\dfrac{\\sqrt{3}}{2}u$. The time of flight of the projectile is:",
+      "options": [
+        "$\\dfrac{u}{2g}$",
+        "$\\dfrac{u}{g}$",
+        "$\\dfrac{2u}{g}$",
+        "$\\dfrac{\\sqrt{3}u}{g}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "At the highest point, only the horizontal component of velocity remains:<br>$$u\\cos\\theta = \\frac{\\sqrt{3}}{2}u \\implies \\cos\\theta = \\frac{\\sqrt{3}}{2} \\implies \\theta = 30^\\circ$$<br>Time of flight:<br>$$T = \\frac{2u\\sin 30^\\circ}{g} = \\frac{2u(1/2)}{g} = \\frac{u}{g}.$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The instantaneous velocity of a particle moving in a straight line is given as $v = \\alpha t + \\beta t^2$, where $\\alpha$ and $\\beta$ are constants. The distance travelled by the particle between $1\\text{ s}$ and $2\\text{ s}$ is:",
+      "options": [
+        "$3\\alpha + 7\\beta$",
+        "$\\dfrac{3}{2}\\alpha + \\dfrac{7}{3}\\beta$",
+        "$\\dfrac{\\alpha}{2} + \\dfrac{\\beta}{3}$",
+        "$\\dfrac{3}{2}\\alpha + \\dfrac{7}{2}\\beta$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Since $v = \\frac{ds}{dt} = \\alpha t + \\beta t^2$ does not change sign for $t \\in [1, 2]$ (for positive constants), distance equals displacement:<br>$$s = \\int_1^2 (\\alpha t + \\beta t^2)\\,dt = \\left[\\frac{\\alpha t^2}{2} + \\frac{\\beta t^3}{3}\\right]_1^2 = \\frac{\\alpha(4 - 1)}{2} + \\frac{\\beta(8 - 1)}{3} = \\frac{3}{2}\\alpha + \\frac{7}{3}\\beta.$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "An object is allowed to fall from a height $R$ above the earth, where $R$ is the radius of earth. Its velocity when it strikes the earth's surface, ignoring air resistance, will be:",
+      "options": [
+        "$2\\sqrt{gR}$",
+        "$\\sqrt{gR}$",
+        "$\\sqrt{\\dfrac{gR}{2}}$",
+        "$\\sqrt{2gR}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "By conservation of mechanical energy (Loss in PE = Gain in KE):<br>$$\\left(-\\frac{GMm}{2R}\\right) - \\left(-\\frac{GMm}{R}\\right) = \\frac{1}{2}mv^2 \\implies \\frac{GM}{2R} = \\frac{1}{2}v^2$$<br>Using $GM = gR^2$:<br>$$v^2 = \\frac{GM}{R} = gR \\implies v = \\sqrt{gR}.$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "In a Young's double slit experiment, the width of one of the slits is three times the other slit. The amplitude of the light coming from a slit is proportional to the slit-width. Find the ratio of the maximum to the minimum intensity in the interference pattern.",
+      "options": [
+        "$1 : 4$",
+        "$3 : 1$",
+        "$4 : 1$",
+        "$2 : 1$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Since amplitude $\\propto$ slit width, let $A_1 = A$ and $A_2 = 3A$.<br>Using $I \\propto A^2$:<br>$$\\frac{I_{\\max}}{I_{\\min}} = \\left(\\frac{A_1 + A_2}{|A_1 - A_2|}\\right)^2 = \\left(\\frac{A + 3A}{|A - 3A|}\\right)^2 = \\left(\\frac{4A}{2A}\\right)^2 = 4 : 1.$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two stars of masses $m$ and $2m$ at a distance $d$ rotate about their common centre of mass in free space. The period of revolution is:",
+      "options": [
+        "$\\dfrac{1}{2\\pi}\\sqrt{\\dfrac{d^3}{3Gm}}$",
+        "$2\\pi\\sqrt{\\dfrac{d^3}{3Gm}}$",
+        "$\\dfrac{1}{2\\pi}\\sqrt{\\dfrac{3Gm}{d^3}}$",
+        "$2\\pi\\sqrt{\\dfrac{3Gm}{d^3}}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "The centre of mass lies at distance $r_1 = \\frac{2d}{3}$ from $m$ and $r_2 = \\frac{d}{3}$ from $2m$.<br>Gravitational force provides the centripetal force to mass $2m$:<br>$$\\frac{G(2m)m}{d^2} = (2m)\\omega^2\\left(\\frac{d}{3}\\right) \\implies \\omega^2 = \\frac{3Gm}{d^3}$$<br>Therefore, the time period is:<br>$$T = \\frac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\frac{d^3}{3Gm}}.$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "The coefficient of static friction between a wooden block of mass $0.5\\text{ kg}$ and a vertical rough wall is $0.2$. The magnitude of horizontal force that should be applied on the block to keep it adhere to the wall will be _______ $\\text{N}$. [$g = 10\\text{ m s}^{-2}$]",
+      "correctAnswer": 25,
+      "tolerance": 0,
+      "solutionHtml": "For the block to stay at rest against the vertical wall, the normal reaction is $N = F$ and limiting static friction must balance the weight:<br>$$f_{\\max} = \\mu_s N = \\mu_s F = mg$$<br>$$\\implies F = \\frac{mg}{\\mu_s} = \\frac{0.5 \\times 10}{0.2} = 25\\text{ N}.$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "A resonance circuit having inductance and resistance $2 \\times 10^{-4}\\text{ H}$ and $6.28\\,\\Omega$ respectively oscillates at $10\\text{ MHz}$ frequency. The value of quality factor of this resonator is _______. [$\\pi = 3.14$]",
+      "correctAnswer": 2000,
+      "tolerance": 0,
+      "solutionHtml": "Given $L = 2 \\times 10^{-4}\\text{ H}$, $R = 6.28\\,\\Omega$, $f = 10\\text{ MHz} = 10^7\\text{ Hz}$.<br>Quality factor:<br>$$Q = \\frac{\\omega_0 L}{R} = \\frac{2\\pi f L}{R} = \\frac{2 \\times 3.14 \\times 10^7 \\times 2 \\times 10^{-4}}{6.28} = 2 \\times 10^3 = 2000.$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "A hydraulic press can lift $100\\text{ kg}$ when a mass '$m$' is placed on the smaller piston. It can lift _______ $\\text{kg}$ when the diameter of the larger piston is increased by $4$ times and that of the smaller piston is decreased by $4$ times keeping the same mass '$m$' on the smaller piston.",
+      "correctAnswer": 25600,
+      "tolerance": 0,
+      "solutionHtml": "By Pascal's law, $\\dfrac{100g}{A_2} = \\dfrac{mg}{A_1}$.<br>Since area $A = \\frac{\\pi d^2}{4}$, increasing $d_2$ by $4$ times makes $A_2' = 16A_2$, and decreasing $d_1$ by $4$ times makes $A_1' = \\frac{A_1}{16}$.<br>In the new configuration:<br>$$\\frac{M_0 g}{16A_2} = \\frac{mg}{A_1 / 16} \\implies \\frac{M_0}{16 \\times 100} = 16 \\implies M_0 = 25600\\text{ kg}.$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "An inclined plane is bent in such a way that the vertical cross-section is given by $y = \\dfrac{x^2}{4}$ where $y$ is in vertical and $x$ in horizontal direction (both in metres). If the upper surface of this curved plane is rough with coefficient of friction $\\mu = 0.5$, the maximum height in $\\text{cm}$ at which a stationary block will not slip downward is _______ $\\text{cm}$.",
+      "correctAnswer": 25,
+      "tolerance": 0,
+      "solutionHtml": "At the maximum height without slipping, the slope of the tangent equals the coefficient of static friction ($\\tan\\theta = \\mu$):<br>$$\\tan\\theta = \\frac{dy}{dx} = \\frac{2x}{4} = \\frac{x}{2} = 0.5 \\implies x = 1\\text{ m}$$<br>Corresponding height:<br>$$y = \\frac{x^2}{4} = \\frac{1^2}{4} = 0.25\\text{ m} = 25\\text{ cm}.$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "In connection with the circuit drawn below, the value of current flowing through $2\\text{ k}\\Omega$ resistor is _______ $\\times 10^{-4}\\text{ A}$.<svg viewBox=\"0 0 280 135\" width=\"260\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:10px auto;max-width:100%;\">\n  <!-- Top wire with 1kOhm resistor -->\n  <line x1=\"45\" y1=\"25\" x2=\"155\" y2=\"25\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <polyline points=\"155,25 160,18 167,32 174,18 181,32 188,18 195,32 200,25\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n  <line x1=\"200\" y1=\"25\" x2=\"240\" y2=\"25\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"177\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#0f172a\">1 kΩ</text>\n\n  <!-- Left branch with 2kOhm resistor -->\n  <line x1=\"45\" y1=\"25\" x2=\"45\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <polyline points=\"45,42 38,47 52,54 38,61 52,68 38,75 52,82 45,87\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n  <line x1=\"45\" y1=\"87\" x2=\"45\" y2=\"105\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <text x=\"72\" y=\"68\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#0f172a\">2 kΩ</text>\n\n  <!-- Middle branch with 5V Zener Diode (pointing UP, cathode on top) -->\n  <line x1=\"115\" y1=\"25\" x2=\"115\" y2=\"55\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"115\" y1=\"75\" x2=\"115\" y2=\"105\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <!-- Diode triangle pointing up -->\n  <polygon points=\"115,55 104,75 126,75\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"1.8\"/>\n  <!-- Zener cathode bar with wings -->\n  <polyline points=\"101,51 105,55 125,55 129,59\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"142\" y=\"76\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#0f172a\">5V</text>\n\n  <!-- Right wire -->\n  <line x1=\"240\" y1=\"25\" x2=\"240\" y2=\"105\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n\n  <!-- Bottom wire with 10V battery (+ on right, - on left) -->\n  <line x1=\"45\" y1=\"105\" x2=\"178\" y2=\"105\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <line x1=\"190\" y1=\"105\" x2=\"240\" y2=\"105\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n  <!-- Battery plates: short thick left (-), long thin right (+) -->\n  <line x1=\"178\" y1=\"97\" x2=\"178\" y2=\"113\" stroke=\"#0f172a\" stroke-width=\"3.2\"/>\n  <line x1=\"190\" y1=\"90\" x2=\"190\" y2=\"120\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"184\" y=\"132\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#0f172a\">10V</text>\n</svg>",
+      "correctAnswer": 25,
+      "tolerance": 0,
+      "solutionHtml": "Without the Zener diode, the voltage across the $2\\text{ k}\\Omega$ resistor would be $10 \\times \\frac{2}{1+2} = 6.67\\text{ V} > 5\\text{ V}$, so the Zener diode operates in breakdown and clamps the voltage across the $2\\text{ k}\\Omega$ load to $5\\text{ V}$.<br>Current through the $2\\text{ k}\\Omega$ resistor:<br>$$I = \\frac{5\\text{ V}}{2 \\times 10^3\\,\\Omega} = 2.5 \\times 10^{-3}\\text{ A} = 25 \\times 10^{-4}\\text{ A}.$$<br>Hence, the answer is $25$."
+    }
+  ]
+}
