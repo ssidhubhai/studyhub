@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "lakshya-jee-2027-kpp-motion-straight-line-sitting-1",
+  "title": "Lakshya JEE 2027 — Motion in a Straight Line KPP (Sitting 1)",
+  "subtitle": "47 Unique Questions (37 MCQs + 10 Numericals) • Saleem Bhaiya • Deduplicated & Verified",
+  "subject": "Physics",
+  "tags": [
+    "Lakshya JEE 2027",
+    "Kinematics",
+    "Motion in a Straight Line",
+    "KPP",
+    "Sitting 1",
+    "Saleem Bhaiya"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 75,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Sitting 1 — Mixed MCQs & Numericals (Q1–Q47)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A car travels a distance of '$x$' with speed $v_1$ and then same distance '$x$' with speed $v_2$ in the same direction. The average speed of the car is:",
+      "options": [
+        "$\\dfrac{v_1 v_2}{2(v_1 + v_2)}$",
+        "$\\dfrac{v_1 + v_2}{2}$",
+        "$\\dfrac{2x}{v_1 + v_2}$",
+        "$\\dfrac{2v_1 v_2}{v_1 + v_2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Total distance $= 2x$, total time $= \\frac{x}{v_1} + \\frac{x}{v_2}$.<br>$$v_{\\text{avg}} = \\frac{2x}{\\frac{x}{v_1} + \\frac{x}{v_2}} = \\frac{2v_1 v_2}{v_1 + v_2}.$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The speed versus time graph for a particle is shown in the figure. The distance travelled (in $\\text{m}$) by the particle during the time interval $t = 0$ to $t = 5\\text{ s}$ will be _______.<svg viewBox=\"0 0 220 150\" width=\"210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px auto;max-width:100%;\">\n  <line x1=\"48\" y1=\"125\" x2=\"48\" y2=\"15\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"48,10 44,18 52,18\" fill=\"#1e293b\"/>\n  <line x1=\"48\" y1=\"125\" x2=\"195\" y2=\"125\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"200,125 192,121 192,129\" fill=\"#1e293b\"/>\n  <!-- Y ticks: 2,4,6,8,10 -->\n  <g stroke=\"#1e293b\" stroke-width=\"1.2\">\n    <line x1=\"44\" y1=\"107\" x2=\"52\" y2=\"107\"/><line x1=\"44\" y1=\"89\" x2=\"52\" y2=\"89\"/>\n    <line x1=\"44\" y1=\"71\" x2=\"52\" y2=\"71\"/><line x1=\"44\" y1=\"53\" x2=\"52\" y2=\"53\"/>\n    <line x1=\"44\" y1=\"35\" x2=\"52\" y2=\"35\"/>\n  </g>\n  <g font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"end\">\n    <text x=\"41\" y=\"111\">2</text><text x=\"41\" y=\"93\">4</text>\n    <text x=\"41\" y=\"75\">6</text><text x=\"41\" y=\"57\">8</text><text x=\"41\" y=\"39\">10</text>\n  </g>\n  <text x=\"16\" y=\"70\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" fill=\"#0f172a\">u</text>\n  <text x=\"5\" y=\"83\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#0f172a\">(ms⁻¹)</text>\n  <!-- X ticks: 1,2,3,4,5 -->\n  <g stroke=\"#1e293b\" stroke-width=\"1.2\">\n    <line x1=\"72\" y1=\"121\" x2=\"72\" y2=\"129\"/><line x1=\"96\" y1=\"121\" x2=\"96\" y2=\"129\"/>\n    <line x1=\"120\" y1=\"121\" x2=\"120\" y2=\"129\"/><line x1=\"144\" y1=\"121\" x2=\"144\" y2=\"129\"/>\n    <line x1=\"168\" y1=\"121\" x2=\"168\" y2=\"129\"/>\n  </g>\n  <g font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">\n    <text x=\"72\" y=\"140\">1</text><text x=\"96\" y=\"140\">2</text>\n    <text x=\"120\" y=\"140\">3</text><text x=\"144\" y=\"140\">4</text><text x=\"168\" y=\"140\">5</text>\n  </g>\n  <text x=\"195\" y=\"142\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">time (s)</text>\n  <!-- Line from (0,0) to (5,8) -->\n  <line x1=\"48\" y1=\"125\" x2=\"168\" y2=\"53\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <line x1=\"168\" y1=\"53\" x2=\"168\" y2=\"125\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"48\" y1=\"53\" x2=\"168\" y2=\"53\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n</svg>",
+      "correctAnswer": 20,
+      "tolerance": 0,
+      "solutionHtml": "Distance travelled equals the area under the speed-time graph from $t = 0$ to $t = 5\\text{ s}$:<br>$$\\text{Distance} = \\frac{1}{2} \\times \\text{base} \\times \\text{height} = \\frac{1}{2} \\times 5 \\times 8 = 20\\text{ m}.$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The velocity ($v$) and time ($t$) graph of a body in a straight line motion is shown in the figure. The point $S$ is at $4.333\\text{ seconds}$. The total distance covered by the body in $6\\text{ s}$ is:<svg viewBox=\"0 0 260 130\" width=\"245\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px auto;max-width:100%;\">\n  <line x1=\"45\" y1=\"120\" x2=\"45\" y2=\"14\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"45,10 41,17 49,17\" fill=\"#1e293b\"/>\n  <line x1=\"45\" y1=\"78\" x2=\"235\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"240,78 232,74 232,82\" fill=\"#1e293b\"/>\n  <text x=\"5\" y=\"34\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">v (m/s)</text>\n  <text x=\"215\" y=\"69\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">t (s)</text>\n  <!-- Y labels -->\n  <g font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"end\">\n    <text x=\"40\" y=\"34\">4</text><text x=\"40\" y=\"58\">2</text>\n    <text x=\"40\" y=\"82\">0</text><text x=\"40\" y=\"106\">-2</text>\n  </g>\n  <!-- X ticks: 1..6 (step 26px from x=45) -->\n  <g font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">\n    <text x=\"71\" y=\"92\">1</text><text x=\"97\" y=\"92\">2</text><text x=\"123\" y=\"92\">3</text>\n    <text x=\"149\" y=\"92\">4</text><text x=\"175\" y=\"92\">5</text><text x=\"201\" y=\"92\">6</text>\n  </g>\n  <!-- Graph O(45,78) -> A(97,30) -> B(123,30) -> S(157.7,78) -> C(175,102) -> D(201,78) -->\n  <polyline points=\"45,78 97,30 123,30 175,102 201,78\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <text x=\"93\" y=\"23\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <text x=\"124\" y=\"23\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n  <text x=\"157\" y=\"72\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">S</text>\n  <text x=\"175\" y=\"116\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">C</text>\n  <text x=\"201\" y=\"72\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">D</text>\n</svg>",
+      "options": [
+        "$12\\text{ m}$",
+        "$49/4\\text{ m}$",
+        "$11\\text{ m}$",
+        "$37/3\\text{ m}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Point $S$ is at $t = 4 + \\frac{1}{3} = \\frac{13}{3}\\text{ s}$, so $SD = 6 - \\frac{13}{3} = \\frac{5}{3}\\text{ s}$.<br>Area of trapezium $OABS$: $A_1 = \\frac{1}{2}\\left(\\frac{13}{3} + 1\\right) \\times 4 = \\frac{32}{3}\\text{ m}$.<br>Area of triangle $SCD$: $|A_2| = \\frac{1}{2} \\times \\frac{5}{3} \\times 2 = \\frac{5}{3}\\text{ m}$.<br>Total distance $= |A_1| + |A_2| = \\frac{32}{3} + \\frac{5}{3} = \\frac{37}{3}\\text{ m}$."
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "If the velocity-time graph has the shape $AMB$, what would be the shape of the corresponding acceleration-time graph?<svg viewBox=\"0 0 240 135\" width=\"220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px auto;max-width:100%;\">\n  <line x1=\"35\" y1=\"125\" x2=\"35\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"35,8 31,16 39,16\" fill=\"#1e293b\"/>\n  <text x=\"20\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">V</text>\n  <line x1=\"25\" y1=\"78\" x2=\"205\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n  <polygon points=\"210,78 202,74 202,82\" fill=\"#1e293b\"/>\n  <text x=\"172\" y=\"96\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">time (t)</text>\n  <line x1=\"35\" y1=\"42\" x2=\"155\" y2=\"42\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"65\" y1=\"18\" x2=\"65\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"95\" y1=\"18\" x2=\"95\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"125\" y1=\"18\" x2=\"125\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <line x1=\"155\" y1=\"18\" x2=\"155\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n  <polyline points=\"35,42 95,112 155,42\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <text x=\"20\" y=\"46\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <text x=\"100\" y=\"122\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">M</text>\n  <text x=\"160\" y=\"46\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n</svg>",
+      "options": [
+        "<svg viewBox=\"0 0 185 88\" width=\"165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"vertical-align:middle;\">\n  <line x1=\"25\" y1=\"80\" x2=\"25\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"25,8 22,15 28,15\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">a</text>\n  <line x1=\"20\" y1=\"46\" x2=\"168\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"172,46 165,43 165,49\" fill=\"#1e293b\"/>\n  <text x=\"174\" y=\"50\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">t</text>\n  <polyline points=\"25,68 55,68 55,24 85,24 85,68 115,68 115,24 145,24 145,46\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n</svg>",
+        "<svg viewBox=\"0 0 185 88\" width=\"165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"vertical-align:middle;\">\n  <line x1=\"25\" y1=\"80\" x2=\"25\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"25,8 22,15 28,15\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">a</text>\n  <line x1=\"20\" y1=\"46\" x2=\"168\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"172,46 165,43 165,49\" fill=\"#1e293b\"/>\n  <text x=\"174\" y=\"50\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">t</text>\n  <polyline points=\"25,68 85,68 85,24 145,24\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n</svg>",
+        "<svg viewBox=\"0 0 185 88\" width=\"165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"vertical-align:middle;\">\n  <line x1=\"25\" y1=\"80\" x2=\"25\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"25,8 22,15 28,15\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">a</text>\n  <line x1=\"20\" y1=\"46\" x2=\"168\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"172,46 165,43 165,49\" fill=\"#1e293b\"/>\n  <text x=\"174\" y=\"50\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">t</text>\n  <path d=\"M 25 46 Q 55 82 85 46 Q 115 10 145 46\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n</svg>",
+        "<svg viewBox=\"0 0 185 88\" width=\"165\" xmlns=\"http://www.w3.org/2000/svg\" style=\"vertical-align:middle;\">\n  <line x1=\"25\" y1=\"80\" x2=\"25\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"25,8 22,15 28,15\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"18\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">a</text>\n  <line x1=\"20\" y1=\"62\" x2=\"168\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n  <polygon points=\"172,62 165,59 165,65\" fill=\"#1e293b\"/>\n  <text x=\"174\" y=\"66\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">t</text>\n  <polyline points=\"25,62 85,20 145,62\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n</svg>"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Slope of the $v\\text{–}t$ graph gives acceleration. Segment $AM$ has a constant negative slope, and segment $MB$ has a constant positive slope. Thus $a$ is a negative constant followed by a positive constant (Option 2)."
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A particle of unit mass ($m = 1$) is projected with velocity $v_0$ along $x$-axis. A damping force is acting on the particle which is proportional to the square of the distance from the origin, i.e., $ma = -\\alpha x^2$. The distance at which the particle stops is:",
+      "options": [
+        "$\\left(\\dfrac{3v_0^2}{2\\alpha}\\right)^{1/2}$",
+        "$\\left(\\dfrac{2v_0}{3\\alpha}\\right)^{1/3}$",
+        "$\\left(\\dfrac{2v_0^2}{3\\alpha}\\right)^{1/2}$",
+        "$\\left(\\dfrac{3v_0^2}{2\\alpha}\\right)^{1/3}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "With $m = 1$, $a = v\\frac{dv}{dx} = -\\alpha x^2$. Integrating from $(0, v_0)$ to $(x, 0)$:<br>$$\\int_{v_0}^0 v\\,dv = -\\alpha\\int_0^x x^2\\,dx \\implies -\\frac{v_0^2}{2} = -\\alpha\\frac{x^3}{3} \\implies x = \\left(\\frac{3v_0^2}{2\\alpha}\\right)^{1/3}.$$<br><em>Note: For general mass $m$, $x = (3mv_0^2/2\\alpha)^{1/3}$; the original PDF mislabeled Option (4) as (2) and omitted $m$ in the options.</em>"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "An engine of a train, moving with uniform acceleration, passes the signal-post with velocity $u$ and the last compartment with velocity $v$. The velocity with which middle point of the train passes the signal post is:",
+      "options": [
+        "$\\sqrt{\\dfrac{v^2 + u^2}{2}}$",
+        "$\\dfrac{v - u}{2}$",
+        "$\\dfrac{u + v}{2}$",
+        "$\\sqrt{\\dfrac{v^2 - u^2}{2}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Let the train length be $2d$. For the first half: $v'^2 = u^2 + 2ad$. For the second half: $v^2 = v'^2 + 2ad$.<br>Subtracting the two equations: $v'^2 - u^2 = v^2 - v'^2 \\implies v' = \\sqrt{\\dfrac{v^2 + u^2}{2}}$."
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A stone is dropped from the top of a building. When it crosses a point $5\\text{ m}$ below the top, another stone starts to fall from a point $25\\text{ m}$ below the top. Both stones reach the bottom of building simultaneously. The height of the building is: (Take $g = 10\\text{ m/s}^2$)",
+      "options": [
+        "$35\\text{ m}$",
+        "$45\\text{ m}$",
+        "$50\\text{ m}$",
+        "$25\\text{ m}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "When the first stone falls $5\\text{ m}$, its speed is $v_1 = \\sqrt{2(10)(5)} = 10\\text{ m/s}$ and time elapsed is $t_1 = 1\\text{ s}$.<br>Relative to the second stone (just dropped at $25\\text{ m}$ below top), $a_{\\text{rel}} = 0$, $u_{\\text{rel}} = 10\\text{ m/s}$, $s_{\\text{rel}} = 25 - 5 = 20\\text{ m}$.<br>Time to meet at ground: $t' = \\frac{20}{10} = 2\\text{ s}$. Total fall time of first stone $= 1 + 2 = 3\\text{ s}$.<br>Height $H = \\frac{1}{2}g(3)^2 = \\frac{1}{2}(10)(9) = 45\\text{ m}$."
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A scooter accelerates from rest for time $t_1$ at constant rate $a_1$ and then retards at constant rate $a_2$ for time $t_2$ and comes to rest. The correct value of $\\dfrac{t_1}{t_2}$ will be _______.",
+      "options": [
+        "$\\dfrac{a_1 + a_2}{a_2}$",
+        "$\\dfrac{a_2}{a_1}$",
+        "$\\dfrac{a_1}{a_2}$",
+        "$\\dfrac{a_1 + a_2}{a_1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Maximum speed attained is $v_{\\max} = a_1 t_1 = a_2 t_2 \\implies \\dfrac{t_1}{t_2} = \\dfrac{a_2}{a_1}$."
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A car accelerates from rest at a constant rate $\\alpha$ for some time after which it decelerates at a constant rate $\\beta$ to come to rest. If the total time elapsed is $t$ seconds, the total distance travelled is:",
+      "options": [
+        "$\\dfrac{4\\alpha\\beta}{(\\alpha + \\beta)}t^2$",
+        "$\\dfrac{2\\alpha\\beta}{(\\alpha + \\beta)}t^2$",
+        "$\\dfrac{\\alpha\\beta}{2(\\alpha + \\beta)}t^2$",
+        "$\\dfrac{\\alpha\\beta}{4(\\alpha + \\beta)}t^2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Maximum speed $v_0 = \\frac{\\alpha\\beta t}{\\alpha + \\beta}$. Area of the triangular $v\\text{–}t$ graph gives total distance:<br>$$s = \\frac{1}{2} v_0 t = \\frac{\\alpha\\beta}{2(\\alpha + \\beta)}t^2.$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The velocity of a particle is $v = v_0 + gt + Ft^2$. Its position is $x = 0$ at $t = 0$; then its displacement after time ($t = 1$) is:",
+      "options": [
+        "$v_0 + g + F$",
+        "$v_0 + \\dfrac{g}{2} + \\dfrac{F}{3}$",
+        "$v_0 + \\dfrac{g}{2} + F$",
+        "$v_0 + 2g + 3F$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Integrating $dx = (v_0 + gt + Ft^2)\\,dt$ from $t = 0$ to $t = 1$:<br>$$x = \\left[v_0 t + \\frac{gt^2}{2} + \\frac{Ft^3}{3}\\right]_0^1 = v_0 + \\frac{g}{2} + \\frac{F}{3}.$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2021",
+      "questionHtml": "A butterfly is flying with a velocity $4\\sqrt{2}\\text{ m/s}$ in North-East direction. Wind is slowly blowing at $1\\text{ m/s}$ from North to South. The resultant displacement of the butterfly in $3\\text{ seconds}$ is:",
+      "options": [
+        "$3\\text{ m}$",
+        "$20\\text{ m}$",
+        "$12\\sqrt{2}\\text{ m}$",
+        "$15\\text{ m}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Taking East as $+\\hat{i}$ and North as $+\\hat{j}$:<br>$$\\vec{v}_{BW} = 4\\sqrt{2}(\\cos 45^\\circ\\hat{i} + \\sin 45^\\circ\\hat{j}) = 4\\hat{i} + 4\\hat{j}, \\quad \\vec{v}_W = -\\hat{j}$$<br>Resultant velocity $\\vec{v}_B = \\vec{v}_{BW} + \\vec{v}_W = 4\\hat{i} + 3\\hat{j}$, so $|\\vec{v}_B| = 5\\text{ m/s}$.<br>Displacement in $3\\text{ s}$: $S = 5 \\times 3 = 15\\text{ m}$."
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Water droplets are coming from an open tap at a particular rate. The spacing between a droplet observed at $4^{\\text{th}}$ second after its fall to the next droplet is $34.3\\text{ m}$. At what rate are the droplets coming from the tap? (Take $g = 9.8\\text{ m/s}^2$)",
+      "options": [
+        "$3\\text{ drops}/2\\text{ seconds}$",
+        "$2\\text{ drops/second}$",
+        "$1\\text{ drop/second}$",
+        "$1\\text{ drop}/7\\text{ seconds}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Distance fallen by 1st drop in $4\\text{ s}$: $s_1 = \\frac{1}{2}(9.8)(4)^2 = 78.4\\text{ m}$.<br>Distance fallen by next drop: $s_2 = 78.4 - 34.3 = 44.1\\text{ m}$.<br>Time of fall for next drop: $\\frac{1}{2}(9.8)t^2 = 44.1 \\implies t^2 = 9 \\implies t = 3\\text{ s}$.<br>Time interval between consecutive drops $= 4 - 3 = 1\\text{ s}$, so rate $= 1\\text{ drop/second}$."
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The relation between time $t$ and distance $x$ for a moving body is given as $t = mx^2 + nx$, where $m$ and $n$ are constants. The retardation of the motion is: (where $v$ stands for velocity)",
+      "options": [
+        "$2mv^3$",
+        "$2mnv^3$",
+        "$2nv^3$",
+        "$2n^2 v^3$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Differentiating $t = mx^2 + nx$ with respect to $x$: $\\frac{dt}{dx} = \\frac{1}{v} = 2mx + n \\implies v = (2mx + n)^{-1}$.<br>Differentiating with respect to $t$:<br>$$a = \\frac{dv}{dt} = -(2mx + n)^{-2} (2m)\\frac{dx}{dt} = -2mv^3.$$<br>Hence, retardation $= 2mv^3$."
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A force $\\vec{F} = (40\\hat{i} + 10\\hat{j})\\text{ N}$ acts on a body of mass $5\\text{ kg}$. If the body starts from rest, its position vector $\\vec{r}$ at time $t = 10\\text{ s}$ will be:",
+      "options": [
+        "$(100\\hat{i} + 400\\hat{j})\\text{ m}$",
+        "$(100\\hat{i} + 100\\hat{j})\\text{ m}$",
+        "$(400\\hat{i} + 100\\hat{j})\\text{ m}$",
+        "$(400\\hat{i} + 400\\hat{j})\\text{ m}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Acceleration $\\vec{a} = \\frac{\\vec{F}}{m} = (8\\hat{i} + 2\\hat{j})\\text{ m/s}^2$.<br>Since $\\vec{u} = 0$, at $t = 10\\text{ s}$:<br>$$\\vec{r} = \\frac{1}{2}\\vec{a}t^2 = \\frac{1}{2}(8\\hat{i} + 2\\hat{j})(10)^2 = (400\\hat{i} + 100\\hat{j})\\text{ m}.$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A particle is moving with constant acceleration '$a$'. Following graph shows $v^2$ versus $x$ (displacement) plot. The acceleration of the particle is _______ $\\text{m/s}^2$.<svg viewBox=\"0 0 240 155\" width=\"225\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px auto;max-width:100%;\">\n  <line x1=\"58\" y1=\"130\" x2=\"58\" y2=\"14\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"58,10 54,17 62,17\" fill=\"#1e293b\"/>\n  <line x1=\"30\" y1=\"130\" x2=\"215\" y2=\"130\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"220,130 212,126 212,134\" fill=\"#1e293b\"/>\n  <text x=\"18\" y=\"75\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" transform=\"rotate(-90 18 75)\" text-anchor=\"middle\">v² (m/s)²</text>\n  <text x=\"200\" y=\"146\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">x (m)</text>\n  <!-- Grid dashed -->\n  <g stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\">\n    <line x1=\"58\" y1=\"86\" x2=\"96\" y2=\"86\"/><line x1=\"96\" y1=\"86\" x2=\"96\" y2=\"130\"/>\n    <line x1=\"58\" y1=\"64\" x2=\"134\" y2=\"64\"/><line x1=\"134\" y1=\"64\" x2=\"134\" y2=\"130\"/>\n    <line x1=\"58\" y1=\"42\" x2=\"172\" y2=\"42\"/><line x1=\"172\" y1=\"42\" x2=\"172\" y2=\"130\"/>\n  </g>\n  <g font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"end\">\n    <text x=\"52\" y=\"112\">20</text><text x=\"52\" y=\"90\">40</text>\n    <text x=\"52\" y=\"68\">60</text><text x=\"52\" y=\"46\">80</text>\n  </g>\n  <g font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">\n    <text x=\"58\" y=\"144\">0</text><text x=\"96\" y=\"144\">10</text>\n    <text x=\"134\" y=\"144\">20</text><text x=\"172\" y=\"144\">30</text>\n  </g>\n  <!-- Line from (-10,0) dotted to (0,20) solid to (30,80) -->\n  <line x1=\"38\" y1=\"120\" x2=\"58\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"58\" y1=\"108\" x2=\"172\" y2=\"42\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <circle cx=\"96\" cy=\"86\" r=\"2.8\" fill=\"#0f172a\"/><text x=\"103\" y=\"96\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" fill=\"#0f172a\">A</text>\n  <circle cx=\"134\" cy=\"64\" r=\"2.8\" fill=\"#0f172a\"/><text x=\"142\" y=\"72\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" fill=\"#0f172a\">B</text>\n  <circle cx=\"172\" cy=\"42\" r=\"2.8\" fill=\"#0f172a\"/><text x=\"180\" y=\"42\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" fill=\"#0f172a\">C</text>\n</svg>",
+      "correctAnswer": 1,
+      "tolerance": 0,
+      "solutionHtml": "From $v^2 = u^2 + 2ax$, the slope of the $v^2\\text{–}x$ graph equals $2a$.<br>$$2a = \\frac{80 - 20}{30 - 0} = 2 \\implies a = 1\\text{ m/s}^2.$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "An object of mass $5\\text{ kg}$ is thrown vertically upwards from the ground. The air resistance produces a constant retarding force of $10\\text{ N}$ throughout the motion. The ratio of time of ascent to the time of descent will be equal to: (Take $g = 10\\text{ m/s}^2$)",
+      "options": [
+        "$1 : 1$",
+        "$\\sqrt{2} : \\sqrt{3}$",
+        "$\\sqrt{3} : \\sqrt{2}$",
+        "$2 : 3$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "Retardation due to air resistance: $a = \\frac{10}{5} = 2\\text{ m/s}^2$.<br>For ascent, net downward acceleration is $g + a = 12\\text{ m/s}^2$; for descent, it is $g - a = 8\\text{ m/s}^2$.<br>Since $h = \\frac{1}{2}(g+a)t_a^2 = \\frac{1}{2}(g-a)t_d^2$:<br>$$\\frac{t_a}{t_d} = \\sqrt{\\frac{g - a}{g + a}} = \\sqrt{\\frac{8}{12}} = \\sqrt{\\frac{2}{3}}.$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A car covers $AB$ distance with first one-third at velocity $v_1\\text{ ms}^{-1}$, second one-third at $v_2\\text{ ms}^{-1}$ and last one-third at $v_3\\text{ ms}^{-1}$. If $v_3 = 3v_1$, $v_2 = 2v_1$ and $v_1 = 11\\text{ ms}^{-1}$, then the average velocity of the car is _______ $\\text{ms}^{-1}$.",
+      "correctAnswer": 18,
+      "tolerance": 0,
+      "solutionHtml": "Given $v_1 = 11$, $v_2 = 22$, $v_3 = 33\\text{ m/s}$. For three equal distances:<br>$$v_{\\text{avg}} = \\frac{3}{\\frac{1}{11} + \\frac{1}{22} + \\frac{1}{33}} = \\frac{3}{\\frac{6 + 3 + 2}{66}} = \\frac{3 \\times 66}{11} = 18\\text{ ms}^{-1}.$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The velocity-time graph of a body moving in a straight line is shown in figure. The ratio of displacement to distance travelled by the body in time $0$ to $10\\text{ s}$ is _______.<svg viewBox=\"0 0 265 155\" width=\"250\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px auto;max-width:100%;\">\n  <line x1=\"48\" y1=\"142\" x2=\"48\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"48,8 44,15 52,15\" fill=\"#1e293b\"/>\n  <line x1=\"48\" y1=\"84\" x2=\"245\" y2=\"84\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"250,84 242,80 242,88\" fill=\"#1e293b\"/>\n  <text x=\"5\" y=\"78\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">v (ms⁻¹)</text>\n  <text x=\"210\" y=\"148\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">time (s)</text>\n  <!-- Y labels (scale: 1 unit = 7.5px around y=84) -->\n  <g font-family=\"sans-serif\" font-size=\"10\" fill=\"#0f172a\" text-anchor=\"end\">\n    <text x=\"43\" y=\"28\">8</text><text x=\"43\" y=\"43\">6</text>\n    <text x=\"43\" y=\"58\">4</text><text x=\"43\" y=\"73\">2</text>\n    <text x=\"43\" y=\"88\">0</text><text x=\"43\" y=\"103\">-2</text>\n    <text x=\"43\" y=\"118\">-4</text><text x=\"43\" y=\"133\">-6</text>\n  </g>\n  <!-- X labels: 2,4,6,8,10 (step 36px per 2s) -->\n  <g font-family=\"sans-serif\" font-size=\"10\" fill=\"#0f172a\" text-anchor=\"middle\">\n    <text x=\"84\" y=\"96\">2</text><text x=\"120\" y=\"96\">4</text>\n    <text x=\"156\" y=\"96\">6</text><text x=\"192\" y=\"96\">8</text><text x=\"228\" y=\"96\">10</text>\n  </g>\n  <!-- Step graph: [0,2]:+8 (y=24), [2,4]:-4 (y=114), [4,8]:+4 (y=54), [8,10]:-4 (y=114) -->\n  <polyline points=\"48,24 84,24 84,114 120,114 120,54 192,54 192,114 228,114 228,84\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n</svg>",
+      "options": [
+        "$1 : 1$",
+        "$1 : 4$",
+        "$1 : 2$",
+        "$1 : 3$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "Signed areas in the four intervals $[0,2], [2,4], [4,8], [8,10]$ are $+16, -8, +16, -8\\text{ m}$.<br>• Displacement $= 16 - 8 + 16 - 8 = 16\\text{ m}$.<br>• Distance $= 16 + 8 + 16 + 8 = 48\\text{ m}$.<br>Ratio $= \\frac{16}{48} = 1 : 3$."
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A tennis ball is dropped onto the floor from a height of $9.8\\text{ m}$. It rebounds to a height of $5.0\\text{ m}$. Ball comes in contact with the floor for $0.2\\text{ s}$. The average acceleration during contact is _______ $\\text{ms}^{-2}$. [Given $g = 10\\text{ ms}^{-2}$]",
+      "correctAnswer": 120,
+      "tolerance": 0,
+      "solutionHtml": "Speed just before impact: $v_i = \\sqrt{2gh_i} = \\sqrt{2 \\times 10 \\times 9.8} = 14\\text{ m/s}$ (downward).<br>Speed just after rebound: $v_f = \\sqrt{2gh_f} = \\sqrt{2 \\times 10 \\times 5} = 10\\text{ m/s}$ (upward).<br>$$|\\vec{a}_{\\text{avg}}| = \\frac{|\\Delta \\vec{v}|}{\\Delta t} = \\frac{10 - (-14)}{0.2} = \\frac{24}{0.2} = 120\\text{ ms}^{-2}.$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "An object moves with speed $v_1$, $v_2$ and $v_3$ along a line segment $AB$, $BC$ and $CD$ respectively, where $AB = BC$ and $AD = 3AB$. The average speed of the object will be:",
+      "options": [
+        "$\\dfrac{v_1 + v_2 + v_3}{3}$",
+        "$\\dfrac{v_1 v_2 v_3}{3(v_1 v_2 + v_2 v_3 + v_3 v_1)}$",
+        "$\\dfrac{3v_1 v_2 v_3}{v_1 v_2 + v_2 v_3 + v_3 v_1}$",
+        "$\\dfrac{v_1 + v_2 + v_3}{3v_1 v_2 v_3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Since $AB = BC = x$ and $AD = 3x$, we have $CD = x$. All three segments are equal:<br>$$v_{\\text{avg}} = \\frac{3x}{\\frac{x}{v_1} + \\frac{x}{v_2} + \\frac{x}{v_3}} = \\frac{3v_1 v_2 v_3}{v_1 v_2 + v_2 v_3 + v_3 v_1}.$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A vehicle travels $4\\text{ km}$ with speed of $3\\text{ km/h}$ and another $4\\text{ km}$ with speed of $5\\text{ km/h}$, then its average speed is:",
+      "options": [
+        "$4.25\\text{ km/h}$",
+        "$3.50\\text{ km/h}$",
+        "$4.00\\text{ km/h}$",
+        "$3.75\\text{ km/h}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$$v_{\\text{avg}} = \\frac{2v_1 v_2}{v_1 + v_2} = \\frac{2 \\times 3 \\times 5}{3 + 5} = \\frac{30}{8} = 3.75\\text{ km/h}.$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A particle starts with an initial velocity of $10.0\\text{ ms}^{-1}$ along $x$-direction and accelerates uniformly at the rate of $2.0\\text{ ms}^{-2}$. The time taken by the particle to reach the velocity of $60.0\\text{ ms}^{-1}$ is _______.",
+      "options": [
+        "$25\\text{ s}$",
+        "$3\\text{ s}$",
+        "$6\\text{ s}$",
+        "$30\\text{ s}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Using $v = u + at$: $60 = 10 + 2t \\implies t = 25\\text{ s}$."
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A ball is thrown vertically upward with an initial velocity of $150\\text{ ms}^{-1}$. The ratio of velocity after $3\\text{ s}$ and $5\\text{ s}$ is $\\dfrac{x+1}{x}$. The value of $x$ is _______. [Take $g = 10\\text{ ms}^{-2}$]",
+      "options": [
+        "$10$",
+        "$-5$",
+        "$6$",
+        "$5$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$v(3) = 150 - 10(3) = 120\\text{ m/s}$ and $v(5) = 150 - 10(5) = 100\\text{ m/s}$.<br>$$\\frac{v(3)}{v(5)} = \\frac{120}{100} = \\frac{6}{5} = \\frac{x+1}{x} \\implies x = 5.$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The position-time graphs for two students $A$ and $B$ returning from the school to their homes are shown in figure.<svg viewBox=\"0 0 210 135\" width=\"195\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px auto;max-width:100%;\">\n  <line x1=\"35\" y1=\"115\" x2=\"35\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"35,8 31,15 39,15\" fill=\"#1e293b\"/>\n  <line x1=\"35\" y1=\"115\" x2=\"190\" y2=\"115\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"195,115 187,111 187,119\" fill=\"#1e293b\"/>\n  <text x=\"18\" y=\"65\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">X</text>\n  <text x=\"135\" y=\"130\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">t</text>\n  <text x=\"22\" y=\"120\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">O</text>\n  <!-- A starts at O(35,115), goes to (160, 48) -->\n  <line x1=\"35\" y1=\"115\" x2=\"160\" y2=\"48\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"164\" y=\"50\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <!-- B starts later at (82,115), goes steeper to (122, 18) -->\n  <line x1=\"82\" y1=\"115\" x2=\"122\" y2=\"18\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"128\" y=\"24\" font-family=\"serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n</svg>(A) $A$ lives closer to the school<br>(B) $B$ lives closer to the school<br>(C) $A$ takes lesser time to reach home<br>(D) $A$ travels faster than $B$<br>(E) $B$ travels faster than $A$<br>Choose the correct answer from the options given below:",
+      "options": [
+        "(A), (C) and (D) only",
+        "(A), (C) and (E) only",
+        "(B) and (E) only",
+        "(A) and (E) only"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "From the graph:<br>• Final position $X_A < X_B$, so $A$ lives closer to the school $\\implies$ <strong>(A) is true</strong>.<br>• Slope of $B >$ Slope of $A$, so $B$ travels faster than $A$ $\\implies$ <strong>(E) is true</strong>.<br>• $t_B < t_A$, so $B$ takes lesser time (C is false). Thus, (A) and (E) only."
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "From the $v\\text{–}t$ graph shown, the ratio of distance to displacement in $25\\text{ s}$ of motion is:<svg viewBox=\"0 0 250 155\" width=\"235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px auto;max-width:100%;\">\n  <line x1=\"50\" y1=\"145\" x2=\"50\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"50,8 46,15 54,15\" fill=\"#1e293b\"/>\n  <line x1=\"35\" y1=\"80\" x2=\"230\" y2=\"80\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"235,80 227,76 227,84\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"60\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">v (m/s)</text>\n  <text x=\"140\" y=\"114\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">t (s)</text>\n  <g font-family=\"sans-serif\" font-size=\"10\" fill=\"#0f172a\" text-anchor=\"end\">\n    <text x=\"45\" y=\"28\">20</text><text x=\"45\" y=\"56\">10</text>\n    <text x=\"45\" y=\"88\">0</text><text x=\"45\" y=\"139\">-20</text>\n  </g>\n  <!-- X ticks: 5,10,15,20,25 (step 32px) -->\n  <g font-family=\"sans-serif\" font-size=\"10\" fill=\"#0f172a\" text-anchor=\"middle\">\n    <text x=\"82\" y=\"93\">5</text><text x=\"114\" y=\"93\">10</text>\n    <text x=\"146\" y=\"93\">15</text><text x=\"178\" y=\"75\">20</text><text x=\"210\" y=\"75\">25</text>\n  </g>\n  <g stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\">\n    <line x1=\"50\" y1=\"52\" x2=\"114\" y2=\"52\"/><line x1=\"82\" y1=\"52\" x2=\"82\" y2=\"80\"/>\n    <line x1=\"114\" y1=\"52\" x2=\"114\" y2=\"80\"/><line x1=\"50\" y1=\"24\" x2=\"146\" y2=\"24\"/>\n    <line x1=\"146\" y1=\"24\" x2=\"146\" y2=\"80\"/>\n  </g>\n  <!-- Graph: (0,0)->(5,10)->(10,10)->(15,20)->(20,0)->(25,-20)->(25,0) -->\n  <polyline points=\"50,80 82,52 114,52 146,24 178,80 210,136 210,80\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n</svg>",
+      "options": [
+        "$1$",
+        "$1/2$",
+        "$5/3$",
+        "$3/5$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "Positive area ($0$ to $20\\text{ s}$): $\\frac{1}{2}(5)(10) + (5)(10) + \\frac{1}{2}(10+20)(5) + \\frac{1}{2}(5)(20) = 25 + 50 + 75 + 50 = 200\\text{ m}$.<br>Negative area ($20$ to $25\\text{ s}$): $\\frac{1}{2}(5)(20) = 50\\text{ m}$.<br>• Distance $= 200 + 50 = 250\\text{ m}$.<br>• Displacement $= 200 - 50 = 150\\text{ m}$.<br>Ratio $= \\frac{250}{150} = \\frac{5}{3}$."
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A particle is moving in one dimension (along $x$-axis) under the action of a variable force. Its initial position was $16\\text{ m}$ right of origin. The variation of its position ($x$) with time ($t$) is given as $x = -3t^3 + 18t^2 + 16t$, where $x$ is in $\\text{m}$ and $t$ is in $\\text{s}$. The velocity of the particle when its acceleration becomes zero is _______ $\\text{m/s}$.",
+      "correctAnswer": 52,
+      "tolerance": 0,
+      "solutionHtml": "$v = \\frac{dx}{dt} = -9t^2 + 36t + 16$, $a = \\frac{dv}{dt} = -18t + 36$.<br>Setting $a = 0 \\implies t = 2\\text{ s}$.<br>At $t = 2\\text{ s}$, $v = -9(4) + 36(2) + 16 = -36 + 72 + 16 = 52\\text{ m/s}$."
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A particle initially at rest starts moving from reference point $x = 0$ along $x$-axis, with velocity $v$ that varies as $v = 4\\sqrt{x}\\text{ m/s}$. The acceleration of the particle is _______ $\\text{ms}^{-2}$.",
+      "correctAnswer": 8,
+      "tolerance": 0,
+      "solutionHtml": "Squaring $v = 4\\sqrt{x}$ gives $v^2 = 16x$. Comparing with $v^2 = u^2 + 2ax$ gives $2a = 16 \\implies a = 8\\text{ ms}^{-2}$."
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A particle is moving in a straight line. The variation of position '$x$' as a function of time '$t$' is given as $x = (t^3 - 6t^2 + 20t + 15)\\text{ m}$. The velocity of the body when its acceleration becomes zero is:",
+      "options": [
+        "$4\\text{ m/s}$",
+        "$8\\text{ m/s}$",
+        "$10\\text{ m/s}$",
+        "$6\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$v = 3t^2 - 12t + 20$, $a = 6t - 12 = 0 \\implies t = 2\\text{ s}$.<br>At $t = 2\\text{ s}$, $v = 3(4) - 12(2) + 20 = 8\\text{ m/s}$."
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A particle moving in a straight line covers half the distance with speed $6\\text{ m/s}$. The other half is covered in two equal time intervals with speeds $9\\text{ m/s}$ and $15\\text{ m/s}$ respectively. The average speed of the particle during the motion is:",
+      "options": [
+        "$10\\text{ m/s}$",
+        "$8\\text{ m/s}$",
+        "$9.2\\text{ m/s}$",
+        "$8.8\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "For the second half (two equal time intervals), average speed is $v_2 = \\frac{9 + 15}{2} = 12\\text{ m/s}$.<br>Combining the two equal halves ($6\\text{ m/s}$ and $12\\text{ m/s}$):<br>$$v_{\\text{avg}} = \\frac{2 \\times 6 \\times 12}{6 + 12} = 8\\text{ m/s}.$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The velocity-time graph of an object moving along a straight line is shown in figure. What is the distance covered by the object between $t = 0$ to $t = 4\\text{ s}$?<svg viewBox=\"0 0 250 125\" width=\"235\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;margin:8px auto;max-width:100%;\">\n  <line x1=\"45\" y1=\"108\" x2=\"45\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"45,8 41,15 49,15\" fill=\"#1e293b\"/>\n  <line x1=\"35\" y1=\"95\" x2=\"225\" y2=\"95\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n  <polygon points=\"230,95 222,91 222,99\" fill=\"#1e293b\"/>\n  <text x=\"10\" y=\"55\" font-family=\"serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">v</text>\n  <text x=\"5\" y=\"69\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#0f172a\">(ms⁻¹)</text>\n  <text x=\"210\" y=\"112\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">t (s)</text>\n  <text x=\"40\" y=\"34\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">10</text>\n  <g font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">\n    <text x=\"45\" y=\"110\">0</text><text x=\"95\" y=\"110\">2</text><text x=\"145\" y=\"110\">4</text>\n  </g>\n  <g stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\">\n    <line x1=\"45\" y1=\"30\" x2=\"95\" y2=\"30\"/><line x1=\"95\" y1=\"30\" x2=\"95\" y2=\"95\"/>\n    <line x1=\"145\" y1=\"30\" x2=\"145\" y2=\"95\"/>\n  </g>\n  <polyline points=\"45,95 95,30 145,30 195,95\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <text x=\"95\" y=\"23\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">A</text>\n  <text x=\"145\" y=\"23\" text-anchor=\"middle\" font-family=\"serif\" font-style=\"italic\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">B</text>\n</svg>",
+      "options": [
+        "$30\\text{ m}$",
+        "$11\\text{ m}$",
+        "$10\\text{ m}$",
+        "$13\\text{ m}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Area under the $v\\text{–}t$ graph from $t = 0$ to $t = 4\\text{ s}$:<br>$$\\text{Distance} = \\frac{1}{2}(2)(10) + (2)(10) = 10 + 20 = 30\\text{ m}.$$"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2020",
+      "questionHtml": "A helicopter rises from rest on the ground vertically upwards with a constant acceleration $g$. A food packet is dropped from the helicopter when it is at a height $h$. The time taken by the packet to reach the ground is close to [$g$ is the acceleration due to gravity]:",
+      "options": [
+        "$t = \\sqrt{\\dfrac{2h}{3g}}$",
+        "$t = 1.8\\sqrt{\\dfrac{h}{g}}$",
+        "$t = 3.4\\sqrt{\\dfrac{h}{g}}$",
+        "$t = \\dfrac{2}{3}\\sqrt{\\dfrac{h}{g}}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "At height $h$, upward speed of helicopter (and packet) is $u = \\sqrt{2gh}$.<br>Using $-h = ut - \\frac{1}{2}gt^2 \\implies \\frac{1}{2}gt^2 - \\sqrt{2gh}\\,t - h = 0$:<br>$$t = \\frac{\\sqrt{2gh} + \\sqrt{2gh + 2gh}}{g} = (\\sqrt{2} + 2)\\sqrt{\\frac{h}{g}} \\approx 3.41\\sqrt{\\frac{h}{g}}.$$"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A small ball of mass $m$ is thrown upward with velocity $u$ from the ground. The ball experiences a resistive force $mkv^2$ where $v$ is its speed. The maximum height attained by the ball is:",
+      "options": [
+        "$\\dfrac{1}{2k}\\tan^{-1}\\dfrac{ku^2}{g}$",
+        "$\\dfrac{1}{2k}\\ln\\left(1 + \\dfrac{ku^2}{g}\\right)$",
+        "$\\dfrac{1}{k}\\tan^{-1}\\dfrac{ku^2}{2g}$",
+        "$\\dfrac{1}{k}\\ln\\left(1 + \\dfrac{ku^2}{2g}\\right)$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "During ascent, $a = v\\frac{dv}{dh} = -(g + kv^2)$. Separating variables and integrating:<br>$$\\int_0^H dh = \\int_0^u \\frac{v\\,dv}{g + kv^2} = \\frac{1}{2k}\\left[\\ln(g + kv^2)\\right]_0^u = \\frac{1}{2k}\\ln\\left(1 + \\frac{ku^2}{g}\\right).$$"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A particle is moving in a circle of radius $50\\text{ cm}$ in such a way that at any instant the normal and tangential components of its acceleration are equal. If its speed at $t = 0$ is $4\\text{ m/s}$, the time taken to complete the first revolution will be $\\dfrac{1}{\\alpha}[1 - e^{-2\\pi}]\\text{ s}$, where $\\alpha =$ _______.",
+      "correctAnswer": 8,
+      "tolerance": 0,
+      "solutionHtml": "Given $r = 0.5\\text{ m}$ and $\\frac{dv}{dt} = \\frac{v^2}{r} \\implies \\int_4^v \\frac{dv}{v^2} = \\int_0^t 2\\,dt \\implies \\frac{1}{4} - \\frac{1}{v} = 2t \\implies v = \\frac{4}{1 - 8t}$.<br>Integrating $ds = \\frac{4\\,dt}{1 - 8t}$ for one revolution ($s = 2\\pi r = \\pi$):<br>$$-\\frac{1}{2}\\ln(1 - 8t) = \\pi \\implies 1 - 8t = e^{-2\\pi} \\implies t = \\frac{1}{8}(1 - e^{-2\\pi})\\text{ s}.$$<br>Thus $\\alpha = 8$."
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The displacement and the increase in the velocity of a moving particle in the time interval of $t$ to $(t + 1)\\text{ s}$ are $125\\text{ m}$ and $50\\text{ m/s}$, respectively. The distance travelled by the particle in the $(t + 2)^{\\text{th}}\\text{ s}$ is _______ $\\text{m}$.",
+      "correctAnswer": 175,
+      "tolerance": 0,
+      "solutionHtml": "Increase in velocity in $1\\text{ s}$ is $50\\text{ m/s}$, so constant acceleration $a = 50\\text{ m/s}^2$.<br>For uniform acceleration, distance covered in successive $1\\text{ s}$ intervals increases by $a(1)^2 = 50\\text{ m}$.<br>Hence, distance in $(t + 2)^{\\text{th}}\\text{ s} = 125 + 50 = 175\\text{ m}$."
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A body travels $102.5\\text{ m}$ in $n^{\\text{th}}$ second and $115.0\\text{ m}$ in $(n + 2)^{\\text{th}}$ second. The acceleration is:",
+      "options": [
+        "$6.25\\text{ m/s}^2$",
+        "$12.5\\text{ m/s}^2$",
+        "$9\\text{ m/s}^2$",
+        "$5\\text{ m/s}^2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$S_{n+2} - S_n = 2a \\implies 115.0 - 102.5 = 2a \\implies 12.5 = 2a \\implies a = 6.25\\text{ m/s}^2$."
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A body moves on a frictionless plane starting from rest. If $S_n$ is distance moved between $t = n - 1$ and $t = n$ and $S_{n-1}$ is distance moved between $t = n - 2$ and $t = n - 1$, then the ratio $\\dfrac{S_{n-1}}{S_n}$ is $\\left(1 - \\dfrac{2}{x}\\right)$ for $n = 10$. The value of $x$ is _______.",
+      "correctAnswer": 19,
+      "tolerance": 0,
+      "solutionHtml": "Starting from rest, $S_n = \\frac{a}{2}(2n - 1)$ and $S_{n-1} = \\frac{a}{2}(2n - 3)$.<br>For $n = 10$: $\\dfrac{S_{n-1}}{S_n} = \\dfrac{17}{19} = 1 - \\dfrac{2}{19} \\implies x = 19$."
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A body projected vertically upwards with a certain speed from the top of a tower reaches the ground in $t_1$. If it is projected vertically downwards from the same point with the same speed, it reaches the ground in $t_2$. Time required to reach the ground, if it is dropped from the top of the tower, is:",
+      "options": [
+        "$\\sqrt{t_1 t_2}$",
+        "$\\sqrt{t_1 + t_2}$",
+        "$\\sqrt{t_1 - t_2}$",
+        "$\\sqrt{\\dfrac{t_1}{t_2}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "Standard result for vertical projection from a tower: $t_1 = \\frac{u + \\sqrt{u^2 + 2gh}}{g}$ and $t_2 = \\frac{-u + \\sqrt{u^2 + 2gh}}{g}$.<br>Multiplying gives $t_1 t_2 = \\frac{2h}{g} = t^2 \\implies t = \\sqrt{t_1 t_2}$."
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A particle moves in a straight line so that its displacement $x$ at any time $t$ is given by $x^2 = 1 + t^2$. Its acceleration at any time is $x^{-n}$ where $n =$ _______.",
+      "correctAnswer": 3,
+      "tolerance": 0,
+      "solutionHtml": "Differentiating $x^2 = 1 + t^2$ once: $2xv = 2t \\implies v = \\frac{t}{x}$.<br>Differentiating again: $x a + v^2 = 1 \\implies a = \\frac{1 - v^2}{x} = \\frac{1 - t^2/x^2}{x} = \\frac{x^2 - t^2}{x^3} = \\frac{1}{x^3} = x^{-3}$.<br>Hence $n = 3$."
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A vehicle travels half the distance with speed $v$ and the remaining distance with speed $2v$. Its average speed is:",
+      "options": [
+        "$\\dfrac{2v}{3}$",
+        "$\\dfrac{4v}{3}$",
+        "$\\dfrac{3v}{4}$",
+        "$\\dfrac{v}{3}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$$v_{\\text{avg}} = \\frac{2(v)(2v)}{v + 2v} = \\frac{4v}{3}.$$"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two cars $P$ and $Q$ start from a point at the same time in a straight line and their positions are represented by $x_P(t) = at + bt^2$ and $x_Q(t) = ft - t^2$. At what time do the cars have the same velocity?",
+      "options": [
+        "$\\dfrac{a - f}{1 + b}$",
+        "$\\dfrac{a + f}{2(b - 1)}$",
+        "$\\dfrac{a + f}{2(1 + b)}$",
+        "$\\dfrac{f - a}{2(1 + b)}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$v_P = a + 2bt$ and $v_Q = f - 2t$. Setting $v_P = v_Q$:<br>$$a + 2bt = f - 2t \\implies t = \\frac{f - a}{2(1 + b)}.$$<br><em>Note: The original PDF misprinted $x_P(t) = ft + bt^2$ instead of $at + bt^2$; corrected here to match the official solution and options.</em>"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A particle of unit mass undergoes one-dimensional motion such that its velocity varies according to $v(x) = \\beta x^{-2n}$, where $\\beta$ and $n$ are constants and $x$ is the position of the particle. The acceleration of the particle as a function of $x$ is given by:",
+      "options": [
+        "$-2n\\beta^2 x^{-2n-1}$",
+        "$-2n\\beta^2 x^{-4n-1}$",
+        "$-2\\beta^2 x^{-2n+1}$",
+        "$-2n\\beta^2 e^{-4n+1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$$a = v\\frac{dv}{dx} = (\\beta x^{-2n})(-2n\\beta x^{-2n-1}) = -2n\\beta^2 x^{-4n-1}.$$"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The motion of a particle along a straight line is described by equation $x = 8 + 12t - t^3$, where $x$ is in metre and $t$ in second. The retardation of the particle when its velocity becomes zero is:",
+      "options": [
+        "$24\\text{ ms}^{-2}$",
+        "zero",
+        "$6\\text{ ms}^{-2}$",
+        "$12\\text{ ms}^{-2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$v = 12 - 3t^2 = 0 \\implies t = 2\\text{ s}$.<br>Acceleration $a = -6t$; at $t = 2\\text{ s}$, $a = -12\\text{ ms}^{-2}$, so retardation $= 12\\text{ ms}^{-2}$."
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The displacement $x$ of a particle varies with time $t$ as $x = ae^{-\\alpha t} + be^{\\beta t}$ where $a$, $b$, $\\alpha$ and $\\beta$ are positive constants. The velocity of the particle will:",
+      "options": [
+        "decrease with time",
+        "be independent of $\\alpha$ and $\\beta$",
+        "drop to zero when $\\alpha = \\beta$",
+        "increase with time"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$v = -a\\alpha e^{-\\alpha t} + b\\beta e^{\\beta t}$, so $a = \\frac{dv}{dt} = a\\alpha^2 e^{-\\alpha t} + b\\beta^2 e^{\\beta t} > 0$ for all $t$. Hence velocity increases with time."
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A particle moves along a straight line such that its displacement at any time $t$ is given by $s = (t^3 - 6t^2 + 3t + 4)\\text{ m}$. The velocity when the acceleration is zero is:",
+      "options": [
+        "$3\\text{ ms}^{-1}$",
+        "$-12\\text{ ms}^{-1}$",
+        "$42\\text{ ms}^{-1}$",
+        "$-9\\text{ ms}^{-1}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$v = 3t^2 - 12t + 3$, $a = 6t - 12 = 0 \\implies t = 2\\text{ s}$.<br>At $t = 2\\text{ s}$, $v = 3(4) - 12(2) + 3 = -9\\text{ ms}^{-1}$."
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A bus travelling the first one-third distance at a speed of $10\\text{ km/h}$, the next one-third at $20\\text{ km/h}$ and the last one-third at $60\\text{ km/h}$. The average speed of the bus is:",
+      "options": [
+        "$9\\text{ km/h}$",
+        "$16\\text{ km/h}$",
+        "$18\\text{ km/h}$",
+        "$48\\text{ km/h}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "$$v_{\\text{avg}} = \\frac{3}{\\frac{1}{10} + \\frac{1}{20} + \\frac{1}{60}} = \\frac{3}{\\frac{6 + 3 + 1}{60}} = \\frac{180}{10} = 18\\text{ km/h}.$$"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "In some appropriate units, time ($t$) and position ($x$) relation of a moving particle is given by $t = x^2 + x$. The acceleration of the particle is:",
+      "options": [
+        "$-\\dfrac{2}{(x + 2)^3}$",
+        "$-\\dfrac{2}{(2x + 1)^3}$",
+        "$+\\dfrac{2}{(x + 1)^3}$",
+        "$+\\dfrac{2}{2x + 1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$\\frac{dt}{dx} = 2x + 1 \\implies v = (2x + 1)^{-1}$.<br>$$a = v\\frac{dv}{dx} = (2x + 1)^{-1} \\cdot [-2(2x + 1)^{-2}] = -\\frac{2}{(2x + 1)^3}.$$"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "If the velocity of a particle is $v = At + Bt^2$, where $A$ and $B$ are constants, then the distance travelled by it between $1\\text{ s}$ and $2\\text{ s}$ is:",
+      "options": [
+        "$3A + 7B$",
+        "$\\dfrac{3}{2}A + \\dfrac{7}{3}B$",
+        "$\\dfrac{A}{2} + \\dfrac{B}{3}$",
+        "$\\dfrac{3}{2}A + 4B$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "$$\\Delta x = \\int_1^2 (At + Bt^2)\\,dt = \\frac{A}{2}(2^2 - 1^2) + \\frac{B}{3}(2^3 - 1^3) = \\frac{3}{2}A + \\frac{7}{3}B.$$"
+    }
+  ]
+}
