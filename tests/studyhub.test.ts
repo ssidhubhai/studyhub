@@ -43,7 +43,8 @@ function loadStudyHubCore() {
 
 const core = loadStudyHubCore();
 
-test('sanitizeFilename normalizes spaces, accents, and symbols for HTML test files', () => {
+test('sanitizeFilename normalizes spaces, accents, and symbols for JSON CBT and HTML test files', () => {
+  assert.equal(core.sanitizeFilename('JEE Main — Mock Test 01!.JSON'), 'jee-main-mock-test-01.json');
   assert.equal(core.sanitizeFilename('SN1 & SN2 — Hinglish Test!.HTML'), 'sn1-sn2-hinglish-test.html');
   assert.equal(core.sanitizeFilename('JEE_Main Mock (04).htm'), 'jee-main-mock-04.htm');
   assert.equal(core.sanitizeFilename('   ---   .htm'), 'interactive-test.htm');
@@ -68,19 +69,20 @@ test('guessSubject and normalizeSubject map tests cleanly into the 6 subject cat
   assert.equal(core.normalizeSubject('Unknown Category'), 'Other');
 });
 
-test('validateUploadFile accepts only .html/.htm under 25MB and rejects .pdf and invalid files', () => {
+test('validateUploadFile accepts .json/.html/.htm under 25MB and rejects .pdf and invalid files', () => {
+  assert.equal(core.validateUploadFile({ name: 'jee-mock-01.JSON', size: 15000 }).ok, true);
   assert.equal(core.validateUploadFile({ name: 'electrostatics.HTML', size: 5000 }).ok, true);
   assert.equal(core.validateUploadFile({ name: 'mock-01.htm', size: 12000 }).ok, true);
 
   const rejectedPdf = core.validateUploadFile({ name: 'chapter-notes.pdf', size: 1024 });
   assert.equal(rejectedPdf.ok, false);
-  assert.match(rejectedPdf.error, /only \.html and \.htm/i);
+  assert.match(rejectedPdf.error, /only \.json .* and \.html\/\.htm/i);
 
   const badExt = core.validateUploadFile({ name: 'archive.zip', size: 500 });
   assert.equal(badExt.ok, false);
   assert.match(badExt.error, /not supported/i);
 
-  const tooBig = core.validateUploadFile({ name: 'huge.html', size: 26 * 1024 * 1024 });
+  const tooBig = core.validateUploadFile({ name: 'huge.json', size: 26 * 1024 * 1024 });
   assert.equal(tooBig.ok, false);
   assert.match(tooBig.error, /25 MB/i);
 });
@@ -125,7 +127,8 @@ test('Base64 helpers strip data URL prefixes and preserve math symbols & Hinglis
   assert.equal(core.base64ToUtf8(encoded), sample);
 });
 
-test('isSafeRelativePath blocks unsafe URLs and parseManifestText filters out non-HTML items', () => {
+test('isSafeRelativePath blocks unsafe URLs and parseManifestText supports CBT JSON + HTML while filtering PDFs', () => {
+  assert.equal(core.isSafeRelativePath('files/123-test.json'), true);
   assert.equal(core.isSafeRelativePath('files/123-test.html'), true);
   assert.equal(core.isSafeRelativePath('javascript:alert(1)'), false);
   assert.equal(core.isSafeRelativePath('https://evil.example/a.html'), false);
@@ -135,15 +138,17 @@ test('isSafeRelativePath blocks unsafe URLs and parseManifestText filters out no
   assert.deepEqual([...core.parseManifestText('<!doctype html><html></html>', 'text/html')], []);
 
   const mixed = JSON.stringify([
+    { id: 'c1', title: 'JEE CBT 1', subject: 'Physics', type: 'Native CBT', format: 'cbt-v1', filename: 'jee1.json', path: 'files/jee1.json' },
     { id: 't1', title: 'Optics Test', subject: 'Physics', type: 'Interactive Test', filename: 'optics.html', path: 'files/optics.html' },
     { id: 'p1', title: 'Legacy PDF', subject: 'Physics', type: 'PDF Notes', filename: 'notes.pdf', path: 'files/notes.pdf' },
     { id: 't2', title: 'Full Mock 1', subject: 'Mock Tests', type: 'Mock Test', filename: 'mock1.htm', path: 'files/mock1.htm' }
   ]);
   const parsed = core.parseManifestText(mixed, 'application/json');
-  assert.equal(parsed.length, 2);
-  assert.equal(parsed[0].id, 't1');
-  assert.equal(parsed[1].id, 't2');
-  assert.equal(parsed[1].subject, 'Full Mock');
+  assert.equal(parsed.length, 3);
+  assert.equal(core.isNativeCbtItem(parsed[0]), true);
+  assert.equal(core.isNativeCbtItem(parsed[1]), false);
+  assert.equal(parsed[2].id, 't2');
+  assert.equal(parsed[2].subject, 'Full Mock');
 });
 
 test('serializeSession and deserializeSession preserve DOM snapshot, timer, paused state, and customState', () => {
@@ -370,7 +375,7 @@ test('retryOnConflict retries HTTP 409 SHA conflicts and fails immediately on 40
   assert.equal(authCalls, 1);
 });
 
-test('public/data/manifest.json has valid HTML-only schema and every referenced file exists in public/files/', () => {
+test('public/data/manifest.json has valid schema and every referenced file exists in public/files/', () => {
   const manifestAbs = path.resolve(process.cwd(), 'public/data/manifest.json');
   assert.ok(fs.existsSync(manifestAbs), 'public/data/manifest.json must exist');
   const raw = fs.readFileSync(manifestAbs, 'utf8');
@@ -382,9 +387,158 @@ test('public/data/manifest.json has valid HTML-only schema and every referenced 
     for (const key of requiredKeys) {
       assert.ok(key in item, `Manifest item missing required field "${key}"`);
     }
-    assert.ok(core.isHtmlTestItem(item), `Manifest item "${item.title}" must be an HTML test`);
+    assert.ok(core.isSupportedTestItem(item), `Manifest item "${item.title}" must be a supported .json or .html/.htm test`);
     assert.ok(!String(item.path).startsWith('public/'), 'Manifest path must be root-relative (files/...), not public/files/...');
     const diskPath = path.resolve(process.cwd(), core.toRepoPath(item.path));
     assert.ok(fs.existsSync(diskPath), `Referenced file missing on disk: ${diskPath}`);
   }
+});
+
+test('parseCbtTestJson validates studyhub-cbt-v1 schema and normalizes sections and questions', () => {
+  assert.throws(() => core.parseCbtTestJson('{bad json'), /Invalid JSON syntax/i);
+  assert.throws(() => core.parseCbtTestJson({ schemaVersion: 'wrong-v1', questions: [{}] }), /Unsupported schemaVersion/i);
+  assert.throws(() => core.parseCbtTestJson({ schemaVersion: 'studyhub-cbt-v1', questions: [] }), /non-empty "questions"/i);
+
+  const parsed = core.parseCbtTestJson({
+    schemaVersion: 'studyhub-cbt-v1',
+    title: 'Electrostatics & Calculus CBT',
+    subtitle: 'Part Test 01',
+    subject: 'Physics',
+    tags: ['jee-main', 'pyq'],
+    config: { defaultDurationMinutes: 60, perQuestionLimitSec: 90, marking: { correct: 4, incorrect: -1 } },
+    sections: [
+      { id: 'phy', name: 'Physics' },
+      { id: 'math', name: 'Mathematics' }
+    ],
+    questions: [
+      {
+        id: 'q1',
+        num: 1,
+        sectionId: 'phy',
+        type: 'mcq',
+        pyqTag: 'JEE Main 2024',
+        questionHtml: '<p>Find $E$ at distance $r$.</p>',
+        options: [
+          { id: 'A', html: '$kQ/r^2$' },
+          { id: 'B', html: '$kQ/r$' },
+          { id: 'C', html: '$0$' },
+          { id: 'D', html: '$2kQ/r$' }
+        ],
+        correctAnswer: 'A',
+        solutionHtml: '<p>Gauss law gives $E = kQ/r^2$.</p>'
+      },
+      {
+        id: 'q2',
+        num: 2,
+        sectionId: 'math',
+        type: 'numerical',
+        questionHtml: '<p>Evaluate $\\int_0^2 3x^2\\,dx$.</p>',
+        correctAnswer: '8'
+      }
+    ]
+  });
+
+  assert.equal(parsed.title, 'Electrostatics & Calculus CBT');
+  assert.equal(parsed.sections.length, 2);
+  assert.equal(parsed.questions.length, 2);
+  assert.equal(parsed.questions[0].type, 'mcq');
+  assert.equal(parsed.questions[0].options.length, 4);
+  assert.equal(parsed.questions[1].type, 'numerical');
+  assert.equal(parsed.config.perQuestionLimitSec, 90);
+});
+
+test('isCbtAnswerCorrect and evaluateCbtExam compute scores, negative marking, section stats, and speed quadrants', () => {
+  const testData = core.parseCbtTestJson({
+    schemaVersion: 'studyhub-cbt-v1',
+    title: 'Sample CBT Exam',
+    config: { defaultDurationMinutes: 30, perQuestionLimitSec: 60, marking: { correct: 4, incorrect: -1 }, numericalTolerance: 0.01 },
+    sections: [
+      { id: 's1', name: 'Physics' },
+      { id: 's2', name: 'Maths' }
+    ],
+    questions: [
+      { id: '1', num: 1, sectionId: 's1', type: 'mcq', options: [{ id: 'A', html: '1' }, { id: 'B', html: '2' }], correctAnswer: 'A' },
+      { id: '2', num: 2, sectionId: 's1', type: 'mcq', options: [{ id: 'A', html: '1' }, { id: 'B', html: '2' }], correctAnswer: 'B' },
+      { id: '3', num: 3, sectionId: 's2', type: 'numerical', correctAnswer: '12.5' },
+      { id: '4', num: 4, sectionId: 's2', type: 'numerical', correctAnswer: '7' },
+      { id: '5', num: 5, sectionId: 's2', type: 'mcq', options: [{ id: 'A', html: 'X' }, { id: 'B', html: 'Y' }], correctAnswer: 'A' }
+    ]
+  });
+
+  assert.equal(core.isCbtAnswerCorrect(testData.questions[0], 'a'), true);
+  assert.equal(core.isCbtAnswerCorrect(testData.questions[2], '12.50', 0.01), true);
+  assert.equal(core.isCbtAnswerCorrect(testData.questions[2], '12.505', 0.01), true);
+  assert.equal(core.isCbtAnswerCorrect(testData.questions[2], '12.6', 0.01), false);
+
+  const res = core.evaluateCbtExam(testData, {
+    answers: {
+      '1': 'A',    // fast & correct (+4)
+      '2': 'A',    // slow & wrong (-1)
+      '3': '12.50',// slow & correct (+4)
+      '4': '9'     // fast & wrong (-1)
+      // '5' unattempted (0)
+    },
+    perQuestionTimeSec: {
+      '1': 35,
+      '2': 95,
+      '3': 80,
+      '4': 20,
+      '5': 5
+    },
+    perQuestionLimitSec: 60,
+    elapsedSeconds: 235
+  });
+
+  assert.equal(res.score, 6);
+  assert.equal(res.maxScore, 20);
+  assert.equal(res.correct, 2);
+  assert.equal(res.wrong, 2);
+  assert.equal(res.unattempted, 1);
+  assert.equal(res.accuracy, 50);
+  assert.equal(res.overtimeCount, 2);
+  assert.deepEqual({ ...res.speedQuadrants }, {
+    fastCorrect: 1,
+    slowCorrect: 1,
+    fastWrong: 1,
+    slowWrong: 1,
+    unattempted: 1
+  });
+  assert.equal(res.sectionStats.length, 2);
+  assert.equal(res.sectionStats[0].section, 'Physics');
+  assert.equal(res.sectionStats[0].score, 3);
+  assert.equal(res.sectionStats[1].section, 'Maths');
+  assert.equal(res.sectionStats[1].score, 3);
+});
+
+test('serializeSession and deserializeSession preserve Native CBT cbtState across reloads', () => {
+  const raw = core.serializeSession({
+    testId: 'cbt-mock-1',
+    engine: 'cbt-v1',
+    attemptNumber: 1,
+    elapsedSeconds: 312,
+    paused: false,
+    updatedAt: '2026-12-15T12:00:00.000Z',
+    cbtState: {
+      currentQuestionIndex: 4,
+      answers: { '1': 'B', '3': '42.5' },
+      markedForReview: { '3': true },
+      visited: { '1': true, '3': true, '5': true },
+      perQuestionTimeSec: { '1': 45, '3': 130 },
+      remainingTimeSec: 5088,
+      totalDurationSec: 5400,
+      perQuestionLimitSec: 120,
+      activeSectionIds: ['phy', 'chem'],
+      questionIds: ['1', '2', '3', '4', '5'],
+      redoMode: false,
+      soundEnabled: true
+    }
+  });
+  assert.ok(raw);
+  const restored = core.deserializeSession(raw);
+  assert.equal(restored.engine, 'cbt-v1');
+  assert.equal(restored.cbtState.currentQuestionIndex, 4);
+  assert.equal(restored.cbtState.answers['3'], '42.5');
+  assert.equal(restored.cbtState.markedForReview['3'], true);
+  assert.equal(restored.cbtState.remainingTimeSec, 5088);
+  assert.equal(restored.cbtState.perQuestionTimeSec['3'], 130);
 });

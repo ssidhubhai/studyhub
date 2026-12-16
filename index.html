@@ -13,6 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script>
     (function () {
       try {
@@ -1520,6 +1523,1271 @@
       #themeToggleBtn { width: 38px; padding: 0; justify-content: center; }
     }
 
+    /* Legacy Full-Screen HTML Fallback */
+    .legacy-runner-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      width: 100vw;
+      height: 100dvh;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .legacy-runner-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+
+    .legacy-back-pill {
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.56);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      opacity: 0.76;
+      transition: opacity 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .legacy-back-pill:hover {
+      opacity: 1;
+      background: rgba(15, 23, 42, 0.86);
+    }
+
+    /* Native NTA CBT Engine */
+    .cbt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      width: 100vw;
+      height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .cbt-loading-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .cbt-setup-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cbt-setup-shell {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cbt-setup-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cbt-setup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cbt-setup-hero {
+      background: #0f294a;
+      color: #ffffff;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cbt-setup-kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+    }
+
+    .cbt-setup-title {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .cbt-setup-sub {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .cbt-marking-box {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .cbt-marking-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #bfdbfe;
+      font-weight: 600;
+    }
+
+    .cbt-marking-val {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cbt-setup-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .cbt-setup-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .cbt-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .cbt-choice-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+
+    .cbt-choice-card:hover { border-color: var(--border-strong); }
+    .cbt-choice-card.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .cbt-choice-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .cbt-choice-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cbt-setup-settings-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .cbt-setting-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Live Exam View */
+    .cbt-exam-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .cbt-exam-header {
+      background: #0f294a;
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .cbt-exam-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cbt-nta-tag {
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #bae6fd;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .cbt-exam-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cbt-exam-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cbt-timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .cbt-timer-box.is-warn {
+      background: #f59e0b;
+      border-color: #fbbf24;
+      color: #0f172a;
+    }
+
+    .cbt-timer-box.is-overtime {
+      background: #dc2626;
+      border-color: #f87171;
+      color: #ffffff;
+    }
+
+    .cbt-timer-label {
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.82;
+    }
+
+    .cbt-header-btn {
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease);
+    }
+
+    .cbt-header-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .cbt-header-btn.is-submit {
+      background: #059669;
+      border-color: #10b981;
+      font-weight: 700;
+    }
+
+    .cbt-header-btn.is-submit:hover { background: #047857; }
+
+    .cbt-section-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .cbt-section-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 1px;
+    }
+
+    .cbt-sec-tab {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 130ms var(--ease), color 130ms var(--ease);
+    }
+
+    .cbt-sec-tab:hover { color: var(--ink); }
+    .cbt-sec-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .cbt-section-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cbt-split-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cbt-question-pane {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .cbt-q-subheader {
+      padding: 10px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .cbt-q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cbt-q-num {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cbt-q-sub-text {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .cbt-q-overtime-flag {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .cbt-q-pyq {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .cbt-q-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 26px 28px;
+    }
+
+    .cbt-q-html {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink);
+      max-width: 820px;
+    }
+
+    .cbt-q-html table,
+    .cbt-sol-html table,
+    .match-table {
+      width: 100%;
+      max-width: 580px;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+
+    .cbt-q-html th,
+    .cbt-q-html td,
+    .cbt-sol-html th,
+    .cbt-sol-html td,
+    .match-table th,
+    .match-table td {
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      text-align: left;
+      color: var(--ink);
+    }
+
+    .cbt-q-html th,
+    .cbt-sol-html th,
+    .match-table th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+    }
+
+    /* Inline HTML fraction & sqrt fallback */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.92em;
+    }
+    .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; text-align: center; }
+    .frac .den { padding: 1px 3px 0; text-align: center; }
+    .sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px; }
+    .sqrt .rad { font-size: 1.15em; line-height: 1; padding-right: 1px; }
+    .sqrt .rad-body { border-top: 1.5px solid currentColor; padding: 1px 3px 0; display: inline-flex; align-items: center; }
+
+    .cbt-mcq-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 720px;
+    }
+
+    .cbt-opt-card, .cbt-mcq-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 130ms var(--ease), background-color 130ms var(--ease);
+    }
+
+    .cbt-opt-card:hover, .cbt-mcq-opt:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .cbt-opt-card.is-selected, .cbt-mcq-opt.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .cbt-opt-badge, .cbt-opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .cbt-opt-card.is-selected .cbt-opt-badge,
+    .cbt-mcq-opt.is-selected .cbt-opt-key {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .cbt-opt-text, .cbt-opt-body {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .cbt-num-wrap {
+      margin-top: 20px;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cbt-num-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .cbt-num-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .cbt-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .cbt-kp-btn {
+      padding: 9px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cbt-kp-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .cbt-kp-wide { grid-column: span 2; font-family: var(--font-body); font-size: 0.8rem; }
+
+    .cbt-shortcuts-hint {
+      margin-top: 22px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .cbt-action-bar {
+      padding: 11px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .cbt-action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-review {
+      background: #6d28d9;
+      border-color: #6d28d9;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn-review:hover:not(:disabled) { background: #5b21b6; border-color: #5b21b6; }
+
+    /* Right Question Palette */
+    .cbt-palette-sidebar {
+      width: 300px;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .cbt-palette-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .cbt-palette-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cbt-palette-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .cbt-palette-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .cbt-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cbt-legend-swatch {
+      width: 18px;
+      height: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cbt-palette-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 8px;
+    }
+
+    .cbt-q-btn, .cbt-pal-btn {
+      position: relative;
+      width: 40px;
+      height: 36px;
+      border: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 110ms var(--ease);
+    }
+
+    .cbt-q-btn:hover, .cbt-pal-btn:hover { transform: translateY(-1px); }
+    .cbt-q-btn.is-current, .cbt-pal-btn.is-current {
+      box-shadow: 0 0 0 2.5px var(--accent), 0 2px 6px rgba(37, 78, 219, 0.3);
+      z-index: 2;
+    }
+
+    .st-not-visited {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .st-not-answered {
+      background: #ef4444;
+      color: #ffffff;
+      border-radius: 6px 6px 13px 13px;
+    }
+
+    .st-answered {
+      background: #16a34a;
+      color: #ffffff;
+      border-radius: 13px 13px 6px 6px;
+    }
+
+    .st-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+    }
+
+    .st-ans-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+    }
+
+    .st-ans-marked::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #22c55e;
+      border: 2px solid var(--surface);
+    }
+
+    .cbt-overtime-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--surface);
+      line-height: 1;
+    }
+
+    .cbt-palette-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .cbt-mobile-palette-btn { display: none; }
+    .cbt-palette-close-btn { display: none; }
+
+    /* Native Performance Report View */
+    .cbt-report-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 18px 64px;
+    }
+
+    .cbt-report-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cbt-report-hero {
+      background: #0f294a;
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cbt-report-score {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .cbt-report-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cbt-report-hero .btn-warning {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+    .cbt-report-hero .btn-warning:hover:not(:disabled) {
+      background: #b45309;
+      border-color: #b45309;
+      color: #ffffff;
+    }
+
+    .cbt-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .cbt-kpi-cell, .cbt-kpi-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cbt-kpi-cell + .cbt-kpi-cell,
+    .cbt-kpi-card + .cbt-kpi-card { border-left: 1px solid var(--border); }
+    .cbt-kpi-label { font-size: 0.72rem; font-weight: 600; color: var(--ink-muted); }
+    .cbt-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .cbt-analytics-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    .cbt-panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .cbt-panel-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cbt-table-wrap { overflow-x: auto; }
+    .cbt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .cbt-table th {
+      text-align: left;
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .cbt-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .cbt-table th.num, .cbt-table td.num { text-align: right; font-family: var(--font-mono); }
+
+    .cbt-quadrant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cbt-quad-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+    }
+
+    .cbt-quad-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cbt-quad-label { color: var(--ink-secondary); font-weight: 500; }
+    .cbt-quad-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .cbt-quad-fill { height: 100%; border-radius: 999px; }
+    .cbt-quad-count {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .cbt-notes-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cbt-review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cbt-review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cbt-review-item, .cbt-review-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cbt-review-item.is-correct { border-color: var(--success-border); }
+    .cbt-review-item.is-wrong { border-color: var(--danger-border); }
+
+    .cbt-review-top, .cbt-review-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cbt-review-meta-left, .cbt-review-q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cbt-rev-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .cbt-rev-status.is-correct { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .cbt-rev-status.is-wrong { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .cbt-rev-status.is-unattempted { background: var(--surface-subtle); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    .cbt-review-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cbt-review-ans-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cbt-solution-box {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .cbt-solution-title {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .cbt-review-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cbt-review-opt {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cbt-review-opt.is-correct-ans {
+      border-color: var(--success);
+      background: var(--success-soft);
+      font-weight: 600;
+    }
+
+    .cbt-review-opt.is-wrong-ans {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .cbt-sol-details {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    .cbt-sol-details summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .cbt-sol-html {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .cbt-toast-region {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 125;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .cbt-toast {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.8rem;
+      animation: toast-in 170ms var(--ease);
+    }
+
+    .cbt-toast-title { font-weight: 700; }
+    .cbt-toast-msg { font-size: 0.78rem; opacity: 0.92; }
+
+    .cbt-toast.is-warn, .cbt-toast.tone-warn {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #0f172a;
+    }
+
+    .cbt-toast.is-danger, .cbt-toast.tone-danger {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .cbt-submit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cbt-submit-stat {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cbt-submit-stat-label { font-size: 0.75rem; color: var(--ink-muted); }
+    .cbt-submit-stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .mistake-diff-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .cbt-mobile-palette-btn { display: inline-flex; }
+      .cbt-palette-close-btn { display: inline-flex; }
+      .cbt-palette-sidebar {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        width: min(320px, 88vw);
+        box-shadow: var(--shadow-md);
+      }
+      .cbt-palette-sidebar.is-open { display: flex; }
+      .cbt-kpi-strip { grid-template-columns: repeat(3, 1fr); }
+      .cbt-kpi-cell:nth-child(4), .cbt-kpi-card:nth-child(4) { border-left: 0; border-top: 1px solid var(--border); }
+      .cbt-kpi-cell:nth-child(5), .cbt-kpi-cell:nth-child(6),
+      .cbt-kpi-card:nth-child(5), .cbt-kpi-card:nth-child(6) { border-top: 1px solid var(--border); }
+      .cbt-analytics-grid { grid-template-columns: 1fr; }
+      .mistake-diff-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .cbt-setup-settings-row { grid-template-columns: 1fr; }
+      .cbt-exam-header { flex-wrap: wrap; padding: 8px 12px; }
+      .cbt-exam-controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+      .cbt-q-scroll { padding: 16px 14px 22px; }
+      .cbt-action-bar { padding: 10px 12px; }
+      .cbt-kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .cbt-kpi-cell:nth-child(3), .cbt-kpi-cell:nth-child(5),
+      .cbt-kpi-card:nth-child(3), .cbt-kpi-card:nth-child(5) { border-left: 0; border-top: 1px solid var(--border); }
+      .cbt-kpi-cell:nth-child(4), .cbt-kpi-cell:nth-child(6),
+      .cbt-kpi-card:nth-child(4), .cbt-kpi-card:nth-child(6) { border-top: 1px solid var(--border); }
+      .cbt-review-opts { grid-template-columns: 1fr; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -1605,8 +2873,8 @@
         </div>
       </div>
 
-      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop HTML test files here, or click to select files">
-        <input type="file" id="fileInput" accept=".html,.htm,text/html" multiple class="sr-only" />
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop JSON CBT or HTML test files here, or click to select files">
+        <input type="file" id="fileInput" accept=".json,.html,.htm,application/json,text/html" multiple class="sr-only" />
         <div class="dropzone-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1614,8 +2882,8 @@
             <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
         </div>
-        <div class="dropzone-title">Drop .html or .htm test files here, or click to browse</div>
-        <div class="dropzone-sub">Interactive HTML tests only · Up to 25 MB per file · UTF-8 safe</div>
+        <div class="dropzone-title">Drop .json (Native CBT) or .html/.htm test files here, or click to browse</div>
+        <div class="dropzone-sub">Primary: studyhub-cbt-v1 .json (auto-parses metadata &amp; questions) · Legacy: .html/.htm · Up to 25 MB</div>
       </div>
 
       <div id="uploadValidationAlert" class="alert-box alert-warning" role="alert" hidden></div>
@@ -1705,33 +2973,328 @@
     </div>
   </footer>
 
-  <!-- Full-Screen Test Runner Overlay -->
-  <section id="testRunnerOverlay" class="runner-overlay" aria-label="Full-screen test runner" hidden>
-    <div class="runner-bar">
-      <div class="runner-left">
-        <span id="runnerTitle" class="runner-title">Test</span>
-        <span id="runnerAttemptBadge" class="runner-attempt-tag">Attempt #1</span>
-      </div>
-      <div class="runner-controls">
-        <span id="runnerTimer" class="runner-timer" aria-live="off">00:00</span>
-        <button type="button" id="runnerPauseBtn" class="btn btn-sm">Pause</button>
-        <button type="button" id="runnerSaveExitBtn" class="btn btn-sm">Save &amp; Exit</button>
-        <button type="button" id="runnerFinishBtn" class="btn btn-sm btn-primary">Finish &amp; Save Result</button>
-      </div>
+  <!-- Legacy Full-Screen HTML Test Overlay (100vw x 100vh, tiny floating Dashboard pill only) -->
+  <section id="legacyRunnerOverlay" class="legacy-runner-overlay" aria-label="Legacy interactive HTML test" hidden>
+    <button type="button" id="legacyBackBtn" class="legacy-back-pill" aria-label="Return to Study Hub dashboard">&larr; Dashboard</button>
+    <iframe id="legacyRunnerIframe" class="legacy-runner-iframe" title="Interactive HTML test"></iframe>
+  </section>
+
+  <!-- Native NTA CBT Engine Overlay (for .json studyhub-cbt-v1 tests) -->
+  <section id="cbtOverlay" class="cbt-overlay" aria-label="Native NTA CBT Exam Engine" hidden>
+    <!-- Loading / Error State -->
+    <div id="cbtLoadingView" class="cbt-loading-view" hidden>
+      <h2 id="cbtLoadingTitle" class="modal-title">Loading NTA CBT Test...</h2>
+      <p id="cbtLoadingSub" class="field-hint" style="margin:0;max-width:420px">Fetching question bank and initializing KaTeX math renderer.</p>
+      <button type="button" id="cbtLoadingBackBtn" class="btn" style="margin-top:8px">&larr; Back to Dashboard</button>
     </div>
-    <div class="runner-stage">
-      <iframe id="runnerIframe" class="runner-iframe" title="Interactive test workspace"></iframe>
-      <div id="runnerPausedScrim" class="runner-paused-scrim" hidden>
-        <div class="runner-paused-card">
-          <h2 class="modal-title">Test Paused</h2>
-          <p class="field-hint" style="margin:0">Your timer and answers are safely saved in this browser.</p>
-          <div style="display:flex;gap:10px;margin-top:8px">
-            <button type="button" id="scrimResumeBtn" class="btn btn-primary">Resume Test</button>
-            <button type="button" id="scrimSaveExitBtn" class="btn">Save &amp; Exit</button>
+
+    <!-- Pre-Test Setup Screen -->
+    <div id="cbtSetupView" class="cbt-setup-view" hidden>
+      <div class="cbt-setup-shell">
+        <div class="cbt-setup-topbar">
+          <button type="button" id="cbtSetupBackBtn" class="btn btn-sm">&larr; Back to Dashboard</button>
+          <span id="cbtSetupAttemptTag" class="runner-attempt-tag">Attempt #1</span>
+        </div>
+
+        <div class="cbt-setup-card">
+          <div class="cbt-setup-hero">
+            <div>
+              <div class="cbt-setup-kicker" id="cbtSetupKicker">Native NTA CBT Engine</div>
+              <h1 class="cbt-setup-title" id="cbtSetupTitle">Test Title</h1>
+              <p class="cbt-setup-sub" id="cbtSetupSub"></p>
+            </div>
+            <div class="cbt-marking-box">
+              <div class="cbt-marking-label">Marking Scheme</div>
+              <div class="cbt-marking-val" id="cbtSetupMarking">+4 / &minus;1</div>
+            </div>
+          </div>
+
+          <div class="cbt-setup-body">
+            <!-- Saved Session Banner inside Pre-Test Setup -->
+            <div id="cbtSetupResumeBanner" class="resume-banner" style="margin-bottom:0" hidden>
+              <div class="resume-banner-info">
+                <span class="resume-banner-kicker">Paused Session Available</span>
+                <span id="cbtSetupResumeMeta" class="resume-banner-meta"></span>
+              </div>
+              <div class="resume-banner-actions">
+                <button type="button" id="cbtSetupResumeBtn" class="btn btn-primary btn-sm">Resume Exam</button>
+                <button type="button" id="cbtSetupDiscardBtn" class="btn btn-sm">Discard</button>
+              </div>
+            </div>
+
+            <!-- Section Filter -->
+            <div>
+              <span class="cbt-setup-label">1. Select Section Scope</span>
+              <div id="cbtSetupSections" class="cbt-choice-grid"></div>
+            </div>
+
+            <!-- Per-Question Time Limit -->
+            <div>
+              <span class="cbt-setup-label">2. Per-Question Time Limit (Non-Blocking Pace Warning &amp; Overtime Flag)</span>
+              <div id="cbtSetupLimits" class="cbt-choice-grid">
+                <button type="button" class="cbt-choice-card" data-limit="90">
+                  <span class="cbt-choice-title">1:30 min</span>
+                  <span class="cbt-choice-meta">Speed Drill (90s)</span>
+                </button>
+                <button type="button" class="cbt-choice-card is-selected" data-limit="120">
+                  <span class="cbt-choice-title">2:00 min</span>
+                  <span class="cbt-choice-meta">Physics / Chem (120s)</span>
+                </button>
+                <button type="button" class="cbt-choice-card" data-limit="240">
+                  <span class="cbt-choice-title">4:00 min</span>
+                  <span class="cbt-choice-meta">Maths Pace (240s)</span>
+                </button>
+                <div class="cbt-choice-card" style="cursor:default">
+                  <label for="cbtCustomLimitInput" class="cbt-choice-meta">Custom (sec)</label>
+                  <input id="cbtCustomLimitInput" type="number" min="15" max="900" placeholder="e.g. 150" class="field-input" style="height:32px;margin-top:4px;font-family:var(--font-mono)" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Duration & Sound -->
+            <div class="cbt-setup-settings-row">
+              <div class="cbt-setting-box">
+                <div>
+                  <div style="font-size:0.84rem;font-weight:700">Total Exam Duration (min)</div>
+                  <div class="field-hint">Default from test config or editable</div>
+                </div>
+                <input id="cbtDurationInput" type="number" min="1" max="600" value="180" class="field-input" style="width:92px;text-align:center;font-family:var(--font-mono);font-weight:600" />
+              </div>
+              <div class="cbt-setting-box">
+                <div>
+                  <div style="font-size:0.84rem;font-weight:700">Pace Warning Chime</div>
+                  <div class="field-hint">Soft audio cue at 75% &amp; 100%</div>
+                </div>
+                <button type="button" id="cbtSetupSoundBtn" class="btn btn-sm btn-primary">Sound: ON</button>
+              </div>
+            </div>
+
+            <button type="button" id="cbtStartExamBtn" class="btn btn-primary" style="width:100%;min-height:46px;font-size:0.98rem">Start NTA CBT Exam &rarr;</button>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Live NTA CBT Exam Screen -->
+    <div id="cbtExamView" class="cbt-exam-view" hidden>
+      <header class="cbt-exam-header">
+        <div class="cbt-exam-title-wrap">
+          <span class="cbt-nta-tag">NTA CBT</span>
+          <h2 id="cbtExamTitle" class="cbt-exam-title">Exam</h2>
+        </div>
+        <div class="cbt-exam-controls">
+          <div id="cbtQTimerBox" class="cbt-timer-box" title="Current question time vs per-question limit">
+            <span class="cbt-timer-label">Q TIME</span>
+            <span id="cbtQTimeText">00:00</span>
+            <span style="opacity:0.55">/</span>
+            <span id="cbtQLimitText" style="opacity:0.85">02:00</span>
+          </div>
+          <div class="cbt-timer-box" title="Total remaining exam time">
+            <span class="cbt-timer-label">LEFT</span>
+            <span id="cbtTotalLeftText">03:00:00</span>
+          </div>
+          <button type="button" id="cbtPauseBtn" class="cbt-header-btn">Pause</button>
+          <button type="button" id="cbtSaveExitBtn" class="cbt-header-btn">Save &amp; Exit</button>
+          <button type="button" id="cbtPaletteMobileBtn" class="cbt-header-btn cbt-mobile-palette-btn">Palette</button>
+          <button type="button" id="cbtSubmitTopBtn" class="cbt-header-btn is-submit">Submit Exam</button>
+        </div>
+      </header>
+
+      <div class="cbt-section-bar">
+        <div id="cbtSectionTabs" class="cbt-section-tabs" role="tablist" aria-label="Exam sections"></div>
+        <div class="cbt-section-meta">
+          <span id="cbtMarkingBadge">+4 / &minus;1</span>
+          <span id="cbtOvertimeCounter">Overtime: 0</span>
+        </div>
+      </div>
+
+      <div class="cbt-split-body">
+        <div class="cbt-question-pane">
+          <div class="cbt-q-subheader">
+            <div class="cbt-q-meta-left">
+              <span id="cbtQNumberLabel" class="cbt-q-num">Question 1</span>
+              <span id="cbtQSectionLabel" class="cbt-q-sub-text"></span>
+              <span id="cbtQTypeLabel" class="cbt-q-sub-text"></span>
+              <span id="cbtQOvertimeFlag" class="cbt-q-overtime-flag" hidden>OVERTIME</span>
+            </div>
+            <span id="cbtQPyqTag" class="cbt-q-pyq"></span>
+          </div>
+
+          <div id="cbtQScrollArea" class="cbt-q-scroll">
+            <div id="cbtQuestionHtml" class="cbt-q-html"></div>
+
+            <div id="cbtMcqOptions" class="cbt-mcq-list" hidden></div>
+
+            <div id="cbtNumContainer" class="cbt-num-wrap" hidden>
+              <label for="cbtNumInput" class="field-label">Numerical Answer</label>
+              <input id="cbtNumInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter integer or decimal..." class="cbt-num-input" />
+              <div id="cbtKeypad" class="cbt-keypad">
+                <button type="button" class="cbt-kp-btn" data-kp="7">7</button>
+                <button type="button" class="cbt-kp-btn" data-kp="8">8</button>
+                <button type="button" class="cbt-kp-btn" data-kp="9">9</button>
+                <button type="button" class="cbt-kp-btn" data-kp="4">4</button>
+                <button type="button" class="cbt-kp-btn" data-kp="5">5</button>
+                <button type="button" class="cbt-kp-btn" data-kp="6">6</button>
+                <button type="button" class="cbt-kp-btn" data-kp="1">1</button>
+                <button type="button" class="cbt-kp-btn" data-kp="2">2</button>
+                <button type="button" class="cbt-kp-btn" data-kp="3">3</button>
+                <button type="button" class="cbt-kp-btn" data-kp="-">&minus;</button>
+                <button type="button" class="cbt-kp-btn" data-kp="0">0</button>
+                <button type="button" class="cbt-kp-btn" data-kp=".">.</button>
+                <button type="button" class="cbt-kp-btn cbt-kp-wide" data-kp="BACK">Backspace</button>
+                <button type="button" class="cbt-kp-btn" data-kp="CLEAR">Clear</button>
+              </div>
+            </div>
+
+            <div class="cbt-shortcuts-hint">
+              Shortcuts: <strong>1–4</strong> select option · <strong>&larr; / &rarr;</strong> Prev/Next · <strong>Enter</strong> Save &amp; Next
+            </div>
+          </div>
+
+          <footer class="cbt-action-bar">
+            <div class="cbt-action-group">
+              <button type="button" id="cbtSaveNextBtn" class="btn btn-sm btn-success">Save &amp; Next</button>
+              <button type="button" id="cbtSaveMarkBtn" class="btn btn-sm btn-review">Save &amp; Mark for Review</button>
+              <button type="button" id="cbtMarkNextBtn" class="btn btn-sm">Mark for Review &amp; Next</button>
+              <button type="button" id="cbtClearRespBtn" class="btn btn-sm">Clear</button>
+            </div>
+            <div class="cbt-action-group">
+              <button type="button" id="cbtPrevBtn" class="btn btn-sm">&larr; Prev</button>
+              <button type="button" id="cbtNextBtn" class="btn btn-sm">Next &rarr;</button>
+            </div>
+          </footer>
+        </div>
+
+        <aside id="cbtPaletteSidebar" class="cbt-palette-sidebar" aria-label="Question palette">
+          <div class="cbt-palette-head">
+            <div class="cbt-palette-title-row">
+              <span class="cbt-palette-title">Question Palette</span>
+              <button type="button" id="cbtPaletteCloseBtn" class="btn btn-sm cbt-palette-close-btn">Close</button>
+            </div>
+            <div class="cbt-palette-legend">
+              <div class="cbt-legend-item"><span id="cbtCntAnswered" class="cbt-legend-swatch st-answered">0</span> Answered</div>
+              <div class="cbt-legend-item"><span id="cbtCntNotAnswered" class="cbt-legend-swatch st-not-answered">0</span> Not Answered</div>
+              <div class="cbt-legend-item"><span id="cbtCntNotVisited" class="cbt-legend-swatch st-not-visited">0</span> Not Visited</div>
+              <div class="cbt-legend-item"><span id="cbtCntMarked" class="cbt-legend-swatch st-marked">0</span> Marked</div>
+            </div>
+          </div>
+          <div id="cbtPaletteGrid" class="cbt-palette-grid"></div>
+          <div class="cbt-palette-foot">
+            <button type="button" id="cbtSubmitPaletteBtn" class="btn btn-success" style="width:100%">Submit Exam</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Pause Overlay Scrim -->
+      <div id="cbtPauseScrim" class="runner-paused-scrim" hidden>
+        <div class="runner-paused-card">
+          <h2 class="modal-title">Exam Paused</h2>
+          <p class="field-hint" style="margin:0">Timers are paused and your exact answers and question times are saved locally.</p>
+          <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center">
+            <button type="button" id="cbtScrimResumeBtn" class="btn btn-primary">Resume Exam</button>
+            <button type="button" id="cbtScrimSaveExitBtn" class="btn">Save &amp; Exit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Confirmation Modal -->
+      <div id="cbtSubmitModalBackdrop" class="modal-backdrop" hidden>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cbtSubmitModalTitle">
+          <div class="modal-head">
+            <div>
+              <h2 id="cbtSubmitModalTitle" class="modal-title">Submit Exam?</h2>
+              <p class="modal-subtitle">Answers will be scored automatically and official solutions will unlock.</p>
+            </div>
+            <button type="button" id="cbtCancelSubmitIconBtn" class="icon-btn" aria-label="Close submit confirmation">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div id="cbtSubmitStatsGrid" class="cbt-submit-grid"></div>
+          </div>
+          <div class="modal-foot">
+            <div class="modal-foot-right">
+              <button type="button" id="cbtKeepSolvingBtn" class="btn">Keep Solving</button>
+              <button type="button" id="cbtConfirmSubmitBtn" class="btn btn-success">Confirm Submit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Native Performance Report Screen -->
+    <div id="cbtReportView" class="cbt-report-view" hidden>
+      <div class="cbt-report-shell">
+        <div class="cbt-setup-topbar">
+          <button type="button" id="cbtReportBackBtn" class="btn btn-sm">&larr; Back to Dashboard</button>
+          <span id="cbtReportAttemptMeta" class="runner-attempt-tag"></span>
+        </div>
+
+        <div class="cbt-report-hero">
+          <div>
+            <div class="cbt-setup-kicker">Performance Report</div>
+            <h1 id="cbtReportScore" class="cbt-report-score">0 / 0</h1>
+            <p id="cbtReportSubtitle" class="cbt-setup-sub"></p>
+          </div>
+          <div class="cbt-report-actions">
+            <button type="button" id="cbtRedoWeakBtn" class="btn btn-warning btn-sm" hidden>Redo Wrong &amp; Overtime</button>
+            <button type="button" id="cbtReattemptBtn" class="btn btn-primary btn-sm">Reattempt Full Test</button>
+            <button type="button" id="cbtCompareBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28)">Compare Attempts</button>
+          </div>
+        </div>
+
+        <div id="cbtReportKpis" class="cbt-kpi-strip"></div>
+
+        <div class="cbt-analytics-grid">
+          <div class="cbt-panel-card">
+            <h3 class="cbt-panel-title">Section-Wise Breakdown</h3>
+            <div class="cbt-table-wrap">
+              <table class="cbt-table">
+                <thead>
+                  <tr>
+                    <th>Section</th>
+                    <th class="num">Score</th>
+                    <th class="num">Acc%</th>
+                    <th class="num">Avg Time</th>
+                    <th class="num">Overtime</th>
+                  </tr>
+                </thead>
+                <tbody id="cbtReportSectionTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="cbt-panel-card">
+            <h3 class="cbt-panel-title">Speed vs. Accuracy</h3>
+            <div id="cbtReportQuadrantChart" class="cbt-quadrant-list"></div>
+          </div>
+        </div>
+
+        <!-- Inline Mistake Notes -->
+        <div class="cbt-panel-card">
+          <div class="cbt-notes-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <label for="cbtReportNotesInput" class="cbt-panel-title" style="margin:0">Mistake Notes &amp; Key Takeaways</label>
+              <button type="button" id="cbtSaveNotesBtn" class="btn btn-sm btn-primary">Save Notes</button>
+            </div>
+            <textarea id="cbtReportNotesInput" class="field-textarea" placeholder="Add formula reminders, silly error notes, or revision takeaways for this attempt..."></textarea>
+          </div>
+        </div>
+
+        <!-- Detailed Solution & Time Review -->
+        <div class="cbt-panel-card">
+          <div class="cbt-review-head">
+            <h3 class="cbt-panel-title" style="margin:0">Detailed Solution &amp; Time Review</h3>
+            <div id="cbtReviewFilters" class="segmented" role="group" aria-label="Filter solutions"></div>
+          </div>
+          <div id="cbtReviewList" class="cbt-review-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cbtToastRegion" class="cbt-toast-region" aria-live="polite" aria-atomic="true"></div>
   </section>
 
   <!-- Finish & Save Result Modal -->
@@ -2027,7 +3590,7 @@
       ];
 
       const MAX_FILE_BYTES = 25 * 1024 * 1024;
-      const ALLOWED_EXTENSIONS = ['.html', '.htm'];
+      const ALLOWED_EXTENSIONS = ['.json', '.html', '.htm'];
       const STORAGE_KEYS = {
         OWNER: 'studyhub_owner_config_v1',
         THEME: 'studyhub_theme_v1',
@@ -2042,7 +3605,7 @@
       const MANIFEST_PATH = 'public/data/manifest.json';
 
       const ACRONYMS = new Set([
-        'JEE', 'NEET', 'NCERT', 'HTML', 'MCQ', 'PYQ', 'PYQS',
+        'JEE', 'NEET', 'NCERT', 'HTML', 'JSON', 'CBT', 'NTA', 'MCQ', 'PYQ', 'PYQS',
         'SN1', 'SN2', 'E1', 'E2', 'IUPAC', 'CFT', 'VSEPR', 'MOT',
         'GOC', 'PCM', 'PCB', 'SHM', 'AC', 'DC', 'EM', 'EMF', '3D', '2D',
         'DNA', 'RNA', 'ATP', 'PH', 'STP', 'NTP'
@@ -2055,7 +3618,7 @@
       }
 
       function sanitizeFilename(filename) {
-        const raw = String(filename || 'untitled-test.html').trim();
+        const raw = String(filename || 'untitled-test.json').trim();
         const ext = getFileExtension(raw);
         const base = ext ? raw.slice(0, -ext.length) : raw;
         const cleanedBase = base
@@ -2232,11 +3795,22 @@
         return true;
       }
 
-      function isHtmlTestItem(item) {
+      function isNativeCbtItem(item) {
+        if (!item || typeof item !== 'object') return false;
+        if (item.format === 'cbt-v1' || item.type === 'Native CBT') return true;
+        return getFileExtension(item.path || item.filename || '') === '.json';
+      }
+
+      function isSupportedTestItem(item) {
         if (!item || typeof item !== 'object') return false;
         const ext = getFileExtension(item.path || item.filename || '');
         if (ext === '.pdf') return false;
+        if (ext && !ALLOWED_EXTENSIONS.includes(ext)) return false;
         return true;
+      }
+
+      function isHtmlTestItem(item) {
+        return isSupportedTestItem(item);
       }
 
       function validateUploadFile(file) {
@@ -2247,7 +3821,7 @@
         if (!ALLOWED_EXTENSIONS.includes(ext)) {
           return {
             ok: false,
-            error: `"${file.name}" is not supported. Only .html and .htm interactive test files can be uploaded.`
+            error: `"${file.name}" is not supported. Only .json (Native CBT) and .html/.htm test files can be uploaded.`
           };
         }
         if (typeof file.size === 'number' && file.size > MAX_FILE_BYTES) {
@@ -2265,7 +3839,7 @@
         if (!trimmed) return [];
         if (ct.includes('text/html') || trimmed.startsWith('<')) return [];
         const parsed = JSON.parse(trimmed);
-        return Array.isArray(parsed) ? parsed.filter(isHtmlTestItem).map((item) => ({
+        return Array.isArray(parsed) ? parsed.filter(isSupportedTestItem).map((item) => ({
           ...item,
           subject: normalizeSubject(item.subject)
         })) : [];
@@ -2279,11 +3853,350 @@
         return p + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
       }
 
+      /* --- Native NTA CBT (studyhub-cbt-v1) Parser & Evaluator --- */
+      function normalizeMarking(rawMarking, fallback) {
+        const base = fallback || { correct: 4, incorrect: -1, unattempted: 0 };
+        if (!rawMarking || typeof rawMarking !== 'object') return { ...base };
+        return {
+          correct: Number.isFinite(Number(rawMarking.correct)) ? Number(rawMarking.correct) : base.correct,
+          incorrect: Number.isFinite(Number(rawMarking.incorrect)) ? Number(rawMarking.incorrect) : base.incorrect,
+          unattempted: Number.isFinite(Number(rawMarking.unattempted)) ? Number(rawMarking.unattempted) : base.unattempted
+        };
+      }
+
+      function parseCbtTestJson(rawOrObj) {
+        let obj = rawOrObj;
+        if (typeof rawOrObj === 'string') {
+          try {
+            obj = JSON.parse(rawOrObj);
+          } catch (e) {
+            throw new Error('Invalid JSON syntax in CBT test file.');
+          }
+        }
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+          throw new Error('CBT test file must contain a JSON object.');
+        }
+        if (obj.schemaVersion !== 'studyhub-cbt-v1') {
+          throw new Error(`Unsupported schemaVersion "${obj.schemaVersion || 'missing'}". Expected "studyhub-cbt-v1".`);
+        }
+        if (!Array.isArray(obj.questions) || obj.questions.length === 0) {
+          throw new Error('CBT test JSON must include a non-empty "questions" array.');
+        }
+
+        const rawCfg = obj.config && typeof obj.config === 'object' ? obj.config : {};
+        const defaultMarking = normalizeMarking(rawCfg.marking, { correct: 4, incorrect: -1, unattempted: 0 });
+        const config = {
+          defaultDurationMinutes: Number.isFinite(Number(rawCfg.defaultDurationMinutes)) && Number(rawCfg.defaultDurationMinutes) > 0
+            ? Math.round(Number(rawCfg.defaultDurationMinutes))
+            : 180,
+          perQuestionLimitSec: Number.isFinite(Number(rawCfg.perQuestionLimitSec)) && Number(rawCfg.perQuestionLimitSec) > 0
+            ? Math.round(Number(rawCfg.perQuestionLimitSec))
+            : 120,
+          marking: defaultMarking,
+          numericalTolerance: Number.isFinite(Number(rawCfg.numericalTolerance)) && Number(rawCfg.numericalTolerance) > 0
+            ? Number(rawCfg.numericalTolerance)
+            : 1e-4
+        };
+
+        const sectionMap = new Map();
+        const rawSections = Array.isArray(obj.sections) ? obj.sections : [];
+        rawSections.forEach((sec, idx) => {
+          if (!sec || typeof sec !== 'object') return;
+          const id = String(sec.id || ('sec-' + (idx + 1)));
+          const name = String(sec.name || sec.title || id).trim() || id;
+          sectionMap.set(id, { id, name, subject: sec.subject ? normalizeSubject(sec.subject) : undefined });
+        });
+
+        const normalizedQuestions = obj.questions.map((q, idx) => {
+          if (!q || typeof q !== 'object') {
+            throw new Error(`Question at index ${idx} is invalid.`);
+          }
+          const id = String(q.id !== undefined && q.id !== null && q.id !== '' ? q.id : (idx + 1));
+          const num = Number.isFinite(Number(q.num)) ? Number(q.num) : (idx + 1);
+          const rawType = String(q.type || 'mcq').toLowerCase().trim();
+          const type = (rawType === 'numerical' || rawType === 'integer' || rawType === 'numeric') ? 'numerical' : 'mcq';
+
+          let sectionId = q.sectionId ? String(q.sectionId) : '';
+          let sectionName = q.section ? String(q.section).trim() : '';
+          if (!sectionId && sectionName) {
+            for (const s of sectionMap.values()) {
+              if (s.name.toLowerCase() === sectionName.toLowerCase()) {
+                sectionId = s.id;
+                break;
+              }
+            }
+          }
+          if (!sectionId) sectionId = sectionMap.size > 0 ? Array.from(sectionMap.keys())[0] : 'sec-1';
+          if (!sectionMap.has(sectionId)) {
+            sectionMap.set(sectionId, { id: sectionId, name: sectionName || sectionId });
+          }
+          if (!sectionName) sectionName = sectionMap.get(sectionId).name;
+
+          const options = type === 'mcq'
+            ? (Array.isArray(q.options) ? q.options : []).map((opt, optIdx) => {
+                const defaultLetter = String.fromCharCode(65 + optIdx);
+                if (typeof opt === 'string') {
+                  return { id: defaultLetter, label: defaultLetter, html: opt };
+                }
+                const o = opt && typeof opt === 'object' ? opt : {};
+                return {
+                  id: String(o.id !== undefined && o.id !== '' ? o.id : defaultLetter),
+                  label: String(o.label || o.id || defaultLetter),
+                  html: String(o.html !== undefined ? o.html : (o.text || ''))
+                };
+              })
+            : [];
+
+          const correctAnswer = q.correctAnswer !== undefined && q.correctAnswer !== null
+            ? String(q.correctAnswer).trim()
+            : '';
+
+          return {
+            id,
+            num,
+            sectionId,
+            section: sectionName,
+            type,
+            pyqTag: String(q.pyqTag || q.tag || '').trim(),
+            questionHtml: String(q.questionHtml !== undefined ? q.questionHtml : (q.question || '')).trim(),
+            options,
+            correctAnswer,
+            solutionHtml: String(q.solutionHtml !== undefined ? q.solutionHtml : (q.solution || '')).trim(),
+            marking: q.marking ? normalizeMarking(q.marking, defaultMarking) : { ...defaultMarking }
+          };
+        });
+
+        const sections = Array.from(sectionMap.values()).filter((sec) =>
+          normalizedQuestions.some((q) => q.sectionId === sec.id)
+        );
+
+        const title = String(obj.title || '').trim() || 'Untitled NTA CBT Test';
+        const rawSubject = obj.subject ? String(obj.subject).trim() : '';
+
+        return {
+          schemaVersion: 'studyhub-cbt-v1',
+          title,
+          subtitle: String(obj.subtitle || '').trim(),
+          subject: rawSubject ? normalizeSubject(rawSubject) : guessSubject(title),
+          tags: parseTags(obj.tags),
+          config,
+          sections,
+          questions: normalizedQuestions
+        };
+      }
+
+      function isCbtAnswerCorrect(question, userAns, numericalTolerance) {
+        if (!question) return false;
+        const raw = userAns === null || userAns === undefined ? '' : String(userAns).trim();
+        if (!raw) return false;
+        const expected = String(question.correctAnswer || '').trim();
+        if (!expected) return false;
+
+        if (question.type === 'numerical') {
+          const u = Number(raw);
+          const c = Number(expected);
+          const tol = Number.isFinite(Number(numericalTolerance)) && Number(numericalTolerance) > 0
+            ? Number(numericalTolerance)
+            : 1e-4;
+          if (Number.isFinite(u) && Number.isFinite(c)) {
+            return Math.abs(u - c) <= tol;
+          }
+          return raw.toLowerCase() === expected.toLowerCase();
+        }
+
+        if (raw.toLowerCase() === expected.toLowerCase()) return true;
+        if (Array.isArray(question.options)) {
+          const matchedOpt = question.options.find(
+            (o) => o.id.toLowerCase() === raw.toLowerCase() || o.label.toLowerCase() === raw.toLowerCase()
+          );
+          if (matchedOpt) {
+            return matchedOpt.id.toLowerCase() === expected.toLowerCase()
+              || matchedOpt.label.toLowerCase() === expected.toLowerCase();
+          }
+        }
+        return false;
+      }
+
+      function evaluateCbtExam(testData, examState) {
+        if (!testData || !Array.isArray(testData.questions)) {
+          throw new Error('Cannot evaluate invalid CBT test data.');
+        }
+        const st = examState && typeof examState === 'object' ? examState : {};
+        const answers = st.answers && typeof st.answers === 'object' ? st.answers : {};
+        const timeMap = st.perQuestionTimeSec && typeof st.perQuestionTimeSec === 'object' ? st.perQuestionTimeSec : {};
+        const limitSec = Number.isFinite(Number(st.perQuestionLimitSec)) && Number(st.perQuestionLimitSec) > 0
+          ? Number(st.perQuestionLimitSec)
+          : (testData.config && testData.config.perQuestionLimitSec) || 120;
+        const tol = (testData.config && testData.config.numericalTolerance) || 1e-4;
+
+        let activeQuestions = testData.questions;
+        if (Array.isArray(st.questionIds) && st.questionIds.length > 0) {
+          const allow = new Set(st.questionIds.map(String));
+          const filtered = testData.questions.filter((q) => allow.has(String(q.id)));
+          if (filtered.length > 0) activeQuestions = filtered;
+        }
+
+        let rawScore = 0;
+        let maxScore = 0;
+        let correct = 0;
+        let wrong = 0;
+        let unattempted = 0;
+        let overtimeCount = 0;
+        let sumQuestionTimeSec = 0;
+
+        const speedQuadrants = {
+          fastCorrect: 0,
+          slowCorrect: 0,
+          fastWrong: 0,
+          slowWrong: 0,
+          unattempted: 0
+        };
+
+        const secAccum = new Map();
+        const ensureSec = (secId, secName) => {
+          if (!secAccum.has(secId)) {
+            secAccum.set(secId, {
+              sectionId: secId,
+              section: secName || secId,
+              total: 0,
+              correct: 0,
+              wrong: 0,
+              unattempted: 0,
+              score: 0,
+              maxScore: 0,
+              timeSpentSec: 0,
+              overtimeCount: 0
+            });
+          }
+          return secAccum.get(secId);
+        };
+
+        const questionBreakdown = [];
+        const evaluatedQuestions = [];
+
+        for (const q of activeQuestions) {
+          const m = q.marking || (testData.config && testData.config.marking) || { correct: 4, incorrect: -1, unattempted: 0 };
+          const userAnswer = answers[q.id] !== undefined && answers[q.id] !== null ? String(answers[q.id]).trim() : '';
+          const timeSpentSec = Math.max(0, Math.round(Number(timeMap[q.id]) || 0));
+          const overtime = timeSpentSec > limitSec;
+          sumQuestionTimeSec += timeSpentSec;
+          if (overtime) overtimeCount++;
+
+          let status = 'unattempted';
+          let marks = m.unattempted;
+
+          if (!userAnswer) {
+            unattempted++;
+            speedQuadrants.unattempted++;
+          } else if (isCbtAnswerCorrect(q, userAnswer, tol)) {
+            status = 'correct';
+            marks = m.correct;
+            correct++;
+            if (overtime) speedQuadrants.slowCorrect++;
+            else speedQuadrants.fastCorrect++;
+          } else {
+            status = 'wrong';
+            marks = m.incorrect;
+            wrong++;
+            if (overtime) speedQuadrants.slowWrong++;
+            else speedQuadrants.fastWrong++;
+          }
+
+          rawScore += marks;
+          maxScore += m.correct;
+
+          const sec = ensureSec(q.sectionId, q.section);
+          sec.total++;
+          sec.score += marks;
+          sec.maxScore += m.correct;
+          sec.timeSpentSec += timeSpentSec;
+          if (overtime) sec.overtimeCount++;
+          if (status === 'correct') sec.correct++;
+          else if (status === 'wrong') sec.wrong++;
+          else sec.unattempted++;
+
+          const itemSummary = {
+            id: String(q.id),
+            num: q.num,
+            label: 'Q' + q.num,
+            sectionId: q.sectionId,
+            section: q.section,
+            type: q.type,
+            status,
+            userAnswer,
+            correctAnswer: q.correctAnswer,
+            marks: Math.round(marks * 100) / 100,
+            timeSpentSec,
+            overtime
+          };
+          questionBreakdown.push(itemSummary);
+          evaluatedQuestions.push({ ...q, ...itemSummary });
+        }
+
+        const score = Math.round(rawScore * 100) / 100;
+        const roundedMaxScore = Math.round(maxScore * 100) / 100;
+        const accuracy = computeAccuracy(score, roundedMaxScore, correct, wrong);
+        const totalTimeSpentSec = Math.max(
+          sumQuestionTimeSec,
+          Math.max(0, Math.round(Number(st.elapsedSeconds) || 0))
+        );
+        const avgTimePerQuestionSec = activeQuestions.length > 0
+          ? Math.round((totalTimeSpentSec / activeQuestions.length) * 10) / 10
+          : 0;
+
+        const sectionStats = Array.from(secAccum.values()).map((s) => ({
+          ...s,
+          score: Math.round(s.score * 100) / 100,
+          maxScore: Math.round(s.maxScore * 100) / 100,
+          accuracy: computeAccuracy(s.score, s.maxScore, s.correct, s.wrong),
+          avgTimeSec: s.total > 0 ? Math.round((s.timeSpentSec / s.total) * 10) / 10 : 0
+        }));
+
+        return {
+          score,
+          maxScore: roundedMaxScore,
+          correct,
+          wrong,
+          unattempted,
+          accuracy,
+          perQuestionLimitSec: limitSec,
+          totalTimeSpentSec,
+          avgTimePerQuestionSec,
+          overtimeCount,
+          sectionStats,
+          speedQuadrants,
+          questionBreakdown,
+          evaluatedQuestions
+        };
+      }
+
       /* --- Session Serialization & Status --- */
+      function normalizeCbtState(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        return {
+          currentQuestionIndex: Math.max(0, Math.floor(Number(raw.currentQuestionIndex) || 0)),
+          answers: raw.answers && typeof raw.answers === 'object' ? { ...raw.answers } : {},
+          markedForReview: raw.markedForReview && typeof raw.markedForReview === 'object' ? { ...raw.markedForReview } : {},
+          visited: raw.visited && typeof raw.visited === 'object' ? { ...raw.visited } : {},
+          perQuestionTimeSec: raw.perQuestionTimeSec && typeof raw.perQuestionTimeSec === 'object' ? { ...raw.perQuestionTimeSec } : {},
+          warn75Shown: raw.warn75Shown && typeof raw.warn75Shown === 'object' ? { ...raw.warn75Shown } : {},
+          overtimeWarned: raw.overtimeWarned && typeof raw.overtimeWarned === 'object' ? { ...raw.overtimeWarned } : {},
+          remainingTimeSec: Math.max(0, Math.floor(Number(raw.remainingTimeSec) || 0)),
+          totalDurationSec: Math.max(1, Math.floor(Number(raw.totalDurationSec) || 10800)),
+          perQuestionLimitSec: Math.max(5, Math.floor(Number(raw.perQuestionLimitSec) || 120)),
+          activeSectionIds: Array.isArray(raw.activeSectionIds) ? raw.activeSectionIds.map(String) : [],
+          questionIds: Array.isArray(raw.questionIds) ? raw.questionIds.map(String) : [],
+          redoMode: Boolean(raw.redoMode),
+          soundEnabled: raw.soundEnabled !== false
+        };
+      }
+
       function serializeSession(session) {
         if (!session || !session.testId) return null;
+        const cbtState = normalizeCbtState(session.cbtState);
         return JSON.stringify({
           testId: String(session.testId),
+          engine: session.engine === 'cbt-v1' || cbtState ? 'cbt-v1' : 'legacy',
           attemptNumber: Math.max(1, Number(session.attemptNumber) || 1),
           elapsedSeconds: Math.max(0, Math.floor(Number(session.elapsedSeconds) || 0)),
           paused: Boolean(session.paused),
@@ -2295,7 +4208,8 @@
                 fields: Array.isArray(session.domSnapshot.fields) ? session.domSnapshot.fields : []
               }
             : { scrollX: 0, scrollY: 0, fields: [] },
-          customState: session.customState !== undefined ? session.customState : null
+          customState: session.customState !== undefined ? session.customState : null,
+          ...(cbtState ? { cbtState } : {})
         });
       }
 
@@ -2304,8 +4218,10 @@
         try {
           const parsed = typeof rawJson === 'string' ? JSON.parse(rawJson) : rawJson;
           if (!parsed || typeof parsed !== 'object' || !parsed.testId) return null;
+          const cbtState = normalizeCbtState(parsed.cbtState);
           return {
             testId: String(parsed.testId),
+            engine: parsed.engine === 'cbt-v1' || cbtState ? 'cbt-v1' : 'legacy',
             attemptNumber: Math.max(1, Number(parsed.attemptNumber) || 1),
             elapsedSeconds: Math.max(0, Math.floor(Number(parsed.elapsedSeconds) || 0)),
             paused: Boolean(parsed.paused),
@@ -2317,7 +4233,8 @@
                   fields: Array.isArray(parsed.domSnapshot.fields) ? parsed.domSnapshot.fields : []
                 }
               : { scrollX: 0, scrollY: 0, fields: [] },
-            customState: parsed.customState !== undefined ? parsed.customState : null
+            customState: parsed.customState !== undefined ? parsed.customState : null,
+            ...(cbtState ? { cbtState } : {})
           };
         } catch (e) {
           return null;
@@ -2349,9 +4266,9 @@
       function buildAttemptRecord(input, existingAttempts) {
         const list = Array.isArray(existingAttempts) ? existingAttempts : [];
         const maxNum = list.reduce((acc, a) => Math.max(acc, Number(a.attemptNumber) || 0), 0);
-        const score = Number.isFinite(Number(input.score)) ? Number(input.score) : 0;
+        const score = Number.isFinite(Number(input.score)) ? Math.round(Number(input.score) * 100) / 100 : 0;
         const maxScore = Number.isFinite(Number(input.maxScore)) && Number(input.maxScore) > 0
-          ? Number(input.maxScore)
+          ? Math.round(Number(input.maxScore) * 100) / 100
           : Math.max(score, 100);
         const correct = Math.max(0, Math.round(Number(input.correct) || 0));
         const wrong = Math.max(0, Math.round(Number(input.wrong) || 0));
@@ -2364,12 +4281,19 @@
         const breakdown = Array.isArray(input.questionBreakdown)
           ? input.questionBreakdown.map((q, idx) => ({
               id: String(q.id !== undefined ? q.id : (idx + 1)),
-              label: q.label ? String(q.label) : ('Q' + (q.id !== undefined ? q.id : (idx + 1))),
+              num: Number.isFinite(Number(q.num)) ? Number(q.num) : (idx + 1),
+              label: q.label ? String(q.label) : ('Q' + (q.num !== undefined ? q.num : q.id !== undefined ? q.id : (idx + 1))),
+              ...(q.sectionId ? { sectionId: String(q.sectionId) } : {}),
+              ...(q.section ? { section: String(q.section) } : {}),
+              ...(q.type ? { type: String(q.type) } : {}),
               status: q.status === 'correct' || q.status === 'wrong' || q.status === 'unattempted'
                 ? q.status
                 : (q.isCorrect === true ? 'correct' : q.isCorrect === false ? 'wrong' : 'unattempted'),
               userAnswer: q.userAnswer !== undefined ? String(q.userAnswer) : undefined,
-              correctAnswer: q.correctAnswer !== undefined ? String(q.correctAnswer) : undefined
+              correctAnswer: q.correctAnswer !== undefined ? String(q.correctAnswer) : undefined,
+              ...(q.marks !== undefined ? { marks: Number(q.marks) } : {}),
+              ...(q.timeSpentSec !== undefined ? { timeSpentSec: Math.max(0, Math.round(Number(q.timeSpentSec) || 0)) } : {}),
+              ...(q.overtime !== undefined ? { overtime: Boolean(q.overtime) } : {})
             }))
           : undefined;
 
@@ -2378,6 +4302,8 @@
           testId: String(input.testId),
           attemptNumber: Number(input.attemptNumber) > 0 ? Number(input.attemptNumber) : (maxNum + 1),
           timestamp: input.timestamp || new Date().toISOString(),
+          ...(input.engine ? { engine: String(input.engine) } : {}),
+          ...(input.redoMode ? { redoMode: true } : {}),
           score,
           maxScore,
           accuracy,
@@ -2385,6 +4311,10 @@
           wrong,
           unattempted,
           timeSpentSeconds: Math.max(0, Math.round(Number(input.timeSpentSeconds) || 0)),
+          ...(Number.isFinite(Number(input.perQuestionLimitSec)) ? { perQuestionLimitSec: Number(input.perQuestionLimitSec) } : {}),
+          ...(Number.isFinite(Number(input.overtimeCount)) ? { overtimeCount: Number(input.overtimeCount) } : {}),
+          ...(Array.isArray(input.sectionStats) && input.sectionStats.length > 0 ? { sectionStats: input.sectionStats } : {}),
+          ...(input.speedQuadrants && typeof input.speedQuadrants === 'object' ? { speedQuadrants: input.speedQuadrants } : {}),
           ...(breakdown && breakdown.length > 0 ? { questionBreakdown: breakdown } : {}),
           notes: String(input.notes || '').trim()
         };
@@ -2649,10 +4579,15 @@
         formatClock,
         formatDate,
         isSafeRelativePath,
+        isNativeCbtItem,
+        isSupportedTestItem,
         isHtmlTestItem,
         validateUploadFile,
         parseManifestText,
         generateId,
+        parseCbtTestJson,
+        isCbtAnswerCorrect,
+        evaluateCbtExam,
         serializeSession,
         deserializeSession,
         getTestStatus,
@@ -2714,15 +4649,54 @@
         activeModalId: null,
         attempts: {},
         sessions: {},
-        runner: {
+        cbtCache: {},
+        legacy: {
           activeTest: null,
           attemptNumber: 1,
           elapsedSeconds: 0,
-          paused: false,
           customState: null,
           timerId: null,
           autoSaveId: null,
           pendingRestoreSession: null
+        },
+        cbt: {
+          activeTest: null,
+          testData: null,
+          attemptNumber: 1,
+          view: 'closed', // 'closed' | 'loading' | 'setup' | 'exam' | 'report'
+          setup: {
+            selectedSectionIds: [],
+            perQuestionLimitSec: 120,
+            durationMinutes: 180,
+            soundEnabled: true
+          },
+          exam: {
+            questions: [],
+            currentQuestionIndex: 0,
+            answers: {},
+            markedForReview: {},
+            visited: {},
+            perQuestionTimeSec: {},
+            warn75Shown: {},
+            overtimeWarned: {},
+            remainingTimeSec: 0,
+            totalDurationSec: 10800,
+            elapsedSeconds: 0,
+            perQuestionLimitSec: 120,
+            activeSectionIds: [],
+            questionIds: [],
+            redoMode: false,
+            soundEnabled: true,
+            paused: false,
+            submitModalOpen: false,
+            timerId: null,
+            autoSaveId: null
+          },
+          report: {
+            attempt: null,
+            evalResult: null,
+            reviewFilter: 'all'
+          }
         },
         analysis: {
           test: null,
@@ -2777,17 +4751,97 @@
         ownerTriggerIcon: document.getElementById('ownerTriggerIcon'),
         ownerTriggerLabel: document.getElementById('ownerTriggerLabel'),
 
-        testRunnerOverlay: document.getElementById('testRunnerOverlay'),
-        runnerTitle: document.getElementById('runnerTitle'),
-        runnerAttemptBadge: document.getElementById('runnerAttemptBadge'),
-        runnerTimer: document.getElementById('runnerTimer'),
-        runnerPauseBtn: document.getElementById('runnerPauseBtn'),
-        runnerSaveExitBtn: document.getElementById('runnerSaveExitBtn'),
-        runnerFinishBtn: document.getElementById('runnerFinishBtn'),
-        runnerIframe: document.getElementById('runnerIframe'),
-        runnerPausedScrim: document.getElementById('runnerPausedScrim'),
-        scrimResumeBtn: document.getElementById('scrimResumeBtn'),
-        scrimSaveExitBtn: document.getElementById('scrimSaveExitBtn'),
+        legacyRunnerOverlay: document.getElementById('legacyRunnerOverlay'),
+        legacyBackBtn: document.getElementById('legacyBackBtn'),
+        legacyRunnerIframe: document.getElementById('legacyRunnerIframe'),
+
+        cbtOverlay: document.getElementById('cbtOverlay'),
+        cbtLoadingView: document.getElementById('cbtLoadingView'),
+        cbtLoadingTitle: document.getElementById('cbtLoadingTitle'),
+        cbtLoadingSub: document.getElementById('cbtLoadingSub'),
+        cbtLoadingBackBtn: document.getElementById('cbtLoadingBackBtn'),
+
+        cbtSetupView: document.getElementById('cbtSetupView'),
+        cbtSetupBackBtn: document.getElementById('cbtSetupBackBtn'),
+        cbtSetupAttemptTag: document.getElementById('cbtSetupAttemptTag'),
+        cbtSetupKicker: document.getElementById('cbtSetupKicker'),
+        cbtSetupTitle: document.getElementById('cbtSetupTitle'),
+        cbtSetupSub: document.getElementById('cbtSetupSub'),
+        cbtSetupMarking: document.getElementById('cbtSetupMarking'),
+        cbtSetupResumeBanner: document.getElementById('cbtSetupResumeBanner'),
+        cbtSetupResumeMeta: document.getElementById('cbtSetupResumeMeta'),
+        cbtSetupResumeBtn: document.getElementById('cbtSetupResumeBtn'),
+        cbtSetupDiscardBtn: document.getElementById('cbtSetupDiscardBtn'),
+        cbtSetupSections: document.getElementById('cbtSetupSections'),
+        cbtSetupLimits: document.getElementById('cbtSetupLimits'),
+        cbtCustomLimitInput: document.getElementById('cbtCustomLimitInput'),
+        cbtDurationInput: document.getElementById('cbtDurationInput'),
+        cbtSetupSoundBtn: document.getElementById('cbtSetupSoundBtn'),
+        cbtStartExamBtn: document.getElementById('cbtStartExamBtn'),
+
+        cbtExamView: document.getElementById('cbtExamView'),
+        cbtExamTitle: document.getElementById('cbtExamTitle'),
+        cbtQTimerBox: document.getElementById('cbtQTimerBox'),
+        cbtQTimeText: document.getElementById('cbtQTimeText'),
+        cbtQLimitText: document.getElementById('cbtQLimitText'),
+        cbtTotalLeftText: document.getElementById('cbtTotalLeftText'),
+        cbtPauseBtn: document.getElementById('cbtPauseBtn'),
+        cbtSaveExitBtn: document.getElementById('cbtSaveExitBtn'),
+        cbtPaletteMobileBtn: document.getElementById('cbtPaletteMobileBtn'),
+        cbtSubmitTopBtn: document.getElementById('cbtSubmitTopBtn'),
+        cbtSectionTabs: document.getElementById('cbtSectionTabs'),
+        cbtMarkingBadge: document.getElementById('cbtMarkingBadge'),
+        cbtOvertimeCounter: document.getElementById('cbtOvertimeCounter'),
+        cbtQNumberLabel: document.getElementById('cbtQNumberLabel'),
+        cbtQSectionLabel: document.getElementById('cbtQSectionLabel'),
+        cbtQTypeLabel: document.getElementById('cbtQTypeLabel'),
+        cbtQOvertimeFlag: document.getElementById('cbtQOvertimeFlag'),
+        cbtQPyqTag: document.getElementById('cbtQPyqTag'),
+        cbtQScrollArea: document.getElementById('cbtQScrollArea'),
+        cbtQuestionHtml: document.getElementById('cbtQuestionHtml'),
+        cbtMcqOptions: document.getElementById('cbtMcqOptions'),
+        cbtNumContainer: document.getElementById('cbtNumContainer'),
+        cbtNumInput: document.getElementById('cbtNumInput'),
+        cbtKeypad: document.getElementById('cbtKeypad'),
+        cbtSaveNextBtn: document.getElementById('cbtSaveNextBtn'),
+        cbtSaveMarkBtn: document.getElementById('cbtSaveMarkBtn'),
+        cbtMarkNextBtn: document.getElementById('cbtMarkNextBtn'),
+        cbtClearRespBtn: document.getElementById('cbtClearRespBtn'),
+        cbtPrevBtn: document.getElementById('cbtPrevBtn'),
+        cbtNextBtn: document.getElementById('cbtNextBtn'),
+        cbtPaletteSidebar: document.getElementById('cbtPaletteSidebar'),
+        cbtPaletteCloseBtn: document.getElementById('cbtPaletteCloseBtn'),
+        cbtCntAnswered: document.getElementById('cbtCntAnswered'),
+        cbtCntNotAnswered: document.getElementById('cbtCntNotAnswered'),
+        cbtCntNotVisited: document.getElementById('cbtCntNotVisited'),
+        cbtCntMarked: document.getElementById('cbtCntMarked'),
+        cbtPaletteGrid: document.getElementById('cbtPaletteGrid'),
+        cbtSubmitPaletteBtn: document.getElementById('cbtSubmitPaletteBtn'),
+        cbtPauseScrim: document.getElementById('cbtPauseScrim'),
+        cbtScrimResumeBtn: document.getElementById('cbtScrimResumeBtn'),
+        cbtScrimSaveExitBtn: document.getElementById('cbtScrimSaveExitBtn'),
+        cbtSubmitModalBackdrop: document.getElementById('cbtSubmitModalBackdrop'),
+        cbtCancelSubmitIconBtn: document.getElementById('cbtCancelSubmitIconBtn'),
+        cbtSubmitStatsGrid: document.getElementById('cbtSubmitStatsGrid'),
+        cbtKeepSolvingBtn: document.getElementById('cbtKeepSolvingBtn'),
+        cbtConfirmSubmitBtn: document.getElementById('cbtConfirmSubmitBtn'),
+
+        cbtReportView: document.getElementById('cbtReportView'),
+        cbtReportBackBtn: document.getElementById('cbtReportBackBtn'),
+        cbtReportAttemptMeta: document.getElementById('cbtReportAttemptMeta'),
+        cbtReportScore: document.getElementById('cbtReportScore'),
+        cbtReportSubtitle: document.getElementById('cbtReportSubtitle'),
+        cbtRedoWeakBtn: document.getElementById('cbtRedoWeakBtn'),
+        cbtReattemptBtn: document.getElementById('cbtReattemptBtn'),
+        cbtCompareBtn: document.getElementById('cbtCompareBtn'),
+        cbtReportKpis: document.getElementById('cbtReportKpis'),
+        cbtReportSectionTbody: document.getElementById('cbtReportSectionTbody'),
+        cbtReportQuadrantChart: document.getElementById('cbtReportQuadrantChart'),
+        cbtReportNotesInput: document.getElementById('cbtReportNotesInput'),
+        cbtSaveNotesBtn: document.getElementById('cbtSaveNotesBtn'),
+        cbtReviewFilters: document.getElementById('cbtReviewFilters'),
+        cbtReviewList: document.getElementById('cbtReviewList'),
+        cbtToastRegion: document.getElementById('cbtToastRegion'),
 
         finishModalBackdrop: document.getElementById('finishModalBackdrop'),
         finishModalSubtitle: document.getElementById('finishModalSubtitle'),
@@ -3100,7 +5154,7 @@
         let parsed = [];
         try {
           const json = JSON.parse(decoded);
-          parsed = Array.isArray(json) ? json.filter(isHtmlTestItem).map((it) => ({ ...it, subject: normalizeSubject(it.subject) })) : [];
+          parsed = Array.isArray(json) ? json.filter(isSupportedTestItem).map((it) => ({ ...it, subject: normalizeSubject(it.subject) })) : [];
         } catch (e) {
           parsed = [];
         }
@@ -3159,8 +5213,101 @@
       }
 
       /* ======================================================================
-         6. FULL-SCREEN TEST RUNNER & IFRAME DOM SNAPSHOT / RESTORE
+         6. LEGACY HTML VIEWER & NATIVE NTA CBT ENGINE
       ====================================================================== */
+      function sanitizeQuestionHtml(html) {
+        const raw = String(html || '');
+        if (!raw) return '';
+        try {
+          const tpl = document.createElement('template');
+          tpl.innerHTML = raw;
+          tpl.content.querySelectorAll('script, iframe, object, embed, link, meta').forEach((n) => n.remove());
+          tpl.content.querySelectorAll('*').forEach((el) => {
+            Array.from(el.attributes).forEach((attr) => {
+              const name = attr.name.toLowerCase();
+              const val = String(attr.value || '').trim().toLowerCase();
+              if (name.startsWith('on') || ((name === 'href' || name === 'src') && val.startsWith('javascript:'))) {
+                el.removeAttribute(attr.name);
+              }
+            });
+          });
+          return tpl.innerHTML;
+        } catch (e) {
+          return raw.replace(/<script[\s\S]*?<\/script>/gi, '');
+        }
+      }
+
+      function renderKaTeX(el) {
+        if (!el) return;
+        if (typeof global.renderMathInElement === 'function') {
+          try {
+            global.renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\(', right: '\\)', display: false },
+                { left: '\\[', right: '\\]', display: true }
+              ],
+              throwOnError: false,
+              strict: false
+            });
+            delete el.dataset.katexPending;
+          } catch (e) {}
+        } else {
+          el.dataset.katexPending = '1';
+        }
+      }
+
+      function flushPendingKaTeX() {
+        if (typeof global.renderMathInElement !== 'function') return;
+        document.querySelectorAll('[data-katex-pending="1"]').forEach((el) => renderKaTeX(el));
+      }
+
+      function playPaceChime(tone) {
+        try {
+          const Ctx = global.AudioContext || global.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(tone === 'danger' ? 660 : 520, now);
+          if (tone === 'danger') {
+            osc.frequency.setValueAtTime(520, now + 0.14);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.35);
+          setTimeout(() => { try { ctx.close(); } catch (e) {} }, 500);
+        } catch (e) {}
+      }
+
+      function showCbtToast(title, msg, tone) {
+        if (!els.cbtToastRegion) return;
+        const toast = document.createElement('div');
+        toast.className = 'cbt-toast ' + (tone === 'danger' ? 'tone-danger' : 'tone-warn');
+        const t = document.createElement('div');
+        t.className = 'cbt-toast-title';
+        t.textContent = title;
+        const b = document.createElement('div');
+        b.className = 'cbt-toast-msg';
+        b.textContent = msg;
+        toast.appendChild(t);
+        toast.appendChild(b);
+        els.cbtToastRegion.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 180ms ease';
+          setTimeout(() => toast.remove(), 200);
+        }, 4200);
+      }
+
+      /* --- Legacy HTML Test Viewer (100vw x 100dvh iframe + tiny floating pill) --- */
       function captureIframeDomSnapshot(iframe) {
         const empty = { scrollX: 0, scrollY: 0, fields: [] };
         try {
@@ -3173,13 +5320,7 @@
             const tag = el.tagName.toLowerCase();
             const type = tag === 'input' ? (el.type || 'text').toLowerCase() : tag;
             if (type === 'button' || type === 'submit' || type === 'reset' || type === 'file' || type === 'hidden') return;
-            const item = {
-              index,
-              tag,
-              type,
-              id: el.id || '',
-              name: el.name || ''
-            };
+            const item = { index, tag, type, id: el.id || '', name: el.name || '' };
             if (type === 'radio' || type === 'checkbox') {
               item.value = el.value;
               item.checked = Boolean(el.checked);
@@ -3206,7 +5347,6 @@
           const win = iframe && iframe.contentWindow;
           const doc = iframe && iframe.contentDocument;
           if (!win || !doc) return;
-
           const snap = session.domSnapshot;
           if (snap && Array.isArray(snap.fields)) {
             const allNodes = Array.from(doc.querySelectorAll('input, textarea, select'));
@@ -3223,16 +5363,13 @@
                 target = allNodes[f.index];
               }
               if (!target) continue;
-
               if (f.type === 'radio' || f.type === 'checkbox') {
                 if (target.checked !== Boolean(f.checked)) {
                   target.checked = Boolean(f.checked);
                   target.dispatchEvent(new Event('change', { bubbles: true }));
                 }
               } else if (f.tag === 'select' && Array.isArray(f.selectedValues)) {
-                Array.from(target.options).forEach((o) => {
-                  o.selected = f.selectedValues.includes(o.value);
-                });
+                Array.from(target.options).forEach((o) => { o.selected = f.selectedValues.includes(o.value); });
                 target.dispatchEvent(new Event('change', { bubbles: true }));
               } else if (f.value !== undefined) {
                 target.value = f.value;
@@ -3240,68 +5377,149 @@
                 target.dispatchEvent(new Event('change', { bubbles: true }));
               }
             }
-            if (snap.scrollX || snap.scrollY) {
-              win.scrollTo(snap.scrollX || 0, snap.scrollY || 0);
-            }
+            if (snap.scrollX || snap.scrollY) win.scrollTo(snap.scrollX || 0, snap.scrollY || 0);
           }
-
           if (session.customState !== undefined && session.customState !== null) {
             win.postMessage({ type: 'STUDYHUB_RESTORE', payload: session.customState }, window.location.origin);
           }
         } catch (e) {}
       }
 
-      function persistActiveRunnerSession(forcePausedFlag) {
-        const r = state.runner;
-        if (!r.activeTest) return;
-        const paused = typeof forcePausedFlag === 'boolean' ? forcePausedFlag : r.paused;
-        const domSnapshot = captureIframeDomSnapshot(els.runnerIframe);
+      function persistLegacySession(forcePausedFlag) {
+        const leg = state.legacy;
+        if (!leg.activeTest) return;
+        const domSnapshot = captureIframeDomSnapshot(els.legacyRunnerIframe);
         saveSessionToStorage({
-          testId: r.activeTest.id,
-          attemptNumber: r.attemptNumber,
-          elapsedSeconds: r.elapsedSeconds,
-          paused,
+          testId: leg.activeTest.id,
+          engine: 'legacy',
+          attemptNumber: leg.attemptNumber,
+          elapsedSeconds: leg.elapsedSeconds,
+          paused: typeof forcePausedFlag === 'boolean' ? forcePausedFlag : true,
           updatedAt: new Date().toISOString(),
           domSnapshot,
-          customState: r.customState
+          customState: leg.customState
         });
       }
 
-      function updateRunnerTimerUI() {
-        const r = state.runner;
-        els.runnerTimer.textContent = formatClock(r.elapsedSeconds);
-        els.runnerTimer.classList.toggle('is-paused', r.paused);
-        els.runnerPauseBtn.textContent = r.paused ? 'Resume' : 'Pause';
-        els.runnerPausedScrim.hidden = !r.paused;
+      function stopLegacyLoops() {
+        if (state.legacy.timerId) { clearInterval(state.legacy.timerId); state.legacy.timerId = null; }
+        if (state.legacy.autoSaveId) { clearInterval(state.legacy.autoSaveId); state.legacy.autoSaveId = null; }
       }
 
-      function stopRunnerLoops() {
-        if (state.runner.timerId) {
-          clearInterval(state.runner.timerId);
-          state.runner.timerId = null;
-        }
-        if (state.runner.autoSaveId) {
-          clearInterval(state.runner.autoSaveId);
-          state.runner.autoSaveId = null;
-        }
+      function closeLegacyRunner() {
+        stopLegacyLoops();
+        state.legacy.activeTest = null;
+        state.legacy.pendingRestoreSession = null;
+        els.legacyRunnerOverlay.hidden = true;
+        els.legacyRunnerIframe.src = 'about:blank';
+        document.body.classList.remove('runner-open');
+        renderAll();
       }
 
-      function startRunnerLoops() {
-        stopRunnerLoops();
-        state.runner.timerId = setInterval(() => {
-          if (!state.runner.paused && state.runner.activeTest) {
-            state.runner.elapsedSeconds += 1;
-            els.runnerTimer.textContent = formatClock(state.runner.elapsedSeconds);
-          }
+      function saveAndExitLegacyRunner() {
+        if (!state.legacy.activeTest) return;
+        persistLegacySession(true);
+        closeLegacyRunner();
+        showToast('Saved progress — resume anytime from the dashboard');
+      }
+
+      function launchLegacyRunner(testItem, mode) {
+        const publicRel = toPublicPath(testItem.path);
+        const existingAttempts = state.attempts[testItem.id] || [];
+        let session = null;
+        if (mode === 'reattempt') {
+          removeSessionFromStorage(testItem.id);
+        } else if (state.sessions[testItem.id]) {
+          session = state.sessions[testItem.id];
+        }
+        const attemptNumber = session
+          ? session.attemptNumber
+          : (existingAttempts.reduce((acc, a) => Math.max(acc, Number(a.attemptNumber) || 0), 0) + 1);
+
+        state.legacy.activeTest = testItem;
+        state.legacy.attemptNumber = attemptNumber;
+        state.legacy.elapsedSeconds = session ? session.elapsedSeconds : 0;
+        state.legacy.customState = session ? session.customState : null;
+        state.legacy.pendingRestoreSession = session;
+
+        els.legacyRunnerOverlay.hidden = false;
+        document.body.classList.add('runner-open');
+        els.legacyRunnerIframe.src = './' + publicRel + '?run=' + Date.now();
+
+        stopLegacyLoops();
+        state.legacy.timerId = setInterval(() => {
+          if (state.legacy.activeTest) state.legacy.elapsedSeconds += 1;
         }, 1000);
-        state.runner.autoSaveId = setInterval(() => {
-          if (state.runner.activeTest) {
-            persistActiveRunnerSession();
-          }
+        state.legacy.autoSaveId = setInterval(() => {
+          if (state.legacy.activeTest) persistLegacySession(false);
         }, 3000);
       }
 
-      function launchTestRunner(testItem, mode) {
+      /* --- Native NTA CBT Engine (.json studyhub-cbt-v1) --- */
+      function setActiveCbtHash(testId) {
+        try {
+          const target = testId ? ('#cbt=' + encodeURIComponent(testId)) : (window.location.pathname + window.location.search);
+          if (window.location.hash !== (testId ? '#cbt=' + encodeURIComponent(testId) : '')) {
+            history.replaceState(null, '', target);
+          }
+        } catch (e) {}
+      }
+
+      function stopCbtLoops() {
+        if (state.cbt.exam.timerId) { clearInterval(state.cbt.exam.timerId); state.cbt.exam.timerId = null; }
+        if (state.cbt.exam.autoSaveId) { clearInterval(state.cbt.exam.autoSaveId); state.cbt.exam.autoSaveId = null; }
+      }
+
+      function setCbtView(view) {
+        state.cbt.view = view;
+        els.cbtLoadingView.hidden = view !== 'loading';
+        els.cbtSetupView.hidden = view !== 'setup';
+        els.cbtExamView.hidden = view !== 'exam';
+        els.cbtReportView.hidden = view !== 'report';
+
+        if (view === 'closed') {
+          els.cbtOverlay.hidden = true;
+          document.body.classList.remove('runner-open');
+        } else {
+          els.cbtOverlay.hidden = false;
+          document.body.classList.add('runner-open');
+        }
+      }
+
+      function closeCbtOverlay() {
+        stopCbtLoops();
+        state.cbt.activeTest = null;
+        state.cbt.testData = null;
+        state.cbt.exam.submitModalOpen = false;
+        els.cbtSubmitModalBackdrop.hidden = true;
+        els.cbtSubmitModalBackdrop.classList.remove('is-open');
+        els.cbtPauseScrim.hidden = true;
+        els.cbtPaletteSidebar.classList.remove('is-open');
+        els.cbtToastRegion.textContent = '';
+        setCbtView('closed');
+        if (window.location.hash.startsWith('#cbt=')) setActiveCbtHash(null);
+        renderAll();
+      }
+
+      async function fetchCbtTestData(testItem) {
+        const publicRel = toPublicPath(testItem.path);
+        if (!isSafeRelativePath(publicRel)) throw new Error('Invalid CBT JSON path.');
+        if (state.cbtCache[testItem.id]) return state.cbtCache[testItem.id];
+        const res = await fetch(`./${publicRel}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`Could not load CBT test file (HTTP ${res.status}).`);
+        const json = await res.json();
+        const parsed = parseCbtTestJson(json);
+        state.cbtCache[testItem.id] = parsed;
+        return parsed;
+      }
+
+      function formatMarkingLabel(marking) {
+        const m = marking || { correct: 4, incorrect: -1 };
+        const incStr = m.incorrect < 0 ? ('−' + Math.abs(m.incorrect)) : String(m.incorrect);
+        return `+${m.correct} / ${incStr}`;
+      }
+
+      async function launchTestRunner(testItem, mode) {
         if (!testItem) return;
         const publicRel = toPublicPath(testItem.path);
         if (!isSafeRelativePath(publicRel)) {
@@ -3309,94 +5527,973 @@
           return;
         }
 
-        const existingAttempts = state.attempts[testItem.id] || [];
-        let session = null;
-
-        if (mode === 'reattempt') {
-          removeSessionFromStorage(testItem.id);
-        } else if (mode === 'resume' && state.sessions[testItem.id]) {
-          session = state.sessions[testItem.id];
-        } else if (state.sessions[testItem.id]) {
-          session = state.sessions[testItem.id];
+        if (!isNativeCbtItem(testItem)) {
+          launchLegacyRunner(testItem, mode);
+          return;
         }
 
-        const attemptNumber = session
-          ? session.attemptNumber
+        state.cbt.activeTest = testItem;
+        const existingAttempts = state.attempts[testItem.id] || [];
+        const savedSession = mode === 'reattempt' ? null : (state.sessions[testItem.id] || null);
+        if (mode === 'reattempt') removeSessionFromStorage(testItem.id);
+
+        state.cbt.attemptNumber = savedSession
+          ? savedSession.attemptNumber
           : (existingAttempts.reduce((acc, a) => Math.max(acc, Number(a.attemptNumber) || 0), 0) + 1);
 
-        state.runner.activeTest = testItem;
-        state.runner.attemptNumber = attemptNumber;
-        state.runner.elapsedSeconds = session ? session.elapsedSeconds : 0;
-        state.runner.paused = false;
-        state.runner.customState = session ? session.customState : null;
-        state.runner.pendingRestoreSession = session;
+        els.cbtLoadingTitle.textContent = `Loading ${testItem.title || 'NTA CBT Test'}...`;
+        els.cbtLoadingSub.textContent = 'Fetching structured question bank and preparing math renderer.';
+        setCbtView('loading');
 
-        els.runnerTitle.textContent = testItem.title || 'Interactive Test';
-        els.runnerAttemptBadge.textContent = `Attempt #${attemptNumber}`;
-        updateRunnerTimerUI();
-
-        els.testRunnerOverlay.hidden = false;
-        document.body.classList.add('runner-open');
-
-        // Load same-origin test file into iframe
-        els.runnerIframe.src = './' + publicRel + '?run=' + Date.now();
-        startRunnerLoops();
-      }
-
-      function closeTestRunner() {
-        stopRunnerLoops();
-        state.runner.activeTest = null;
-        state.runner.pendingRestoreSession = null;
-        els.testRunnerOverlay.hidden = true;
-        els.runnerPausedScrim.hidden = true;
-        els.runnerIframe.src = 'about:blank';
-        document.body.classList.remove('runner-open');
-        renderAll();
-      }
-
-      function saveAndExitRunner() {
-        if (!state.runner.activeTest) return;
-        state.runner.paused = true;
-        persistActiveRunnerSession(true);
-        closeTestRunner();
-        showToast('Progress saved — resume anytime from the dashboard');
-      }
-
-      function openFinishResultModal() {
-        const r = state.runner;
-        if (!r.activeTest) return;
-        r.wasPausedBeforeFinish = Boolean(r.paused);
-        r.paused = true;
-        updateRunnerTimerUI();
-        persistActiveRunnerSession(true);
-
-        els.finishModalSubtitle.textContent = `${r.activeTest.title} · Attempt #${r.attemptNumber}`;
-        setAlertBox(els.finishModalStatus, null, '');
-        els.finishAutoDetectBanner.hidden = true;
-
-        let detected = null;
         try {
-          const doc = els.runnerIframe && els.runnerIframe.contentDocument;
-          if (doc && doc.body) {
-            detected = extractScoreFromText(doc.body.innerText || doc.body.textContent || '');
+          const testData = await fetchCbtTestData(testItem);
+          if (!state.cbt.activeTest || state.cbt.activeTest.id !== testItem.id) return;
+          state.cbt.testData = testData;
+
+          if (mode === 'resume' && savedSession && savedSession.cbtState) {
+            resumeCbtExamFromSession(testItem, testData, savedSession);
+          } else {
+            openCbtSetupView(testItem, testData, savedSession);
           }
-        } catch (e) {}
+        } catch (err) {
+          els.cbtLoadingTitle.textContent = 'Unable to open test';
+          els.cbtLoadingSub.textContent = err && err.message ? err.message : 'Failed to load CBT test JSON.';
+        }
+      }
 
-        els.resScoreInput.value = detected && detected.score !== undefined ? String(detected.score) : '';
-        els.resMaxScoreInput.value = detected && detected.maxScore !== undefined ? String(detected.maxScore) : '';
-        els.resCorrectInput.value = detected && detected.correct !== undefined ? String(detected.correct) : '';
-        els.resWrongInput.value = detected && detected.wrong !== undefined ? String(detected.wrong) : '';
-        els.resUnattemptedInput.value = detected && detected.unattempted !== undefined ? String(detected.unattempted) : '';
-        els.resTimeInput.value = String(r.elapsedSeconds);
-        els.resNotesInput.value = '';
-        recalcFinishAccuracyField(detected && detected.accuracy !== undefined ? detected.accuracy : null);
+      function openCbtSetupView(testItem, testData, savedSession) {
+        const allSectionIds = testData.sections.map((s) => s.id);
+        state.cbt.setup = {
+          selectedSectionIds: allSectionIds.slice(),
+          perQuestionLimitSec: testData.config.perQuestionLimitSec || 120,
+          durationMinutes: testData.config.defaultDurationMinutes || 180,
+          soundEnabled: true
+        };
 
-        if (detected) {
-          setAlertBox(els.finishAutoDetectBanner, 'success', 'Detected score details from the test page. Review or adjust below before saving.');
+        els.cbtSetupAttemptTag.textContent = `Attempt #${state.cbt.attemptNumber}`;
+        els.cbtSetupKicker.textContent = `${normalizeSubject(testItem.subject || testData.subject)} · Native NTA CBT Engine`;
+        els.cbtSetupTitle.textContent = testData.title || testItem.title || 'NTA CBT Exam';
+        els.cbtSetupSub.textContent = testData.subtitle || `${testData.questions.length} Questions · ${testData.sections.length} ${testData.sections.length === 1 ? 'Section' : 'Sections'}`;
+        els.cbtSetupMarking.textContent = formatMarkingLabel(testData.config.marking);
+        els.cbtDurationInput.value = String(state.cbt.setup.durationMinutes);
+        els.cbtCustomLimitInput.value = '';
+        els.cbtSetupSoundBtn.textContent = 'Sound: ON';
+        els.cbtSetupSoundBtn.classList.add('btn-primary');
+
+        if (savedSession && savedSession.cbtState) {
+          const st = savedSession.cbtState;
+          const qCount = st.questionIds && st.questionIds.length ? st.questionIds.length : testData.questions.length;
+          const answeredCount = Object.values(st.answers || {}).filter((v) => String(v || '').trim() !== '').length;
+          els.cbtSetupResumeBanner.hidden = false;
+          els.cbtSetupResumeMeta.textContent = `Question ${Math.min(qCount, st.currentQuestionIndex + 1)} of ${qCount} · ${answeredCount} answered · ${formatClock(st.remainingTimeSec)} left`;
+        } else {
+          els.cbtSetupResumeBanner.hidden = true;
         }
 
-        openModal('finishModalBackdrop');
-        setTimeout(() => els.resScoreInput.focus(), 50);
+        renderCbtSetupSections();
+        renderCbtSetupLimitButtons();
+        setCbtView('setup');
+      }
+
+      function renderCbtSetupSections() {
+        const testData = state.cbt.testData;
+        if (!testData) return;
+        const selected = new Set(state.cbt.setup.selectedSectionIds);
+        const allSelected = testData.sections.length > 0 && testData.sections.every((s) => selected.has(s.id));
+
+        els.cbtSetupSections.textContent = '';
+
+        const makeCard = (title, meta, isSelected, onClick) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cbt-choice-card' + (isSelected ? ' is-selected' : '');
+          const t = document.createElement('span');
+          t.className = 'cbt-choice-title';
+          t.textContent = title;
+          const m = document.createElement('span');
+          m.className = 'cbt-choice-meta';
+          m.textContent = meta;
+          btn.appendChild(t);
+          btn.appendChild(m);
+          btn.addEventListener('click', onClick);
+          return btn;
+        };
+
+        els.cbtSetupSections.appendChild(makeCard(
+          'Full Test',
+          `All ${testData.questions.length} Questions`,
+          allSelected,
+          () => {
+            state.cbt.setup.selectedSectionIds = testData.sections.map((s) => s.id);
+            els.cbtDurationInput.value = String(testData.config.defaultDurationMinutes || 180);
+            state.cbt.setup.durationMinutes = testData.config.defaultDurationMinutes || 180;
+            renderCbtSetupSections();
+          }
+        ));
+
+        testData.sections.forEach((sec) => {
+          const count = testData.questions.filter((q) => q.sectionId === sec.id).length;
+          const isSingleSectionOnly = !allSelected && selected.has(sec.id);
+          els.cbtSetupSections.appendChild(makeCard(
+            sec.name,
+            `${count} ${count === 1 ? 'Question' : 'Questions'}`,
+            isSingleSectionOnly,
+            () => {
+              if (allSelected) {
+                state.cbt.setup.selectedSectionIds = [sec.id];
+              } else if (selected.has(sec.id)) {
+                if (selected.size > 1) {
+                  state.cbt.setup.selectedSectionIds = state.cbt.setup.selectedSectionIds.filter((id) => id !== sec.id);
+                }
+              } else {
+                state.cbt.setup.selectedSectionIds = [...state.cbt.setup.selectedSectionIds, sec.id];
+              }
+              const activeQCount = testData.questions.filter((q) => state.cbt.setup.selectedSectionIds.includes(q.sectionId)).length;
+              const proportional = Math.max(5, Math.round((activeQCount / Math.max(1, testData.questions.length)) * (testData.config.defaultDurationMinutes || 180)));
+              state.cbt.setup.durationMinutes = proportional;
+              els.cbtDurationInput.value = String(proportional);
+              renderCbtSetupSections();
+            }
+          ));
+        });
+      }
+
+      function renderCbtSetupLimitButtons() {
+        const cur = state.cbt.setup.perQuestionLimitSec;
+        els.cbtSetupLimits.querySelectorAll('button[data-limit]').forEach((btn) => {
+          const val = Number(btn.dataset.limit);
+          btn.classList.toggle('is-selected', val === cur && !els.cbtCustomLimitInput.value.trim());
+        });
+      }
+
+      function buildExamQuestions(testData, sectionIds, questionIds) {
+        if (Array.isArray(questionIds) && questionIds.length > 0) {
+          const idSet = new Set(questionIds.map(String));
+          const byId = testData.questions.filter((q) => idSet.has(String(q.id)));
+          if (byId.length > 0) return byId;
+        }
+        if (Array.isArray(sectionIds) && sectionIds.length > 0) {
+          const secSet = new Set(sectionIds.map(String));
+          const bySec = testData.questions.filter((q) => secSet.has(String(q.sectionId)));
+          if (bySec.length > 0) return bySec;
+        }
+        return testData.questions.slice();
+      }
+
+      function persistCbtSession(forcePausedFlag) {
+        const test = state.cbt.activeTest;
+        const ex = state.cbt.exam;
+        if (!test || state.cbt.view !== 'exam' || ex.questions.length === 0) return;
+        const paused = typeof forcePausedFlag === 'boolean' ? forcePausedFlag : Boolean(ex.paused);
+        saveSessionToStorage({
+          testId: test.id,
+          engine: 'cbt-v1',
+          attemptNumber: state.cbt.attemptNumber,
+          elapsedSeconds: ex.elapsedSeconds,
+          paused,
+          updatedAt: new Date().toISOString(),
+          cbtState: {
+            currentQuestionIndex: ex.currentQuestionIndex,
+            answers: ex.answers,
+            markedForReview: ex.markedForReview,
+            visited: ex.visited,
+            perQuestionTimeSec: ex.perQuestionTimeSec,
+            warn75Shown: ex.warn75Shown,
+            overtimeWarned: ex.overtimeWarned,
+            remainingTimeSec: ex.remainingTimeSec,
+            totalDurationSec: ex.totalDurationSec,
+            perQuestionLimitSec: ex.perQuestionLimitSec,
+            activeSectionIds: ex.activeSectionIds,
+            questionIds: ex.questionIds,
+            redoMode: ex.redoMode,
+            soundEnabled: ex.soundEnabled
+          }
+        });
+      }
+
+      function startCbtExam(opts) {
+        const testItem = state.cbt.activeTest;
+        const testData = state.cbt.testData;
+        if (!testItem || !testData) return;
+
+        const sectionIds = opts && opts.sectionIds ? opts.sectionIds : state.cbt.setup.selectedSectionIds;
+        const questionIds = opts && opts.questionIds ? opts.questionIds : [];
+        const questions = buildExamQuestions(testData, sectionIds, questionIds);
+        if (questions.length === 0) {
+          showToast('Select at least one section with questions.', 'error');
+          return;
+        }
+
+        const customSec = Number(els.cbtCustomLimitInput.value);
+        const perQ = opts && opts.perQuestionLimitSec
+          ? opts.perQuestionLimitSec
+          : (Number.isFinite(customSec) && customSec >= 15 ? Math.round(customSec) : state.cbt.setup.perQuestionLimitSec);
+        const durMin = Math.max(1, Number(els.cbtDurationInput.value) || state.cbt.setup.durationMinutes || 180);
+        const totalDurationSec = opts && opts.totalDurationSec ? opts.totalDurationSec : (durMin * 60);
+
+        const activeSectionIds = Array.from(new Set(questions.map((q) => q.sectionId)));
+        const firstQ = questions[0];
+
+        stopCbtLoops();
+        state.cbt.exam = {
+          questions,
+          currentQuestionIndex: 0,
+          answers: {},
+          markedForReview: {},
+          visited: { [firstQ.id]: true },
+          perQuestionTimeSec: {},
+          warn75Shown: {},
+          overtimeWarned: {},
+          remainingTimeSec: totalDurationSec,
+          totalDurationSec,
+          elapsedSeconds: 0,
+          perQuestionLimitSec: perQ,
+          activeSectionIds,
+          questionIds: questions.map((q) => String(q.id)),
+          redoMode: Boolean(opts && opts.redoMode),
+          soundEnabled: state.cbt.setup.soundEnabled,
+          paused: false,
+          submitModalOpen: false,
+          timerId: null,
+          autoSaveId: null
+        };
+
+        removeSessionFromStorage(testItem.id);
+        setActiveCbtHash(testItem.id);
+        setCbtView('exam');
+        renderCbtExamScreen();
+        persistCbtSession(false);
+        startCbtLoops();
+      }
+
+      function resumeCbtExamFromSession(testItem, testData, savedSession) {
+        const st = savedSession.cbtState;
+        const questions = buildExamQuestions(testData, st.activeSectionIds, st.questionIds);
+        if (questions.length === 0) {
+          openCbtSetupView(testItem, testData, null);
+          return;
+        }
+        const safeIdx = Math.max(0, Math.min(questions.length - 1, Number(st.currentQuestionIndex) || 0));
+        const curQ = questions[safeIdx];
+        const visited = { ...(st.visited || {}), [curQ.id]: true };
+
+        stopCbtLoops();
+        state.cbt.exam = {
+          questions,
+          currentQuestionIndex: safeIdx,
+          answers: { ...(st.answers || {}) },
+          markedForReview: { ...(st.markedForReview || {}) },
+          visited,
+          perQuestionTimeSec: { ...(st.perQuestionTimeSec || {}) },
+          warn75Shown: { ...(st.warn75Shown || {}) },
+          overtimeWarned: { ...(st.overtimeWarned || {}) },
+          remainingTimeSec: Math.max(1, Number(st.remainingTimeSec) || Number(st.totalDurationSec) || 3600),
+          totalDurationSec: Math.max(1, Number(st.totalDurationSec) || 10800),
+          elapsedSeconds: Math.max(0, Number(savedSession.elapsedSeconds) || 0),
+          perQuestionLimitSec: Math.max(5, Number(st.perQuestionLimitSec) || 120),
+          activeSectionIds: Array.from(new Set(questions.map((q) => q.sectionId))),
+          questionIds: questions.map((q) => String(q.id)),
+          redoMode: Boolean(st.redoMode),
+          soundEnabled: st.soundEnabled !== false,
+          paused: false,
+          submitModalOpen: false,
+          timerId: null,
+          autoSaveId: null
+        };
+
+        setActiveCbtHash(testItem.id);
+        setCbtView('exam');
+        renderCbtExamScreen();
+        persistCbtSession(false);
+        startCbtLoops();
+      }
+
+      function startCbtLoops() {
+        stopCbtLoops();
+        state.cbt.exam.timerId = setInterval(() => {
+          const ex = state.cbt.exam;
+          if (state.cbt.view !== 'exam' || ex.paused || ex.submitModalOpen) return;
+
+          ex.elapsedSeconds += 1;
+          ex.remainingTimeSec = Math.max(0, ex.remainingTimeSec - 1);
+
+          const q = ex.questions[ex.currentQuestionIndex];
+          if (q) {
+            const nextQTime = (Number(ex.perQuestionTimeSec[q.id]) || 0) + 1;
+            ex.perQuestionTimeSec[q.id] = nextQTime;
+
+            const limit = ex.perQuestionLimitSec;
+            const warnThreshold = Math.max(1, Math.floor(limit * 0.75));
+            if (nextQTime >= warnThreshold && nextQTime <= limit && !ex.warn75Shown[q.id]) {
+              ex.warn75Shown[q.id] = true;
+              showCbtToast(
+                '75% Question Time',
+                `Q${q.num}: ${formatClock(nextQTime)} / ${formatClock(limit)} elapsed. Wrap up or mark for review.`,
+                'warn'
+              );
+              if (ex.soundEnabled) playPaceChime('warn');
+            }
+            if (nextQTime > limit && !ex.overtimeWarned[q.id]) {
+              ex.overtimeWarned[q.id] = true;
+              showCbtToast(
+                'Question Overtime',
+                `Q${q.num} exceeded ${formatClock(limit)}. Question flagged as overtime.`,
+                'danger'
+              );
+              if (ex.soundEnabled) playPaceChime('danger');
+              renderCbtPalette();
+            }
+          }
+
+          updateCbtTimerUI();
+
+          if (ex.remainingTimeSec === 0) {
+            showCbtToast('Time Expired', 'Total exam duration reached. Submitting automatically.', 'danger');
+            finalizeAndSubmitCbtExam();
+          }
+        }, 1000);
+
+        state.cbt.exam.autoSaveId = setInterval(() => {
+          if (state.cbt.view === 'exam' && state.cbt.activeTest) {
+            persistCbtSession();
+          }
+        }, 2000);
+      }
+
+      function updateCbtTimerUI() {
+        const ex = state.cbt.exam;
+        const q = ex.questions[ex.currentQuestionIndex];
+        const qTime = q ? (Number(ex.perQuestionTimeSec[q.id]) || 0) : 0;
+        const limit = ex.perQuestionLimitSec;
+        const warnAt = Math.max(1, Math.floor(limit * 0.75));
+        const isOver = qTime > limit;
+        const isWarn = !isOver && qTime >= warnAt;
+
+        els.cbtQTimeText.textContent = formatClock(qTime);
+        els.cbtQLimitText.textContent = formatClock(limit);
+        els.cbtQTimerBox.classList.toggle('is-overtime', isOver);
+        els.cbtQTimerBox.classList.toggle('is-warn', isWarn);
+        els.cbtQOvertimeFlag.hidden = !isOver;
+        els.cbtTotalLeftText.textContent = formatClock(ex.remainingTimeSec);
+        els.cbtPauseBtn.textContent = ex.paused ? 'Resume' : 'Pause';
+        els.cbtPauseScrim.hidden = !ex.paused;
+
+        const overtimeTotal = ex.questions.filter((item) => (Number(ex.perQuestionTimeSec[item.id]) || 0) > limit).length;
+        els.cbtOvertimeCounter.textContent = `Overtime: ${overtimeTotal}`;
+      }
+
+      function getQuestionPaletteClass(ex, q) {
+        const hasAns = ex.answers[q.id] !== undefined && String(ex.answers[q.id]).trim() !== '';
+        const isMarked = Boolean(ex.markedForReview[q.id]);
+        const isVisited = Boolean(ex.visited[q.id]);
+        if (hasAns && isMarked) return 'st-ans-marked';
+        if (isMarked) return 'st-marked';
+        if (hasAns) return 'st-answered';
+        if (isVisited) return 'st-not-answered';
+        return 'st-not-visited';
+      }
+
+      function renderCbtSectionTabs() {
+        const ex = state.cbt.exam;
+        const testData = state.cbt.testData;
+        const curQ = ex.questions[ex.currentQuestionIndex];
+        const visibleSections = testData.sections.filter((s) => ex.questions.some((q) => q.sectionId === s.id));
+
+        els.cbtSectionTabs.textContent = '';
+        visibleSections.forEach((sec) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cbt-sec-tab';
+          btn.setAttribute('role', 'tab');
+          const active = Boolean(curQ && curQ.sectionId === sec.id);
+          btn.setAttribute('aria-selected', String(active));
+          btn.textContent = sec.name;
+          btn.addEventListener('click', () => {
+            const targetIdx = ex.questions.findIndex((q) => q.sectionId === sec.id);
+            if (targetIdx >= 0) navigateToCbtQuestion(targetIdx);
+          });
+          els.cbtSectionTabs.appendChild(btn);
+        });
+      }
+
+      function renderCbtPalette() {
+        const ex = state.cbt.exam;
+        const limit = ex.perQuestionLimitSec;
+        let cntAns = 0;
+        let cntNotAns = 0;
+        let cntNotVis = 0;
+        let cntMarked = 0;
+
+        els.cbtPaletteGrid.textContent = '';
+        ex.questions.forEach((q, idx) => {
+          const cls = getQuestionPaletteClass(ex, q);
+          if (cls === 'st-answered') cntAns++;
+          else if (cls === 'st-not-answered') cntNotAns++;
+          else if (cls === 'st-not-visited') cntNotVis++;
+          else {
+            cntMarked++;
+            if (cls === 'st-ans-marked') cntAns++;
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `cbt-pal-btn ${cls}` + (idx === ex.currentQuestionIndex ? ' is-current' : '');
+          btn.textContent = String(q.num);
+          btn.setAttribute('aria-label', `Question ${q.num}`);
+          if ((Number(ex.perQuestionTimeSec[q.id]) || 0) > limit) {
+            const dot = document.createElement('span');
+            dot.className = 'cbt-overtime-dot';
+            dot.textContent = '!';
+            dot.title = 'Overtime on this question';
+            btn.appendChild(dot);
+          }
+          btn.addEventListener('click', () => {
+            navigateToCbtQuestion(idx);
+            els.cbtPaletteSidebar.classList.remove('is-open');
+          });
+          els.cbtPaletteGrid.appendChild(btn);
+        });
+
+        els.cbtCntAnswered.textContent = String(cntAns);
+        els.cbtCntNotAnswered.textContent = String(cntNotAns);
+        els.cbtCntNotVisited.textContent = String(cntNotVis);
+        els.cbtCntMarked.textContent = String(cntMarked);
+      }
+
+      function renderCbtCurrentQuestion() {
+        const ex = state.cbt.exam;
+        const q = ex.questions[ex.currentQuestionIndex];
+        if (!q) return;
+
+        ex.visited[q.id] = true;
+        els.cbtQNumberLabel.textContent = `Question ${ex.currentQuestionIndex + 1} of ${ex.questions.length}` + (q.num !== ex.currentQuestionIndex + 1 ? ` (Q${q.num})` : '');
+        els.cbtQSectionLabel.textContent = `· ${q.section}`;
+        els.cbtQTypeLabel.textContent = q.type === 'numerical' ? '· Numerical' : '· Single Choice MCQ';
+        els.cbtQPyqTag.textContent = q.pyqTag || '';
+        els.cbtQPyqTag.hidden = !q.pyqTag;
+        els.cbtMarkingBadge.textContent = formatMarkingLabel(q.marking || state.cbt.testData.config.marking);
+
+        els.cbtQuestionHtml.innerHTML = sanitizeQuestionHtml(q.questionHtml);
+        renderKaTeX(els.cbtQuestionHtml);
+
+        const curAns = ex.answers[q.id] !== undefined ? String(ex.answers[q.id]) : '';
+
+        if (q.type === 'numerical') {
+          els.cbtMcqOptions.hidden = true;
+          els.cbtMcqOptions.textContent = '';
+          els.cbtNumContainer.hidden = false;
+          els.cbtNumInput.value = curAns;
+        } else {
+          els.cbtNumContainer.hidden = true;
+          els.cbtMcqOptions.hidden = false;
+          els.cbtMcqOptions.textContent = '';
+          q.options.forEach((opt, optIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const isSel = curAns && (curAns.toLowerCase() === opt.id.toLowerCase() || curAns.toLowerCase() === opt.label.toLowerCase());
+            btn.className = 'cbt-mcq-opt' + (isSel ? ' is-selected' : '');
+            btn.dataset.optId = opt.id;
+            btn.dataset.optIdx = String(optIdx);
+
+            const keyBadge = document.createElement('span');
+            keyBadge.className = 'cbt-opt-key';
+            keyBadge.textContent = opt.label || String.fromCharCode(65 + optIdx);
+
+            const body = document.createElement('div');
+            body.className = 'cbt-opt-body';
+            body.innerHTML = sanitizeQuestionHtml(opt.html);
+
+            btn.appendChild(keyBadge);
+            btn.appendChild(body);
+            btn.addEventListener('click', () => selectMcqOption(opt.id));
+            els.cbtMcqOptions.appendChild(btn);
+            renderKaTeX(body);
+          });
+        }
+
+        els.cbtPrevBtn.disabled = ex.currentQuestionIndex === 0;
+        els.cbtNextBtn.disabled = ex.currentQuestionIndex >= ex.questions.length - 1;
+        els.cbtQScrollArea.scrollTop = 0;
+
+        renderCbtSectionTabs();
+        renderCbtPalette();
+        updateCbtTimerUI();
+      }
+
+      function renderCbtExamScreen() {
+        const testData = state.cbt.testData;
+        const ex = state.cbt.exam;
+        els.cbtExamTitle.textContent = (ex.redoMode ? '[Redo Drill] ' : '') + (testData.title || state.cbt.activeTest.title || 'NTA CBT Exam');
+        renderCbtCurrentQuestion();
+      }
+
+      function navigateToCbtQuestion(idx) {
+        const ex = state.cbt.exam;
+        if (idx < 0 || idx >= ex.questions.length) return;
+        ex.currentQuestionIndex = idx;
+        renderCbtCurrentQuestion();
+        persistCbtSession();
+      }
+
+      function selectMcqOption(optId) {
+        const ex = state.cbt.exam;
+        const q = ex.questions[ex.currentQuestionIndex];
+        if (!q || q.type !== 'mcq') return;
+        ex.answers[q.id] = String(optId);
+        els.cbtMcqOptions.querySelectorAll('.cbt-mcq-opt').forEach((btn) => {
+          btn.classList.toggle('is-selected', btn.dataset.optId === String(optId));
+        });
+        renderCbtPalette();
+        persistCbtSession();
+      }
+
+      function cbtSaveAndNext() {
+        const ex = state.cbt.exam;
+        const q = ex.questions[ex.currentQuestionIndex];
+        if (q) {
+          delete ex.markedForReview[q.id];
+        }
+        if (ex.currentQuestionIndex < ex.questions.length - 1) {
+          ex.currentQuestionIndex += 1;
+        }
+        renderCbtCurrentQuestion();
+        persistCbtSession();
+      }
+
+      function cbtSaveAndMark() {
+        const ex = state.cbt.exam;
+        const q = ex.questions[ex.currentQuestionIndex];
+        if (q) {
+          ex.markedForReview[q.id] = true;
+        }
+        if (ex.currentQuestionIndex < ex.questions.length - 1) {
+          ex.currentQuestionIndex += 1;
+        }
+        renderCbtCurrentQuestion();
+        persistCbtSession();
+      }
+
+      function cbtMarkAndNext() {
+        const ex = state.cbt.exam;
+        const q = ex.questions[ex.currentQuestionIndex];
+        if (q) {
+          ex.markedForReview[q.id] = true;
+        }
+        if (ex.currentQuestionIndex < ex.questions.length - 1) {
+          ex.currentQuestionIndex += 1;
+        }
+        renderCbtCurrentQuestion();
+        persistCbtSession();
+      }
+
+      function cbtClearResponse() {
+        const ex = state.cbt.exam;
+        const q = ex.questions[ex.currentQuestionIndex];
+        if (!q) return;
+        delete ex.answers[q.id];
+        delete ex.markedForReview[q.id];
+        renderCbtCurrentQuestion();
+        persistCbtSession();
+      }
+
+      function saveAndExitCbtExam() {
+        if (!state.cbt.activeTest || state.cbt.view !== 'exam') return;
+        state.cbt.exam.paused = true;
+        persistCbtSession(true);
+        closeCbtOverlay();
+        showToast('Exam progress saved — resume anytime from the dashboard');
+      }
+
+      function openCbtSubmitModal() {
+        const ex = state.cbt.exam;
+        if (state.cbt.view !== 'exam') return;
+        ex.submitModalOpen = true;
+        let answered = 0;
+        let unanswered = 0;
+        let marked = 0;
+        let overtime = 0;
+        ex.questions.forEach((q) => {
+          const hasAns = ex.answers[q.id] !== undefined && String(ex.answers[q.id]).trim() !== '';
+          if (hasAns) answered++;
+          else unanswered++;
+          if (ex.markedForReview[q.id]) marked++;
+          if ((Number(ex.perQuestionTimeSec[q.id]) || 0) > ex.perQuestionLimitSec) overtime++;
+        });
+
+        els.cbtSubmitStatsGrid.textContent = '';
+        [
+          ['Answered', answered, 'var(--success)'],
+          ['Unanswered', unanswered, 'var(--danger)'],
+          ['Marked for Review', marked, '#7c3aed'],
+          ['Overtime Flagged', overtime, 'var(--warning)']
+        ].forEach(([lbl, val, color]) => {
+          const card = document.createElement('div');
+          card.className = 'cbt-submit-stat';
+          const l = document.createElement('span');
+          l.className = 'cbt-submit-stat-label';
+          l.textContent = lbl;
+          const v = document.createElement('span');
+          v.className = 'cbt-submit-stat-val';
+          v.style.color = color;
+          v.textContent = String(val);
+          card.appendChild(l);
+          card.appendChild(v);
+          els.cbtSubmitStatsGrid.appendChild(card);
+        });
+
+        els.cbtSubmitModalBackdrop.hidden = false;
+        requestAnimationFrame(() => els.cbtSubmitModalBackdrop.classList.add('is-open'));
+      }
+
+      function closeCbtSubmitModal() {
+        state.cbt.exam.submitModalOpen = false;
+        els.cbtSubmitModalBackdrop.classList.remove('is-open');
+        setTimeout(() => {
+          if (!els.cbtSubmitModalBackdrop.classList.contains('is-open')) {
+            els.cbtSubmitModalBackdrop.hidden = true;
+          }
+        }, 160);
+      }
+
+      function finalizeAndSubmitCbtExam() {
+        const testItem = state.cbt.activeTest;
+        const testData = state.cbt.testData;
+        const ex = state.cbt.exam;
+        if (!testItem || !testData) return;
+
+        closeCbtSubmitModal();
+        stopCbtLoops();
+
+        const evalResult = evaluateCbtExam(testData, {
+          questionIds: ex.questionIds,
+          answers: ex.answers,
+          perQuestionTimeSec: ex.perQuestionTimeSec,
+          perQuestionLimitSec: ex.perQuestionLimitSec,
+          elapsedSeconds: ex.elapsedSeconds
+        });
+
+        const existingList = Array.isArray(state.attempts[testItem.id]) ? state.attempts[testItem.id] : [];
+        const attempt = buildAttemptRecord({
+          testId: testItem.id,
+          attemptNumber: state.cbt.attemptNumber || (existingList.length + 1),
+          engine: 'cbt-v1',
+          redoMode: ex.redoMode,
+          score: evalResult.score,
+          maxScore: evalResult.maxScore,
+          correct: evalResult.correct,
+          wrong: evalResult.wrong,
+          unattempted: evalResult.unattempted,
+          accuracy: evalResult.accuracy,
+          timeSpentSeconds: evalResult.totalTimeSpentSec,
+          perQuestionLimitSec: evalResult.perQuestionLimitSec,
+          overtimeCount: evalResult.overtimeCount,
+          sectionStats: evalResult.sectionStats,
+          speedQuadrants: evalResult.speedQuadrants,
+          questionBreakdown: evalResult.questionBreakdown
+        }, existingList);
+
+        state.attempts[testItem.id] = [...existingList, attempt];
+        saveAttemptsToStorage(state.attempts);
+        removeSessionFromStorage(testItem.id);
+        if (window.location.hash.startsWith('#cbt=')) setActiveCbtHash(null);
+
+        renderAll();
+        openCbtReportView(testItem, testData, attempt, evalResult);
+        showToast(`Submitted Attempt #${attempt.attemptNumber}: ${attempt.score}/${attempt.maxScore} (${attempt.accuracy}%)`);
+      }
+
+      function reconstructEvalForSavedAttempt(testData, attempt) {
+        const breakdown = Array.isArray(attempt.questionBreakdown) ? attempt.questionBreakdown : [];
+        const answers = {};
+        const perQuestionTimeSec = {};
+        const questionIds = [];
+        breakdown.forEach((b) => {
+          questionIds.push(String(b.id));
+          if (b.userAnswer !== undefined && b.userAnswer !== '') answers[b.id] = b.userAnswer;
+          if (b.timeSpentSec !== undefined) perQuestionTimeSec[b.id] = b.timeSpentSec;
+        });
+        return evaluateCbtExam(testData, {
+          questionIds: questionIds.length > 0 ? questionIds : undefined,
+          answers,
+          perQuestionTimeSec,
+          perQuestionLimitSec: attempt.perQuestionLimitSec || testData.config.perQuestionLimitSec,
+          elapsedSeconds: attempt.timeSpentSeconds
+        });
+      }
+
+      function openCbtReportView(testItem, testData, attempt, evalResultOverride) {
+        const evalResult = evalResultOverride || reconstructEvalForSavedAttempt(testData, attempt);
+        state.cbt.activeTest = testItem;
+        state.cbt.testData = testData;
+        state.cbt.report = {
+          attempt,
+          evalResult,
+          reviewFilter: 'all'
+        };
+
+        els.cbtReportAttemptMeta.textContent = (attempt.redoMode ? 'Redo Drill · ' : '') + `Attempt #${attempt.attemptNumber} · ${formatDate(attempt.timestamp, true)}`;
+        els.cbtReportScore.textContent = `${attempt.score} / ${attempt.maxScore}`;
+        els.cbtReportSubtitle.textContent = `${testData.title || testItem.title} · ${attempt.accuracy}% Accuracy · ${formatDuration(attempt.timeSpentSeconds)}`;
+
+        const weakIds = evalResult.questionBreakdown.filter((q) => q.status === 'wrong' || q.overtime).map((q) => q.id);
+        els.cbtRedoWeakBtn.hidden = weakIds.length === 0;
+        els.cbtRedoWeakBtn.textContent = `Redo Wrong & Overtime (${weakIds.length})`;
+
+        const attemptsForTest = state.attempts[testItem.id] || [];
+        els.cbtCompareBtn.hidden = attemptsForTest.length < 2;
+
+        // 6 KPIs
+        els.cbtReportKpis.textContent = '';
+        [
+          ['Score', `${attempt.score} / ${attempt.maxScore}`, ''],
+          ['Accuracy', `${attempt.accuracy}%`, 'color:var(--accent)'],
+          ['Correct', String(attempt.correct), 'color:var(--success)'],
+          ['Wrong', String(attempt.wrong), 'color:var(--danger)'],
+          ['Unattempted', String(attempt.unattempted), 'color:var(--ink-muted)'],
+          ['Avg Time / Q', `${evalResult.avgTimePerQuestionSec}s (${evalResult.overtimeCount} OT)`, '']
+        ].forEach(([lbl, val, styleStr]) => {
+          const card = document.createElement('div');
+          card.className = 'cbt-kpi-card';
+          const l = document.createElement('span');
+          l.className = 'cbt-kpi-label';
+          l.textContent = lbl;
+          const v = document.createElement('span');
+          v.className = 'cbt-kpi-val';
+          if (styleStr) v.setAttribute('style', styleStr);
+          v.textContent = val;
+          card.appendChild(l);
+          card.appendChild(v);
+          els.cbtReportKpis.appendChild(card);
+        });
+
+        // Section-wise table
+        els.cbtReportSectionTbody.textContent = '';
+        evalResult.sectionStats.forEach((sec) => {
+          const tr = document.createElement('tr');
+          const tdName = document.createElement('td');
+          tdName.style.fontWeight = '600';
+          tdName.textContent = sec.section;
+          const tdScore = document.createElement('td');
+          tdScore.className = 'num';
+          tdScore.textContent = `${sec.score} / ${sec.maxScore}`;
+          const tdAcc = document.createElement('td');
+          tdAcc.className = 'num';
+          tdAcc.textContent = `${sec.accuracy}%`;
+          const tdAvg = document.createElement('td');
+          tdAvg.className = 'num';
+          tdAvg.textContent = `${sec.avgTimeSec}s`;
+          const tdOt = document.createElement('td');
+          tdOt.className = 'num';
+          tdOt.textContent = String(sec.overtimeCount);
+          tr.append(tdName, tdScore, tdAcc, tdAvg, tdOt);
+          els.cbtReportSectionTbody.appendChild(tr);
+        });
+
+        // Speed vs Accuracy horizontal bar chart
+        const totalQs = Math.max(1, evalResult.evaluatedQuestions.length);
+        const sq = evalResult.speedQuadrants;
+        els.cbtReportQuadrantChart.textContent = '';
+        [
+          ['Fast & Correct', sq.fastCorrect, 'var(--success)'],
+          ['Slow & Correct (Overtime)', sq.slowCorrect, '#0d9488'],
+          ['Fast & Wrong (Silly/Guess)', sq.fastWrong, 'var(--warning)'],
+          ['Slow & Wrong (Time Trap)', sq.slowWrong, 'var(--danger)'],
+          ['Unattempted', sq.unattempted, 'var(--ink-muted)']
+        ].forEach(([label, count, color]) => {
+          const row = document.createElement('div');
+          row.className = 'cbt-quad-row';
+          const top = document.createElement('div');
+          top.className = 'cbt-quad-top';
+          const lSpan = document.createElement('span');
+          lSpan.textContent = label;
+          const vSpan = document.createElement('span');
+          vSpan.style.fontFamily = 'var(--font-mono)';
+          vSpan.style.fontWeight = '600';
+          vSpan.textContent = `${count} (${Math.round((count / totalQs) * 100)}%)`;
+          top.append(lSpan, vSpan);
+          const track = document.createElement('div');
+          track.className = 'cbt-quad-track';
+          const fill = document.createElement('div');
+          fill.className = 'cbt-quad-fill';
+          fill.style.background = color;
+          fill.style.width = `${Math.round((count / totalQs) * 100)}%`;
+          track.appendChild(fill);
+          row.append(top, track);
+          els.cbtReportQuadrantChart.appendChild(row);
+        });
+
+        els.cbtReportNotesInput.value = attempt.notes || '';
+        renderCbtReviewSection();
+        setCbtView('report');
+        els.cbtReportView.scrollTop = 0;
+      }
+
+      function renderCbtReviewSection() {
+        const evalResult = state.cbt.report.evalResult;
+        if (!evalResult) return;
+        const filter = state.cbt.report.reviewFilter || 'all';
+        const list = evalResult.evaluatedQuestions;
+
+        const counts = {
+          all: list.length,
+          wrong: list.filter((q) => q.status === 'wrong').length,
+          overtime: list.filter((q) => q.overtime).length,
+          unattempted: list.filter((q) => q.status === 'unattempted').length,
+          correct: list.filter((q) => q.status === 'correct').length
+        };
+
+        els.cbtReviewFilters.textContent = '';
+        [
+          ['all', `All (${counts.all})`],
+          ['wrong', `Wrong (${counts.wrong})`],
+          ['overtime', `Overtime (${counts.overtime})`],
+          ['unattempted', `Unattempted (${counts.unattempted})`],
+          ['correct', `Correct (${counts.correct})`]
+        ].forEach(([id, label]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'seg-btn';
+          btn.textContent = label;
+          btn.setAttribute('aria-pressed', String(filter === id));
+          btn.addEventListener('click', () => {
+            state.cbt.report.reviewFilter = id;
+            renderCbtReviewSection();
+          });
+          els.cbtReviewFilters.appendChild(btn);
+        });
+
+        const filtered = list.filter((q) => {
+          if (filter === 'wrong') return q.status === 'wrong';
+          if (filter === 'overtime') return q.overtime;
+          if (filter === 'unattempted') return q.status === 'unattempted';
+          if (filter === 'correct') return q.status === 'correct';
+          return true;
+        });
+
+        els.cbtReviewList.textContent = '';
+        if (filtered.length === 0) {
+          const p = document.createElement('p');
+          p.className = 'field-hint';
+          p.style.padding = '12px 0';
+          p.textContent = 'No questions match this filter.';
+          els.cbtReviewList.appendChild(p);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach((q) => {
+          const card = document.createElement('article');
+          card.className = 'cbt-review-card';
+
+          const head = document.createElement('div');
+          head.className = 'cbt-review-card-head';
+
+          const left = document.createElement('div');
+          left.className = 'cbt-review-q-meta';
+          const numSpan = document.createElement('strong');
+          numSpan.textContent = `Q${q.num}`;
+          const secSpan = document.createElement('span');
+          secSpan.textContent = `· ${q.section}`;
+          const stSpan = document.createElement('span');
+          stSpan.className = 'cbt-rev-status ' + (q.status === 'correct' ? 'is-correct' : q.status === 'wrong' ? 'is-wrong' : 'is-unattempted');
+          stSpan.textContent = q.status === 'correct' ? 'Correct' : q.status === 'wrong' ? 'Wrong' : 'Unattempted';
+          left.append(numSpan, secSpan, stSpan);
+          if (q.overtime) {
+            const ot = document.createElement('span');
+            ot.className = 'cbt-q-overtime-flag';
+            ot.textContent = 'OVERTIME';
+            left.appendChild(ot);
+          }
+
+          const right = document.createElement('div');
+          right.className = 'cbt-review-q-meta';
+          right.style.fontFamily = 'var(--font-mono)';
+          right.textContent = `${q.marks > 0 ? '+' + q.marks : q.marks} marks · ${formatClock(q.timeSpentSec)}`;
+
+          head.append(left, right);
+          card.appendChild(head);
+
+          const body = document.createElement('div');
+          body.className = 'cbt-review-card-body';
+
+          const qHtmlEl = document.createElement('div');
+          qHtmlEl.className = 'cbt-q-html';
+          qHtmlEl.style.fontSize = '0.94rem';
+          qHtmlEl.innerHTML = sanitizeQuestionHtml(q.questionHtml);
+          renderKaTeX(qHtmlEl);
+          body.appendChild(qHtmlEl);
+
+          const ansRow = document.createElement('div');
+          ansRow.className = 'cbt-review-ans-row';
+          const uSpan = document.createElement('span');
+          uSpan.textContent = 'Your Answer: ';
+          const uStrong = document.createElement('strong');
+          uStrong.textContent = q.userAnswer || '—';
+          uStrong.style.color = q.status === 'correct' ? 'var(--success)' : q.status === 'wrong' ? 'var(--danger)' : 'var(--ink-muted)';
+          uSpan.appendChild(uStrong);
+
+          const cSpan = document.createElement('span');
+          cSpan.textContent = 'Correct Answer: ';
+          const cStrong = document.createElement('strong');
+          cStrong.textContent = q.correctAnswer || '—';
+          cStrong.style.color = 'var(--success)';
+          cSpan.appendChild(cStrong);
+
+          ansRow.append(uSpan, cSpan);
+          body.appendChild(ansRow);
+
+          if (q.solutionHtml) {
+            const solBox = document.createElement('div');
+            solBox.className = 'cbt-solution-box';
+            const solTitle = document.createElement('span');
+            solTitle.className = 'cbt-solution-title';
+            solTitle.textContent = 'Official Solution';
+            const solContent = document.createElement('div');
+            solContent.innerHTML = sanitizeQuestionHtml(q.solutionHtml);
+            renderKaTeX(solContent);
+            solBox.append(solTitle, solContent);
+            body.appendChild(solBox);
+          }
+
+          card.appendChild(body);
+          frag.appendChild(card);
+        });
+        els.cbtReviewList.appendChild(frag);
+      }
+
+      async function openFullReportForSavedAttempt(testItem, attempt) {
+        try {
+          closeModal('analysisModalBackdrop');
+          state.cbt.activeTest = testItem;
+          els.cbtLoadingTitle.textContent = 'Loading Performance Report...';
+          els.cbtLoadingSub.textContent = 'Preparing question-by-question analytics and solutions.';
+          setCbtView('loading');
+          const testData = await fetchCbtTestData(testItem);
+          openCbtReportView(testItem, testData, attempt);
+        } catch (err) {
+          closeCbtOverlay();
+          showToast(err && err.message ? err.message : 'Could not load CBT report.', 'error');
+        }
+      }
+
+      /* Legacy postMessage completion fallback */
+      function recordCompletedAttempt(testItem, payload) {
+        const list = Array.isArray(state.attempts[testItem.id]) ? state.attempts[testItem.id] : [];
+        const attempt = buildAttemptRecord({
+          ...payload,
+          testId: testItem.id,
+          attemptNumber: payload.attemptNumber || state.legacy.attemptNumber || (list.length + 1),
+          timeSpentSeconds: payload.timeSpentSeconds !== undefined ? payload.timeSpentSeconds : state.legacy.elapsedSeconds
+        }, list);
+
+        state.attempts[testItem.id] = [...list, attempt];
+        saveAttemptsToStorage(state.attempts);
+        removeSessionFromStorage(testItem.id);
+
+        closeModal('finishModalBackdrop');
+        closeLegacyRunner();
+        showToast(`Saved Attempt #${attempt.attemptNumber} (${attempt.score}/${attempt.maxScore} · ${attempt.accuracy}%)`);
+        openAnalysisModal(testItem, 'history');
       }
 
       function recalcFinishAccuracyField(explicitOverride) {
@@ -3413,25 +6510,6 @@
         } else {
           els.resAccuracyPreview.value = '';
         }
-      }
-
-      function recordCompletedAttempt(testItem, payload) {
-        const list = Array.isArray(state.attempts[testItem.id]) ? state.attempts[testItem.id] : [];
-        const attempt = buildAttemptRecord({
-          ...payload,
-          testId: testItem.id,
-          attemptNumber: payload.attemptNumber || state.runner.attemptNumber || (list.length + 1),
-          timeSpentSeconds: payload.timeSpentSeconds !== undefined ? payload.timeSpentSeconds : state.runner.elapsedSeconds
-        }, list);
-
-        state.attempts[testItem.id] = [...list, attempt];
-        saveAttemptsToStorage(state.attempts);
-        removeSessionFromStorage(testItem.id);
-
-        closeModal('finishModalBackdrop');
-        closeTestRunner();
-        showToast(`Saved Attempt #${attempt.attemptNumber} (${attempt.score}/${attempt.maxScore} · ${attempt.accuracy}%)`);
-        openAnalysisModal(testItem, 'history');
       }
 
       /* ======================================================================
@@ -3568,12 +6646,27 @@
             top.className = 'attempt-row-top';
             const title = document.createElement('span');
             title.className = 'attempt-row-title';
-            title.textContent = `Attempt #${att.attemptNumber}`;
+            title.textContent = (att.redoMode ? 'Redo Drill · ' : '') + `Attempt #${att.attemptNumber}`;
+            const topRight = document.createElement('div');
+            topRight.style.display = 'flex';
+            topRight.style.alignItems = 'center';
+            topRight.style.gap = '10px';
             const date = document.createElement('span');
             date.className = 'attempt-row-date';
             date.textContent = formatDate(att.timestamp, true);
+            topRight.appendChild(date);
+
+            if (isNativeCbtItem(test) && Array.isArray(att.questionBreakdown) && att.questionBreakdown.length > 0) {
+              const reportBtn = document.createElement('button');
+              reportBtn.type = 'button';
+              reportBtn.className = 'btn btn-sm';
+              reportBtn.textContent = 'Full Report';
+              reportBtn.addEventListener('click', () => openFullReportForSavedAttempt(test, att));
+              topRight.appendChild(reportBtn);
+            }
+
             top.appendChild(title);
-            top.appendChild(date);
+            top.appendChild(topRight);
 
             const metrics = document.createElement('div');
             metrics.className = 'attempt-row-metrics';
@@ -3618,7 +6711,7 @@
           h3.textContent = 'Need at least 2 attempts to compare';
           const p = document.createElement('p');
           p.className = 'state-desc';
-          p.textContent = 'Complete another attempt of this test to compare score gains, speed improvements, and fixed vs. new mistakes side by side.';
+          p.textContent = 'Complete another attempt of this test to compare score gains, speed improvements, and fixed vs. repeated vs. new mistakes side by side.';
           msg.appendChild(h3);
           msg.appendChild(p);
           els.analysisComparePanel.appendChild(msg);
@@ -3673,7 +6766,6 @@
         }));
         els.analysisComparePanel.appendChild(pickers);
 
-        // Delta Cards
         const deltaGrid = document.createElement('div');
         deltaGrid.className = 'delta-grid';
         deltaGrid.style.marginTop = '14px';
@@ -3712,7 +6804,6 @@
         deltaGrid.appendChild(makeDeltaCard('Time Delta', timeText, timeTone));
         els.analysisComparePanel.appendChild(deltaGrid);
 
-        // Side-by-side stat bars
         const barsBox = document.createElement('div');
         barsBox.className = 'compare-bars';
         barsBox.style.marginTop = '14px';
@@ -3750,18 +6841,17 @@
           barsBox.appendChild(grp);
         };
 
-        const pctScoreA = earlier.maxScore > 0 ? (earlier.score / earlier.maxScore) * 100 : 0;
-        const pctScoreB = later.maxScore > 0 ? (later.score / later.maxScore) * 100 : 0;
+        const pctScoreA = earlier.maxScore > 0 ? Math.max(0, (earlier.score / earlier.maxScore) * 100) : 0;
+        const pctScoreB = later.maxScore > 0 ? Math.max(0, (later.score / later.maxScore) * 100) : 0;
         addBarGroup('Score', earlier.score, pctScoreA, `${earlier.score}/${earlier.maxScore}`, later.score, pctScoreB, `${later.score}/${later.maxScore}`);
         addBarGroup('Accuracy', earlier.accuracy, earlier.accuracy, `${earlier.accuracy}%`, later.accuracy, later.accuracy, `${later.accuracy}%`);
         const maxTime = Math.max(earlier.timeSpentSeconds || 1, later.timeSpentSeconds || 1);
         addBarGroup('Time Taken', earlier.timeSpentSeconds, (earlier.timeSpentSeconds / maxTime) * 100, formatDuration(earlier.timeSpentSeconds), later.timeSpentSeconds, (later.timeSpentSeconds / maxTime) * 100, formatDuration(later.timeSpentSeconds));
         els.analysisComparePanel.appendChild(barsBox);
 
-        // Question-Level Mistake Diff (when questionBreakdown available)
         if (diff.hasQuestionDiff) {
           const diffGrid = document.createElement('div');
-          diffGrid.className = 'mistake-diff-grid';
+          diffGrid.className = 'mistake-diff-grid-3';
           diffGrid.style.marginTop = '14px';
 
           const buildMistakeBox = (title, itemsList, colorVar, emptyMsg) => {
@@ -3798,6 +6888,7 @@
           };
 
           diffGrid.appendChild(buildMistakeBox('Fixed Mistakes (Wrong → Correct)', diff.fixedMistakes, 'var(--success)', 'No previously wrong questions were fixed between these attempts.'));
+          diffGrid.appendChild(buildMistakeBox('Repeated Mistakes (Wrong → Wrong)', diff.persistentMistakes, 'var(--warning)', 'Zero repeated mistakes — great improvement!'));
           diffGrid.appendChild(buildMistakeBox('New Mistakes (Correct → Wrong)', diff.newMistakes, 'var(--danger)', 'Zero regressions — every previously correct question stayed right.'));
           els.analysisComparePanel.appendChild(diffGrid);
         }
@@ -3827,6 +6918,19 @@
         } catch (e) {}
       }
 
+      function tryAutoResumeFromHash() {
+        if (state.cbt.view !== 'closed' || state.legacy.activeTest) return;
+        const hash = String(window.location.hash || '');
+        if (!hash.startsWith('#cbt=')) return;
+        const testId = decodeURIComponent(hash.slice(5));
+        if (!testId) return;
+        const item = state.items.find((it) => it.id === testId);
+        const session = item ? state.sessions[item.id] : null;
+        if (item && isNativeCbtItem(item) && session && session.cbtState) {
+          launchTestRunner(item, 'resume');
+        }
+      }
+
       async function loadLibrary() {
         state.loading = true;
         state.loadError = null;
@@ -3849,6 +6953,7 @@
         } finally {
           state.loading = false;
           renderAll();
+          tryAutoResumeFromHash();
         }
 
         if (state.ownerConfig) syncOwnerManifestSilently();
@@ -3863,7 +6968,6 @@
         els.statCompletedAttempts.textContent = String(stats.completedAttempts);
         els.statAvgAccuracy.textContent = stats.avgAccuracy !== null ? (stats.avgAccuracy + '%') : '—';
 
-        // Most recently updated paused session matching an existing test
         const activeSessions = Object.values(state.sessions)
           .filter((s) => s && state.items.some((it) => it.id === s.testId))
           .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
@@ -3873,7 +6977,17 @@
           const test = state.items.find((it) => it.id === latestSession.testId);
           els.activeSessionBanner.hidden = false;
           els.resumeBannerTitle.textContent = test ? test.title : 'Paused Test';
-          els.resumeBannerMeta.textContent = `Attempt #${latestSession.attemptNumber} · Elapsed ${formatDuration(latestSession.elapsedSeconds)} · Saved ${formatDate(latestSession.updatedAt, true)}`;
+          if (latestSession.cbtState) {
+            const qCount = (latestSession.cbtState.questionIds && latestSession.cbtState.questionIds.length)
+              || (test && test.questionCount)
+              || '?';
+            const qNum = Number.isFinite(Number(qCount))
+              ? Math.min(Number(qCount), (latestSession.cbtState.currentQuestionIndex || 0) + 1)
+              : ((latestSession.cbtState.currentQuestionIndex || 0) + 1);
+            els.resumeBannerMeta.textContent = `Attempt #${latestSession.attemptNumber} · Question ${qNum}/${qCount} · ${formatClock(latestSession.cbtState.remainingTimeSec)} left · Saved ${formatDate(latestSession.updatedAt, true)}`;
+          } else {
+            els.resumeBannerMeta.textContent = `Attempt #${latestSession.attemptNumber} · Elapsed ${formatDuration(latestSession.elapsedSeconds)} · Saved ${formatDate(latestSession.updatedAt, true)}`;
+          }
           els.resumeBannerBtn.onclick = () => launchTestRunner(test, 'resume');
         } else {
           els.activeSessionBanner.hidden = true;
@@ -3909,7 +7023,7 @@
         const inProg = state.items.filter((i) => getTestStatus(i.id, state.sessions, state.attempts) === 'In Progress').length;
         const comp = state.items.filter((i) => getTestStatus(i.id, state.sessions, state.attempts) === 'Completed').length;
         if (total === 0) {
-          els.libraryMetaText.textContent = '0 interactive tests published';
+          els.libraryMetaText.textContent = '0 tests published';
           return;
         }
         const parts = [`${total} ${total === 1 ? 'test' : 'tests'}`];
@@ -3975,6 +7089,7 @@
         const safePath = isSafeRelativePath(publicRelPath) ? './' + publicRelPath : '#';
         const itemTitle = item.title || 'Untitled Test';
         const subject = normalizeSubject(item.subject);
+        const isCbt = isNativeCbtItem(item);
         const session = state.sessions[item.id] || null;
         const attempts = state.attempts[item.id] || [];
         const perf = getTestPerformanceSummary(attempts);
@@ -3983,13 +7098,15 @@
         const body = document.createElement('div');
         body.className = 'card-body';
 
-        // Kicker: Subject + Status
         const kickerRow = document.createElement('div');
         kickerRow.className = 'card-kicker-row';
 
         const subSpan = document.createElement('span');
         subSpan.className = 'card-subject';
-        subSpan.textContent = subject;
+        const formatLabel = isCbt
+          ? (item.questionCount ? `Native CBT · ${item.questionCount} Qs` : 'Native CBT')
+          : 'Legacy HTML';
+        subSpan.textContent = `${subject} · ${formatLabel}`;
 
         const statusSpan = document.createElement('span');
         statusSpan.className = 'card-status ' + (session ? 'status-paused' : perf ? 'status-completed' : 'status-not-started');
@@ -4005,17 +7122,27 @@
         body.appendChild(kickerRow);
         body.appendChild(h3);
 
-        // Stats line (if paused or attempted)
         if (session || perf) {
           const statsRow = document.createElement('div');
           statsRow.className = 'card-stats';
           if (session) {
             const s = document.createElement('span');
-            s.appendChild(document.createTextNode('Paused at '));
-            const b = document.createElement('strong');
-            b.textContent = formatDuration(session.elapsedSeconds);
-            s.appendChild(b);
-            s.appendChild(document.createTextNode(` · Attempt #${session.attemptNumber}`));
+            if (session.cbtState) {
+              const qCount = (session.cbtState.questionIds && session.cbtState.questionIds.length) || item.questionCount || '?';
+              const qNum = Number.isFinite(Number(qCount))
+                ? Math.min(Number(qCount), (session.cbtState.currentQuestionIndex || 0) + 1)
+                : ((session.cbtState.currentQuestionIndex || 0) + 1);
+              s.appendChild(document.createTextNode(`Q${qNum}/${qCount} · `));
+              const b = document.createElement('strong');
+              b.textContent = `${formatClock(session.cbtState.remainingTimeSec)} left`;
+              s.appendChild(b);
+            } else {
+              s.appendChild(document.createTextNode('Paused at '));
+              const b = document.createElement('strong');
+              b.textContent = formatDuration(session.elapsedSeconds);
+              s.appendChild(b);
+              s.appendChild(document.createTextNode(` · Attempt #${session.attemptNumber}`));
+            }
             statsRow.appendChild(s);
           }
           if (perf) {
@@ -4040,7 +7167,6 @@
           body.appendChild(statsRow);
         }
 
-        // Unboxed Tags
         const tags = Array.isArray(item.tags) ? item.tags.filter(Boolean) : [];
         if (tags.length > 0) {
           const tagsRow = document.createElement('div');
@@ -4060,7 +7186,6 @@
           body.appendChild(tagsRow);
         }
 
-        // Card Footer
         const footer = document.createElement('div');
         footer.className = 'card-footer';
 
@@ -4072,7 +7197,10 @@
           resumeBtn.type = 'button';
           resumeBtn.className = 'btn btn-sm btn-primary';
           resumeBtn.setAttribute('aria-label', `Resume ${itemTitle}`);
-          resumeBtn.innerHTML = ICONS.play + `<span>Resume (${formatDuration(session.elapsedSeconds)})</span>`;
+          const resumeLabel = session.cbtState
+            ? `Resume (${formatClock(session.cbtState.remainingTimeSec)} left)`
+            : `Resume (${formatDuration(session.elapsedSeconds)})`;
+          resumeBtn.innerHTML = ICONS.play + `<span>${resumeLabel}</span>`;
           resumeBtn.addEventListener('click', () => launchTestRunner(item, 'resume'));
           primaryActions.appendChild(resumeBtn);
 
@@ -4216,11 +7344,11 @@
         if (state.items.length === 0) {
           renderStatePanel(
             ICONS.emptyTest,
-            'No interactive tests published yet',
+            'No tests published yet',
             state.ownerConfig
-              ? 'Drag and drop your first .html or .htm interactive test in the uploader above.'
-              : 'Interactive HTML tests published to this hub will appear here with automatic pause/resume and performance tracking.',
-            state.ownerConfig ? 'Select HTML Tests to Upload' : null,
+              ? 'Drag and drop your first .json (Native NTA CBT) or .html test in the uploader above.'
+              : 'Interactive tests published to this hub will appear here with native pause/resume and automatic performance analytics.',
+            state.ownerConfig ? 'Select Tests to Upload' : null,
             state.ownerConfig ? () => els.fileInput.click() : null
           );
           return;
@@ -4276,7 +7404,9 @@
           top.className = 'queue-item-top';
           const fn = document.createElement('span');
           fn.className = 'queue-filename';
-          fn.textContent = `${entry.file.name} · ${formatFileSize(entry.file.size)}`;
+          fn.textContent = entry.isCbt
+            ? `${entry.file.name} · Native CBT (${entry.questionCount} Qs) · ${formatFileSize(entry.file.size)}`
+            : `${entry.file.name} · Legacy HTML · ${formatFileSize(entry.file.size)}`;
           const rmBtn = document.createElement('button');
           rmBtn.type = 'button';
           rmBtn.className = 'icon-btn';
@@ -4397,10 +7527,6 @@
         if (backdropId === 'ownerModalBackdrop' && window.location.hash === '#admin') {
           try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
         }
-        if (backdropId === 'finishModalBackdrop' && state.runner.activeTest && !state.runner.wasPausedBeforeFinish) {
-          state.runner.paused = false;
-          updateRunnerTimerUI();
-        }
       }
 
       function openOwnerModal() {
@@ -4473,7 +7599,7 @@
         els.uploadProgressFill.classList.toggle('is-done', Boolean(isDone));
       }
 
-      function stageFiles(fileList) {
+      async function stageFiles(fileList) {
         const files = Array.from(fileList || []);
         if (files.length === 0) return;
         setAlertBox(els.uploadResultAlert, null, '');
@@ -4485,14 +7611,36 @@
             errors.push(check.error);
             continue;
           }
-          state.queue.push({
-            queueId: generateId('q'),
-            file,
-            title: titleFromFilename(file.name),
-            subject: guessSubject(file.name),
-            tagsText: ''
-          });
+
+          if (getFileExtension(file.name) === '.json') {
+            try {
+              const text = await file.text();
+              const parsed = parseCbtTestJson(text);
+              state.queue.push({
+                queueId: generateId('q'),
+                file,
+                isCbt: true,
+                questionCount: parsed.questions.length,
+                title: parsed.title,
+                subject: parsed.subject,
+                tagsText: parsed.tags.join(', ')
+              });
+            } catch (err) {
+              errors.push(`"${file.name}": ${err && err.message ? err.message : 'Invalid CBT JSON file.'}`);
+            }
+          } else {
+            state.queue.push({
+              queueId: generateId('q'),
+              file,
+              isCbt: false,
+              questionCount: 0,
+              title: titleFromFilename(file.name),
+              subject: guessSubject(file.name),
+              tagsText: ''
+            });
+          }
         }
+
         setAlertBox(els.uploadValidationAlert, 'warning', errors.join(' '));
         renderUploadQueue();
       }
@@ -4531,13 +7679,14 @@
             const repoPath = toRepoPath(publicPath);
 
             setProgress(Math.max(18, ((i + 0.5) / (total + 1)) * 100), `Uploading test${stepPrefix}...`, false);
-            await putFileToGitHub(cfg, repoPath, base64Content, `Add interactive test: ${entry.title.trim()}`);
+            await putFileToGitHub(cfg, repoPath, base64Content, `Add test: ${entry.title.trim()}`);
 
             newlyUploaded.push({
               id: generateId('test'),
               title: entry.title.trim(),
               subject: entry.subject,
-              type: 'Interactive Test',
+              type: entry.isCbt ? 'Native CBT' : 'Interactive Test',
+              ...(entry.isCbt ? { format: 'cbt-v1', questionCount: entry.questionCount } : {}),
               filename: sanitized,
               path: publicPath,
               size: entry.file.size || 0,
@@ -4552,8 +7701,8 @@
             cfg,
             (existingItems) => [...orderedNew, ...existingItems],
             newlyUploaded.length === 1
-              ? `Index interactive test: ${newlyUploaded[0].title}`
-              : `Index ${newlyUploaded.length} interactive tests`
+              ? `Index test: ${newlyUploaded[0].title}`
+              : `Index ${newlyUploaded.length} tests`
           );
 
           state.items = updatedManifest;
@@ -4694,7 +7843,24 @@
         return null;
       }
 
+      function applyNumericalAnswerValue(val) {
+        const ex = state.cbt.exam;
+        const q = ex.questions[ex.currentQuestionIndex];
+        if (!q || q.type !== 'numerical') return;
+        const clean = String(val || '');
+        els.cbtNumInput.value = clean;
+        if (clean.trim() === '') {
+          delete ex.answers[q.id];
+        } else {
+          ex.answers[q.id] = clean;
+        }
+        renderCbtPalette();
+        persistCbtSession();
+      }
+
       function wireEvents() {
+        window.addEventListener('load', flushPendingKaTeX);
+
         els.themeToggleBtn.addEventListener('click', () => {
           applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
         });
@@ -4722,61 +7888,184 @@
           });
         });
 
-        // Test Runner Controls
-        els.runnerIframe.addEventListener('load', () => {
-          const pending = state.runner.pendingRestoreSession;
-          if (pending && state.runner.activeTest) {
-            restoreIframeDomSnapshot(els.runnerIframe, pending);
-            setTimeout(() => restoreIframeDomSnapshot(els.runnerIframe, pending), 140);
-            state.runner.pendingRestoreSession = null;
+        // Legacy HTML Viewer Controls
+        els.legacyRunnerIframe.addEventListener('load', () => {
+          const pending = state.legacy.pendingRestoreSession;
+          if (pending && state.legacy.activeTest) {
+            restoreIframeDomSnapshot(els.legacyRunnerIframe, pending);
+            setTimeout(() => restoreIframeDomSnapshot(els.legacyRunnerIframe, pending), 140);
+            state.legacy.pendingRestoreSession = null;
           }
         });
+        els.legacyBackBtn.addEventListener('click', saveAndExitLegacyRunner);
 
-        els.runnerPauseBtn.addEventListener('click', () => {
-          state.runner.paused = !state.runner.paused;
-          updateRunnerTimerUI();
-          persistActiveRunnerSession();
+        // Native NTA CBT Setup Controls
+        els.cbtLoadingBackBtn.addEventListener('click', closeCbtOverlay);
+        els.cbtSetupBackBtn.addEventListener('click', closeCbtOverlay);
+        els.cbtSetupResumeBtn.addEventListener('click', () => {
+          if (!state.cbt.activeTest || !state.cbt.testData) return;
+          const saved = state.sessions[state.cbt.activeTest.id];
+          if (saved && saved.cbtState) {
+            resumeCbtExamFromSession(state.cbt.activeTest, state.cbt.testData, saved);
+          }
         });
-        els.scrimResumeBtn.addEventListener('click', () => {
-          state.runner.paused = false;
-          updateRunnerTimerUI();
-          persistActiveRunnerSession();
+        els.cbtSetupDiscardBtn.addEventListener('click', () => {
+          if (!state.cbt.activeTest || !state.cbt.testData) return;
+          removeSessionFromStorage(state.cbt.activeTest.id);
+          openCbtSetupView(state.cbt.activeTest, state.cbt.testData, null);
+          renderAll();
+          showToast('Saved session cleared');
         });
-        els.runnerSaveExitBtn.addEventListener('click', saveAndExitRunner);
-        els.scrimSaveExitBtn.addEventListener('click', saveAndExitRunner);
-        els.runnerFinishBtn.addEventListener('click', openFinishResultModal);
+        els.cbtSetupLimits.querySelectorAll('button[data-limit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.cbt.setup.perQuestionLimitSec = Number(btn.dataset.limit) || 120;
+            els.cbtCustomLimitInput.value = '';
+            renderCbtSetupLimitButtons();
+          });
+        });
+        els.cbtCustomLimitInput.addEventListener('input', () => renderCbtSetupLimitButtons());
+        els.cbtSetupSoundBtn.addEventListener('click', () => {
+          state.cbt.setup.soundEnabled = !state.cbt.setup.soundEnabled;
+          els.cbtSetupSoundBtn.textContent = state.cbt.setup.soundEnabled ? 'Sound: ON' : 'Sound: OFF';
+          els.cbtSetupSoundBtn.classList.toggle('btn-primary', state.cbt.setup.soundEnabled);
+        });
+        els.cbtStartExamBtn.addEventListener('click', () => startCbtExam());
+
+        // Native NTA CBT Live Exam Controls
+        els.cbtPauseBtn.addEventListener('click', () => {
+          state.cbt.exam.paused = !state.cbt.exam.paused;
+          updateCbtTimerUI();
+          persistCbtSession();
+        });
+        els.cbtScrimResumeBtn.addEventListener('click', () => {
+          state.cbt.exam.paused = false;
+          updateCbtTimerUI();
+          persistCbtSession(false);
+        });
+        els.cbtSaveExitBtn.addEventListener('click', saveAndExitCbtExam);
+        els.cbtScrimSaveExitBtn.addEventListener('click', saveAndExitCbtExam);
+        els.cbtPaletteMobileBtn.addEventListener('click', () => {
+          els.cbtPaletteSidebar.classList.toggle('is-open');
+        });
+        els.cbtPaletteCloseBtn.addEventListener('click', () => {
+          els.cbtPaletteSidebar.classList.remove('is-open');
+        });
+        els.cbtSubmitTopBtn.addEventListener('click', openCbtSubmitModal);
+        els.cbtSubmitPaletteBtn.addEventListener('click', openCbtSubmitModal);
+        els.cbtKeepSolvingBtn.addEventListener('click', closeCbtSubmitModal);
+        els.cbtCancelSubmitIconBtn.addEventListener('click', closeCbtSubmitModal);
+        els.cbtConfirmSubmitBtn.addEventListener('click', finalizeAndSubmitCbtExam);
+        els.cbtSubmitModalBackdrop.addEventListener('click', (e) => {
+          if (e.target === els.cbtSubmitModalBackdrop) closeCbtSubmitModal();
+        });
+
+        // Question Actions & Numerical Keypad
+        els.cbtSaveNextBtn.addEventListener('click', cbtSaveAndNext);
+        els.cbtSaveMarkBtn.addEventListener('click', cbtSaveAndMark);
+        els.cbtMarkNextBtn.addEventListener('click', cbtMarkAndNext);
+        els.cbtClearRespBtn.addEventListener('click', cbtClearResponse);
+        els.cbtPrevBtn.addEventListener('click', () => navigateToCbtQuestion(state.cbt.exam.currentQuestionIndex - 1));
+        els.cbtNextBtn.addEventListener('click', () => navigateToCbtQuestion(state.cbt.exam.currentQuestionIndex + 1));
+
+        els.cbtNumInput.addEventListener('input', (e) => {
+          applyNumericalAnswerValue(e.target.value);
+        });
+        els.cbtKeypad.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-kp]');
+          if (!btn) return;
+          const key = btn.dataset.kp;
+          let cur = String(els.cbtNumInput.value || '');
+          if (key === 'CLEAR') {
+            cur = '';
+          } else if (key === 'BACK') {
+            cur = cur.slice(0, -1);
+          } else if (key === '-') {
+            cur = cur.startsWith('-') ? cur.slice(1) : ('-' + cur);
+          } else if (key === '.') {
+            if (!cur.includes('.')) cur = (cur === '' || cur === '-') ? (cur + '0.') : (cur + '.');
+          } else {
+            cur += key;
+          }
+          applyNumericalAnswerValue(cur);
+        });
+
+        // Native Performance Report Controls
+        els.cbtReportBackBtn.addEventListener('click', closeCbtOverlay);
+        els.cbtReattemptBtn.addEventListener('click', () => {
+          const test = state.cbt.activeTest;
+          if (test) launchTestRunner(test, 'reattempt');
+        });
+        els.cbtRedoWeakBtn.addEventListener('click', () => {
+          const evalResult = state.cbt.report.evalResult;
+          const attempt = state.cbt.report.attempt;
+          if (!evalResult || !state.cbt.activeTest || !state.cbt.testData) return;
+          const weakIds = evalResult.questionBreakdown
+            .filter((q) => q.status === 'wrong' || q.overtime)
+            .map((q) => q.id);
+          if (weakIds.length === 0) return;
+          const existingAttempts = state.attempts[state.cbt.activeTest.id] || [];
+          state.cbt.attemptNumber = existingAttempts.reduce((acc, a) => Math.max(acc, Number(a.attemptNumber) || 0), 0) + 1;
+          const perQ = (attempt && attempt.perQuestionLimitSec) || state.cbt.testData.config.perQuestionLimitSec || 120;
+          startCbtExam({
+            questionIds: weakIds,
+            redoMode: true,
+            perQuestionLimitSec: perQ,
+            totalDurationSec: Math.max(60, weakIds.length * perQ)
+          });
+        });
+        els.cbtCompareBtn.addEventListener('click', () => {
+          const test = state.cbt.activeTest;
+          closeCbtOverlay();
+          if (test) openAnalysisModal(test, 'compare');
+        });
+        els.cbtSaveNotesBtn.addEventListener('click', () => {
+          const test = state.cbt.activeTest;
+          const repAttempt = state.cbt.report.attempt;
+          if (!test || !repAttempt) return;
+          const list = Array.isArray(state.attempts[test.id]) ? state.attempts[test.id] : [];
+          const nextNotes = els.cbtReportNotesInput.value.trim();
+          const target = list.find((a) => a.attemptId === repAttempt.attemptId);
+          if (target) {
+            target.notes = nextNotes;
+            repAttempt.notes = nextNotes;
+            saveAttemptsToStorage(state.attempts);
+            showToast('Mistake notes saved');
+          }
+        });
 
         // Auto-save on page leave / tab switch
         window.addEventListener('beforeunload', () => {
-          if (state.runner.activeTest) persistActiveRunnerSession(true);
+          if (state.legacy.activeTest) persistLegacySession(true);
+          if (state.cbt.activeTest && state.cbt.view === 'exam') persistCbtSession();
         });
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'hidden' && state.runner.activeTest) {
-            persistActiveRunnerSession();
+          if (document.visibilityState === 'hidden') {
+            if (state.legacy.activeTest) persistLegacySession();
+            if (state.cbt.activeTest && state.cbt.view === 'exam') persistCbtSession();
           }
         });
 
-        // postMessage bridge from test iframe (STUDYHUB_PROGRESS & STUDYHUB_SUBMIT)
+        // postMessage bridge from legacy HTML test iframe (STUDYHUB_PROGRESS & STUDYHUB_SUBMIT)
         window.addEventListener('message', (e) => {
           if (e.origin !== window.location.origin) return;
           const data = e.data;
-          if (!data || typeof data !== 'object' || !state.runner.activeTest) return;
+          if (!data || typeof data !== 'object' || !state.legacy.activeTest) return;
           if (data.type === 'STUDYHUB_PROGRESS') {
-            state.runner.customState = data.payload !== undefined ? data.payload : null;
-            persistActiveRunnerSession();
+            state.legacy.customState = data.payload !== undefined ? data.payload : null;
+            persistLegacySession();
           } else if (data.type === 'STUDYHUB_SUBMIT') {
-            recordCompletedAttempt(state.runner.activeTest, data.payload || {});
+            recordCompletedAttempt(state.legacy.activeTest, data.payload || {});
           }
         });
 
-        // Finish & Save Result Modal live accuracy calculation + submit
+        // Legacy Finish & Save Result Modal live accuracy calculation + submit
         [els.resScoreInput, els.resMaxScoreInput, els.resCorrectInput, els.resWrongInput].forEach((inp) => {
           inp.addEventListener('input', () => recalcFinishAccuracyField(null));
         });
 
         els.finishResultForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          if (!state.runner.activeTest) return;
+          if (!state.legacy.activeTest) return;
           const scoreRaw = els.resScoreInput.value.trim();
           const maxRaw = els.resMaxScoreInput.value.trim();
           const correctRaw = els.resCorrectInput.value.trim();
@@ -4793,14 +8082,14 @@
             return;
           }
 
-          recordCompletedAttempt(state.runner.activeTest, {
+          recordCompletedAttempt(state.legacy.activeTest, {
             score,
             maxScore,
             correct: Number(correctRaw) || 0,
             wrong: Number(wrongRaw) || 0,
             unattempted: Number(els.resUnattemptedInput.value) || 0,
             accuracy: els.resAccuracyPreview.value.trim() !== '' ? Number(els.resAccuracyPreview.value) : undefined,
-            timeSpentSeconds: els.resTimeInput.value.trim() !== '' ? Number(els.resTimeInput.value) : state.runner.elapsedSeconds,
+            timeSpentSeconds: els.resTimeInput.value.trim() !== '' ? Number(els.resTimeInput.value) : state.legacy.elapsedSeconds,
             notes: els.resNotesInput.value
           });
         });
@@ -4851,6 +8140,7 @@
         els.uploaderSettingsBtn.addEventListener('click', openOwnerModal);
         window.addEventListener('hashchange', () => {
           if (window.location.hash === '#admin') openOwnerModal();
+          else tryAutoResumeFromHash();
         });
 
         document.addEventListener('keydown', (e) => {
@@ -4859,17 +8149,59 @@
             openOwnerModal();
             return;
           }
-          if (e.key === 'Escape' && state.activeModalId) {
-            e.preventDefault();
-            closeModal(state.activeModalId);
-            return;
+          if (e.key === 'Escape') {
+            if (state.cbt.view === 'exam' && state.cbt.exam.submitModalOpen) {
+              e.preventDefault();
+              closeCbtSubmitModal();
+              return;
+            }
+            if (state.activeModalId) {
+              e.preventDefault();
+              closeModal(state.activeModalId);
+              return;
+            }
           }
+
+          const activeEl = document.activeElement;
+          const isTyping = activeEl && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName);
+
+          // Native CBT Live Exam Shortcuts
+          if (state.cbt.view === 'exam' && !state.cbt.exam.paused && !state.cbt.exam.submitModalOpen && !state.activeModalId) {
+            const ex = state.cbt.exam;
+            const curQ = ex.questions[ex.currentQuestionIndex];
+            if (e.key === 'Enter' && (!isTyping || activeEl === els.cbtNumInput)) {
+              e.preventDefault();
+              cbtSaveAndNext();
+              return;
+            }
+            if (!isTyping) {
+              if (curQ && curQ.type === 'mcq' && ['1', '2', '3', '4'].includes(e.key)) {
+                const opt = curQ.options[Number(e.key) - 1];
+                if (opt) {
+                  e.preventDefault();
+                  selectMcqOption(opt.id);
+                }
+                return;
+              }
+              if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                navigateToCbtQuestion(ex.currentQuestionIndex - 1);
+                return;
+              }
+              if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                navigateToCbtQuestion(ex.currentQuestionIndex + 1);
+                return;
+              }
+            }
+          }
+
           if (
             e.key === '/' &&
             !state.activeModalId &&
-            !state.runner.activeTest &&
-            document.activeElement &&
-            !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
+            !state.legacy.activeTest &&
+            state.cbt.view === 'closed' &&
+            !isTyping
           ) {
             e.preventDefault();
             els.searchInput.focus();
@@ -4947,7 +8279,7 @@
           showToast('Owner Mode locked and key cleared');
         });
 
-        // Drag-and-Drop HTML Test Uploader
+        // Drag-and-Drop Test Uploader (.json + .html/.htm)
         els.dropzone.addEventListener('click', () => { if (!state.isPublishing) els.fileInput.click(); });
         els.dropzone.addEventListener('keydown', (e) => {
           if ((e.key === 'Enter' || e.key === ' ') && !state.isPublishing) {
