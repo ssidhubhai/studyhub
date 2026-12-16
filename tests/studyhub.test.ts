@@ -542,3 +542,65 @@ test('serializeSession and deserializeSession preserve Native CBT cbtState acros
   assert.equal(restored.cbtState.remainingTimeSec, 5088);
   assert.equal(restored.cbtState.perQuestionTimeSec['3'], 130);
 });
+
+test('getReviewPageSlice paginates large solution lists into batches of 10', () => {
+  const items = Array.from({ length: 68 }, (_, i) => ({ id: String(i + 1), num: i + 1 }));
+  const page1 = core.getReviewPageSlice(items, 10);
+  assert.equal(page1.items.length, 10);
+  assert.equal(page1.visibleCount, 10);
+  assert.equal(page1.total, 68);
+  assert.equal(page1.remaining, 58);
+  assert.equal(page1.hasMore, true);
+
+  const page7 = core.getReviewPageSlice(items, 70);
+  assert.equal(page7.items.length, 68);
+  assert.equal(page7.remaining, 0);
+  assert.equal(page7.hasMore, false);
+});
+
+test('enforceLazyImageHtml adds loading="lazy" and decoding="async" without duplicating existing attributes', () => {
+  const out = core.enforceLazyImageHtml('<p><img src="data:image/png;base64,AAA" alt="circuit"> <img src="x.png" loading="eager" decoding="sync"></p>');
+  assert.match(out, /loading="lazy"/);
+  assert.match(out, /decoding="async"/);
+  assert.match(out, /loading="eager"/);
+  assert.match(out, /decoding="sync"/);
+});
+
+test('buildAttemptRecord keeps localStorage compact and strips questionHtml, solutionHtml, and data:image payloads', () => {
+  const attempt = core.buildAttemptRecord({
+    testId: 'jee-full-68',
+    score: 200,
+    maxScore: 272,
+    correct: 52,
+    wrong: 8,
+    unattempted: 8,
+    notes: 'Check diagram data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk',
+    questionBreakdown: [
+      {
+        id: 'q1',
+        num: 1,
+        sectionId: 'phy',
+        section: 'Physics',
+        type: 'mcq',
+        status: 'correct',
+        userAnswer: 'A',
+        correctAnswer: 'A',
+        marks: 4,
+        timeSpentSec: 42,
+        overtime: false,
+        questionHtml: '<p>Huge question</p><img src="data:image/png;base64,AAAA">',
+        solutionHtml: '<p>Huge solution</p>',
+        options: [{ id: 'A', html: 'Opt A' }]
+      }
+    ]
+  }, []);
+
+  const jsonStr = JSON.stringify(attempt);
+  assert.equal(jsonStr.includes('questionHtml'), false);
+  assert.equal(jsonStr.includes('solutionHtml'), false);
+  assert.equal(jsonStr.includes('"options"'), false);
+  assert.equal(jsonStr.includes('data:image/'), false);
+  assert.equal(attempt.questionBreakdown.length, 1);
+  assert.equal(attempt.questionBreakdown[0].timeSpentSec, 42);
+});
+

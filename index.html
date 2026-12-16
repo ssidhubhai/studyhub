@@ -2113,6 +2113,62 @@
       font-size: 0.95rem;
       line-height: 1.5;
       color: var(--ink);
+      overflow-x: auto;
+    }
+
+    .question-body,
+    .solution-body {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .question-body img,
+    .option-card img,
+    .solution-body img,
+    .question-body svg:not(.katex svg),
+    .option-card svg:not(.katex svg),
+    .solution-body svg:not(.katex svg) {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 12px auto;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      box-sizing: border-box;
+    }
+
+    .question-body img,
+    .question-body svg:not(.katex svg),
+    .solution-body img,
+    .solution-body svg:not(.katex svg) {
+      cursor: zoom-in;
+      transition: transform 130ms var(--ease), box-shadow 130ms var(--ease);
+    }
+
+    .question-body img:hover,
+    .question-body svg:not(.katex svg):hover,
+    .solution-body img:hover,
+    .solution-body svg:not(.katex svg):hover {
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Protect KaTeX inline math SVGs (radicals, braces, stretchable arrows) */
+    .katex svg,
+    .question-body .katex svg,
+    .option-card .katex svg,
+    .solution-body .katex svg {
+      max-width: none;
+      height: inherit;
+      display: inline;
+      margin: 0;
+      background: transparent;
+      padding: 0;
+      border: 0;
+      box-sizing: content-box;
+      cursor: inherit;
+      box-shadow: none;
     }
 
     .cbt-num-wrap {
@@ -2679,6 +2735,111 @@
       color: var(--ink);
     }
 
+    .cbt-review-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cbt-review-count-hint {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Click-to-Zoom Diagram Lightbox */
+    .cbt-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 160ms var(--ease);
+    }
+
+    .cbt-lightbox-backdrop[hidden] { display: none; }
+    .cbt-lightbox-backdrop.is-open { opacity: 1; }
+
+    .cbt-lightbox-dialog {
+      position: relative;
+      width: min(980px, 95vw);
+      max-height: 92vh;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: var(--radius-lg);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .cbt-lightbox-head {
+      padding: 10px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cbt-lightbox-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .cbt-lightbox-close {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cbt-lightbox-close:hover { background: #f1f5f9; }
+
+    .cbt-lightbox-stage {
+      padding: 20px;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      min-height: 220px;
+    }
+
+    .cbt-lightbox-stage img,
+    .cbt-lightbox-stage svg {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: auto;
+    }
+
+    .cbt-lightbox-stage svg.is-zoomed-svg {
+      min-width: min(680px, 84vw);
+    }
+
     .cbt-toast-region {
       position: fixed;
       right: 18px;
@@ -3121,7 +3282,7 @@
           </div>
 
           <div id="cbtQScrollArea" class="cbt-q-scroll">
-            <div id="cbtQuestionHtml" class="cbt-q-html"></div>
+            <div id="cbtQuestionHtml" class="cbt-q-html question-body"></div>
 
             <div id="cbtMcqOptions" class="cbt-mcq-list" hidden></div>
 
@@ -3290,6 +3451,10 @@
             <div id="cbtReviewFilters" class="segmented" role="group" aria-label="Filter solutions"></div>
           </div>
           <div id="cbtReviewList" class="cbt-review-list"></div>
+          <div id="cbtReviewFooter" class="cbt-review-footer" hidden>
+            <span id="cbtReviewCountHint" class="cbt-review-count-hint"></span>
+            <button type="button" id="cbtLoadMoreBtn" class="btn btn-primary btn-sm">Load 10 More</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3560,6 +3725,22 @@
           <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete Permanently</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Diagram Zoom Lightbox -->
+  <div id="cbtLightboxBackdrop" class="cbt-lightbox-backdrop" hidden>
+    <div class="cbt-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Diagram Zoom">
+      <div class="cbt-lightbox-head">
+        <span class="cbt-lightbox-title">Diagram Preview · Press Esc or click outside to close</span>
+        <button type="button" id="cbtLightboxCloseBtn" class="cbt-lightbox-close" aria-label="Close zoomed diagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+          </svg>
+          Close
+        </button>
+      </div>
+      <div id="cbtLightboxStage" class="cbt-lightbox-stage"></div>
     </div>
   </div>
 
@@ -4263,6 +4444,42 @@
         return 0;
       }
 
+      const REVIEW_PAGE_SIZE = 10;
+
+      function stripInlineDataImages(value, maxLen) {
+        if (value === undefined || value === null) return undefined;
+        let str = String(value);
+        if (/data:image\//i.test(str)) {
+          str = str.replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, '[image]');
+        }
+        const limit = Number.isFinite(Number(maxLen)) && Number(maxLen) > 0 ? Number(maxLen) : 2000;
+        if (str.length > limit) {
+          str = str.slice(0, limit);
+        }
+        return str;
+      }
+
+      function getReviewPageSlice(list, visibleCount) {
+        const arr = Array.isArray(list) ? list : [];
+        const limit = Math.max(0, Math.min(arr.length, Math.round(Number(visibleCount) || REVIEW_PAGE_SIZE)));
+        return {
+          items: arr.slice(0, limit),
+          visibleCount: limit,
+          total: arr.length,
+          remaining: Math.max(0, arr.length - limit),
+          hasMore: arr.length > limit
+        };
+      }
+
+      function enforceLazyImageHtml(html) {
+        return String(html || '').replace(/<img\b([^>]*)>/gi, (full, attrs) => {
+          let nextAttrs = attrs || '';
+          if (!/\bloading\s*=/i.test(nextAttrs)) nextAttrs += ' loading="lazy"';
+          if (!/\bdecoding\s*=/i.test(nextAttrs)) nextAttrs += ' decoding="async"';
+          return `<img${nextAttrs}>`;
+        });
+      }
+
       function buildAttemptRecord(input, existingAttempts) {
         const list = Array.isArray(existingAttempts) ? existingAttempts : [];
         const maxNum = list.reduce((acc, a) => Math.max(acc, Number(a.attemptNumber) || 0), 0);
@@ -4289,8 +4506,8 @@
               status: q.status === 'correct' || q.status === 'wrong' || q.status === 'unattempted'
                 ? q.status
                 : (q.isCorrect === true ? 'correct' : q.isCorrect === false ? 'wrong' : 'unattempted'),
-              userAnswer: q.userAnswer !== undefined ? String(q.userAnswer) : undefined,
-              correctAnswer: q.correctAnswer !== undefined ? String(q.correctAnswer) : undefined,
+              userAnswer: stripInlineDataImages(q.userAnswer, 500),
+              correctAnswer: stripInlineDataImages(q.correctAnswer, 500),
               ...(q.marks !== undefined ? { marks: Number(q.marks) } : {}),
               ...(q.timeSpentSec !== undefined ? { timeSpentSec: Math.max(0, Math.round(Number(q.timeSpentSec) || 0)) } : {}),
               ...(q.overtime !== undefined ? { overtime: Boolean(q.overtime) } : {})
@@ -4316,7 +4533,7 @@
           ...(Array.isArray(input.sectionStats) && input.sectionStats.length > 0 ? { sectionStats: input.sectionStats } : {}),
           ...(input.speedQuadrants && typeof input.speedQuadrants === 'object' ? { speedQuadrants: input.speedQuadrants } : {}),
           ...(breakdown && breakdown.length > 0 ? { questionBreakdown: breakdown } : {}),
-          notes: String(input.notes || '').trim()
+          notes: (stripInlineDataImages(input.notes || '', 8000) || '').trim()
         };
       }
 
@@ -4592,6 +4809,10 @@
         deserializeSession,
         getTestStatus,
         computeAccuracy,
+        REVIEW_PAGE_SIZE,
+        stripInlineDataImages,
+        getReviewPageSlice,
+        enforceLazyImageHtml,
         buildAttemptRecord,
         computeDashboardStats,
         getTestPerformanceSummary,
@@ -4695,7 +4916,12 @@
           report: {
             attempt: null,
             evalResult: null,
-            reviewFilter: 'all'
+            reviewFilter: 'all',
+            visibleCount: REVIEW_PAGE_SIZE,
+            renderedCount: 0,
+            rafId: 0,
+            rafToken: 0,
+            observer: null
           }
         },
         analysis: {
@@ -4841,6 +5067,12 @@
         cbtSaveNotesBtn: document.getElementById('cbtSaveNotesBtn'),
         cbtReviewFilters: document.getElementById('cbtReviewFilters'),
         cbtReviewList: document.getElementById('cbtReviewList'),
+        cbtReviewFooter: document.getElementById('cbtReviewFooter'),
+        cbtReviewCountHint: document.getElementById('cbtReviewCountHint'),
+        cbtLoadMoreBtn: document.getElementById('cbtLoadMoreBtn'),
+        cbtLightboxBackdrop: document.getElementById('cbtLightboxBackdrop'),
+        cbtLightboxStage: document.getElementById('cbtLightboxStage'),
+        cbtLightboxCloseBtn: document.getElementById('cbtLightboxCloseBtn'),
         cbtToastRegion: document.getElementById('cbtToastRegion'),
 
         finishModalBackdrop: document.getElementById('finishModalBackdrop'),
@@ -5231,9 +5463,13 @@
               }
             });
           });
+          tpl.content.querySelectorAll('img').forEach((img) => {
+            if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
+            if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+          });
           return tpl.innerHTML;
         } catch (e) {
-          return raw.replace(/<script[\s\S]*?<\/script>/gi, '');
+          return enforceLazyImageHtml(raw.replace(/<script[\s\S]*?<\/script>/gi, ''));
         }
       }
 
@@ -5258,9 +5494,79 @@
         }
       }
 
+      function cancelKaTeXQueue() {
+        if (state.cbt && state.cbt.report) {
+          if (state.cbt.report.rafId) {
+            cancelAnimationFrame(state.cbt.report.rafId);
+            state.cbt.report.rafId = 0;
+          }
+          state.cbt.report.rafToken = (state.cbt.report.rafToken || 0) + 1;
+        }
+      }
+
+      function queueKaTeXPerCard(cardElementLists, resetExisting) {
+        const rep = state.cbt.report;
+        if (resetExisting) cancelKaTeXQueue();
+        if (!Array.isArray(cardElementLists) || cardElementLists.length === 0) return;
+
+        const token = rep.rafToken;
+        let idx = 0;
+
+        const step = () => {
+          if (rep.rafToken !== token || state.cbt.view !== 'report') {
+            rep.rafId = 0;
+            return;
+          }
+          const cardTargets = cardElementLists[idx++];
+          if (Array.isArray(cardTargets)) {
+            for (const target of cardTargets) {
+              if (target && target.isConnected) {
+                renderKaTeX(target);
+              }
+            }
+          }
+          if (idx < cardElementLists.length) {
+            rep.rafId = requestAnimationFrame(step);
+          } else {
+            rep.rafId = 0;
+          }
+        };
+
+        rep.rafId = requestAnimationFrame(step);
+      }
+
       function flushPendingKaTeX() {
         if (typeof global.renderMathInElement !== 'function') return;
         document.querySelectorAll('[data-katex-pending="1"]').forEach((el) => renderKaTeX(el));
+      }
+
+      function openDiagramLightbox(sourceEl) {
+        if (!sourceEl || !els.cbtLightboxBackdrop || !els.cbtLightboxStage) return;
+        if (sourceEl.closest && sourceEl.closest('.katex')) return;
+        const tag = sourceEl.tagName ? sourceEl.tagName.toLowerCase() : '';
+        if (tag !== 'img' && tag !== 'svg') return;
+
+        els.cbtLightboxStage.textContent = '';
+        const clone = sourceEl.cloneNode(true);
+        if (tag === 'img') {
+          clone.removeAttribute('loading');
+        } else {
+          clone.classList.add('is-zoomed-svg');
+        }
+        els.cbtLightboxStage.appendChild(clone);
+        els.cbtLightboxBackdrop.hidden = false;
+        requestAnimationFrame(() => els.cbtLightboxBackdrop.classList.add('is-open'));
+      }
+
+      function closeDiagramLightbox() {
+        if (!els.cbtLightboxBackdrop) return;
+        els.cbtLightboxBackdrop.classList.remove('is-open');
+        setTimeout(() => {
+          if (!els.cbtLightboxBackdrop.classList.contains('is-open')) {
+            els.cbtLightboxBackdrop.hidden = true;
+            if (els.cbtLightboxStage) els.cbtLightboxStage.textContent = '';
+          }
+        }, 160);
       }
 
       function playPaceChime(tone) {
@@ -5486,8 +5792,18 @@
         }
       }
 
+      function disconnectReviewObserver() {
+        if (state.cbt && state.cbt.report && state.cbt.report.observer) {
+          state.cbt.report.observer.disconnect();
+          state.cbt.report.observer = null;
+        }
+      }
+
       function closeCbtOverlay() {
         stopCbtLoops();
+        cancelKaTeXQueue();
+        disconnectReviewObserver();
+        closeDiagramLightbox();
         state.cbt.activeTest = null;
         state.cbt.testData = null;
         state.cbt.exam.submitModalOpen = false;
@@ -5991,7 +6307,7 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             const isSel = curAns && (curAns.toLowerCase() === opt.id.toLowerCase() || curAns.toLowerCase() === opt.label.toLowerCase());
-            btn.className = 'cbt-mcq-opt' + (isSel ? ' is-selected' : '');
+            btn.className = 'cbt-mcq-opt option-card' + (isSel ? ' is-selected' : '');
             btn.dataset.optId = opt.id;
             btn.dataset.optIdx = String(optIdx);
 
@@ -6197,8 +6513,8 @@
         removeSessionFromStorage(testItem.id);
         if (window.location.hash.startsWith('#cbt=')) setActiveCbtHash(null);
 
-        renderAll();
         openCbtReportView(testItem, testData, attempt, evalResult);
+        requestAnimationFrame(() => renderAll());
         showToast(`Submitted Attempt #${attempt.attemptNumber}: ${attempt.score}/${attempt.maxScore} (${attempt.accuracy}%)`);
       }
 
@@ -6221,14 +6537,58 @@
         });
       }
 
+      function renderCbtReviewFilterTabs(list, filter) {
+        let wrong = 0;
+        let overtime = 0;
+        let unattempted = 0;
+        let correct = 0;
+        for (let i = 0; i < list.length; i++) {
+          const q = list[i];
+          if (q.status === 'wrong') wrong++;
+          else if (q.status === 'unattempted') unattempted++;
+          else if (q.status === 'correct') correct++;
+          if (q.overtime) overtime++;
+        }
+        const counts = { all: list.length, wrong, overtime, unattempted, correct };
+
+        els.cbtReviewFilters.textContent = '';
+        [
+          ['all', `All (${counts.all})`],
+          ['wrong', `Wrong (${counts.wrong})`],
+          ['overtime', `Overtime (${counts.overtime})`],
+          ['unattempted', `Unattempted (${counts.unattempted})`],
+          ['correct', `Correct (${counts.correct})`]
+        ].forEach(([id, label]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'seg-btn';
+          btn.textContent = label;
+          btn.setAttribute('aria-pressed', String(filter === id));
+          btn.addEventListener('click', () => {
+            if (state.cbt.report.reviewFilter === id) return;
+            state.cbt.report.reviewFilter = id;
+            state.cbt.report.visibleCount = REVIEW_PAGE_SIZE;
+            renderCbtReviewSection(false);
+          });
+          els.cbtReviewFilters.appendChild(btn);
+        });
+      }
+
       function openCbtReportView(testItem, testData, attempt, evalResultOverride) {
         const evalResult = evalResultOverride || reconstructEvalForSavedAttempt(testData, attempt);
+        cancelKaTeXQueue();
+        disconnectReviewObserver();
         state.cbt.activeTest = testItem;
         state.cbt.testData = testData;
         state.cbt.report = {
           attempt,
           evalResult,
-          reviewFilter: 'all'
+          reviewFilter: 'all',
+          visibleCount: REVIEW_PAGE_SIZE,
+          renderedCount: 0,
+          rafId: 0,
+          rafToken: (state.cbt.report ? state.cbt.report.rafToken : 0) + 1,
+          observer: null
         };
 
         els.cbtReportAttemptMeta.textContent = (attempt.redoMode ? 'Redo Drill · ' : '') + `Attempt #${attempt.attemptNumber} · ${formatDate(attempt.timestamp, true)}`;
@@ -6323,44 +6683,167 @@
         });
 
         els.cbtReportNotesInput.value = attempt.notes || '';
-        renderCbtReviewSection();
+        renderCbtReviewFilterTabs(evalResult.evaluatedQuestions, 'all');
+        els.cbtReviewList.textContent = '';
+        els.cbtReviewFooter.hidden = true;
+
         setCbtView('report');
-        els.cbtReportView.scrollTop = 0;
+
+        // Defer detailed 10-card rendering & per-card KaTeX so Performance Summary paints instantly
+        const scheduledToken = state.cbt.report.rafToken;
+        requestAnimationFrame(() => {
+          if (state.cbt.view === 'report' && state.cbt.report.rafToken === scheduledToken) {
+            els.cbtReportView.scrollTop = 0;
+            renderCbtReviewSection(false);
+          }
+        });
       }
 
-      function renderCbtReviewSection() {
+      function setupReviewIntersectionObserver() {
+        disconnectReviewObserver();
+        if (typeof global.IntersectionObserver !== 'function' || !els.cbtReviewFooter || els.cbtReviewFooter.hidden) return;
+        const obs = new global.IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && state.cbt.view === 'report' && !els.cbtReviewFooter.hidden) {
+              loadMoreCbtReviewCards();
+              break;
+            }
+          }
+        }, { root: els.cbtReportView, rootMargin: '220px' });
+        obs.observe(els.cbtReviewFooter);
+        state.cbt.report.observer = obs;
+      }
+
+      function loadMoreCbtReviewCards() {
         const evalResult = state.cbt.report.evalResult;
         if (!evalResult) return;
-        const filter = state.cbt.report.reviewFilter || 'all';
+        state.cbt.report.visibleCount = (state.cbt.report.visibleCount || REVIEW_PAGE_SIZE) + REVIEW_PAGE_SIZE;
+        renderCbtReviewSection(true);
+      }
+
+      function buildCbtReviewCard(q, cardMathTargets) {
+        const card = document.createElement('article');
+        card.className = 'cbt-review-card';
+
+        const head = document.createElement('div');
+        head.className = 'cbt-review-card-head';
+
+        const left = document.createElement('div');
+        left.className = 'cbt-review-q-meta';
+        const numSpan = document.createElement('strong');
+        numSpan.textContent = `Q${q.num}`;
+        const secSpan = document.createElement('span');
+        secSpan.textContent = `· ${q.section}`;
+        const stSpan = document.createElement('span');
+        stSpan.className = 'cbt-rev-status ' + (q.status === 'correct' ? 'is-correct' : q.status === 'wrong' ? 'is-wrong' : 'is-unattempted');
+        stSpan.textContent = q.status === 'correct' ? 'Correct' : q.status === 'wrong' ? 'Wrong' : 'Unattempted';
+        left.append(numSpan, secSpan, stSpan);
+        if (q.overtime) {
+          const ot = document.createElement('span');
+          ot.className = 'cbt-q-overtime-flag';
+          ot.textContent = 'OVERTIME';
+          left.appendChild(ot);
+        }
+
+        const right = document.createElement('div');
+        right.className = 'cbt-review-q-meta';
+        right.style.fontFamily = 'var(--font-mono)';
+        right.textContent = `${q.marks > 0 ? '+' + q.marks : q.marks} marks · ${formatClock(q.timeSpentSec)}`;
+
+        head.append(left, right);
+        card.appendChild(head);
+
+        const body = document.createElement('div');
+        body.className = 'cbt-review-card-body';
+
+        const qHtmlEl = document.createElement('div');
+        qHtmlEl.className = 'cbt-q-html question-body';
+        qHtmlEl.style.fontSize = '0.94rem';
+        qHtmlEl.innerHTML = sanitizeQuestionHtml(q.questionHtml);
+        cardMathTargets.push(qHtmlEl);
+        body.appendChild(qHtmlEl);
+
+        if (q.type === 'mcq' && Array.isArray(q.options) && q.options.length > 0) {
+          const optsGrid = document.createElement('div');
+          optsGrid.className = 'cbt-review-opts';
+          const userAnsNorm = String(q.userAnswer || '').trim().toLowerCase();
+          const corrAnsNorm = String(q.correctAnswer || '').trim().toLowerCase();
+          q.options.forEach((opt, optIdx) => {
+            const optIdNorm = String(opt.id || '').trim().toLowerCase();
+            const optLblNorm = String(opt.label || '').trim().toLowerCase();
+            const isCorrectOpt = corrAnsNorm && (corrAnsNorm === optIdNorm || corrAnsNorm === optLblNorm);
+            const isUserOpt = userAnsNorm && (userAnsNorm === optIdNorm || userAnsNorm === optLblNorm);
+            const optEl = document.createElement('div');
+            optEl.className = 'cbt-review-opt option-card'
+              + (isCorrectOpt ? ' is-correct-ans' : '')
+              + (!isCorrectOpt && isUserOpt ? ' is-wrong-ans' : '');
+
+            const badge = document.createElement('span');
+            badge.className = 'cbt-opt-key';
+            badge.textContent = opt.label || String.fromCharCode(65 + optIdx);
+
+            const optBody = document.createElement('div');
+            optBody.className = 'cbt-opt-body';
+            optBody.innerHTML = sanitizeQuestionHtml(opt.html);
+            cardMathTargets.push(optBody);
+
+            optEl.append(badge, optBody);
+            optsGrid.appendChild(optEl);
+          });
+          body.appendChild(optsGrid);
+        }
+
+        const ansRow = document.createElement('div');
+        ansRow.className = 'cbt-review-ans-row';
+        const uSpan = document.createElement('span');
+        uSpan.textContent = 'Your Answer: ';
+        const uStrong = document.createElement('strong');
+        uStrong.textContent = q.userAnswer || '—';
+        uStrong.style.color = q.status === 'correct' ? 'var(--success)' : q.status === 'wrong' ? 'var(--danger)' : 'var(--ink-muted)';
+        uSpan.appendChild(uStrong);
+
+        const cSpan = document.createElement('span');
+        cSpan.textContent = 'Correct Answer: ';
+        const cStrong = document.createElement('strong');
+        cStrong.textContent = q.correctAnswer || '—';
+        cStrong.style.color = 'var(--success)';
+        cSpan.appendChild(cStrong);
+
+        ansRow.append(uSpan, cSpan);
+        body.appendChild(ansRow);
+
+        if (q.solutionHtml) {
+          const solBox = document.createElement('div');
+          solBox.className = 'cbt-solution-box';
+          const solTitle = document.createElement('span');
+          solTitle.className = 'cbt-solution-title';
+          solTitle.textContent = 'Official Solution';
+          const solContent = document.createElement('div');
+          solContent.className = 'solution-body';
+          solContent.innerHTML = sanitizeQuestionHtml(q.solutionHtml);
+          cardMathTargets.push(solContent);
+          solBox.append(solTitle, solContent);
+          body.appendChild(solBox);
+        }
+
+        card.appendChild(body);
+        return card;
+      }
+
+      function renderCbtReviewSection(appendOnly) {
+        const rep = state.cbt.report;
+        const evalResult = rep.evalResult;
+        if (!evalResult) return;
+        const filter = rep.reviewFilter || 'all';
         const list = evalResult.evaluatedQuestions;
 
-        const counts = {
-          all: list.length,
-          wrong: list.filter((q) => q.status === 'wrong').length,
-          overtime: list.filter((q) => q.overtime).length,
-          unattempted: list.filter((q) => q.status === 'unattempted').length,
-          correct: list.filter((q) => q.status === 'correct').length
-        };
-
-        els.cbtReviewFilters.textContent = '';
-        [
-          ['all', `All (${counts.all})`],
-          ['wrong', `Wrong (${counts.wrong})`],
-          ['overtime', `Overtime (${counts.overtime})`],
-          ['unattempted', `Unattempted (${counts.unattempted})`],
-          ['correct', `Correct (${counts.correct})`]
-        ].forEach(([id, label]) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'seg-btn';
-          btn.textContent = label;
-          btn.setAttribute('aria-pressed', String(filter === id));
-          btn.addEventListener('click', () => {
-            state.cbt.report.reviewFilter = id;
-            renderCbtReviewSection();
-          });
-          els.cbtReviewFilters.appendChild(btn);
-        });
+        if (!appendOnly) {
+          renderCbtReviewFilterTabs(list, filter);
+          cancelKaTeXQueue();
+          disconnectReviewObserver();
+          els.cbtReviewList.textContent = '';
+          rep.renderedCount = 0;
+        }
 
         const filtered = list.filter((q) => {
           if (filter === 'wrong') return q.status === 'wrong';
@@ -6370,95 +6853,45 @@
           return true;
         });
 
-        els.cbtReviewList.textContent = '';
         if (filtered.length === 0) {
           const p = document.createElement('p');
           p.className = 'field-hint';
           p.style.padding = '12px 0';
           p.textContent = 'No questions match this filter.';
           els.cbtReviewList.appendChild(p);
+          els.cbtReviewFooter.hidden = true;
           return;
         }
 
+        const sliceInfo = getReviewPageSlice(filtered, rep.visibleCount || REVIEW_PAGE_SIZE);
+        const startIdx = appendOnly ? Math.min(rep.renderedCount || 0, sliceInfo.visibleCount) : 0;
+        const batch = sliceInfo.items.slice(startIdx);
+
         const frag = document.createDocumentFragment();
-        filtered.forEach((q) => {
-          const card = document.createElement('article');
-          card.className = 'cbt-review-card';
-
-          const head = document.createElement('div');
-          head.className = 'cbt-review-card-head';
-
-          const left = document.createElement('div');
-          left.className = 'cbt-review-q-meta';
-          const numSpan = document.createElement('strong');
-          numSpan.textContent = `Q${q.num}`;
-          const secSpan = document.createElement('span');
-          secSpan.textContent = `· ${q.section}`;
-          const stSpan = document.createElement('span');
-          stSpan.className = 'cbt-rev-status ' + (q.status === 'correct' ? 'is-correct' : q.status === 'wrong' ? 'is-wrong' : 'is-unattempted');
-          stSpan.textContent = q.status === 'correct' ? 'Correct' : q.status === 'wrong' ? 'Wrong' : 'Unattempted';
-          left.append(numSpan, secSpan, stSpan);
-          if (q.overtime) {
-            const ot = document.createElement('span');
-            ot.className = 'cbt-q-overtime-flag';
-            ot.textContent = 'OVERTIME';
-            left.appendChild(ot);
-          }
-
-          const right = document.createElement('div');
-          right.className = 'cbt-review-q-meta';
-          right.style.fontFamily = 'var(--font-mono)';
-          right.textContent = `${q.marks > 0 ? '+' + q.marks : q.marks} marks · ${formatClock(q.timeSpentSec)}`;
-
-          head.append(left, right);
-          card.appendChild(head);
-
-          const body = document.createElement('div');
-          body.className = 'cbt-review-card-body';
-
-          const qHtmlEl = document.createElement('div');
-          qHtmlEl.className = 'cbt-q-html';
-          qHtmlEl.style.fontSize = '0.94rem';
-          qHtmlEl.innerHTML = sanitizeQuestionHtml(q.questionHtml);
-          renderKaTeX(qHtmlEl);
-          body.appendChild(qHtmlEl);
-
-          const ansRow = document.createElement('div');
-          ansRow.className = 'cbt-review-ans-row';
-          const uSpan = document.createElement('span');
-          uSpan.textContent = 'Your Answer: ';
-          const uStrong = document.createElement('strong');
-          uStrong.textContent = q.userAnswer || '—';
-          uStrong.style.color = q.status === 'correct' ? 'var(--success)' : q.status === 'wrong' ? 'var(--danger)' : 'var(--ink-muted)';
-          uSpan.appendChild(uStrong);
-
-          const cSpan = document.createElement('span');
-          cSpan.textContent = 'Correct Answer: ';
-          const cStrong = document.createElement('strong');
-          cStrong.textContent = q.correctAnswer || '—';
-          cStrong.style.color = 'var(--success)';
-          cSpan.appendChild(cStrong);
-
-          ansRow.append(uSpan, cSpan);
-          body.appendChild(ansRow);
-
-          if (q.solutionHtml) {
-            const solBox = document.createElement('div');
-            solBox.className = 'cbt-solution-box';
-            const solTitle = document.createElement('span');
-            solTitle.className = 'cbt-solution-title';
-            solTitle.textContent = 'Official Solution';
-            const solContent = document.createElement('div');
-            solContent.innerHTML = sanitizeQuestionHtml(q.solutionHtml);
-            renderKaTeX(solContent);
-            solBox.append(solTitle, solContent);
-            body.appendChild(solBox);
-          }
-
-          card.appendChild(body);
+        const cardMathBatches = [];
+        batch.forEach((q) => {
+          const cardTargets = [];
+          const card = buildCbtReviewCard(q, cardTargets);
           frag.appendChild(card);
+          if (cardTargets.length > 0) cardMathBatches.push(cardTargets);
         });
         els.cbtReviewList.appendChild(frag);
+        rep.renderedCount = sliceInfo.visibleCount;
+
+        if (sliceInfo.hasMore) {
+          els.cbtReviewFooter.hidden = false;
+          els.cbtReviewCountHint.textContent = `Showing ${sliceInfo.visibleCount} of ${sliceInfo.total} questions`;
+          const nextBatchCount = Math.min(REVIEW_PAGE_SIZE, sliceInfo.remaining);
+          els.cbtLoadMoreBtn.textContent = `Load ${nextBatchCount} More (${sliceInfo.remaining} remaining)`;
+          setupReviewIntersectionObserver();
+        } else {
+          els.cbtReviewFooter.hidden = true;
+          disconnectReviewObserver();
+        }
+
+        if (cardMathBatches.length > 0) {
+          queueKaTeXPerCard(cardMathBatches, !appendOnly);
+        }
       }
 
       async function openFullReportForSavedAttempt(testItem, attempt) {
@@ -8033,6 +8466,24 @@
           }
         });
 
+        // Review Load More & Diagram Lightbox Zoom
+        els.cbtLoadMoreBtn.addEventListener('click', loadMoreCbtReviewCards);
+        const handleDiagramZoomClick = (e) => {
+          const target = e.target && e.target.closest ? e.target.closest('img, svg') : null;
+          if (!target) return;
+          if (target.closest('.katex')) return;
+          if (!target.closest('.question-body, .solution-body')) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openDiagramLightbox(target);
+        };
+        els.cbtQuestionHtml.addEventListener('click', handleDiagramZoomClick);
+        els.cbtReviewList.addEventListener('click', handleDiagramZoomClick);
+        els.cbtLightboxCloseBtn.addEventListener('click', closeDiagramLightbox);
+        els.cbtLightboxBackdrop.addEventListener('click', (e) => {
+          if (e.target === els.cbtLightboxBackdrop) closeDiagramLightbox();
+        });
+
         // Auto-save on page leave / tab switch
         window.addEventListener('beforeunload', () => {
           if (state.legacy.activeTest) persistLegacySession(true);
@@ -8150,6 +8601,11 @@
             return;
           }
           if (e.key === 'Escape') {
+            if (els.cbtLightboxBackdrop && !els.cbtLightboxBackdrop.hidden) {
+              e.preventDefault();
+              closeDiagramLightbox();
+              return;
+            }
             if (state.cbt.view === 'exam' && state.cbt.exam.submitModalOpen) {
               e.preventDefault();
               closeCbtSubmitModal();
