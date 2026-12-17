@@ -3,6 +3,23 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import {
+  createTimestampTimerState,
+  computeTimerSnapshot,
+  pauseTimestampTimer,
+  resumeTimestampTimer,
+  switchQuestionTimer,
+} from '../src/lib/timer';
+import {
+  extractTargetedReattemptIds,
+  buildBookmarkId,
+  resolveBookmarkSubject,
+} from '../src/lib/cbt-helpers';
+import {
+  buildFullBackupPayload,
+  mergeFullBackupPayload,
+  sanitizeAttemptForStorage,
+} from '../src/lib/db';
 
 function loadStudyHubCore() {
   const htmlPath = path.resolve(process.cwd(), 'index.html');
@@ -603,4 +620,392 @@ test('buildAttemptRecord keeps localStorage compact and strips questionHtml, sol
   assert.equal(attempt.questionBreakdown.length, 1);
   assert.equal(attempt.questionBreakdown[0].timeSpentSec, 42);
 });
+
+test('validateStudyHubTest rejects invalid keys, mismatched sections, and control-character LaTeX corruptions', () => {
+  const broken = {
+    schemaVersion: 'studyhub-cbt-v1',
+    title: 'Broken Test',
+    sections: [{ id: 'sec1', name: 'Physics' }],
+    questions: [
+      {
+        number: 43,
+        sectionId: 'sec1',
+        type: 'mcq',
+        questionHtml: 'Find $\u0008eta$ when $\u000crac{a}{b} = \u0009heta$ and $\u000dho = 2$',
+        options: ['A) 1', '2', '3', '4'],
+        correctOptionIndex: 1
+      },
+      {
+        number: 44,
+        sectionId: 'sec1',
+        type: 'mcq',
+        questionHtml: 'Out of range key',
+        options: ['1', '2', '3', '4'],
+        correctOptionIndex: 4
+      },
+      {
+        number: 45,
+        sectionId: 'missing-sec',
+        type: 'numerical',
+        questionHtml: 'Bad numerical key',
+        correctAnswer: '12'
+      }
+    ]
+  };
+
+  const res = core.validateStudyHubTest(broken);
+  assert.equal(res.valid, false);
+  assert.ok(res.errors.some((e: string) => /Q43:.*\\b.*\\beta/i.test(e)));
+  assert.ok(res.errors.some((e: string) => /Q43:.*\\f.*\\frac/i.test(e)));
+  assert.ok(res.errors.some((e: string) => /Q43:.*\\t.*\\theta/i.test(e)));
+  assert.ok(res.errors.some((e: string) => /Q43:.*\\r.*\\rho/i.test(e)));
+  assert.ok(res.errors.some((e: string) => /Q44: Invalid correctOptionIndex \(expected 0-3, got 4\)/.test(e)));
+  assert.ok(res.errors.some((e: string) => /Q45: sectionId "missing-sec"/.test(e)));
+  assert.ok(res.errors.some((e: string) => /Q45: Invalid numerical correctAnswer/.test(e)));
+  assert.ok(res.warnings.some((w: string) => /Q43 Option A: Redundant prefix "A\)"/.test(w)));
+});
+
+test('sanitizeStudyHubTest heals control characters, normalizes string keys, and strips redundant prefixes', () => {
+  const dirty = {
+    schemaVersion: 'studyhub-cbt-v1',
+    title: 'Healable Test',
+    sections: [{ id: 'phy', name: 'Physics' }],
+    questions: [
+      {
+        number: 1,
+        sectionId: 'phy',
+        type: 'mcq',
+        questionHtml: 'Given $\u0008eta = \u000crac{1}{2}$, angle $\u0009heta$, density $\u000dho$',
+        options: ['A) $1$', 'b. $2$', '(2) $(t^3 - 6t^2)$', '(B) and (E) only'],
+        correctOptionIndex: 'C',
+        solutionHtml: 'Use $\u0009ext{slope} = \u0008ar{v}$'
+      },
+      {
+        number: 2,
+        sectionId: 'phy',
+        type: 'numerical',
+        questionHtml: 'Compute x',
+        correctAnswer: '42.5'
+      }
+    ]
+  };
+
+  const healed = core.sanitizeStudyHubTest(dirty);
+  const check = core.validateStudyHubTest(healed);
+  assert.equal(check.valid, true);
+  assert.equal(check.warnings.length, 0);
+  assert.equal(healed.questions[0].questionHtml, 'Given $\\beta = \\frac{1}{2}$, angle $\\theta$, density $\\rho$');
+  assert.equal(healed.questions[0].solutionHtml, 'Use $\\text{slope} = \\bar{v}$');
+  assert.equal(healed.questions[0].correctOptionIndex, 2);
+  assert.deepEqual([...healed.questions[0].options], ['$1$', '$2$', '$(t^3 - 6t^2)$', '(B) and (E) only']);
+  assert.equal(healed.questions[1].correctAnswer, 42.5);
+});
+
+test('stripOptionPrefix removes redundant labels without breaking math or multi-statement JEE options', () => {
+  assert.equal(core.stripOptionPrefix('c) $42\\text{ ms}^{-1}$'), '$42\\text{ ms}^{-1}$');
+  assert.equal(core.stripOptionPrefix('(2) $(t^3 - 6t^2)$'), '$(t^3 - 6t^2)$');
+  assert.equal(core.stripOptionPrefix('1. Constant acceleration'), 'Constant acceleration');
+  assert.equal(core.stripOptionPrefix('(t^3 - 6t^2)'), '(t^3 - 6t^2)');
+  assert.equal(core.stripOptionPrefix('(B) and (E) only'), '(B) and (E) only');
+  assert.equal(core.stripOptionPrefix('(a) $\\to$ (i), (b) $\\to$ (iii)'), '(a) $\\to$ (i), (b) $\\to$ (iii)');
+  assert.equal(core.stripOptionPrefix('(a) $36\\text{ km}$, (b) $60\\text{ s}$'), '(a) $36\\text{ km}$, (b) $60\\text{ s}$');
+});
+
+test('parseCbtTestJson and evaluateCbtExam support correctOptionIndex and mark missing/out-of-range keys as Unverified Key', () => {
+  const testData = core.parseCbtTestJson({
+    schemaVersion: 'studyhub-cbt-v1',
+    title: 'Defensive Grading Test',
+    sections: [{ id: 'phy', name: 'Physics' }],
+    questions: [
+      {
+        id: 'q1',
+        number: 1,
+        sectionId: 'phy',
+        type: 'mcq',
+        questionHtml: 'Valid correctOptionIndex 1 (Option B)',
+        options: ['10', '20', '30', '40'],
+        correctOptionIndex: 1
+      },
+      {
+        id: 'q2',
+        number: 2,
+        sectionId: 'phy',
+        type: 'mcq',
+        questionHtml: 'Out-of-range correctOptionIndex 4',
+        options: ['10', '20', '30', '40'],
+        correctOptionIndex: 4
+      },
+      {
+        id: 'q3',
+        number: 3,
+        sectionId: 'phy',
+        type: 'numerical',
+        questionHtml: 'Missing numerical key',
+        correctAnswer: null
+      }
+    ]
+  });
+
+  assert.equal(testData.questions[0].num, 1);
+  assert.equal(testData.questions[0].correctAnswer, 'B');
+  assert.equal(testData.questions[0].keyStatus, 'verified');
+  assert.equal(testData.questions[1].keyStatus, 'unverified');
+  assert.equal(testData.questions[2].keyStatus, 'unverified');
+
+  const res = core.evaluateCbtExam(testData, {
+    answers: { q1: 'B', q2: 'A', q3: '15' },
+    perQuestionTimeSec: { q1: 20, q2: 25, q3: 30 },
+    elapsedSeconds: 75
+  });
+
+  assert.equal(res.score, 4);
+  assert.equal(res.maxScore, 4);
+  assert.equal(res.correct, 1);
+  assert.equal(res.wrong, 0);
+  assert.equal(res.unverified, 2);
+  assert.equal(res.accuracy, 100);
+  assert.equal(res.questionBreakdown[0].status, 'correct');
+  assert.equal(res.questionBreakdown[1].status, 'unverified');
+  assert.equal(res.questionBreakdown[1].marks, 0);
+  assert.equal(res.questionBreakdown[1].correctAnswer, 'Missing Key (0 marks)');
+  assert.equal(res.questionBreakdown[2].status, 'unverified');
+  assert.equal(res.questionBreakdown[2].marks, 0);
+});
+
+test('recalculateAttemptsWithTestData auto-repairs stale localStorage scores from older broken grading', () => {
+  const testData = core.parseCbtTestJson({
+    schemaVersion: 'studyhub-cbt-v1',
+    title: 'Repair Test',
+    sections: [{ id: 'phy', name: 'Physics' }],
+    questions: [
+      { id: '1', number: 1, sectionId: 'phy', type: 'mcq', options: ['a', 'b', 'c', 'd'], correctOptionIndex: 0 },
+      { id: '2', number: 2, sectionId: 'phy', type: 'mcq', options: ['a', 'b', 'c', 'd'], correctOptionIndex: 2 }
+    ]
+  });
+
+  const staleAttempt = core.buildAttemptRecord({
+    attemptId: 'att-stale',
+    testId: 'test-repair',
+    score: -2,
+    maxScore: 8,
+    correct: 0,
+    wrong: 2,
+    unattempted: 0,
+    accuracy: 0,
+    timeSpentSeconds: 90,
+    questionBreakdown: [
+      { id: '1', num: 1, status: 'wrong', userAnswer: 'A', correctAnswer: '', marks: -1, timeSpentSec: 40 },
+      { id: '2', num: 2, status: 'wrong', userAnswer: 'C', correctAnswer: '', marks: -1, timeSpentSec: 50 }
+    ]
+  }, []);
+
+  const repaired = core.recalculateAttemptsWithTestData(testData, [staleAttempt]);
+  assert.equal(repaired.changed, true);
+  assert.equal(repaired.attempts[0].score, 8);
+  assert.equal(repaired.attempts[0].correct, 2);
+  assert.equal(repaired.attempts[0].wrong, 0);
+  assert.equal(repaired.attempts[0].accuracy, 100);
+  assert.equal(repaired.attempts[0].questionBreakdown[0].correctAnswer, 'A');
+  assert.equal(repaired.attempts[0].questionBreakdown[1].correctAnswer, 'C');
+});
+
+test('all CBT .json files in public/files/ pass validateStudyHubTest with zero errors and warnings', () => {
+  const filesDir = path.resolve(process.cwd(), 'public/files');
+  const jsonFiles = fs.readdirSync(filesDir).filter((f) => f.endsWith('.json'));
+  assert.ok(jsonFiles.length >= 5, 'Expected existing CBT JSON files in public/files/');
+  for (const file of jsonFiles) {
+    const obj = JSON.parse(fs.readFileSync(path.join(filesDir, file), 'utf8'));
+    const v = core.validateStudyHubTest(obj);
+    assert.equal(v.valid, true, `${file} failed validation: ${v.errors.join('; ')}`);
+    assert.equal(v.warnings.length, 0, `${file} produced unexpected warnings: ${v.warnings.join('; ')}`);
+  }
+});
+
+test('timestamp-delta timer computes elapsed and remaining time without drift across background sleep, pause/resume, and question switches', () => {
+  const t0 = 1_700_000_000_000;
+  let timer = createTimestampTimerState({
+    totalDurationSec: 600,
+    initialElapsedSec: 0,
+    initialPerQuestionTimeSec: {},
+    activeQuestionId: 'q1',
+    nowMs: t0,
+    startRunning: true,
+  });
+
+  // Simulate background tab or screen lock for 95 seconds (without intermediate setInterval ticks)
+  const snapAfterSleep = computeTimerSnapshot(timer, t0 + 95_000);
+  assert.equal(snapAfterSleep.totalElapsedSec, 95);
+  assert.equal(snapAfterSleep.remainingTimeSec, 505);
+  assert.equal(snapAfterSleep.currentQuestionTimeSec, 95);
+  assert.equal(snapAfterSleep.perQuestionTimeSec.q1, 95);
+  assert.equal(snapAfterSleep.isExpired, false);
+
+  // Switch from q1 to q2 at t0 + 95s, advance 30s on q2
+  timer = switchQuestionTimer(timer, 'q2', t0 + 95_000, true);
+  const snapOnQ2 = computeTimerSnapshot(timer, t0 + 125_000);
+  assert.equal(snapOnQ2.totalElapsedSec, 125);
+  assert.equal(snapOnQ2.remainingTimeSec, 475);
+  assert.equal(snapOnQ2.currentQuestionTimeSec, 30);
+  assert.equal(snapOnQ2.perQuestionTimeSec.q1, 95);
+  assert.equal(snapOnQ2.perQuestionTimeSec.q2, 30);
+
+  // Pause at t0 + 125s, wait 200s while paused -> timers must freeze
+  timer = pauseTimestampTimer(timer, t0 + 125_000);
+  const snapWhilePaused = computeTimerSnapshot(timer, t0 + 325_000);
+  assert.equal(snapWhilePaused.totalElapsedSec, 125);
+  assert.equal(snapWhilePaused.remainingTimeSec, 475);
+  assert.equal(snapWhilePaused.currentQuestionTimeSec, 30);
+
+  // Resume at t0 + 325s, advance 475s -> hits exact 600s expiry
+  timer = resumeTimestampTimer(timer, t0 + 325_000);
+  const snapAtEnd = computeTimerSnapshot(timer, t0 + 800_000);
+  assert.equal(snapAtEnd.totalElapsedSec, 600);
+  assert.equal(snapAtEnd.remainingTimeSec, 0);
+  assert.equal(snapAtEnd.perQuestionTimeSec.q2, 505);
+  assert.equal(snapAtEnd.isExpired, true);
+});
+
+test('extractTargetedReattemptIds returns deduplicated wrong + unattempted or wrong-only IDs in original order', () => {
+  const breakdown = [
+    { id: 'q1', status: 'correct' },
+    { id: 'q2', status: 'wrong' },
+    { id: 'q3', status: 'unattempted' },
+    { id: 'q4', status: 'unverified' },
+    { id: 'q2', status: 'wrong' }, // duplicate
+    { id: 'q5', status: 'wrong' },
+  ];
+
+  assert.deepEqual(extractTargetedReattemptIds(breakdown, 'wrong_and_skipped'), ['q2', 'q3', 'q5']);
+  assert.deepEqual(extractTargetedReattemptIds(breakdown, 'wrong_only'), ['q2', 'q5']);
+  assert.deepEqual(extractTargetedReattemptIds([], 'wrong_and_skipped'), []);
+  assert.deepEqual(extractTargetedReattemptIds(null, 'wrong_only'), []);
+
+  assert.equal(buildBookmarkId('test-1', 'q42'), 'test-1__q42');
+  assert.equal(resolveBookmarkSubject('Full Mock', 'Section A: Organic Chemistry'), 'Organic');
+  assert.equal(resolveBookmarkSubject('Full Mock', 'Physical & Inorganic Chemistry'), 'Physical & Inorganic');
+  assert.equal(resolveBookmarkSubject('Full Mock', 'Mathematics Part 2'), 'Maths');
+  assert.equal(resolveBookmarkSubject('Physics', 'Part A'), 'Physics');
+});
+
+test('IndexedDB backup payload and mergeFullBackupPayload merge attempts, newest sessions, and bookmarks cleanly', () => {
+  const existingAttempts = {
+    t1: [
+      sanitizeAttemptForStorage({
+        attemptId: 'att-1',
+        testId: 't1',
+        attemptNumber: 1,
+        timestamp: '2026-12-10T08:00:00.000Z',
+        score: 40,
+        maxScore: 100,
+        accuracy: 50,
+        correct: 10,
+        wrong: 0,
+        unattempted: 15,
+        timeSpentSeconds: 600,
+        notes: 'First try',
+      }),
+    ],
+  };
+
+  const existingSessions = {
+    t2: {
+      testId: 't2',
+      engine: 'cbt-v1',
+      attemptNumber: 1,
+      elapsedSeconds: 180,
+      paused: true,
+      updatedAt: '2026-12-12T10:00:00.000Z',
+    },
+  };
+
+  const existingBookmarks = [
+    {
+      id: 't1__q1',
+      testId: 't1',
+      testFilename: 't1.json',
+      testTitle: 'Electrostatics 01',
+      subject: 'Physics',
+      qId: 'q1',
+      number: 1,
+      pyqTag: 'JEE 2024',
+      createdAt: '2026-12-10T09:00:00.000Z',
+    },
+  ];
+
+  const incomingPayload = buildFullBackupPayload(
+    {
+      t1: [
+        ...existingAttempts.t1, // duplicate attemptId should be skipped
+        sanitizeAttemptForStorage({
+          attemptId: 'att-2',
+          testId: 't1',
+          attemptNumber: 2,
+          timestamp: '2026-12-14T08:00:00.000Z',
+          score: 88,
+          maxScore: 100,
+          accuracy: 91.7,
+          correct: 22,
+          wrong: 0,
+          unattempted: 3,
+          timeSpentSeconds: 500,
+          notes: 'data:image/png;base64,AAAA',
+        }),
+      ],
+    },
+    {
+      t2: {
+        testId: 't2',
+        engine: 'cbt-v1',
+        attemptNumber: 1,
+        elapsedSeconds: 420,
+        paused: false,
+        updatedAt: '2026-12-15T10:00:00.000Z',
+      },
+    },
+    [
+      existingBookmarks[0], // duplicate bookmark should be skipped
+      {
+        id: 't1__q9',
+        testId: 't1',
+        testFilename: 't1.json',
+        testTitle: 'Electrostatics 01',
+        subject: 'Physics',
+        qId: 'q9',
+        number: 9,
+        pyqTag: 'JEE 2023',
+        createdAt: '2026-12-14T11:00:00.000Z',
+      },
+    ],
+  );
+
+  assert.equal(incomingPayload.version, 2);
+  assert.equal(JSON.stringify(incomingPayload).includes('data:image/'), false);
+
+  const merged = mergeFullBackupPayload(
+    existingAttempts,
+    existingSessions,
+    existingBookmarks,
+    JSON.stringify(incomingPayload),
+  );
+
+  assert.equal(merged.addedAttempts, 1);
+  assert.equal(merged.addedSessions, 1);
+  assert.equal(merged.addedBookmarks, 1);
+  assert.equal(merged.attempts.t1.length, 2);
+  assert.equal(merged.sessions.t2.elapsedSeconds, 420);
+  assert.equal(merged.bookmarks.length, 2);
+  assert.equal(merged.bookmarks[0].id, 't1__q9'); // sorted newest first
+
+  // Also ensure v1 backups without bookmarks merge safely
+  const v1Merged = mergeFullBackupPayload(
+    existingAttempts,
+    {},
+    existingBookmarks,
+    { attempts: { t3: [{ attemptId: 'att-3', testId: 't3', attemptNumber: 1, timestamp: '2026-12-16T00:00:00.000Z', score: 20, maxScore: 40, accuracy: 50, correct: 5, wrong: 0, unattempted: 5, timeSpentSeconds: 120, notes: '' }] }, sessions: {} },
+  );
+  assert.equal(v1Merged.addedAttempts, 1);
+  assert.equal(v1Merged.bookmarks.length, 1);
+});
+
+
 

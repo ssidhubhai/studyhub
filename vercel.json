@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "echo 'Skipping npm install for static Study Hub'",
-  "buildCommand": "node scripts/build-vercel.mjs",
+  "framework": "vite",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": false,
   "trailingSlash": false,

@@ -1,0 +1,711 @@
+export interface AttemptBreakdownEntry {
+  id: string;
+  num: number;
+  label?: string;
+  sectionId?: string;
+  section?: string;
+  type?: string;
+  status: 'correct' | 'wrong' | 'unattempted' | 'unverified' | string;
+  userAnswer?: string;
+  correctAnswer?: string;
+  marks?: number;
+  timeSpentSec?: number;
+  overtime?: boolean;
+}
+
+export interface AttemptRecord {
+  attemptId: string;
+  testId: string;
+  attemptNumber: number;
+  timestamp: string;
+  engine?: string;
+  redoMode?: boolean;
+  redoLabel?: string;
+  score: number;
+  maxScore: number;
+  accuracy: number;
+  correct: number;
+  wrong: number;
+  unattempted: number;
+  timeSpentSeconds: number;
+  perQuestionLimitSec?: number;
+  overtimeCount?: number;
+  sectionStats?: unknown[];
+  speedQuadrants?: Record<string, number>;
+  questionBreakdown?: AttemptBreakdownEntry[];
+  notes: string;
+}
+
+export interface SessionRecord {
+  testId: string;
+  engine: 'cbt-v1' | 'legacy' | string;
+  attemptNumber: number;
+  elapsedSeconds: number;
+  paused: boolean;
+  updatedAt: string;
+  domSnapshot?: {
+    scrollX: number;
+    scrollY: number;
+    fields: unknown[];
+  };
+  customState?: unknown;
+  cbtState?: Record<string, unknown>;
+}
+
+export interface BookmarkRecord {
+  id: string;
+  testId: string;
+  testFilename: string;
+  testTitle: string;
+  subject: string;
+  qId: string;
+  number: number;
+  pyqTag: string;
+  createdAt: string;
+}
+
+export interface StudyHubBackupPayload {
+  version: number;
+  exportedAt: string;
+  attempts: Record<string, AttemptRecord[]>;
+  sessions: Record<string, SessionRecord>;
+  bookmarks: BookmarkRecord[];
+}
+
+export interface MergeBackupResult {
+  attempts: Record<string, AttemptRecord[]>;
+  sessions: Record<string, SessionRecord>;
+  bookmarks: BookmarkRecord[];
+  addedAttempts: number;
+  addedSessions: number;
+  addedBookmarks: number;
+}
+
+export const DB_NAME = 'studyhub_db';
+export const DB_VERSION = 1;
+export const STORES = {
+  ATTEMPTS: 'attempts',
+  SESSIONS: 'sessions',
+  BOOKMARKS: 'bookmarks',
+} as const;
+
+const MIGRATION_FLAG_KEY = 'studyhub_idb_migrated_v1';
+const LEGACY_ATTEMPTS_KEY = 'studyhub_attempts';
+const LEGACY_SESSION_PREFIX = 'studyhub_session_';
+
+export function sanitizeAttemptForStorage(raw: AttemptRecord): AttemptRecord {
+  const stripImg = (val: unknown, maxLen: number): string | undefined => {
+    if (val === undefined || val === null) return undefined;
+    let str = String(val);
+    if (/data:image\//i.test(str)) {
+      str = str.replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, '[image]');
+    }
+    return str.length > maxLen ? str.slice(0, maxLen) : str;
+  };
+
+  const cleanBreakdown = Array.isArray(raw.questionBreakdown)
+    ? raw.questionBreakdown.map((q) => {
+        const entry: AttemptBreakdownEntry = {
+          id: String(q.id),
+          num: Number(q.num) || 0,
+          status: q.status,
+        };
+        if (q.label) entry.label = String(q.label);
+        if (q.sectionId) entry.sectionId = String(q.sectionId);
+        if (q.section) entry.section = String(q.section);
+        if (q.type) entry.type = String(q.type);
+        const ua = stripImg(q.userAnswer, 500);
+        if (ua !== undefined) entry.userAnswer = ua;
+        const ca = stripImg(q.correctAnswer, 500);
+        if (ca !== undefined) entry.correctAnswer = ca;
+        if (q.marks !== undefined) entry.marks = Number(q.marks);
+        if (q.timeSpentSec !== undefined) entry.timeSpentSec = Math.max(0, Math.round(Number(q.timeSpentSec) || 0));
+        if (q.overtime !== undefined) entry.overtime = Boolean(q.overtime);
+        return entry;
+      })
+    : undefined;
+
+  return {
+    attemptId: String(raw.attemptId),
+    testId: String(raw.testId),
+    attemptNumber: Math.max(1, Number(raw.attemptNumber) || 1),
+    timestamp: raw.timestamp || new Date().toISOString(),
+    ...(raw.engine ? { engine: String(raw.engine) } : {}),
+    ...(raw.redoMode ? { redoMode: true } : {}),
+    ...(raw.redoLabel ? { redoLabel: String(raw.redoLabel) } : {}),
+    score: Number(raw.score) || 0,
+    maxScore: Number(raw.maxScore) || 100,
+    accuracy: Number(raw.accuracy) || 0,
+    correct: Math.max(0, Math.round(Number(raw.correct) || 0)),
+    wrong: Math.max(0, Math.round(Number(raw.wrong) || 0)),
+    unattempted: Math.max(0, Math.round(Number(raw.unattempted) || 0)),
+    timeSpentSeconds: Math.max(0, Math.round(Number(raw.timeSpentSeconds) || 0)),
+    ...(Number.isFinite(Number(raw.perQuestionLimitSec))
+      ? { perQuestionLimitSec: Number(raw.perQuestionLimitSec) }
+      : {}),
+    ...(Number.isFinite(Number(raw.overtimeCount))
+      ? { overtimeCount: Number(raw.overtimeCount) }
+      : {}),
+    ...(Array.isArray(raw.sectionStats) && raw.sectionStats.length > 0
+      ? { sectionStats: raw.sectionStats }
+      : {}),
+    ...(raw.speedQuadrants && typeof raw.speedQuadrants === 'object'
+      ? { speedQuadrants: raw.speedQuadrants }
+      : {}),
+    ...(cleanBreakdown && cleanBreakdown.length > 0 ? { questionBreakdown: cleanBreakdown } : {}),
+    notes: (stripImg(raw.notes || '', 8000) || '').trim(),
+  };
+}
+
+export function normalizeBookmarkRecord(raw: unknown): BookmarkRecord | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const testId = String(r.testId || '').trim();
+  const qId = String(r.qId || '').trim();
+  if (!testId || !qId) return null;
+  const id = String(r.id || `${testId}__${qId}`);
+  return {
+    id,
+    testId,
+    testFilename: String(r.testFilename || '').trim(),
+    testTitle: String(r.testTitle || 'Untitled Test').trim(),
+    subject: String(r.subject || 'Other').trim(),
+    qId,
+    number: Number.isFinite(Number(r.number)) ? Number(r.number) : 1,
+    pyqTag: String(r.pyqTag || '').trim(),
+    createdAt: typeof r.createdAt === 'string' && r.createdAt ? r.createdAt : new Date().toISOString(),
+  };
+}
+
+export function buildFullBackupPayload(
+  attemptsMap: Record<string, AttemptRecord[]>,
+  sessionsMap: Record<string, SessionRecord>,
+  bookmarksList: BookmarkRecord[] = [],
+): StudyHubBackupPayload {
+  return {
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    attempts: attemptsMap || {},
+    sessions: sessionsMap || {},
+    bookmarks: Array.isArray(bookmarksList) ? bookmarksList : [],
+  };
+}
+
+export function mergeFullBackupPayload(
+  existingAttempts: Record<string, AttemptRecord[]>,
+  existingSessions: Record<string, SessionRecord>,
+  existingBookmarks: BookmarkRecord[],
+  incomingRaw: string | Record<string, unknown>,
+): MergeBackupResult {
+  const incoming =
+    typeof incomingRaw === 'string' ? (JSON.parse(incomingRaw) as Record<string, unknown>) : incomingRaw;
+
+  if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
+    throw new Error('Invalid backup file format.');
+  }
+  const hasAttempts = incoming.attempts !== undefined;
+  const hasSessions = incoming.sessions !== undefined;
+  const hasBookmarks = incoming.bookmarks !== undefined;
+
+  if (!hasAttempts && !hasSessions && !hasBookmarks) {
+    throw new Error('Backup JSON must contain "attempts", "sessions", or "bookmarks".');
+  }
+
+  // Normalize incoming attempts (supports both map { [testId]: Attempt[] } and flat Attempt[])
+  const incomingAttemptsMap: Record<string, AttemptRecord[]> = {};
+  if (Array.isArray(incoming.attempts)) {
+    for (const item of incoming.attempts) {
+      if (!item || typeof item !== 'object') continue;
+      const att = item as AttemptRecord;
+      if (!att.testId || !att.attemptId) continue;
+      const tid = String(att.testId);
+      if (!incomingAttemptsMap[tid]) incomingAttemptsMap[tid] = [];
+      incomingAttemptsMap[tid].push(sanitizeAttemptForStorage(att));
+    }
+  } else if (incoming.attempts && typeof incoming.attempts === 'object') {
+    for (const [tid, list] of Object.entries(incoming.attempts as Record<string, unknown>)) {
+      if (!Array.isArray(list)) continue;
+      incomingAttemptsMap[tid] = list
+        .filter((a): a is AttemptRecord => Boolean(a && typeof a === 'object' && (a as AttemptRecord).attemptId))
+        .map((a) => sanitizeAttemptForStorage({ ...a, testId: a.testId || tid }));
+    }
+  }
+
+  const mergedAttempts: Record<string, AttemptRecord[]> = {};
+  const allTestIds = new Set([
+    ...Object.keys(existingAttempts || {}),
+    ...Object.keys(incomingAttemptsMap),
+  ]);
+
+  let addedAttempts = 0;
+  for (const testId of allTestIds) {
+    const cur = Array.isArray(existingAttempts?.[testId]) ? existingAttempts[testId] : [];
+    const inc = Array.isArray(incomingAttemptsMap[testId]) ? incomingAttemptsMap[testId] : [];
+    const seen = new Set(cur.map((a) => a.attemptId));
+    const combined = cur.slice();
+
+    for (const a of inc) {
+      if (a && a.attemptId && !seen.has(a.attemptId)) {
+        seen.add(a.attemptId);
+        combined.push(a);
+        addedAttempts++;
+      }
+    }
+
+    combined.sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+    if (combined.length > 0) mergedAttempts[testId] = combined;
+  }
+
+  const mergedSessions: Record<string, SessionRecord> = { ...(existingSessions || {}) };
+  let addedSessions = 0;
+
+  const incomingSessionsList: SessionRecord[] = Array.isArray(incoming.sessions)
+    ? (incoming.sessions as SessionRecord[])
+    : incoming.sessions && typeof incoming.sessions === 'object'
+      ? Object.values(incoming.sessions as Record<string, SessionRecord>)
+      : [];
+
+  for (const rawSess of incomingSessionsList) {
+    if (!rawSess || typeof rawSess !== 'object' || !rawSess.testId) continue;
+    const testId = String(rawSess.testId);
+    const valid: SessionRecord = {
+      ...rawSess,
+      testId,
+      engine: rawSess.engine === 'cbt-v1' || rawSess.cbtState ? 'cbt-v1' : 'legacy',
+      attemptNumber: Math.max(1, Number(rawSess.attemptNumber) || 1),
+      elapsedSeconds: Math.max(0, Math.floor(Number(rawSess.elapsedSeconds) || 0)),
+      paused: Boolean(rawSess.paused),
+      updatedAt: rawSess.updatedAt || new Date().toISOString(),
+    };
+    const prev = mergedSessions[testId];
+    if (!prev || new Date(valid.updatedAt).getTime() > new Date(prev.updatedAt).getTime()) {
+      mergedSessions[testId] = valid;
+      addedSessions++;
+    }
+  }
+
+  const bookmarkMap = new Map<string, BookmarkRecord>();
+  for (const b of existingBookmarks || []) {
+    const norm = normalizeBookmarkRecord(b);
+    if (norm) bookmarkMap.set(norm.id, norm);
+  }
+
+  let addedBookmarks = 0;
+  if (Array.isArray(incoming.bookmarks)) {
+    for (const rawB of incoming.bookmarks) {
+      const norm = normalizeBookmarkRecord(rawB);
+      if (norm && !bookmarkMap.has(norm.id)) {
+        bookmarkMap.set(norm.id, norm);
+        addedBookmarks++;
+      }
+    }
+  }
+
+  const mergedBookmarks = Array.from(bookmarkMap.values()).sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  );
+
+  return {
+    attempts: mergedAttempts,
+    sessions: mergedSessions,
+    bookmarks: mergedBookmarks,
+    addedAttempts,
+    addedSessions,
+    addedBookmarks,
+  };
+}
+
+function requestToPromise<T>(req: IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error('IndexedDB request failed'));
+  });
+}
+
+function txToPromise(tx: IDBTransaction): Promise<void> {
+  return new Promise((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error('IndexedDB transaction failed'));
+    tx.onabort = () => reject(tx.error || new Error('IndexedDB transaction aborted'));
+  });
+}
+
+let dbPromise: Promise<IDBDatabase> | null = null;
+
+export function openStudyHubDb(): Promise<IDBDatabase> {
+  if (dbPromise) return dbPromise;
+  if (typeof indexedDB === 'undefined') {
+    return Promise.reject(new Error('IndexedDB is not supported in this environment.'));
+  }
+
+  dbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+
+    req.onupgradeneeded = () => {
+      const db = req.result;
+
+      if (!db.objectStoreNames.contains(STORES.ATTEMPTS)) {
+        const attemptStore = db.createObjectStore(STORES.ATTEMPTS, { keyPath: 'attemptId' });
+        attemptStore.createIndex('testId', 'testId', { unique: false });
+        attemptStore.createIndex('timestamp', 'timestamp', { unique: false });
+      }
+
+      if (!db.objectStoreNames.contains(STORES.SESSIONS)) {
+        db.createObjectStore(STORES.SESSIONS, { keyPath: 'testId' });
+      }
+
+      if (!db.objectStoreNames.contains(STORES.BOOKMARKS)) {
+        const bookmarkStore = db.createObjectStore(STORES.BOOKMARKS, { keyPath: 'id' });
+        bookmarkStore.createIndex('testId', 'testId', { unique: false });
+        bookmarkStore.createIndex('createdAt', 'createdAt', { unique: false });
+      }
+    };
+
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onversionchange = () => {
+        db.close();
+        dbPromise = null;
+      };
+      resolve(db);
+    };
+
+    req.onerror = () => {
+      dbPromise = null;
+      reject(req.error || new Error('Failed to open IndexedDB.'));
+    };
+  });
+
+  return dbPromise;
+}
+
+export async function requestPersistentStorage(): Promise<boolean> {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.storage && typeof navigator.storage.persist === 'function') {
+      return await navigator.storage.persist();
+    }
+  } catch {
+    // Ignore storage persistence errors on unsupported browsers
+  }
+  return false;
+}
+
+export async function getAllAttemptsMap(): Promise<Record<string, AttemptRecord[]>> {
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.ATTEMPTS, 'readonly');
+  const store = tx.objectStore(STORES.ATTEMPTS);
+  const rows = (await requestToPromise(store.getAll())) as AttemptRecord[];
+  await txToPromise(tx);
+
+  const map: Record<string, AttemptRecord[]> = {};
+  for (const row of rows || []) {
+    if (!row || !row.testId) continue;
+    const tid = String(row.testId);
+    if (!map[tid]) map[tid] = [];
+    map[tid].push(row);
+  }
+  for (const tid of Object.keys(map)) {
+    map[tid].sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+  }
+  return map;
+}
+
+export async function saveAttempt(attempt: AttemptRecord): Promise<void> {
+  const db = await openStudyHubDb();
+  const clean = sanitizeAttemptForStorage(attempt);
+  const tx = db.transaction(STORES.ATTEMPTS, 'readwrite');
+  tx.objectStore(STORES.ATTEMPTS).put(clean);
+  await txToPromise(tx);
+}
+
+export async function saveAttemptsForTest(testId: string, list: AttemptRecord[]): Promise<void> {
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.ATTEMPTS, 'readwrite');
+  const store = tx.objectStore(STORES.ATTEMPTS);
+  for (const att of list || []) {
+    store.put(sanitizeAttemptForStorage({ ...att, testId: att.testId || testId }));
+  }
+  await txToPromise(tx);
+}
+
+export async function saveAllAttemptsMap(attemptsMap: Record<string, AttemptRecord[]>): Promise<void> {
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.ATTEMPTS, 'readwrite');
+  const store = tx.objectStore(STORES.ATTEMPTS);
+  for (const [tid, list] of Object.entries(attemptsMap || {})) {
+    for (const att of list || []) {
+      if (att && att.attemptId) {
+        store.put(sanitizeAttemptForStorage({ ...att, testId: att.testId || tid }));
+      }
+    }
+  }
+  await txToPromise(tx);
+}
+
+export async function getAllSessionsMap(): Promise<Record<string, SessionRecord>> {
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.SESSIONS, 'readonly');
+  const rows = (await requestToPromise(tx.objectStore(STORES.SESSIONS).getAll())) as SessionRecord[];
+  await txToPromise(tx);
+
+  const map: Record<string, SessionRecord> = {};
+  for (const row of rows || []) {
+    if (row && row.testId) {
+      map[String(row.testId)] = row;
+    }
+  }
+  return map;
+}
+
+export async function saveSession(session: SessionRecord): Promise<void> {
+  if (!session || !session.testId) return;
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.SESSIONS, 'readwrite');
+  tx.objectStore(STORES.SESSIONS).put({ ...session, testId: String(session.testId) });
+  await txToPromise(tx);
+}
+
+export async function deleteSession(testId: string): Promise<void> {
+  if (!testId) return;
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.SESSIONS, 'readwrite');
+  tx.objectStore(STORES.SESSIONS).delete(String(testId));
+  await txToPromise(tx);
+}
+
+export async function getAllBookmarks(): Promise<BookmarkRecord[]> {
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.BOOKMARKS, 'readonly');
+  const rows = (await requestToPromise(tx.objectStore(STORES.BOOKMARKS).getAll())) as BookmarkRecord[];
+  await txToPromise(tx);
+
+  return (rows || [])
+    .map(normalizeBookmarkRecord)
+    .filter((b): b is BookmarkRecord => b !== null)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+}
+
+export async function putBookmark(bookmark: BookmarkRecord): Promise<BookmarkRecord> {
+  const norm = normalizeBookmarkRecord(bookmark);
+  if (!norm) throw new Error('Invalid bookmark record.');
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.BOOKMARKS, 'readwrite');
+  tx.objectStore(STORES.BOOKMARKS).put(norm);
+  await txToPromise(tx);
+  return norm;
+}
+
+export async function removeBookmark(id: string): Promise<void> {
+  if (!id) return;
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.BOOKMARKS, 'readwrite');
+  tx.objectStore(STORES.BOOKMARKS).delete(String(id));
+  await txToPromise(tx);
+}
+
+export async function clearAllStores(): Promise<void> {
+  const db = await openStudyHubDb();
+  const tx = db.transaction([STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS], 'readwrite');
+  tx.objectStore(STORES.ATTEMPTS).clear();
+  tx.objectStore(STORES.SESSIONS).clear();
+  tx.objectStore(STORES.BOOKMARKS).clear();
+  await txToPromise(tx);
+
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem(LEGACY_ATTEMPTS_KEY);
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(LEGACY_SESSION_PREFIX)) keysToRemove.push(key);
+      }
+      keysToRemove.forEach((k) => localStorage.removeItem(k));
+    }
+  } catch {
+    // Ignore localStorage cleanup errors
+  }
+}
+
+export async function migrateLegacyLocalStorage(): Promise<{
+  migratedAttempts: number;
+  migratedSessions: number;
+}> {
+  if (typeof localStorage === 'undefined') {
+    return { migratedAttempts: 0, migratedSessions: 0 };
+  }
+
+  let alreadyMigrated = false;
+  try {
+    alreadyMigrated = localStorage.getItem(MIGRATION_FLAG_KEY) === '1';
+  } catch {
+    alreadyMigrated = false;
+  }
+
+  let legacyAttemptsRaw: string | null = null;
+  const legacySessionEntries: Array<{ key: string; value: string }> = [];
+
+  try {
+    legacyAttemptsRaw = localStorage.getItem(LEGACY_ATTEMPTS_KEY);
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(LEGACY_SESSION_PREFIX)) {
+        const val = localStorage.getItem(k);
+        if (val) legacySessionEntries.push({ key: k, value: val });
+      }
+    }
+  } catch {
+    return { migratedAttempts: 0, migratedSessions: 0 };
+  }
+
+  if (alreadyMigrated && !legacyAttemptsRaw && legacySessionEntries.length === 0) {
+    return { migratedAttempts: 0, migratedSessions: 0 };
+  }
+
+  const [existingAttemptsMap, existingSessionsMap] = await Promise.all([
+    getAllAttemptsMap(),
+    getAllSessionsMap(),
+  ]);
+
+  const existingAttemptIds = new Set<string>();
+  for (const arr of Object.values(existingAttemptsMap)) {
+    for (const a of arr) {
+      if (a && a.attemptId) existingAttemptIds.add(a.attemptId);
+    }
+  }
+
+  const attemptsToInsert: AttemptRecord[] = [];
+  if (legacyAttemptsRaw) {
+    try {
+      const parsed = JSON.parse(legacyAttemptsRaw) as Record<string, unknown>;
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        for (const [tid, list] of Object.entries(parsed)) {
+          if (!Array.isArray(list)) continue;
+          for (const rawAtt of list) {
+            if (!rawAtt || typeof rawAtt !== 'object') continue;
+            const att = rawAtt as AttemptRecord;
+            if (!att.attemptId || existingAttemptIds.has(att.attemptId)) continue;
+            existingAttemptIds.add(att.attemptId);
+            attemptsToInsert.push(sanitizeAttemptForStorage({ ...att, testId: att.testId || tid }));
+          }
+        }
+      }
+    } catch {
+      // Malformed legacy attempts JSON
+    }
+  }
+
+  const sessionsToInsert: SessionRecord[] = [];
+  for (const entry of legacySessionEntries) {
+    try {
+      const parsed = JSON.parse(entry.value) as SessionRecord;
+      if (!parsed || typeof parsed !== 'object' || !parsed.testId) continue;
+      const tid = String(parsed.testId);
+      const existing = existingSessionsMap[tid];
+      if (!existing) {
+        sessionsToInsert.push({ ...parsed, testId: tid });
+        existingSessionsMap[tid] = parsed;
+      }
+    } catch {
+      // Ignore malformed session entry
+    }
+  }
+
+  if (attemptsToInsert.length > 0 || sessionsToInsert.length > 0) {
+    const db = await openStudyHubDb();
+    const storesToOpen: string[] = [];
+    if (attemptsToInsert.length > 0) storesToOpen.push(STORES.ATTEMPTS);
+    if (sessionsToInsert.length > 0) storesToOpen.push(STORES.SESSIONS);
+
+    const tx = db.transaction(storesToOpen, 'readwrite');
+    if (attemptsToInsert.length > 0) {
+      const aStore = tx.objectStore(STORES.ATTEMPTS);
+      for (const a of attemptsToInsert) aStore.put(a);
+    }
+    if (sessionsToInsert.length > 0) {
+      const sStore = tx.objectStore(STORES.SESSIONS);
+      for (const s of sessionsToInsert) sStore.put(s);
+    }
+    await txToPromise(tx);
+  }
+
+  try {
+    localStorage.setItem(MIGRATION_FLAG_KEY, '1');
+    // Remove legacy keys only after safe commit to IDB so history is preserved in IDB without duplicate re-reads
+    if (legacyAttemptsRaw) localStorage.removeItem(LEGACY_ATTEMPTS_KEY);
+    for (const entry of legacySessionEntries) {
+      localStorage.removeItem(entry.key);
+    }
+  } catch {
+    // Ignore localStorage cleanup errors
+  }
+
+  return {
+    migratedAttempts: attemptsToInsert.length,
+    migratedSessions: sessionsToInsert.length,
+  };
+}
+
+export async function initStudyHubDB(): Promise<{
+  attempts: Record<string, AttemptRecord[]>;
+  sessions: Record<string, SessionRecord>;
+  bookmarks: BookmarkRecord[];
+  migration: { migratedAttempts: number; migratedSessions: number };
+}> {
+  await openStudyHubDb();
+  requestPersistentStorage();
+  const migration = await migrateLegacyLocalStorage();
+  const [attempts, sessions, bookmarks] = await Promise.all([
+    getAllAttemptsMap(),
+    getAllSessionsMap(),
+    getAllBookmarks(),
+  ]);
+  return { attempts, sessions, bookmarks, migration };
+}
+
+export async function replaceMergedBackupInDb(merged: MergeBackupResult): Promise<void> {
+  const db = await openStudyHubDb();
+  const tx = db.transaction([STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS], 'readwrite');
+  const aStore = tx.objectStore(STORES.ATTEMPTS);
+  const sStore = tx.objectStore(STORES.SESSIONS);
+  const bStore = tx.objectStore(STORES.BOOKMARKS);
+
+  for (const [tid, list] of Object.entries(merged.attempts)) {
+    for (const att of list) {
+      aStore.put(sanitizeAttemptForStorage({ ...att, testId: att.testId || tid }));
+    }
+  }
+  for (const sess of Object.values(merged.sessions)) {
+    sStore.put(sess);
+  }
+  for (const bm of merged.bookmarks) {
+    const norm = normalizeBookmarkRecord(bm);
+    if (norm) bStore.put(norm);
+  }
+  await txToPromise(tx);
+}
+
+export const StudyHubDB = {
+  DB_NAME,
+  DB_VERSION,
+  STORES,
+  openStudyHubDb,
+  requestPersistentStorage,
+  initStudyHubDB,
+  migrateLegacyLocalStorage,
+  getAllAttemptsMap,
+  saveAttempt,
+  saveAttemptsForTest,
+  saveAllAttemptsMap,
+  getAllSessionsMap,
+  saveSession,
+  deleteSession,
+  getAllBookmarks,
+  putBookmark,
+  removeBookmark,
+  clearAllStores,
+  buildFullBackupPayload,
+  mergeFullBackupPayload,
+  replaceMergedBackupInDb,
+  sanitizeAttemptForStorage,
+  normalizeBookmarkRecord,
+};
