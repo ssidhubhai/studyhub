@@ -1,0 +1,1552 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "mode": "study-reader",
+  "id": "reader-differential-equations-master-99",
+  "title": "Differential Equations — Master Study Pack (99 PYQs)",
+  "subtitle": "58 Curated High-Coverage JEE Main PYQs + All 41 JEE Advanced PYQs",
+  "subject": "Maths",
+  "tags": [
+    "Differential Equations",
+    "JEE Main",
+    "JEE Advanced",
+    "PYQ",
+    "Study Pack"
+  ],
+  "config": {
+    "defaultDurationMinutes": 180,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-mains",
+      "name": "Curated JEE Main PYQs (58 Qs)"
+    },
+    {
+      "id": "sec-adv",
+      "name": "JEE Advanced Complete (41 Qs)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q3 · 08 April, 2024 (I)",
+      "questionHtml": "<p>Let $f(x)$ be a positive function such that the area bounded by $y = f(x)$, $y = 0$ from $x = 0$ to $x = a > 0$ is $e^{-a} + 4a^2 + a - 1$. Then the differential equation, whose general solution is $y = c_1 f(x) + c_2$, where $c_1$ and $c_2$ are arbitrary constants, is:</p>",
+      "options": [
+        "$(8e^x - 1)\\dfrac{d^2y}{dx^2} + \\dfrac{dy}{dx} = 0$",
+        "$(8e^x + 1)\\dfrac{d^2y}{dx^2} - \\dfrac{dy}{dx} = 0$",
+        "$(8e^x + 1)\\dfrac{d^2y}{dx^2} + \\dfrac{dy}{dx} = 0$",
+        "$(8e^x - 1)\\dfrac{d^2y}{dx^2} - \\dfrac{dy}{dx} = 0$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The area bounded by $y = f(x)$, $y = 0$ from $x = 0$ to $x = a > 0$ is</p>\n<p>$$\\int_{0}^{a} f(x)\\,dx = e^{-a} + 4a^2 + a - 1$$</p>\n<p>Differentiating both sides with respect to $a$ using the Fundamental Theorem of Calculus:</p>\n<p>$$f(a) = -e^{-a} + 8a + 1 \\implies f(x) = -e^{-x} + 8x + 1$$</p>\n<p>Substituting $f(x)$ into the general solution $y = c_1 f(x) + c_2$ and differentiating with respect to $x$:</p>\n<p>$$\\frac{dy}{dx} = c_1 f'(x) = c_1\\left(e^{-x} + 8\\right)$$</p>\n<p>Differentiating once more with respect to $x$:</p>\n<p>$$\\frac{d^2y}{dx^2} = c_1\\left(-e^{-x}\\right)$$</p>\n<p>Dividing the second equation by the first to eliminate the arbitrary constant $c_1$:</p>\n<p>$$\\frac{\\dfrac{d^2y}{dx^2}}{\\dfrac{dy}{dx}} = \\frac{-e^{-x}}{e^{-x} + 8} = \\frac{-1}{1 + 8e^x}$$</p>\n<p>Cross-multiplying yields the required differential equation:</p>\n<p>$$\\left(8e^x + 1\\right)\\frac{d^2y}{dx^2} + \\frac{dy}{dx} = 0$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q4 · 05 April, 2024 (II)",
+      "questionHtml": "<p>The differential equation of the family of circles passing through the origin and having center at the line $y = x$ is:</p>",
+      "options": [
+        "$(x^2 - y^2 + 2xy)\\,dx = (x^2 - y^2 + 2xy)\\,dy$",
+        "$(x^2 + y^2 + 2xy)\\,dx = (x^2 + y^2 - 2xy)\\,dy$",
+        "$(x^2 - y^2 + 2xy)\\,dx = (x^2 - y^2 - 2xy)\\,dy$",
+        "$(x^2 + y^2 - 2xy)\\,dx = (x^2 + y^2 + 2xy)\\,dy$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>A circle passing through the origin $(0,0)$ with its centre on the line $y = x$ has centre $(a, a)$ and radius $\\sqrt{a^2 + a^2} = \\sqrt{2}|a|$. Its equation is</p>\n<p>$$(x - a)^2 + (y - a)^2 = 2a^2$$</p>\n<p>Expanding and simplifying:</p>\n<p>$$x^2 + y^2 - 2a(x + y) = 0 \\implies 2a = \\frac{x^2 + y^2}{x + y}$$</p>\n<p>Differentiating both sides using the quotient rule to eliminate the parameter $a$:</p>\n<p>$$0 = \\frac{(x + y)(2x\\,dx + 2y\\,dy) - (x^2 + y^2)(dx + dy)}{(x + y)^2}$$</p>\n<p>Collecting the coefficients of $dx$ and $dy$ in the numerator:</p>\n<p>$$\\left(2x^2 + 2xy - x^2 - y^2\\right)dx + \\left(2xy + 2y^2 - x^2 - y^2\\right)dy = 0$$</p>\n<p>$$\\left(x^2 - y^2 + 2xy\\right)dx + \\left(y^2 - x^2 + 2xy\\right)dy = 0$$</p>\n<p>Moving the $dy$ term to the right-hand side:</p>\n<p>$$\\left(x^2 - y^2 + 2xy\\right)dx = \\left(x^2 - y^2 - 2xy\\right)dy$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q6 · 24 June, 2022 (II)",
+      "questionHtml": "<p>If $y = \\tan^{-1}(\\sec x^3 - \\tan x^3)$, $\\dfrac{\\pi}{2} < x^3 < \\dfrac{3\\pi}{2}$, then:</p>",
+      "options": [
+        "$xy'' + 2y' = 0$",
+        "$x^2 y'' - 6y + \\dfrac{3\\pi}{2} = 0$",
+        "$x^2 y'' - 6y + 3\\pi = 0$",
+        "$xy'' - 4y' = 0$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Let $\\theta = x^3$, where $\\dfrac{\\pi}{2} < \\theta < \\dfrac{3\\pi}{2}$. Rewriting $\\sec\\theta - \\tan\\theta$ in terms of half-angles:</p>\n<p>$$\\sec\\theta - \\tan\\theta = \\frac{1 - \\sin\\theta}{\\cos\\theta} = \\frac{\\left(\\cos\\frac{\\theta}{2} - \\sin\\frac{\\theta}{2}\\right)^2}{\\cos^2\\frac{\\theta}{2} - \\sin^2\\frac{\\theta}{2}} = \\frac{\\cos\\frac{\\theta}{2} - \\sin\\frac{\\theta}{2}}{\\cos\\frac{\\theta}{2} + \\sin\\frac{\\theta}{2}} = \\tan\\left(\\frac{\\pi}{4} - \\frac{\\theta}{2}\\right)$$</p>\n<p>Checking the principal range of $\\tan^{-1}$ for $\\dfrac{\\pi}{2} < \\theta < \\dfrac{3\\pi}{2}$:</p>\n<p>$$-\\frac{3\\pi}{4} < -\\frac{\\theta}{2} < -\\frac{\\pi}{4} \\implies -\\frac{\\pi}{2} < \\frac{\\pi}{4} - \\frac{\\theta}{2} < 0$$</p>\n<p>Since $\\dfrac{\\pi}{4} - \\dfrac{\\theta}{2} \\in \\left(-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right)$, we directly obtain</p>\n<p>$$y = \\tan^{-1}\\left(\\tan\\left(\\frac{\\pi}{4} - \\frac{x^3}{2}\\right)\\right) = \\frac{\\pi}{4} - \\frac{x^3}{2}$$</p>\n<p>Differentiating twice with respect to $x$:</p>\n<p>$$y' = -\\frac{3}{2}x^2, \\qquad y'' = -3x$$</p>\n<p>Substituting $x^3 = \\dfrac{\\pi}{2} - 2y$ into $x^2 y'' = -3x^3$:</p>\n<p>$$x^2 y'' = -3\\left(\\frac{\\pi}{2} - 2y\\right) = 6y - \\frac{3\\pi}{2}$$</p>\n<p>$$x^2 y'' - 6y + \\frac{3\\pi}{2} = 0$$</p>\n<p><strong>Ans. (b)</strong></p>"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q7 · 27 Aug, 2021 (II)",
+      "questionHtml": "<p>A differential equation representing the family of parabolas with axis parallel to $y$-axis and whose length of latus rectum is the distance of the point $(2, -3)$ from the line $3x + 4y = 5$, is given by:</p>",
+      "options": [
+        "$10\\dfrac{d^2x}{dy^2} = 11$",
+        "$11\\dfrac{d^2y}{dx^2} = 10$",
+        "$11\\dfrac{d^2x}{dy^2} = 10$",
+        "$10\\dfrac{d^2y}{dx^2} = 11$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The perpendicular distance $d$ of the point $(2, -3)$ from the line $3x + 4y - 5 = 0$ is</p>\n<p>$$d = \\frac{|3(2) + 4(-3) - 5|}{\\sqrt{3^2 + 4^2}} = \\frac{|6 - 12 - 5|}{5} = \\frac{11}{5}$$</p>\n<p>A parabola with its axis parallel to the $y$-axis and latus rectum length $4a = d = \\dfrac{11}{5}$ has equation</p>\n<p>$$(x - h)^2 = \\frac{11}{5}(y - k)$$</p>\n<p>where $h$ and $k$ are arbitrary constants (vertex coordinates). Differentiating with respect to $x$:</p>\n<p>$$2(x - h) = \\frac{11}{5}\\frac{dy}{dx}$$</p>\n<p>Differentiating a second time with respect to $x$ to eliminate $h$:</p>\n<p>$$2 = \\frac{11}{5}\\frac{d^2y}{dx^2} \\implies 11\\frac{d^2y}{dx^2} = 10$$</p>\n<p><strong>Ans. (b)</strong></p>"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q8 · 20 July, 2021 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ satisfy the equation $\\dfrac{dy}{dx} - |A| = 0$ for all $x > 0$, where $A = \\begin{bmatrix} y & \\sin x & 1 \\\\ 0 & -1 & 1 \\\\ 2 & 0 & \\frac{1}{x} \\end{bmatrix}$. If $y(\\pi) = \\pi + 2$, then the value of $y\\!\\left(\\dfrac{\\pi}{2}\\right)$ is:</p>",
+      "options": [
+        "$\\dfrac{\\pi}{2} + \\dfrac{4}{\\pi}$",
+        "$\\dfrac{3\\pi}{2} - \\dfrac{1}{\\pi}$",
+        "$\\dfrac{\\pi}{2} - \\dfrac{4}{\\pi}$",
+        "$\\dfrac{\\pi}{2} - \\dfrac{1}{\\pi}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Expanding the determinant $|A|$ along the first row:</p>\n<p>$$|A| = y\\left(-\\frac{1}{x} - 0\\right) - \\sin x\\,(0 - 2) + 1\\,(0 - (-2)) = -\\frac{y}{x} + 2\\sin x + 2$$</p>\n<p>Substituting $|A|$ into $\\dfrac{dy}{dx} - |A| = 0$ gives a linear differential equation:</p>\n<p>$$\\frac{dy}{dx} + \\frac{y}{x} = 2\\sin x + 2$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{\\int \\frac{1}{x}\\,dx} = x$ (for $x > 0$). Multiplying through by $x$:</p>\n<p>$$\\frac{d}{dx}(xy) = 2x\\sin x + 2x$$</p>\n<p>Integrating both sides with respect to $x$ (using integration by parts on $x\\sin x$):</p>\n<p>$$xy = 2\\left(-x\\cos x + \\sin x\\right) + x^2 + C$$</p>\n<p>Applying the initial condition $y(\\pi) = \\pi + 2$:</p>\n<p>$$\\pi(\\pi + 2) = 2\\left(-\\pi(-1) + 0\\right) + \\pi^2 + C \\implies \\pi^2 + 2\\pi = 2\\pi + \\pi^2 + C \\implies C = 0$$</p>\n<p>Hence $xy = -2x\\cos x + 2\\sin x + x^2$. Evaluating at $x = \\dfrac{\\pi}{2}$:</p>\n<p>$$\\frac{\\pi}{2}\\,y\\!\\left(\\frac{\\pi}{2}\\right) = 0 + 2(1) + \\frac{\\pi^2}{4} \\implies y\\!\\left(\\frac{\\pi}{2}\\right) = \\frac{\\pi}{2} + \\frac{4}{\\pi}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q9 · 18 March, 2021 (I)",
+      "questionHtml": "<p>The differential equation satisfied by the system of parabolas $y^2 = 4a(x + a)$ is:</p>",
+      "options": [
+        "$y\\left(\\dfrac{dy}{dx}\\right)^2 - 2x\\left(\\dfrac{dy}{dx}\\right) - y = 0$",
+        "$y\\left(\\dfrac{dy}{dx}\\right)^2 - 2x\\left(\\dfrac{dy}{dx}\\right) + y = 0$",
+        "$y\\left(\\dfrac{dy}{dx}\\right)^2 + 2x\\left(\\dfrac{dy}{dx}\\right) - y = 0$",
+        "$y\\left(\\dfrac{dy}{dx}\\right) + 2x\\left(\\dfrac{dy}{dx}\\right) - y = 0$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Differentiating the family $y^2 = 4a(x + a)$ with respect to $x$:</p>\n<p>$$2y\\frac{dy}{dx} = 4a \\implies a = \\frac{y}{2}\\frac{dy}{dx}$$</p>\n<p>Substituting $a$ back into the original equation:</p>\n<p>$$y^2 = 4\\left(\\frac{y}{2}\\frac{dy}{dx}\\right)\\left(x + \\frac{y}{2}\\frac{dy}{dx}\\right) = 2xy\\frac{dy}{dx} + y^2\\left(\\frac{dy}{dx}\\right)^2$$</p>\n<p>Dividing by $y$ (for the non-trivial curve $y \\neq 0$) and rearranging:</p>\n<p>$$y\\left(\\frac{dy}{dx}\\right)^2 + 2x\\left(\\frac{dy}{dx}\\right) - y = 0$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q11 · 27 Aug, 2021 (I)",
+      "questionHtml": "<p>If $y^{1/4} + y^{-1/4} = 2x$ and $(x^2 - 1)\\dfrac{d^2y}{dx^2} + \\alpha x\\dfrac{dy}{dx} + \\beta y = 0$, then $|\\alpha - \\beta|$ is equal to ______.</p>",
+      "correctAnswer": 17,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Differentiating $y^{1/4} + y^{-1/4} = 2x$ with respect to $x$:</p>\n<p>$$\\frac{1}{4}\\left(y^{-3/4} - y^{-5/4}\\right)\\frac{dy}{dx} = 2 \\implies \\frac{1}{4y}\\left(y^{1/4} - y^{-1/4}\\right)\\frac{dy}{dx} = 2$$</p>\n<p>Using the algebraic identity $(u - v)^2 = (u + v)^2 - 4uv$ with $u = y^{1/4}$ and $v = y^{-1/4}$:</p>\n<p>$$\\left(y^{1/4} - y^{-1/4}\\right)^2 = (2x)^2 - 4 = 4(x^2 - 1)$$</p>\n<p>Squaring the differentiated equation and substituting $\\left(y^{1/4} - y^{-1/4}\\right)^2 = 4(x^2 - 1)$:</p>\n<p>$$\\frac{4(x^2 - 1)}{16y^2}\\left(\\frac{dy}{dx}\\right)^2 = 4 \\implies (x^2 - 1)\\left(\\frac{dy}{dx}\\right)^2 = 16y^2$$</p>\n<p>Differentiating again with respect to $x$:</p>\n<p>$$(x^2 - 1)\\cdot 2\\frac{dy}{dx}\\frac{d^2y}{dx^2} + 2x\\left(\\frac{dy}{dx}\\right)^2 = 32y\\frac{dy}{dx}$$</p>\n<p>Dividing both sides by $2\\dfrac{dy}{dx}$:</p>\n<p>$$(x^2 - 1)\\frac{d^2y}{dx^2} + x\\frac{dy}{dx} - 16y = 0$$</p>\n<p>Comparing with $(x^2 - 1)\\dfrac{d^2y}{dx^2} + \\alpha x\\dfrac{dy}{dx} + \\beta y = 0$ gives $\\alpha = 1$ and $\\beta = -16$, so</p>\n<p>$$|\\alpha - \\beta| = |1 - (-16)| = 17$$</p>\n<p><strong>Ans. 17</strong></p>",
+      "solutionMethods": [
+        {
+          "label": "Textbook",
+          "html": "<p>Differentiating $y^{1/4} + y^{-1/4} = 2x$ with respect to $x$:</p>\n<p>$$\\frac{1}{4}\\left(y^{-3/4} - y^{-5/4}\\right)\\frac{dy}{dx} = 2 \\implies \\frac{1}{4y}\\left(y^{1/4} - y^{-1/4}\\right)\\frac{dy}{dx} = 2$$</p>\n<p>Using the algebraic identity $(u - v)^2 = (u + v)^2 - 4uv$ with $u = y^{1/4}$ and $v = y^{-1/4}$:</p>\n<p>$$\\left(y^{1/4} - y^{-1/4}\\right)^2 = (2x)^2 - 4 = 4(x^2 - 1)$$</p>\n<p>Squaring the differentiated equation and substituting $\\left(y^{1/4} - y^{-1/4}\\right)^2 = 4(x^2 - 1)$:</p>\n<p>$$\\frac{4(x^2 - 1)}{16y^2}\\left(\\frac{dy}{dx}\\right)^2 = 4 \\implies (x^2 - 1)\\left(\\frac{dy}{dx}\\right)^2 = 16y^2$$</p>\n<p>Differentiating again with respect to $x$:</p>\n<p>$$(x^2 - 1)\\cdot 2\\frac{dy}{dx}\\frac{d^2y}{dx^2} + 2x\\left(\\frac{dy}{dx}\\right)^2 = 32y\\frac{dy}{dx}$$</p>\n<p>Dividing both sides by $2\\dfrac{dy}{dx}$:</p>\n<p>$$(x^2 - 1)\\frac{d^2y}{dx^2} + x\\frac{dy}{dx} - 16y = 0$$</p>\n<p>Comparing with $(x^2 - 1)\\dfrac{d^2y}{dx^2} + \\alpha x\\dfrac{dy}{dx} + \\beta y = 0$ gives $\\alpha = 1$ and $\\beta = -16$, so</p>\n<p>$$|\\alpha - \\beta| = |1 - (-16)| = 17$$</p>\n<p><strong>Ans. 17</strong></p>"
+        },
+        {
+          "label": "Shortcut",
+          "html": "<p>Set $x = \\cosh\\theta$. Since $y^{1/4} + y^{-1/4} = 2\\cosh\\theta = e^\\theta + e^{-\\theta}$, we immediately get $y^{1/4} = e^{\\pm\\theta}$, so</p>\n<p>$$y = e^{\\pm 4\\theta} = e^{\\pm 4\\cosh^{-1}x}$$</p>\n<p>For any function $y = e^{m\\cosh^{-1}x}$, differentiating gives $\\sqrt{x^2-1}\\,y' = my$, and differentiating once more yields the standard Chebyshev/hyperbolic identity:</p>\n<p>$$(x^2 - 1)y'' + xy' - m^2 y = 0$$</p>\n<p>With $m = 4$, we read off $\\alpha = 1$ and $\\beta = -m^2 = -16$, hence $|\\alpha - \\beta| = 17$.</p>"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q13 · 04 April, 2024 (I)",
+      "questionHtml": "<p>If the solution $y = y(x)$ of the differential equation $(x^4 + 2x^3 + 3x^2 + 2x + 2)\\,dy - (2x^2 + 2x + 3)\\,dx = 0$ satisfies $y(-1) = -\\dfrac{\\pi}{4}$, then $y(0)$ is equal to:</p>",
+      "options": [
+        "$-\\dfrac{\\pi}{12}$",
+        "$0$",
+        "$\\dfrac{\\pi}{4}$",
+        "$\\dfrac{\\pi}{2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Separating the variables:</p>\n<p>$$dy = \\frac{2x^2 + 2x + 3}{x^4 + 2x^3 + 3x^2 + 2x + 2}\\,dx$$</p>\n<p>Factorising the quartic denominator by grouping terms:</p>\n<p>$$x^4 + 2x^3 + 3x^2 + 2x + 2 = (x^4 + 2x^3 + 2x^2) + (x^2 + 2x + 2) = (x^2 + 1)(x^2 + 2x + 2)$$</p>\n<p>Noticing that the numerator is the exact sum of the two quadratic factors, $(x^2 + 2x + 2) + (x^2 + 1) = 2x^2 + 2x + 3$:</p>\n<p>$$dy = \\left(\\frac{1}{x^2 + 1} + \\frac{1}{(x + 1)^2 + 1}\\right)dx$$</p>\n<p>Integrating both sides:</p>\n<p>$$y(x) = \\tan^{-1}(x) + \\tan^{-1}(x + 1) + C$$</p>\n<p>Using $y(-1) = -\\dfrac{\\pi}{4}$:</p>\n<p>$$-\\frac{\\pi}{4} = \\tan^{-1}(-1) + \\tan^{-1}(0) + C = -\\frac{\\pi}{4} + 0 + C \\implies C = 0$$</p>\n<p>Evaluating at $x = 0$:</p>\n<p>$$y(0) = \\tan^{-1}(0) + \\tan^{-1}(1) = 0 + \\frac{\\pi}{4} = \\frac{\\pi}{4}$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q14 · 08 April, 2024 (I)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $(1 + y^2)e^{\\tan x}\\,dx + \\cos^2 x(1 + e^{2\\tan x})\\,dy = 0$, $y(0) = 1$. Then $y\\!\\left(\\dfrac{\\pi}{4}\\right)$ is equal to:</p>",
+      "options": [
+        "$\\dfrac{2}{e}$",
+        "$\\dfrac{1}{e^2}$",
+        "$\\dfrac{1}{e}$",
+        "$\\dfrac{2}{e^2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Separating the variables $x$ and $y$:</p>\n<p>$$\\frac{e^{\\tan x}\\sec^2 x}{1 + e^{2\\tan x}}\\,dx + \\frac{dy}{1 + y^2} = 0$$</p>\n<p>Let $u = e^{\\tan x}$, so $du = e^{\\tan x}\\sec^2 x\\,dx$. Integrating both sides:</p>\n<p>$$\\int \\frac{du}{1 + u^2} + \\int \\frac{dy}{1 + y^2} = C$$</p>\n<p>$$\\tan^{-1}\\!\\left(e^{\\tan x}\\right) + \\tan^{-1}(y) = C$$</p>\n<p>Applying the initial condition $y(0) = 1$:</p>\n<p>$$\\tan^{-1}(e^0) + \\tan^{-1}(1) = \\frac{\\pi}{4} + \\frac{\\pi}{4} = \\frac{\\pi}{2} \\implies C = \\frac{\\pi}{2}$$</p>\n<p>Therefore, for $e^{\\tan x} > 0$:</p>\n<p>$$\\tan^{-1}(y) = \\frac{\\pi}{2} - \\tan^{-1}\\!\\left(e^{\\tan x}\\right) = \\cot^{-1}\\!\\left(e^{\\tan x}\\right) = \\tan^{-1}\\!\\left(e^{-\\tan x}\\right)$$</p>\n<p>$$y(x) = e^{-\\tan x}$$</p>\n<p>Substituting $x = \\dfrac{\\pi}{4}$:</p>\n<p>$$y\\!\\left(\\frac{\\pi}{4}\\right) = e^{-\\tan(\\pi/4)} = e^{-1} = \\frac{1}{e}$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q15 · 09 April, 2024 (I)",
+      "questionHtml": "<p>The solution curve of the differential equation $2y\\dfrac{dy}{dx} + 3 = 5\\dfrac{dy}{dx}$, passing through the point $(0, 1)$, is a conic whose vertex lies on the line:</p>",
+      "options": [
+        "$2x + 3y = 9$",
+        "$2x + 3y = -9$",
+        "$2x + 3y = -6$",
+        "$2x + 3y = 6$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Rearranging the differential equation to separate variables:</p>\n<p>$$(2y - 5)\\frac{dy}{dx} = -3 \\implies (2y - 5)\\,dy = -3\\,dx$$</p>\n<p>Integrating both sides:</p>\n<p>$$y^2 - 5y = -3x + C$$</p>\n<p>Since the curve passes through $(0, 1)$:</p>\n<p>$$1^2 - 5(1) = 0 + C \\implies C = -4$$</p>\n<p>Completing the square in $y$ to put the parabola into standard form:</p>\n<p>$$y^2 - 5y + \\frac{25}{4} = -3x - 4 + \\frac{25}{4} = -3x + \\frac{9}{4}$$</p>\n<p>$$\\left(y - \\frac{5}{2}\\right)^2 = -3\\left(x - \\frac{3}{4}\\right)$$</p>\n<p>The vertex of this parabola is $\\left(\\dfrac{3}{4}, \\dfrac{5}{2}\\right)$. Testing this point in $2x + 3y$:</p>\n<p>$$2\\left(\\frac{3}{4}\\right) + 3\\left(\\frac{5}{2}\\right) = \\frac{3}{2} + \\frac{15}{2} = 9$$</p>\n<p>Thus the vertex lies on the line $2x + 3y = 9$.</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q16 · 09 April, 2024 (II)",
+      "questionHtml": "<p>Let $\\int_{0}^{x} \\sqrt{1 - (y'(t))^2}\\,dt = \\int_{0}^{x} y(t)\\,dt$, $0 \\le x \\le 3$, $y \\ge 0$, $y(0) = 0$. Then at $x = 2$, $y'' + y + 1$ is equal to:</p>",
+      "options": [
+        "$1$",
+        "$2$",
+        "$\\sqrt{2}$",
+        "$1/2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Differentiating the integral equation $\\int_{0}^{x}\\sqrt{1 - (y'(t))^2}\\,dt = \\int_{0}^{x} y(t)\\,dt$ with respect to $x$ via Newton-Leibniz rule:</p>\n<p>$$\\sqrt{1 - (y'(x))^2} = y(x)$$</p>\n<p>Squaring both sides:</p>\n<p>$$1 - (y')^2 = y^2 \\implies \\frac{dy}{dx} = \\pm\\sqrt{1 - y^2}$$</p>\n<p>Since $y(0) = 0$ and $y(x) \\ge 0$ on $0 \\le x \\le 3$, $y(x)$ must initially increase from $0$, so we take the positive branch:</p>\n<p>$$\\frac{dy}{\\sqrt{1 - y^2}} = dx \\implies \\sin^{-1}y = x + C$$</p>\n<p>Using $y(0) = 0$ gives $C = 0$, hence $y(x) = \\sin x$ (note that for $0 \\le x \\le 3 < \\pi$, $\\sin x \\ge 0$ and $\\sqrt{1 - \\cos^2 x} = |\\sin x| = \\sin x$, satisfying the equation on the entire interval).</p>\n<p>Differentiating twice:</p>\n<p>$$y''(x) = -\\sin x = -y(x) \\implies y'' + y = 0$$</p>\n<p>Therefore, at $x = 2$:</p>\n<p>$$y'' + y + 1 = 0 + 1 = 1$$</p>\n<p><strong>Ans. (a)</strong></p>",
+      "solutionMethods": [
+        {
+          "label": "Textbook",
+          "html": "<p>Differentiating the integral equation $\\int_{0}^{x}\\sqrt{1 - (y'(t))^2}\\,dt = \\int_{0}^{x} y(t)\\,dt$ with respect to $x$ via Newton-Leibniz rule:</p>\n<p>$$\\sqrt{1 - (y'(x))^2} = y(x)$$</p>\n<p>Squaring both sides:</p>\n<p>$$1 - (y')^2 = y^2 \\implies \\frac{dy}{dx} = \\pm\\sqrt{1 - y^2}$$</p>\n<p>Since $y(0) = 0$ and $y(x) \\ge 0$ on $0 \\le x \\le 3$, $y(x)$ must initially increase from $0$, so we take the positive branch:</p>\n<p>$$\\frac{dy}{\\sqrt{1 - y^2}} = dx \\implies \\sin^{-1}y = x + C$$</p>\n<p>Using $y(0) = 0$ gives $C = 0$, hence $y(x) = \\sin x$ (note that for $0 \\le x \\le 3 < \\pi$, $\\sin x \\ge 0$ and $\\sqrt{1 - \\cos^2 x} = |\\sin x| = \\sin x$, satisfying the equation on the entire interval).</p>\n<p>Differentiating twice:</p>\n<p>$$y''(x) = -\\sin x = -y(x) \\implies y'' + y = 0$$</p>\n<p>Therefore, at $x = 2$:</p>\n<p>$$y'' + y + 1 = 0 + 1 = 1$$</p>\n<p><strong>Ans. (a)</strong></p>"
+        },
+        {
+          "label": "Shortcut",
+          "html": "<p>Differentiate the squared relation $(y')^2 + y^2 = 1$ directly with respect to $x$ without even solving for $y(x)$:</p>\n<p>$$2y'y'' + 2yy' = 0 \\implies y'(y'' + y) = 0$$</p>\n<p>For the non-constant solution ($y' \\not\\equiv 0$), we immediately have $y'' + y = 0$, so $y'' + y + 1 = 1$ at $x = 2$.</p>"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q17 · 04 April, 2024 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $(x + y + 2)^2\\,dx = dy$, $y(0) = -2$. Let the maximum and minimum values of the function $y = y(x)$ in $\\left[0, \\dfrac{\\pi}{3}\\right]$ be $\\alpha$ and $\\beta$, respectively. If $(3\\alpha + \\pi)^2 + \\beta^2 = \\gamma + \\delta\\sqrt{3}$, $\\gamma, \\delta \\in \\mathbb{Z}$, then $\\gamma + \\delta$ equals ______.</p>",
+      "correctAnswer": 31,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $t = x + y + 2$. Differentiating with respect to $x$ gives $\\dfrac{dt}{dx} = 1 + \\dfrac{dy}{dx}$.</p>\n<p>Substituting into $\\dfrac{dy}{dx} = (x + y + 2)^2$:</p>\n<p>$$\\frac{dt}{dx} - 1 = t^2 \\implies \\frac{dt}{1 + t^2} = dx$$</p>\n<p>Integrating both sides:</p>\n<p>$$\\tan^{-1}(t) = x + C \\implies \\tan^{-1}(x + y + 2) = x + C$$</p>\n<p>Using $y(0) = -2$:</p>\n<p>$$\\tan^{-1}(0 - 2 + 2) = 0 + C \\implies C = 0$$</p>\n<p>Solving for $y(x)$:</p>\n<p>$$y(x) = \\tan x - x - 2$$</p>\n<p>Checking monotonicity on $\\left[0, \\dfrac{\\pi}{3}\\right]$:</p>\n<p>$$y'(x) = \\sec^2 x - 1 = \\tan^2 x \\ge 0$$</p>\n<p>Thus $y(x)$ is strictly increasing on $\\left[0, \\dfrac{\\pi}{3}\\right]$. Its minimum and maximum values are:</p>\n<p>$$\\beta = y(0) = -2, \\qquad \\alpha = y\\!\\left(\\frac{\\pi}{3}\\right) = \\sqrt{3} - \\frac{\\pi}{3} - 2$$</p>\n<p>Computing $(3\\alpha + \\pi)^2 + \\beta^2$:</p>\n<p>$$3\\alpha + \\pi = 3\\sqrt{3} - 6$$</p>\n<p>$$(3\\alpha + \\pi)^2 + \\beta^2 = (3\\sqrt{3} - 6)^2 + (-2)^2 = 27 + 36 - 36\\sqrt{3} + 4 = 67 - 36\\sqrt{3}$$</p>\n<p>Comparing with $\\gamma + \\delta\\sqrt{3}$ gives $\\gamma = 67$ and $\\delta = -36$, so</p>\n<p>$$\\gamma + \\delta = 67 - 36 = 31$$</p>\n<p><strong>Ans. 31</strong></p>"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q18 · 31 Jan, 2024 (II)",
+      "questionHtml": "<p>The temperature $T(t)$ of a body at time $t = 0$ is $160^\\circ\\text{F}$ and it decreases continuously as per the differential equation $\\dfrac{dT}{dt} = -K(T - 80)$, where $K$ is a positive constant. If $T(15) = 120^\\circ\\text{F}$, then $T(45)$ is equal to:</p>",
+      "options": [
+        "$85^\\circ\\text{F}$",
+        "$95^\\circ\\text{F}$",
+        "$90^\\circ\\text{F}$",
+        "$80^\\circ\\text{F}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Separating variables in $\\dfrac{dT}{dt} = -K(T - 80)$:</p>\n<p>$$\\frac{dT}{T - 80} = -K\\,dt$$</p>\n<p>Integrating from $t = 0$ ($T = 160$) to time $t$:</p>\n<p>$$\\ln\\left(\\frac{T(t) - 80}{160 - 80}\\right) = -Kt \\implies T(t) - 80 = 80e^{-Kt}$$</p>\n<p>Using $T(15) = 120^\\circ\\text{F}$:</p>\n<p>$$120 - 80 = 80e^{-15K} \\implies e^{-15K} = \\frac{40}{80} = \\frac{1}{2}$$</p>\n<p>Evaluating at $t = 45 = 3 \\times 15$:</p>\n<p>$$T(45) - 80 = 80e^{-45K} = 80\\left(e^{-15K}\\right)^3 = 80\\left(\\frac{1}{2}\\right)^3 = 10$$</p>\n<p>$$T(45) = 80 + 10 = 90^\\circ\\text{F}$$</p>\n<p><strong>Ans. (c)</strong></p>",
+      "solutionMethods": [
+        {
+          "label": "Textbook",
+          "html": "<p>Separating variables in $\\dfrac{dT}{dt} = -K(T - 80)$:</p>\n<p>$$\\frac{dT}{T - 80} = -K\\,dt$$</p>\n<p>Integrating from $t = 0$ ($T = 160$) to time $t$:</p>\n<p>$$\\ln\\left(\\frac{T(t) - 80}{160 - 80}\\right) = -Kt \\implies T(t) - 80 = 80e^{-Kt}$$</p>\n<p>Using $T(15) = 120^\\circ\\text{F}$:</p>\n<p>$$120 - 80 = 80e^{-15K} \\implies e^{-15K} = \\frac{40}{80} = \\frac{1}{2}$$</p>\n<p>Evaluating at $t = 45 = 3 \\times 15$:</p>\n<p>$$T(45) - 80 = 80e^{-45K} = 80\\left(e^{-15K}\\right)^3 = 80\\left(\\frac{1}{2}\\right)^3 = 10$$</p>\n<p>$$T(45) = 80 + 10 = 90^\\circ\\text{F}$$</p>\n<p><strong>Ans. (c)</strong></p>"
+        },
+        {
+          "label": "Shortcut",
+          "html": "<p>The excess temperature $\\Delta T = T - 80$ halves every $15\\text{ min}$ (dropping from $80^\\circ\\text{F}$ to $40^\\circ\\text{F}$).</p><p>After $45\\text{ min}$ (three half-lives):</p><p>$$\\Delta T = \\frac{80}{2^3} = 10^\\circ\\text{F} \\implies T(45) = 80 + 10 = 90^\\circ\\text{F}$$</p>"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q19 · 27 Jan, 2024 (I)",
+      "questionHtml": "<p>Let $x = x(t)$ and $y = y(t)$ be solutions of the differential equations $\\dfrac{dx}{dt} + ax = 0$ and $\\dfrac{dy}{dt} + by = 0$ respectively, $a, b \\in \\mathbb{R}$. Given that $x(0) = 2$, $y(0) = 1$ and $3y(1) = 2x(1)$, the value of $t$ for which $x(t) = y(t)$ is:</p>",
+      "options": [
+        "$\\log_{2/3} 2$",
+        "$\\log_4 3$",
+        "$\\log_3 4$",
+        "$\\log_{4/3} 2$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Solving the two separable equations $\\dfrac{dx}{dt} = -ax$ and $\\dfrac{dy}{dt} = -by$ with $x(0) = 2$ and $y(0) = 1$:</p>\n<p>$$x(t) = 2e^{-at}, \\qquad y(t) = e^{-bt}$$</p>\n<p>Applying the condition $3y(1) = 2x(1)$:</p>\n<p>$$3e^{-b} = 2\\left(2e^{-a}\\right) \\implies e^{a - b} = \\frac{4}{3}$$</p>\n<p>Setting $x(t) = y(t)$:</p>\n<p>$$2e^{-at} = e^{-bt} \\implies e^{(a - b)t} = 2$$</p>\n<p>Substituting $e^{a - b} = \\dfrac{4}{3}$:</p>\n<p>$$\\left(\\frac{4}{3}\\right)^t = 2 \\implies t = \\log_{4/3} 2$$</p>\n<p><strong>Ans. (d)</strong></p>"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q20 · 27 Jan, 2024 (I)",
+      "questionHtml": "<p>If the solution of the differential equation $(2x + 3y - 2)\\,dx + (4x + 6y - 7)\\,dy = 0$, $y(0) = 3$, is $\\alpha x + \\beta y + 3\\log_e|2x + 3y - \\gamma| = 6$, then $\\alpha + 2\\beta + 3\\gamma$ is equal to ______.</p>",
+      "correctAnswer": 29,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Notice that the linear parts are proportional: $4x + 6y = 2(2x + 3y)$. Substitute $u = 2x + 3y$, so $du = 2\\,dx + 3\\,dy \\implies dy = \\dfrac{du - 2\\,dx}{3}$.</p>\n<p>Substituting into $(2x + 3y - 2)\\,dx + (4x + 6y - 7)\\,dy = 0$:</p>\n<p>$$(u - 2)\\,dx + (2u - 7)\\left(\\frac{du - 2\\,dx}{3}\\right) = 0$$</p>\n<p>Multiplying by $3$ and collecting $dx$ and $du$:</p>\n<p>$$(3u - 6 - 4u + 14)\\,dx + (2u - 7)\\,du = 0 \\implies (8 - u)\\,dx + (2u - 7)\\,du = 0$$</p>\n<p>Separating variables and performing polynomial division:</p>\n<p>$$dx + \\frac{2u - 7}{8 - u}\\,du = 0 \\implies dx + \\left(-2 + \\frac{9}{8 - u}\\right)du = 0$$</p>\n<p>Integrating both sides:</p>\n<p>$$x - 2u - 9\\log_e|8 - u| = C$$</p>\n<p>Substituting back $u = 2x + 3y$:</p>\n<p>$$x - 2(2x + 3y) - 9\\log_e|2x + 3y - 8| = C \\implies -3x - 6y - 9\\log_e|2x + 3y - 8| = C$$</p>\n<p>Dividing by $-3$:</p>\n<p>$$x + 2y + 3\\log_e|2x + 3y - 8| = C_1$$</p>\n<p>Applying $y(0) = 3$:</p>\n<p>$$0 + 2(3) + 3\\log_e|0 + 9 - 8| = 6 + 0 = 6 \\implies C_1 = 6$$</p>\n<p>Comparing $x + 2y + 3\\log_e|2x + 3y - 8| = 6$ with $\\alpha x + \\beta y + 3\\log_e|2x + 3y - \\gamma| = 6$ yields $\\alpha = 1$, $\\beta = 2$, $\\gamma = 8$. Hence:</p>\n<p>$$\\alpha + 2\\beta + 3\\gamma = 1 + 2(2) + 3(8) = 29$$</p>\n<p><strong>Ans. 29</strong></p>"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q26 · 27 June, 2022 (I)",
+      "questionHtml": "<p>Let $\\dfrac{dy}{dx} = \\dfrac{ax - by + a}{bx + cy + a}$, where $a, b, c$ are constants, represent a circle passing through the point $(2, 5)$. Then the shortest distance of the point $(11, 6)$ from this circle is:</p>",
+      "options": [
+        "$10$",
+        "$8$",
+        "$7$",
+        "$5$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Cross-multiplying the differential equation $\\dfrac{dy}{dx} = \\dfrac{ax - by + a}{bx + cy + a}$:</p>\n<p>$$(bx + cy + a)\\,dy = (ax - by + a)\\,dx$$</p>\n<p>Grouping terms into exact differentials:</p>\n<p>$$ax\\,dx - cy\\,dy - b(y\\,dx + x\\,dy) + a\\,dx - a\\,dy = 0$$</p>\n<p>Integrating term by term:</p>\n<p>$$\\frac{a}{2}x^2 - \\frac{c}{2}y^2 - bxy + ax - ay = K$$</p>\n<p>For this second-degree equation to represent a circle, the $xy$ coefficient must vanish ($b = 0$) and the coefficients of $x^2$ and $y^2$ must be equal ($\\dfrac{a}{2} = -\\dfrac{c}{2} \\implies c = -a$, with $a \\neq 0$). Dividing through by $\\dfrac{a}{2}$:</p>\n<p>$$x^2 + y^2 + 2x - 2y = K'$$</p>\n<p>Thus the centre of the circle is $O(-1, 1)$. Since it passes through $(2, 5)$, its radius is</p>\n<p>$$r = \\sqrt{(2 - (-1))^2 + (5 - 1)^2} = \\sqrt{9 + 16} = 5$$</p>\n<p>The distance of the point $P(11, 6)$ from the centre $O(-1, 1)$ is</p>\n<p>$$OP = \\sqrt{(11 - (-1))^2 + (6 - 1)^2} = \\sqrt{144 + 25} = 13$$</p>\n<p>Hence the shortest distance of $(11, 6)$ from the circle is</p>\n<p>$$OP - r = 13 - 5 = 8$$</p>\n<p><strong>Ans. (b)</strong></p>"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q27 · 01 Feb, 2024 (I)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $\\dfrac{dy}{dx} = 2x(x + y)^3 - x(x + y) - 1$, $y(0) = 1$. Then $\\left(\\dfrac{1}{\\sqrt{2}} + y\\!\\left(\\dfrac{1}{\\sqrt{2}}\\right)\\right)^2$ equals:</p>",
+      "options": [
+        "$\\dfrac{4}{4 + \\sqrt{e}}$",
+        "$\\dfrac{3}{3 - \\sqrt{e}}$",
+        "$\\dfrac{2}{1 + \\sqrt{e}}$",
+        "$\\dfrac{1}{2 - \\sqrt{e}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Rewrite the differential equation by moving $-1$ to the left-hand side:</p>\n<p>$$\\frac{dy}{dx} + 1 = 2x(x + y)^3 - x(x + y)$$</p>\n<p>Let $u = x + y$, so $\\dfrac{du}{dx} = 1 + \\dfrac{dy}{dx}$:</p>\n<p>$$\\frac{du}{dx} + xu = 2xu^3$$</p>\n<p>This is a Bernoulli differential equation. Dividing by $u^3$:</p>\n<p>$$u^{-3}\\frac{du}{dx} + xu^{-2} = 2x$$</p>\n<p>Put $v = u^{-2}$, so $\\dfrac{dv}{dx} = -2u^{-3}\\dfrac{du}{dx}$:</p>\n<p>$$-\\frac{1}{2}\\frac{dv}{dx} + xv = 2x \\implies \\frac{dv}{dx} - 2xv = -4x$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{\\int -2x\\,dx} = e^{-x^2}$. Multiplying through and integrating:</p>\n<p>$$v\\,e^{-x^2} = \\int -4x\\,e^{-x^2}\\,dx = 2e^{-x^2} + C \\implies v = 2 + Ce^{x^2}$$</p>\n<p>Applying $y(0) = 1$, we have $u(0) = 0 + 1 = 1 \\implies v(0) = 1$, giving $1 = 2 + C \\implies C = -1$. Thus:</p>\n<p>$$\\frac{1}{(x + y)^2} = 2 - e^{x^2} \\implies (x + y)^2 = \\frac{1}{2 - e^{x^2}}$$</p>\n<p>Evaluating at $x = \\dfrac{1}{\\sqrt{2}}$:</p>\n<p>$$\\left(\\frac{1}{\\sqrt{2}} + y\\!\\left(\\frac{1}{\\sqrt{2}}\\right)\\right)^2 = \\frac{1}{2 - e^{1/2}} = \\frac{1}{2 - \\sqrt{e}}$$</p>\n<p><strong>Ans. (d)</strong></p>"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q28 · 27 Jan, 2024 (II)",
+      "questionHtml": "<p>If $y = y(x)$ is the solution curve of the differential equation $(x^2 - 4)\\,dy - (y^2 - 3y)\\,dx = 0$, $x > 2$, $y(4) = \\dfrac{3}{2}$, and the slope of the curve is never zero, then the value of $y(10)$ equals:</p>",
+      "options": [
+        "$\\dfrac{3}{1 + 8^{1/4}}$",
+        "$\\dfrac{3}{1 + 2\\sqrt{2}}$",
+        "$\\dfrac{3}{1 - 2\\sqrt{2}}$",
+        "$\\dfrac{3}{1 - 8^{1/4}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Separating the variables for $x > 2$:</p>\n<p>$$\\frac{dy}{y(y - 3)} = \\frac{dx}{x^2 - 4}$$</p>\n<p>Resolving both sides into partial fractions:</p>\n<p>$$\\frac{1}{3}\\left(\\frac{1}{y - 3} - \\frac{1}{y}\\right)dy = \\frac{1}{4}\\left(\\frac{1}{x - 2} - \\frac{1}{x + 2}\\right)dx$$</p>\n<p>Integrating both sides:</p>\n<p>$$\\frac{1}{3}\\ln\\left|\\frac{y - 3}{y}\\right| = \\frac{1}{4}\\ln\\left|\\frac{x - 2}{x + 2}\\right| + C$$</p>\n<p>Using $y(4) = \\dfrac{3}{2}$:</p>\n<p>$$\\frac{1}{3}\\ln\\left|\\frac{\\frac{3}{2} - 3}{\\frac{3}{2}}\\right| = \\frac{1}{4}\\ln\\left(\\frac{4 - 2}{4 + 2}\\right) + C \\implies 0 = \\frac{1}{4}\\ln\\left(\\frac{1}{3}\\right) + C \\implies C = \\frac{1}{4}\\ln 3$$</p>\n<p>Since $y(4) = \\dfrac{3}{2} \\in (0, 3)$ and the slope $\\dfrac{dy}{dx} = \\dfrac{y(y - 3)}{x^2 - 4}$ is never zero, the continuous solution cannot cross $y = 0$ or $y = 3$; hence $0 < y < 3$ and $\\left|\\dfrac{y - 3}{y}\\right| = \\dfrac{3 - y}{y}$:</p>\n<p>$$\\frac{1}{3}\\ln\\left(\\frac{3 - y}{y}\\right) = \\frac{1}{4}\\ln\\left(\\frac{3(x - 2)}{x + 2}\\right) \\implies \\frac{3 - y}{y} = \\left(\\frac{3(x - 2)}{x + 2}\\right)^{3/4}$$</p>\n<p>Substituting $x = 10$:</p>\n<p>$$\\frac{3}{y(10)} - 1 = \\left(\\frac{3 \\times 8}{12}\\right)^{3/4} = 2^{3/4} = 8^{1/4}$$</p>\n<p>$$y(10) = \\frac{3}{1 + 8^{1/4}}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q30 · 28 June, 2022 (I)",
+      "questionHtml": "<p>Let the solution curve $y = y(x)$ of the differential equation $\\left[\\dfrac{x}{\\sqrt{x^2 - y^2}} + e^{y/x}\\right]x\\dfrac{dy}{dx} = x + \\left[\\dfrac{x}{\\sqrt{x^2 - y^2}} + e^{y/x}\\right]y$ pass through the points $(1, 0)$ and $(2\\alpha, \\alpha)$, $\\alpha > 0$. Then $\\alpha$ is equal to:</p>",
+      "options": [
+        "$\\dfrac{1}{2}\\exp\\!\\left(\\dfrac{\\pi}{6} + \\sqrt{e} - 1\\right)$",
+        "$\\dfrac{1}{2}\\exp\\!\\left(\\dfrac{\\pi}{3} + e - 1\\right)$",
+        "$\\exp\\!\\left(\\dfrac{\\pi}{6} + \\sqrt{e} + 1\\right)$",
+        "$2\\exp\\!\\left(\\dfrac{\\pi}{3} + \\sqrt{e} - 1\\right)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Grouping the terms containing the bracketed expression on the left-hand side:</p>\n<p>$$\\left[\\frac{x}{\\sqrt{x^2 - y^2}} + e^{y/x}\\right]\\left(x\\,dy - y\\,dx\\right) = x\\,dx$$</p>\n<p>Dividing both sides by $x^2$ (note that $x > 0$ near $(1, 0)$ and $(2\\alpha, \\alpha)$ with $\\alpha > 0$):</p>\n<p>$$\\left[\\frac{1}{\\sqrt{1 - (y/x)^2}} + e^{y/x}\\right]\\left(\\frac{x\\,dy - y\\,dx}{x^2}\\right) = \\frac{dx}{x}$$</p>\n<p>Recognizing $d\\!\\left(\\dfrac{y}{x}\\right) = \\dfrac{x\\,dy - y\\,dx}{x^2}$ and integrating both sides:</p>\n<p>$$\\sin^{-1}\\!\\left(\\frac{y}{x}\\right) + e^{y/x} = \\ln|x| + C$$</p>\n<p>Since the curve passes through $(1, 0)$:</p>\n<p>$$\\sin^{-1}(0) + e^0 = \\ln 1 + C \\implies C = 1$$</p>\n<p>Substituting $(2\\alpha, \\alpha)$ where $\\dfrac{y}{x} = \\dfrac{1}{2}$:</p>\n<p>$$\\sin^{-1}\\!\\left(\\frac{1}{2}\\right) + e^{1/2} = \\ln(2\\alpha) + 1 \\implies \\ln(2\\alpha) = \\frac{\\pi}{6} + \\sqrt{e} - 1$$</p>\n<p>$$\\alpha = \\frac{1}{2}\\exp\\!\\left(\\frac{\\pi}{6} + \\sqrt{e} - 1\\right)$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q32 · 25 July, 2022 (I)",
+      "questionHtml": "<p>The general solution of the differential equation $(x - y^2)\\,dx + y(5x + y^2)\\,dy = 0$ is:</p>",
+      "options": [
+        "$(y^2 + x)^4 = C\\left|(y^2 + 2x)^3\\right|$",
+        "$(y^2 + 2x)^4 = C|y^2 + x|$",
+        "$\\left|(y^2 + x)^3\\right| = C(2y^2 + x)^4$",
+        "$\\left|y^2 + 2x^3\\right| = C(2y^2 + x)^4$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $y^2 = t$, so $2y\\,dy = dt \\implies y\\,dy = \\dfrac{dt}{2}$. Substituting into $(x - y^2)\\,dx + y(5x + y^2)\\,dy = 0$:</p>\n<p>$$(x - t)\\,dx + (5x + t)\\frac{dt}{2} = 0 \\implies \\frac{dt}{dx} = \\frac{2(t - x)}{t + 5x}$$</p>\n<p>This is homogeneous in $t$ and $x$. Set $t = vx$, so $\\dfrac{dt}{dx} = v + x\\dfrac{dv}{dx}$:</p>\n<p>$$v + x\\frac{dv}{dx} = \\frac{2v - 2}{v + 5} \\implies x\\frac{dv}{dx} = \\frac{2v - 2 - v^2 - 5v}{v + 5} = -\\frac{v^2 + 3v + 2}{v + 5} = -\\frac{(v + 1)(v + 2)}{v + 5}$$</p>\n<p>Separating variables and splitting via partial fractions:</p>\n<p>$$\\frac{v + 5}{(v + 1)(v + 2)}\\,dv = -\\frac{dx}{x} \\implies \\left(\\frac{4}{v + 1} - \\frac{3}{v + 2}\\right)dv = -\\frac{dx}{x}$$</p>\n<p>Integrating both sides:</p>\n<p>$$4\\ln|v + 1| - 3\\ln|v + 2| = -\\ln|x| + \\ln C$$</p>\n<p>$$\\frac{(v + 1)^4 |x|}{|v + 2|^3} = C$$</p>\n<p>Substituting back $v = \\dfrac{t}{x} = \\dfrac{y^2}{x}$:</p>\n<p>$$\\frac{\\left(\\frac{y^2 + x}{x}\\right)^4 |x|}{\\left|\\frac{y^2 + 2x}{x}\\right|^3} = C \\implies \\frac{(y^2 + x)^4}{\\left|(y^2 + 2x)^3\\right|} = C$$</p>\n<p>$$(y^2 + x)^4 = C\\left|(y^2 + 2x)^3\\right|$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q33 · 26 June, 2022 (I)",
+      "questionHtml": "<p>Let $S = (0, 2\\pi) - \\left\\{\\dfrac{\\pi}{2}, \\dfrac{3\\pi}{4}, \\dfrac{3\\pi}{2}, \\dfrac{7\\pi}{4}\\right\\}$. Let $y = y(x)$, $x \\in S$ be the solution curve of the differential equation $\\dfrac{dy}{dx} = \\dfrac{1}{1 + \\sin 2x}$, $y\\!\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{1}{2}$. If the sum of abscissas of all the points of intersection of the curve $y = y(x)$ with the curve $y = \\sqrt{2}\\sin x$ is $\\dfrac{k\\pi}{12}$, then $k$ is equal to ______.</p>",
+      "correctAnswer": 42,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Rewriting the differential equation using $1 + \\sin 2x = (\\sin x + \\cos x)^2 = \\cos^2 x(1 + \\tan x)^2$:</p>\n<p>$$\\frac{dy}{dx} = \\frac{1}{1 + \\sin 2x} = \\frac{\\sec^2 x}{(1 + \\tan x)^2}$$</p>\n<p>Integrating both sides with respect to $x$ (letting $u = 1 + \\tan x$, $du = \\sec^2 x\\,dx$):</p>\n<p>$$y(x) = -\\frac{1}{1 + \\tan x} + C$$</p>\n<p>Applying the initial condition $y\\!\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{1}{2}$:</p>\n<p>$$\\frac{1}{2} = -\\frac{1}{1 + 1} + C \\implies C = 1$$</p>\n<p>Thus the solution curve is</p>\n<p>$$y(x) = 1 - \\frac{1}{1 + \\tan x} = \\frac{\\tan x}{1 + \\tan x} = \\frac{\\sin x}{\\sin x + \\cos x}$$</p>\n<p>Setting $y(x) = \\sqrt{2}\\sin x$ to find the points of intersection in $S = (0, 2\\pi) - \\left\\{\\dfrac{\\pi}{2}, \\dfrac{3\\pi}{4}, \\dfrac{3\\pi}{2}, \\dfrac{7\\pi}{4}\\right\\}$:</p>\n<p>$$\\sin x\\left(\\frac{1}{\\sin x + \\cos x} - \\sqrt{2}\\right) = 0$$</p>\n<p>From $\\sin x = 0$, the only solution in $S$ is $x = \\pi$.</p>\n<p>From $\\sin x + \\cos x = \\dfrac{1}{\\sqrt{2}}$, dividing by $\\sqrt{2}$ gives:</p>\n<p>$$\\sin\\!\\left(x + \\frac{\\pi}{4}\\right) = \\frac{1}{2}$$</p>\n<p>Since $x \\in (0, 2\\pi)$, we have $x + \\dfrac{\\pi}{4} \\in \\left(\\dfrac{\\pi}{4}, \\dfrac{9\\pi}{4}\\right)$, which gives</p>\n<p>$$x + \\frac{\\pi}{4} = \\frac{5\\pi}{6},\\; \\frac{13\\pi}{6} \\implies x = \\frac{7\\pi}{12},\\; \\frac{23\\pi}{12}$$</p>\n<p>Summing all three abscissas in $S$:</p>\n<p>$$\\pi + \\frac{7\\pi}{12} + \\frac{23\\pi}{12} = \\frac{12\\pi + 7\\pi + 23\\pi}{12} = \\frac{42\\pi}{12}$$</p>\n<p>Comparing with $\\dfrac{k\\pi}{12}$ gives $k = 42$.</p>\n<p><strong>Ans. 42</strong></p>"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q35 · 31 Aug, 2021 (II)",
+      "questionHtml": "<p>If $y\\dfrac{dy}{dx} = x\\left[\\dfrac{y^2}{x^2} + \\dfrac{\\phi(y^2/x^2)}{\\phi'(y^2/x^2)}\\right]$, $x > 0$, $\\phi > 0$ and $y(1) = -1$, then $\\phi\\!\\left(\\dfrac{y^2}{4}\\right)$ is equal to:</p>",
+      "options": [
+        "$2\\phi(1)$",
+        "$4\\phi(2)$",
+        "$4\\phi(1)$",
+        "$\\phi(1)$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Substitute $t = \\dfrac{y^2}{x^2}$, so that $y^2 = t x^2$. Differentiating with respect to $x$:</p>\n<p>$$2y\\frac{dy}{dx} = x^2\\frac{dt}{dx} + 2tx \\implies y\\frac{dy}{dx} = \\frac{x^2}{2}\\frac{dt}{dx} + tx$$</p>\n<p>Substituting this into the given differential equation $y\\dfrac{dy}{dx} = x\\left[t + \\dfrac{\\phi(t)}{\\phi'(t)}\\right]$:</p>\n<p>$$\\frac{x^2}{2}\\frac{dt}{dx} + tx = tx + x\\frac{\\phi(t)}{\\phi'(t)}$$</p>\n<p>Cancelling $tx$ and separating the variables (for $x > 0$):</p>\n<p>$$\\frac{\\phi'(t)}{\\phi(t)}\\,dt = \\frac{2}{x}\\,dx$$</p>\n<p>Integrating both sides (with $\\phi > 0$):</p>\n<p>$$\\ln\\phi(t) = 2\\ln x + \\ln C \\implies \\phi\\!\\left(\\frac{y^2}{x^2}\\right) = C x^2$$</p>\n<p>Applying $y(1) = -1$ gives $t = \\dfrac{(-1)^2}{1^2} = 1$, so:</p>\n<p>$$\\phi(1) = C(1)^2 \\implies C = \\phi(1)$$</p>\n<p>Therefore $\\phi\\!\\left(\\dfrac{y^2}{x^2}\\right) = x^2\\phi(1)$. Setting $x = 2$:</p>\n<p>$$\\phi\\!\\left(\\frac{y^2}{4}\\right) = 4\\phi(1)$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q44 · 31 Aug, 2021 (II)",
+      "questionHtml": "<p>If $\\dfrac{dy}{dx} = \\dfrac{2^x y + 2^y \\cdot 2^x}{2^x + 2^{x+y}\\log_e 2}$, $y(0) = 0$, then for $y = 1$, the value of $x$ lies in the interval:</p>",
+      "options": [
+        "$(1, 2)$",
+        "$\\left(\\dfrac{1}{2}, 1\\right)$",
+        "$\\left(0, \\dfrac{1}{2}\\right]$",
+        "$(2, 3)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Factoring $2^x$ from both the numerator and the denominator:</p>\n<p>$$\\frac{dy}{dx} = \\frac{2^x\\left(y + 2^y\\right)}{2^x\\left(1 + 2^y\\log_e 2\\right)} = \\frac{y + 2^y}{1 + 2^y\\log_e 2}$$</p>\n<p>Separating the variables:</p>\n<p>$$\\frac{1 + 2^y\\log_e 2}{y + 2^y}\\,dy = dx$$</p>\n<p>Notice that the numerator is the exact derivative of the denominator: $\\dfrac{d}{dy}(y + 2^y) = 1 + 2^y\\log_e 2$. Integrating both sides:</p>\n<p>$$\\log_e\\left|y + 2^y\\right| = x + C$$</p>\n<p>Using the initial condition $y(0) = 0$:</p>\n<p>$$\\log_e(0 + 2^0) = 0 + C \\implies C = 0$$</p>\n<p>Hence $x = \\log_e(y + 2^y)$. For $y = 1$:</p>\n<p>$$x = \\log_e(1 + 2^1) = \\log_e 3 \\approx 1.0986$$</p>\n<p>Since $e < 3 < e^2$, we have $1 < \\log_e 3 < 2$, so $x \\in (1, 2)$.</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q50 · 20 July, 2021 (II)",
+      "questionHtml": "<p>Let a curve $y = y(x)$ be given by the solution of the differential equation $\\cos\\!\\left(\\dfrac{1}{2}\\cos^{-1}(e^{-x})\\right)dx = \\sqrt{e^{2x} - 1}\\,dy$. If it intersects the $y$-axis at $y = -1$, and the intersection point of the curve with the $x$-axis is $(\\alpha, 0)$, then $e^\\alpha$ is equal to ______.</p>",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For $\\sqrt{e^{2x} - 1}$ to be real, $e^{2x} \\ge 1 \\implies x \\ge 0$, so $0 < e^{-x} \\le 1$. Let $\\theta = \\cos^{-1}(e^{-x}) \\in \\left[0, \\dfrac{\\pi}{2}\\right)$. Then $\\cos\\theta = e^{-x}$, and by the half-angle identity:</p>\n<p>$$\\cos\\!\\left(\\frac{\\theta}{2}\\right) = \\sqrt{\\frac{1 + \\cos\\theta}{2}} = \\sqrt{\\frac{1 + e^{-x}}{2}}$$</p>\n<p>Also factorising $\\sqrt{e^{2x} - 1}$:</p>\n<p>$$\\sqrt{e^{2x} - 1} = e^x\\sqrt{1 - e^{-2x}} = e^x\\sqrt{(1 - e^{-x})(1 + e^{-x})}$$</p>\n<p>Substituting both expressions into the differential equation:</p>\n<p>$$\\sqrt{\\frac{1 + e^{-x}}{2}}\\,dx = e^x\\sqrt{(1 - e^{-x})(1 + e^{-x})}\\,dy \\implies dy = \\frac{1}{\\sqrt{2}}\\,\\frac{e^{-x}}{\\sqrt{1 - e^{-x}}}\\,dx$$</p>\n<p>Setting $u = 1 - e^{-x}$ ($du = e^{-x}\\,dx$) and integrating both sides:</p>\n<p>$$y = \\frac{1}{\\sqrt{2}}\\int u^{-1/2}\\,du = \\sqrt{2u} + C = \\sqrt{2(1 - e^{-x})} + C$$</p>\n<p>Since the curve intersects the $y$-axis at $(0, -1)$:</p>\n<p>$$-1 = \\sqrt{2(1 - 1)} + C \\implies C = -1$$</p>\n<p>Since the curve intersects the $x$-axis at $(\\alpha, 0)$:</p>\n<p>$$0 = \\sqrt{2(1 - e^{-\\alpha})} - 1 \\implies 2(1 - e^{-\\alpha}) = 1 \\implies e^{-\\alpha} = \\frac{1}{2} \\implies e^\\alpha = 2$$</p>\n<p><strong>Ans. 2</strong></p>"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q10 · 18 March, 2021 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $x\\,dy - y\\,dx = \\sqrt{x^2 - y^2}\\,dx$, $x \\ge 1$, with $y(1) = 0$. If the area bounded by the lines $x = 1$, $x = e^\\pi$, $y = 0$ and $y = y(x)$ is $\\alpha e^{2\\pi} + \\beta$, then the value of $10(\\alpha + \\beta)$ is equal to ______.</p>",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Dividing the equation $x\\,dy - y\\,dx = \\sqrt{x^2 - y^2}\\,dx$ by $x^2$ (for $x \\ge 1$):</p>\n<p>$$\\frac{x\\,dy - y\\,dx}{x^2} = \\frac{\\sqrt{1 - (y/x)^2}}{x}\\,dx \\implies \\frac{d(y/x)}{\\sqrt{1 - (y/x)^2}} = \\frac{dx}{x}$$</p>\n<p>Integrating both sides:</p>\n<p>$$\\sin^{-1}\\!\\left(\\frac{y}{x}\\right) = \\ln x + C$$</p>\n<p>Applying $y(1) = 0$ gives $\\sin^{-1}(0) = \\ln 1 + C \\implies C = 0$. Hence:</p>\n<p>$$y(x) = x\\sin(\\ln x)$$</p>\n<p>For $x \\in [1, e^\\pi]$, $\\ln x \\in [0, \\pi]$, so $y(x) \\ge 0$. The bounded area is</p>\n<p>$$A = \\int_{1}^{e^\\pi} x\\sin(\\ln x)\\,dx$$</p>\n<p>Substituting $\\ln x = t$ ($x = e^t$, $dx = e^t\\,dt$):</p>\n<p>$$A = \\int_{0}^{\\pi} e^{2t}\\sin t\\,dt = \\left[\\frac{e^{2t}}{2^2 + 1^2}\\left(2\\sin t - \\cos t\\right)\\right]_{0}^{\\pi}$$</p>\n<p>$$A = \\frac{e^{2\\pi}(0 - (-1)) - e^0(0 - 1)}{5} = \\frac{1}{5}e^{2\\pi} + \\frac{1}{5}$$</p>\n<p>Comparing with $\\alpha e^{2\\pi} + \\beta$ gives $\\alpha = \\dfrac{1}{5}$ and $\\beta = \\dfrac{1}{5}$. Therefore:</p>\n<p>$$10(\\alpha + \\beta) = 10\\left(\\frac{1}{5} + \\frac{1}{5}\\right) = 4$$</p>\n<p><strong>Ans. 4</strong></p>"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q59 · 31 Jan, 2024 (I)",
+      "questionHtml": "<p>The solution curve of the differential equation $y\\dfrac{dx}{dy} = x(\\log_e x - \\log_e y + 1)$, $x > 0$, $y > 0$, passing through the point $(e, 1)$ is:</p>",
+      "options": [
+        "$\\left|\\log_e\\dfrac{y}{x}\\right| = x$",
+        "$\\left|\\log_e\\dfrac{y}{x}\\right| = y^2$",
+        "$\\left|\\log_e\\dfrac{x}{y}\\right| = y$",
+        "$2\\left|\\log_e\\dfrac{x}{y}\\right| = y + 1$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Rewriting the homogeneous differential equation in terms of $\\dfrac{x}{y}$:</p>\n<p>$$\\frac{dx}{dy} = \\frac{x}{y}\\left(\\log_e\\!\\left(\\frac{x}{y}\\right) + 1\\right)$$</p>\n<p>Substitute $x = vy$, so $\\dfrac{dx}{dy} = v + y\\dfrac{dv}{dy}$:</p>\n<p>$$v + y\\frac{dv}{dy} = v\\left(\\log_e v + 1\\right) \\implies y\\frac{dv}{dy} = v\\log_e v$$</p>\n<p>Separating the variables:</p>\n<p>$$\\frac{dv}{v\\log_e v} = \\frac{dy}{y}$$</p>\n<p>Integrating both sides (using $u = \\log_e v$, $du = \\dfrac{dv}{v}$):</p>\n<p>$$\\log_e\\left|\\log_e v\\right| = \\log_e y + \\log_e C \\implies \\left|\\log_e\\!\\left(\\frac{x}{y}\\right)\\right| = Cy$$</p>\n<p>Since the curve passes through $(e, 1)$:</p>\n<p>$$\\left|\\log_e\\!\\left(\\frac{e}{1}\\right)\\right| = C(1) \\implies C = 1$$</p>\n<p>Hence the solution curve is $\\left|\\log_e\\!\\left(\\dfrac{x}{y}\\right)\\right| = y$.</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q60 · 09 April, 2024 (I)",
+      "questionHtml": "<p>The solution of the differential equation $(x^2 + y^2)\\,dx - 5xy\\,dy = 0$, $y(1) = 0$, is:</p>",
+      "options": [
+        "$\\left|x^2 - 4y^2\\right|^5 = x^2$",
+        "$\\left|x^2 - 2y^2\\right|^6 = x$",
+        "$\\left|x^2 - 4y^2\\right|^6 = x$",
+        "$\\left|x^2 - 2y^2\\right|^5 = x^2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The equation $(x^2 + y^2)\\,dx - 5xy\\,dy = 0$ is homogeneous of degree $2$. Substitute $y = vx$, so $dy = v\\,dx + x\\,dv$:</p>\n<p>$$x^2(1 + v^2)\\,dx - 5x^2 v(v\\,dx + x\\,dv) = 0$$</p>\n<p>Dividing by $x^2$ and separating the variables:</p>\n<p>$$(1 - 4v^2)\\,dx = 5vx\\,dv \\implies \\frac{5v}{1 - 4v^2}\\,dv = \\frac{dx}{x}$$</p>\n<p>Integrating both sides:</p>\n<p>$$-\\frac{5}{8}\\log_e\\left|1 - 4v^2\\right| = \\log_e|x| + C$$</p>\n<p>Applying $y(1) = 0$ gives $v = 0$ at $x = 1$, so $C = 0$. Multiplying by $8$:</p>\n<p>$$\\log_e\\left|1 - 4v^2\\right|^{-5} = \\log_e\\left(x^8\\right) \\implies \\left|1 - \\frac{4y^2}{x^2}\\right|^{-5} = x^8$$</p>\n<p>Rearranging:</p>\n<p>$$\\frac{|x^2 - 4y^2|^5}{x^{10}} = \\frac{1}{x^8} \\implies \\left|x^2 - 4y^2\\right|^5 = x^2$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q61 · 08 April, 2024 (II)",
+      "questionHtml": "<p>Let $\\alpha|x| = |y|\\,e^{xy - \\beta}$, $\\alpha, \\beta \\in \\mathbb{N}$ be the solution of the differential equation $x\\,dy - y\\,dx + xy(x\\,dy + y\\,dx) = 0$, $y(1) = 2$. Then $\\alpha + \\beta$ is equal to ______.</p>",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Dividing the equation $x\\,dy - y\\,dx + xy(x\\,dy + y\\,dx) = 0$ by $xy$:</p>\n<p>$$\\frac{dy}{y} - \\frac{dx}{x} + (x\\,dy + y\\,dx) = 0$$</p>\n<p>Recognizing $x\\,dy + y\\,dx = d(xy)$ and integrating term by term:</p>\n<p>$$\\log_e|y| - \\log_e|x| + xy = C \\implies \\log_e\\left|\\frac{y}{x}\\right| + xy = C$$</p>\n<p>Applying the initial condition $y(1) = 2$:</p>\n<p>$$\\log_e 2 + 2 = C$$</p>\n<p>Substituting $C$ back and exponentiating:</p>\n<p>$$\\log_e\\left|\\frac{y}{x}\\right| = \\log_e 2 + 2 - xy \\implies \\frac{|y|}{|x|} = 2\\,e^{2 - xy}$$</p>\n<p>$$2|x| = |y|\\,e^{xy - 2}$$</p>\n<p>Comparing with $\\alpha|x| = |y|\\,e^{xy - \\beta}$ gives $\\alpha = 2$ and $\\beta = 2$. Thus:</p>\n<p>$$\\alpha + \\beta = 2 + 2 = 4$$</p>\n<p><strong>Ans. 4</strong></p>"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q64 · 27 Jan, 2024 (II)",
+      "questionHtml": "<p>If the solution curve of the differential equation $\\dfrac{dy}{dx} = \\dfrac{x + y - 2}{x - y}$ passing through the point $(2, 1)$ is $\\tan^{-1}\\!\\left(\\dfrac{y - 1}{x - 1}\\right) - \\dfrac{1}{\\beta}\\log_e\\!\\left(\\alpha + \\left(\\dfrac{y - 1}{x - 1}\\right)^2\\right) = \\log_e|x - 1|$, then $5\\beta + \\alpha$ is equal to ______.</p>",
+      "correctAnswer": 11,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Find the intersection of $x + y - 2 = 0$ and $x - y = 0$: solving gives $(x, y) = (1, 1)$. Shift the origin by setting $x = X + 1$ and $y = Y + 1$, so $\\dfrac{dY}{dX} = \\dfrac{dy}{dx}$:</p>\n<p>$$\\frac{dY}{dX} = \\frac{X + Y}{X - Y}$$</p>\n<p>This is homogeneous. Put $Y = vX$, so $\\dfrac{dY}{dX} = v + X\\dfrac{dv}{dX}$:</p>\n<p>$$v + X\\frac{dv}{dX} = \\frac{1 + v}{1 - v} \\implies X\\frac{dv}{dX} = \\frac{1 + v^2}{1 - v}$$</p>\n<p>Separating variables and integrating:</p>\n<p>$$\\int \\frac{1 - v}{1 + v^2}\\,dv = \\int \\frac{dX}{X} \\implies \\tan^{-1}v - \\frac{1}{2}\\log_e(1 + v^2) = \\log_e|X| + C$$</p>\n<p>Since the curve passes through $(2, 1)$, we have $X = 1$, $Y = 0$, $v = 0$, which yields $C = 0$. Substituting $X = x - 1$ and $v = \\dfrac{y - 1}{x - 1}$:</p>\n<p>$$\\tan^{-1}\\!\\left(\\frac{y - 1}{x - 1}\\right) - \\frac{1}{2}\\log_e\\!\\left(1 + \\left(\\frac{y - 1}{x - 1}\\right)^2\\right) = \\log_e|x - 1|$$</p>\n<p>Comparing with the given form yields $\\alpha = 1$ and $\\beta = 2$, so</p>\n<p>$$5\\beta + \\alpha = 5(2) + 1 = 11$$</p>\n<p><strong>Ans. 11</strong></p>"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q65 · 29 Jan, 2024 (II)",
+      "questionHtml": "<p>If $\\sin\\!\\left(\\dfrac{y}{x}\\right) = \\log_e|x| + \\dfrac{\\alpha}{2}$ is the solution of the differential equation $x\\cos\\!\\left(\\dfrac{y}{x}\\right)\\dfrac{dy}{dx} = y\\cos\\!\\left(\\dfrac{y}{x}\\right) + x$ and $y(1) = \\dfrac{\\pi}{3}$, then $\\alpha^2$ is equal to:</p>",
+      "options": [
+        "$3$",
+        "$12$",
+        "$4$",
+        "$9$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Rearranging $x\\cos\\!\\left(\\dfrac{y}{x}\\right)\\dfrac{dy}{dx} = y\\cos\\!\\left(\\dfrac{y}{x}\\right) + x$ to isolate the exact differential $d\\!\\left(\\dfrac{y}{x}\\right)$:</p>\n<p>$$\\cos\\!\\left(\\frac{y}{x}\\right)\\left(x\\,dy - y\\,dx\\right) = x\\,dx$$</p>\n<p>Dividing both sides by $x^2$:</p>\n<p>$$\\cos\\!\\left(\\frac{y}{x}\\right)\\,d\\!\\left(\\frac{y}{x}\\right) = \\frac{dx}{x}$$</p>\n<p>Integrating both sides:</p>\n<p>$$\\sin\\!\\left(\\frac{y}{x}\\right) = \\log_e|x| + C$$</p>\n<p>Applying $y(1) = \\dfrac{\\pi}{3}$:</p>\n<p>$$\\sin\\!\\left(\\frac{\\pi}{3}\\right) = \\log_e 1 + C \\implies C = \\frac{\\sqrt{3}}{2}$$</p>\n<p>Comparing $\\sin\\!\\left(\\dfrac{y}{x}\\right) = \\log_e|x| + \\dfrac{\\sqrt{3}}{2}$ with $\\sin\\!\\left(\\dfrac{y}{x}\\right) = \\log_e|x| + \\dfrac{\\alpha}{2}$ gives $\\alpha = \\sqrt{3}$, hence $\\alpha^2 = 3$.</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q66 · 29 Jan, 2024 (II)",
+      "questionHtml": "<p>Let $f(x) = \\sqrt{\\lim_{r \\to x}\\left\\{\\dfrac{2r^2\\left((f(r))^2 - f(x)f(r)\\right)}{r^2 - x^2} - r^3 e^{\\frac{f(r)}{r}}\\right\\}}$ be differentiable in $(-\\infty, 0) \\cup (0, \\infty)$ and $f(1) = 1$. Then the value of $ea$, such that $f(a) = 0$, is equal to ______.</p>",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Squaring both sides of the given limit expression:</p>\n<p>$$(f(x))^2 = \\lim_{r \\to x}\\left\\{\\frac{2r^2 f(r)\\left(f(r) - f(x)\\right)}{(r - x)(r + x)} - r^3 e^{f(r)/r}\\right\\}$$</p>\n<p>Using the definition of the derivative $\\lim_{r \\to x}\\dfrac{f(r) - f(x)}{r - x} = f'(x)$:</p>\n<p>$$(f(x))^2 = \\frac{2x^2 f(x) f'(x)}{2x} - x^3 e^{f(x)/x} = x f(x) f'(x) - x^3 e^{f(x)/x}$$</p>\n<p>Writing $y = f(x)$ and substituting $y = tx$ ($y' = t + xt'$):</p>\n<p>$$t^2 x^2 = x(tx)(t + xt') - x^3 e^t = t^2 x^2 + t x^3 t' - x^3 e^t$$</p>\n<p>Cancelling $t^2 x^2$ and dividing by $x^3$ (for $x \\neq 0$):</p>\n<p>$$t\\,e^{-t}\\,dt = dx$$</p>\n<p>Integrating both sides (using integration by parts on the left-hand side):</p>\n<p>$$-(t + 1)e^{-t} = x + C$$</p>\n<p>Applying $f(1) = 1$ gives $t = 1$ at $x = 1$:</p>\n<p>$$-2e^{-1} = 1 + C \\implies C = -1 - \\frac{2}{e}$$</p>\n<p>For $f(a) = 0$, we have $t = \\dfrac{f(a)}{a} = 0$ at $x = a$:</p>\n<p>$$-(0 + 1)e^0 = a - 1 - \\frac{2}{e} \\implies a = \\frac{2}{e} \\implies ea = 2$$</p>\n<p><strong>Ans. 2</strong></p>"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q71 · 08 April, 2023 (II)",
+      "questionHtml": "<p>Let the solution curve $x = x(y)$, $0 < y < \\dfrac{\\pi}{2}$ of the differential equation $(\\log_e(\\cos y))^2 \\cos y\\,dx - (1 + 3x\\log_e(\\cos y))\\sin y\\,dy = 0$ satisfy $x\\!\\left(\\dfrac{\\pi}{3}\\right) = \\dfrac{1}{2\\log_e 2}$. If $x\\!\\left(\\dfrac{\\pi}{6}\\right) = \\dfrac{1}{\\log_e m - \\log_e n}$, where $m$ and $n$ are coprime, then $mn$ is equal to ______.</p>",
+      "correctAnswer": 12,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Dividing the equation $(\\log_e(\\cos y))^2 \\cos y\\,dx - (1 + 3x\\log_e(\\cos y))\\sin y\\,dy = 0$ by $(\\log_e(\\cos y))^2 \\cos y\\,dy$:</p>\n<p>$$\\frac{dx}{dy} - \\frac{3\\tan y}{\\log_e(\\cos y)}\\,x = \\frac{\\tan y}{(\\log_e(\\cos y))^2}$$</p>\n<p>Substitute $t = \\log_e(\\cos y)$, so $dt = -\\tan y\\,dy$. The equation becomes linear in $x$ as a function of $t$:</p>\n<p>$$\\frac{dx}{dt} + \\frac{3}{t}\\,x = -\\frac{1}{t^2}$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{\\int \\frac{3}{t}\\,dt} = t^3$. Multiplying through and integrating:</p>\n<p>$$x\\,t^3 = \\int -t\\,dt = -\\frac{t^2}{2} + C$$</p>\n<p>At $y = \\dfrac{\\pi}{3}$, we have $\\cos\\!\\left(\\dfrac{\\pi}{3}\\right) = \\dfrac{1}{2} \\implies t = -\\log_e 2$, and $x = \\dfrac{1}{2\\log_e 2} = -\\dfrac{1}{2t}$. Substituting gives:</p>\n<p>$$\\left(-\\frac{1}{2t}\\right)t^3 = -\\frac{t^2}{2} + C \\implies C = 0$$</p>\n<p>Hence $x(y) = -\\dfrac{1}{2t} = -\\dfrac{1}{2\\log_e(\\cos y)}$. Evaluating at $y = \\dfrac{\\pi}{6}$ where $\\cos\\!\\left(\\dfrac{\\pi}{6}\\right) = \\dfrac{\\sqrt{3}}{2}$:</p>\n<p>$$x\\!\\left(\\frac{\\pi}{6}\\right) = -\\frac{1}{\\log_e\\left(\\frac{3}{4}\\right)} = \\frac{1}{\\log_e 4 - \\log_e 3}$$</p>\n<p>Comparing with $\\dfrac{1}{\\log_e m - \\log_e n}$ gives $m = 4$ and $n = 3$ (coprime), so $mn = 12$.</p>\n<p><strong>Ans. 12</strong></p>"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q75 · 27 July, 2022 (I)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution curve of the differential equation $\\sin(2x^2)\\log_e(\\tan x^2)\\,dy + \\left(4xy - 4\\sqrt{2}x\\sin\\!\\left(x^2 - \\dfrac{\\pi}{4}\\right)\\right)dx = 0$, $0 < x < \\sqrt{\\dfrac{\\pi}{2}}$, which passes through the point $\\left(\\sqrt{\\dfrac{\\pi}{6}}, 1\\right)$. Then $\\left|y\\!\\left(\\sqrt{\\dfrac{\\pi}{3}}\\right)\\right|$ is equal to ______.</p>",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Substitute $t = x^2$, so $dt = 2x\\,dx$. The differential equation becomes</p>\n<p>$$\\sin(2t)\\log_e(\\tan t)\\,dy + \\left(2y - 2\\sqrt{2}\\sin\\!\\left(t - \\frac{\\pi}{4}\\right)\\right)dt = 0$$</p>\n<p>Dividing by $\\sin(2t)\\log_e(\\tan t)\\,dt$ yields a linear differential equation in $y(t)$:</p>\n<p>$$\\frac{dy}{dt} + \\frac{2}{\\sin(2t)\\log_e(\\tan t)}\\,y = \\frac{2\\sqrt{2}\\sin\\!\\left(t - \\frac{\\pi}{4}\\right)}{\\sin(2t)\\log_e(\\tan t)}$$</p>\n<p>Note that $\\dfrac{d}{dt}\\left(\\log_e(\\tan t)\\right) = \\dfrac{\\sec^2 t}{\\tan t} = \\dfrac{2}{\\sin 2t}$, so the integrating factor is simply $\\text{I.F.} = \\log_e(\\tan t)$.</p>\n<p>Multiplying through by $\\text{I.F.}$:</p>\n<p>$$\\frac{d}{dt}\\left(y\\log_e(\\tan t)\\right) = \\frac{2\\sqrt{2}\\cdot \\frac{1}{\\sqrt{2}}(\\sin t - \\cos t)}{2\\sin t\\cos t} = \\sec t - \\csc t$$</p>\n<p>Integrating from $t = \\dfrac{\\pi}{6}$ (where $x = \\sqrt{\\dfrac{\\pi}{6}}$ and $y = 1$) to $t = \\dfrac{\\pi}{3}$ (where $x = \\sqrt{\\dfrac{\\pi}{3}}$):</p>\n<p>$$\\left[y\\log_e(\\tan t)\\right]_{\\pi/6}^{\\pi/3} = \\int_{\\pi/6}^{\\pi/3} (\\sec t - \\csc t)\\,dt$$</p>\n<p>Applying the King's property $t \\mapsto \\dfrac{\\pi}{2} - t$ to the right-hand integral swaps $\\sec t$ and $\\csc t$, negating the integrand; hence the integral is identically $0$:</p>\n<p>$$y\\!\\left(\\sqrt{\\frac{\\pi}{3}}\\right)\\log_e(\\sqrt{3}) - 1\\cdot\\log_e\\!\\left(\\frac{1}{\\sqrt{3}}\\right) = 0 \\implies y\\!\\left(\\sqrt{\\frac{\\pi}{3}}\\right) = -1$$</p>\n<p>Therefore $\\left|y\\!\\left(\\sqrt{\\dfrac{\\pi}{3}}\\right)\\right| = 1$.</p>\n<p><strong>Ans. 1</strong></p>"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q76 · 22 July, 2021 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $\\left((x + 2)e^{\\frac{y + 1}{x + 2}} + (y + 1)\\right)dx = (x + 2)\\,dy$, $y(1) = 1$. If the domain of $y = y(x)$ is an open interval $(\\alpha, \\beta)$, then $|\\alpha + \\beta|$ is equal to ______.</p>",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Divide by $(x + 2)\\,dx$ and rearrange:</p>\n<p>$$\\frac{dy}{dx} = \\frac{y + 1}{x + 2} + e^{\\frac{y + 1}{x + 2}}$$</p>\n<p>Substitute $u = \\dfrac{y + 1}{x + 2}$, so $y + 1 = u(x + 2)$ and $\\dfrac{dy}{dx} = u + (x + 2)\\dfrac{du}{dx}$:</p>\n<p>$$u + (x + 2)\\frac{du}{dx} = u + e^u \\implies e^{-u}\\,du = \\frac{dx}{x + 2}$$</p>\n<p>Integrating both sides:</p>\n<p>$$-e^{-u} = \\log_e|x + 2| + C$$</p>\n<p>Applying $y(1) = 1$ gives $u = \\dfrac{1 + 1}{1 + 2} = \\dfrac{2}{3}$ at $x = 1$:</p>\n<p>$$-e^{-2/3} = \\log_e 3 + C \\implies C = -\\log_e 3 - e^{-2/3}$$</p>\n<p>Thus:</p>\n<p>$$e^{-\\frac{y + 1}{x + 2}} = e^{-2/3} + \\log_e\\!\\left(\\frac{3}{|x + 2|}\\right)$$</p>\n<p>Since the exponential left-hand side is strictly positive, the right-hand side must be positive:</p>\n<p>$$\\log_e\\!\\left(\\frac{|x + 2|}{3}\\right) < e^{-2/3} \\implies |x + 2| < 3\\,e^{e^{-2/3}}$$</p>\n<p>Let $R = 3\\,e^{e^{-2/3}}$. Then the symmetric open interval $(\\alpha, \\beta)$ is $(-2 - R,\\, -2 + R)$ (noting the removable/excluded singularity at $x = -2$), so</p>\n<p>$$\\alpha + \\beta = (-2 - R) + (-2 + R) = -4 \\implies |\\alpha + \\beta| = 4$$</p>\n<p><strong>Ans. 4</strong></p>"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q80 · 05 April, 2024 (I)",
+      "questionHtml": "<p>If $y = y(x)$ is the solution of the differential equation $\\dfrac{dy}{dx} + 2y = \\sin(2x)$, $y(0) = \\dfrac{3}{4}$, then $y\\!\\left(\\dfrac{\\pi}{8}\\right)$ is equal to:</p>",
+      "options": [
+        "$e^{-\\pi/8}$",
+        "$e^{-\\pi/4}$",
+        "$e^{\\pi/4}$",
+        "$e^{\\pi/8}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The equation $\\dfrac{dy}{dx} + 2y = \\sin(2x)$ is linear with integrating factor $\\text{I.F.} = e^{\\int 2\\,dx} = e^{2x}$.</p>\n<p>Multiplying through by $e^{2x}$ and integrating (using $\\int e^{ax}\\sin(bx)\\,dx = \\dfrac{e^{ax}}{a^2 + b^2}(a\\sin bx - b\\cos bx)$):</p>\n<p>$$y\\,e^{2x} = \\int e^{2x}\\sin(2x)\\,dx = \\frac{e^{2x}}{4 + 4}\\left(2\\sin 2x - 2\\cos 2x\\right) + C = \\frac{e^{2x}}{4}\\left(\\sin 2x - \\cos 2x\\right) + C$$</p>\n<p>Applying $y(0) = \\dfrac{3}{4}$:</p>\n<p>$$\\frac{3}{4} = \\frac{1}{4}(0 - 1) + C \\implies C = 1$$</p>\n<p>Dividing by $e^{2x}$:</p>\n<p>$$y(x) = \\frac{1}{4}\\left(\\sin 2x - \\cos 2x\\right) + e^{-2x}$$</p>\n<p>Evaluating at $x = \\dfrac{\\pi}{8}$, where $2x = \\dfrac{\\pi}{4}$ and $\\sin\\!\\left(\\dfrac{\\pi}{4}\\right) = \\cos\\!\\left(\\dfrac{\\pi}{4}\\right)$:</p>\n<p>$$y\\!\\left(\\frac{\\pi}{8}\\right) = \\frac{1}{4}(0) + e^{-\\pi/4} = e^{-\\pi/4}$$</p>\n<p><strong>Ans. (b)</strong></p>"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q83 · 06 April, 2024 (I)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $(2x\\log_e x)\\dfrac{dy}{dx} + 2y = \\dfrac{3}{x}\\log_e x$, $x > 0$ and $y(e^{-1}) = 0$. Then $y(e)$ is equal to:</p>",
+      "options": [
+        "$-\\dfrac{3}{2e}$",
+        "$-\\dfrac{2}{3e}$",
+        "$-\\dfrac{3}{e}$",
+        "$-\\dfrac{2}{e}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Dividing $(2x\\log_e x)\\dfrac{dy}{dx} + 2y = \\dfrac{3}{x}\\log_e x$ by $2x\\log_e x$:</p>\n<p>$$\\frac{dy}{dx} + \\frac{1}{x\\log_e x}\\,y = \\frac{3}{2x^2}$$</p>\n<p>The integrating factor is</p>\n<p>$$\\text{I.F.} = \\exp\\!\\left(\\int \\frac{dx}{x\\log_e x}\\right) = \\log_e x$$</p>\n<p>Multiplying through by $\\log_e x$ and integrating by parts ($\\int \\frac{\\log_e x}{x^2}\\,dx = -\\frac{\\log_e x}{x} - \\frac{1}{x}$):</p>\n<p>$$y\\log_e x = \\frac{3}{2}\\int \\frac{\\log_e x}{x^2}\\,dx = -\\frac{3}{2x}\\left(\\log_e x + 1\\right) + C$$</p>\n<p>Applying $y(e^{-1}) = 0$ (where $\\log_e(e^{-1}) = -1$):</p>\n<p>$$0 = -\\frac{3}{2e^{-1}}(-1 + 1) + C \\implies C = 0$$</p>\n<p>Thus $y\\log_e x = -\\dfrac{3}{2x}(\\log_e x + 1)$. Substituting $x = e$:</p>\n<p>$$y(e)\\cdot 1 = -\\frac{3}{2e}(1 + 1) = -\\frac{3}{e}$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q84 · 09 April, 2024 (II)",
+      "questionHtml": "<p>For a differentiable function $f : \\mathbb{R} \\to \\mathbb{R}$, suppose $f'(x) = 3f(x) + \\alpha$, where $\\alpha \\in \\mathbb{R}$, $f(0) = 1$ and $\\lim_{x \\to -\\infty} f(x) = 7$. Then $9f(-\\log_e 3)$ is equal to ______.</p>",
+      "correctAnswer": 61,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Rewriting $f'(x) - 3f(x) = \\alpha$ as a linear differential equation with $\\text{I.F.} = e^{-3x}$:</p>\n<p>$$\\frac{d}{dx}\\left(e^{-3x}f(x)\\right) = \\alpha e^{-3x} \\implies e^{-3x}f(x) = -\\frac{\\alpha}{3}e^{-3x} + C$$</p>\n<p>$$f(x) = -\\frac{\\alpha}{3} + C e^{3x}$$</p>\n<p>Taking the limit as $x \\to -\\infty$ (so $e^{3x} \\to 0$):</p>\n<p>$$\\lim_{x \\to -\\infty} f(x) = -\\frac{\\alpha}{3} = 7 \\implies \\alpha = -21$$</p>\n<p>Applying $f(0) = 1$:</p>\n<p>$$7 + C = 1 \\implies C = -6$$</p>\n<p>Hence $f(x) = 7 - 6e^{3x}$. Evaluating $9f(-\\log_e 3)$:</p>\n<p>$$9f(-\\log_e 3) = 9\\left(7 - 6e^{-3\\log_e 3}\\right) = 9\\left(7 - \\frac{6}{27}\\right) = 63 - 2 = 61$$</p>\n<p><strong>Ans. 61</strong></p>"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q85 · 08 April, 2024 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution curve of the differential equation $\\sec y\\dfrac{dy}{dx} + 2x\\sin y = x^3\\cos y$, $y(1) = 0$. Then $y(\\sqrt{3})$ is equal to:</p>",
+      "options": [
+        "$\\dfrac{\\pi}{3}$",
+        "$\\dfrac{\\pi}{6}$",
+        "$\\dfrac{\\pi}{4}$",
+        "$\\dfrac{\\pi}{12}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Dividing $\\sec y\\dfrac{dy}{dx} + 2x\\sin y = x^3\\cos y$ throughout by $\\cos y$:</p>\n<p>$$\\sec^2 y\\frac{dy}{dx} + 2x\\tan y = x^3$$</p>\n<p>Substitute $t = \\tan y$, so $\\dfrac{dt}{dx} = \\sec^2 y\\dfrac{dy}{dx}$:</p>\n<p>$$\\frac{dt}{dx} + 2xt = x^3$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{\\int 2x\\,dx} = e^{x^2}$. Multiplying through and integrating (letting $u = x^2$, $du = 2x\\,dx$):</p>\n<p>$$t\\,e^{x^2} = \\int x^3 e^{x^2}\\,dx = \\frac{1}{2}\\int u\\,e^u\\,du = \\frac{1}{2}(u - 1)e^u + C = \\frac{1}{2}(x^2 - 1)e^{x^2} + C$$</p>\n<p>Applying $y(1) = 0$ gives $t(1) = \\tan 0 = 0$:</p>\n<p>$$0 = \\frac{1}{2}(1 - 1)e^1 + C \\implies C = 0$$</p>\n<p>Therefore $\\tan y = \\dfrac{x^2 - 1}{2}$. At $x = \\sqrt{3}$:</p>\n<p>$$\\tan y = \\frac{3 - 1}{2} = 1 \\implies y(\\sqrt{3}) = \\frac{\\pi}{4}$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q86 · 05 April, 2024 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $\\dfrac{dy}{dx} + \\dfrac{2x}{(1 + x^2)^2}y = x e^{\\frac{1}{1 + x^2}}$, $y(0) = 0$. Then the area enclosed by the curve $f(x) = y(x)\\,e^{-\\frac{1}{1 + x^2}}$ and the line $y - x = 4$ is ______.</p>",
+      "correctAnswer": 18,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the linear differential equation $\\dfrac{dy}{dx} + \\dfrac{2x}{(1 + x^2)^2}y = x e^{\\frac{1}{1 + x^2}}$, the integrating factor is</p>\n<p>$$\\text{I.F.} = \\exp\\!\\left(\\int \\frac{2x}{(1 + x^2)^2}\\,dx\\right) = e^{-\\frac{1}{1 + x^2}}$$</p>\n<p>Multiplying through by $\\text{I.F.}$:</p>\n<p>$$\\frac{d}{dx}\\left(y\\,e^{-\\frac{1}{1 + x^2}}\\right) = x\\,e^{\\frac{1}{1 + x^2}}\\cdot e^{-\\frac{1}{1 + x^2}} = x$$</p>\n<p>Integrating both sides:</p>\n<p>$$y\\,e^{-\\frac{1}{1 + x^2}} = \\frac{x^2}{2} + C$$</p>\n<p>Using $y(0) = 0$ gives $C = 0$. Notice that $f(x)$ is defined as the exact left-hand side:</p>\n<p>$$f(x) = y(x)\\,e^{-\\frac{1}{1 + x^2}} = \\frac{x^2}{2}$$</p>\n<p>Finding the intersection of the parabola $y = \\dfrac{x^2}{2}$ and the line $y = x + 4$:</p>\n<p>$$\\frac{x^2}{2} = x + 4 \\implies x^2 - 2x - 8 = 0 \\implies (x - 4)(x + 2) = 0 \\implies x = -2,\\; 4$$</p>\n<p>Computing the enclosed area:</p>\n<p>$$A = \\int_{-2}^{4} \\left(x + 4 - \\frac{x^2}{2}\\right)dx = \\left[\\frac{x^2}{2} + 4x - \\frac{x^3}{6}\\right]_{-2}^{4} = \\left(8 + 16 - \\frac{32}{3}\\right) - \\left(2 - 8 + \\frac{4}{3}\\right) = 18$$</p>\n<p><strong>Ans. 18</strong></p>"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q88 · 31 Jan, 2024 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $\\sec^2 x\\,dx + (e^{2y}\\tan^2 x + \\tan x)\\,dy = 0$, $0 < x < \\dfrac{\\pi}{2}$, $y\\!\\left(\\dfrac{\\pi}{4}\\right) = 0$. If $y\\!\\left(\\dfrac{\\pi}{6}\\right) = \\alpha$, then $e^{8\\alpha}$ is equal to ______.</p>",
+      "correctAnswer": 9,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Substitute $u = \\tan x$, so $du = \\sec^2 x\\,dx$. The equation $\\sec^2 x\\,dx + (e^{2y}\\tan^2 x + \\tan x)\\,dy = 0$ becomes</p>\n<p>$$\\frac{du}{dy} + u = -e^{2y}u^2$$</p>\n<p>Dividing by $u^2$ and setting $v = \\dfrac{1}{u} = \\cot x$ (so $\\dfrac{dv}{dy} = -\\dfrac{1}{u^2}\\dfrac{du}{dy}$):</p>\n<p>$$-\\frac{dv}{dy} + v = -e^{2y} \\implies \\frac{dv}{dy} - v = e^{2y}$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{-y}$. Multiplying through and integrating:</p>\n<p>$$v\\,e^{-y} = \\int e^{y}\\,dy = e^y + C \\implies \\cot x = e^{2y} + C e^y$$</p>\n<p>Applying $y\\!\\left(\\dfrac{\\pi}{4}\\right) = 0$:</p>\n<p>$$\\cot\\!\\left(\\frac{\\pi}{4}\\right) = e^0 + C e^0 \\implies 1 = 1 + C \\implies C = 0$$</p>\n<p>Hence $\\cot x = e^{2y}$. At $x = \\dfrac{\\pi}{6}$ with $y\\!\\left(\\dfrac{\\pi}{6}\\right) = \\alpha$:</p>\n<p>$$e^{2\\alpha} = \\cot\\!\\left(\\frac{\\pi}{6}\\right) = \\sqrt{3} \\implies e^{8\\alpha} = \\left(e^{2\\alpha}\\right)^4 = (\\sqrt{3})^4 = 9$$</p>\n<p><strong>Ans. 9</strong></p>"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q92 · 31 Jan, 2024 (I)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $\\dfrac{dy}{dx} = \\dfrac{\\tan x + y}{\\sin x(\\sec x - \\sin x\\tan x)}$, $x \\in \\left(0, \\dfrac{\\pi}{2}\\right)$, satisfying $y\\!\\left(\\dfrac{\\pi}{4}\\right) = 2$. Then $y\\!\\left(\\dfrac{\\pi}{3}\\right)$ is:</p>",
+      "options": [
+        "$\\sqrt{3}\\left(2 + \\log_e\\sqrt{3}\\right)$",
+        "$\\dfrac{\\sqrt{3}}{2}\\left(2 + \\log_e 3\\right)$",
+        "$\\sqrt{3}\\left(1 + 2\\log_e 3\\right)$",
+        "$\\sqrt{3}\\left(2 + \\log_e 3\\right)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Simplifying the denominator on the right-hand side:</p>\n<p>$$\\sin x\\left(\\sec x - \\sin x\\tan x\\right) = \\sin x\\left(\\frac{1 - \\sin^2 x}{\\cos x}\\right) = \\sin x\\cos x$$</p>\n<p>Rewriting the differential equation in standard linear form:</p>\n<p>$$\\frac{dy}{dx} - \\frac{1}{\\sin x\\cos x}\\,y = \\frac{\\tan x}{\\sin x\\cos x} = \\sec^2 x$$</p>\n<p>The integrating factor for $x \\in \\left(0, \\dfrac{\\pi}{2}\\right)$ is</p>\n<p>$$\\text{I.F.} = \\exp\\!\\left(-\\int \\frac{\\sec^2 x}{\\tan x}\\,dx\\right) = e^{-\\log_e(\\tan x)} = \\cot x$$</p>\n<p>Multiplying through by $\\cot x$ and integrating:</p>\n<p>$$y\\cot x = \\int \\sec^2 x\\cot x\\,dx = \\int \\frac{\\sec^2 x}{\\tan x}\\,dx = \\log_e(\\tan x) + C$$</p>\n<p>Applying $y\\!\\left(\\dfrac{\\pi}{4}\\right) = 2$:</p>\n<p>$$2\\cdot 1 = \\log_e(1) + C \\implies C = 2$$</p>\n<p>Thus $y(x) = \\tan x\\left(2 + \\log_e(\\tan x)\\right)$. Evaluating at $x = \\dfrac{\\pi}{3}$:</p>\n<p>$$y\\!\\left(\\frac{\\pi}{3}\\right) = \\sqrt{3}\\left(2 + \\log_e\\sqrt{3}\\right)$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q93 · 30 Jan, 2024 (I)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $(1 - x^2)\\,dy = \\left[xy + (x^3 + 2)\\sqrt{3(1 - x^2)}\\right]dx$, $-1 < x < 1$, $y(0) = 0$. If $y\\!\\left(\\dfrac{1}{2}\\right) = \\dfrac{m}{n}$, where $m$ and $n$ are coprime numbers, then $m + n$ is equal to ______.</p>",
+      "correctAnswer": 97,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Dividing $(1 - x^2)\\,dy = \\left[xy + (x^3 + 2)\\sqrt{3(1 - x^2)}\\right]dx$ by $(1 - x^2)\\,dx$:</p>\n<p>$$\\frac{dy}{dx} - \\frac{x}{1 - x^2}\\,y = \\frac{\\sqrt{3}(x^3 + 2)}{\\sqrt{1 - x^2}}$$</p>\n<p>The integrating factor is</p>\n<p>$$\\text{I.F.} = \\exp\\!\\left(-\\int \\frac{x}{1 - x^2}\\,dx\\right) = e^{\\frac{1}{2}\\log_e(1 - x^2)} = \\sqrt{1 - x^2}$$</p>\n<p>Multiplying through by $\\sqrt{1 - x^2}$ and integrating:</p>\n<p>$$y\\sqrt{1 - x^2} = \\sqrt{3}\\int (x^3 + 2)\\,dx = \\sqrt{3}\\left(\\frac{x^4}{4} + 2x\\right) + C$$</p>\n<p>Using $y(0) = 0$ yields $C = 0$. Evaluating at $x = \\dfrac{1}{2}$:</p>\n<p>$$y\\!\\left(\\frac{1}{2}\\right)\\cdot\\frac{\\sqrt{3}}{2} = \\sqrt{3}\\left(\\frac{1}{64} + 1\\right) = \\sqrt{3}\\cdot\\frac{65}{64} \\implies y\\!\\left(\\frac{1}{2}\\right) = \\frac{65}{32}$$</p>\n<p>Since $m = 65$ and $n = 32$ are coprime, $m + n = 65 + 32 = 97$.</p>\n<p><strong>Ans. 97</strong></p>"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q95 · 25 Jan, 2023 (I)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution curve of the differential equation $\\dfrac{dy}{dx} = \\dfrac{y}{x}\\left(1 + xy^2(1 + \\log_e x)\\right)$, $x > 0$, $y(1) = 3$. Then $\\dfrac{y^2(x)}{9}$ is equal to:</p>",
+      "options": [
+        "$\\dfrac{x^2}{5 - 2x^3(2 + \\log_e x^3)}$",
+        "$\\dfrac{x^2}{2x^3(2 + \\log_e x^3) - 3}$",
+        "$\\dfrac{x^2}{3x^3(1 + \\log_e x^2) - 2}$",
+        "$\\dfrac{x^2}{7 - 3x^3(2 + \\log_e x^2)}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Rewriting $\\dfrac{dy}{dx} = \\dfrac{y}{x}\\left(1 + xy^2(1 + \\log_e x)\\right)$ as a Bernoulli equation:</p>\n<p>$$\\frac{1}{y^3}\\frac{dy}{dx} - \\frac{1}{x}\\cdot\\frac{1}{y^2} = 1 + \\log_e x$$</p>\n<p>Substitute $t = \\dfrac{1}{y^2}$, so $\\dfrac{dt}{dx} = -\\dfrac{2}{y^3}\\dfrac{dy}{dx}$:</p>\n<p>$$-\\frac{1}{2}\\frac{dt}{dx} - \\frac{t}{x} = 1 + \\log_e x \\implies \\frac{dt}{dx} + \\frac{2}{x}\\,t = -2(1 + \\log_e x)$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{\\int \\frac{2}{x}\\,dx} = x^2$. Multiplying through and integrating by parts:</p>\n<p>$$t\\,x^2 = -2\\int x^2(1 + \\log_e x)\\,dx = -2\\left(\\frac{x^3}{3} + \\frac{x^3}{3}\\log_e x - \\frac{x^3}{9}\\right) + C = -\\frac{2x^3}{9}\\left(2 + \\log_e x^3\\right) + C$$</p>\n<p>Applying $y(1) = 3$ gives $t(1) = \\dfrac{1}{9}$:</p>\n<p>$$\\frac{1}{9} = -\\frac{4}{9} + C \\implies C = \\frac{5}{9}$$</p>\n<p>Hence:</p>\n<p>$$\\frac{x^2}{y^2} = \\frac{5 - 2x^3\\left(2 + \\log_e x^3\\right)}{9} \\implies \\frac{y^2(x)}{9} = \\frac{x^2}{5 - 2x^3\\left(2 + \\log_e x^3\\right)}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q96 · 30 Jan, 2024 (II)",
+      "questionHtml": "<p>Let $Y = Y(X)$ be a curve lying in the first quadrant such that the area enclosed by the line $Y - y = Y'(x)(X - x)$ and the coordinate axes, where $(x, y)$ is any point on the curve, is always $-\\dfrac{y^2}{2Y'(x)} + 1$, $Y'(x) \\neq 0$. If $Y(1) = 1$, then $12Y(2)$ equals ______.</p>",
+      "correctAnswer": 20,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The tangent at $(x, y)$ on $Y = Y(X)$ is $Y - y = Y'(x)(X - x)$. Its intercepts on the $X$- and $Y$-axes are</p>\n<p>$$X_0 = x - \\frac{y}{Y'(x)}, \\qquad Y_0 = y - xY'(x)$$</p>\n<p>In the first quadrant, for the area enclosed with the coordinate axes to equal $-\\dfrac{y^2}{2Y'(x)} + 1$, we have $Y'(x) < 0$ (so $X_0 > 0$, $Y_0 > 0$), giving:</p>\n<p>$$\\frac{1}{2}\\left(x - \\frac{y}{Y'}\\right)\\left(y - xY'\\right) = -\\frac{y^2}{2Y'} + 1$$</p>\n<p>Expanding the left-hand side:</p>\n<p>$$-\\frac{(y - xY')^2}{2Y'} = -\\frac{y^2}{2Y'} + 1 \\implies -\\frac{y^2}{2Y'} + xy - \\frac{x^2 Y'}{2} = -\\frac{y^2}{2Y'} + 1$$</p>\n<p>Cancelling $-\\dfrac{y^2}{2Y'}$ and rearranging into a linear differential equation:</p>\n<p>$$\\frac{dy}{dx} - \\frac{2}{x}\\,y = -\\frac{2}{x^2}$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{-\\int \\frac{2}{x}\\,dx} = \\dfrac{1}{x^2}$. Multiplying through and integrating:</p>\n<p>$$\\frac{y}{x^2} = \\int -\\frac{2}{x^4}\\,dx = \\frac{2}{3x^3} + C$$</p>\n<p>Applying $Y(1) = 1$ gives $1 = \\dfrac{2}{3} + C \\implies C = \\dfrac{1}{3}$. Thus:</p>\n<p>$$Y(x) = \\frac{2}{3x} + \\frac{x^2}{3}$$</p>\n<p>Evaluating $12Y(2)$:</p>\n<p>$$12Y(2) = 12\\left(\\frac{1}{3} + \\frac{4}{3}\\right) = 20$$</p>\n<p><strong>Ans. 20</strong></p>"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q97 · 11 April, 2023 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $\\dfrac{dy}{dx} + \\dfrac{5}{x(x^5 + 1)}y = \\dfrac{(x^5 + 1)^2}{x^7}$, $x > 0$. If $y(1) = 2$, then $y(2)$ is equal to:</p>",
+      "options": [
+        "$\\dfrac{637}{128}$",
+        "$\\dfrac{679}{128}$",
+        "$\\dfrac{693}{128}$",
+        "$\\dfrac{697}{128}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Computing the integrating factor of $\\dfrac{dy}{dx} + \\dfrac{5}{x(x^5 + 1)}y = \\dfrac{(x^5 + 1)^2}{x^7}$:</p>\n<p>$$\\int \\frac{5}{x(x^5 + 1)}\\,dx = \\int \\left(\\frac{5}{x} - \\frac{5x^4}{x^5 + 1}\\right)dx = \\log_e\\!\\left(\\frac{x^5}{x^5 + 1}\\right)$$</p>\n<p>$$\\text{I.F.} = \\frac{x^5}{x^5 + 1}$$</p>\n<p>Multiplying through by $\\text{I.F.}$ and integrating:</p>\n<p>$$y\\cdot\\frac{x^5}{x^5 + 1} = \\int \\frac{x^5 + 1}{x^2}\\,dx = \\int \\left(x^3 + x^{-2}\\right)dx = \\frac{x^4}{4} - \\frac{1}{x} + C$$</p>\n<p>Applying $y(1) = 2$:</p>\n<p>$$2\\cdot\\frac{1}{2} = \\frac{1}{4} - 1 + C \\implies C = \\frac{7}{4}$$</p>\n<p>Evaluating at $x = 2$:</p>\n<p>$$y(2)\\cdot\\frac{32}{33} = 4 - \\frac{1}{2} + \\frac{7}{4} = \\frac{21}{4} \\implies y(2) = \\frac{21 \\times 33}{128} = \\frac{693}{128}$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q98 · 06 April, 2023 (II)",
+      "questionHtml": "<p>If the solution curve $f(x, y) = 0$ of the differential equation $(1 + \\log_e x)\\dfrac{dx}{dy} - x\\log_e x = e^y$, $x > 0$, passes through the points $(1, 0)$ and $(\\alpha, 2)$, then $\\alpha^\\alpha$ is equal to:</p>",
+      "options": [
+        "$e^{2e^{\\sqrt{2}}}$",
+        "$e^{\\sqrt{2}e^2}$",
+        "$e^{e^2}$",
+        "$e^{2e^2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Substitute $t = x\\log_e x$. Differentiating with respect to $y$ gives $\\dfrac{dt}{dy} = (1 + \\log_e x)\\dfrac{dx}{dy}$.</p>\n<p>The differential equation $(1 + \\log_e x)\\dfrac{dx}{dy} - x\\log_e x = e^y$ reduces to a linear equation in $t(y)$:</p>\n<p>$$\\frac{dt}{dy} - t = e^y$$</p>\n<p>With integrating factor $\\text{I.F.} = e^{-y}$:</p>\n<p>$$t\\,e^{-y} = \\int 1\\,dy = y + C \\implies x\\log_e x = (y + C)e^y$$</p>\n<p>Since the curve passes through $(1, 0)$:</p>\n<p>$$1\\cdot\\log_e 1 = (0 + C)e^0 \\implies C = 0$$</p>\n<p>Hence $x\\log_e x = y e^y$. Substituting $(\\alpha, 2)$:</p>\n<p>$$\\alpha\\log_e \\alpha = 2e^2 \\implies \\log_e\\!\\left(\\alpha^\\alpha\\right) = 2e^2 \\implies \\alpha^\\alpha = e^{2e^2}$$</p>\n<p><strong>Ans. (d)</strong></p>"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q101 · 30 Jan, 2023 (I)",
+      "questionHtml": "<p>Let the solution curve $y = y(x)$ of the differential equation $\\dfrac{dy}{dx} - \\dfrac{3x^5\\tan^{-1}(x^3)}{(1 + x^6)^{3/2}}y = 2x\\cdot\\exp\\!\\left(\\dfrac{x^3 - \\tan^{-1}(x^3)}{\\sqrt{1 + x^6}}\\right)$ pass through the origin. Then $y(1)$ is equal to:</p>",
+      "options": [
+        "$e^{\\frac{4 - \\pi}{4\\sqrt{2}}}$",
+        "$e^{\\frac{\\pi - 4}{4\\sqrt{2}}}$",
+        "$e^{\\frac{1 - \\pi}{4\\sqrt{2}}}$",
+        "$e^{\\frac{4 + \\pi}{4\\sqrt{2}}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>To find the integrating factor, evaluate $I = -\\int \\dfrac{3x^5\\tan^{-1}(x^3)}{(1 + x^6)^{3/2}}\\,dx$. Let $u = x^3$, so $du = 3x^2\\,dx$:</p>\n<p>$$I = -\\int \\frac{u\\tan^{-1}u}{(1 + u^2)^{3/2}}\\,du$$</p>\n<p>Integrating by parts with $U = \\tan^{-1}u$ and $dV = -\\dfrac{u\\,du}{(1 + u^2)^{3/2}}$ (so $V = \\dfrac{1}{\\sqrt{1 + u^2}}$):</p>\n<p>$$I = \\frac{\\tan^{-1}u}{\\sqrt{1 + u^2}} - \\int \\frac{du}{(1 + u^2)^{3/2}} = \\frac{\\tan^{-1}u}{\\sqrt{1 + u^2}} - \\frac{u}{\\sqrt{1 + u^2}} = \\frac{\\tan^{-1}(x^3) - x^3}{\\sqrt{1 + x^6}}$$</p>\n<p>Thus $\\text{I.F.} = \\exp\\!\\left(\\dfrac{\\tan^{-1}(x^3) - x^3}{\\sqrt{1 + x^6}}\\right)$, which is the exact reciprocal of the exponential factor on the right-hand side. Multiplying through and integrating:</p>\n<p>$$y\\exp\\!\\left(\\frac{\\tan^{-1}(x^3) - x^3}{\\sqrt{1 + x^6}}\\right) = \\int 2x\\,dx = x^2 + C$$</p>\n<p>Since the curve passes through the origin $(0, 0)$, we get $C = 0$. Evaluating at $x = 1$:</p>\n<p>$$y(1)\\exp\\!\\left(\\frac{\\frac{\\pi}{4} - 1}{\\sqrt{2}}\\right) = 1 \\implies y(1) = \\exp\\!\\left(\\frac{1 - \\frac{\\pi}{4}}{\\sqrt{2}}\\right) = e^{\\frac{4 - \\pi}{4\\sqrt{2}}}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q106 · 13 April, 2023 (I)",
+      "questionHtml": "<p>Let $y = y_1(x)$ and $y = y_2(x)$ be the solution curves of the differential equation $\\dfrac{dy}{dx} = y + 7$ with initial conditions $y_1(0) = 0$ and $y_2(0) = 1$ respectively. Then the curves $y = y_1(x)$ and $y = y_2(x)$ intersect at:</p>",
+      "options": [
+        "Two points",
+        "No point",
+        "Infinite number of points",
+        "One point"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Solving the separable/linear differential equation $\\dfrac{dy}{dx} = y + 7$:</p>\n<p>$$\\frac{dy}{y + 7} = dx \\implies \\log_e|y + 7| = x + K \\implies y(x) = C e^x - 7$$</p>\n<p>Applying the two initial conditions $y_1(0) = 0$ and $y_2(0) = 1$:</p>\n<p>$$y_1(0) = C_1 - 7 = 0 \\implies C_1 = 7 \\implies y_1(x) = 7e^x - 7$$</p>\n<p>$$y_2(0) = C_2 - 7 = 1 \\implies C_2 = 8 \\implies y_2(x) = 8e^x - 7$$</p>\n<p>For an intersection point, $y_1(x) = y_2(x)$:</p>\n<p>$$7e^x - 7 = 8e^x - 7 \\implies e^x = 0$$</p>\n<p>Since $e^x > 0$ for all $x \\in \\mathbb{R}$, the two curves intersect at no point.</p>\n<p><strong>Ans. (b)</strong></p>",
+      "solutionMethods": [
+        {
+          "label": "Textbook",
+          "html": "<p>Solving the separable/linear differential equation $\\dfrac{dy}{dx} = y + 7$:</p>\n<p>$$\\frac{dy}{y + 7} = dx \\implies \\log_e|y + 7| = x + K \\implies y(x) = C e^x - 7$$</p>\n<p>Applying the two initial conditions $y_1(0) = 0$ and $y_2(0) = 1$:</p>\n<p>$$y_1(0) = C_1 - 7 = 0 \\implies C_1 = 7 \\implies y_1(x) = 7e^x - 7$$</p>\n<p>$$y_2(0) = C_2 - 7 = 1 \\implies C_2 = 8 \\implies y_2(x) = 8e^x - 7$$</p>\n<p>For an intersection point, $y_1(x) = y_2(x)$:</p>\n<p>$$7e^x - 7 = 8e^x - 7 \\implies e^x = 0$$</p>\n<p>Since $e^x > 0$ for all $x \\in \\mathbb{R}$, the two curves intersect at no point.</p>\n<p><strong>Ans. (b)</strong></p>"
+        },
+        {
+          "label": "Shortcut",
+          "html": "<p>By the Existence and Uniqueness Theorem (Picard-Lindelöf) for $\\dfrac{dy}{dx} = y + 7$, through every point $(x_0, y_0)$ there passes a unique solution curve. Two distinct solution curves of a well-behaved first-order ODE can never intersect.</p>"
+        }
+      ]
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q110 · 01 Feb, 2023 (I)",
+      "questionHtml": "<p>Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a differentiable function such that $f'(x) + f(x) = \\int_{0}^{2} f(t)\\,dt$. If $f(0) = e^{-2}$, then $2f(0) - f(2)$ is equal to ______.</p>",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $k = \\int_{0}^{2} f(t)\\,dt$ (a constant). The equation becomes $f'(x) + f(x) = k$, with $\\text{I.F.} = e^x$:</p>\n<p>$$e^x f(x) = \\int k e^x\\,dx = k e^x + C \\implies f(x) = k + C e^{-x}$$</p>\n<p>Applying $f(0) = e^{-2}$ gives</p>\n<p>$$k + C = e^{-2}$$</p>\n<p>Substituting $f(t) = k + C e^{-t}$ back into the definition of $k$:</p>\n<p>$$k = \\int_{0}^{2} \\left(k + C e^{-t}\\right)dt = 2k + C\\left(1 - e^{-2}\\right) \\implies k = -C\\left(1 - e^{-2}\\right)$$</p>\n<p>Substituting $k$ into $k + C = e^{-2}$:</p>\n<p>$$-C + C e^{-2} + C = e^{-2} \\implies C = 1, \\qquad k = e^{-2} - 1$$</p>\n<p>Hence $f(x) = e^{-2} - 1 + e^{-x}$. Computing $2f(0) - f(2)$:</p>\n<p>$$2f(0) - f(2) = 2e^{-2} - \\left(e^{-2} - 1 + e^{-2}\\right) = 1$$</p>\n<p><strong>Ans. 1</strong></p>"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q113 · 26 June, 2022 (II)",
+      "questionHtml": "<p>If $y = y(x)$ is the solution of the differential equation $x\\dfrac{dy}{dx} + 2y = xe^x$, $y(1) = 0$, then the local maximum value of the function $z(x) = x^2 y(x) - e^x$, $x \\in \\mathbb{R}$ is:</p>",
+      "options": [
+        "$1 - e$",
+        "$0$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{4}{e} - e$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Multiplying $x\\dfrac{dy}{dx} + 2y = xe^x$ by $x$ turns the left-hand side into an exact derivative:</p>\n<p>$$\\frac{d}{dx}\\left(x^2 y\\right) = x^2 e^x$$</p>\n<p>Integrating by parts twice:</p>\n<p>$$x^2 y(x) = \\left(x^2 - 2x + 2\\right)e^x + C$$</p>\n<p>Applying $y(1) = 0$:</p>\n<p>$$0 = (1 - 2 + 2)e + C \\implies C = -e$$</p>\n<p>Therefore the function $z(x) = x^2 y(x) - e^x$ simplifies to:</p>\n<p>$$z(x) = \\left(x^2 - 2x + 1\\right)e^x - e = (x - 1)^2 e^x - e$$</p>\n<p>Differentiating to find critical points:</p>\n<p>$$z'(x) = \\left[2(x - 1) + (x - 1)^2\\right]e^x = (x - 1)(x + 1)e^x = 0 \\implies x = -1,\\; 1$$</p>\n<p>Since $z'(x)$ changes sign from positive to negative at $x = -1$, $z(x)$ attains a local maximum at $x = -1$:</p>\n<p>$$z(-1) = (-2)^2 e^{-1} - e = \\frac{4}{e} - e$$</p>\n<p><strong>Ans. (d)</strong></p>"
+    },
+    {
+      "id": "q51",
+      "number": 51,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q114 · 26 June, 2022 (II)",
+      "questionHtml": "<p>If the solution of the differential equation $\\dfrac{dy}{dx} + e^x(x^2 - 2)y = (x^2 - 2x)(x^2 - 2)e^{2x}$ satisfies $y(0) = 0$, then the value of $y(2)$ is:</p>",
+      "options": [
+        "$-1$",
+        "$1$",
+        "$0$",
+        "$e$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Notice that the derivative of $(x^2 - 2x)e^x$ is $(x^2 - 2)e^x$, which appears in both terms of the equation. Set $t = (x^2 - 2x)e^x$, so $dt = (x^2 - 2)e^x\\,dx$.</p>\n<p>Rewriting the differential equation in terms of $t$:</p>\n<p>$$\\frac{dy}{dx} + \\frac{dt}{dx}\\,y = t\\frac{dt}{dx} \\implies \\frac{dy}{dt} + y = t$$</p>\n<p>Multiplying by the integrating factor $e^t$ and integrating:</p>\n<p>$$y\\,e^t = \\int t\\,e^t\\,dt = (t - 1)e^t + C \\implies y = t - 1 + C e^{-t}$$</p>\n<p>At $x = 0$, we have $t = 0$ and $y(0) = 0$:</p>\n<p>$$0 = 0 - 1 + C e^0 \\implies C = 1$$</p>\n<p>At $x = 2$, we again have $t = (2^2 - 4)e^2 = 0$, so:</p>\n<p>$$y(2) = 0 - 1 + 1\\cdot e^0 = 0$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q52",
+      "number": 52,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q115 · 27 June, 2022 (II)",
+      "questionHtml": "<p>If the solution curve of the differential equation $((\\tan^{-1}y) - x)\\,dy = (1 + y^2)\\,dx$ passes through the point $(1, 0)$, then the abscissa of the point on the curve whose ordinate is $\\tan(1)$ is:</p>",
+      "options": [
+        "$2e$",
+        "$\\dfrac{2}{e}$",
+        "$2$",
+        "$\\dfrac{1}{e}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Rewriting $((\\tan^{-1}y) - x)\\,dy = (1 + y^2)\\,dx$ as a linear differential equation in $x$ as a function of $y$:</p>\n<p>$$\\frac{dx}{dy} + \\frac{1}{1 + y^2}\\,x = \\frac{\\tan^{-1}y}{1 + y^2}$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{\\int \\frac{dy}{1 + y^2}} = e^{\\tan^{-1}y}$. Multiplying through and integrating (letting $u = \\tan^{-1}y$):</p>\n<p>$$x\\,e^{\\tan^{-1}y} = \\int u\\,e^u\\,du = (u - 1)e^u + C = (\\tan^{-1}y - 1)e^{\\tan^{-1}y} + C$$</p>\n<p>Since the curve passes through $(1, 0)$:</p>\n<p>$$1\\cdot e^0 = (0 - 1)e^0 + C \\implies C = 2$$</p>\n<p>Hence $x = \\tan^{-1}y - 1 + 2e^{-\\tan^{-1}y}$. When $y = \\tan(1)$, $\\tan^{-1}y = 1$, giving:</p>\n<p>$$x = 1 - 1 + 2e^{-1} = \\frac{2}{e}$$</p>\n<p><strong>Ans. (b)</strong></p>"
+    },
+    {
+      "id": "q53",
+      "number": 53,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q118 · 28 July, 2022 (I)",
+      "questionHtml": "<p>If $y = y(x)$, $x \\in \\left(0, \\dfrac{\\pi}{2}\\right)$ is the solution curve of the differential equation $(\\sin^2 2x)\\dfrac{dy}{dx} + (8\\sin^2 2x + 2\\sin 4x)y = 2e^{-4x}(2\\sin 2x + \\cos 2x)$ with $y\\!\\left(\\dfrac{\\pi}{4}\\right) = e^{-\\pi}$, then $y\\!\\left(\\dfrac{\\pi}{6}\\right)$ is equal to:</p>",
+      "options": [
+        "$\\dfrac{2}{\\sqrt{3}}\\,e^{-2\\pi/3}$",
+        "$\\dfrac{2}{\\sqrt{3}}\\,e^{2\\pi/3}$",
+        "$\\dfrac{1}{\\sqrt{3}}\\,e^{-2\\pi/3}$",
+        "$\\dfrac{1}{\\sqrt{3}}\\,e^{2\\pi/3}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Notice that $\\dfrac{d}{dx}\\left(e^{8x}\\sin^2 2x\\right) = e^{8x}\\left(8\\sin^2 2x + 4\\sin 2x\\cos 2x\\right) = e^{8x}\\left(8\\sin^2 2x + 2\\sin 4x\\right)$.</p>\n<p>Multiplying the differential equation through by $e^{8x}$ converts the left-hand side into an exact derivative:</p>\n<p>$$\\frac{d}{dx}\\left(y\\,e^{8x}\\sin^2 2x\\right) = 2e^{4x}(2\\sin 2x + \\cos 2x)$$</p>\n<p>Observe that the right-hand side is also an exact derivative: $\\dfrac{d}{dx}\\left(e^{4x}\\sin 2x\\right) = 4e^{4x}\\sin 2x + 2e^{4x}\\cos 2x$. Integrating both sides directly:</p>\n<p>$$y\\,e^{8x}\\sin^2 2x = e^{4x}\\sin 2x + C$$</p>\n<p>Applying $y\\!\\left(\\dfrac{\\pi}{4}\\right) = e^{-\\pi}$:</p>\n<p>$$e^{-\\pi}\\cdot e^{2\\pi}\\cdot\\sin^2\\!\\left(\\frac{\\pi}{2}\\right) = e^{\\pi}\\cdot\\sin\\!\\left(\\frac{\\pi}{2}\\right) + C \\implies e^\\pi = e^\\pi + C \\implies C = 0$$</p>\n<p>Thus $y(x) = \\dfrac{e^{-4x}}{\\sin 2x}$. Evaluating at $x = \\dfrac{\\pi}{6}$:</p>\n<p>$$y\\!\\left(\\frac{\\pi}{6}\\right) = \\frac{e^{-2\\pi/3}}{\\sin(\\pi/3)} = \\frac{2}{\\sqrt{3}}\\,e^{-2\\pi/3}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q54",
+      "number": 54,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q119 · 29 July, 2022 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution curve of the differential equation $\\dfrac{dy}{dx} + \\left(\\dfrac{2x^2 + 11x + 13}{x^3 + 6x^2 + 11x + 6}\\right)y = \\dfrac{x + 3}{x + 1}$, $x > -1$, which passes through the point $(0, 1)$. Then $y(1)$ is equal to:</p>",
+      "options": [
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{3}{2}$",
+        "$\\dfrac{5}{2}$",
+        "$\\dfrac{7}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Factorising the cubic denominator $x^3 + 6x^2 + 11x + 6 = (x + 1)(x + 2)(x + 3)$ and decomposing into partial fractions:</p>\n<p>$$\\frac{2x^2 + 11x + 13}{(x + 1)(x + 2)(x + 3)} = \\frac{2}{x + 1} + \\frac{1}{x + 2} - \\frac{1}{x + 3}$$</p>\n<p>Integrating to obtain the integrating factor (for $x > -1$):</p>\n<p>$$\\text{I.F.} = \\exp\\!\\left(2\\log_e(x + 1) + \\log_e(x + 2) - \\log_e(x + 3)\\right) = \\frac{(x + 1)^2(x + 2)}{x + 3}$$</p>\n<p>Multiplying through by $\\text{I.F.}$ and integrating:</p>\n<p>$$y\\cdot\\frac{(x + 1)^2(x + 2)}{x + 3} = \\int (x + 1)(x + 2)\\,dx = \\int \\left(x^2 + 3x + 2\\right)dx = \\frac{x^3}{3} + \\frac{3x^2}{2} + 2x + C$$</p>\n<p>Since the curve passes through $(0, 1)$:</p>\n<p>$$1\\cdot\\frac{1\\cdot 2}{3} = 0 + C \\implies C = \\frac{2}{3}$$</p>\n<p>Evaluating at $x = 1$:</p>\n<p>$$y(1)\\cdot\\frac{4 \\cdot 3}{4} = \\frac{1}{3} + \\frac{3}{2} + 2 + \\frac{2}{3} = \\frac{9}{2} \\implies 3y(1) = \\frac{9}{2} \\implies y(1) = \\frac{3}{2}$$</p>\n<p><strong>Ans. (b)</strong></p>"
+    },
+    {
+      "id": "q55",
+      "number": 55,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q125 · 29 June, 2022 (I)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $\\dfrac{dy}{dx} + \\dfrac{\\sqrt{2}y}{2\\cos^4 x - \\cos 2x} = x e^{\\tan^{-1}(\\sqrt{2}\\cot 2x)}$, $0 < x < \\dfrac{\\pi}{2}$, with $y\\!\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{\\pi^2}{32}$. If $y\\!\\left(\\dfrac{\\pi}{3}\\right) = \\dfrac{\\pi^2}{18}e^{-\\tan^{-1}(\\alpha)}$, then the value of $3\\alpha^2$ is equal to ______.</p>",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Simplify the denominator $2\\cos^4 x - \\cos 2x$ in terms of $\\cos 2x$ using $\\cos^2 x = \\dfrac{1 + \\cos 2x}{2}$:</p>\n<p>$$2\\cos^4 x - \\cos 2x = \\frac{(1 + \\cos 2x)^2}{2} - \\cos 2x = \\frac{1 + \\cos^2 2x}{2}$$</p>\n<p>Now compute the derivative of the exponent $\\tan^{-1}(\\sqrt{2}\\cot 2x)$:</p>\n<p>$$\\frac{d}{dx}\\left(\\tan^{-1}(\\sqrt{2}\\cot 2x)\\right) = \\frac{-2\\sqrt{2}\\csc^2 2x}{1 + 2\\cot^2 2x} = \\frac{-2\\sqrt{2}}{\\sin^2 2x + 2\\cos^2 2x} = \\frac{-2\\sqrt{2}}{1 + \\cos^2 2x}$$</p>\n<p>Therefore the coefficient of $y$ is $\\dfrac{\\sqrt{2}}{2\\cos^4 x - \\cos 2x} = \\dfrac{2\\sqrt{2}}{1 + \\cos^2 2x} = -\\dfrac{d}{dx}\\left(\\tan^{-1}(\\sqrt{2}\\cot 2x)\\right)$, which gives</p>\n<p>$$\\text{I.F.} = e^{-\\tan^{-1}(\\sqrt{2}\\cot 2x)}$$</p>\n<p>Multiplying through by $\\text{I.F.}$ cancels the exponential on the right-hand side:</p>\n<p>$$y\\,e^{-\\tan^{-1}(\\sqrt{2}\\cot 2x)} = \\int x\\,dx = \\frac{x^2}{2} + C$$</p>\n<p>Applying $y\\!\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{\\pi^2}{32}$ (where $\\cot\\!\\left(\\dfrac{\\pi}{2}\\right) = 0$):</p>\n<p>$$\\frac{\\pi^2}{32}\\cdot e^0 = \\frac{\\pi^2}{32} + C \\implies C = 0$$</p>\n<p>Hence $y(x) = \\dfrac{x^2}{2}\\,e^{\\tan^{-1}(\\sqrt{2}\\cot 2x)}$. Evaluating at $x = \\dfrac{\\pi}{3}$ where $\\cot\\!\\left(\\dfrac{2\\pi}{3}\\right) = -\\dfrac{1}{\\sqrt{3}}$:</p>\n<p>$$y\\!\\left(\\frac{\\pi}{3}\\right) = \\frac{\\pi^2}{18}\\,e^{-\\tan^{-1}\\!\\left(\\sqrt{\\frac{2}{3}}\\right)}$$</p>\n<p>Comparing with $\\dfrac{\\pi^2}{18}\\,e^{-\\tan^{-1}(\\alpha)}$ gives $\\alpha = \\sqrt{\\dfrac{2}{3}}$, so $3\\alpha^2 = 2$.</p>\n<p><strong>Ans. 2</strong></p>"
+    },
+    {
+      "id": "q56",
+      "number": 56,
+      "sectionId": "sec-mains",
+      "type": "numerical",
+      "pyqTag": "JM Q130 · 27 July, 2021 (I)",
+      "questionHtml": "<p>Let $F : [3, 5] \\to \\mathbb{R}$ be a twice differentiable function on $(3, 5)$ such that $F(x) = e^{-x}\\int_{3}^{x} \\left(3t^2 + 2t + 4F'(t)\\right)dt$. If $F'(4) = \\dfrac{\\alpha e^\\beta - 224}{(e^\\beta - 4)^2}$, then $\\alpha + \\beta$ is equal to ______.</p>",
+      "correctAnswer": 16,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Multiply the integral equation by $e^x$:</p>\n<p>$$e^x F(x) = \\int_{3}^{x} \\left(3t^2 + 2t + 4F'(t)\\right)dt$$</p>\n<p>Setting $x = 3$ immediately gives $F(3) = 0$. Differentiating both sides with respect to $x$:</p>\n<p>$$e^x\\left(F'(x) + F(x)\\right) = 3x^2 + 2x + 4F'(x)$$</p>\n<p>Grouping the $F$ terms on the left-hand side:</p>\n<p>$$(e^x - 4)F'(x) + e^x F(x) = 3x^2 + 2x \\implies \\frac{d}{dx}\\left((e^x - 4)F(x)\\right) = 3x^2 + 2x$$</p>\n<p>Integrating both sides:</p>\n<p>$$(e^x - 4)F(x) = x^3 + x^2 + C$$</p>\n<p>Using $F(3) = 0$ gives $0 = 27 + 9 + C \\implies C = -36$, so</p>\n<p>$$F(x) = \\frac{x^3 + x^2 - 36}{e^x - 4}$$</p>\n<p>Differentiating via the quotient rule:</p>\n<p>$$F'(x) = \\frac{(3x^2 + 2x)(e^x - 4) - (x^3 + x^2 - 36)e^x}{(e^x - 4)^2}$$</p>\n<p>Evaluating at $x = 4$:</p>\n<p>$$F'(4) = \\frac{56(e^4 - 4) - 44e^4}{(e^4 - 4)^2} = \\frac{12e^4 - 224}{(e^4 - 4)^2}$$</p>\n<p>Comparing with $\\dfrac{\\alpha e^\\beta - 224}{(e^\\beta - 4)^2}$ gives $\\alpha = 12$ and $\\beta = 4$, hence $\\alpha + \\beta = 16$.</p>\n<p><strong>Ans. 16</strong></p>"
+    },
+    {
+      "id": "q57",
+      "number": 57,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q134 · 17 March, 2021 (II)",
+      "questionHtml": "<p>Let $y = y(x)$ be the solution of the differential equation $\\cos x(3\\sin x + \\cos x + 3)\\,dy = \\left(1 + y\\sin x(3\\sin x + \\cos x + 3)\\right)dx$, $0 \\le x \\le \\dfrac{\\pi}{2}$, $y(0) = 0$. Then $y\\!\\left(\\dfrac{\\pi}{3}\\right)$ is equal to:</p>",
+      "options": [
+        "$2\\log_e\\!\\left(\\dfrac{2\\sqrt{3} + 10}{11}\\right)$",
+        "$2\\log_e\\!\\left(\\dfrac{2\\sqrt{3} + 9}{6}\\right)$",
+        "$2\\log_e\\!\\left(\\dfrac{\\sqrt{3} + 7}{2}\\right)$",
+        "$2\\log_e\\!\\left(\\dfrac{3\\sqrt{3} - 8}{4}\\right)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Dividing $\\cos x(3\\sin x + \\cos x + 3)\\,dy = \\left(1 + y\\sin x(3\\sin x + \\cos x + 3)\\right)dx$ by $\\cos x(3\\sin x + \\cos x + 3)\\,dx$:</p>\n<p>$$\\frac{dy}{dx} - (\\tan x)\\,y = \\frac{1}{\\cos x(3\\sin x + \\cos x + 3)}$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{-\\int \\tan x\\,dx} = \\cos x$. Multiplying through by $\\cos x$ and integrating:</p>\n<p>$$y\\cos x = \\int \\frac{dx}{3\\sin x + \\cos x + 3}$$</p>\n<p>Using the Weierstrass substitution $t = \\tan\\!\\left(\\dfrac{x}{2}\\right)$ ($\\sin x = \\dfrac{2t}{1+t^2}$, $\\cos x = \\dfrac{1-t^2}{1+t^2}$, $dx = \\dfrac{2\\,dt}{1+t^2}$):</p>\n<p>$$y\\cos x = \\int \\frac{2\\,dt}{6t + (1 - t^2) + 3(1 + t^2)} = \\int \\frac{dt}{t^2 + 3t + 2} = \\int \\left(\\frac{1}{t + 1} - \\frac{1}{t + 2}\\right)dt = \\log_e\\left|\\frac{t + 1}{t + 2}\\right| + C$$</p>\n<p>Applying $y(0) = 0$ ($t = 0$) gives $0 = \\log_e\\!\\left(\\dfrac{1}{2}\\right) + C \\implies C = \\log_e 2$. Thus:</p>\n<p>$$y\\cos x = \\log_e\\!\\left(\\frac{2(t + 1)}{t + 2}\\right)$$</p>\n<p>At $x = \\dfrac{\\pi}{3}$, $\\cos\\!\\left(\\dfrac{\\pi}{3}\\right) = \\dfrac{1}{2}$ and $t = \\tan\\!\\left(\\dfrac{\\pi}{6}\\right) = \\dfrac{1}{\\sqrt{3}}$:</p>\n<p>$$\\frac{1}{2}\\,y\\!\\left(\\frac{\\pi}{3}\\right) = \\log_e\\!\\left(\\frac{2\\left(\\frac{1}{\\sqrt{3}} + 1\\right)}{\\frac{1}{\\sqrt{3}} + 2}\\right) = \\log_e\\!\\left(\\frac{2(\\sqrt{3} + 1)}{2\\sqrt{3} + 1}\\cdot\\frac{2\\sqrt{3} - 1}{2\\sqrt{3} - 1}\\right) = \\log_e\\!\\left(\\frac{2\\sqrt{3} + 10}{11}\\right)$$</p>\n<p>$$y\\!\\left(\\frac{\\pi}{3}\\right) = 2\\log_e\\!\\left(\\frac{2\\sqrt{3} + 10}{11}\\right)$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q58",
+      "number": 58,
+      "sectionId": "sec-mains",
+      "type": "mcq",
+      "pyqTag": "JM Q158 · 10 Jan, 2019 (II)",
+      "questionHtml": "<p>Let $f$ be a differentiable function such that $f'(x) = 7 - \\dfrac{3}{4}\\cdot\\dfrac{f(x)}{x}$, $(x > 0)$ and $f(1) \\neq 4$. Then $\\lim_{x \\to 0^+} x f\\!\\left(\\dfrac{1}{x}\\right)$:</p>",
+      "options": [
+        "Exists and equals $\\dfrac{4}{7}$",
+        "Exists and equals $4$",
+        "Does not exist",
+        "Exists and equals $0$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Rewriting $f'(x) + \\dfrac{3}{4x}f(x) = 7$ for $x > 0$, the integrating factor is</p>\n<p>$$\\text{I.F.} = \\exp\\!\\left(\\int \\frac{3}{4x}\\,dx\\right) = x^{3/4}$$</p>\n<p>Multiplying through by $x^{3/4}$ and integrating:</p>\n<p>$$x^{3/4}f(x) = \\int 7x^{3/4}\\,dx = 7\\cdot\\frac{4}{7}x^{7/4} + C = 4x^{7/4} + C$$</p>\n<p>$$f(x) = 4x + C x^{-3/4}$$</p>\n<p>(Note that $f(1) \\neq 4$ simply ensures $C \\neq 0$.) Replacing $x$ with $\\dfrac{1}{x}$ and multiplying by $x$:</p>\n<p>$$x f\\!\\left(\\frac{1}{x}\\right) = x\\left(\\frac{4}{x} + C x^{3/4}\\right) = 4 + C x^{7/4}$$</p>\n<p>Taking the limit as $x \\to 0^+$:</p>\n<p>$$\\lim_{x \\to 0^+} x f\\!\\left(\\frac{1}{x}\\right) = 4 + 0 = 4$$</p>\n<p><strong>Ans. (b)</strong></p>"
+    },
+    {
+      "id": "q59",
+      "number": 59,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q1 · IIT-JEE 1999 [Multiple Correct]",
+      "questionHtml": "<p><strong>[Multiple Correct]</strong> The differential equation representing the family of curves $y^2 = 2c(x + \\sqrt{c})$, where $c$ is a positive parameter, is of:</p>",
+      "options": [
+        "order $1$",
+        "order $2$",
+        "degree $3$",
+        "degree $4$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Differentiating the family $y^2 = 2c(x + \\sqrt{c})$ with respect to $x$:</p>\n<p>$$2y\\frac{dy}{dx} = 2c \\implies c = y\\frac{dy}{dx}$$</p>\n<p>Substituting $c = y y'$ back into $y^2 = 2c(x + \\sqrt{c})$:</p>\n<p>$$y^2 = 2y y'\\left(x + \\sqrt{y y'}\\right)$$</p>\n<p>Dividing by $y$ (for $y \\neq 0$) and isolating the radical:</p>\n<p>$$y - 2x y' = 2y'\\sqrt{y y'}$$</p>\n<p>Squaring both sides to make the equation polynomial in derivatives:</p>\n<p>$$\\left(y - 2x\\frac{dy}{dx}\\right)^2 = 4y\\left(\\frac{dy}{dx}\\right)^3$$</p>\n<p>The highest-order derivative is $\\dfrac{dy}{dx}$ (order $1$) and its highest power is $3$ (degree $3$).</p>\n<p><strong>Ans. (a, c)</strong></p>"
+    },
+    {
+      "id": "q60",
+      "number": 60,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q2 · JEE Adv. 2017",
+      "questionHtml": "<p>If $y = y(x)$ satisfies the differential equation $8\\sqrt{x}\\left(\\sqrt{9 + \\sqrt{x}}\\right)dy = \\left(\\sqrt{4 + \\sqrt{9 + \\sqrt{x}}}\\right)^{-1}dx$, $x > 0$ and $y(0) = \\sqrt{7}$, then $y(256) =$:</p>",
+      "options": [
+        "$16$",
+        "$3$",
+        "$9$",
+        "$80$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Separating the variables:</p>\n<p>$$dy = \\frac{dx}{8\\sqrt{x}\\,\\sqrt{9 + \\sqrt{x}}\\,\\sqrt{4 + \\sqrt{9 + \\sqrt{x}}}}$$</p>\n<p>Substitute $u = 4 + \\sqrt{9 + \\sqrt{x}}$. Differentiating by the chain rule:</p>\n<p>$$du = \\frac{1}{2\\sqrt{9 + \\sqrt{x}}}\\cdot\\frac{1}{2\\sqrt{x}}\\,dx = \\frac{dx}{4\\sqrt{x}\\,\\sqrt{9 + \\sqrt{x}}}$$</p>\n<p>Thus the differential equation simplifies cleanly to:</p>\n<p>$$dy = \\frac{1}{2\\sqrt{u}}\\,du$$</p>\n<p>Integrating both sides:</p>\n<p>$$y(x) = \\sqrt{u} + C = \\sqrt{4 + \\sqrt{9 + \\sqrt{x}}} + C$$</p>\n<p>Applying $y(0) = \\sqrt{7}$:</p>\n<p>$$\\sqrt{4 + \\sqrt{9 + 0}} + C = \\sqrt{7} \\implies \\sqrt{7} + C = \\sqrt{7} \\implies C = 0$$</p>\n<p>Evaluating at $x = 256$ (where $\\sqrt{256} = 16$):</p>\n<p>$$y(256) = \\sqrt{4 + \\sqrt{9 + 16}} = \\sqrt{4 + 5} = \\sqrt{9} = 3$$</p>\n<p><strong>Ans. (b)</strong></p>"
+    },
+    {
+      "id": "q61",
+      "number": 61,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q3 · IIT-JEE 2007",
+      "questionHtml": "<p>The differential equation $\\dfrac{dy}{dx} = \\dfrac{\\sqrt{1 - y^2}}{y}$ determines a family of circles with:</p>",
+      "options": [
+        "variable radii and a fixed center at $(0, 1)$",
+        "variable radii and a fixed center at $(0, -1)$",
+        "fixed radius $1$ and variable centers along the $x$-axis",
+        "fixed radius $1$ and variable centers along the $y$-axis"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Separating the variables in $\\dfrac{dy}{dx} = \\dfrac{\\sqrt{1 - y^2}}{y}$:</p>\n<p>$$\\frac{y}{\\sqrt{1 - y^2}}\\,dy = dx$$</p>\n<p>Integrating both sides (using $u = 1 - y^2$, $du = -2y\\,dy$):</p>\n<p>$$-\\sqrt{1 - y^2} = x - c \\implies (x - c)^2 + y^2 = 1$$</p>\n<p>This represents a family of circles with fixed radius $1$ and variable centres $(c, 0)$ along the $x$-axis.</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q62",
+      "number": 62,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q4 · IIT-JEE 2004",
+      "questionHtml": "<p>If $y = y(x)$ and $\\dfrac{2 + \\sin x}{y + 1}\\left(\\dfrac{dy}{dx}\\right) = -\\cos x$, $y(0) = 1$, then $y\\!\\left(\\dfrac{\\pi}{2}\\right)$ equals:</p>",
+      "options": [
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{2}{3}$",
+        "$-\\dfrac{1}{3}$",
+        "$1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Separating the variables in $\\left(\\dfrac{2 + \\sin x}{y + 1}\\right)\\dfrac{dy}{dx} = -\\cos x$:</p>\n<p>$$\\frac{dy}{y + 1} = -\\frac{\\cos x}{2 + \\sin x}\\,dx$$</p>\n<p>Integrating both sides:</p>\n<p>$$\\log_e|y + 1| = -\\log_e(2 + \\sin x) + \\log_e C \\implies (y + 1)(2 + \\sin x) = C$$</p>\n<p>Applying $y(0) = 1$:</p>\n<p>$$(1 + 1)(2 + 0) = C \\implies C = 4$$</p>\n<p>Evaluating at $x = \\dfrac{\\pi}{2}$:</p>\n<p>$$\\left(y\\!\\left(\\frac{\\pi}{2}\\right) + 1\\right)(2 + 1) = 4 \\implies y\\!\\left(\\frac{\\pi}{2}\\right) = \\frac{4}{3} - 1 = \\frac{1}{3}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q63",
+      "number": 63,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q5 · IIT-JEE 1999",
+      "questionHtml": "<p>A solution of the differential equation $\\left(\\dfrac{dy}{dx}\\right)^2 - x\\dfrac{dy}{dx} + y = 0$ is:</p>",
+      "options": [
+        "$y = 2$",
+        "$y = 2x$",
+        "$y = 2x - 4$",
+        "$y = 2x^2 - 4$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Rewriting $\\left(\\dfrac{dy}{dx}\\right)^2 - x\\dfrac{dy}{dx} + y = 0$ in Clairaut's form $y = x p - p^2$, where $p = \\dfrac{dy}{dx}$:</p>\n<p>Differentiating with respect to $x$:</p>\n<p>$$p = p + x\\frac{dp}{dx} - 2p\\frac{dp}{dx} \\implies (x - 2p)\\frac{dp}{dx} = 0$$</p>\n<p>Taking $\\dfrac{dp}{dx} = 0 \\implies p = c$ (arbitrary constant) gives the general solution family of straight lines:</p>\n<p>$$y = cx - c^2$$</p>\n<p>Setting $c = 2$ gives $y = 2x - 4$ (while $x - 2p = 0$ yields the singular envelope $y = \\dfrac{x^2}{4}$, not among the options).</p>\n<p><strong>Ans. (c)</strong></p>",
+      "solutionMethods": [
+        {
+          "label": "Textbook",
+          "html": "<p>Rewriting $\\left(\\dfrac{dy}{dx}\\right)^2 - x\\dfrac{dy}{dx} + y = 0$ in Clairaut's form $y = x p - p^2$, where $p = \\dfrac{dy}{dx}$:</p>\n<p>Differentiating with respect to $x$:</p>\n<p>$$p = p + x\\frac{dp}{dx} - 2p\\frac{dp}{dx} \\implies (x - 2p)\\frac{dp}{dx} = 0$$</p>\n<p>Taking $\\dfrac{dp}{dx} = 0 \\implies p = c$ (arbitrary constant) gives the general solution family of straight lines:</p>\n<p>$$y = cx - c^2$$</p>\n<p>Setting $c = 2$ gives $y = 2x - 4$ (while $x - 2p = 0$ yields the singular envelope $y = \\dfrac{x^2}{4}$, not among the options).</p>\n<p><strong>Ans. (c)</strong></p>"
+        },
+        {
+          "label": "Option Trick",
+          "html": "<p>Substitute each linear option $y = mx + b$ directly into $(y')^2 - xy' + y = 0$: for $y = 2x - 4$, $y' = 2$, so $(2)^2 - x(2) + (2x - 4) = 4 - 2x + 2x - 4 = 0$ identically.</p>"
+        }
+      ]
+    },
+    {
+      "id": "q64",
+      "number": 64,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q6 · IIT-JEE 1998",
+      "questionHtml": "<p>The order of the differential equation whose general solution is given by $y = (c_1 + c_2)\\cos(x + c_3) - c_4 e^{x + c_5}$, where $c_1, c_2, c_3, c_4, c_5$ are arbitrary constants, is:</p>",
+      "options": [
+        "$5$",
+        "$4$",
+        "$2$",
+        "$3$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Rewrite the general solution by combining dependent constants:</p>\n<p>$$y = (c_1 + c_2)\\cos(x + c_3) - c_4 e^{x + c_5} = (c_1 + c_2)\\cos(x + c_3) - \\left(c_4 e^{c_5}\\right)e^x$$</p>\n<p>Let $A = c_1 + c_2$ and $B = c_4 e^{c_5}$. Then</p>\n<p>$$y = A\\cos(x + c_3) - B e^x$$</p>\n<p>Expanding $\\cos(x + c_3) = \\cos x\\cos c_3 - \\sin x\\sin c_3$ gives $y = K_1\\cos x + K_2\\sin x - B e^x$, which contains exactly $3$ independent arbitrary constants ($K_1, K_2, B$). Hence the order of the differential equation is $3$.</p>\n<p><strong>Ans. (d)</strong></p>"
+    },
+    {
+      "id": "q65",
+      "number": 65,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q7 · JEE Adv. 2020 [Multiple Correct]",
+      "questionHtml": "<p><strong>[Multiple Correct]</strong> Let $b$ be a nonzero real number. Suppose $f : \\mathbb{R} \\to \\mathbb{R}$ is a differentiable function such that $f(0) = 1$. If the derivative $f'$ of $f$ satisfies the equation $f'(x) = \\dfrac{f(x)}{b^2 + x^2}$ for all $x \\in \\mathbb{R}$, then which of the following statements is/are TRUE?</p>",
+      "options": [
+        "If $b > 0$, then $f$ is an increasing function",
+        "If $b < 0$, then $f$ is a decreasing function",
+        "$f(x)f(-x) = 1$ for all $x \\in \\mathbb{R}$",
+        "$f(x) - f(-x) = 0$ for all $x \\in \\mathbb{R}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Separating variables in $f'(x) = \\dfrac{f(x)}{b^2 + x^2}$:</p>\n<p>$$\\frac{f'(x)}{f(x)} = \\frac{1}{b^2 + x^2}$$</p>\n<p>Integrating both sides with respect to $x$:</p>\n<p>$$\\log_e|f(x)| = \\frac{1}{b}\\tan^{-1}\\!\\left(\\frac{x}{b}\\right) + C$$</p>\n<p>Using $f(0) = 1$ gives $C = 0$, and by continuity $f(x) > 0$ for all $x \\in \\mathbb{R}$:</p>\n<p>$$f(x) = \\exp\\!\\left(\\frac{1}{b}\\tan^{-1}\\!\\left(\\frac{x}{b}\\right)\\right)$$</p>\n<p>Since $f(x) > 0$ and $b^2 + x^2 > 0$ for every $b \\neq 0$ and $x \\in \\mathbb{R}$, we have $f'(x) = \\dfrac{f(x)}{b^2 + x^2} > 0$ everywhere. Thus $f$ is strictly increasing regardless of the sign of $b$, making <strong>(a) TRUE</strong> and <strong>(b) FALSE</strong>.</p>\n<p>Replacing $x$ with $-x$:</p>\n<p>$$f(-x) = \\exp\\!\\left(\\frac{1}{b}\\tan^{-1}\\!\\left(-\\frac{x}{b}\\right)\\right) = \\exp\\!\\left(-\\frac{1}{b}\\tan^{-1}\\!\\left(\\frac{x}{b}\\right)\\right) = \\frac{1}{f(x)}$$</p>\n<p>Therefore $f(x)f(-x) = 1$ for all $x \\in \\mathbb{R}$, making <strong>(c) TRUE</strong> and <strong>(d) FALSE</strong>.</p>\n<p><strong>Ans. (a, c)</strong></p>"
+    },
+    {
+      "id": "q66",
+      "number": 66,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q8 · JEE Adv. 2015 [Multiple Correct]",
+      "questionHtml": "<p><strong>[Multiple Correct]</strong> Let $y(x)$ be a solution of the differential equation $(1 + e^x)y' + y e^x = 1$. If $y(0) = 2$, then which of the following statement(s) is/are true?</p>",
+      "options": [
+        "$y(-4) = 0$",
+        "$y(2) = 0$",
+        "$y(x)$ has a critical point in the interval $(-1, 0)$",
+        "$y(x)$ has no critical point in the interval $(-1, 0)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Recognizing the left-hand side of $(1 + e^x)y' + y e^x = 1$ as the exact derivative of $(1 + e^x)y$:</p>\n<p>$$\\frac{d}{dx}\\left((1 + e^x)y\\right) = 1$$</p>\n<p>Integrating both sides:</p>\n<p>$$(1 + e^x)y = x + C$$</p>\n<p>Applying $y(0) = 2$ gives $(1 + 1)(2) = 0 + C \\implies C = 4$, hence:</p>\n<p>$$y(x) = \\frac{x + 4}{1 + e^x}$$</p>\n<p>Evaluating at $x = -4$ and $x = 2$: $y(-4) = 0$ (<strong>(a) TRUE</strong>) and $y(2) = \\dfrac{6}{1 + e^2} \\neq 0$ (<strong>(b) FALSE</strong>).</p>\n<p>For critical points, differentiate $y(x)$:</p>\n<p>$$y'(x) = \\frac{(1 + e^x) - (x + 4)e^x}{(1 + e^x)^2} = \\frac{1 - (x + 3)e^x}{(1 + e^x)^2}$$</p>\n<p>Let $g(x) = 1 - (x + 3)e^x$. Evaluating at the endpoints of $(-1, 0)$:</p>\n<p>$$g(-1) = 1 - \\frac{2}{e} > 0, \\qquad g(0) = 1 - 3 = -2 < 0$$</p>\n<p>By the Intermediate Value Theorem, $g(x) = 0$ has a root in $(-1, 0)$, so $y(x)$ has a critical point in $(-1, 0)$ (<strong>(c) TRUE</strong>, <strong>(d) FALSE</strong>).</p>\n<p><strong>Ans. (a, c)</strong></p>"
+    },
+    {
+      "id": "q67",
+      "number": 67,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q9 · JEE Adv. 2015 [Multiple Correct]",
+      "questionHtml": "<p><strong>[Multiple Correct]</strong> Consider the family of all circles whose centres lie on the straight line $y = x$. If this family of circles is represented by the differential equation $P y'' + Q y' + 1 = 0$, where $P, Q$ are functions of $x, y$ and $y'$ (here $y' = \\dfrac{dy}{dx}$, $y'' = \\dfrac{d^2y}{dx^2}$), then which of the following statement(s) is/are true?</p>",
+      "options": [
+        "$P = y + x$",
+        "$P = y - x$",
+        "$P + Q = 1 - x + y + y' + (y')^2$",
+        "$P - Q = x + y - y' - (y')^2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>A circle whose centre lies on $y = x$ has equation $(x - a)^2 + (y - a)^2 = r^2$, where $a$ and $r$ are arbitrary parameters.</p>\n<p>Differentiating once with respect to $x$ eliminates $r$:</p>\n<p>$$(x - a) + (y - a)y' = 0 \\implies a = \\frac{x + y y'}{1 + y'}$$</p>\n<p>Differentiating a second time with respect to $x$:</p>\n<p>$$1 + (y')^2 + (y - a)y'' = 0$$</p>\n<p>Computing $y - a$:</p>\n<p>$$y - a = y - \\frac{x + y y'}{1 + y'} = \\frac{y - x}{1 + y'}$$</p>\n<p>Substituting $y - a$ into the second-order equation and multiplying by $(1 + y')$:</p>\n<p>$$(1 + y')\\left(1 + (y')^2\\right) + (y - x)y'' = 0$$</p>\n<p>$$(y - x)y'' + \\left(1 + y' + (y')^2\\right)y' + 1 = 0$$</p>\n<p>Comparing with $P y'' + Q y' + 1 = 0$ gives $P = y - x$ and $Q = 1 + y' + (y')^2$.</p>\n<p>Hence <strong>(b) $P = y - x$</strong> is TRUE, and $P + Q = 1 - x + y + y' + (y')^2$, so <strong>(c)</strong> is TRUE.</p>\n<p><strong>Ans. (b, c)</strong></p>"
+    },
+    {
+      "id": "q68",
+      "number": 68,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q10 · JEE Adv. 2013 [Passage]",
+      "questionHtml": "<p><strong>Passage:</strong> Let $f : [0, 1] \\to \\mathbb{R}$ be a twice differentiable function such that $f(0) = f(1) = 0$ and $f''(x) - 2f'(x) + f(x) \\ge e^x$ for all $x \\in [0, 1]$.</p><p>Which of the following is true?</p>",
+      "options": [
+        "$0 < f(x) < \\infty$",
+        "$-\\dfrac{1}{2} < f(x) < \\dfrac{1}{2}$",
+        "$-\\dfrac{1}{4} < f(x) < 1$",
+        "$-\\infty < f(x) < 0$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Define the auxiliary function $g(x) = e^{-x}f(x)$ on $[0, 1]$. Differentiating twice:</p>\n<p>$$g'(x) = e^{-x}\\left(f'(x) - f(x)\\right)$$</p>\n<p>$$g''(x) = e^{-x}\\left(f''(x) - 2f'(x) + f(x)\\right)$$</p>\n<p>Using the given inequality $f''(x) - 2f'(x) + f(x) \\ge e^x$:</p>\n<p>$$g''(x) \\ge e^{-x}\\cdot e^x = 1 > 0 \\quad \\forall\\, x \\in [0, 1]$$</p>\n<p>Therefore $g(x)$ is strictly concave upward (strictly convex) on $[0, 1]$. Since $g(0) = e^0 f(0) = 0$ and $g(1) = e^{-1}f(1) = 0$, the graph of $g(x)$ lies strictly below the $x$-axis on $(0, 1)$:</p>\n<p>$$g(x) < 0 \\implies e^{-x}f(x) < 0 \\implies f(x) < 0 \\quad \\forall\\, x \\in (0, 1)$$</p>\n<p>Hence $-\\infty < f(x) < 0$.</p>\n<p><strong>Ans. (d)</strong></p>"
+    },
+    {
+      "id": "q69",
+      "number": 69,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q11 · JEE Adv. 2013 [Passage]",
+      "questionHtml": "<p><strong>Passage:</strong> Let $f : [0, 1] \\to \\mathbb{R}$ be a twice differentiable function such that $f(0) = f(1) = 0$ and $f''(x) - 2f'(x) + f(x) \\ge e^x$ for all $x \\in [0, 1]$.</p><p>If the function $e^{-x}f(x)$ assumes its minimum in the interval $[0, 1]$ at $x = \\dfrac{1}{4}$, then which of the following is true?</p>",
+      "options": [
+        "$f'(x) < f(x),\\; \\dfrac{1}{4} < x < \\dfrac{3}{4}$",
+        "$f'(x) > f(x),\\; 0 < x < \\dfrac{1}{4}$",
+        "$f'(x) < f(x),\\; 0 < x < \\dfrac{1}{4}$",
+        "$f'(x) < f(x),\\; \\dfrac{3}{4} < x < 1$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>As established for $g(x) = e^{-x}f(x)$, we have $g''(x) \\ge 1 > 0$ on $[0, 1]$, which means $g'(x)$ is strictly increasing on $[0, 1]$.</p>\n<p>Since $g(x)$ attains its minimum in $[0, 1]$ at the interior point $x = \\dfrac{1}{4}$, we must have $g'\\!\\left(\\dfrac{1}{4}\\right) = 0$.</p>\n<p>Because $g'(x)$ is strictly increasing, for every $x \\in \\left(0, \\dfrac{1}{4}\\right)$:</p>\n<p>$$g'(x) < g'\\!\\left(\\frac{1}{4}\\right) = 0 \\implies e^{-x}\\left(f'(x) - f(x)\\right) < 0 \\implies f'(x) < f(x)$$</p>\n<p>(Similarly, for $x \\in \\left(\\dfrac{1}{4}, 1\\right)$, $g'(x) > 0 \\implies f'(x) > f(x)$, ruling out (a), (b), and (d).)</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q70",
+      "number": 70,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q12 · IIT-JEE 2008 [Statement]",
+      "questionHtml": "<p>Let a solution $y = y(x)$ of the differential equation $x\\sqrt{x^2 - 1}\\,dy - y\\sqrt{y^2 - 1}\\,dx = 0$ satisfy $y(2) = \\dfrac{2}{\\sqrt{3}}$.</p><p><strong>Statement I:</strong> $y(x) = \\sec\\!\\left(\\sec^{-1}x - \\dfrac{\\pi}{6}\\right)$.</p><p><strong>Statement II:</strong> $y(x)$ is given by $\\dfrac{1}{y} = \\dfrac{2\\sqrt{3}}{x} - \\sqrt{1 - \\dfrac{1}{x^2}}$.</p>",
+      "options": [
+        "Statement I is true, Statement II is true; Statement II is the correct explanation of Statement I.",
+        "Statement I is true, Statement II is true; Statement II is not the correct explanation of Statement I.",
+        "Statement I is true; Statement II is false.",
+        "Statement I is false; Statement II is true."
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Separating the variables in $x\\sqrt{x^2 - 1}\\,dy - y\\sqrt{y^2 - 1}\\,dx = 0$:</p>\n<p>$$\\frac{dy}{y\\sqrt{y^2 - 1}} = \\frac{dx}{x\\sqrt{x^2 - 1}}$$</p>\n<p>Integrating both sides (for $x > 1$, $y > 1$ near $(2, 2/\\sqrt{3})$):</p>\n<p>$$\\sec^{-1}y = \\sec^{-1}x + C$$</p>\n<p>Applying $y(2) = \\dfrac{2}{\\sqrt{3}}$:</p>\n<p>$$\\sec^{-1}\\!\\left(\\frac{2}{\\sqrt{3}}\\right) = \\sec^{-1}(2) + C \\implies \\frac{\\pi}{6} = \\frac{\\pi}{3} + C \\implies C = -\\frac{\\pi}{6}$$</p>\n<p>Therefore $y(x) = \\sec\\!\\left(\\sec^{-1}x - \\dfrac{\\pi}{6}\\right)$, so <strong>Statement I is TRUE</strong>.</p>\n<p>Taking the reciprocal and expanding $\\cos(A - B)$:</p>\n<p>$$\\frac{1}{y} = \\cos\\!\\left(\\sec^{-1}x - \\frac{\\pi}{6}\\right) = \\cos(\\sec^{-1}x)\\cos\\!\\left(\\frac{\\pi}{6}\\right) + \\sin(\\sec^{-1}x)\\sin\\!\\left(\\frac{\\pi}{6}\\right) = \\frac{\\sqrt{3}}{2x} + \\frac{1}{2}\\sqrt{1 - \\frac{1}{x^2}}$$</p>\n<p>This does not match Statement II, so <strong>Statement II is FALSE</strong>.</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q71",
+      "number": 71,
+      "sectionId": "sec-adv",
+      "type": "numerical",
+      "pyqTag": "JA Q13 · JEE Adv. 2018",
+      "questionHtml": "<p>Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a differentiable function with $f(0) = 0$. If $y = f(x)$ satisfies the differential equation $\\dfrac{dy}{dx} = (2 + 5y)(5y - 2)$, then the value of $\\lim_{x \\to -\\infty} f(x)$ is ______.</p>",
+      "correctAnswer": 0.4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Separating variables in $\\dfrac{dy}{dx} = (2 + 5y)(5y - 2) = 25y^2 - 4$:</p>\n<p>$$\\frac{dy}{(5y - 2)(5y + 2)} = dx \\implies \\frac{1}{4}\\left(\\frac{1}{5y - 2} - \\frac{1}{5y + 2}\\right)dy = dx$$</p>\n<p>Integrating both sides:</p>\n<p>$$\\frac{1}{20}\\log_e\\left|\\frac{5y - 2}{5y + 2}\\right| = x + C$$</p>\n<p>Using $f(0) = 0$ gives $\\dfrac{1}{20}\\log_e|-1| = 0 + C \\implies C = 0$. Since $y(0) = 0 \\in \\left(-\\dfrac{2}{5}, \\dfrac{2}{5}\\right)$ and $y = \\pm\\dfrac{2}{5}$ are equilibrium solutions, $\\dfrac{5y - 2}{5y + 2} < 0$, so:</p>\n<p>$$\\frac{2 - 5y}{2 + 5y} = e^{20x} \\implies 2 - 5y = (2 + 5y)e^{20x} \\implies y(x) = \\frac{2}{5}\\left(\\frac{1 - e^{20x}}{1 + e^{20x}}\\right)$$</p>\n<p>In the original JEE Advanced 2018 paper, the limit is as $x \\to -\\infty$ (the PDF omits the minus sign in the limit). As $x \\to -\\infty$, $e^{20x} \\to 0$, yielding:</p>\n<p>$$\\lim_{x \\to -\\infty} f(x) = \\frac{2}{5}\\cdot\\frac{1 - 0}{1 + 0} = 0.4$$</p>\n<p><strong>Ans. 0.4</strong></p>"
+    },
+    {
+      "id": "q72",
+      "number": 72,
+      "sectionId": "sec-adv",
+      "type": "numerical",
+      "pyqTag": "JA Q14 · IIT-JEE 2009",
+      "questionHtml": "<p>Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a continuous function which satisfies $f(x) = \\int_{0}^{x} f(t)\\,dt$. Then the value of $f(\\ln 5)$ is ______.</p>",
+      "correctAnswer": 0,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Evaluating $f(x) = \\int_{0}^{x} f(t)\\,dt$ at $x = 0$ gives $f(0) = 0$.</p>\n<p>Since $f$ is continuous, the Fundamental Theorem of Calculus implies $f$ is differentiable and</p>\n<p>$$f'(x) = f(x) \\implies f'(x) - f(x) = 0$$</p>\n<p>Multiplying by the integrating factor $e^{-x}$:</p>\n<p>$$\\frac{d}{dx}\\left(e^{-x}f(x)\\right) = 0 \\implies f(x) = C e^x$$</p>\n<p>Applying $f(0) = 0$ gives $C = 0$, so $f(x) = 0$ identically for all $x \\in \\mathbb{R}$. Hence $f(\\ln 5) = 0$.</p>\n<p><strong>Ans. 0</strong></p>"
+    },
+    {
+      "id": "q73",
+      "number": 73,
+      "sectionId": "sec-adv",
+      "type": "numerical",
+      "pyqTag": "JA Q15 · JEE Adv. 2022",
+      "questionHtml": "<p>If $y(x)$ is the solution of the differential equation $x\\,dy - (y^2 - 4y)\\,dx = 0$ for $x > 0$, $y(1) = 2$, and the slope of the curve $y = y(x)$ is never zero, then the value of $10y(\\sqrt{2})$ is ______.</p>",
+      "correctAnswer": 8,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Separating the variables in $x\\,dy - (y^2 - 4y)\\,dx = 0$ for $x > 0$:</p>\n<p>$$\\frac{dy}{y(y - 4)} = \\frac{dx}{x} \\implies \\frac{1}{4}\\left(\\frac{1}{y - 4} - \\frac{1}{y}\\right)dy = \\frac{dx}{x}$$</p>\n<p>Integrating both sides:</p>\n<p>$$\\frac{1}{4}\\log_e\\left|\\frac{y - 4}{y}\\right| = \\log_e x + C$$</p>\n<p>Applying $y(1) = 2$:</p>\n<p>$$\\frac{1}{4}\\log_e\\left|\\frac{-2}{2}\\right| = \\log_e 1 + C \\implies C = 0$$</p>\n<p>Since the slope $\\dfrac{dy}{dx} = \\dfrac{y(y - 4)}{x}$ is never zero and $y(1) = 2 \\in (0, 4)$, we have $0 < y < 4$, so $\\left|\\dfrac{y - 4}{y}\\right| = \\dfrac{4 - y}{y}$:</p>\n<p>$$\\frac{4 - y}{y} = x^4 \\implies y(x) = \\frac{4}{1 + x^4}$$</p>\n<p>Evaluating at $x = \\sqrt{2}$:</p>\n<p>$$10y(\\sqrt{2}) = 10\\cdot\\frac{4}{1 + (\\sqrt{2})^4} = \\frac{40}{5} = 8$$</p>\n<p><strong>Ans. 8</strong></p>"
+    },
+    {
+      "id": "q74",
+      "number": 74,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q16 · IIT-JEE 2003 [Subjective Proof]",
+      "questionHtml": "<p><strong>[Subjective Proof]</strong> If $P(1) = 0$ and $\\dfrac{dP(x)}{dx} > P(x)$ for all $x \\ge 1$, then prove that $P(x) > 0$ for all $x > 1$.</p>",
+      "options": [
+        "Proved via strictly increasing auxiliary function $g(x) = e^{-x}P(x)$",
+        "Proved via strictly decreasing auxiliary function $g(x) = e^{x}P(x)$",
+        "Requires $P''(x) > 0$ for all $x \\ge 1$",
+        "Holds only for $x \\ge e$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Define the auxiliary function $g(x) = e^{-x}P(x)$ for $x \\ge 1$. Differentiating with respect to $x$:</p>\n<p>$$g'(x) = e^{-x}\\left(\\frac{dP(x)}{dx} - P(x)\\right)$$</p>\n<p>Since $\\dfrac{dP(x)}{dx} > P(x)$ for all $x \\ge 1$ and $e^{-x} > 0$, we have</p>\n<p>$$g'(x) > 0 \\quad \\forall\\, x \\ge 1$$</p>\n<p>Therefore $g(x)$ is strictly increasing on $[1, \\infty)$. For every $x > 1$:</p>\n<p>$$g(x) > g(1) = e^{-1}P(1) = 0$$</p>\n<p>$$e^{-x}P(x) > 0 \\implies P(x) > 0 \\quad \\forall\\, x > 1$$</p>\n<p><strong>Ans. (a)</strong> (Proved via strictly increasing $g(x) = e^{-x}P(x)$)</p>"
+    },
+    {
+      "id": "q75",
+      "number": 75,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q17 · IIT-JEE 1995 [Subjective]",
+      "questionHtml": "<p><strong>[Subjective]</strong> Let $y = f(x)$ be a curve passing through $(1, 1)$ such that the triangle formed by the coordinate axes and the tangent at any point of the curve lies in the first quadrant and has area $2$ sq. units. Form the differential equation and determine all such possible curves.</p>",
+      "options": [
+        "$x + y = 2$ and $xy = 1$ ($x > 0, y > 0$)",
+        "$x + y = 2$ only",
+        "$xy = 1$ and $x^2 + y^2 = 2$",
+        "$x + 2y = 3$ and $xy = 1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The tangent at a point $(x, y)$ in the first quadrant has equation $Y - y = p(X - x)$, where $p = \\dfrac{dy}{dx}$. Its $x$- and $y$-intercepts are $x - \\dfrac{y}{p}$ and $y - xp$.</p>\n<p>For the triangle to lie in the first quadrant, both intercepts must be positive and the slope $p < 0$. Setting its area equal to $2$:</p>\n<p>$$\\frac{1}{2}\\left(x - \\frac{y}{p}\\right)(y - xp) = 2 \\implies -\\frac{(y - xp)^2}{2p} = 2 \\implies (y - xp)^2 = -4p$$</p>\n<p>Since $y - xp > 0$, taking the positive square root yields Clairaut's equation:</p>\n<p>$$y = xp + 2\\sqrt{-p}$$</p>\n<p>Differentiating with respect to $x$:</p>\n<p>$$p = p + x\\frac{dp}{dx} - \\frac{1}{\\sqrt{-p}}\\frac{dp}{dx} \\implies \\left(x - \\frac{1}{\\sqrt{-p}}\\right)\\frac{dp}{dx} = 0$$</p>\n<p><strong>Case 1 ($\\dfrac{dp}{dx} = 0 \\implies p = c < 0$):</strong> The general solution is $y = cx + 2\\sqrt{-c}$. Passing through $(1, 1)$ gives $1 = c + 2\\sqrt{-c} \\implies (\\sqrt{-c} - 1)^2 = 0 \\implies c = -1$, yielding the line $x + y = 2$.</p>\n<p><strong>Case 2 ($x = \\dfrac{1}{\\sqrt{-p}} \\implies p = -\\dfrac{1}{x^2}$):</strong> Substituting back into $y = xp + 2\\sqrt{-p}$ gives the singular solution:</p>\n<p>$$y = x\\left(-\\frac{1}{x^2}\\right) + 2\\left(\\frac{1}{x}\\right) = \\frac{1}{x} \\implies xy = 1$$</p>\n<p>which also passes through $(1, 1)$ in the first quadrant. Thus the two possible curves are $x + y = 2$ and $xy = 1$ ($x > 0, y > 0$).</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q76",
+      "number": 76,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q18 · JEE Adv. 2013",
+      "questionHtml": "<p>Let $f : \\left[\\dfrac{1}{2}, 1\\right] \\to \\mathbb{R}$ be a positive, non-constant and differentiable function such that $f'(x) < 2f(x)$ and $f\\!\\left(\\dfrac{1}{2}\\right) = 1$. Then the value of $\\int_{1/2}^{1} f(x)\\,dx$ lies in the interval:</p>",
+      "options": [
+        "$(2e - 1,\\; 2e)$",
+        "$(e - 1,\\; 2e - 1)$",
+        "$\\left(\\dfrac{e - 1}{2},\\; e - 1\\right)$",
+        "$\\left(0,\\; \\dfrac{e - 1}{2}\\right)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Multiply the differential inequality $f'(x) - 2f(x) < 0$ by the positive integrating factor $e^{-2x}$:</p>\n<p>$$\\frac{d}{dx}\\left(e^{-2x}f(x)\\right) = e^{-2x}\\left(f'(x) - 2f(x)\\right) < 0 \\quad \\forall\\, x \\in \\left[\\frac{1}{2}, 1\\right]$$</p>\n<p>Hence $g(x) = e^{-2x}f(x)$ is strictly decreasing on $\\left[\\dfrac{1}{2}, 1\\right]$. For all $x \\in \\left(\\dfrac{1}{2}, 1\\right]$:</p>\n<p>$$g(x) < g\\!\\left(\\frac{1}{2}\\right) = e^{-1}f\\!\\left(\\frac{1}{2}\\right) = e^{-1} \\implies 0 < f(x) < e^{2x - 1}$$</p>\n<p>Integrating this strict inequality over $\\left[\\dfrac{1}{2}, 1\\right]$:</p>\n<p>$$0 < \\int_{1/2}^{1} f(x)\\,dx < \\int_{1/2}^{1} e^{2x - 1}\\,dx = \\left[\\frac{e^{2x - 1}}{2}\\right]_{1/2}^{1} = \\frac{e - 1}{2}$$</p>\n<p><strong>Ans. (d)</strong></p>"
+    },
+    {
+      "id": "q77",
+      "number": 77,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q19 · JEE Adv. 2013",
+      "questionHtml": "<p>A curve passes through the point $\\left(1, \\dfrac{\\pi}{6}\\right)$. Let the slope of the curve at each point $(x, y)$ be $\\dfrac{y}{x} + \\sec\\!\\left(\\dfrac{y}{x}\\right)$, $x > 0$. Then the equation of the curve is:</p>",
+      "options": [
+        "$\\sin\\!\\left(\\dfrac{y}{x}\\right) = \\log_e x + \\dfrac{1}{2}$",
+        "$\\csc\\!\\left(\\dfrac{y}{x}\\right) = \\log_e x + 2$",
+        "$\\sec\\!\\left(\\dfrac{2y}{x}\\right) = \\log_e x + 2$",
+        "$\\cos\\!\\left(\\dfrac{2y}{x}\\right) = \\log_e x + \\dfrac{1}{2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The differential equation is $\\dfrac{dy}{dx} = \\dfrac{y}{x} + \\sec\\!\\left(\\dfrac{y}{x}\\right)$, which is homogeneous. Substitute $y = vx$, so $\\dfrac{dy}{dx} = v + x\\dfrac{dv}{dx}$:</p>\n<p>$$v + x\\frac{dv}{dx} = v + \\sec v \\implies \\cos v\\,dv = \\frac{dx}{x}$$</p>\n<p>Integrating both sides (for $x > 0$):</p>\n<p>$$\\sin\\!\\left(\\frac{y}{x}\\right) = \\log_e x + C$$</p>\n<p>Since the curve passes through $\\left(1, \\dfrac{\\pi}{6}\\right)$:</p>\n<p>$$\\sin\\!\\left(\\frac{\\pi}{6}\\right) = \\log_e 1 + C \\implies C = \\frac{1}{2}$$</p>\n<p>Hence the equation of the curve is $\\sin\\!\\left(\\dfrac{y}{x}\\right) = \\log_e x + \\dfrac{1}{2}$.</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q78",
+      "number": 78,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q20 · IIT-JEE 2007",
+      "questionHtml": "<p>Let $f(x)$ be differentiable on the interval $(0, \\infty)$ such that $f(1) = 1$ and $\\lim_{t \\to x}\\dfrac{t^2 f(x) - x^2 f(t)}{t - x} = 1$ for each $x > 0$. Then $f(x)$ is:</p>",
+      "options": [
+        "$\\dfrac{1}{3x} + \\dfrac{2x^2}{3}$",
+        "$-\\dfrac{1}{3x} + \\dfrac{4x^2}{3}$",
+        "$-\\dfrac{1}{x} + \\dfrac{2}{x^2}$",
+        "$\\dfrac{1}{x}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Since the limit $\\lim_{t \\to x}\\dfrac{t^2 f(x) - x^2 f(t)}{t - x} = 1$ has the $\\dfrac{0}{0}$ indeterminate form, apply L'Hôpital's rule by differentiating numerator and denominator with respect to $t$ (holding $x$ fixed):</p>\n<p>$$\\lim_{t \\to x}\\frac{2t f(x) - x^2 f'(t)}{1} = 1 \\implies 2x f(x) - x^2 f'(x) = 1$$</p>\n<p>Dividing by $-x^2$ gives a linear differential equation:</p>\n<p>$$f'(x) - \\frac{2}{x}f(x) = -\\frac{1}{x^2}$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{-\\int \\frac{2}{x}\\,dx} = \\dfrac{1}{x^2}$. Multiplying through and integrating:</p>\n<p>$$\\frac{f(x)}{x^2} = \\int -\\frac{1}{x^4}\\,dx = \\frac{1}{3x^3} + C$$</p>\n<p>Applying $f(1) = 1$ gives $1 = \\dfrac{1}{3} + C \\implies C = \\dfrac{2}{3}$. Thus:</p>\n<p>$$f(x) = \\frac{1}{3x} + \\frac{2x^2}{3}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q79",
+      "number": 79,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q21 · JEE Adv. 2019 [Multiple Correct]",
+      "questionHtml": "<p><strong>[Multiple Correct]</strong> Let $\\tau$ denote a curve $y = y(x)$ which is in the first quadrant and let the point $(1, 0)$ lie on it. Let the tangent to $\\tau$ at a point $P$ intersect the $y$-axis at $Y_P$. If $PY_P$ has length $1$ for each point $P$ on $\\tau$, then which of the following options is/are correct?</p>",
+      "options": [
+        "$xy' + \\sqrt{1 - x^2} = 0$",
+        "$xy' - \\sqrt{1 - x^2} = 0$",
+        "$y = \\log_e\\!\\left(\\dfrac{1 + \\sqrt{1 - x^2}}{x}\\right) - \\sqrt{1 - x^2}$",
+        "$y = -\\log_e\\!\\left(\\dfrac{1 + \\sqrt{1 - x^2}}{x}\\right) + \\sqrt{1 - x^2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The tangent to $\\tau$ at $P(x, y)$ is $Y - y = y'(X - x)$, which intersects the $y$-axis at $Y_P(0,\\, y - xy')$.</p>\n<p>Setting the segment length $PY_P = 1$:</p>\n<p>$$x^2 + \\left(y - (y - xy')\\right)^2 = 1 \\implies x^2\\left(1 + (y')^2\\right) = 1 \\implies x y' = \\pm\\sqrt{1 - x^2}$$</p>\n<p>Since $\\tau$ lies in the first quadrant ($x \\in (0, 1]$, $y \\ge 0$) and passes through $(1, 0)$, the curve must decrease as $x \\to 1^-$, so $y' < 0$. Hence:</p>\n<p>$$x y' + \\sqrt{1 - x^2} = 0$$</p>\n<p>This confirms <strong>(a) is TRUE</strong> (and (b) is FALSE). Separating variables to solve for $y(x)$:</p>\n<p>$$dy = -\\frac{\\sqrt{1 - x^2}}{x}\\,dx$$</p>\n<p>Substituting $x = \\sin\\theta$ ($\\theta \\in \\left(0, \\dfrac{\\pi}{2}\\right]$, $dx = \\cos\\theta\\,d\\theta$):</p>\n<p>$$y = -\\int \\frac{\\cos^2\\theta}{\\sin\\theta}\\,d\\theta = -\\int (\\csc\\theta - \\sin\\theta)\\,d\\theta = \\log_e\\left|\\csc\\theta + \\cot\\theta\\right| - \\cos\\theta + C$$</p>\n<p>Rewriting in terms of $x$:</p>\n<p>$$y(x) = \\log_e\\!\\left(\\frac{1 + \\sqrt{1 - x^2}}{x}\\right) - \\sqrt{1 - x^2} + C$$</p>\n<p>Since $(1, 0)$ lies on $\\tau$: $0 = \\log_e(1) - 0 + C \\implies C = 0$. Therefore:</p>\n<p>$$y(x) = \\log_e\\!\\left(\\frac{1 + \\sqrt{1 - x^2}}{x}\\right) - \\sqrt{1 - x^2}$$</p>\n<p>This confirms <strong>(c) is TRUE</strong> (and (d) is FALSE).</p>\n<p><strong>Ans. (a, c)</strong></p>"
+    },
+    {
+      "id": "q80",
+      "number": 80,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q22 · JEE Adv. 2016 [Multiple Correct]",
+      "questionHtml": "<p><strong>[Multiple Correct]</strong> Let $f : (0, \\infty) \\to \\mathbb{R}$ be a differentiable function such that $f'(x) = 2 - \\dfrac{f(x)}{x}$ for all $x \\in (0, \\infty)$ and $f(1) \\neq 1$. Then:</p>",
+      "options": [
+        "$\\lim_{x \\to 0^+} f'\\!\\left(\\dfrac{1}{x}\\right) = 1$",
+        "$\\lim_{x \\to 0^+} x f\\!\\left(\\dfrac{1}{x}\\right) = 2$",
+        "$\\lim_{x \\to 0^+} x^2 f'(x) = 0$",
+        "$|f(x)| \\le 2$ for all $x \\in (0, 2)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Rewriting $f'(x) + \\dfrac{f(x)}{x} = 2$ and multiplying through by $x > 0$:</p>\n<p>$$\\frac{d}{dx}\\left(x f(x)\\right) = 2x \\implies x f(x) = x^2 + C \\implies f(x) = x + \\frac{C}{x}$$</p>\n<p>Since $f(1) \\neq 1$, we have $1 + C \\neq 1 \\implies C \\neq 0$. Differentiating gives $f'(x) = 1 - \\dfrac{C}{x^2}$.</p>\n<p>Testing each option as $x \\to 0^+$:</p>\n<p>$$\\lim_{x \\to 0^+} f'\\!\\left(\\frac{1}{x}\\right) = \\lim_{x \\to 0^+} \\left(1 - C x^2\\right) = 1 \\quad \\text{((a) TRUE)}$$</p>\n<p>$$\\lim_{x \\to 0^+} x f\\!\\left(\\frac{1}{x}\\right) = \\lim_{x \\to 0^+} \\left(1 + C x^2\\right) = 1 \\neq 2 \\quad \\text{((b) FALSE)}$$</p>\n<p>$$\\lim_{x \\to 0^+} x^2 f'(x) = \\lim_{x \\to 0^+} \\left(x^2 - C\\right) = -C \\neq 0 \\quad \\text{((c) FALSE)}$$</p>\n<p>Since $C \\neq 0$, $|f(x)| \\to \\infty$ as $x \\to 0^+$, so (d) is FALSE.</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q81",
+      "number": 81,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q23 · IIT-JEE 2006 [Multiple Correct]",
+      "questionHtml": "<p><strong>[Multiple Correct]</strong> Tangent is drawn at any point $P$ of a curve which passes through $(1, 1)$ cutting the $x$-axis and $y$-axis at $A$ and $B$, respectively. If $BP : AP = 3 : 1$ (per source PDF; original IIT-JEE condition gives $AP : BP = 3 : 1$), then:</p>",
+      "options": [
+        "differential equation of the curve is $3x\\dfrac{dy}{dx} + y = 0$",
+        "differential equation of the curve is $3x\\dfrac{dy}{dx} - y = 0$",
+        "curve is passing through $\\left(\\dfrac{1}{8}, 2\\right)$",
+        "normal at $(1, 1)$ is $x + 3y = 4$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The tangent at $P(x, y)$ cuts the $x$-axis at $A\\!\\left(x - \\dfrac{y}{y'},\\, 0\\right)$ and the $y$-axis at $B\\!\\left(0,\\, y - xy'\\right)$.</p>\n<p>Using the section formula for the segment $AB$ (corresponding to $AP : BP = 3 : 1$ in the original IIT-JEE 2006 problem; note the PDF prints $BP : AP = 3 : 1$ while keying the $AP : BP = 3 : 1$ solution):</p>\n<p>$$x = \\frac{3(0) + 1\\left(x - \\frac{y}{y'}\\right)}{4} \\implies 3x = -\\frac{y}{y'} \\implies 3x\\frac{dy}{dx} + y = 0$$</p>\n<p>This gives <strong>(a)</strong>. Separating variables and integrating:</p>\n<p>$$3\\frac{dy}{y} + \\frac{dx}{x} = 0 \\implies \\log_e\\left|x y^3\\right| = C_1 \\implies x y^3 = C$$</p>\n<p>Since the curve passes through $(1, 1)$, we obtain $C = 1$, so $x y^3 = 1$. Checking $\\left(\\dfrac{1}{8}, 2\\right)$:</p>\n<p>$$\\frac{1}{8}\\cdot 2^3 = 1 \\quad \\text{((c) TRUE)}$$</p>\n<p>At $(1, 1)$, the tangent slope is $y' = -\\dfrac{1}{3}$, so the normal has slope $3$ and equation $3x - y = 2$ (ruling out (d)).</p>\n<p><strong>Ans. (a, c)</strong></p>"
+    },
+    {
+      "id": "q82",
+      "number": 82,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q24 · IIT-JEE 2006 [Match the Column]",
+      "questionHtml": "<p>Match the expressions in Column I with statements in Column II:</p><table><thead><tr><th>Column I</th><th>Column II</th></tr></thead><tbody><tr><td>A. $\\int_{0}^{\\pi/2} (\\sin x)^{\\cos x}\\{\\cos x\\cot x - \\log(\\sin x)\\sin x\\}\\,dx$</td><td>p. $1$</td></tr><tr><td>B. Area bounded by $-4y^2 = x$ and $x - 1 = -5y^2$</td><td>q. $0$</td></tr><tr><td>C. Angle of intersection of $y = 3^{x - 1}\\log x$ and $y = x^x - 1$</td><td>r. $3e^{y/2}$</td></tr><tr><td>D. If $\\dfrac{dy}{dx} = \\dfrac{2}{x + y}$ passing through $(1, 0)$, then $(x + y + 2)$ is</td><td>s. $\\dfrac{4}{3}$</td></tr></tbody></table>",
+      "options": [
+        "$\\text{A} \\to \\text{p},\\; \\text{B} \\to \\text{s},\\; \\text{C} \\to \\text{q},\\; \\text{D} \\to \\text{r}$",
+        "$\\text{A} \\to \\text{q},\\; \\text{B} \\to \\text{s},\\; \\text{C} \\to \\text{p},\\; \\text{D} \\to \\text{r}$",
+        "$\\text{A} \\to \\text{p},\\; \\text{B} \\to \\text{r},\\; \\text{C} \\to \\text{q},\\; \\text{D} \\to \\text{s}$",
+        "$\\text{A} \\to \\text{s},\\; \\text{B} \\to \\text{p},\\; \\text{C} \\to \\text{q},\\; \\text{D} \\to \\text{r}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Evaluating each entry in Column I:</p>\n<p><strong>A:</strong> Let $u(x) = (\\sin x)^{\\cos x}$. Differentiating logarithmically gives $u'(x) = (\\sin x)^{\\cos x}\\left(\\cos x\\cot x - \\sin x\\log_e(\\sin x)\\right)$, which is the exact integrand. Therefore:</p>\n<p>$$\\int_{0}^{\\pi/2} u'(x)\\,dx = \\left[(\\sin x)^{\\cos x}\\right]_{0}^{\\pi/2} = 1^0 - 0^1 = 1 \\implies \\text{A} \\to \\text{p}$$</p>\n<p><strong>B:</strong> The parabolas $x = -4y^2$ and $x = 1 - 5y^2$ intersect where $-4y^2 = 1 - 5y^2 \\implies y = \\pm 1$. The enclosed area is:</p>\n<p>$$\\int_{-1}^{1} \\left((1 - 5y^2) - (-4y^2)\\right)dy = \\int_{-1}^{1} (1 - y^2)\\,dy = 2\\left(1 - \\frac{1}{3}\\right) = \\frac{4}{3} \\implies \\text{B} \\to \\text{s}$$</p>\n<p><strong>C:</strong> The curves $y_1 = 3^{x - 1}\\log_e x$ and $y_2 = x^x - 1$ intersect at $(1, 0)$. Their slopes at $x = 1$ are $y_1'(1) = 3^0\\cdot 1 = 1$ and $y_2'(1) = 1^1(1 + \\log_e 1) = 1$. Equal slopes imply the angle of intersection is $0 \\implies \\text{C} \\to \\text{q}$.</p>\n<p><strong>D:</strong> Putting $t = x + y$ in $\\dfrac{dy}{dx} = \\dfrac{2}{x + y}$ gives $\\dfrac{dt}{dx} = 1 + \\dfrac{2}{t} = \\dfrac{t + 2}{t}$, so:</p>\n<p>$$\\left(1 - \\frac{2}{t + 2}\\right)dt = dx \\implies t - 2\\log_e|t + 2| = x + C \\implies y - 2\\log_e|x + y + 2| = C$$</p>\n<p>Passing through $(1, 0)$ gives $C = -2\\log_e 3$, hence $\\log_e\\!\\left(\\dfrac{x + y + 2}{3}\\right) = \\dfrac{y}{2} \\implies x + y + 2 = 3e^{y/2} \\implies \\text{D} \\to \\text{r}$.</p>\n<p><strong>Ans. (a)</strong> ($\\text{A} \\to \\text{p},\\; \\text{B} \\to \\text{s},\\; \\text{C} \\to \\text{q},\\; \\text{D} \\to \\text{r}$)</p>"
+    },
+    {
+      "id": "q83",
+      "number": 83,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q25 · IIT-JEE 1997 [Fill in the Blank]",
+      "questionHtml": "<p><strong>[Fill in the Blank]</strong> A spherical rain drop evaporates at a rate proportional to its surface area at any instant $t$. The differential equation giving the rate of change of the radius $r$ of the rain drop is ______.</p>",
+      "options": [
+        "$\\dfrac{dr}{dt} = -k$",
+        "$\\dfrac{dr}{dt} = -k r$",
+        "$\\dfrac{dr}{dt} = -\\dfrac{k}{r^2}$",
+        "$\\dfrac{dr}{dt} = -k r^2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For a spherical rain drop of radius $r(t)$, the volume is $V = \\dfrac{4}{3}\\pi r^3$ and the surface area is $S = 4\\pi r^2$.</p>\n<p>Since evaporation decreases the volume at a rate proportional to the surface area:</p>\n<p>$$\\frac{dV}{dt} = -k S \\qquad (k > 0)$$</p>\n<p>Differentiating $V = \\dfrac{4}{3}\\pi r^3$ with respect to $t$:</p>\n<p>$$4\\pi r^2\\frac{dr}{dt} = -k\\left(4\\pi r^2\\right) \\implies \\frac{dr}{dt} = -k$$</p>\n<p><strong>Ans. (a)</strong> ($\\dfrac{dr}{dt} = -k$)</p>"
+    },
+    {
+      "id": "q84",
+      "number": 84,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q26 · IIT-JEE 2005 [Subjective]",
+      "questionHtml": "<p><strong>[Subjective]</strong> If the length of tangent at any point on the curve $y = f(x)$ intercepted between the point and the $x$-axis is of length $1$, find the equation of the curve.</p>",
+      "options": [
+        "$x = \\pm\\left(\\sqrt{1 - y^2} - \\log_e\\left|\\dfrac{1 + \\sqrt{1 - y^2}}{y}\\right|\\right) + C$",
+        "$x = \\pm\\left(\\sqrt{1 - y^2} + \\log_e|y|\\right) + C$",
+        "$x^2 + y^2 = 1 + C$",
+        "$y = \\pm\\left(\\sqrt{1 - x^2} - \\log_e\\left|\\dfrac{1 + \\sqrt{1 - x^2}}{x}\\right|\\right) + C$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The tangent at $(x, y)$ intersects the $x$-axis at $T\\!\\left(x - \\dfrac{y}{y'},\\, 0\\right)$. The length of the intercepted tangent segment is</p>\n<p>$$\\sqrt{\\left(\\frac{y}{y'}\\right)^2 + y^2} = |y|\\sqrt{1 + \\left(\\frac{dx}{dy}\\right)^2} = 1$$</p>\n<p>Solving for $\\dfrac{dx}{dy}$ (for $0 < |y| \\le 1$):</p>\n<p>$$\\frac{dx}{dy} = \\pm\\frac{\\sqrt{1 - y^2}}{y}$$</p>\n<p>Substituting $y = \\sin\\theta$ ($dy = \\cos\\theta\\,d\\theta$) and integrating:</p>\n<p>$$x = \\pm\\int \\frac{\\cos^2\\theta}{\\sin\\theta}\\,d\\theta = \\pm\\int (\\csc\\theta - \\sin\\theta)\\,d\\theta = \\pm\\left(\\cos\\theta - \\log_e\\left|\\csc\\theta + \\cot\\theta\\right|\\right) + C$$</p>\n<p>Rewriting in terms of $y$ gives the tractrix family:</p>\n<p>$$x = \\pm\\left(\\sqrt{1 - y^2} - \\log_e\\left|\\frac{1 + \\sqrt{1 - y^2}}{y}\\right|\\right) + C$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q85",
+      "number": 85,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q27 · IIT-JEE 2003 [Subjective]",
+      "questionHtml": "<p><strong>[Subjective]</strong> A right circular cone with radius $R$ and height $H$ contains a liquid which evaporates at a rate proportional to its surface area in contact with air (proportionality constant $k > 0$). Find the time after which the cone is empty.</p>",
+      "options": [
+        "$\\dfrac{H}{k}$",
+        "$\\dfrac{H}{3k}$",
+        "$\\dfrac{R}{k}$",
+        "$\\dfrac{H^2}{k R}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>At any instant $t$, let the liquid height in the inverted cone be $h(t)$ and the liquid surface radius be $r(t)$. By similar triangles, $\\dfrac{r}{h} = \\dfrac{R}{H}$, so $r = \\dfrac{R}{H}h$.</p>\n<p>The volume of liquid is $V = \\dfrac{1}{3}\\pi r^2 h = \\dfrac{\\pi R^2}{3H^2}h^3$, and the exposed circular surface area in contact with air is $A = \\pi r^2 = \\dfrac{\\pi R^2}{H^2}h^2$.</p>\n<p>Since evaporation occurs at a rate proportional to $A$ with constant $k > 0$:</p>\n<p>$$\\frac{dV}{dt} = -k A \\implies \\frac{\\pi R^2}{H^2}h^2\\frac{dh}{dt} = -k\\left(\\frac{\\pi R^2}{H^2}h^2\\right)$$</p>\n<p>Cancelling $\\dfrac{\\pi R^2}{H^2}h^2$ (for $h > 0$):</p>\n<p>$$\\frac{dh}{dt} = -k$$</p>\n<p>Integrating from $h = H$ at $t = 0$ to $h = 0$ at $t = T$:</p>\n<p>$$\\int_{H}^{0} dh = -k\\int_{0}^{T} dt \\implies -H = -kT \\implies T = \\frac{H}{k}$$</p>\n<p><strong>Ans. (a)</strong> ($\\dfrac{H}{k}$)</p>"
+    },
+    {
+      "id": "q86",
+      "number": 86,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q28 · IIT-JEE 2001 [Subjective]",
+      "questionHtml": "<p><strong>[Subjective]</strong> A hemispherical tank of radius $2\\text{ m}$ is initially full of water and has an outlet of $12\\text{ cm}^2$ cross-sectional area at the bottom. The flow through the outlet follows $v(t) = 0.6\\sqrt{2gh(t)}$, where $v(t)$ is the outflow velocity and $h(t)$ is the height of water above the outlet at time $t$. Find the time it takes to empty the tank.</p>",
+      "options": [
+        "$\\dfrac{14\\pi \\times 10^4}{27\\sqrt{g}}\\text{ s}$",
+        "$\\dfrac{7\\pi \\times 10^4}{27\\sqrt{g}}\\text{ s}$",
+        "$\\dfrac{28\\pi \\times 10^4}{15\\sqrt{g}}\\text{ s}$",
+        "$\\dfrac{14\\pi \\times 10^3}{27\\sqrt{g}}\\text{ s}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let the radius of the hemispherical tank be $R = 2\\text{ m}$ and the outlet cross-sectional area be $a = 12\\text{ cm}^2 = 12 \\times 10^{-4}\\text{ m}^2$.</p>\n<p>When the water level is at height $h$ above the bottom outlet, the radius $r$ of the circular water surface satisfies $r^2 + (R - h)^2 = R^2$, giving</p>\n<p>$$r^2 = 2Rh - h^2 = 4h - h^2$$</p>\n<p>Relating the rate of volume decrease $-\\pi r^2 \\dfrac{dh}{dt}$ to the outflow rate $a\\,v(t) = 0.6\\,a\\sqrt{2gh}$:</p>\n<p>$$-\\pi\\left(4h - h^2\\right)\\frac{dh}{dt} = 0.6\\,a\\sqrt{2gh}$$</p>\n<p>Separating variables and integrating from $h = 2$ (full) to $h = 0$ (empty):</p>\n<p>$$T = \\frac{\\pi}{0.6\\,a\\sqrt{2g}}\\int_{0}^{2} \\left(4h^{1/2} - h^{3/2}\\right)dh = \\frac{\\pi}{0.6\\,a\\sqrt{2g}}\\left[\\frac{8}{3}h^{3/2} - \\frac{2}{5}h^{5/2}\\right]_{0}^{2}$$</p>\n<p>$$T = \\frac{\\pi}{0.6\\left(12 \\times 10^{-4}\\right)\\sqrt{2g}}\\cdot 2\\sqrt{2}\\left(\\frac{8}{3} - \\frac{4}{5}\\right) = \\frac{\\pi}{7.2 \\times 10^{-4}\\sqrt{g}}\\cdot\\frac{56}{15} = \\frac{14\\pi \\times 10^4}{27\\sqrt{g}}\\text{ s}$$</p>\n<p>With $g = 9.8\\text{ m/s}^2$, $T \\approx 5202\\text{ s} \\approx 1.445\\text{ hours}$.</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q87",
+      "number": 87,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q29 · IIT-JEE 2000 [Subjective Proof]",
+      "questionHtml": "<p><strong>[Subjective Proof]</strong> A country has a food deficit of $10\\%$. Its population grows continuously at a rate of $3\\%$ per year. Its annual food production every year is $4\\%$ more than that of the last year. Assuming that the average food requirement per person remains constant, prove that the country will become self-sufficient in food after $n$ years, where $n$ is the smallest integer greater than or equal to $\\dfrac{\\ln 10 - \\ln 9}{\\ln(1.04) - 0.03}$.</p>",
+      "options": [
+        "Proved via $0.9(1.04)^n \\ge e^{0.03n}$",
+        "Proved via $0.9(1.03)^n \\ge e^{0.04n}$",
+        "Proved via $1.1(1.04)^n \\ge e^{0.03n}$",
+        "Requires discrete population growth $(1.03)^n$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $P_0$ be the initial population at $t = 0$ and $c$ be the constant annual food requirement per person. Since population grows continuously at $3\\%$ per year:</p>\n<p>$$\\frac{dP}{dt} = 0.03\\,P \\implies P(t) = P_0 e^{0.03 t}$$</p>\n<p>Because the initial food deficit is $10\\%$, the initial annual food production is $F_0 = 0.9\\,c P_0$. Growing by $4\\%$ each year, the food production after $n$ years is:</p>\n<p>$$F_n = F_0 (1.04)^n = 0.9\\,c P_0 (1.04)^n$$</p>\n<p>The country becomes self-sufficient after $n$ years when $F_n \\ge c P(n)$:</p>\n<p>$$0.9\\,c P_0 (1.04)^n \\ge c P_0 e^{0.03 n} \\implies \\left(\\frac{1.04}{e^{0.03}}\\right)^n \\ge \\frac{10}{9}$$</p>\n<p>Taking natural logarithms of both sides (noting $\\ln(1.04) \\approx 0.0392 > 0.03$):</p>\n<p>$$n\\left(\\ln(1.04) - 0.03\\right) \\ge \\ln 10 - \\ln 9 \\implies n \\ge \\frac{\\ln 10 - \\ln 9}{\\ln(1.04) - 0.03}$$</p>\n<p>Hence $n$ is the smallest integer greater than or equal to $\\dfrac{\\ln 10 - \\ln 9}{\\ln(1.04) - 0.03}$.</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q88",
+      "number": 88,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q30 · IIT-JEE 1999 [Subjective]",
+      "questionHtml": "<p><strong>[Subjective]</strong> A curve passing through the point $(1, 1)$ has the property that the perpendicular distance of the origin from the normal at any point $P$ of the curve is equal to the distance of $P$ from the $x$-axis. Determine the equation of the curve.</p>",
+      "options": [
+        "$x^2 + y^2 - 2x = 0$ (and $x = 1$)",
+        "$x^2 + y^2 - 2y = 0$",
+        "$x^2 - y^2 = 0$",
+        "$y^2 = x$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The normal to the curve at $P(x, y)$ has equation $(X - x) + y'(Y - y) = 0$, or $X + y'Y - (x + yy') = 0$.</p>\n<p>Equating the perpendicular distance of the origin $(0, 0)$ from this normal to the distance $|y|$ of $P$ from the $x$-axis:</p>\n<p>$$\\frac{|x + yy'|}{\\sqrt{1 + (y')^2}} = |y|$$</p>\n<p>Squaring both sides and cancelling $y^2(y')^2$:</p>\n<p>$$x^2 + 2xyy' + y^2(y')^2 = y^2 + y^2(y')^2 \\implies 2xy\\frac{dy}{dx} - y^2 = -x^2$$</p>\n<p>Substitute $t = y^2$ (so $\\dfrac{dt}{dx} = 2y\\dfrac{dy}{dx}$) and divide by $x$:</p>\n<p>$$\\frac{dt}{dx} - \\frac{t}{x} = -x \\implies \\frac{d}{dx}\\left(\\frac{t}{x}\\right) = -1$$</p>\n<p>Integrating gives $\\dfrac{y^2}{x} = -x + C \\implies x^2 + y^2 = Cx$. Since the curve passes through $(1, 1)$, $C = 2$, yielding the circle:</p>\n<p>$$x^2 + y^2 - 2x = 0$$</p>\n<p>(Note: the vertical line $x = 1$ also trivially satisfies the geometric property, since its normal at $(1, y)$ is $Y = y$ at distance $|y|$ from the origin.)</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q89",
+      "number": 89,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q31 · IIT-JEE 1997 [Subjective]",
+      "questionHtml": "<p><strong>[Subjective]</strong> $A$ and $B$ are two separate reservoirs of water. Capacity of reservoir $A$ is double that of $B$. Both are filled completely, their inlets closed, and water is released simultaneously. The outflow rate from each is proportional to the water present. One hour after release, reservoir $A$ has $1\\frac{1}{2}$ times the water in $B$. After how many hours do both reservoirs have the same quantity of water?</p>",
+      "options": [
+        "$\\log_{4/3} 2\\text{ hours}$",
+        "$\\log_{3/2} 2\\text{ hours}$",
+        "$2\\text{ hours}$",
+        "$\\log_2(4/3)\\text{ hours}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $V_0$ be the capacity of reservoir $B$, so the capacity of reservoir $A$ is $2V_0$. Since the outflow rate from each reservoir is proportional to the quantity of water present:</p>\n<p>$$V_A(t) = 2V_0 e^{-k_1 t}, \\qquad V_B(t) = V_0 e^{-k_2 t}$$</p>\n<p>After $t = 1$ hour, $V_A(1) = \\dfrac{3}{2}V_B(1)$:</p>\n<p>$$2V_0 e^{-k_1} = \\frac{3}{2}V_0 e^{-k_2} \\implies e^{k_1 - k_2} = \\frac{4}{3}$$</p>\n<p>Let both reservoirs have the same quantity of water after $T$ hours, i.e. $V_A(T) = V_B(T)$:</p>\n<p>$$2V_0 e^{-k_1 T} = V_0 e^{-k_2 T} \\implies e^{(k_1 - k_2)T} = 2$$</p>\n<p>Substituting $e^{k_1 - k_2} = \\dfrac{4}{3}$:</p>\n<p>$$\\left(\\frac{4}{3}\\right)^T = 2 \\implies T = \\frac{\\ln 2}{\\ln(4/3)} = \\log_{4/3} 2\\text{ hours}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q90",
+      "number": 90,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q32 · IIT-JEE 1996 [Subjective]",
+      "questionHtml": "<p><strong>[Subjective]</strong> Determine the equation of the curve passing through the origin in the form $y = f(x)$, which satisfies the differential equation $\\dfrac{dy}{dx} = \\sin(10x + 6y)$.</p>",
+      "options": [
+        "$y = \\dfrac{1}{3}\\tan^{-1}\\!\\left(\\dfrac{5\\tan 4x}{4 - 3\\tan 4x}\\right) - \\dfrac{5x}{3}$",
+        "$y = \\dfrac{1}{6}\\tan^{-1}\\!\\left(\\dfrac{5\\tan 4x}{4 + 3\\tan 4x}\\right) - \\dfrac{5x}{3}$",
+        "$y = \\dfrac{1}{3}\\tan^{-1}(4\\tan 4x) - \\dfrac{5x}{3}$",
+        "$y = \\dfrac{1}{3}\\sin^{-1}(\\tan 4x) - \\dfrac{5x}{3}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Substitute $u = 10x + 6y$, so $\\dfrac{du}{dx} = 10 + 6\\dfrac{dy}{dx} = 10 + 6\\sin u$:</p>\n<p>$$\\frac{du}{10 + 6\\sin u} = dx$$</p>\n<p>Using the Weierstrass substitution $t = \\tan\\!\\left(\\dfrac{u}{2}\\right)$ ($\\sin u = \\dfrac{2t}{1 + t^2}$, $du = \\dfrac{2\\,dt}{1 + t^2}$):</p>\n<p>$$\\int \\frac{2\\,dt}{10(1 + t^2) + 12t} = \\int dx \\implies \\int \\frac{dt}{5t^2 + 6t + 5} = x + C$$</p>\n<p>Completing the square in the denominator:</p>\n<p>$$\\frac{1}{5}\\int \\frac{dt}{\\left(t + \\frac{3}{5}\\right)^2 + \\left(\\frac{4}{5}\\right)^2} = x + C \\implies \\frac{1}{4}\\tan^{-1}\\!\\left(\\frac{5t + 3}{4}\\right) = x + C$$</p>\n<p>Since the curve passes through $(0, 0)$ ($u = 0 \\implies t = 0$), we get $C = \\dfrac{1}{4}\\tan^{-1}\\!\\left(\\dfrac{3}{4}\\right)$. Thus:</p>\n<p>$$\\tan^{-1}\\!\\left(\\frac{5t + 3}{4}\\right) - \\tan^{-1}\\!\\left(\\frac{3}{4}\\right) = 4x$$</p>\n<p>Taking $\\tan$ of both sides and simplifying via $\\tan(A - B)$:</p>\n<p>$$\\frac{\\frac{5t + 3}{4} - \\frac{3}{4}}{1 + \\frac{3(5t + 3)}{16}} = \\tan 4x \\implies \\frac{20t}{25 + 15t} = \\tan 4x \\implies t = \\frac{5\\tan 4x}{4 - 3\\tan 4x}$$</p>\n<p>Substituting back $t = \\tan(5x + 3y)$ and solving for $y$:</p>\n<p>$$y = \\frac{1}{3}\\tan^{-1}\\!\\left(\\frac{5\\tan 4x}{4 - 3\\tan 4x}\\right) - \\frac{5x}{3}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q91",
+      "number": 91,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q33 · JEE Adv. 2023",
+      "questionHtml": "<p>Let $f : [1, \\infty) \\to \\mathbb{R}$ be a differentiable function such that $f(1) = \\dfrac{1}{3}$ and $3\\int_{1}^{x} f(t)\\,dt = x f(x) - \\dfrac{x^3}{3}$, $x \\in [1, \\infty)$. Let $e$ denote the base of the natural logarithm. Then the value of $f(e)$ is:</p>",
+      "options": [
+        "$\\dfrac{e^2 + 4}{3}$",
+        "$\\dfrac{\\log_e 4 + e}{3}$",
+        "$\\dfrac{4e^2}{3}$",
+        "$\\dfrac{e^2 - 4}{3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Differentiating $3\\int_{1}^{x} f(t)\\,dt = x f(x) - \\dfrac{x^3}{3}$ with respect to $x$:</p>\n<p>$$3f(x) = f(x) + x f'(x) - x^2 \\implies x f'(x) - 2f(x) = x^2$$</p>\n<p>Dividing by $x$ gives a linear differential equation:</p>\n<p>$$f'(x) - \\frac{2}{x}f(x) = x$$</p>\n<p>The integrating factor is $\\text{I.F.} = e^{-\\int \\frac{2}{x}\\,dx} = \\dfrac{1}{x^2}$. Multiplying through and integrating:</p>\n<p>$$\\frac{f(x)}{x^2} = \\int \\frac{1}{x}\\,dx = \\log_e x + C \\implies f(x) = x^2\\log_e x + C x^2$$</p>\n<p>Applying $f(1) = \\dfrac{1}{3}$ gives $C = \\dfrac{1}{3}$, so $f(x) = x^2\\left(\\log_e x + \\dfrac{1}{3}\\right)$. Evaluating at $x = e$:</p>\n<p>$$f(e) = e^2\\left(1 + \\frac{1}{3}\\right) = \\frac{4e^2}{3}$$</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q92",
+      "number": 92,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q34 · JEE Adv. 2022",
+      "questionHtml": "<p>For $x \\in \\mathbb{R}$, let $y(x)$ be the solution of the differential equation $\\dfrac{dy}{dx} + 12y = \\cos\\!\\left(\\dfrac{\\pi}{12}x\\right)$, $y(0) = 0$. Which of the following statements is true?</p>",
+      "options": [
+        "$y(x)$ is an increasing function",
+        "$y(x)$ is a decreasing function",
+        "There exists a real number $\\beta$ such that the line $y = \\beta$ intersects the curve $y = y(x)$ at infinitely many points",
+        "$y(x)$ is a periodic function"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The equation $\\dfrac{dy}{dx} + 12y = \\cos\\!\\left(\\dfrac{\\pi}{12}x\\right)$ is linear with $\\text{I.F.} = e^{12x}$. Multiplying through and integrating:</p>\n<p>$$y\\,e^{12x} = \\int e^{12x}\\cos\\!\\left(\\frac{\\pi}{12}x\\right)dx = \\frac{e^{12x}}{12^2 + \\left(\\frac{\\pi}{12}\\right)^2}\\left(12\\cos\\!\\left(\\frac{\\pi}{12}x\\right) + \\frac{\\pi}{12}\\sin\\!\\left(\\frac{\\pi}{12}x\\right)\\right) + C$$</p>\n<p>Let $K = 144 + \\dfrac{\\pi^2}{144}$. Applying $y(0) = 0$ gives $C = -\\dfrac{12}{K}$, so:</p>\n<p>$$y(x) = \\frac{1}{K}\\left(12\\cos\\!\\left(\\frac{\\pi}{12}x\\right) + \\frac{\\pi}{12}\\sin\\!\\left(\\frac{\\pi}{12}x\\right) - 12e^{-12x}\\right)$$</p>\n<p>Because of the decaying $e^{-12x}$ term, $y(x)$ is neither periodic nor monotonic (ruling out (a), (b), and (d)). However, as $x \\to +\\infty$, $e^{-12x} \\to 0$, so $y(x)$ oscillates infinitely many times between positive and negative values (e.g. $y(24n) > 0$ and $y(24n + 12) < 0$ for all integers $n \\ge 1$). Thus the line $y = 0$ (i.e. $\\beta = 0$) intersects the curve $y = y(x)$ at infinitely many points.</p>\n<p><strong>Ans. (c)</strong></p>"
+    },
+    {
+      "id": "q93",
+      "number": 93,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q35 · JEE Adv. 2014",
+      "questionHtml": "<p>The function $y = f(x)$ is the solution of the differential equation $\\dfrac{dy}{dx} + \\dfrac{xy}{x^2 - 1} = \\dfrac{x^4 + 2x}{\\sqrt{1 - x^2}}$ in $(-1, 1)$ satisfying $f(0) = 0$. Then $\\int_{-\\sqrt{3}/2}^{\\sqrt{3}/2} f(x)\\,dx$ is:</p>",
+      "options": [
+        "$\\dfrac{\\pi}{3} - \\dfrac{\\sqrt{3}}{2}$",
+        "$\\dfrac{\\pi}{3} - \\dfrac{\\sqrt{3}}{4}$",
+        "$\\dfrac{\\pi}{6} - \\dfrac{\\sqrt{3}}{4}$",
+        "$\\dfrac{\\pi}{6} - \\dfrac{\\sqrt{3}}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For $\\dfrac{dy}{dx} + \\dfrac{x}{x^2 - 1}y = \\dfrac{x^4 + 2x}{\\sqrt{1 - x^2}}$ on $(-1, 1)$, the integrating factor is</p>\n<p>$$\\text{I.F.} = \\exp\\!\\left(\\int \\frac{x}{x^2 - 1}\\,dx\\right) = \\exp\\!\\left(\\frac{1}{2}\\log_e(1 - x^2)\\right) = \\sqrt{1 - x^2}$$</p>\n<p>Multiplying through by $\\sqrt{1 - x^2}$ and integrating:</p>\n<p>$$y\\sqrt{1 - x^2} = \\int \\left(x^4 + 2x\\right)dx = \\frac{x^5}{5} + x^2 + C$$</p>\n<p>Applying $f(0) = 0$ gives $C = 0$, so:</p>\n<p>$$f(x) = \\frac{x^5}{5\\sqrt{1 - x^2}} + \\frac{x^2}{\\sqrt{1 - x^2}}$$</p>\n<p>Integrating over the symmetric interval $\\left[-\\dfrac{\\sqrt{3}}{2},\\, \\dfrac{\\sqrt{3}}{2}\\right]$, the first term is an odd function and integrates to $0$. For the even second term, set $x = \\sin\\theta$ ($\\theta \\in \\left[0, \\dfrac{\\pi}{3}\\right]$):</p>\n<p>$$\\int_{-\\sqrt{3}/2}^{\\sqrt{3}/2} f(x)\\,dx = 2\\int_{0}^{\\sqrt{3}/2} \\frac{x^2}{\\sqrt{1 - x^2}}\\,dx = 2\\int_{0}^{\\pi/3} \\sin^2\\theta\\,d\\theta = \\int_{0}^{\\pi/3} (1 - \\cos 2\\theta)\\,d\\theta$$</p>\n<p>$$= \\left[\\theta - \\frac{\\sin 2\\theta}{2}\\right]_{0}^{\\pi/3} = \\frac{\\pi}{3} - \\frac{\\sqrt{3}}{4}$$</p>\n<p><strong>Ans. (b)</strong></p>"
+    },
+    {
+      "id": "q94",
+      "number": 94,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q36 · IIT-JEE 2005",
+      "questionHtml": "<p>If $x\\,dy = y(dx + y\\,dy)$, $y(1) = 1$ and $y(x) > 0$, then $y(-3)$ is equal to:</p>",
+      "options": [
+        "$3$",
+        "$2$",
+        "$1$",
+        "$0$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Rearranging $x\\,dy = y(dx + y\\,dy)$ to isolate the exact differential $d\\!\\left(\\dfrac{x}{y}\\right)$:</p>\n<p>$$x\\,dy - y\\,dx = y^2\\,dy \\implies \\frac{x\\,dy - y\\,dx}{y^2} = dy \\implies -d\\!\\left(\\frac{x}{y}\\right) = dy$$</p>\n<p>Integrating both sides:</p>\n<p>$$-\\frac{x}{y} = y + C \\implies y^2 + Cy + x = 0$$</p>\n<p>Applying $y(1) = 1$ gives $1 + C + 1 = 0 \\implies C = -2$, so $y^2 - 2y + x = 0$.</p>\n<p>Evaluating at $x = -3$:</p>\n<p>$$y^2 - 2y - 3 = 0 \\implies (y - 3)(y + 1) = 0$$</p>\n<p>Since $y(x) > 0$, we obtain $y(-3) = 3$.</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q95",
+      "number": 95,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q37 · IIT-JEE 2003",
+      "questionHtml": "<p>If $y(t)$ is a solution of $(1 + t)\\dfrac{dy}{dt} - ty = 1$ and $y(0) = -1$, then $y(1)$ is equal to:</p>",
+      "options": [
+        "$-\\dfrac{1}{2}$",
+        "$e + \\dfrac{1}{2}$",
+        "$e - \\dfrac{1}{2}$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Dividing $(1 + t)\\dfrac{dy}{dt} - ty = 1$ by $(1 + t)$:</p>\n<p>$$\\frac{dy}{dt} - \\frac{t}{1 + t}\\,y = \\frac{1}{1 + t}$$</p>\n<p>Computing the integrating factor:</p>\n<p>$$\\int -\\frac{t}{1 + t}\\,dt = \\int \\left(-1 + \\frac{1}{1 + t}\\right)dt = -t + \\log_e(1 + t) \\implies \\text{I.F.} = (1 + t)e^{-t}$$</p>\n<p>Multiplying through by $\\text{I.F.}$ and integrating:</p>\n<p>$$y(1 + t)e^{-t} = \\int e^{-t}\\,dt = -e^{-t} + C \\implies y(1 + t) = -1 + C e^t$$</p>\n<p>Applying $y(0) = -1$ gives $-1 = -1 + C \\implies C = 0$. Therefore:</p>\n<p>$$y(t) = -\\frac{1}{1 + t} \\implies y(1) = -\\frac{1}{2}$$</p>\n<p><strong>Ans. (a)</strong></p>"
+    },
+    {
+      "id": "q96",
+      "number": 96,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q38 · IIT-JEE 2012 [Multiple Correct]",
+      "questionHtml": "<p><strong>[Multiple Correct]</strong> If $y(x)$ satisfies the differential equation $y' - y\\tan x = 2x\\sec x$ and $y(0) = 0$, then:</p>",
+      "options": [
+        "$y\\!\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{\\pi^2}{8\\sqrt{2}}$",
+        "$y'\\!\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{\\pi^2}{18}$",
+        "$y\\!\\left(\\dfrac{\\pi}{3}\\right) = \\dfrac{\\pi^2}{9}$",
+        "$y'\\!\\left(\\dfrac{\\pi}{3}\\right) = \\dfrac{4\\pi}{3} + \\dfrac{2\\pi^2}{3\\sqrt{3}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For $y' - (\\tan x)y = 2x\\sec x$, the integrating factor is $\\text{I.F.} = e^{-\\int \\tan x\\,dx} = \\cos x$.</p>\n<p>Multiplying through by $\\cos x$ and integrating:</p>\n<p>$$y\\cos x = \\int 2x\\,dx = x^2 + C$$</p>\n<p>Applying $y(0) = 0$ gives $C = 0$, so $y(x) = x^2\\sec x$. Differentiating gives:</p>\n<p>$$y'(x) = 2x\\sec x + x^2\\sec x\\tan x$$</p>\n<p>Checking each option:</p>\n<p>$$y\\!\\left(\\frac{\\pi}{4}\\right) = \\frac{\\pi^2}{16}\\cdot\\sqrt{2} = \\frac{\\pi^2}{8\\sqrt{2}} \\quad \\text{((a) TRUE)}$$</p>\n<p>$$y\\!\\left(\\frac{\\pi}{3}\\right) = \\frac{\\pi^2}{9}\\cdot 2 = \\frac{2\\pi^2}{9} \\neq \\frac{\\pi^2}{9} \\quad \\text{((c) FALSE)}$$</p>\n<p>$$y'\\!\\left(\\frac{\\pi}{3}\\right) = \\frac{2\\pi}{3}(2) + \\frac{\\pi^2}{9}(2)(\\sqrt{3}) = \\frac{4\\pi}{3} + \\frac{2\\pi^2}{3\\sqrt{3}} \\quad \\text{((d) TRUE)}$$</p>\n<p>Also $y'\\!\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{\\pi\\sqrt{2}}{2} + \\dfrac{\\pi^2\\sqrt{2}}{16} \\neq \\dfrac{\\pi^2}{18}$ ((b) FALSE).</p>\n<p><strong>Ans. (a, d)</strong></p>"
+    },
+    {
+      "id": "q97",
+      "number": 97,
+      "sectionId": "sec-adv",
+      "type": "numerical",
+      "pyqTag": "JA Q39 · IIT-JEE 2011",
+      "questionHtml": "<p>Let $y'(x) + y(x)g'(x) = g(x)g'(x)$, $y(0) = 0$, $x \\in \\mathbb{R}$, where $g(x)$ is a given non-constant differentiable function on $\\mathbb{R}$ with $g(0) = g(2) = 0$. Then the value of $y(2)$ is ______.</p>",
+      "correctAnswer": 0,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the linear differential equation $y'(x) + g'(x)y(x) = g(x)g'(x)$, the integrating factor is $\\text{I.F.} = e^{\\int g'(x)\\,dx} = e^{g(x)}$.</p>\n<p>Multiplying through by $e^{g(x)}$ and integrating (letting $u = g(x)$, $du = g'(x)\\,dx$):</p>\n<p>$$y(x)\\,e^{g(x)} = \\int u\\,e^u\\,du = (u - 1)e^u + C = (g(x) - 1)e^{g(x)} + C$$</p>\n<p>Applying $y(0) = 0$ and $g(0) = 0$:</p>\n<p>$$0 = (0 - 1)e^0 + C \\implies C = 1$$</p>\n<p>Hence $y(x) = g(x) - 1 + e^{-g(x)}$. Evaluating at $x = 2$ where $g(2) = 0$:</p>\n<p>$$y(2) = 0 - 1 + e^0 = 0$$</p>\n<p><strong>Ans. 0</strong></p>"
+    },
+    {
+      "id": "q98",
+      "number": 98,
+      "sectionId": "sec-adv",
+      "type": "numerical",
+      "pyqTag": "JA Q40 · JEE Adv. 2023",
+      "questionHtml": "<p>For $x \\in \\mathbb{R}$, let $y(x)$ be a solution of the differential equation $(x^2 - 5)\\dfrac{dy}{dx} - 2xy = -2x(x^2 - 5)^2$ such that $y(2) = 7$. Then the maximum value of the function $y(x)$ is ______.</p>",
+      "correctAnswer": 16,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Dividing $(x^2 - 5)\\dfrac{dy}{dx} - 2xy = -2x(x^2 - 5)^2$ by $(x^2 - 5)^2$:</p>\n<p>$$\\frac{(x^2 - 5)\\dfrac{dy}{dx} - 2xy}{(x^2 - 5)^2} = -2x \\implies \\frac{d}{dx}\\left(\\frac{y}{x^2 - 5}\\right) = -2x$$</p>\n<p>Integrating both sides:</p>\n<p>$$\\frac{y}{x^2 - 5} = -x^2 + C$$</p>\n<p>Applying $y(2) = 7$:</p>\n<p>$$\\frac{7}{4 - 5} = -4 + C \\implies -7 = -4 + C \\implies C = -3$$</p>\n<p>Solving for $y(x)$ and completing the square in $x^2$:</p>\n<p>$$y(x) = -(x^2 + 3)(x^2 - 5) = -x^4 + 2x^2 + 15 = 16 - (x^2 - 1)^2$$</p>\n<p>Since $(x^2 - 1)^2 \\ge 0$, the maximum value of $y(x)$ is $16$ (attained at $x = \\pm 1$).</p>\n<p><strong>Ans. 16</strong></p>"
+    },
+    {
+      "id": "q99",
+      "number": 99,
+      "sectionId": "sec-adv",
+      "type": "mcq",
+      "pyqTag": "JA Q41 · IIT-JEE 1997 [Subjective Proof]",
+      "questionHtml": "<p><strong>[Subjective Proof]</strong> Let $u(x)$ and $v(x)$ satisfy $\\dfrac{du}{dx} + p(x)u = f(x)$ and $\\dfrac{dv}{dx} + p(x)v = g(x)$, where $p(x), f(x), g(x)$ are continuous. If $u(x_1) > v(x_1)$ for some $x_1$ and $f(x) > g(x)$ for all $x > x_1$, prove that no point $(x, y)$ with $x > x_1$ satisfies both $y = u(x)$ and $y = v(x)$.</p>",
+      "options": [
+        "Proved via strictly increasing $I(x)(u(x) - v(x)) > 0$ for all $x > x_1$",
+        "Proved only when $p(x) > 0$ for all $x > x_1$",
+        "Curves intersect exactly once for $x > x_1$",
+        "Proved via $u'(x) > v'(x)$ for all $x > x_1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $w(x) = u(x) - v(x)$ and $h(x) = f(x) - g(x)$. Subtracting the two differential equations gives:</p>\n<p>$$\\frac{dw}{dx} + p(x)w(x) = h(x)$$</p>\n<p>where $w(x_1) = u(x_1) - v(x_1) > 0$ and $h(x) = f(x) - g(x) > 0$ for all $x > x_1$.</p>\n<p>Define the strictly positive integrating factor $I(x) = \\exp\\!\\left(\\int_{x_1}^{x} p(t)\\,dt\\right) > 0$ (with $I(x_1) = 1$). Multiplying through by $I(x)$:</p>\n<p>$$\\frac{d}{dx}\\left(I(x)w(x)\\right) = I(x)h(x) > 0 \\quad \\forall\\, x > x_1$$</p>\n<p>Hence $I(x)w(x)$ is strictly increasing on $[x_1, \\infty)$. For every $x > x_1$:</p>\n<p>$$I(x)w(x) > I(x_1)w(x_1) = u(x_1) - v(x_1) > 0$$</p>\n<p>Since $I(x) > 0$, it follows that $w(x) > 0$, i.e., $u(x) > v(x)$ for all $x > x_1$. Therefore no point $(x, y)$ with $x > x_1$ can simultaneously satisfy $y = u(x)$ and $y = v(x)$.</p>\n<p><strong>Ans. (a)</strong></p>"
+    }
+  ]
+}
