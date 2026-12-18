@@ -1,0 +1,261 @@
+import React, { useEffect, useMemo, useRef } from 'react';
+import { Star } from 'lucide-react';
+import {
+  formatClock,
+  renderKaTeXInElement,
+  sanitizeHtmlFragment,
+  stripRedundantOptionPrefix,
+} from '../lib/render-utils';
+
+export interface SolutionQuestionData {
+  id: string;
+  num: number;
+  section?: string;
+  type?: string;
+  pyqTag?: string;
+  status: 'correct' | 'wrong' | 'unattempted' | 'unverified' | string;
+  userAnswer?: string;
+  correctAnswer?: string;
+  marks: number;
+  timeSpentSec: number;
+  overtime?: boolean;
+  questionHtml?: string;
+  solutionHtml?: string;
+  options?: Array<{ id: string; label?: string; html: string }>;
+  _sourceTestTitle?: string;
+  _sourceTestId?: string;
+  _sourceTestFilename?: string;
+  _sourceSubject?: string;
+  _sourceQId?: string;
+}
+
+export interface SolutionCardProps {
+  question: SolutionQuestionData;
+  isStarred: boolean;
+  onToggleStar: (question: SolutionQuestionData) => void;
+  onDiagramClick?: (target: HTMLElement) => void;
+}
+
+const SolutionCardInner: React.FC<SolutionCardProps> = ({
+  question,
+  isStarred,
+  onToggleStar,
+  onDiagramClick,
+}) => {
+  const cardRef = useRef<HTMLElement | null>(null);
+  const renderedForIdRef = useRef<string | null>(null);
+
+  const sanitizedQuestionHtml = useMemo(
+    () => sanitizeHtmlFragment(question.questionHtml),
+    [question.id, question.questionHtml],
+  );
+
+  const sanitizedSolutionHtml = useMemo(
+    () => sanitizeHtmlFragment(question.solutionHtml),
+    [question.id, question.solutionHtml],
+  );
+
+  const sanitizedOptions = useMemo(() => {
+    if (question.type !== 'mcq' || !Array.isArray(question.options)) return [];
+    return question.options.map((opt, idx) => ({
+      id: opt.id,
+      label: opt.label || String.fromCharCode(65 + idx),
+      html: sanitizeHtmlFragment(stripRedundantOptionPrefix(opt.html)),
+    }));
+  }, [question.id, question.type, question.options]);
+
+  // Run KaTeX strictly once per question.id (never on star toggles, hover, or scroll)
+  useEffect(() => {
+    if (!cardRef.current) return;
+    if (renderedForIdRef.current === question.id) return;
+
+    const tryRender = () => {
+      if (!cardRef.current) return false;
+      const ok = renderKaTeXInElement(cardRef.current);
+      if (ok) {
+        renderedForIdRef.current = question.id;
+      }
+      return ok;
+    };
+
+    if (!tryRender()) {
+      const onLoad = () => {
+        tryRender();
+      };
+      window.addEventListener('load', onLoad, { once: true });
+      const fallbackTimer = window.setInterval(() => {
+        if (tryRender()) {
+          window.clearInterval(fallbackTimer);
+        }
+      }, 150);
+      return () => {
+        window.removeEventListener('load', onLoad);
+        window.clearInterval(fallbackTimer);
+      };
+    }
+  }, [question.id]);
+
+  const handleBodyClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!onDiagramClick) return;
+    const rawTarget = e.target as HTMLElement | null;
+    const media = rawTarget && rawTarget.closest ? (rawTarget.closest('img, svg') as HTMLElement | null) : null;
+    if (!media) return;
+    if (media.closest('.katex')) return;
+    if (!media.closest('.question-body, .solution-body')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    onDiagramClick(media);
+  };
+
+  const statusClass =
+    question.status === 'correct'
+      ? 'is-correct'
+      : question.status === 'wrong'
+        ? 'is-wrong'
+        : question.status === 'unverified'
+          ? 'is-unverified'
+          : 'is-unattempted';
+
+  const statusLabel =
+    question.status === 'correct'
+      ? 'Correct'
+      : question.status === 'wrong'
+        ? 'Wrong'
+        : question.status === 'unverified'
+          ? 'Unverified Key'
+          : 'Unattempted';
+
+  const userAnsNorm = String(question.userAnswer || '').trim().toLowerCase();
+  const corrAnsNorm =
+    question.status === 'unverified'
+      ? ''
+      : String(question.correctAnswer || '').trim().toLowerCase();
+
+  const marksText = `${question.marks > 0 ? '+' + question.marks : question.marks} marks · ${formatClock(question.timeSpentSec)}`;
+
+  return (
+    <article
+      ref={cardRef}
+      className={`cbt-review-card solution-card ${statusClass}`}
+      data-question-id={question.id}
+    >
+      <div className="cbt-review-card-head">
+        <div className="cbt-review-q-meta">
+          <strong>Q{question.num}</strong>
+          <span>
+            {question._sourceTestTitle
+              ? `· ${question._sourceTestTitle} · ${question.section || ''}`
+              : `· ${question.section || ''}`}
+          </span>
+          <span className={`cbt-rev-status ${statusClass}`}>{statusLabel}</span>
+          {question.pyqTag ? <span className="cbt-q-pyq">{question.pyqTag}</span> : null}
+          {question.overtime ? <span className="cbt-q-overtime-flag">OVERTIME</span> : null}
+        </div>
+        <div className="cbt-review-q-meta">
+          <span className="cbt-review-score-meta">{marksText}</span>
+          <button
+            type="button"
+            className={`star-btn${isStarred ? ' is-starred' : ''}`}
+            aria-pressed={isStarred}
+            aria-label={isStarred ? `Unstar Q${question.num}` : `Star Q${question.num}`}
+            onClick={() => onToggleStar(question)}
+          >
+            <Star size={14} aria-hidden="true" />
+            <span>{isStarred ? 'Starred' : 'Star'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="cbt-review-card-body" onClick={handleBodyClick}>
+        <div
+          className="cbt-q-html question-body"
+          style={{ fontSize: '0.95rem' }}
+          dangerouslySetInnerHTML={{ __html: sanitizedQuestionHtml }}
+        />
+
+        {sanitizedOptions.length > 0 && (
+          <div className="cbt-review-opts">
+            {sanitizedOptions.map((opt) => {
+              const optIdNorm = String(opt.id || '').trim().toLowerCase();
+              const optLblNorm = String(opt.label || '').trim().toLowerCase();
+              const isCorrectOpt = Boolean(
+                corrAnsNorm && (corrAnsNorm === optIdNorm || corrAnsNorm === optLblNorm),
+              );
+              const isUserOpt = Boolean(
+                userAnsNorm && (userAnsNorm === optIdNorm || userAnsNorm === optLblNorm),
+              );
+              const optCls =
+                'cbt-review-opt option-card' +
+                (isCorrectOpt ? ' is-correct-ans' : '') +
+                (!isCorrectOpt && question.status !== 'unverified' && isUserOpt ? ' is-wrong-ans' : '');
+
+              return (
+                <div key={opt.id || opt.label} className={optCls}>
+                  <span className="cbt-opt-key">{opt.label}</span>
+                  <div
+                    className="cbt-opt-body option-content"
+                    dangerouslySetInnerHTML={{ __html: opt.html }}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="cbt-review-ans-row">
+          <span>
+            Your Answer:{' '}
+            <strong
+              style={{
+                color:
+                  question.status === 'correct'
+                    ? 'var(--success)'
+                    : question.status === 'wrong'
+                      ? 'var(--danger)'
+                      : question.status === 'unverified'
+                        ? 'var(--warning)'
+                        : 'var(--ink-muted)',
+              }}
+            >
+              {question.userAnswer || '—'}
+            </strong>
+          </span>
+          <span>
+            Correct Answer:{' '}
+            <strong
+              style={{
+                color: question.status === 'unverified' ? 'var(--warning)' : 'var(--success)',
+              }}
+            >
+              {question.status === 'unverified'
+                ? 'Missing Key (0 marks)'
+                : question.correctAnswer || '—'}
+            </strong>
+          </span>
+        </div>
+
+        {sanitizedSolutionHtml ? (
+          <div className="cbt-solution-box">
+            <span className="cbt-solution-title">Official Solution</span>
+            <div
+              className="solution-body"
+              dangerouslySetInnerHTML={{ __html: sanitizedSolutionHtml }}
+            />
+          </div>
+        ) : null}
+      </div>
+    </article>
+  );
+};
+
+export const SolutionCard = React.memo(SolutionCardInner, (prev, next) => {
+  return (
+    prev.question.id === next.question.id &&
+    prev.isStarred === next.isStarred &&
+    prev.question.status === next.question.status &&
+    prev.question.userAnswer === next.question.userAnswer &&
+    prev.question.timeSpentSec === next.question.timeSpentSec &&
+    prev.question.marks === next.question.marks &&
+    prev.question.overtime === next.question.overtime
+  );
+});

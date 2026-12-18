@@ -1,0 +1,99 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { SolutionCard, SolutionQuestionData } from './SolutionCard';
+
+const INITIAL_CARDS = 8;
+const LOAD_BATCH_SIZE = 10;
+
+export interface ReportSolutionsListProps {
+  questions: SolutionQuestionData[];
+  filterKey: string;
+  starredIds: string[];
+  scrollRoot: HTMLElement | null;
+  onToggleStar: (question: SolutionQuestionData) => void;
+  onDiagramClick?: (target: HTMLElement) => void;
+}
+
+export const ReportSolutionsList: React.FC<ReportSolutionsListProps> = ({
+  questions,
+  filterKey,
+  starredIds,
+  scrollRoot,
+  onToggleStar,
+  onDiagramClick,
+}) => {
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_CARDS);
+  const footerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setVisibleCount(INITIAL_CARDS);
+  }, [filterKey]);
+
+  const starredSet = React.useMemo(() => new Set(starredIds), [starredIds]);
+
+  const total = questions.length;
+  const clampedCount = Math.min(total, visibleCount);
+  const visibleItems = questions.slice(0, clampedCount);
+  const remaining = Math.max(0, total - clampedCount);
+  const hasMore = remaining > 0;
+
+  useEffect(() => {
+    if (!hasMore || !footerRef.current || typeof IntersectionObserver !== 'function') {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisibleCount((prev) => Math.min(total, prev + LOAD_BATCH_SIZE));
+            break;
+          }
+        }
+      },
+      { root: scrollRoot, rootMargin: '220px' },
+    );
+    observer.observe(footerRef.current);
+    return () => observer.disconnect();
+  }, [hasMore, total, scrollRoot]);
+
+  if (total === 0) {
+    return (
+      <p className="field-hint" style={{ padding: '12px 0', margin: 0 }}>
+        No questions match this filter.
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <div className="cbt-review-list">
+        {visibleItems.map((q) => {
+          const compositeId = `${q._sourceTestId || ''}__${q._sourceQId || q.id}`;
+          const isStarred = starredSet.has(compositeId) || starredSet.has(String(q.id));
+          return (
+            <SolutionCard
+              key={`${filterKey}::${q.id}`}
+              question={q}
+              isStarred={isStarred}
+              onToggleStar={onToggleStar}
+              onDiagramClick={onDiagramClick}
+            />
+          );
+        })}
+      </div>
+      {hasMore ? (
+        <div ref={footerRef} className="cbt-review-footer">
+          <span className="cbt-review-count-hint">
+            Showing {clampedCount} of {total} questions
+          </span>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={() => setVisibleCount((prev) => Math.min(total, prev + LOAD_BATCH_SIZE))}
+          >
+            Load {Math.min(LOAD_BATCH_SIZE, remaining)} More ({remaining} remaining)
+          </button>
+        </div>
+      ) : null}
+    </>
+  );
+};

@@ -20,6 +20,17 @@ import {
   mergeFullBackupPayload,
   sanitizeAttemptForStorage,
 } from '../src/lib/db';
+import { LruCache } from '../src/lib/lru-cache';
+import {
+  filterQuestionsForPdfExport,
+  getPdfExportCounts,
+} from '../src/lib/pdf-export';
+import {
+  computeSilentLockState,
+  resolveSolutionMethods,
+  shouldShowMethodSwitcher,
+  computePackProgressSummary,
+} from '../src/lib/reader-helpers';
 
 function loadStudyHubCore() {
   const htmlPath = path.resolve(process.cwd(), 'index.html');
@@ -978,7 +989,7 @@ test('IndexedDB backup payload and mergeFullBackupPayload merge attempts, newest
     ],
   );
 
-  assert.equal(incomingPayload.version, 2);
+  assert.equal(incomingPayload.version, 3);
   assert.equal(JSON.stringify(incomingPayload).includes('data:image/'), false);
 
   const merged = mergeFullBackupPayload(
@@ -1006,6 +1017,228 @@ test('IndexedDB backup payload and mergeFullBackupPayload merge attempts, newest
   assert.equal(v1Merged.addedAttempts, 1);
   assert.equal(v1Merged.bookmarks.length, 1);
 });
+
+test('LruCache enforces bounded maxSize and refreshes recency on get()', () => {
+  const cache = new LruCache<string, { title: string }>(3);
+  cache.set('t1', { title: 'Test 1' });
+  cache.set('t2', { title: 'Test 2' });
+  cache.set('t3', { title: 'Test 3' });
+  assert.equal(cache.size, 3);
+
+  // Touch t1 so t2 becomes least-recently-used
+  assert.deepEqual(cache.get('t1'), { title: 'Test 1' });
+
+  // Inserting t4 evicts t2, keeps t1, t3, t4
+  cache.set('t4', { title: 'Test 4' });
+  assert.equal(cache.size, 3);
+  assert.equal(cache.has('t2'), false);
+  assert.equal(cache.has('t1'), true);
+  assert.equal(cache.has('t3'), true);
+  assert.equal(cache.has('t4'), true);
+  assert.deepEqual(cache.keys(), ['t3', 't1', 't4']);
+});
+
+test('filterQuestionsForPdfExport and getPdfExportCounts filter wrong/skipped, overtime/wrong, and all accurately', () => {
+  const questions = [
+    { id: 'q1', num: 1, status: 'correct', overtime: false },
+    { id: 'q2', num: 2, status: 'correct', overtime: true },
+    { id: 'q3', num: 3, status: 'wrong', overtime: false },
+    { id: 'q4', num: 4, status: 'wrong', overtime: true },
+    { id: 'q5', num: 5, status: 'unattempted', overtime: false },
+    { id: 'q6', num: 6, status: 'unverified', overtime: false },
+  ];
+
+  const counts = getPdfExportCounts(questions);
+  assert.deepEqual(counts, {
+    wrongAndSkipped: 3,
+    overtimeAndWrong: 3,
+    all: 6,
+  });
+
+  assert.deepEqual(
+    filterQuestionsForPdfExport(questions, 'wrong_and_skipped').map((q) => q.id),
+    ['q3', 'q4', 'q5'],
+  );
+  assert.deepEqual(
+    filterQuestionsForPdfExport(questions, 'overtime_and_wrong').map((q) => q.id),
+    ['q2', 'q3', 'q4'],
+  );
+  assert.deepEqual(
+    filterQuestionsForPdfExport(questions, 'all').map((q) => q.id),
+    ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'],
+  );
+});
+
+test('Study Reader silent lock transitions cleanly at 30s, 60s, and already-unlocked states', () => {
+  assert.equal(computeSilentLockState({ elapsedMs: 0, isUnlocked: false }), 'hidden');
+  assert.equal(computeSilentLockState({ elapsedMs: 29_999, isUnlocked: false }), 'hidden');
+  assert.equal(computeSilentLockState({ elapsedMs: 30_000, isUnlocked: false }), 'unlock-early');
+  assert.equal(computeSilentLockState({ elapsedMs: 59_999, isUnlocked: false }), 'unlock-early');
+  assert.equal(computeSilentLockState({ elapsedMs: 60_000, isUnlocked: false }), 'view-solution');
+  assert.equal(computeSilentLockState({ elapsedMs: 180_000, isUnlocked: false }), 'view-solution');
+
+  // Revisiting an already-unlocked question bypasses wait immediately regardless of elapsedMs
+  assert.equal(computeSilentLockState({ elapsedMs: 0, isUnlocked: true }), 'unlocked');
+  assert.equal(computeSilentLockState({ elapsedMs: 15_000, isUnlocked: true }), 'unlocked');
+
+  const summaryNew = computePackProgressSummary(160, null);
+  assert.equal(summaryNew.readCount, 0);
+  assert.equal(summaryNew.isStarted, false);
+  assert.equal(summaryNew.resumeNumber, 1);
+
+  const summaryResume = computePackProgressSummary(160, { lastQuestionIndex: 41, unlockedIds: ['q1', 'q2', 'q1'] });
+  assert.equal(summaryResume.readCount, 2);
+  assert.equal(summaryResume.isStarted, true);
+  assert.equal(summaryResume.resumeNumber, 42);
+});
+
+test('solutionMethods resolves multi-method tabs, falls back to solutionHtml, and validates/heals LaTeX control chars', () => {
+  // Fallback when solutionMethods is absent or empty
+  const fallbackMethods = resolveSolutionMethods({
+    solutionHtml: '<p>Step-by-step Gauss Law</p>',
+  });
+  assert.equal(fallbackMethods.length, 1);
+  assert.equal(fallbackMethods[0].label, 'Solution');
+  assert.equal(shouldShowMethodSwitcher(fallbackMethods), false);
+
+  // Single solutionMethods entry -> no method switcher tabs
+  const singleMethod = resolveSolutionMethods({
+    solutionMethods: [{ label: 'Textbook', html: '<p>Standard method</p>' }],
+    solutionHtml: '<p>Fallback</p>',
+  });
+  assert.equal(singleMethod.length, 1);
+  assert.equal(singleMethod[0].label, 'Textbook');
+  assert.equal(shouldShowMethodSwitcher(singleMethod), false);
+
+  // Multiple solutionMethods -> show inline pill switcher
+  const multiMethods = resolveSolutionMethods({
+    solutionMethods: [
+      { label: 'Textbook', html: '<p>Full derivation</p>' },
+      { label: 'Shortcut', html: '<p>Dimensional check</p>' },
+      { label: 'Option Trick', html: '   ' }, // empty html ignored
+    ],
+  });
+  assert.equal(multiMethods.length, 2);
+  assert.equal(shouldShowMethodSwitcher(multiMethods), true);
+
+  // Validation rejects corrupted LaTeX control chars inside solutionMethods[].html & sanitizer heals them
+  const corruptedPack = {
+    schemaVersion: 'studyhub-cbt-v1',
+    mode: 'study-reader',
+    title: 'Electrostatics Master Pack',
+    sections: [{ id: 'phy', name: 'Physics' }],
+    questions: [
+      {
+        id: 'q1',
+        num: 1,
+        sectionId: 'phy',
+        type: 'mcq',
+        questionHtml: '<p>Find potential $V$.</p>',
+        options: [
+          { id: 'A', html: '$1$' },
+          { id: 'B', html: '$2$' },
+          { id: 'C', html: '$3$' },
+          { id: 'D', html: '$4$' },
+        ],
+        correctOptionIndex: 0,
+        solutionMethods: [
+          { label: 'Textbook', html: '<p>$V = \u000crac{kQ}{r}$</p>' },
+          { label: 'Shortcut', html: '<p>Check $\u0009imes 2$ and $\u0008eta$ and $\u000dho$</p>' },
+        ],
+      },
+    ],
+  };
+
+  const vBefore = core.validateStudyHubTest(corruptedPack);
+  assert.equal(vBefore.valid, false);
+  assert.equal(vBefore.checks.controlChars, false);
+  assert.ok(vBefore.controlCharHits.some((m: string) => m.includes('solutionMethods[0].html')));
+  assert.ok(vBefore.controlCharHits.some((m: string) => m.includes('solutionMethods[1].html')));
+
+  const healed = core.sanitizeStudyHubTest(corruptedPack, { stripPrefixes: true });
+  const vAfter = core.validateStudyHubTest(healed);
+  assert.equal(vAfter.valid, true);
+  assert.equal(vAfter.checks.controlChars, true);
+
+  const parsed = core.parseCbtTestJson(healed);
+  assert.equal(parsed.mode, 'study-reader');
+  assert.equal(parsed.questions[0].solutionMethods.length, 2);
+  assert.equal(parsed.questions[0].solutionMethods[0].label, 'Textbook');
+  assert.ok(parsed.questions[0].solutionMethods[0].html.includes('\\frac{kQ}{r}'));
+});
+
+test('readerProgress serializes in backups, merges across devices, and keeps Study Packs isolated from Tests dashboard', () => {
+  const existingReaderProgress = {
+    'pack-1': {
+      packId: 'pack-1',
+      lastQuestionIndex: 13,
+      unlockedIds: ['q1', 'q2'],
+      updatedAt: '2026-12-16T10:00:00.000Z',
+    },
+  };
+
+  const backupPayload = buildFullBackupPayload(
+    {},
+    {},
+    [],
+    {
+      'pack-1': {
+        packId: 'pack-1',
+        lastQuestionIndex: 41,
+        unlockedIds: ['q2', 'q3'],
+        updatedAt: '2026-12-17T12:00:00.000Z',
+      },
+      'pack-2': {
+        packId: 'pack-2',
+        lastQuestionIndex: 5,
+        unlockedIds: ['q10'],
+        updatedAt: '2026-12-17T08:00:00.000Z',
+      },
+    },
+  );
+
+  assert.equal(backupPayload.version, 3);
+  assert.equal(Object.keys(backupPayload.readerProgress).length, 2);
+
+  const merged = mergeFullBackupPayload(
+    {},
+    {},
+    [],
+    JSON.stringify(backupPayload),
+    existingReaderProgress,
+  );
+
+  assert.equal(merged.addedReaderProgress, 2);
+  assert.equal(merged.readerProgress['pack-1'].lastQuestionIndex, 41);
+  assert.deepEqual(merged.readerProgress['pack-1'].unlockedIds, ['q1', 'q2', 'q3']);
+  assert.equal(merged.readerProgress['pack-2'].lastQuestionIndex, 5);
+
+  // Study Packs (kind === 'study-pack') must stay 100% excluded from Tests dashboard helpers
+  const mixedCatalog = [
+    { id: 'test-1', title: 'Mock Test 1', subject: 'Physics', kind: 'mock-test', createdAt: '2026-12-17T00:00:00.000Z', tags: [] },
+    { id: 'pack-1', title: '160 PYQ Reader Pack', subject: 'Physics', kind: 'study-pack', type: 'Study Pack', createdAt: '2026-12-17T01:00:00.000Z', tags: [] },
+  ];
+
+  const stats = core.computeDashboardStats(mixedCatalog, {
+    'test-1': [{ accuracy: 80 }],
+    'pack-1': [{ accuracy: 10 }],
+  });
+  assert.equal(stats.totalTests, 1);
+  assert.equal(stats.completedAttempts, 1);
+  assert.equal(stats.avgAccuracy, 80);
+
+  const filteredTests = core.filterAndSortTests(mixedCatalog, { subject: 'All', status: 'All' }, {}, {});
+  assert.deepEqual(filteredTests.map((t: { id: string }) => t.id), ['test-1']);
+
+  const filteredPacks = core.filterAndSortStudyPacks(mixedCatalog, { subject: 'All' });
+  assert.deepEqual(filteredPacks.map((p: { id: string }) => p.id), ['pack-1']);
+
+  const subjectCounts = core.computeSubjectCounts(mixedCatalog);
+  assert.equal(subjectCounts.All, 1);
+  assert.equal(subjectCounts.Physics, 1);
+});
+
+
 
 
 

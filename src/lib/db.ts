@@ -64,29 +64,40 @@ export interface BookmarkRecord {
   createdAt: string;
 }
 
+export interface ReaderProgressRecord {
+  packId: string;
+  lastQuestionIndex: number;
+  unlockedIds: string[];
+  updatedAt: string;
+}
+
 export interface StudyHubBackupPayload {
   version: number;
   exportedAt: string;
   attempts: Record<string, AttemptRecord[]>;
   sessions: Record<string, SessionRecord>;
   bookmarks: BookmarkRecord[];
+  readerProgress: Record<string, ReaderProgressRecord>;
 }
 
 export interface MergeBackupResult {
   attempts: Record<string, AttemptRecord[]>;
   sessions: Record<string, SessionRecord>;
   bookmarks: BookmarkRecord[];
+  readerProgress: Record<string, ReaderProgressRecord>;
   addedAttempts: number;
   addedSessions: number;
   addedBookmarks: number;
+  addedReaderProgress: number;
 }
 
 export const DB_NAME = 'studyhub_db';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 export const STORES = {
   ATTEMPTS: 'attempts',
   SESSIONS: 'sessions',
   BOOKMARKS: 'bookmarks',
+  READER_PROGRESS: 'readerProgress',
 } as const;
 
 const MIGRATION_FLAG_KEY = 'studyhub_idb_migrated_v1';
@@ -177,17 +188,55 @@ export function normalizeBookmarkRecord(raw: unknown): BookmarkRecord | null {
   };
 }
 
+export function normalizeReaderProgressRecord(raw: unknown): ReaderProgressRecord | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const packId = String(r.packId || '').trim();
+  if (!packId) return null;
+
+  const rawIdx = Number(r.lastQuestionIndex);
+  const lastQuestionIndex = Number.isFinite(rawIdx) ? Math.max(0, Math.floor(rawIdx)) : 0;
+
+  const seen = new Set<string>();
+  const unlockedIds: string[] = [];
+  if (Array.isArray(r.unlockedIds)) {
+    for (const id of r.unlockedIds) {
+      const clean = String(id ?? '').trim();
+      if (clean && !seen.has(clean)) {
+        seen.add(clean);
+        unlockedIds.push(clean);
+      }
+    }
+  }
+
+  return {
+    packId,
+    lastQuestionIndex,
+    unlockedIds,
+    updatedAt: typeof r.updatedAt === 'string' && r.updatedAt ? r.updatedAt : new Date().toISOString(),
+  };
+}
+
 export function buildFullBackupPayload(
   attemptsMap: Record<string, AttemptRecord[]>,
   sessionsMap: Record<string, SessionRecord>,
   bookmarksList: BookmarkRecord[] = [],
+  readerProgressMap: Record<string, ReaderProgressRecord> = {},
 ): StudyHubBackupPayload {
+  const cleanReaderProgress: Record<string, ReaderProgressRecord> = {};
+  if (readerProgressMap && typeof readerProgressMap === 'object') {
+    for (const [pid, raw] of Object.entries(readerProgressMap)) {
+      const norm = normalizeReaderProgressRecord({ ...(raw || {}), packId: (raw && raw.packId) || pid });
+      if (norm) cleanReaderProgress[norm.packId] = norm;
+    }
+  }
   return {
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     attempts: attemptsMap || {},
     sessions: sessionsMap || {},
     bookmarks: Array.isArray(bookmarksList) ? bookmarksList : [],
+    readerProgress: cleanReaderProgress,
   };
 }
 
@@ -196,6 +245,7 @@ export function mergeFullBackupPayload(
   existingSessions: Record<string, SessionRecord>,
   existingBookmarks: BookmarkRecord[],
   incomingRaw: string | Record<string, unknown>,
+  existingReaderProgress: Record<string, ReaderProgressRecord> = {},
 ): MergeBackupResult {
   const incoming =
     typeof incomingRaw === 'string' ? (JSON.parse(incomingRaw) as Record<string, unknown>) : incomingRaw;
@@ -206,9 +256,10 @@ export function mergeFullBackupPayload(
   const hasAttempts = incoming.attempts !== undefined;
   const hasSessions = incoming.sessions !== undefined;
   const hasBookmarks = incoming.bookmarks !== undefined;
+  const hasReaderProgress = incoming.readerProgress !== undefined;
 
-  if (!hasAttempts && !hasSessions && !hasBookmarks) {
-    throw new Error('Backup JSON must contain "attempts", "sessions", or "bookmarks".');
+  if (!hasAttempts && !hasSessions && !hasBookmarks && !hasReaderProgress) {
+    throw new Error('Backup JSON must contain "attempts", "sessions", "bookmarks", or "readerProgress".');
   }
 
   // Normalize incoming attempts (supports both map { [testId]: Attempt[] } and flat Attempt[])
@@ -305,13 +356,64 @@ export function mergeFullBackupPayload(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
   );
 
+  const mergedReaderProgress: Record<string, ReaderProgressRecord> = {};
+  if (existingReaderProgress && typeof existingReaderProgress === 'object') {
+    for (const [pid, raw] of Object.entries(existingReaderProgress)) {
+      const norm = normalizeReaderProgressRecord({ ...(raw || {}), packId: (raw && raw.packId) || pid });
+      if (norm) mergedReaderProgress[norm.packId] = norm;
+    }
+  }
+
+  let addedReaderProgress = 0;
+  const incomingReaderEntries: Array<[string, unknown]> = Array.isArray(incoming.readerProgress)
+    ? incoming.readerProgress.map((item) => [
+        item && typeof item === 'object' ? String((item as Record<string, unknown>).packId || '') : '',
+        item,
+      ])
+    : incoming.readerProgress && typeof incoming.readerProgress === 'object'
+      ? Object.entries(incoming.readerProgress as Record<string, unknown>)
+      : [];
+
+  for (const [pid, rawRec] of incomingReaderEntries) {
+    const incomingNorm = normalizeReaderProgressRecord(
+      rawRec && typeof rawRec === 'object'
+        ? { ...(rawRec as Record<string, unknown>), packId: (rawRec as Record<string, unknown>).packId || pid }
+        : null,
+    );
+    if (!incomingNorm) continue;
+
+    const prev = mergedReaderProgress[incomingNorm.packId];
+    if (!prev) {
+      mergedReaderProgress[incomingNorm.packId] = incomingNorm;
+      addedReaderProgress++;
+      continue;
+    }
+
+    const combinedIds = Array.from(new Set([...prev.unlockedIds, ...incomingNorm.unlockedIds]));
+    const newUnlockAdded = combinedIds.length > prev.unlockedIds.length;
+    const incomingIsNewer =
+      new Date(incomingNorm.updatedAt).getTime() > new Date(prev.updatedAt).getTime();
+
+    if (newUnlockAdded || incomingIsNewer) {
+      mergedReaderProgress[incomingNorm.packId] = {
+        packId: incomingNorm.packId,
+        lastQuestionIndex: incomingIsNewer ? incomingNorm.lastQuestionIndex : prev.lastQuestionIndex,
+        unlockedIds: combinedIds,
+        updatedAt: incomingIsNewer ? incomingNorm.updatedAt : prev.updatedAt,
+      };
+      addedReaderProgress++;
+    }
+  }
+
   return {
     attempts: mergedAttempts,
     sessions: mergedSessions,
     bookmarks: mergedBookmarks,
+    readerProgress: mergedReaderProgress,
     addedAttempts,
     addedSessions,
     addedBookmarks,
+    addedReaderProgress,
   };
 }
 
@@ -358,6 +460,10 @@ export function openStudyHubDb(): Promise<IDBDatabase> {
         const bookmarkStore = db.createObjectStore(STORES.BOOKMARKS, { keyPath: 'id' });
         bookmarkStore.createIndex('testId', 'testId', { unique: false });
         bookmarkStore.createIndex('createdAt', 'createdAt', { unique: false });
+      }
+
+      if (!db.objectStoreNames.contains(STORES.READER_PROGRESS)) {
+        db.createObjectStore(STORES.READER_PROGRESS, { keyPath: 'packId' });
       }
     };
 
@@ -503,12 +609,59 @@ export async function removeBookmark(id: string): Promise<void> {
   await txToPromise(tx);
 }
 
+export async function getAllReaderProgressMap(): Promise<Record<string, ReaderProgressRecord>> {
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.READER_PROGRESS, 'readonly');
+  const rows = (await requestToPromise(tx.objectStore(STORES.READER_PROGRESS).getAll())) as ReaderProgressRecord[];
+  await txToPromise(tx);
+
+  const map: Record<string, ReaderProgressRecord> = {};
+  for (const row of rows || []) {
+    const norm = normalizeReaderProgressRecord(row);
+    if (norm) map[norm.packId] = norm;
+  }
+  return map;
+}
+
+export async function getReaderProgress(packId: string): Promise<ReaderProgressRecord | null> {
+  if (!packId) return null;
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.READER_PROGRESS, 'readonly');
+  const row = (await requestToPromise(tx.objectStore(STORES.READER_PROGRESS).get(String(packId)))) as
+    | ReaderProgressRecord
+    | undefined;
+  await txToPromise(tx);
+  return normalizeReaderProgressRecord(row);
+}
+
+export async function saveReaderProgress(progress: ReaderProgressRecord): Promise<ReaderProgressRecord> {
+  const norm = normalizeReaderProgressRecord(progress);
+  if (!norm) throw new Error('Invalid reader progress record.');
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.READER_PROGRESS, 'readwrite');
+  tx.objectStore(STORES.READER_PROGRESS).put(norm);
+  await txToPromise(tx);
+  return norm;
+}
+
+export async function clearReaderProgress(packId: string): Promise<void> {
+  if (!packId) return;
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.READER_PROGRESS, 'readwrite');
+  tx.objectStore(STORES.READER_PROGRESS).delete(String(packId));
+  await txToPromise(tx);
+}
+
 export async function clearAllStores(): Promise<void> {
   const db = await openStudyHubDb();
-  const tx = db.transaction([STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS], 'readwrite');
+  const tx = db.transaction(
+    [STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS, STORES.READER_PROGRESS],
+    'readwrite',
+  );
   tx.objectStore(STORES.ATTEMPTS).clear();
   tx.objectStore(STORES.SESSIONS).clear();
   tx.objectStore(STORES.BOOKMARKS).clear();
+  tx.objectStore(STORES.READER_PROGRESS).clear();
   await txToPromise(tx);
 
   try {
@@ -649,25 +802,31 @@ export async function initStudyHubDB(): Promise<{
   attempts: Record<string, AttemptRecord[]>;
   sessions: Record<string, SessionRecord>;
   bookmarks: BookmarkRecord[];
+  readerProgress: Record<string, ReaderProgressRecord>;
   migration: { migratedAttempts: number; migratedSessions: number };
 }> {
   await openStudyHubDb();
   requestPersistentStorage();
   const migration = await migrateLegacyLocalStorage();
-  const [attempts, sessions, bookmarks] = await Promise.all([
+  const [attempts, sessions, bookmarks, readerProgress] = await Promise.all([
     getAllAttemptsMap(),
     getAllSessionsMap(),
     getAllBookmarks(),
+    getAllReaderProgressMap(),
   ]);
-  return { attempts, sessions, bookmarks, migration };
+  return { attempts, sessions, bookmarks, readerProgress, migration };
 }
 
 export async function replaceMergedBackupInDb(merged: MergeBackupResult): Promise<void> {
   const db = await openStudyHubDb();
-  const tx = db.transaction([STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS], 'readwrite');
+  const tx = db.transaction(
+    [STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS, STORES.READER_PROGRESS],
+    'readwrite',
+  );
   const aStore = tx.objectStore(STORES.ATTEMPTS);
   const sStore = tx.objectStore(STORES.SESSIONS);
   const bStore = tx.objectStore(STORES.BOOKMARKS);
+  const rStore = tx.objectStore(STORES.READER_PROGRESS);
 
   for (const [tid, list] of Object.entries(merged.attempts)) {
     for (const att of list) {
@@ -680,6 +839,10 @@ export async function replaceMergedBackupInDb(merged: MergeBackupResult): Promis
   for (const bm of merged.bookmarks) {
     const norm = normalizeBookmarkRecord(bm);
     if (norm) bStore.put(norm);
+  }
+  for (const rp of Object.values(merged.readerProgress || {})) {
+    const norm = normalizeReaderProgressRecord(rp);
+    if (norm) rStore.put(norm);
   }
   await txToPromise(tx);
 }
@@ -702,10 +865,15 @@ export const StudyHubDB = {
   getAllBookmarks,
   putBookmark,
   removeBookmark,
+  getAllReaderProgressMap,
+  getReaderProgress,
+  saveReaderProgress,
+  clearReaderProgress,
   clearAllStores,
   buildFullBackupPayload,
   mergeFullBackupPayload,
   replaceMergedBackupInDb,
   sanitizeAttemptForStorage,
   normalizeBookmarkRecord,
+  normalizeReaderProgressRecord,
 };
