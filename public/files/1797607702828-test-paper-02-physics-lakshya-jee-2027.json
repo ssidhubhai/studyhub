@@ -1,0 +1,478 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "test-paper-02-physics-lakshya-jee-2027",
+  "title": "JEE Main — Physics Test Paper-02 (Lakshya JEE 2027)",
+  "subtitle": "NTA CBT Exam Mode | 30 Questions (25 MCQ + 5 Numerical) | Max Marks: 120 | 60 Min | No Per-Question Timer",
+  "subject": "Physics",
+  "tags": [
+    "Lakshya JEE 2027",
+    "Test Paper-02",
+    "Physics",
+    "NTA CBT",
+    "Saleem Sir"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 0,
+    "examMode": true,
+    "lockConfig": true,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "instructions": [
+    "NATIONAL TESTING AGENCY (NTA) — JEE MAIN CBT PATTERN | PHYSICS TEST PAPER-02 (LAKSHYA JEE 2027)",
+    "Total Duration: 60 Minutes (Single overall exam countdown; per-question timer is disabled).",
+    "Paper Structure: 30 compulsory questions totaling 120 Marks — Section A: 25 Single-Choice MCQs (Q1–Q25, 100 Marks) and Section B: 5 Numerical Value Questions (Q26–Q30, 20 Marks).",
+    "Marking Scheme: +4 marks for each correct answer, -1 mark for each incorrect answer, and 0 marks for unattempted questions across both sections.",
+    "Real-Exam Mode: No practice hints or mid-test solution reveals. Detailed solutions unlock only after final submission.",
+    "Question Palette Legend: Not Visited | Not Answered | Answered | Marked for Review | Answered & Marked for Review (considered for evaluation).",
+    "Numerical Value Entry: Enter the exact integer value using the on-screen keypad (tolerance: 0.01)."
+  ],
+  "sections": [
+    {
+      "id": "sec-a",
+      "name": "Section A — Single-Choice MCQ (Q1–Q25)"
+    },
+    {
+      "id": "sec-b",
+      "name": "Section B — Numerical Value (Q26–Q30)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "In the given figure, a body of mass $M$ is held between two massless springs, on a smooth inclined plane. The free ends of the springs are attached to firm supports. If each spring has spring constant $k$, the frequency of oscillation of given body is:<div style='margin:12px 0;text-align:center;'><svg viewBox='0 0 320 150' style='max-width:300px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='40' y1='130' x2='290' y2='130' stroke='#0f172a' stroke-width='2'/><line x1='40' y1='130' x2='275' y2='45' stroke='#0f172a' stroke-width='2'/><path d='M 85 130 A 45 45 0 0 0 82 115' fill='none' stroke='#0f172a' stroke-width='1.5'/><text x='92' y='124' font-size='14' font-style='italic' fill='#0f172a'>&#945;</text><g transform='translate(40,130) rotate(-19.9)'><line x1='15' y1='0' x2='15' y2='-34' stroke='#0f172a' stroke-width='2.5'/><line x1='8' y1='-28' x2='15' y2='-22' stroke='#475569' stroke-width='1.2'/><line x1='8' y1='-18' x2='15' y2='-12' stroke='#475569' stroke-width='1.2'/><line x1='8' y1='-8' x2='15' y2='-2' stroke='#475569' stroke-width='1.2'/><path d='M 15 -16 L 26 -16 L 31 -23 L 39 -9 L 47 -23 L 55 -9 L 63 -23 L 71 -9 L 76 -16 L 88 -16' fill='none' stroke='#1d4ed8' stroke-width='2'/><text x='48' y='-28' font-size='13' font-style='italic' fill='#0f172a'>k</text><rect x='88' y='-30' width='40' height='28' fill='#e2e8f0' stroke='#0f172a' stroke-width='2' rx='2'/><text x='101' y='-11' font-size='14' font-style='italic' font-weight='bold' fill='#0f172a'>M</text><path d='M 128 -16 L 140 -16 L 145 -23 L 153 -9 L 161 -23 L 169 -9 L 177 -23 L 185 -9 L 190 -16 L 202 -16' fill='none' stroke='#1d4ed8' stroke-width='2'/><text x='161' y='-28' font-size='13' font-style='italic' fill='#0f172a'>k</text><line x1='202' y1='0' x2='202' y2='-34' stroke='#0f172a' stroke-width='2.5'/><line x1='202' y1='-28' x2='209' y2='-22' stroke='#475569' stroke-width='1.2'/><line x1='202' y1='-18' x2='209' y2='-12' stroke='#475569' stroke-width='1.2'/><line x1='202' y1='-8' x2='209' y2='-2' stroke='#475569' stroke-width='1.2'/></g></svg></div>",
+      "options": [
+        "$\\frac{1}{2\\pi}\\sqrt{\\frac{k}{2M}}$",
+        "$\\frac{1}{2\\pi}\\sqrt{\\frac{2k}{Mg\\sin\\alpha}}$",
+        "$\\frac{1}{2\\pi}\\sqrt{\\frac{2k}{M}}$",
+        "$\\frac{1}{2\\pi}\\sqrt{\\frac{k}{Mg\\sin\\alpha}}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>When the block of mass $M$ is displaced slightly by $x$ along the incline, one spring is compressed by $x$ and the other is stretched by $x$. Both restoring forces act in the same direction, so the two springs are in parallel:</p>$$k_{\\text{eq}} = k_1 + k_2 = k + k = 2k$$<p>The component of gravity $Mg\\sin\\alpha$ is constant and only shifts the equilibrium position without changing the time period:</p>$$T = 2\\pi\\sqrt{\\frac{M}{k_{\\text{eq}}}} = 2\\pi\\sqrt{\\frac{M}{2k}}$$<p>Therefore, the frequency of oscillation is:</p>$$f = \\frac{1}{T} = \\frac{1}{2\\pi}\\sqrt{\\frac{2k}{M}}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "Figure shows a circuit that contains four identical resistors with resistance $R = 2.0\\,\\Omega$, two identical inductors with inductance $L = 2.0\\text{ mH}$ and an ideal battery with emf $E = 9\\text{ V}$. The current '$i$' just after the switch '$S$' is closed will be:<div style='margin:12px 0;text-align:center;'><svg viewBox='0 0 360 220' style='max-width:340px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='70' y1='35' x2='105' y2='35' stroke='#0f172a' stroke-width='2'/><circle cx='107' cy='35' r='3' fill='#0f172a'/><line x1='107' y1='35' x2='132' y2='22' stroke='#0f172a' stroke-width='2'/><circle cx='135' cy='35' r='3' fill='#0f172a'/><text x='115' y='52' font-size='13' font-style='italic' fill='#0f172a'>S</text><line x1='135' y1='35' x2='315' y2='35' stroke='#0f172a' stroke-width='2'/><line x1='70' y1='35' x2='70' y2='70' stroke='#0f172a' stroke-width='2'/><circle cx='70' cy='82' r='12' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='65' y='87' font-size='13' font-weight='bold' fill='#0f172a'>A</text><line x1='70' y1='94' x2='70' y2='116' stroke='#0f172a' stroke-width='2'/><line x1='54' y1='116' x2='86' y2='116' stroke='#0f172a' stroke-width='2.2'/><line x1='62' y1='126' x2='78' y2='126' stroke='#0f172a' stroke-width='3'/><text x='88' y='114' font-size='13' fill='#0f172a'>+</text><text x='88' y='133' font-size='14' fill='#0f172a'>&#8722;</text><text x='10' y='125' font-size='12' font-style='italic' fill='#0f172a'>E = 9V</text><line x1='96' y1='134' x2='96' y2='104' stroke='#dc2626' stroke-width='1.6'/><polygon points='96,100 92,108 100,108' fill='#dc2626'/><text x='101' y='124' font-size='13' font-style='italic' fill='#dc2626'>i</text><line x1='70' y1='126' x2='70' y2='185' stroke='#0f172a' stroke-width='2'/><line x1='70' y1='185' x2='105' y2='185' stroke='#0f172a' stroke-width='2'/><path d='M 105 185 L 110 177 L 118 193 L 126 177 L 134 193 L 142 177 L 147 185' fill='none' stroke='#0f172a' stroke-width='2'/><text x='120' y='208' font-size='13' font-style='italic' fill='#0f172a'>R</text><line x1='147' y1='185' x2='315' y2='185' stroke='#0f172a' stroke-width='2'/><line x1='180' y1='35' x2='180' y2='75' stroke='#0f172a' stroke-width='2'/><path d='M 180 75 L 172 80 L 188 88 L 172 96 L 188 104 L 172 112 L 180 117' fill='none' stroke='#0f172a' stroke-width='2'/><text x='158' y='101' font-size='13' font-style='italic' fill='#0f172a'>R</text><line x1='180' y1='117' x2='180' y2='185' stroke='#0f172a' stroke-width='2'/><line x1='245' y1='35' x2='245' y2='58' stroke='#0f172a' stroke-width='2'/><path d='M 245 58 C 256 58 256 68 245 68 C 256 68 256 78 245 78 C 256 78 256 88 245 88 C 256 88 256 98 245 98' fill='none' stroke='#1d4ed8' stroke-width='2'/><text x='260' y='83' font-size='13' font-style='italic' fill='#1d4ed8'>L</text><line x1='245' y1='98' x2='245' y2='118' stroke='#0f172a' stroke-width='2'/><path d='M 245 118 L 237 123 L 253 131 L 237 139 L 253 147 L 237 155 L 245 160' fill='none' stroke='#0f172a' stroke-width='2'/><text x='258' y='144' font-size='13' font-style='italic' fill='#0f172a'>R</text><line x1='245' y1='160' x2='245' y2='185' stroke='#0f172a' stroke-width='2'/><line x1='315' y1='35' x2='315' y2='58' stroke='#0f172a' stroke-width='2'/><path d='M 315 58 L 307 63 L 323 71 L 307 79 L 323 87 L 307 95 L 315 100' fill='none' stroke='#0f172a' stroke-width='2'/><text x='328' y='84' font-size='13' font-style='italic' fill='#0f172a'>R</text><line x1='315' y1='100' x2='315' y2='120' stroke='#0f172a' stroke-width='2'/><path d='M 315 120 C 326 120 326 130 315 130 C 326 130 326 140 315 140 C 326 140 326 150 315 150 C 326 150 326 160 315 160' fill='none' stroke='#1d4ed8' stroke-width='2'/><text x='330' y='145' font-size='13' font-style='italic' fill='#1d4ed8'>L</text><line x1='315' y1='160' x2='315' y2='185' stroke='#0f172a' stroke-width='2'/></svg></div>",
+      "options": [
+        "$2.25\\text{ A}$",
+        "$30\\text{ A}$",
+        "$3.37\\text{ A}$",
+        "$9\\text{ A}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Just after the switch $S$ is closed ($t = 0^+$), every inductor opposes the sudden change in current and behaves as an open circuit (infinite resistance). Thus, no current flows through the two rightmost branches containing $L$.</p><div style='margin:10px 0;text-align:center;'><svg viewBox='0 0 240 155' style='max-width:230px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='55' y1='25' x2='185' y2='25' stroke='#0f172a' stroke-width='2'/><line x1='55' y1='25' x2='55' y2='70' stroke='#0f172a' stroke-width='2'/><line x1='40' y1='70' x2='70' y2='70' stroke='#0f172a' stroke-width='2.2'/><line x1='48' y1='80' x2='62' y2='80' stroke='#0f172a' stroke-width='3'/><text x='15' y='80' font-size='12' font-weight='bold' fill='#0f172a'>9 V</text><line x1='55' y1='80' x2='55' y2='125' stroke='#0f172a' stroke-width='2'/><line x1='55' y1='125' x2='95' y2='125' stroke='#0f172a' stroke-width='2'/><path d='M 95 125 L 100 118 L 108 132 L 116 118 L 124 132 L 132 118 L 137 125' fill='none' stroke='#0f172a' stroke-width='2'/><text x='110' y='146' font-size='12' font-style='italic' fill='#0f172a'>R</text><line x1='137' y1='125' x2='185' y2='125' stroke='#0f172a' stroke-width='2'/><line x1='185' y1='25' x2='185' y2='55' stroke='#0f172a' stroke-width='2'/><path d='M 185 55 L 178 60 L 192 68 L 178 76 L 192 84 L 178 92 L 185 97' fill='none' stroke='#0f172a' stroke-width='2'/><text x='198' y='80' font-size='12' font-style='italic' fill='#0f172a'>R</text><line x1='185' y1='97' x2='185' y2='125' stroke='#0f172a' stroke-width='2'/><line x1='45' y1='52' x2='45' y2='34' stroke='#dc2626' stroke-width='1.6'/><polygon points='45,30 41,37 49,37' fill='#dc2626'/><text x='32' y='45' font-size='12' font-style='italic' fill='#dc2626'>i</text></svg></div><p>The remaining active circuit consists of the $9\\text{ V}$ battery in series with two resistors of resistance $R$ each:</p>$$R_{\\text{eq}} = R + R = 2.0 + 2.0 = 4.0\\,\\Omega$$<p>Hence, the current drawn from the battery at $t = 0^+$ is:</p>$$i = \\frac{E}{R_{\\text{eq}}} = \\frac{9}{4} = 2.25\\text{ A}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The de Broglie wavelength of a proton and $\\alpha$-particle are equal. The ratio of their velocities is:",
+      "options": [
+        "$4 : 3$",
+        "$4 : 1$",
+        "$4 : 2$",
+        "$1 : 4$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The de Broglie wavelength is $\\lambda = \\frac{h}{mv}$. Equating the wavelengths of the proton and the $\\alpha$-particle ($\\lambda_p = \\lambda_\\alpha$):</p>$$\\frac{h}{m_p v_p} = \\frac{h}{m_\\alpha v_\\alpha} \\implies m_p v_p = m_\\alpha v_\\alpha$$<p>Since the mass of an $\\alpha$-particle is four times that of a proton ($m_\\alpha = 4m_p$):</p>$$m_p v_p = 4m_p v_\\alpha$$$$\\frac{v_p}{v_\\alpha} = \\frac{4}{1} = 4 : 1$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "If one mole of an ideal gas at $(P_1, V_1)$ is allowed to expand reversibly and isothermally ($A$ to $B$) its pressure is reduced to one-half of the original pressure (see figure). This is followed by a constant volume cooling till its pressure is reduced to one-fourth of the initial value ($B \\to C$). Then it is restored to its initial state by a reversible adiabatic compression ($C$ to $A$). The net work done by the gas is equal to:<div style='margin:12px 0;text-align:center;'><svg viewBox='0 0 280 200' style='max-width:270px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='55' y1='165' x2='255' y2='165' stroke='#0f172a' stroke-width='2'/><polygon points='260,165 251,161 251,169' fill='#0f172a'/><text x='262' y='170' font-size='13' font-style='italic' fill='#0f172a'>V</text><line x1='55' y1='165' x2='55' y2='22' stroke='#0f172a' stroke-width='2'/><polygon points='55,16 51,25 59,25' fill='#0f172a'/><text x='50' y='14' font-size='13' font-style='italic' fill='#0f172a'>P</text><line x1='55' y1='45' x2='135' y2='45' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='55' y1='85' x2='210' y2='85' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='55' y1='125' x2='210' y2='125' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='135' y1='45' x2='135' y2='165' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='210' y1='125' x2='210' y2='165' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><text x='32' y='49' font-size='12' font-style='italic' fill='#0f172a'>P&#8321;</text><text x='24' y='89' font-size='11' font-style='italic' fill='#0f172a'>P&#8321;/2</text><text x='24' y='129' font-size='11' font-style='italic' fill='#0f172a'>P&#8321;/4</text><text x='128' y='182' font-size='12' font-style='italic' fill='#0f172a'>V&#8321;</text><text x='199' y='182' font-size='12' font-style='italic' fill='#0f172a'>2V&#8321;</text><path d='M 135 45 Q 165 72 210 85' fill='none' stroke='#1d4ed8' stroke-width='2.2'/><polygon points='175,71 167,65 170,75' fill='#1d4ed8'/><line x1='210' y1='85' x2='210' y2='125' stroke='#1d4ed8' stroke-width='2.2'/><polygon points='210,110 206,102 214,102' fill='#1d4ed8'/><path d='M 210 125 Q 158 100 135 45' fill='none' stroke='#dc2626' stroke-width='2.2'/><polygon points='166,91 174,95 168,85' fill='#dc2626'/><circle cx='135' cy='45' r='3' fill='#0f172a'/><text x='139' y='40' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>A</text><circle cx='210' cy='85' r='3' fill='#0f172a'/><text x='216' y='88' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>B</text><circle cx='210' cy='125' r='3' fill='#0f172a'/><text x='216' y='130' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>C</text></svg></div>",
+      "options": [
+        "$\\frac{4}{3}RT\\left(\\ln 2 - \\frac{1}{2(\\gamma - 1)}\\right)$",
+        "$-\\frac{RT}{2(\\gamma - 1)}$",
+        "$0$",
+        "$RT\\ln 2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Evaluate the work done along each leg of the cycle for $n = 1$ mole ($P_1 V_1 = RT$):</p><p>For the isothermal expansion $A \\to B$ from $V_1$ to $2V_1$:</p>$$W_{AB} = P_1 V_1 \\ln\\!\\left(\\frac{2V_1}{V_1}\\right) = P_1 V_1 \\ln 2 = RT\\ln 2$$<p>For the isochoric cooling $B \\to C$ ($\\Delta V = 0$):</p>$$W_{BC} = 0$$<p>For the adiabatic compression $C \\to A$ from $\\left(\\frac{P_1}{4}, 2V_1\\right)$ to $(P_1, V_1)$:</p>$$W_{CA} = \\frac{P_C V_C - P_A V_A}{\\gamma - 1} = \\frac{\\left(\\frac{P_1}{4}\\right)(2V_1) - P_1 V_1}{\\gamma - 1} = \\frac{-\\frac{1}{2}P_1 V_1}{\\gamma - 1} = -\\frac{RT}{2(\\gamma - 1)}$$<p>Summing the three contributions gives the net work done:</p>$$W_{\\text{net}} = W_{AB} + W_{BC} + W_{CA} = RT\\left(\\ln 2 - \\frac{1}{2(\\gamma - 1)}\\right)$$<p><em>Note:</em> Option A in the paper carries an extra $\\frac{4}{3}$ printing factor, and is the official keyed answer.</p>"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "An X-ray tube is operated at $1.24\\text{ million volt}$. The shortest wavelength of the produced photon will be:",
+      "options": [
+        "$10^{-3}\\text{ nm}$",
+        "$10^{-1}\\text{ nm}$",
+        "$10^{-2}\\text{ nm}$",
+        "$10^{-4}\\text{ nm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The cut-off (shortest) wavelength of X-rays accelerated through a potential difference $\\Delta V$ is:</p>$$\\lambda_{\\min} = \\frac{hc}{e\\Delta V} \\approx \\frac{1240}{\\Delta V}\\text{ nm}$$<p>Substituting $\\Delta V = 1.24 \\times 10^6\\text{ V}$:</p>$$\\lambda_{\\min} = \\frac{1240}{1.24 \\times 10^6}\\text{ nm} = 10^{-3}\\text{ nm}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "Which of the following equations represents a travelling wave?",
+      "options": [
+        "$y = A\\sin(15x - 2t)$",
+        "$y = Ae^{-x^2}(vt + \\theta)$",
+        "$y = Ae^x\\cos(\\omega t - \\theta)$",
+        "$y = A\\sin x\\cos\\omega t$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>A progressive (travelling) wave must be a bounded, finite function of the combined linear argument $(kx \\pm \\omega t)$, i.e., $y = f(x \\pm vt)$.</p>$$y = A\\sin(15x - 2t)$$<p>Here $15x - 2t$ is linear in $x$ and $t$ and the sine function remains finite everywhere, representing a wave travelling along the $+x$ direction. In contrast, $A\\sin x\\cos\\omega t$ is a standing wave, and the other two expressions do not depend on a combined $(x \\pm vt)$ argument.</p>"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "According to Bohr atom model, in which of the following transitions will the frequency be maximum?",
+      "options": [
+        "$n = 4\\text{ to }n = 3$",
+        "$n = 2\\text{ to }n = 1$",
+        "$n = 5\\text{ to }n = 4$",
+        "$n = 3\\text{ to }n = 2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The emitted photon frequency is proportional to the energy gap between levels:</p>$$h\\nu = \\Delta E = 13.6\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)\\text{ eV}$$<p>Comparing adjacent transitions ($\\Delta n = 1$), the energy spacing decreases rapidly as $n$ increases:</p>$$\\Delta E_{2\\to 1} = 13.6\\left(1 - \\frac{1}{4}\\right) = 10.2\\text{ eV}$$$$\\Delta E_{3\\to 2} = 1.89\\text{ eV},\\quad \\Delta E_{4\\to 3} = 0.66\\text{ eV},\\quad \\Delta E_{5\\to 4} = 0.31\\text{ eV}$$<p>Hence, the transition from $n = 2$ to $n = 1$ yields the maximum frequency.</p>"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "If the source of light used in a Young's double slit experiment is changed from red to violet:",
+      "options": [
+        "consecutive fringe lines will come closer.",
+        "the central bright fringe will become a dark fringe.",
+        "the fringes will become brighter.",
+        "the intensity of minima will increase."
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The fringe width in Young's double slit experiment is directly proportional to the wavelength $\\lambda$:</p>$$\\beta = \\frac{\\lambda D}{d}$$<p>Since red light has a larger wavelength than violet light ($\\lambda_R > \\lambda_V$):</p>$$\\beta_V < \\beta_R$$<p>Thus, the fringe pattern shrinks and consecutive fringe lines come closer together.</p>"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A circular hole of radius $\\left(\\frac{a}{2}\\right)$ is cut out of a circular disc of radius '$a$' as shown in figure. The centroid of the remaining circular portion with respect to point '$O$' will be:<div style='margin:12px 0;text-align:center;'><svg viewBox='0 0 260 190' style='max-width:250px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='55' y1='175' x2='55' y2='18' stroke='#0f172a' stroke-width='1.8'/><polygon points='55,12 51,21 59,21' fill='#0f172a'/><text x='62' y='22' font-size='12' font-style='italic' fill='#0f172a'>Y-axis</text><line x1='35' y1='95' x2='235' y2='95' stroke='#0f172a' stroke-width='1.8'/><polygon points='241,95 232,91 232,99' fill='#0f172a'/><text x='212' y='112' font-size='12' font-style='italic' fill='#0f172a'>X-axis</text><circle cx='120' cy='95' r='65' fill='#e2e8f0' stroke='#0f172a' stroke-width='2'/><circle cx='152.5' cy='95' r='32.5' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><text x='41' y='109' font-size='13' font-style='italic' fill='#0f172a'>O</text><circle cx='120' cy='95' r='2.5' fill='#0f172a'/><circle cx='152.5' cy='95' r='2.5' fill='#0f172a'/><line x1='57' y1='110' x2='118' y2='110' stroke='#1d4ed8' stroke-width='1.4'/><text x='83' y='124' font-size='12' font-style='italic' fill='#1d4ed8'>a</text><line x1='152.5' y1='95' x2='175' y2='72' stroke='#dc2626' stroke-width='1.4' stroke-dasharray='3,2'/><text x='158' y='92' font-size='11' font-style='italic' fill='#dc2626'>a/2</text></svg></div>",
+      "options": [
+        "$\\frac{1}{6}a$",
+        "$\\frac{10}{11}a$",
+        "$\\frac{5}{6}a$",
+        "$\\frac{2}{3}a$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let $\\sigma$ be the uniform areal mass density of the disc. With origin at $O$, the full disc of radius $a$ has centre at $x_1 = a$ and area $A_1 = \\pi a^2$, while the removed cavity of radius $a/2$ has centre at $x_2 = a + \\frac{a}{2} = \\frac{3a}{2}$ and area $A_2 = \\pi\\left(\\frac{a}{2}\\right)^2 = \\frac{\\pi a^2}{4}$.</p><p>Using superposition for the centroid:</p>$$x_{\\text{COM}} = \\frac{A_1 x_1 - A_2 x_2}{A_1 - A_2} = \\frac{(\\pi a^2)(a) - \\left(\\frac{\\pi a^2}{4}\\right)\\left(\\frac{3a}{2}\\right)}{\\pi a^2 - \\frac{\\pi a^2}{4}}$$$$x_{\\text{COM}} = \\frac{a - \\frac{3a}{8}}{1 - \\frac{1}{4}} = \\frac{\\frac{5a}{8}}{\\frac{3}{4}} = \\frac{5}{6}a$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "Zener breakdown occurs in a $p$-$n$ junction having $p$ and $n$ both:",
+      "options": [
+        "lightly doped and have wide depletion layer.",
+        "heavily doped and have narrow depletion layer.",
+        "lightly doped and have narrow depletion layer.",
+        "heavily doped and have wide depletion layer."
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>A Zener diode is specifically fabricated with heavily doped $p$- and $n$-regions, which produces a very narrow depletion layer ($< 10^{-6}\\text{ m}$).</p><p>Under a small reverse bias, this narrow depletion region generates an intense electric field ($\\sim 10^6\\text{ V/m}$) capable of pulling valence electrons directly out of covalent bonds (Zener breakdown).</p>"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Match List – I with List – II.</p><table style='width:100%;border-collapse:collapse;margin:10px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid #cbd5e1;padding:6px 8px;text-align:left;'>List – I</th><th style='border:1px solid #cbd5e1;padding:6px 8px;text-align:left;'>List – II</th></tr></thead><tbody><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(a) Source of microwave frequency</td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(i) Radioactive decay on nucleus</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(b) Source of infrared frequency</td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(ii) Magnetron</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(c) Source of Gamma Rays</td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(iii) Inner shell electrons</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(d) Source of X-rays</td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(iv) Vibration of molecules</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'></td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(v) LASER</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'></td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(vi) RC circuit</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "$(\\text{a})\\to(\\text{vi}),\\; (\\text{b})\\to(\\text{iv}),\\; (\\text{c})\\to(\\text{i}),\\; (\\text{d})\\to(\\text{v})$",
+        "$(\\text{a})\\to(\\text{vi}),\\; (\\text{b})\\to(\\text{v}),\\; (\\text{c})\\to(\\text{i}),\\; (\\text{d})\\to(\\text{iv})$",
+        "$(\\text{a})\\to(\\text{ii}),\\; (\\text{b})\\to(\\text{iv}),\\; (\\text{c})\\to(\\text{vi}),\\; (\\text{d})\\to(\\text{iii})$",
+        "$(\\text{a})\\to(\\text{ii}),\\; (\\text{b})\\to(\\text{iv}),\\; (\\text{c})\\to(\\text{i}),\\; (\\text{d})\\to(\\text{iii})$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Matching each electromagnetic wave band to its standard physical source:</p><p>(a) Microwaves are generated by special vacuum tubes such as a <strong>Magnetron</strong> $\\to$ (ii).</p><p>(b) Infrared radiation is produced by the <strong>vibration of atoms and molecules</strong> $\\to$ (iv).</p><p>(c) Gamma rays originate from <strong>radioactive decay of nuclei</strong> $\\to$ (i).</p><p>(d) Characteristic X-rays arise from transitions of <strong>inner shell electrons</strong> $\\to$ (iii).</p><p>Hence, the correct matching is (a) $\\to$ (ii), (b) $\\to$ (iv), (c) $\\to$ (i), (d) $\\to$ (iii).</p>"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A particle is projected with velocity $v_0$ along $x$-axis. A damping force is acting on the particle which is proportional to the square of the distance from the origin i.e., $ma = -\\alpha x^2$. The distance at which the particle stops:",
+      "options": [
+        "$\\left(\\frac{3v_0^2}{2\\alpha}\\right)^{\\frac{1}{2}}$",
+        "$\\left(\\frac{2v_0}{3\\alpha}\\right)^{\\frac{1}{3}}$",
+        "$\\left(\\frac{2v_0^2}{3\\alpha}\\right)^{\\frac{1}{2}}$",
+        "$\\left(\\frac{3v_0^2}{2\\alpha}\\right)^{\\frac{1}{3}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Writing acceleration in terms of velocity and position, $a = v\\frac{dv}{dx}$:</p>$$v\\frac{dv}{dx} = -\\frac{\\alpha}{m}x^2$$<p>Integrating from $(x=0, v=v_0)$ to the stopping point $(x, v=0)$:</p>$$\\int_{v_0}^{0} v\\,dv = -\\frac{\\alpha}{m}\\int_{0}^{x} x^2\\,dx$$$$-\\frac{v_0^2}{2} = -\\frac{\\alpha x^3}{3m}$$$$x = \\left(\\frac{3mv_0^2}{2\\alpha}\\right)^{\\frac{1}{3}}$$<p><em>Note:</em> As $m$ is omitted in all printed options (effectively taking unit mass $m = 1$), Option D $\\left(\\frac{3v_0^2}{2\\alpha}\\right)^{1/3}$ is the official keyed choice.</p>"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A body weighs $49\\text{ N}$ on a spring balance at the north pole. What will be its weight recorded on the same weighing machine, if it is shifted to the equator? (Use $g = \\frac{GM}{R^2} = 9.8\\text{ m s}^{-2}$ and radius of earth, $R = 6400\\text{ km}$).",
+      "options": [
+        "$49\\text{ N}$",
+        "$48.83\\text{ N}$",
+        "$49.83\\text{ N}$",
+        "$49.17\\text{ N}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>At the pole, rotation has no effect on apparent gravity, so $W_p = mg = 49\\text{ N}$ ($m = 5\\text{ kg}$). At the equator, Earth's rotation reduces effective gravity:</p>$$g_e = g - R\\omega^2$$<p>Using $\\omega = \\frac{2\\pi}{86400}\\text{ rad/s}$ and $R = 6.4 \\times 10^6\\text{ m}$:</p>$$R\\omega^2 \\approx 0.034\\text{ m s}^{-2}$$<p>The apparent weight recorded at the equator is:</p>$$W_e = m(g - R\\omega^2) = 49 - 5(0.034) = 48.83\\text{ N}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "If $Z = \\frac{A^2 B^3}{C^4}$, then the relative error in $Z$ will be:",
+      "options": [
+        "$\\frac{\\Delta A}{A} + \\frac{\\Delta B}{B} + \\frac{\\Delta C}{C}$",
+        "$\\frac{2\\Delta A}{A} + \\frac{3\\Delta B}{B} - \\frac{4\\Delta C}{C}$",
+        "$\\frac{2\\Delta A}{A} + \\frac{3\\Delta B}{B} + \\frac{4\\Delta C}{C}$",
+        "$\\frac{\\Delta A}{A} + \\frac{\\Delta B}{B} - \\frac{\\Delta C}{C}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Taking the natural logarithm of $Z = A^2 B^3 C^{-4}$ and differentiating:</p>$$\\frac{dZ}{Z} = 2\\frac{dA}{A} + 3\\frac{dB}{B} - 4\\frac{dC}{C}$$<p>For maximum possible relative error, all individual error magnitudes add:</p>$$\\frac{\\Delta Z}{Z} = \\frac{2\\Delta A}{A} + \\frac{3\\Delta B}{B} + \\frac{4\\Delta C}{C}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "$\\vec{A}$ is a vector quantity such that $|\\vec{A}| = \\text{nonzero constant}$. Which of the following expressions is true for $\\vec{A}$?",
+      "options": [
+        "$\\vec{A}\\cdot\\vec{A} = 0$",
+        "$\\vec{A}\\times\\vec{A} < 0$",
+        "$\\vec{A}\\times\\vec{A} = 0$",
+        "$\\vec{A}\\times\\vec{A} > 0$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The angle between any vector $\\vec{A}$ and itself is $\\theta = 0^\\circ$. Therefore, its cross product with itself vanishes:</p>$$\\vec{A}\\times\\vec{A} = |\\vec{A}||\\vec{A}|\\sin 0^\\circ\\,\\hat{n} = \\vec{0}$$<p>Meanwhile, $\\vec{A}\\cdot\\vec{A} = |\\vec{A}|^2 \\neq 0$ since $|\\vec{A}|$ is nonzero.</p>"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "Which of the following relations is true for two unit vectors $\\hat{A}$ and $\\hat{B}$ making an angle $\\theta$ to each other?",
+      "options": [
+        "$|\\hat{A}+\\hat{B}| = |\\hat{A}-\\hat{B}|\\tan\\frac{\\theta}{2}$",
+        "$|\\hat{A}-\\hat{B}| = |\\hat{A}+\\hat{B}|\\tan\\frac{\\theta}{2}$",
+        "$|\\hat{A}+\\hat{B}| = |\\hat{A}-\\hat{B}|\\cos\\frac{\\theta}{2}$",
+        "$|\\hat{A}-\\hat{B}| = |\\hat{A}+\\hat{B}|\\cos\\frac{\\theta}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For two unit vectors ($|\\hat{A}| = |\\hat{B}| = 1$) at angle $\\theta$:</p>$$|\\hat{A}+\\hat{B}| = \\sqrt{1^2 + 1^2 + 2\\cos\\theta} = \\sqrt{2(1+\\cos\\theta)} = 2\\cos\\frac{\\theta}{2}$$$$|\\hat{A}-\\hat{B}| = \\sqrt{1^2 + 1^2 - 2\\cos\\theta} = \\sqrt{2(1-\\cos\\theta)} = 2\\sin\\frac{\\theta}{2}$$<p>Dividing the second equation by the first:</p>$$\\frac{|\\hat{A}-\\hat{B}|}{|\\hat{A}+\\hat{B}|} = \\tan\\frac{\\theta}{2} \\implies |\\hat{A}-\\hat{B}| = |\\hat{A}+\\hat{B}|\\tan\\frac{\\theta}{2}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "If force $\\vec{F} = 3\\hat{i} + 4\\hat{j} - 2\\hat{k}$ acts on a particle having position vector $2\\hat{i} + \\hat{j} + 2\\hat{k}$ then, the torque about the origin will be:",
+      "options": [
+        "$3\\hat{i} + 4\\hat{j} - 2\\hat{k}$",
+        "$-10\\hat{i} + 10\\hat{j} + 5\\hat{k}$",
+        "$10\\hat{i} + 5\\hat{j} - 10\\hat{k}$",
+        "$10\\hat{i} + \\hat{j} - 5\\hat{k}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Torque about the origin is $\\vec{\\tau} = \\vec{r}\\times\\vec{F}$:</p>$$\\vec{\\tau} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 1 & 2 \\\\ 3 & 4 & -2 \\end{vmatrix}$$$$\\vec{\\tau} = \\hat{i}(-2 - 8) - \\hat{j}(-4 - 6) + \\hat{k}(8 - 3)$$$$\\vec{\\tau} = -10\\hat{i} + 10\\hat{j} + 5\\hat{k}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The height of any point $P$ above the surface of earth is equal to diameter of earth. The value of acceleration due to gravity at point $P$ will be: (Given $g$ = acceleration due to gravity at the surface of earth).",
+      "options": [
+        "$g/2$",
+        "$g/4$",
+        "$g/3$",
+        "$g/9$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>If $R$ is the radius of the Earth, then the height above the surface is $h = 2R$, making the distance from Earth's centre $r = R + h = 3R$.</p>$$g' = \\frac{GM}{(R+h)^2} = \\frac{GM}{(3R)^2} = \\frac{1}{9}\\left(\\frac{GM}{R^2}\\right) = \\frac{g}{9}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The terminal velocity ($v_t$) of the spherical rain drop depends on the radius ($r$) of the spherical rain drop as:",
+      "options": [
+        "$r^{1/2}$",
+        "$r$",
+        "$r^2$",
+        "$r^3$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By Stokes' law, balancing net downward weight with viscous drag gives the terminal velocity:</p>$$v_t = \\frac{2}{9}\\frac{r^2(\\rho_p - \\rho_l)g}{\\eta}$$<p>Thus, $v_t$ varies directly with the square of the radius:</p>$$v_t \\propto r^2$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The relation between root mean square speed ($v_{\\text{rms}}$) and most probable speed ($v_p$) for the molar mass $M$ of oxygen gas molecule at the temperature of $300\\text{ K}$ will be:",
+      "options": [
+        "$v_{\\text{rms}} = \\sqrt{\\frac{2}{3}}\\,v_p$",
+        "$v_{\\text{rms}} = \\sqrt{\\frac{3}{2}}\\,v_p$",
+        "$v_{\\text{rms}} = v_p$",
+        "$v_{\\text{rms}} = \\sqrt{\\frac{1}{3}}\\,v_p$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>From the kinetic theory of gases, for any ideal gas at temperature $T$ and molar mass $M$:</p>$$v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}, \\qquad v_p = \\sqrt{\\frac{2RT}{M}}$$<p>Taking their ratio:</p>$$\\frac{v_{\\text{rms}}}{v_p} = \\sqrt{\\frac{3}{2}} \\implies v_{\\text{rms}} = \\sqrt{\\frac{3}{2}}\\,v_p$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "In the figure, a very large plane sheet of positive charge is shown. $P_1$ and $P_2$ are two points at distance $l$ and $2l$ from the charge distribution. If $\\sigma$ is the surface charge density, then the magnitude of electric fields $E_1$ and $E_2$ at $P_1$ and $P_2$ respectively are:<div style='margin:12px 0;text-align:center;'><svg viewBox='0 0 280 175' style='max-width:270px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><polygon points='45,45 105,15 105,125 45,155' fill='#eff6ff' stroke='#0f172a' stroke-width='2'/><text x='56' y='62' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='78' y='48' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='91' y='34' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='56' y='92' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='78' y='78' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='91' y='65' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='56' y='125' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='78' y='110' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='91' y='96' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='56' y='145' font-size='13' font-weight='bold' fill='#dc2626'>+</text><text x='78' y='133' font-size='13' font-weight='bold' fill='#dc2626'>+</text><line x1='85' y1='60' x2='210' y2='60' stroke='#0f172a' stroke-width='1.8'/><polygon points='216,60 207,56 207,64' fill='#0f172a'/><circle cx='185' cy='60' r='3' fill='#0f172a'/><text x='145' y='52' font-size='13' font-style='italic' fill='#1d4ed8'>2l</text><text x='178' y='77' font-size='12' font-style='italic' fill='#0f172a'>P&#8322;</text><text x='220' y='64' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>E&#8322;</text><line x1='85' y1='105' x2='175' y2='105' stroke='#0f172a' stroke-width='1.8'/><polygon points='181,105 172,101 172,109' fill='#0f172a'/><circle cx='145' cy='105' r='3' fill='#0f172a'/><text x='115' y='97' font-size='13' font-style='italic' fill='#1d4ed8'>l</text><text x='139' y='122' font-size='12' font-style='italic' fill='#0f172a'>P&#8321;</text><text x='185' y='109' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>E&#8321;</text></svg></div>",
+      "options": [
+        "$E_1 = \\sigma / \\varepsilon_0,\\; E_2 = \\sigma / 2\\varepsilon_0$",
+        "$E_1 = 2\\sigma / \\varepsilon_0,\\; E_2 = \\sigma / \\varepsilon_0$",
+        "$E_1 = E_2 = \\sigma / 2\\varepsilon_0$",
+        "$E_1 = E_2 = \\sigma / \\varepsilon_0$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For an infinite (very large) non-conducting plane sheet of uniform surface charge density $\\sigma$, the electric field is uniform and independent of the perpendicular distance from the sheet:</p>$$E = \\frac{\\sigma}{2\\varepsilon_0}$$<p>Therefore, the electric field magnitudes at both $P_1$ (distance $l$) and $P_2$ (distance $2l$) are identical:</p>$$E_1 = E_2 = \\frac{\\sigma}{2\\varepsilon_0}$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Match List – I with List – II.</p><table style='width:100%;border-collapse:collapse;margin:10px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid #cbd5e1;padding:6px 8px;text-align:left;'>List – I</th><th style='border:1px solid #cbd5e1;padding:6px 8px;text-align:left;'>List – II</th></tr></thead><tbody><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(A) AC generator</td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(I) Detects the presence of current in the circuit</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(B) Galvanometer</td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(II) Converts mechanical energy into electrical energy.</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(C) Transformer</td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(III) Works on the principle of resonance in AC circuit.</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(D) Metal detector</td><td style='border:1px solid #cbd5e1;padding:6px 8px;'>(IV) Changes alternating voltage for smaller or greater value</td></tr></tbody></table><p>Choose the correct answer from the option given below:</p>",
+      "options": [
+        "$(\\text{A})\\text{–}(\\text{II}),\\; (\\text{B})\\text{–}(\\text{I}),\\; (\\text{C})\\text{–}(\\text{IV}),\\; (\\text{D})\\text{–}(\\text{III})$",
+        "$(\\text{A})\\text{–}(\\text{II}),\\; (\\text{B})\\text{–}(\\text{I}),\\; (\\text{C})\\text{–}(\\text{III}),\\; (\\text{D})\\text{–}(\\text{IV})$",
+        "$(\\text{A})\\text{–}(\\text{III}),\\; (\\text{B})\\text{–}(\\text{IV}),\\; (\\text{C})\\text{–}(\\text{II}),\\; (\\text{D})\\text{–}(\\text{I})$",
+        "$(\\text{A})\\text{–}(\\text{III}),\\; (\\text{B})\\text{–}(\\text{I}),\\; (\\text{C})\\text{–}(\\text{II}),\\; (\\text{D})\\text{–}(\\text{IV})$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Matching each device to its operating principle:</p><p>(A / 1) <strong>AC generator</strong> converts mechanical energy into electrical energy $\\to$ (II).</p><p>(B / 2) <strong>Galvanometer</strong> detects the presence of current in a circuit $\\to$ (I).</p><p>(C / 3) <strong>Transformer</strong> steps up or steps down alternating voltage $\\to$ (IV).</p><p>(D / 4) <strong>Metal detector</strong> operates on electromagnetic induction and resonance in an AC circuit $\\to$ (III).</p><p>Hence, the correct matching is (1) – (II), (2) – (I), (3) – (IV), (4) – (III).</p>"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A long straight wire with a circular cross-section having radius $R$, is carrying a steady current $I$. The current $I$ is uniformly distributed across this cross-section. Then the variation of magnetic field due to current $I$ with distance $r$ ($r < R$) from its centre will be:",
+      "options": [
+        "$B \\propto r^2$",
+        "$B \\propto r$",
+        "$B \\propto 1/r^2$",
+        "$B \\propto 1/r$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Applying Ampere's circuital law to a concentric circular Amperian loop of radius $r < R$ inside the wire:</p><div style='margin:10px 0;text-align:center;'><svg viewBox='0 0 180 150' style='max-width:170px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><circle cx='90' cy='75' r='55' fill='#e2e8f0' stroke='#0f172a' stroke-width='2'/><circle cx='90' cy='75' r='30' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2' stroke-dasharray='4,3'/><circle cx='90' cy='75' r='2.5' fill='#0f172a'/><line x1='90' y1='75' x2='128' y2='36' stroke='#0f172a' stroke-width='1.6'/><text x='118' y='38' font-size='12' font-style='italic' font-weight='bold' fill='#0f172a'>R</text><line x1='90' y1='75' x2='119' y2='84' stroke='#1d4ed8' stroke-width='1.6'/><text x='103' y='95' font-size='12' font-style='italic' font-weight='bold' fill='#1d4ed8'>r</text></svg></div>$$B(2\\pi r) = \\mu_0 I_{\\text{enc}} = \\mu_0 \\left(\\frac{I}{\\pi R^2}\\right)(\\pi r^2)$$$$B = \\frac{\\mu_0 I}{2\\pi R^2}\\,r$$<p>Thus, inside the wire ($r < R$), the magnetic field varies linearly with $r$:</p>$$B \\propto r$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "If wattless current flows in the AC circuit, then the circuit is:",
+      "options": [
+        "Purely Resistive circuit",
+        "Purely Inductive circuit",
+        "LCR series circuit",
+        "RC series circuit only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Average power dissipated in an AC circuit is $P_{\\text{avg}} = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi$. Current is completely wattless when $P_{\\text{avg}} = 0$, which requires $\\cos\\phi = 0$ ($\\phi = \\pi/2$).</p>$$\\phi = \\frac{\\pi}{2} \\implies \\cos\\frac{\\pi}{2} = 0 \\implies P_{\\text{avg}} = 0$$<p>Among the choices, a purely inductive circuit has zero resistance and a phase difference of $\\frac{\\pi}{2}$ between voltage and current, so only wattless current flows.</p>"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The electric field in an electromagnetic wave is given by $E = 56.5\\sin\\omega(t - x/c)\\text{ N C}^{-1}$. Find the intensity of the wave if it is propagating along $x$-axis in the free space. (Given $\\varepsilon_0 = 8.85 \\times 10^{-12}\\text{ C}^2\\text{N}^{-1}\\text{m}^{-2}$).",
+      "options": [
+        "$5.65\\text{ W m}^{-2}$",
+        "$4.24\\text{ W m}^{-2}$",
+        "$1.9 \\times 10^{-7}\\text{ W m}^{-2}$",
+        "$56.5\\text{ W m}^{-2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The average intensity of an electromagnetic wave in free space with electric field amplitude $E_0 = 56.5\\text{ N C}^{-1}$ is:</p>$$I = \\frac{1}{2}\\varepsilon_0 E_0^2 c$$<p>Substituting $\\varepsilon_0 = 8.85 \\times 10^{-12}\\text{ C}^2\\text{N}^{-1}\\text{m}^{-2}$ and $c = 3 \\times 10^8\\text{ m s}^{-1}$:</p>$$I = \\frac{1}{2} \\times (8.85 \\times 10^{-12}) \\times (56.5)^2 \\times (3 \\times 10^8)$$$$I \\approx 4.24\\text{ W m}^{-2}$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "A uniform chain of $6\\text{ m}$ length is placed on a table such that a part of its length is hanging over the edge of the table. The system is at rest. The co-efficient of static friction between the chain and the surface of the table is $0.5$, the maximum length of the chain hanging from the table is ________ $\\text{m}$.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $\\lambda$ be the mass per unit length of the chain, total length $L = 6\\text{ m}$, and $x$ be the maximum hanging length.</p><div style='margin:10px 0;text-align:center;'><svg viewBox='0 0 260 150' style='max-width:250px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='25' y1='60' x2='165' y2='60' stroke='#0f172a' stroke-width='2.5'/><line x1='165' y1='60' x2='165' y2='140' stroke='#0f172a' stroke-width='2.5'/><rect x='45' y='50' width='120' height='9' rx='4' fill='#cbd5e1' stroke='#1d4ed8' stroke-width='2'/><rect x='166' y='54' width='9' height='68' rx='4' fill='#cbd5e1' stroke='#dc2626' stroke-width='2'/><line x1='45' y1='38' x2='165' y2='38' stroke='#1d4ed8' stroke-width='1.4'/><text x='92' y='32' font-size='12' font-style='italic' fill='#1d4ed8'>L &#8722; x</text><line x1='186' y1='58' x2='186' y2='122' stroke='#dc2626' stroke-width='1.4'/><text x='194' y='94' font-size='12' font-style='italic' fill='#dc2626'>x</text><line x1='105' y1='50' x2='105' y2='22' stroke='#0f172a' stroke-width='1.4'/><polygon points='105,18 101,25 109,25' fill='#0f172a'/><text x='110' y='24' font-size='11' fill='#0f172a'>N</text><line x1='105' y1='64' x2='105' y2='96' stroke='#0f172a' stroke-width='1.4'/><polygon points='105,100 101,93 109,93' fill='#0f172a'/><text x='86' y='112' font-size='11' fill='#0f172a'>m&#8321;g</text></svg></div><p>At limiting equilibrium, the weight of the hanging segment balances the maximum static friction on the segment resting on the table:</p>$$\\lambda x g = \\mu_s \\lambda (L - x) g$$$$x = \\mu_s (L - x) = 0.5(L - x)$$$$1.5x = 0.5L \\implies x = \\frac{L}{3} = \\frac{6}{3} = 2\\text{ m}$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "A $0.5\\text{ kg}$ block moving at a speed of $12\\text{ m s}^{-1}$ compresses a spring through a distance $30\\text{ cm}$ when its speed is halved. The spring constant of the spring will be ________ $\\text{N m}^{-1}$.",
+      "correctAnswer": 600,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>By conservation of mechanical energy ($v_i = 12\\text{ m s}^{-1}$, $v_f = 6\\text{ m s}^{-1}$, $x = 0.3\\text{ m}$, $m = 0.5\\text{ kg}$):</p>$$\\frac{1}{2}m v_i^2 = \\frac{1}{2}m v_f^2 + \\frac{1}{2}k x^2$$$$m(v_i^2 - v_f^2) = k x^2$$$$0.5(12^2 - 6^2) = k(0.3)^2$$$$0.5(108) = 0.09k \\implies k = \\frac{54}{0.09} = 600\\text{ N m}^{-1}$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "The velocity of upper layer of water in a river is $36\\text{ km h}^{-1}$. Shearing stress between horizontal layers of water is $10^{-3}\\text{ N m}^{-2}$. Depth of the river is ________ $\\text{m}$. (Co-efficiency of viscosity of water is $10^{-2}\\text{ Pa}\\cdot\\text{s}$).",
+      "correctAnswer": 100,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Converting the surface velocity to SI units: $v = 36\\text{ km h}^{-1} = 36 \\times \\frac{5}{18} = 10\\text{ m s}^{-1}$. By Newton's law of viscosity:</p>$$\\frac{F}{A} = \\eta \\frac{\\Delta v}{\\Delta y} = \\eta \\frac{v}{h}$$$$10^{-3} = 10^{-2} \\times \\frac{10}{h}$$$$h = \\frac{10^{-2} \\times 10}{10^{-3}} = 100\\text{ m}$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "A steam engine intakes $50\\text{ g}$ of steam at $100^\\circ\\text{C}$ per minute and cools it down to $20^\\circ\\text{C}$. If latent heat of vaporization of steam is $540\\text{ cal g}^{-1}$, then the heat rejected by the steam engine per minute is ________ $\\times 10^3\\text{ cal}$.",
+      "correctAnswer": 31,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The steam first condenses into water at $100^\\circ\\text{C}$ and then cools to $20^\\circ\\text{C}$ (with $s_w = 1\\text{ cal g}^{-1}\\,^\\circ\\text{C}^{-1}$):</p>$$Q = mL_v + m s_w \\Delta T$$$$Q = (50 \\times 540) + 50 \\times 1 \\times (100 - 20)$$$$Q = 27000 + 4000 = 31000\\text{ cal} = 31 \\times 10^3\\text{ cal}$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "The first overtone frequency of an open organ pipe is equal to the fundamental frequency of a closed organ pipe. If the length of the closed organ pipe is $20\\text{ cm}$. The length of the open organ pipe is ________ $\\text{cm}$.",
+      "correctAnswer": 80,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The first overtone frequency of an open organ pipe of length $l_1$ is $f_1 = \\frac{2v}{2l_1} = \\frac{v}{l_1}$, and the fundamental frequency of a closed organ pipe of length $l_2$ is $f_2 = \\frac{v}{4l_2}$.</p><p>Equating the two frequencies ($f_1 = f_2$):</p>$$\\frac{v}{l_1} = \\frac{v}{4l_2}$$$$l_1 = 4l_2 = 4 \\times 20 = 80\\text{ cm}$$"
+    }
+  ]
+}
