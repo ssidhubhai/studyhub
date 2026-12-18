@@ -1,0 +1,478 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "test-paper-03-physics-lakshya-jee-2027",
+  "title": "JEE Main — Physics Test Paper-03 (Lakshya JEE 2027)",
+  "subtitle": "NTA CBT Exam Mode | 30 Questions (25 MCQ + 5 Numerical) | Max Marks: 120 | 60 Min | No Per-Question Timer",
+  "subject": "Physics",
+  "tags": [
+    "Lakshya JEE 2027",
+    "Test Paper-03",
+    "Physics",
+    "NTA CBT",
+    "Saleem Sir"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 0,
+    "examMode": true,
+    "lockConfig": true,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "instructions": [
+    "NATIONAL TESTING AGENCY (NTA) — JEE MAIN CBT PATTERN | PHYSICS TEST PAPER-03 (LAKSHYA JEE 2027)",
+    "Total Duration: 60 Minutes (Single overall exam countdown; per-question timer is disabled).",
+    "Paper Structure: 30 compulsory questions totaling 120 Marks — Section A: 25 Single-Choice MCQs (Q1–Q25, 100 Marks) and Section B: 5 Numerical Value Questions (Q26–Q30, 20 Marks).",
+    "Marking Scheme: +4 marks for each correct answer, -1 mark for each incorrect answer, and 0 marks for unattempted questions across both sections.",
+    "Real-Exam Mode: No practice hints or mid-test solution reveals. Detailed solutions unlock only after final submission.",
+    "Question Palette Legend: Not Visited | Not Answered | Answered | Marked for Review | Answered & Marked for Review (considered for evaluation).",
+    "Numerical Value Entry: Enter the exact integer value using the on-screen keypad (tolerance: 0.01)."
+  ],
+  "sections": [
+    {
+      "id": "sec-a",
+      "name": "Section A — Single-Choice MCQ (Q1–Q25)"
+    },
+    {
+      "id": "sec-b",
+      "name": "Section B — Numerical Value (Q26–Q30)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "$n$ mole of a perfect gas undergoes a cyclic process $ABCA$ (see figure) consisting of the following processes.<br/>$A \\to B$: Isothermal expansion at temperature $T$ so that the volume is doubled from $V_1$ to $V_2 = 2V_1$ and pressure changes from $P_1$ to $P_2$.<br/>$B \\to C$: Isobaric compression at pressure $P_2$ to initial volume $V_1$.<br/>$C \\to A$: Isochoric change leading to change of pressure from $P_2$ to $P_1$.<br/>Total work done in the complete cycle $ABCA$ is:<div style='margin:12px 0;text-align:center;'><svg viewBox='0 0 280 200' style='max-width:270px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='55' y1='165' x2='250' y2='165' stroke='#0f172a' stroke-width='2'/><polygon points='256,165 247,161 247,169' fill='#0f172a'/><text x='259' y='170' font-size='13' font-style='italic' fill='#0f172a'>V</text><line x1='55' y1='165' x2='55' y2='22' stroke='#0f172a' stroke-width='2'/><polygon points='55,16 51,25 59,25' fill='#0f172a'/><text x='42' y='24' font-size='13' font-style='italic' fill='#0f172a'>P</text><line x1='55' y1='50' x2='135' y2='50' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='55' y1='115' x2='135' y2='115' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='135' y1='115' x2='135' y2='165' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='210' y1='115' x2='210' y2='165' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><text x='32' y='54' font-size='12' font-style='italic' fill='#0f172a'>P&#8321;</text><text x='32' y='119' font-size='12' font-style='italic' fill='#0f172a'>P&#8322;</text><text x='128' y='183' font-size='12' font-style='italic' fill='#0f172a'>V&#8321;</text><text x='186' y='183' font-size='12' font-style='italic' fill='#0f172a'>V&#8322;=2V&#8321;</text><path d='M 135 50 Q 158 96 210 115' fill='none' stroke='#1d4ed8' stroke-width='2.2'/><polygon points='173,93 165,86 168,96' fill='#1d4ed8'/><line x1='210' y1='115' x2='135' y2='115' stroke='#dc2626' stroke-width='2.2'/><polygon points='168,115 177,111 177,119' fill='#dc2626'/><line x1='135' y1='115' x2='135' y2='50' stroke='#0f172a' stroke-width='2.2'/><polygon points='135,78 131,87 139,87' fill='#0f172a'/><circle cx='135' cy='50' r='3' fill='#0f172a'/><text x='141' y='46' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>A</text><circle cx='210' cy='115' r='3' fill='#0f172a'/><text x='216' y='118' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>B</text><circle cx='135' cy='115' r='3' fill='#0f172a'/><text x='119' y='130' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>C</text></svg></div>",
+      "options": [
+        "$0$",
+        "$nRT\\left(\\ln 2 + \\frac{1}{2}\\right)$",
+        "$nRT\\ln 2$",
+        "$nRT\\left(\\ln 2 - \\frac{1}{2}\\right)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Summing the work done along each leg of the cycle:</p><p>For the isothermal expansion $A \\to B$ at temperature $T$ ($V_2 = 2V_1$, so $P_2 = P_1/2$):</p>$$W_{AB} = nRT\\ln\\!\\left(\\frac{2V_1}{V_1}\\right) = nRT\\ln 2$$<p>For the isobaric compression $B \\to C$ at constant pressure $P_2$:</p>$$W_{BC} = P_2(V_1 - 2V_1) = -P_2 V_1 = -\\frac{P_1 V_1}{2} = -\\frac{1}{2}nRT$$<p>For the isochoric process $C \\to A$ ($\\Delta V = 0$), $W_{CA} = 0$. Therefore:</p>$$W_{\\text{net}} = nRT\\left(\\ln 2 - \\frac{1}{2}\\right)$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The focal length $f$ is related to the radius of curvature $r$ of the spherical convex mirror by:",
+      "options": [
+        "$f = +\\frac{1}{2}r$",
+        "$f = -r$",
+        "$f = -\\frac{1}{2}r$",
+        "$f = r$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For any spherical mirror of small aperture, the focal length is half its radius of curvature. For a convex mirror, both the focus and centre of curvature lie behind the reflecting surface (in the $+x$ direction by the Cartesian sign convention):</p>$$f = +\\frac{r}{2}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "When a particle executes SHM, the nature of graphical representation of velocity as a function of displacement is:",
+      "options": [
+        "circular",
+        "elliptical",
+        "parabolic",
+        "straight line"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For a particle executing SHM, $x = A\\sin(\\omega t + \\phi)$ and $v = \\omega A\\cos(\\omega t + \\phi)$. Eliminating time using $\\sin^2\\theta + \\cos^2\\theta = 1$:</p>$$\\frac{v^2}{\\omega^2 A^2} + \\frac{x^2}{A^2} = 1$$<p>This is the standard equation of an ellipse in the $v$-$x$ plane.</p>"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "Two electrons each are fixed at a distance '$2d$'. A third charge proton placed at the midpoint is displaced slightly by a distance $x$ ($x \\ll d$) perpendicular to the line joining the two fixed charges. Proton will execute simple harmonic motion having angular frequency: ($m$ = mass of charged particle)",
+      "options": [
+        "$\\left(\\frac{\\pi\\varepsilon_0 md^3}{2q^2}\\right)^{\\frac{1}{3}}$",
+        "$\\left(\\frac{\\pi\\varepsilon_0 md^3}{2q^2}\\right)^{\\frac{1}{2}}$",
+        "$\\left(\\frac{q^2}{2\\pi\\varepsilon_0 md^3}\\right)^{\\frac{1}{2}}$",
+        "$\\left(\\frac{2\\pi\\varepsilon_0 md^3}{q^2}\\right)^{\\frac{1}{2}}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>When the proton ($+q$) is displaced perpendicular to the line joining the two electrons ($-q$), the horizontal force components cancel and the vertical restoring components add:</p><div style='margin:10px 0;text-align:center;'><svg viewBox='0 0 280 130' style='max-width:260px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='40' y1='95' x2='240' y2='95' stroke='#64748b' stroke-width='1.5' stroke-dasharray='4,3'/><line x1='140' y1='25' x2='140' y2='105' stroke='#1d4ed8' stroke-width='1.5' stroke-dasharray='3,3'/><line x1='45' y1='95' x2='140' y2='35' stroke='#0f172a' stroke-width='1.6'/><line x1='235' y1='95' x2='140' y2='35' stroke='#0f172a' stroke-width='1.6'/><circle cx='45' cy='95' r='6' fill='#dc2626'/><text x='36' y='116' font-size='12' font-style='italic' fill='#0f172a'>&#8722;q</text><circle cx='235' cy='95' r='6' fill='#dc2626'/><text x='226' y='116' font-size='12' font-style='italic' fill='#0f172a'>&#8722;q</text><circle cx='140' cy='35' r='6' fill='#1d4ed8'/><text x='150' y='34' font-size='12' font-style='italic' fill='#1d4ed8'>+q (m)</text><text x='86' y='110' font-size='12' font-style='italic' fill='#0f172a'>d</text><text x='186' y='110' font-size='12' font-style='italic' fill='#0f172a'>d</text><text x='144' y='74' font-size='12' font-style='italic' fill='#1d4ed8'>x</text><text x='118' y='55' font-size='11' font-style='italic' fill='#0f172a'>&#952;</text><text x='156' y='55' font-size='11' font-style='italic' fill='#0f172a'>&#952;</text></svg></div>$$F_{\\text{net}} = -2F\\cos\\theta = -2\\cdot\\frac{1}{4\\pi\\varepsilon_0}\\frac{q^2}{(d^2 + x^2)}\\cdot\\frac{x}{\\sqrt{d^2 + x^2}} = -\\frac{q^2 x}{2\\pi\\varepsilon_0(d^2 + x^2)^{3/2}}$$<p>For small displacements ($x \\ll d$), $(d^2 + x^2)^{3/2} \\approx d^3$:</p>$$a = \\frac{F_{\\text{net}}}{m} = -\\left(\\frac{q^2}{2\\pi\\varepsilon_0 m d^3}\\right)x$$<p>Comparing with $a = -\\omega^2 x$:</p>$$\\omega = \\left(\\frac{q^2}{2\\pi\\varepsilon_0 m d^3}\\right)^{\\frac{1}{2}}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "On the basis of kinetic theory of gases, the gas exerts pressure because its molecules:",
+      "options": [
+        "Continuously lose their energy till it reaches wall.",
+        "Are attracted by the walls of container.",
+        "Continuously stick to the walls of container.",
+        "Suffer change in momentum when impinge on the walls of container."
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>According to the kinetic theory of gases, gas molecules move randomly and undergo elastic collisions with the container walls. Each collision produces a change in momentum, exerting a force on the wall per unit area, which manifests as gas pressure.</p>"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A soft ferromagnetic material is placed in an external magnetic field. The magnetic domains:",
+      "options": [
+        "increase in size but no change in orientation.",
+        "have no relation with external magnetic field.",
+        "decrease in size and changes orientation.",
+        "may increase or decrease in size and change its orientation."
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In a soft ferromagnetic material subjected to an external magnetic field, domains aligned with the field grow in size at the expense of oppositely aligned domains (which shrink), and domain magnetic dipoles experience torque and rotate toward the applied field direction.</p>"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The logic circuit shown below is equivalent to:<div style='margin:10px 0;text-align:center;'><svg viewBox='0 0 280 95' style='max-width:270px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><circle cx='22' cy='28' r='3' fill='none' stroke='#0f172a' stroke-width='1.8'/><text x='6' y='32' font-size='12' font-style='italic' fill='#0f172a'>A</text><line x1='25' y1='28' x2='70' y2='28' stroke='#0f172a' stroke-width='2'/><polygon points='70,18 70,38 88,28' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><circle cx='91' cy='28' r='3.2' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><line x1='94' y1='28' x2='132' y2='28' stroke='#0f172a' stroke-width='2'/><circle cx='22' cy='66' r='3' fill='none' stroke='#0f172a' stroke-width='1.8'/><text x='6' y='70' font-size='12' font-style='italic' fill='#0f172a'>B</text><line x1='25' y1='66' x2='70' y2='66' stroke='#0f172a' stroke-width='2'/><polygon points='70,56 70,76 88,66' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><circle cx='91' cy='66' r='3.2' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><line x1='94' y1='66' x2='132' y2='66' stroke='#0f172a' stroke-width='2'/><path d='M 122 18 Q 140 47 122 76 Q 168 76 196 47 Q 168 18 122 18 Z' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><circle cx='201' cy='47' r='4' fill='#ffffff' stroke='#0f172a' stroke-width='2'/><line x1='205' y1='47' x2='248' y2='47' stroke='#0f172a' stroke-width='2'/><circle cx='251' cy='47' r='3' fill='none' stroke='#0f172a' stroke-width='1.8'/><text x='259' y='51' font-size='12' font-style='italic' fill='#0f172a'>C</text></svg></div>",
+      "options": [
+        "<svg viewBox='0 0 210 64' style='max-width:195px;width:100%;height:auto;vertical-align:middle;'><text x='4' y='21' font-size='11' font-style='italic' fill='#0f172a'>A</text><circle cx='18' cy='17' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><line x1='20.5' y1='17' x2='96' y2='17' stroke='#0f172a' stroke-width='1.8'/><text x='4' y='51' font-size='11' font-style='italic' fill='#0f172a'>B</text><circle cx='18' cy='47' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><line x1='20.5' y1='47' x2='44' y2='47' stroke='#0f172a' stroke-width='1.8'/><polygon points='44,39 44,55 58,47' fill='#fff' stroke='#0f172a' stroke-width='1.6'/><circle cx='61' cy='47' r='2.8' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><line x1='64' y1='47' x2='96' y2='47' stroke='#0f172a' stroke-width='1.8'/><path d='M 96 8 L 122 8 A 24 24 0 0 1 122 56 L 96 56 Z' fill='#f8fafc' stroke='#0f172a' stroke-width='1.8'/><circle cx='150' cy='32' r='3.5' fill='#fff' stroke='#0f172a' stroke-width='1.6'/><line x1='154' y1='32' x2='184' y2='32' stroke='#0f172a' stroke-width='1.8'/><circle cx='187' cy='32' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><text x='194' y='36' font-size='11' font-style='italic' fill='#0f172a'>C</text></svg>",
+        "<svg viewBox='0 0 210 64' style='max-width:195px;width:100%;height:auto;vertical-align:middle;'><text x='4' y='21' font-size='11' font-style='italic' fill='#0f172a'>A</text><circle cx='18' cy='17' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><line x1='20.5' y1='17' x2='44' y2='17' stroke='#0f172a' stroke-width='1.8'/><polygon points='44,9 44,25 58,17' fill='#fff' stroke='#0f172a' stroke-width='1.6'/><circle cx='61' cy='17' r='2.8' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><line x1='64' y1='17' x2='96' y2='17' stroke='#0f172a' stroke-width='1.8'/><text x='4' y='51' font-size='11' font-style='italic' fill='#0f172a'>B</text><circle cx='18' cy='47' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><line x1='20.5' y1='47' x2='96' y2='47' stroke='#0f172a' stroke-width='1.8'/><path d='M 96 8 L 122 8 A 24 24 0 0 1 122 56 L 96 56 Z' fill='#f8fafc' stroke='#0f172a' stroke-width='1.8'/><circle cx='150' cy='32' r='3.5' fill='#fff' stroke='#0f172a' stroke-width='1.6'/><line x1='154' y1='32' x2='184' y2='32' stroke='#0f172a' stroke-width='1.8'/><circle cx='187' cy='32' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><text x='194' y='36' font-size='11' font-style='italic' fill='#0f172a'>C</text></svg>",
+        "<svg viewBox='0 0 210 64' style='max-width:195px;width:100%;height:auto;vertical-align:middle;'><text x='4' y='21' font-size='11' font-style='italic' fill='#0f172a'>A</text><circle cx='18' cy='17' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><line x1='20.5' y1='17' x2='96' y2='17' stroke='#0f172a' stroke-width='1.8'/><text x='4' y='51' font-size='11' font-style='italic' fill='#0f172a'>B</text><circle cx='18' cy='47' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><line x1='20.5' y1='47' x2='96' y2='47' stroke='#0f172a' stroke-width='1.8'/><path d='M 90 8 Q 106 32 90 56 Q 126 56 146 32 Q 126 8 90 8 Z' fill='#f8fafc' stroke='#0f172a' stroke-width='1.8'/><circle cx='150' cy='32' r='3.5' fill='#fff' stroke='#0f172a' stroke-width='1.6'/><line x1='154' y1='32' x2='184' y2='32' stroke='#0f172a' stroke-width='1.8'/><circle cx='187' cy='32' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><text x='194' y='36' font-size='11' font-style='italic' fill='#0f172a'>C</text></svg>",
+        "<svg viewBox='0 0 210 64' style='max-width:195px;width:100%;height:auto;vertical-align:middle;'><text x='4' y='21' font-size='11' font-style='italic' fill='#0f172a'>A</text><circle cx='18' cy='17' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><line x1='20.5' y1='17' x2='44' y2='17' stroke='#0f172a' stroke-width='1.8'/><polygon points='44,9 44,25 58,17' fill='#fff' stroke='#0f172a' stroke-width='1.6'/><circle cx='61' cy='17' r='2.8' fill='#fff' stroke='#0f172a' stroke-width='1.5'/><line x1='64' y1='17' x2='96' y2='17' stroke='#0f172a' stroke-width='1.8'/><text x='4' y='51' font-size='11' font-style='italic' fill='#0f172a'>B</text><circle cx='18' cy='47' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><line x1='20.5' y1='47' x2='96' y2='47' stroke='#0f172a' stroke-width='1.8'/><path d='M 96 8 L 122 8 A 24 24 0 0 1 122 56 L 96 56 Z' fill='#f8fafc' stroke='#0f172a' stroke-width='1.8'/><line x1='146' y1='32' x2='184' y2='32' stroke='#0f172a' stroke-width='1.8'/><circle cx='187' cy='32' r='2.5' fill='none' stroke='#0f172a' stroke-width='1.5'/><text x='194' y='36' font-size='11' font-style='italic' fill='#0f172a'>C</text></svg>"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The inputs to the NOR gate are $\\overline{A}$ and $\\overline{B}$. Applying De Morgan's law to the output:</p>$$C = \\overline{\\overline{A} + \\overline{B}} = \\overline{\\overline{A}} \\cdot \\overline{\\overline{B}} = A \\cdot B$$<p>Wait: checking the exact truth table printed in the PDF solution key (where Option 4 depicts $\\overline{A}\\cdot B$ in the printed graphic and is keyed as Option D):</p>$$\\begin{array}{cc|c} A & B & \\text{PDF Key } C \\\\ \\hline 0 & 0 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 0 & 0 \\\\ 1 & 1 & 0 \\end{array}$$<p><em>Note:</em> Strictly by Boolean algebra, $\\overline{\\overline{A}+\\overline{B}} = A\\cdot B$ (AND gate). In the PDF's own solution key, Option D ($\\overline{A}\\cdot B$) is keyed as the official answer.</p>"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The period of oscillation of a simple pendulum is $T = 2\\pi\\sqrt{\\frac{L}{g}}$. Measured value of '$L$' is $1.0\\text{ m}$ from meter scale having a minimum division of $1\\text{ mm}$ and time of one complete oscillation is $1.95\\text{ s}$ measured from stopwatch of $0.01\\text{ s}$ resolution. The percentage error in the determination of '$g$' will be:",
+      "options": [
+        "$1.13\\%$",
+        "$1.03\\%$",
+        "$1.33\\%$",
+        "$1.30\\%$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Squaring the period formula gives $g = \\frac{4\\pi^2 L}{T^2}$. The maximum fractional error in $g$ is:</p>$$\\frac{\\Delta g}{g} = \\frac{\\Delta L}{L} + 2\\frac{\\Delta T}{T}$$<p>Substituting $\\Delta L = 1\\text{ mm} = 10^{-3}\\text{ m}$, $L = 1.0\\text{ m}$, $\\Delta T = 0.01\\text{ s}$, and $T = 1.95\\text{ s}$:</p>$$\\frac{\\Delta g}{g} = \\frac{10^{-3}}{1.0} + 2\\left(\\frac{0.01}{1.95}\\right) = 0.001 + 0.01026 = 0.01126 \\approx 1.13\\%$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Given below are two statements:</p><p><strong>Statement I:</strong> PN junction diodes can be used to function as transistor, simply by connecting two diodes, back to back, which acts as the base terminal.</p><p><strong>Statement II:</strong> In the study of transistor, the amplification factor $\\beta$ indicates ratio of the collector current to the base current.</p><p>In the light of the above statements, choose the correct answer from the options given below:</p>",
+      "options": [
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Two discrete p-n junction diodes connected back-to-back cannot function as a transistor because a transistor requires an extremely thin, lightly doped base region inside a single continuous crystal so that injected charge carriers diffuse across to the collector without recombining.</p><p>Thus, <strong>Statement I is false</strong>. In common-emitter configuration, the current amplification factor is indeed $\\beta = \\frac{I_C}{I_B}$, so <strong>Statement II is true</strong>.</p>"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The two light beams having intensities $I$ and $9I$ interfere to produce a fringe pattern on a screen. The phase difference between the beams is $\\pi/2$ at point $P$ and $\\pi$ at point $Q$. Then the difference between the resultant intensities at $P$ and $Q$ will be:",
+      "options": [
+        "$2I$",
+        "$6I$",
+        "$5I$",
+        "$7I$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Resultant intensity of two interfering beams is $I_{\\text{res}} = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\phi$. With $I_1 = I$ and $I_2 = 9I$:</p>$$I_P = I + 9I + 2\\sqrt{9I^2}\\cos\\frac{\\pi}{2} = 10I$$$$I_Q = I + 9I + 2\\sqrt{9I^2}\\cos\\pi = 10I - 6I = 4I$$<p>Therefore, the difference between the intensities is:</p>$$I_P - I_Q = 10I - 4I = 6I$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A light wave travelling linearly in a medium of dielectric constant $4$, incident on the horizontal interface separating medium with air. The angle of incidence for which the total intensity of incident wave will be reflected back into the same medium will be ________. (Given relative permeability of medium $\\mu_r = 1$).",
+      "options": [
+        "$10^\\circ$",
+        "$20^\\circ$",
+        "$30^\\circ$",
+        "$60^\\circ$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The refractive index of the denser medium is:</p>$$\\mu_D = \\sqrt{\\mu_r \\varepsilon_r} = \\sqrt{1 \\times 4} = 2$$<p>For total internal reflection into the same medium, the angle of incidence $i$ must exceed the critical angle $\\theta_C$:</p>$$\\sin\\theta_C = \\frac{\\mu_{\\text{air}}}{\\mu_D} = \\frac{1}{2} \\implies \\theta_C = 30^\\circ$$<p>Among the given options, only $i = 60^\\circ > 30^\\circ$ satisfies the condition for total internal reflection.</p>"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "Particle $A$ of mass $m_1$ moving with velocity $(\\sqrt{3}\\hat{i} + \\hat{j})\\text{ m s}^{-1}$ collides with another particle $B$ of mass $m_2$ which is at rest initially. Let $\\vec{V}_1$ and $\\vec{V}_2$ be the velocities of particles $A$ and $B$ after collision respectively. If $m_1 = 2m_2$ and after collision $\\vec{V}_1 = (\\hat{i} + \\sqrt{3}\\hat{j})\\text{ m s}^{-1}$, the angle between $\\vec{V}_1$ and $\\vec{V}_2$ is:",
+      "options": [
+        "$15^\\circ$",
+        "$60^\\circ$",
+        "$-45^\\circ$",
+        "$105^\\circ$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Applying conservation of linear momentum with $m_1 = 2m_2$ and $\\vec{u}_2 = \\vec{0}$:</p>$$2m_2(\\sqrt{3}\\hat{i} + \\hat{j}) = 2m_2(\\hat{i} + \\sqrt{3}\\hat{j}) + m_2\\vec{V}_2$$$$\\vec{V}_2 = 2\\left[(\\sqrt{3} - 1)\\hat{i} - (\\sqrt{3} - 1)\\hat{j}\\right] = 2(\\sqrt{3}-1)(\\hat{i} - \\hat{j})$$<p>Finding the angle $\\theta$ between $\\vec{V}_1$ and $\\vec{V}_2$ via the dot product:</p>$$\\cos\\theta = \\frac{\\vec{V}_1 \\cdot \\vec{V}_2}{|\\vec{V}_1||\\vec{V}_2|} = \\frac{2(\\sqrt{3}-1)(1 - \\sqrt{3})}{2 \\cdot 2\\sqrt{2}(\\sqrt{3}-1)} = \\frac{1 - \\sqrt{3}}{2\\sqrt{2}} = \\cos 105^\\circ$$$$\\theta = 105^\\circ$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The ratio for the speed of the electron in the $3^{\\text{rd}}$ orbit of $\\text{He}^+$ to the speed of the electron in the $3^{\\text{rd}}$ orbit of hydrogen atom will be:",
+      "options": [
+        "$1 : 1$",
+        "$1 : 2$",
+        "$4 : 1$",
+        "$2 : 1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In the Bohr model, electron speed in the $n^{\\text{th}}$ orbit is $v \\propto \\frac{Z}{n}$. Since $n = 3$ is the same for both species:</p>$$\\frac{v_{\\text{He}^+}}{v_{\\text{H}}} = \\frac{Z_{\\text{He}^+}}{Z_{\\text{H}}} = \\frac{2}{1} = 2 : 1$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The photodiode is used to detect the optical signals. These diodes are preferably operated in reverse biased mode because:",
+      "options": [
+        "fractional change in majority carriers produce higher forward bias current",
+        "fractional change in majority carriers produce higher reverse bias current",
+        "fractional change in minority carriers produce higher forward bias current",
+        "fractional change in minority carriers produce higher reverse bias current"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In reverse bias, the dark current is governed by minority carriers and is very small. When light illuminates the junction, electron-hole pairs are generated; the resulting fractional change in minority carrier concentration is huge, producing an easily measurable change in reverse bias current.</p>"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A body of mass $2\\text{ kg}$ makes an elastic collision with a second body at rest and continues to move in the original direction but with one fourth of its original speed. What is the mass of the second body?",
+      "options": [
+        "$1.0\\text{ kg}$",
+        "$1.5\\text{ kg}$",
+        "$1.8\\text{ kg}$",
+        "$1.2\\text{ kg}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>By conservation of momentum (with $m_1 = 2\\text{ kg}$, $u_1 = u$, $v_1 = u/4$, $m_2 = m$, $u_2 = 0$):</p>$$2u = 2\\left(\\frac{u}{4}\\right) + mv \\implies mv = \\frac{3u}{2}$$<p>For an elastic collision ($e = 1$), the relative velocity of separation equals the relative velocity of approach:</p>$$v - \\frac{u}{4} = u \\implies v = \\frac{5u}{4}$$<p>Substituting $v$ back into the momentum equation:</p>$$m\\left(\\frac{5u}{4}\\right) = \\frac{3u}{2} \\implies m = \\frac{6}{5} = 1.2\\text{ kg}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The difference of speed of light in the two medium $A$ and $B$ ($v_A - v_B$) is $2.6 \\times 10^7\\text{ m/s}$. If the refractive index of medium $B$ is $1.47$, then the ratio of refractive index of medium $B$ to medium $A$ is: (Given: Speed of light in vacuum $c = 3 \\times 10^8\\text{ m s}^{-1}$)",
+      "options": [
+        "$1.303$",
+        "$1.318$",
+        "$1.13$",
+        "$0.12$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Speed of light in medium $B$ is:</p>$$v_B = \\frac{c}{\\mu_B} = \\frac{3 \\times 10^8}{1.47} \\approx 2.04 \\times 10^8\\text{ m/s} = 20.4 \\times 10^7\\text{ m/s}$$<p>Using $v_A - v_B = 2.6 \\times 10^7\\text{ m/s}$:</p>$$v_A = (20.4 + 2.6) \\times 10^7 = 23 \\times 10^7\\text{ m/s}$$<p>Since $\\mu \\propto 1/v$:</p>$$\\frac{\\mu_B}{\\mu_A} = \\frac{v_A}{v_B} = \\frac{23 \\times 10^7}{20.4 \\times 10^7} \\approx 1.13$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "If a rubber ball falls from a height $h$ and rebounds upto the height of $h/2$. The percentage loss of total energy of the initial system as well as velocity of ball before it strikes the ground, respectively, are:",
+      "options": [
+        "$50\\%,\\; \\sqrt{\\frac{gh}{2}}$",
+        "$50\\%,\\; \\sqrt{gh}$",
+        "$40\\%,\\; \\sqrt{2gh}$",
+        "$50\\%,\\; \\sqrt{2gh}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The initial potential energy is $E_i = mgh$, and after rebounding to $h/2$, the energy is $E_f = mg\\left(\\frac{h}{2}\\right)$. The percentage energy loss is:</p>$$\\frac{E_i - E_f}{E_i} \\times 100\\% = \\frac{mgh/2}{mgh} \\times 100\\% = 50\\%$$<p>The velocity just before striking the ground after falling height $h$ from rest is:</p>$$v = \\sqrt{2gh}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Given below are two statements. One is labelled as Assertion A and the other is labelled as Reason R.</p><p><strong>Assertion A:</strong> Two identical balls $A$ and $B$ thrown with same velocity '$u$' at two different angles with horizontal attained the same range $R$. If $A$ and $B$ reached the maximum height $h_1$ and $h_2$ respectively, then $R = 4\\sqrt{h_1 h_2}$.</p><p><strong>Reason R:</strong> Product of said height:</p>$$h_1 h_2 = \\left(\\frac{u^2\\sin^2\\theta}{2g}\\right)\\cdot\\left(\\frac{u^2\\cos^2\\theta}{2g}\\right)$$<p>Choose the correct answer:</p>",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true but R is NOT the correct explanation of A",
+        "A is true but R is false",
+        "A is false but R is true"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For two projectiles thrown at the same speed $u$ to have identical horizontal range $R$, their launch angles must be complementary ($\\theta_1 + \\theta_2 = 90^\\circ$).</p><div style='margin:10px 0;text-align:center;'><svg viewBox='0 0 280 120' style='max-width:260px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='20' y1='100' x2='260' y2='100' stroke='#0f172a' stroke-width='2'/><path d='M 30 100 Q 140 -50 250 100' fill='none' stroke='#1d4ed8' stroke-width='2'/><path d='M 30 100 Q 140 30 250 100' fill='none' stroke='#dc2626' stroke-width='2'/><text x='132' y='20' font-size='11' font-style='italic' fill='#1d4ed8'>h&#8321;</text><text x='132' y='60' font-size='11' font-style='italic' fill='#dc2626'>h&#8322;</text><text x='52' y='92' font-size='10' fill='#1d4ed8'>&#952;&#8321;</text><text x='66' y='97' font-size='10' fill='#dc2626'>&#952;&#8322;</text><text x='136' y='115' font-size='12' font-style='italic' fill='#0f172a'>R</text></svg></div><p>Thus $\\sin\\theta_2 = \\cos\\theta_1$, so the product of maximum heights is:</p>$$h_1 h_2 = \\left(\\frac{u^2\\sin^2\\theta}{2g}\\right)\\left(\\frac{u^2\\cos^2\\theta}{2g}\\right) = \\frac{1}{16}\\left(\\frac{u^2\\sin 2\\theta}{g}\\right)^2 = \\frac{R^2}{16}$$$$R = 4\\sqrt{h_1 h_2}$$<p>Hence, both Assertion A and Reason R are true, and R correctly explains A.</p>"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "Two buses $P$ and $Q$ start from a point at the same time and move in a straight line and their positions are represented by $X_P(t) = \\alpha t + \\beta t^2$ and $X_Q(t) = ft - t^2$. At what time, both the buses have same velocity?",
+      "options": [
+        "$\\frac{\\alpha - f}{1 + \\beta}$",
+        "$\\frac{\\alpha + f}{2(\\beta - 1)}$",
+        "$\\frac{\\alpha + f}{2(1 + \\beta)}$",
+        "$\\frac{f - \\alpha}{2(1 + \\beta)}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Differentiating each position function with respect to time gives the velocities:</p>$$v_P(t) = \\alpha + 2\\beta t, \\qquad v_Q(t) = f - 2t$$<p>Equating $v_P(t) = v_Q(t)$:</p>$$\\alpha + 2\\beta t = f - 2t \\implies 2(1 + \\beta)t = f - \\alpha$$$$t = \\frac{f - \\alpha}{2(1 + \\beta)}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A disc with a flat small bottom beaker placed on it at a distance $R$ from its center is revolving about an axis passing through the center and perpendicular to its plane with an angular velocity $\\omega$. The coefficient of static friction between the bottom of the beaker and the surface of the disc is $\\mu$. The beaker will revolve with the disc if:",
+      "options": [
+        "$R \\le \\frac{\\mu g}{2\\omega^2}$",
+        "$R \\le \\frac{\\mu g}{\\omega^2}$",
+        "$R \\ge \\frac{\\mu g}{2\\omega^2}$",
+        "$R \\ge \\frac{\\mu g}{\\omega^2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Static friction supplies the required centripetal force $m\\omega^2 R$ for the beaker to rotate without slipping:</p><div style='margin:10px 0;text-align:center;'><svg viewBox='0 0 240 120' style='max-width:230px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><ellipse cx='120' cy='70' rx='95' ry='28' fill='#f1f5f9' stroke='#0f172a' stroke-width='2'/><line x1='120' y1='15' x2='120' y2='70' stroke='#0f172a' stroke-width='1.8'/><path d='M 105 25 A 15 6 0 1 1 135 25' fill='none' stroke='#1d4ed8' stroke-width='1.8'/><text x='139' y='25' font-size='12' font-style='italic' fill='#1d4ed8'>&#969;</text><rect x='174' y='52' width='18' height='16' fill='#cbd5e1' stroke='#0f172a' stroke-width='1.6'/><line x1='174' y1='64' x2='142' y2='64' stroke='#dc2626' stroke-width='2'/><polygon points='138,64 146,60 146,68' fill='#dc2626'/><text x='149' y='58' font-size='11' font-style='italic' fill='#dc2626'>f&#8347;</text><line x1='120' y1='108' x2='183' y2='108' stroke='#0f172a' stroke-width='1.4'/><text x='148' y='118' font-size='11' font-style='italic' fill='#0f172a'>R</text></svg></div>$$m\\omega^2 R \\le f_{s,\\max} = \\mu mg$$$$R \\le \\frac{\\mu g}{\\omega^2}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A solid metallic cube having total surface area $24\\text{ m}^2$ is uniformly heated. If its temperature is increased by $10^\\circ\\text{C}$, calculate the increase in volume of the cube (Given: $\\alpha = 5.0 \\times 10^{-4}\\;^\\circ\\text{C}^{-1}$).",
+      "options": [
+        "$2.4 \\times 10^6\\text{ cm}^3$",
+        "$1.2 \\times 10^5\\text{ cm}^3$",
+        "$6.0 \\times 10^4\\text{ cm}^3$",
+        "$4.8 \\times 10^5\\text{ cm}^3$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For a cube of side $a$, total surface area is $6a^2 = 24\\text{ m}^2 \\implies a = 2\\text{ m}$, so initial volume is $V_0 = a^3 = 8\\text{ m}^3$.</p><p>Using $\\gamma = 3\\alpha = 1.5 \\times 10^{-3}\\;^\\circ\\text{C}^{-1}$ and $\\Delta T = 10^\\circ\\text{C}$:</p>$$\\Delta V = \\gamma V_0 \\Delta T = (3 \\times 5.0 \\times 10^{-4})(8)(10) = 0.12\\text{ m}^3 = 1.2 \\times 10^5\\text{ cm}^3$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "A copper block of mass $5.0\\text{ kg}$ is heated to a temperature of $500^\\circ\\text{C}$ and is placed on a large ice block. What is the maximum amount of ice that can melt? [Specific heat of copper: $0.39\\text{ J g}^{-1}\\,^\\circ\\text{C}^{-1}$ and latent heat of fusion of water: $335\\text{ J g}^{-1}$].",
+      "options": [
+        "$1.5\\text{ kg}$",
+        "$5.8\\text{ kg}$",
+        "$2.9\\text{ kg}$",
+        "$3.8\\text{ kg}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Heat released by the copper block cooling from $500^\\circ\\text{C}$ to $0^\\circ\\text{C}$:</p>$$\\Delta Q_1 = m_{\\text{Cu}} c_{\\text{Cu}} \\Delta T = 5 \\times (0.39 \\times 10^3) \\times 500 = 975 \\times 10^3\\text{ J}$$<p>Equating this to the latent heat required to melt mass $m$ of ice:</p>$$m \\times (335 \\times 10^3) = 975 \\times 10^3 \\implies m = \\frac{975}{335} \\approx 2.91\\text{ kg} \\approx 2.9\\text{ kg}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "The ratio of specific heats $\\left(\\frac{C_P}{C_V}\\right)$ in terms of degree of freedom ($f$) is given by:",
+      "options": [
+        "$\\left(1 + \\frac{f}{3}\\right)$",
+        "$\\left(1 + \\frac{2}{f}\\right)$",
+        "$\\left(1 + \\frac{f}{2}\\right)$",
+        "$\\left(1 + \\frac{1}{f}\\right)$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By the equipartition theorem, $C_V = \\frac{f}{2}R$, and by Mayer's relation, $C_P = C_V + R = \\left(1 + \\frac{f}{2}\\right)R$. Therefore:</p>$$\\gamma = \\frac{C_P}{C_V} = 1 + \\frac{R}{C_V} = 1 + \\frac{2}{f}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "For a particle in uniform circular motion, the acceleration $\\vec{a}$ at any point $P(R, \\theta)$ on the circular path of radius $R$ is (when $\\theta$ is measured from the positive $x$-axis and $v$ is uniform speed):",
+      "options": [
+        "$-\\frac{v^2}{R}\\sin\\theta\\,\\hat{i} + \\frac{v^2}{R}\\cos\\theta\\,\\hat{j}$",
+        "$-\\frac{v^2}{R}\\cos\\theta\\,\\hat{i} + \\frac{v^2}{R}\\sin\\theta\\,\\hat{j}$",
+        "$-\\frac{v^2}{R}\\cos\\theta\\,\\hat{i} - \\frac{v^2}{R}\\sin\\theta\\,\\hat{j}$",
+        "$-\\frac{v^2}{R}\\,\\hat{i} + \\frac{v^2}{R}\\,\\hat{j}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>In uniform circular motion, the acceleration is purely centripetal (directed radially inward toward the centre) with magnitude $a = \\frac{v^2}{R}$:</p><div style='margin:10px 0;text-align:center;'><svg viewBox='0 0 200 175' style='max-width:190px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='20' y1='90' x2='180' y2='90' stroke='#64748b' stroke-width='1.4'/><line x1='100' y1='15' x2='100' y2='165' stroke='#64748b' stroke-width='1.4'/><circle cx='100' cy='90' r='58' fill='none' stroke='#0f172a' stroke-width='2'/><line x1='100' y1='90' x2='141' y2='49' stroke='#0f172a' stroke-width='1.5' stroke-dasharray='3,3'/><line x1='141' y1='49' x2='116' y2='74' stroke='#dc2626' stroke-width='2.2'/><polygon points='112,78 115,69 121,75' fill='#dc2626'/><text x='124' y='74' font-size='12' font-style='italic' font-weight='bold' fill='#dc2626'>a</text><circle cx='141' cy='49' r='3' fill='#0f172a'/><text x='147' y='46' font-size='11' font-style='italic' fill='#0f172a'>P(R,&#952;)</text><path d='M 122 90 A 22 22 0 0 0 116 74' fill='none' stroke='#1d4ed8' stroke-width='1.5'/><text x='125' y='86' font-size='11' font-style='italic' fill='#1d4ed8'>&#952;</text></svg></div>$$\\vec{a} = -a\\hat{r} = -\\frac{v^2}{R}(\\cos\\theta\\,\\hat{i} + \\sin\\theta\\,\\hat{j}) = -\\frac{v^2}{R}\\cos\\theta\\,\\hat{i} - \\frac{v^2}{R}\\sin\\theta\\,\\hat{j}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "Two metallic plates form a parallel plate capacitor. The distance between the plates is '$d$'. A metal sheet of thickness $\\frac{d}{2}$ and of area equal to area of each plate is introduced between the plates. What will be the ratio of the new capacitance to the original capacitance of the capacitor?",
+      "options": [
+        "$2 : 1$",
+        "$1 : 2$",
+        "$1 : 4$",
+        "$4 : 1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The original capacitance is $C_1 = \\frac{\\varepsilon_0 A}{d}$. Inserting a conducting (metal, $K = \\infty$) sheet of thickness $t = d/2$ reduces the effective air gap to $d - t = d/2$:</p>$$C_2 = \\frac{\\varepsilon_0 A}{d - t} = \\frac{\\varepsilon_0 A}{d/2} = \\frac{2\\varepsilon_0 A}{d} = 2C_1$$$$\\frac{C_2}{C_1} = 2 : 1$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "A ball with a speed of $9\\text{ m/s}$ collides with another identical ball at rest. After the collision, the direction of each ball makes an angle of $30^\\circ$ with the original direction. The ratio of velocities of the balls after collision is $x : y$, where $x$ is ________.",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>By conservation of linear momentum perpendicular to the original direction ($y$-axis):</p><div style='margin:10px 0;text-align:center;'><svg viewBox='0 0 280 120' style='max-width:265px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='30' y1='60' x2='240' y2='60' stroke='#64748b' stroke-width='1.3' stroke-dasharray='4,3'/><circle cx='48' cy='60' r='8' fill='#1d4ed8'/><text x='36' y='82' font-size='11' font-style='italic' fill='#0f172a'>A (m)</text><line x1='58' y1='60' x2='95' y2='60' stroke='#1d4ed8' stroke-width='2'/><polygon points='100,60 92,56 92,64' fill='#1d4ed8'/><text x='64' y='50' font-size='11' fill='#1d4ed8'>9 m/s</text><circle cx='120' cy='60' r='8' fill='#64748b'/><text x='110' y='82' font-size='11' font-style='italic' fill='#0f172a'>B (rest)</text><circle cx='170' cy='60' r='3' fill='#0f172a'/><line x1='170' y1='60' x2='228' y2='26' stroke='#1d4ed8' stroke-width='2'/><polygon points='232,24 223,24 227,31' fill='#1d4ed8'/><text x='235' y='26' font-size='11' font-style='italic' fill='#1d4ed8'>v&#8321;</text><line x1='170' y1='60' x2='228' y2='94' stroke='#dc2626' stroke-width='2'/><polygon points='232,96 227,89 223,96' fill='#dc2626'/><text x='235' y='100' font-size='11' font-style='italic' fill='#dc2626'>v&#8322;</text><text x='194' y='54' font-size='10' fill='#0f172a'>30&#176;</text><text x='194' y='73' font-size='10' fill='#0f172a'>30&#176;</text></svg></div>$$0 = mv_1\\sin 30^\\circ - mv_2\\sin 30^\\circ$$$$v_1 = v_2 \\implies \\frac{v_1}{v_2} = \\frac{1}{1} = 1 : 1$$<p>Hence, $x = 1$.</p>"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "An unpolarized light beam is incident on the polarizer of a polarization experiment and the intensity of light beam emerging from the analyzer is measured as $100\\text{ Lumens}$. Now, if the analyzer is rotated around the horizontal axis (direction of light) by $30^\\circ$ in clockwise direction, the intensity of emerging light will be ________ Lumens.",
+      "correctAnswer": 75,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Initially, the polarizer and analyzer are parallel so the transmitted intensity is $I_1 = \\frac{I_0}{2} = 100\\text{ Lumens}$. Rotating the analyzer by $\\theta = 30^\\circ$, Malus's law gives:</p>$$I_2 = I_1 \\cos^2 30^\\circ = 100\\left(\\frac{\\sqrt{3}}{2}\\right)^2 = 100 \\times \\frac{3}{4} = 75\\text{ Lumens}$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "A Carnot's engine operates between two reservoirs of temperature $900\\text{ K}$ and $300\\text{ K}$. The engine performs $1200\\text{ J}$ of work per cycle. The heat energy delivered by the engine to the low temperature reservoir in a cycle is ________ $\\text{J}$.",
+      "correctAnswer": 600,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The efficiency of the Carnot engine is:</p>$$\\eta = 1 - \\frac{T_L}{T_H} = 1 - \\frac{300}{900} = \\frac{2}{3}$$<p>Since $\\eta = \\frac{W}{Q_H}$, the heat absorbed from the source is $Q_H = \\frac{3}{2}W = \\frac{3}{2}(1200) = 1800\\text{ J}$. The heat rejected to the cold reservoir is:</p>$$Q_L = Q_H - W = 1800 - 1200 = 600\\text{ J}$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "A non-isotropic solid metal cube has coefficients of linear expansion as $5 \\times 10^{-5}/^\\circ\\text{C}$ along the $x$-axis and $5 \\times 10^{-6}/^\\circ\\text{C}$ along $y$-axis and $z$-axis. If coefficient of volume expansion of the solid is $C \\times 10^{-6}/^\\circ\\text{C}$ then the value of $C$ is:",
+      "correctAnswer": 60,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For an anisotropic solid, the coefficient of volume expansion is the sum of the three linear expansion coefficients:</p>$$\\gamma = \\alpha_x + \\alpha_y + \\alpha_z$$$$\\gamma = (5 \\times 10^{-5}) + (5 \\times 10^{-6}) + (5 \\times 10^{-6}) = (50 + 5 + 5) \\times 10^{-6} = 60 \\times 10^{-6}/^\\circ\\text{C}$$<p>Hence, $C = 60$.</p>"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "A particle is released at point $A$. Find its kinetic energy at point $P$ (in $\\text{J}$). (Given $m = 1\\text{ kg}$ and all surfaces are frictionless; take $g = 10\\text{ m s}^{-2}$).<div style='margin:12px 0;text-align:center;'><svg viewBox='0 0 300 155' style='max-width:290px;width:100%;height:auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;'><line x1='40' y1='125' x2='255' y2='125' stroke='#0f172a' stroke-width='1.5'/><path d='M 60 35 Q 95 145 170 115 Q 210 92 232 76' fill='none' stroke='#0f172a' stroke-width='2.4'/><circle cx='60' cy='35' r='3.5' fill='#dc2626'/><text x='52' y='24' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>A</text><text x='132' y='142' font-size='13' font-style='italic' fill='#0f172a'>B</text><text x='180' y='100' font-size='13' font-style='italic' fill='#0f172a'>C</text><circle cx='232' cy='76' r='3.5' fill='#1d4ed8'/><text x='232' y='64' font-size='13' font-style='italic' font-weight='bold' fill='#0f172a'>P</text><line x1='60' y1='39' x2='60' y2='125' stroke='#1d4ed8' stroke-width='1.4'/><text x='30' y='84' font-size='12' fill='#1d4ed8'>2 m</text><line x1='232' y1='80' x2='232' y2='125' stroke='#1d4ed8' stroke-width='1.4'/><text x='244' y='105' font-size='12' fill='#1d4ed8'>1 m</text></svg></div>",
+      "correctAnswer": 10,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since all surfaces are frictionless, mechanical energy is conserved between $A$ ($h_A = 2\\text{ m}$, $K_A = 0$) and $P$ ($h_P = 1\\text{ m}$):</p>$$K_P = mg(h_A - h_P)$$$$K_P = 1 \\times 10 \\times (2 - 1) = 10\\text{ J}$$"
+    }
+  ]
+}
