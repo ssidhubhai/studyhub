@@ -3233,6 +3233,18 @@
       .cbt-action-bar { padding: 10px 12px; }
       .cbt-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cbt-review-opts { grid-template-columns: 1fr; }
+      .cbt-report-view { padding: 14px 10px 44px; }
+      .cbt-setup-topbar { flex-wrap: wrap; gap: 8px; }
+      .cbt-setup-topbar .runner-attempt-tag { white-space: normal; flex-shrink: 1; }
+      .cbt-report-hero { padding: 16px; gap: 12px; }
+      .cbt-report-actions { width: 100%; }
+      .cbt-report-actions .btn { flex: 1 1 auto; min-height: 38px; justify-content: center; }
+      .cbt-panel-card { padding: 14px; }
+      .pdf-export-dialog { max-width: 100%; margin: 0; }
+      .pdf-option-card { padding: 11px 12px; gap: 10px; flex-wrap: wrap; }
+      #pdfExportModalHost .modal-foot { flex-direction: column; align-items: stretch; }
+      #pdfExportModalHost .modal-foot-right { width: 100%; margin-left: 0; justify-content: stretch; }
+      #pdfExportModalHost .modal-foot-right .btn { flex: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3346,6 +3358,55 @@
       flex-shrink: 0;
     }
 
+    .pdf-ready-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .pdf-ready-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .pdf-ready-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .pdf-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .pdf-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 100ms linear;
+    }
+
+    .pdf-ready-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     /* Print-Only Vector PDF Host */
     #pdfPrintRootHost {
       display: none;
@@ -3356,6 +3417,7 @@
         margin: 12mm;
       }
       html, body {
+        position: static !important;
         background: #ffffff !important;
         color: #0f172a !important;
         height: auto !important;
@@ -3367,6 +3429,7 @@
         display: none !important;
       }
       #pdfPrintRootHost {
+        position: static !important;
         display: block !important;
         background: #ffffff !important;
         color: #0f172a !important;
@@ -3484,6 +3547,10 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
+      .print-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
       .print-table th, .print-table td {
         border: 1px solid #cbd5e1;
         padding: 5px 7px;
@@ -3508,8 +3575,6 @@
         border-radius: 6px;
         padding: 10px 12px;
         background: #ffffff;
-        break-inside: avoid;
-        page-break-inside: avoid;
       }
       .print-q-card.is-correct { border-left-color: #16a34a; }
       .print-q-card.is-wrong { border-left-color: #dc2626; }
@@ -3523,6 +3588,8 @@
         margin-bottom: 8px;
         border-bottom: 1px solid #e2e8f0;
         font-size: 8.8pt;
+        break-after: avoid;
+        page-break-after: avoid;
       }
       .print-q-meta {
         display: flex;
@@ -3561,8 +3628,9 @@
       }
       .print-q-body img, .print-sol-box img, .print-q-body svg:not(.katex svg), .print-sol-box svg:not(.katex svg) {
         max-width: 100%;
-        max-height: 220px;
+        max-height: 200px;
         height: auto;
+        object-fit: contain;
       }
       .print-opts-grid {
         display: grid;
@@ -3578,6 +3646,8 @@
         border: 1px solid #cbd5e1;
         border-radius: 5px;
         font-size: 9pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .print-opt.is-correct-opt {
         border-color: #16a34a;
@@ -3614,6 +3684,8 @@
         border-radius: 5px;
         font-size: 8.8pt;
         margin-bottom: 8px;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .print-sol-box {
         border: 1px solid #bfdbfe;
@@ -3621,8 +3693,6 @@
         border-radius: 5px;
         padding: 7px 10px;
         font-size: 9pt;
-        break-inside: avoid;
-        page-break-inside: avoid;
       }
       .print-sol-title {
         font-size: 7.5pt;
@@ -3630,6 +3700,8 @@
         text-transform: uppercase;
         color: #1d4ed8;
         margin-bottom: 4px;
+        break-after: avoid;
+        page-break-after: avoid;
       }
     }
 
@@ -3684,79 +3756,320 @@
       background: var(--surface-hover);
     }
 
-    .starred-list {
+    #starredView {
+      padding-top: 8px;
+      scroll-margin-top: 76px;
+    }
+
+    .starred-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .starred-toolbar {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
     }
 
-    .starred-card {
+    .starred-toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .starred-toolbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .starred-toolbar .search-wrap {
+      flex: 1 1 260px;
+      max-width: none;
+      min-width: 0;
+    }
+
+    .starred-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .starred-group {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      transition: border-color 140ms var(--ease);
     }
 
-    .starred-card.is-expanded {
-      border-color: var(--border-strong);
-    }
-
-    .starred-card-head {
-      padding: 15px 18px;
+    .starred-group-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
     }
 
-    .starred-card-main {
+    .starred-group.is-collapsed .starred-group-head {
+      border-bottom-color: transparent;
+    }
+
+    .starred-group-toggle {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .starred-group-toggle:hover .starred-group-title {
+      color: var(--accent);
+    }
+
+    .starred-group-chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 150ms var(--ease);
+    }
+
+    .starred-group.is-collapsed .starred-group-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .starred-group-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+
+    .starred-group-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      transition: color 140ms var(--ease);
+    }
+
+    .starred-group-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .starred-group-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+
+    .starred-group-attempt-btn {
+      flex-shrink: 0;
+      min-height: 32px;
+      padding: 4px 11px;
+    }
+
+    .starred-group-rows {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+    }
+
+    .starred-row + .starred-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .starred-row.is-expanded {
+      background: var(--surface);
+    }
+
+    .starred-row-head {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .starred-row-head:hover {
+      background: var(--surface-subtle);
+    }
+
+    .starred-row-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       min-width: 0;
       flex: 1;
       cursor: pointer;
     }
 
-    .starred-card-kicker {
+    .starred-q-badge {
+      min-width: 52px;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .starred-row-meta {
+      min-width: 0;
+      flex: 1;
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
     }
 
-    .starred-q-num {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .starred-card-title {
-      font-family: var(--font-display);
-      font-size: 0.98rem;
+    .starred-row-test {
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
     }
 
-    .starred-card-actions {
+    .starred-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .starred-row-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .starred-row-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    .starred-card-body {
+    .starred-view-btn {
+      min-height: 30px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+    }
+
+    .starred-unstar-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--warning-border);
+      background: var(--warning-soft);
+      color: var(--warning);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+
+    .starred-unstar-btn:hover {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .starred-unstar-btn:hover {
+      color: #0b111e;
+    }
+
+    .starred-unstar-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .starred-row-body {
       border-top: 1px solid var(--border);
-      padding: 16px 18px 18px;
+      padding: 14px 16px 16px;
       background: var(--bg);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .starred-toolbar { padding: 12px; }
+      .starred-toolbar-top { align-items: stretch; }
+      .starred-toolbar-actions { flex-direction: column; align-items: stretch; }
+      .starred-toolbar .search-wrap { flex: none; width: 100%; }
+      #attemptStarredBtn { width: 100%; justify-content: center; }
+      .starred-group-head { padding: 11px 12px; flex-wrap: wrap; gap: 10px; }
+      .starred-group-attempt-btn { min-height: 34px; }
+      .starred-row-head { padding: 10px 12px; gap: 8px; }
+      .starred-q-badge { min-width: 46px; font-size: 0.75rem; }
+      .starred-view-btn { min-height: 34px; }
+      .starred-unstar-btn { width: 34px; height: 34px; }
+      .starred-row-body { padding: 12px; }
     }
   </style>
 </head>
@@ -3995,41 +4308,47 @@
 
     <!-- Starred Questions View -->
     <section id="starredView" aria-label="Starred Questions" hidden>
-      <section class="library-head" aria-label="Starred questions overview">
+      <section class="starred-head" aria-label="Starred questions overview">
         <div>
           <h1 class="library-title">Starred Questions</h1>
           <p id="starredMetaText" class="library-meta">0 starred questions saved locally</p>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <button type="button" id="attemptStarredBtn" class="btn btn-primary" disabled>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-            <span>Attempt Starred Questions</span>
-          </button>
-        </div>
       </section>
 
-      <section class="toolbar" aria-label="Filter starred questions">
-        <nav id="starredSubjectFilters" class="subject-pills" aria-label="Filter starred questions by subject"></nav>
-        <div class="search-wrap" style="min-width:260px">
-          <span class="search-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-          </span>
-          <input
-            type="search"
-            id="starredSearchInput"
-            class="search-input"
-            placeholder="Search starred by test, PYQ tag, or Q#..."
-            aria-label="Search starred questions"
-            autocomplete="off"
-          />
-          <button type="button" id="starredClearSearchBtn" class="search-clear" aria-label="Clear starred search" hidden>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
+      <section class="starred-toolbar" aria-label="Filter and launch starred questions">
+        <div class="starred-toolbar-top">
+          <nav id="starredSubjectFilters" class="subject-pills" aria-label="Filter starred questions by subject"></nav>
+          <div id="starredSortControls" class="segmented" role="group" aria-label="Sort starred questions">
+            <button type="button" class="seg-btn" data-starred-sort="by-test" aria-pressed="true">By Test</button>
+            <button type="button" class="seg-btn" data-starred-sort="recent" aria-pressed="false">Recently Starred</button>
+          </div>
+        </div>
+        <div class="starred-toolbar-actions">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="starredSearchInput"
+              class="search-input"
+              placeholder="Search starred by test, PYQ tag, or Q#..."
+              aria-label="Search starred questions"
+              autocomplete="off"
+            />
+            <button type="button" id="starredClearSearchBtn" class="search-clear" aria-label="Clear starred search" hidden>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <button type="button" id="attemptStarredBtn" class="btn btn-primary" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Attempt Filtered (0)</span>
           </button>
         </div>
       </section>
@@ -6406,7 +6725,9 @@
         starredFilter: {
           subject: 'All',
           query: '',
-          expandedIds: new Set()
+          sortMode: 'by-test',
+          expandedIds: new Set(),
+          collapsedGroupIds: new Set()
         },
         cbtCache: null,
         examGuardPushed: false,
@@ -6500,6 +6821,7 @@
         starredMetaText: document.getElementById('starredMetaText'),
         attemptStarredBtn: document.getElementById('attemptStarredBtn'),
         starredSubjectFilters: document.getElementById('starredSubjectFilters'),
+        starredSortControls: document.getElementById('starredSortControls'),
         starredSearchInput: document.getElementById('starredSearchInput'),
         starredClearSearchBtn: document.getElementById('starredClearSearchBtn'),
         starredList: document.getElementById('starredList'),
@@ -6805,6 +7127,7 @@
         state.readerProgress = {};
         setBookmarksState([]);
         state.starredFilter.expandedIds.clear();
+        state.starredFilter.collapsedGroupIds.clear();
         if (global.StudyHubDB && typeof global.StudyHubDB.clearAllStores === 'function') {
           await global.StudyHubDB.clearAllStores();
         }
@@ -10612,6 +10935,7 @@
 
         if (isReader) renderReaderLibrary();
         if (isStarred) renderStarredView();
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
       function getFilteredStarredBookmarks() {
@@ -10759,9 +11083,169 @@
         });
       }
 
+      function renderStarredSortControls() {
+        if (!els.starredSortControls) return;
+        const mode = state.starredFilter.sortMode === 'recent' ? 'recent' : 'by-test';
+        els.starredSortControls.querySelectorAll('button[data-starred-sort]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.starredSort === mode));
+        });
+      }
+
+      function getSortedGroupedStarred(filtered) {
+        if (global.StudyHubHelpers && typeof global.StudyHubHelpers.groupAndSortBookmarks === 'function') {
+          return global.StudyHubHelpers.groupAndSortBookmarks(filtered);
+        }
+        const groupsMap = new Map();
+        filtered.forEach((bm) => {
+          const testId = String(bm.testId || 'unknown');
+          if (!groupsMap.has(testId)) {
+            groupsMap.set(testId, {
+              testId,
+              testTitle: bm.testTitle || 'Untitled Test',
+              subject: bm.subject || 'All',
+              newestAt: 0,
+              items: []
+            });
+          }
+          const g = groupsMap.get(testId);
+          g.items.push(bm);
+          const ts = Date.parse(bm.createdAt || '') || 0;
+          if (ts > g.newestAt) g.newestAt = ts;
+        });
+        const groups = Array.from(groupsMap.values());
+        groups.forEach((g) => {
+          g.items.sort((a, b) => ((Number(a.number) || 0) - (Number(b.number) || 0)) || String(a.qId || '').localeCompare(String(b.qId || '')));
+        });
+        groups.sort((a, b) => (b.newestAt - a.newestAt) || a.testTitle.localeCompare(b.testTitle));
+        return groups;
+      }
+
+      function getSortedRecentStarred(filtered) {
+        if (global.StudyHubHelpers && typeof global.StudyHubHelpers.sortBookmarksRecent === 'function') {
+          return global.StudyHubHelpers.sortBookmarksRecent(filtered);
+        }
+        return [...filtered].sort((a, b) => (Date.parse(b.createdAt || '') || 0) - (Date.parse(a.createdAt || '') || 0));
+      }
+
+      function buildCompactStarredRow(bm, options = {}) {
+        const showTestMeta = Boolean(options.showTestMeta);
+        const isExpanded = state.starredFilter.expandedIds.has(bm.id);
+
+        const row = document.createElement('div');
+        row.className = 'starred-row' + (isExpanded ? ' is-expanded' : '');
+        row.dataset.bookmarkId = bm.id;
+
+        const head = document.createElement('div');
+        head.className = 'starred-row-head';
+
+        const main = document.createElement('div');
+        main.className = 'starred-row-main';
+        main.setAttribute('role', 'button');
+        main.setAttribute('tabindex', '0');
+        main.setAttribute('aria-expanded', String(isExpanded));
+
+        const qBadge = document.createElement('span');
+        qBadge.className = 'starred-q-badge';
+        qBadge.textContent = `Q${bm.number}`;
+
+        const meta = document.createElement('div');
+        meta.className = 'starred-row-meta';
+
+        if (showTestMeta) {
+          const testName = document.createElement('span');
+          testName.className = 'starred-row-test';
+          testName.textContent = bm.testTitle || 'Untitled Test';
+          meta.appendChild(testName);
+        }
+
+        if (bm.pyqTag) {
+          const pyqTag = document.createElement('span');
+          pyqTag.className = 'starred-tag';
+          pyqTag.textContent = bm.pyqTag;
+          meta.appendChild(pyqTag);
+        }
+
+        if (!bm.pyqTag || showTestMeta) {
+          const subText = document.createElement('span');
+          subText.className = 'starred-row-sub';
+          subText.textContent = showTestMeta ? `· ${bm.subject}` : bm.subject;
+          meta.appendChild(subText);
+        }
+
+        main.append(qBadge, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'starred-row-actions';
+
+        const viewBtn = document.createElement('button');
+        viewBtn.type = 'button';
+        viewBtn.className = 'btn btn-sm starred-view-btn';
+        viewBtn.textContent = isExpanded ? 'Hide' : 'View';
+
+        const unstarBtn = document.createElement('button');
+        unstarBtn.type = 'button';
+        unstarBtn.className = 'starred-unstar-btn';
+        unstarBtn.setAttribute('aria-label', `Unstar Q${bm.number} from ${bm.testTitle}`);
+        unstarBtn.setAttribute('title', 'Unstar question');
+        unstarBtn.innerHTML = ICONS.star;
+        unstarBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          if (global.StudyHubDB && typeof global.StudyHubDB.removeBookmark === 'function') {
+            await global.StudyHubDB.removeBookmark(bm.id).catch(() => {});
+          }
+          setBookmarksState(state.bookmarks.filter((b) => b.id !== bm.id));
+          state.starredFilter.expandedIds.delete(bm.id);
+          renderStarredView();
+          showToast(`Removed Q${bm.number} from Starred Questions`);
+        });
+
+        actions.append(viewBtn, unstarBtn);
+        head.append(main, actions);
+        row.appendChild(head);
+
+        const bodyEl = document.createElement('div');
+        bodyEl.className = 'starred-row-body';
+        bodyEl.hidden = !isExpanded;
+        row.appendChild(bodyEl);
+
+        const handleToggleExpand = () => {
+          const open = !state.starredFilter.expandedIds.has(bm.id);
+          if (open) {
+            state.starredFilter.expandedIds.add(bm.id);
+            row.classList.add('is-expanded');
+            bodyEl.hidden = false;
+            viewBtn.textContent = 'Hide';
+            main.setAttribute('aria-expanded', 'true');
+            renderExpandedStarredBody(bm, bodyEl);
+          } else {
+            state.starredFilter.expandedIds.delete(bm.id);
+            row.classList.remove('is-expanded');
+            bodyEl.hidden = true;
+            viewBtn.textContent = 'View';
+            main.setAttribute('aria-expanded', 'false');
+          }
+        };
+
+        main.addEventListener('click', handleToggleExpand);
+        main.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleToggleExpand();
+          }
+        });
+        viewBtn.addEventListener('click', handleToggleExpand);
+
+        if (isExpanded) {
+          renderExpandedStarredBody(bm, bodyEl);
+        }
+
+        return row;
+      }
+
       function renderStarredView() {
         renderBookmarkCountChrome();
         renderStarredSubjectFilters();
+        renderStarredSortControls();
 
         const filtered = getFilteredStarredBookmarks();
         const total = state.bookmarks.length;
@@ -10772,9 +11256,7 @@
         els.attemptStarredBtn.disabled = filtered.length === 0;
         const btnLabel = els.attemptStarredBtn.querySelector('span');
         if (btnLabel) {
-          btnLabel.textContent = filtered.length > 0
-            ? `Attempt Starred Questions (${filtered.length})`
-            : 'Attempt Starred Questions';
+          btnLabel.textContent = `Attempt Filtered (${filtered.length})`;
         }
 
         els.starredList.textContent = '';
@@ -10833,122 +11315,119 @@
         els.starredEmptyState.hidden = true;
         els.starredList.hidden = false;
         const frag = document.createDocumentFragment();
+        const sortMode = state.starredFilter.sortMode === 'recent' ? 'recent' : 'by-test';
 
-        filtered.forEach((bm) => {
-          const isExpanded = state.starredFilter.expandedIds.has(bm.id);
+        if (sortMode === 'recent') {
           const card = document.createElement('article');
-          card.className = 'starred-card' + (isExpanded ? ' is-expanded' : '');
+          card.className = 'starred-group';
+          const rowsWrap = document.createElement('div');
+          rowsWrap.className = 'starred-group-rows';
+          getSortedRecentStarred(filtered).forEach((bm) => {
+            rowsWrap.appendChild(buildCompactStarredRow(bm, { showTestMeta: true }));
+          });
+          card.appendChild(rowsWrap);
+          frag.appendChild(card);
+          els.starredList.appendChild(frag);
+          return;
+        }
 
-          const head = document.createElement('div');
-          head.className = 'starred-card-head';
+        const groups = getSortedGroupedStarred(filtered);
+        groups.forEach((group) => {
+          const isCollapsed = state.starredFilter.collapsedGroupIds.has(group.testId);
+          const groupCard = document.createElement('article');
+          groupCard.className = 'starred-group' + (isCollapsed ? ' is-collapsed' : '');
+          groupCard.dataset.testId = group.testId;
 
-          const main = document.createElement('div');
-          main.className = 'starred-card-main';
-          main.setAttribute('role', 'button');
-          main.setAttribute('tabindex', '0');
-          main.setAttribute('aria-expanded', String(isExpanded));
-
-          const kicker = document.createElement('div');
-          kicker.className = 'starred-card-kicker';
-          const qNum = document.createElement('span');
-          qNum.className = 'starred-q-num';
-          qNum.textContent = `Q${bm.number}`;
-          const subSpan = document.createElement('span');
-          subSpan.textContent = `· ${bm.subject}`;
-          kicker.append(qNum, subSpan);
-          if (bm.pyqTag) {
-            const pyqSpan = document.createElement('span');
-            pyqSpan.textContent = `· ${bm.pyqTag}`;
-            kicker.appendChild(pyqSpan);
-          }
-
-          const title = document.createElement('div');
-          title.className = 'starred-card-title';
-          title.textContent = bm.testTitle;
-
-          main.append(kicker, title);
-
-          const actions = document.createElement('div');
-          actions.className = 'starred-card-actions';
+          const groupHead = document.createElement('div');
+          groupHead.className = 'starred-group-head';
 
           const toggleBtn = document.createElement('button');
           toggleBtn.type = 'button';
-          toggleBtn.className = 'btn btn-sm';
-          toggleBtn.textContent = isExpanded ? 'Collapse' : 'View Question';
+          toggleBtn.className = 'starred-group-toggle';
+          toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
 
-          const unstarBtn = document.createElement('button');
-          unstarBtn.type = 'button';
-          unstarBtn.className = 'star-btn is-starred';
-          unstarBtn.setAttribute('aria-label', `Unstar Q${bm.number} from ${bm.testTitle}`);
-          unstarBtn.innerHTML = ICONS.star + '<span>Unstar</span>';
-          unstarBtn.addEventListener('click', async (e) => {
+          const chevron = document.createElement('span');
+          chevron.className = 'starred-group-chevron';
+          chevron.setAttribute('aria-hidden', 'true');
+          chevron.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+          const info = document.createElement('div');
+          info.className = 'starred-group-info';
+
+          const titleEl = document.createElement('span');
+          titleEl.className = 'starred-group-title';
+          titleEl.textContent = group.testTitle;
+
+          const metaEl = document.createElement('span');
+          metaEl.className = 'starred-group-meta';
+
+          const subEl = document.createElement('span');
+          subEl.textContent = group.subject;
+
+          const countPill = document.createElement('span');
+          countPill.className = 'starred-group-count';
+          countPill.textContent = `${group.items.length} ${group.items.length === 1 ? 'Q' : 'Qs'}`;
+
+          metaEl.append(subEl, countPill);
+          info.append(titleEl, metaEl);
+          toggleBtn.append(chevron, info);
+
+          const attemptGroupBtn = document.createElement('button');
+          attemptGroupBtn.type = 'button';
+          attemptGroupBtn.className = 'btn btn-sm btn-primary starred-group-attempt-btn';
+          attemptGroupBtn.innerHTML = ICONS.play + `<span>Attempt (${group.items.length})</span>`;
+          attemptGroupBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (global.StudyHubDB && typeof global.StudyHubDB.removeBookmark === 'function') {
-              await global.StudyHubDB.removeBookmark(bm.id).catch(() => {});
-            }
-            setBookmarksState(state.bookmarks.filter((b) => b.id !== bm.id));
-            state.starredFilter.expandedIds.delete(bm.id);
-            renderStarredView();
-            showToast(`Removed Q${bm.number} from Starred Questions`);
+            launchStarredQuestionsExam(group.items, group.testTitle);
           });
 
-          actions.append(toggleBtn, unstarBtn);
-          head.append(main, actions);
-          card.appendChild(head);
+          const rowsWrap = document.createElement('div');
+          rowsWrap.className = 'starred-group-rows';
+          rowsWrap.hidden = isCollapsed;
 
-          const bodyEl = document.createElement('div');
-          bodyEl.className = 'starred-card-body';
-          bodyEl.hidden = !isExpanded;
-          card.appendChild(bodyEl);
+          group.items.forEach((bm) => {
+            rowsWrap.appendChild(buildCompactStarredRow(bm, { showTestMeta: false }));
+          });
 
-          const handleToggleExpand = () => {
-            const open = !state.starredFilter.expandedIds.has(bm.id);
-            if (open) {
-              state.starredFilter.expandedIds.add(bm.id);
-              card.classList.add('is-expanded');
-              bodyEl.hidden = false;
-              toggleBtn.textContent = 'Collapse';
-              main.setAttribute('aria-expanded', 'true');
-              renderExpandedStarredBody(bm, bodyEl);
+          toggleBtn.addEventListener('click', () => {
+            const nextCollapsed = !state.starredFilter.collapsedGroupIds.has(group.testId);
+            if (nextCollapsed) {
+              state.starredFilter.collapsedGroupIds.add(group.testId);
             } else {
-              state.starredFilter.expandedIds.delete(bm.id);
-              card.classList.remove('is-expanded');
-              bodyEl.hidden = true;
-              toggleBtn.textContent = 'View Question';
-              main.setAttribute('aria-expanded', 'false');
+              state.starredFilter.collapsedGroupIds.delete(group.testId);
             }
-          };
-
-          main.addEventListener('click', handleToggleExpand);
-          main.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleToggleExpand();
-            }
+            groupCard.classList.toggle('is-collapsed', nextCollapsed);
+            toggleBtn.setAttribute('aria-expanded', String(!nextCollapsed));
+            rowsWrap.hidden = nextCollapsed;
           });
-          toggleBtn.addEventListener('click', handleToggleExpand);
 
-          if (isExpanded) {
-            renderExpandedStarredBody(bm, bodyEl);
-          }
-
-          frag.appendChild(card);
+          groupHead.append(toggleBtn, attemptGroupBtn);
+          groupCard.append(groupHead, rowsWrap);
+          frag.appendChild(groupCard);
         });
 
         els.starredList.appendChild(frag);
       }
 
-      async function launchStarredQuestionsExam() {
-        const filtered = getFilteredStarredBookmarks();
-        if (filtered.length === 0) return;
+      async function launchStarredQuestionsExam(overrideBookmarks, overrideTitle) {
+        let targetBookmarks;
+        if (Array.isArray(overrideBookmarks)) {
+          targetBookmarks = overrideBookmarks;
+        } else {
+          const filtered = getFilteredStarredBookmarks();
+          targetBookmarks = state.starredFilter.sortMode === 'recent'
+            ? getSortedRecentStarred(filtered)
+            : getSortedGroupedStarred(filtered).flatMap((g) => g.items);
+        }
+        if (targetBookmarks.length === 0) return;
 
-        els.cbtLoadingTitle.textContent = `Loading ${filtered.length} Starred ${filtered.length === 1 ? 'Question' : 'Questions'}...`;
+        els.cbtLoadingTitle.textContent = `Loading ${targetBookmarks.length} Starred ${targetBookmarks.length === 1 ? 'Question' : 'Questions'}...`;
         els.cbtLoadingSub.textContent = 'Fetching live questions from test files and initializing NTA CBT engine.';
         setCbtView('loading');
 
         try {
           const uniqueMap = new Map();
-          filtered.forEach((bm) => {
+          targetBookmarks.forEach((bm) => {
             if (!uniqueMap.has(bm.testId)) uniqueMap.set(bm.testId, bm);
           });
 
@@ -10961,7 +11440,7 @@
           const drillQuestions = [];
           const sectionsMap = new Map();
 
-          filtered.forEach((bm, idx) => {
+          targetBookmarks.forEach((bm, idx) => {
             const td = loadedTests.get(bm.testId);
             if (!td) return;
             const origQ = td.questions.find((q) => String(q.id) === String(bm.qId));
@@ -10992,9 +11471,12 @@
 
           const virtualTestId = 'starred-drill-' + Date.now();
           const subLabel = state.starredFilter.subject || 'All';
+          const customTitle = typeof overrideTitle === 'string' && overrideTitle.trim()
+            ? `Starred: ${overrideTitle.trim()}`
+            : (subLabel === 'All' ? 'Starred Questions Drill' : `Starred Questions (${subLabel})`);
           const virtualItem = {
             id: virtualTestId,
-            title: subLabel === 'All' ? 'Starred Questions Drill' : `Starred Questions (${subLabel})`,
+            title: customTitle,
             subject: subLabel === 'All' ? 'Full Mock' : subLabel,
             type: 'Native CBT',
             format: 'cbt-v1',
@@ -11545,7 +12027,16 @@
             });
           });
         }
-        els.attemptStarredBtn.addEventListener('click', launchStarredQuestionsExam);
+        els.attemptStarredBtn.addEventListener('click', () => launchStarredQuestionsExam());
+
+        if (els.starredSortControls) {
+          els.starredSortControls.querySelectorAll('button[data-starred-sort]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.starredFilter.sortMode = btn.dataset.starredSort === 'recent' ? 'recent' : 'by-test';
+              renderStarredView();
+            });
+          });
+        }
 
         els.starredSearchInput.addEventListener('input', (e) => {
           state.starredFilter.query = e.target.value;

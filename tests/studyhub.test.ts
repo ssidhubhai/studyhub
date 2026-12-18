@@ -14,6 +14,8 @@ import {
   extractTargetedReattemptIds,
   buildBookmarkId,
   resolveBookmarkSubject,
+  groupAndSortBookmarks,
+  sortBookmarksRecent,
 } from '../src/lib/cbt-helpers';
 import {
   buildFullBackupPayload,
@@ -22,6 +24,7 @@ import {
 } from '../src/lib/db';
 import { LruCache } from '../src/lib/lru-cache';
 import {
+  buildPortableReportHtml,
   filterQuestionsForPdfExport,
   getPdfExportCounts,
 } from '../src/lib/pdf-export';
@@ -1236,6 +1239,42 @@ test('readerProgress serializes in backups, merges across devices, and keeps Stu
   const subjectCounts = core.computeSubjectCounts(mixedCatalog);
   assert.equal(subjectCounts.All, 1);
   assert.equal(subjectCounts.Physics, 1);
+});
+
+test('buildPortableReportHtml escapes title safely and embeds KaTeX stylesheet plus print root', () => {
+  const html = buildPortableReportHtml(
+    'Physics <script>alert(1)</script> & "Mock"',
+    '<div id="studyhubPrintRoot" class="studyhub-print-root"><article class="print-q-card">Q1</article></div>',
+  );
+  assert.ok(html.startsWith('<!DOCTYPE html>'));
+  assert.equal(html.includes('<script>alert(1)</script>'), false);
+  assert.ok(html.includes('Physics &lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;Mock&quot;'));
+  assert.ok(html.includes('katex@0.16.11/dist/katex.min.css'));
+  assert.ok(html.includes('id="studyhubPrintRoot"'));
+  assert.ok(html.includes('window.print()'));
+});
+
+test('groupAndSortBookmarks groups by testId and sorts questions in ascending numeric order while sortBookmarksRecent sorts newest first', () => {
+  const sample = [
+    { id: 't1__q28', testId: 't1', testFilename: 't1.json', testTitle: 'NLM KPP', subject: 'Physics', qId: 'q28', number: 28, pyqTag: 'JM 2024', createdAt: '2026-12-10T10:00:00Z' },
+    { id: 't2__q11', testId: 't2', testFilename: 't2.json', testTitle: 'GOC Drill', subject: 'Organic', qId: 'q11', number: 11, createdAt: '2026-12-18T09:00:00Z' },
+    { id: 't1__q5', testId: 't1', testFilename: 't1.json', testTitle: 'NLM KPP', subject: 'Physics', qId: 'q5', number: 5, pyqTag: 'JM 2023', createdAt: '2026-12-15T10:00:00Z' },
+    { id: 't1__q11', testId: 't1', testFilename: 't1.json', testTitle: 'NLM KPP', subject: 'Physics', qId: 'q11', number: 11, createdAt: '2026-12-11T10:00:00Z' },
+    { id: 't1__q6', testId: 't1', testFilename: 't1.json', testTitle: 'NLM KPP', subject: 'Physics', qId: 'q6', number: 6, createdAt: '2026-12-12T10:00:00Z' },
+    { id: 't2__q2', testId: 't2', testFilename: 't2.json', testTitle: 'GOC Drill', subject: 'Organic', qId: 'q2', number: 2, createdAt: '2026-12-17T08:00:00Z' },
+  ];
+
+  const grouped = groupAndSortBookmarks(sample);
+  assert.equal(grouped.length, 2);
+  // t2 has the most recently starred item (2026-12-18) so it appears first
+  assert.equal(grouped[0].testId, 't2');
+  assert.deepEqual(grouped[0].items.map((x) => x.number), [2, 11]);
+
+  assert.equal(grouped[1].testId, 't1');
+  assert.deepEqual(grouped[1].items.map((x) => x.number), [5, 6, 11, 28]);
+
+  const recent = sortBookmarksRecent(sample);
+  assert.deepEqual(recent.map((x) => x.id), ['t2__q11', 't2__q2', 't1__q5', 't1__q6', 't1__q11', 't1__q28']);
 });
 
 

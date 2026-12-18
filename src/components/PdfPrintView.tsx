@@ -40,7 +40,8 @@ export interface PdfPrintPayload {
 
 export interface PdfPrintViewProps {
   payload: PdfPrintPayload | null;
-  onReadyToPrint: () => void;
+  onProgress?: (done: number, total: number) => void;
+  onReadyToPrint: (printRootHtml: string) => void;
 }
 
 const MODE_LABELS: Record<PdfExportMode, string> = {
@@ -49,9 +50,24 @@ const MODE_LABELS: Record<PdfExportMode, string> = {
   all: 'Full Report (All Questions & Solutions)',
 };
 
-export const PdfPrintView: React.FC<PdfPrintViewProps> = ({ payload, onReadyToPrint }) => {
+const KATEX_CARDS_PER_FRAME = 6;
+
+export const PdfPrintView: React.FC<PdfPrintViewProps> = ({
+  payload,
+  onProgress,
+  onReadyToPrint,
+}) => {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const printedKeyRef = useRef<string>('');
+  const onProgressRef = useRef(onProgress);
+  const onReadyToPrintRef = useRef(onReadyToPrint);
+
+  useEffect(() => {
+    onProgressRef.current = onProgress;
+  }, [onProgress]);
+
+  useEffect(() => {
+    onReadyToPrintRef.current = onReadyToPrint;
+  }, [onReadyToPrint]);
 
   const filteredQuestions = useMemo(() => {
     if (!payload) return [];
@@ -60,44 +76,107 @@ export const PdfPrintView: React.FC<PdfPrintViewProps> = ({ payload, onReadyToPr
 
   useEffect(() => {
     if (!payload || !rootRef.current) {
-      printedKeyRef.current = '';
       return;
     }
 
-    const renderKey = `${payload.testTitle}::${payload.attemptLabel}::${payload.mode}::${filteredQuestions.length}`;
-    if (printedKeyRef.current === renderKey) return;
-    printedKeyRef.current = renderKey;
-
     let cancelled = false;
-    const triggerPrint = () => {
-      if (cancelled) return;
-      requestAnimationFrame(() => {
-        if (cancelled) return;
-        requestAnimationFrame(() => {
-          if (!cancelled) onReadyToPrint();
+    let rafId = 0;
+    let pollTimer = 0;
+
+    const finishImagesAndNotify = async () => {
+      const rootEl = rootRef.current;
+      if (cancelled || !rootEl) return;
+
+      const imgs = Array.from(rootEl.querySelectorAll<HTMLImageElement>('img'));
+      if (imgs.length > 0) {
+        const decodePromises = imgs.map((img) => {
+          if (img.complete) return Promise.resolve();
+          if (typeof img.decode === 'function') {
+            return img.decode().catch(() => undefined);
+          }
+          return new Promise<void>((resolve) => {
+            const done = () => resolve();
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+          });
         });
+        await Promise.race([
+          Promise.all(decodePromises),
+          new Promise<void>((resolve) => {
+            window.setTimeout(resolve, 1000);
+          }),
+        ]);
+      }
+
+      if (cancelled || !rootRef.current) return;
+      rafId = window.requestAnimationFrame(() => {
+        if (cancelled || !rootRef.current) return;
+        onReadyToPrintRef.current(rootRef.current.outerHTML);
       });
     };
 
-    const ok = renderKaTeXInElement(rootRef.current);
-    if (ok) {
-      triggerPrint();
-    } else {
-      // Wait briefly if deferred KaTeX script is finishing load
-      const timer = window.setTimeout(() => {
-        if (rootRef.current) renderKaTeXInElement(rootRef.current);
-        triggerPrint();
-      }, 150);
-      return () => {
-        cancelled = true;
-        window.clearTimeout(timer);
+    const runChunkedKaTeX = () => {
+      const rootEl = rootRef.current;
+      if (cancelled || !rootEl) return;
+
+      const headerEl = rootEl.querySelector<HTMLElement>('.print-report-header');
+      if (headerEl) {
+        renderKaTeXInElement(headerEl);
+      }
+
+      const cards = Array.from(rootEl.querySelectorAll<HTMLElement>('.print-q-card'));
+      onProgressRef.current?.(0, cards.length);
+
+      if (cards.length === 0) {
+        void finishImagesAndNotify();
+        return;
+      }
+
+      let idx = 0;
+      const processBatch = () => {
+        if (cancelled || !rootRef.current) return;
+        const end = Math.min(idx + KATEX_CARDS_PER_FRAME, cards.length);
+        for (let i = idx; i < end; i++) {
+          renderKaTeXInElement(cards[i]);
+        }
+        idx = end;
+        onProgressRef.current?.(idx, cards.length);
+        if (idx < cards.length) {
+          rafId = window.requestAnimationFrame(processBatch);
+        } else {
+          void finishImagesAndNotify();
+        }
       };
+
+      rafId = window.requestAnimationFrame(processBatch);
+    };
+
+    const hasKaTeX = () =>
+      typeof (window as unknown as { renderMathInElement?: unknown }).renderMathInElement ===
+      'function';
+
+    if (hasKaTeX()) {
+      runChunkedKaTeX();
+    } else {
+      let attempts = 0;
+      const waitForKaTeX = () => {
+        if (cancelled) return;
+        attempts++;
+        if (hasKaTeX() || attempts >= 12) {
+          runChunkedKaTeX();
+        } else {
+          pollTimer = window.setTimeout(waitForKaTeX, 50);
+        }
+      };
+      pollTimer = window.setTimeout(waitForKaTeX, 50);
     }
 
     return () => {
       cancelled = true;
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (pollTimer) window.clearTimeout(pollTimer);
     };
-  }, [payload, filteredQuestions.length, onReadyToPrint]);
+  }, [payload, filteredQuestions.length]);
 
   if (!payload) return null;
 
@@ -225,7 +304,9 @@ export const PdfPrintView: React.FC<PdfPrintViewProps> = ({ payload, onReadyToPr
 
                   <div
                     className="print-q-body question-body"
-                    dangerouslySetInnerHTML={{ __html: sanitizeHtmlFragment(q.questionHtml) }}
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeHtmlFragment(q.questionHtml, { eagerImages: true }),
+                    }}
                   />
 
                   {q.type === 'mcq' && Array.isArray(q.options) && q.options.length > 0 && (
@@ -251,7 +332,9 @@ export const PdfPrintView: React.FC<PdfPrintViewProps> = ({ payload, onReadyToPr
                             <div
                               className="print-opt-body option-content"
                               dangerouslySetInnerHTML={{
-                                __html: sanitizeHtmlFragment(stripRedundantOptionPrefix(opt.html)),
+                                __html: sanitizeHtmlFragment(stripRedundantOptionPrefix(opt.html), {
+                                  eagerImages: true,
+                                }),
                               }}
                             />
                           </div>
@@ -277,7 +360,9 @@ export const PdfPrintView: React.FC<PdfPrintViewProps> = ({ payload, onReadyToPr
                       <div className="print-sol-title">Official Solution</div>
                       <div
                         className="solution-body"
-                        dangerouslySetInnerHTML={{ __html: sanitizeHtmlFragment(q.solutionHtml) }}
+                        dangerouslySetInnerHTML={{
+                          __html: sanitizeHtmlFragment(q.solutionHtml, { eagerImages: true }),
+                        }}
                       />
                     </div>
                   ) : null}

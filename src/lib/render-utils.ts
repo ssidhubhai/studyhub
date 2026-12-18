@@ -8,10 +8,18 @@ export function formatClock(totalSeconds: number): string {
   return `${pad(m)}:${pad(s)}`;
 }
 
-export function sanitizeHtmlFragment(html: string | undefined | null): string {
+export interface SanitizeHtmlOptions {
+  eagerImages?: boolean;
+}
+
+export function sanitizeHtmlFragment(
+  html: string | undefined | null,
+  options?: SanitizeHtmlOptions,
+): string {
   const raw = String(html || '');
   if (!raw) return '';
   if (typeof document === 'undefined') return raw;
+  const eager = Boolean(options && options.eagerImages);
   try {
     const tpl = document.createElement('template');
     tpl.innerHTML = raw;
@@ -31,8 +39,13 @@ export function sanitizeHtmlFragment(html: string | undefined | null): string {
       });
     });
     tpl.content.querySelectorAll('img').forEach((img) => {
-      if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
-      if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+      if (eager) {
+        img.setAttribute('loading', 'eager');
+        img.setAttribute('decoding', 'sync');
+      } else {
+        if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
+        if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+      }
     });
     return tpl.innerHTML;
   } catch {

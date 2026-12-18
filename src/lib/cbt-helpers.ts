@@ -70,3 +70,89 @@ export function resolveBookmarkSubject(
   if (CORE_BOOKMARK_SUBJECTS.has(sub)) return sub;
   return sub || 'Other';
 }
+
+export type StarredSortMode = 'by-test' | 'recent';
+
+export interface StarredBookmarkLike {
+  id: string;
+  testId: string;
+  testFilename: string;
+  testTitle: string;
+  subject: string;
+  qId: string;
+  number: number;
+  pyqTag?: string;
+  createdAt?: string;
+}
+
+export interface StarredQuestionGroup<T extends StarredBookmarkLike = StarredBookmarkLike> {
+  testId: string;
+  testTitle: string;
+  testFilename: string;
+  subject: string;
+  latestCreatedAtMs: number;
+  items: T[];
+}
+
+export function groupAndSortBookmarks<T extends StarredBookmarkLike>(
+  bookmarks: T[] | undefined | null,
+): StarredQuestionGroup<T>[] {
+  if (!Array.isArray(bookmarks) || bookmarks.length === 0) {
+    return [];
+  }
+
+  const map = new Map<string, StarredQuestionGroup<T>>();
+
+  for (const bm of bookmarks) {
+    if (!bm) continue;
+    const key = String(bm.testId || bm.testTitle || 'unknown');
+    const createdMs = Date.parse(String(bm.createdAt || '')) || 0;
+    let group = map.get(key);
+    if (!group) {
+      group = {
+        testId: String(bm.testId || key),
+        testTitle: String(bm.testTitle || 'Untitled Test'),
+        testFilename: String(bm.testFilename || ''),
+        subject: String(bm.subject || 'Other'),
+        latestCreatedAtMs: createdMs,
+        items: [],
+      };
+      map.set(key, group);
+    } else if (createdMs > group.latestCreatedAtMs) {
+      group.latestCreatedAtMs = createdMs;
+    }
+    group.items.push(bm);
+  }
+
+  const groups = Array.from(map.values());
+  for (const group of groups) {
+    group.items.sort((a, b) => {
+      const diff = (Number(a.number) || 0) - (Number(b.number) || 0);
+      if (diff !== 0) return diff;
+      return String(a.qId || '').localeCompare(String(b.qId || ''));
+    });
+  }
+
+  groups.sort((a, b) => {
+    const timeDiff = b.latestCreatedAtMs - a.latestCreatedAtMs;
+    if (timeDiff !== 0) return timeDiff;
+    return a.testTitle.localeCompare(b.testTitle);
+  });
+
+  return groups;
+}
+
+export function sortBookmarksRecent<T extends StarredBookmarkLike>(
+  bookmarks: T[] | undefined | null,
+): T[] {
+  if (!Array.isArray(bookmarks) || bookmarks.length === 0) {
+    return [];
+  }
+  return bookmarks.slice().sort((a, b) => {
+    const ta = Date.parse(String(a.createdAt || '')) || 0;
+    const tb = Date.parse(String(b.createdAt || '')) || 0;
+    if (tb !== ta) return tb - ta;
+    return (Number(a.number) || 0) - (Number(b.number) || 0);
+  });
+}
+

@@ -12,12 +12,19 @@ import {
   extractTargetedReattemptIds,
   buildBookmarkId,
   resolveBookmarkSubject,
+  groupAndSortBookmarks,
+  sortBookmarksRecent,
 } from './lib/cbt-helpers';
 import { LruCache } from './lib/lru-cache';
-import { filterQuestionsForPdfExport, getPdfExportCounts, PdfExportMode } from './lib/pdf-export';
+import {
+  buildPortableReportHtml,
+  filterQuestionsForPdfExport,
+  getPdfExportCounts,
+  PdfExportMode,
+} from './lib/pdf-export';
 import { ExamTimer, ExamTimerControllerProps } from './components/ExamTimer';
 import { ReportSolutionsList, ReportSolutionsListProps } from './components/ReportSolutionsList';
-import { PdfExportModal } from './components/PdfExportModal';
+import { PdfExportModal, PdfExportStage } from './components/PdfExportModal';
 import { PdfPrintPayload, PdfPrintView } from './components/PdfPrintView';
 import { StudyReader, StudyReaderProps } from './components/StudyReader';
 import './index.css';
@@ -27,6 +34,7 @@ let reportSolutionsRoot: Root | null = null;
 let pdfModalRoot: Root | null = null;
 let pdfPrintRoot: Root | null = null;
 let studyReaderRoot: Root | null = null;
+let activePdfCloseHandler: (() => void) | null = null;
 
 function ensureHostElement(id: string): HTMLElement {
   let el = document.getElementById(id);
@@ -98,6 +106,10 @@ const StudyHubReact: StudyHubReactBridge = {
   },
 
   openPdfExportPicker(basePayload) {
+    if (activePdfCloseHandler) {
+      activePdfCloseHandler();
+    }
+
     const modalHost = ensureHostElement('pdfExportModalHost');
     const printHost = ensureHostElement('pdfPrintRootHost');
 
@@ -108,7 +120,24 @@ const StudyHubReact: StudyHubReactBridge = {
       pdfPrintRoot = createRoot(printHost);
     }
 
-    const cleanupPrint = () => {
+    let isOpen = true;
+    let stage: PdfExportStage = 'select';
+    let progressDone = 0;
+    let progressTotal = 0;
+    let selectedCount = 0;
+    let preparedRootHtml = '';
+    let exportToken = 0;
+    let afterPrintHandler: (() => void) | null = null;
+
+    const detachAfterPrint = () => {
+      if (afterPrintHandler) {
+        window.removeEventListener('afterprint', afterPrintHandler);
+        afterPrintHandler = null;
+      }
+    };
+
+    const cleanupPrintOnly = () => {
+      detachAfterPrint();
       document.documentElement.classList.remove('studyhub-printing');
       if (pdfPrintRoot) {
         pdfPrintRoot.render(null);
@@ -116,54 +145,130 @@ const StudyHubReact: StudyHubReactBridge = {
     };
 
     const closePicker = () => {
+      if (!isOpen) return;
+      isOpen = false;
+      exportToken++;
+      cleanupPrintOnly();
       if (pdfModalRoot) {
         pdfModalRoot.render(null);
       }
+      if (activePdfCloseHandler === closePicker) {
+        activePdfCloseHandler = null;
+      }
+    };
+
+    activePdfCloseHandler = closePicker;
+
+    const triggerBrowserPrint = () => {
+      if (!isOpen) return;
+      document.documentElement.classList.add('studyhub-printing');
+      detachAfterPrint();
+      afterPrintHandler = () => {
+        closePicker();
+      };
+      window.addEventListener('afterprint', afterPrintHandler, { once: true });
+      try {
+        window.print();
+      } catch {
+        // Fallback controls in the 'ready' modal remain available
+      }
+    };
+
+    const handleDownloadHtmlFallback = () => {
+      const rootHtml =
+        preparedRootHtml || document.getElementById('studyhubPrintRoot')?.outerHTML || '';
+      if (!rootHtml) return;
+      const htmlDoc = buildPortableReportHtml(basePayload.testTitle, rootHtml);
+      const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const slug =
+        String(basePayload.testTitle || 'studyhub-report')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'studyhub-report';
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slug}-report.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    const handleCancelPreparing = () => {
+      if (!isOpen) return;
+      exportToken++;
+      cleanupPrintOnly();
+      stage = 'select';
+      progressDone = 0;
+      progressTotal = 0;
+      preparedRootHtml = '';
+      renderModal();
     };
 
     const handleConfirm = (mode: PdfExportMode) => {
-      closePicker();
+      if (!isOpen) return;
+      exportToken++;
+      const myToken = exportToken;
+      const filtered = filterQuestionsForPdfExport(basePayload.questions, mode);
+      stage = 'preparing';
+      progressDone = 0;
+      progressTotal = filtered.length;
+      selectedCount = filtered.length;
+      preparedRootHtml = '';
+      renderModal();
+
       const fullPayload: PdfPrintPayload = { ...basePayload, mode };
-
-      const handleReadyToPrint = () => {
-        document.documentElement.classList.add('studyhub-printing');
-        let cleaned = false;
-        const doCleanup = () => {
-          if (cleaned) return;
-          cleaned = true;
-          window.removeEventListener('afterprint', doCleanup);
-          cleanupPrint();
-        };
-        window.addEventListener('afterprint', doCleanup, { once: true });
-        try {
-          window.print();
-        } finally {
-          // Safety fallback in headless/non-afterprint environments without tearing down active print preview
-          window.setTimeout(() => {
-            if (!window.matchMedia || !window.matchMedia('print').matches) {
-              doCleanup();
-            }
-          }, 2500);
-        }
-      };
-
       pdfPrintRoot?.render(
-        <PdfPrintView payload={fullPayload} onReadyToPrint={handleReadyToPrint} />,
+        <PdfPrintView
+          key={myToken}
+          payload={fullPayload}
+          onProgress={(done, total) => {
+            if (!isOpen || myToken !== exportToken) return;
+            progressDone = done;
+            progressTotal = total;
+            renderModal();
+          }}
+          onReadyToPrint={(rootHtml) => {
+            if (!isOpen || myToken !== exportToken) return;
+            preparedRootHtml = rootHtml;
+            progressDone = progressTotal;
+            stage = 'ready';
+            renderModal();
+            triggerBrowserPrint();
+          }}
+        />,
       );
     };
 
-    pdfModalRoot.render(
-      <PdfExportModal
-        open={true}
-        testTitle={basePayload.testTitle}
-        questions={basePayload.questions}
-        onClose={closePicker}
-        onConfirmExport={handleConfirm}
-      />,
-    );
+    const renderModal = () => {
+      if (!isOpen || !pdfModalRoot) return;
+      pdfModalRoot.render(
+        <PdfExportModal
+          open={true}
+          testTitle={basePayload.testTitle}
+          questions={basePayload.questions}
+          stage={stage}
+          progressDone={progressDone}
+          progressTotal={progressTotal}
+          selectedCount={selectedCount}
+          onClose={closePicker}
+          onConfirmExport={handleConfirm}
+          onCancelPreparing={handleCancelPreparing}
+          onTriggerPrint={triggerBrowserPrint}
+          onDownloadHtmlFallback={handleDownloadHtmlFallback}
+        />,
+      );
+    };
+
+    renderModal();
   },
 
   closePdfExportPicker() {
+    if (activePdfCloseHandler) {
+      activePdfCloseHandler();
+      return;
+    }
     if (pdfModalRoot) {
       pdfModalRoot.render(null);
     }
@@ -186,8 +291,11 @@ declare global {
       extractTargetedReattemptIds: typeof extractTargetedReattemptIds;
       buildBookmarkId: typeof buildBookmarkId;
       resolveBookmarkSubject: typeof resolveBookmarkSubject;
+      groupAndSortBookmarks: typeof groupAndSortBookmarks;
+      sortBookmarksRecent: typeof sortBookmarksRecent;
       filterQuestionsForPdfExport: typeof filterQuestionsForPdfExport;
       getPdfExportCounts: typeof getPdfExportCounts;
+      buildPortableReportHtml: typeof buildPortableReportHtml;
       LruCache: typeof LruCache;
     };
     StudyHubReact?: StudyHubReactBridge;
@@ -205,8 +313,11 @@ window.StudyHubHelpers = {
   extractTargetedReattemptIds,
   buildBookmarkId,
   resolveBookmarkSubject,
+  groupAndSortBookmarks,
+  sortBookmarksRecent,
   filterQuestionsForPdfExport,
   getPdfExportCounts,
+  buildPortableReportHtml,
   LruCache,
 };
 window.StudyHubReact = StudyHubReact;
