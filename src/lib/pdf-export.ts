@@ -137,6 +137,7 @@ export function buildPortableReportHtml(title: string, printRootHtml: string): s
   .print-status.is-unattempted { background: #f1f5f9; color: #475569; }
   .print-status.is-overtime { background: #fffbeb; color: #b45309; border-color: #fde68a; }
   .print-q-body img, .print-sol-box img, .print-q-body svg:not(.katex svg), .print-sol-box svg:not(.katex svg) { max-width: 100%; max-height: 220px; height: auto; }
+  .katex svg, .print-q-body .katex svg, .print-sol-box .katex svg { display: block; position: absolute; width: 100%; max-width: none; height: inherit; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; box-sizing: content-box; }
   .print-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
   .print-opt { display: flex; align-items: flex-start; gap: 7px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 12px; break-inside: avoid; }
   .print-opt.is-correct-opt { border-color: #16a34a; background: #ecfdf5; font-weight: 600; }

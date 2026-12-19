@@ -42,6 +42,7 @@ import {
   shouldShowMethodSwitcher,
   computePackProgressSummary,
 } from '../src/lib/reader-helpers';
+import { normalizeLatexSpacingSuperscripts } from '../src/lib/render-utils';
 
 function loadStudyHubCore() {
   const htmlPath = path.resolve(process.cwd(), 'index.html');
@@ -1393,6 +1394,47 @@ test('revisionVault filtering, counts, and backup merge deduplicate and preserve
   assert.equal(rv1?.title, 'Check sign before integrating');
   const bad = normalizeRevisionVaultItem(merged.revisionVault.find((i) => i.id === 'rv-bad-img'));
   assert.equal(bad?.imageDataUrl, undefined);
+});
+
+test('normalizeLatexSpacingSuperscripts fixes spacing-before-superscript LaTeX and runs in sanitizeStudyHubTest', () => {
+  const raw = String.raw`10^{-4}\;^\circ\text{C}^{-1}`;
+  const expected = String.raw`10^{-4}\;{}^\circ\text{C}^{-1}`;
+
+  // Shared helper in src/lib/render-utils.ts
+  assert.equal(normalizeLatexSpacingSuperscripts(raw), expected);
+  assert.equal(normalizeLatexSpacingSuperscripts(expected), expected); // idempotent
+  assert.equal(
+    normalizeLatexSpacingSuperscripts(String.raw`\text{J g}^{-1}\,^\circ\text{C}^{-1} \quad ^2 \qquad^3 \:^a \!^b`),
+    String.raw`\text{J g}^{-1}\,{}^\circ\text{C}^{-1} \quad{}^2 \qquad{}^3 \:{}^a \!{}^b`,
+  );
+
+  // StudyHubCore helper & sanitizeStudyHubTest
+  assert.equal(core.normalizeLatexSpacingSuperscripts(raw), expected);
+  const sanitized = core.sanitizeStudyHubTest({
+    schemaVersion: 'studyhub-cbt-v1',
+    title: 'Thermal Expansion Test',
+    sections: [{ id: 'phy', name: 'Physics' }],
+    questions: [
+      {
+        id: 'q1',
+        num: 1,
+        sectionId: 'phy',
+        type: 'mcq',
+        questionHtml: raw,
+        solutionHtml: String.raw`$\gamma = 3\alpha = ${raw}$`,
+        solutionMethods: [{ label: 'Short', html: String.raw`$s_w = 1\,^\circ\text{C}^{-1}$` }],
+        options: [{ id: 'A', html: raw }, String.raw`5 \times ${raw}`],
+        correctOptionIndex: 0,
+      },
+    ],
+  });
+
+  const q = sanitized.questions[0];
+  assert.equal(q.questionHtml, expected);
+  assert.equal(q.solutionHtml, String.raw`$\gamma = 3\alpha = ${expected}$`);
+  assert.equal(q.solutionMethods[0].html, String.raw`$s_w = 1\,{}^\circ\text{C}^{-1}$`);
+  assert.equal(q.options[0].html, expected);
+  assert.equal(q.options[1], String.raw`5 \times ${expected}`);
 });
 
 

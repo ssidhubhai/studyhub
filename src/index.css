@@ -406,6 +406,24 @@
   border-color: var(--reader-border);
 }
 
+.reader-overlay .katex svg,
+.reader-overlay .question-body .katex svg,
+.reader-overlay .solution-body .katex svg,
+.reader-overlay .reader-solution .katex svg {
+  display: block;
+  position: absolute;
+  width: 100%;
+  max-width: none;
+  height: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-sizing: content-box;
+  cursor: inherit;
+  box-shadow: none;
+}
+
 .reader-overlay .question-body img,
 .reader-overlay .solution-body img {
   border-color: var(--reader-border);

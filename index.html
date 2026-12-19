@@ -2412,14 +2412,19 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
     }
 
-    /* Protect KaTeX inline math SVGs (radicals, braces, stretchable arrows) */
+    /* Protect KaTeX internal math SVGs (radicals, braces, stretchable arrows) */
     .katex svg,
     .question-body .katex svg,
     .option-card .katex svg,
-    .solution-body .katex svg {
+    .solution-body .katex svg,
+    .reader-solution .katex svg,
+    .print-q-body .katex svg,
+    .print-sol-box .katex svg {
+      display: block;
+      position: absolute;
+      width: 100%;
       max-width: none;
       height: inherit;
-      display: inline;
       margin: 0;
       background: transparent;
       padding: 0;
@@ -3631,6 +3636,19 @@
         max-height: 200px;
         height: auto;
         object-fit: contain;
+      }
+      .katex svg, .print-q-body .katex svg, .print-sol-box .katex svg {
+        display: block;
+        position: absolute;
+        width: 100%;
+        max-width: none;
+        height: inherit;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-sizing: content-box;
       }
       .print-opts-grid {
         display: grid;
@@ -5337,6 +5355,11 @@
           .replace(/\u000d(?!\n)/g, '\\r');
       }
 
+      function normalizeLatexSpacingSuperscripts(input) {
+        if (typeof input !== 'string' || !input) return input === undefined || input === null ? '' : String(input);
+        return input.replace(/(\\[,;:!]|\\quad|\\qquad)\s*\^/g, '$1{}^');
+      }
+
       function detectControlCharacters(input, fieldLabel, qLabel) {
         if (typeof input !== 'string' || !input) return [];
         const issues = [];
@@ -5640,17 +5663,18 @@
             if (!q || typeof q !== 'object') return q;
             const nextQ = { ...q };
 
-            if (typeof nextQ.questionHtml === 'string') nextQ.questionHtml = restoreCorruptedLatex(nextQ.questionHtml);
-            if (typeof nextQ.question === 'string') nextQ.question = restoreCorruptedLatex(nextQ.question);
-            if (typeof nextQ.solutionHtml === 'string') nextQ.solutionHtml = restoreCorruptedLatex(nextQ.solutionHtml);
-            if (typeof nextQ.solution === 'string') nextQ.solution = restoreCorruptedLatex(nextQ.solution);
+            const healLatex = (s) => normalizeLatexSpacingSuperscripts(restoreCorruptedLatex(s));
+            if (typeof nextQ.questionHtml === 'string') nextQ.questionHtml = healLatex(nextQ.questionHtml);
+            if (typeof nextQ.question === 'string') nextQ.question = healLatex(nextQ.question);
+            if (typeof nextQ.solutionHtml === 'string') nextQ.solutionHtml = healLatex(nextQ.solutionHtml);
+            if (typeof nextQ.solution === 'string') nextQ.solution = healLatex(nextQ.solution);
             if (Array.isArray(nextQ.solutionMethods)) {
               nextQ.solutionMethods = nextQ.solutionMethods.map((method) => {
                 if (!method || typeof method !== 'object') return method;
                 const nextMethod = { ...method };
-                if (typeof nextMethod.html === 'string') nextMethod.html = restoreCorruptedLatex(nextMethod.html);
-                if (typeof nextMethod.solutionHtml === 'string') nextMethod.solutionHtml = restoreCorruptedLatex(nextMethod.solutionHtml);
-                if (typeof nextMethod.solution === 'string') nextMethod.solution = restoreCorruptedLatex(nextMethod.solution);
+                if (typeof nextMethod.html === 'string') nextMethod.html = healLatex(nextMethod.html);
+                if (typeof nextMethod.solutionHtml === 'string') nextMethod.solutionHtml = healLatex(nextMethod.solutionHtml);
+                if (typeof nextMethod.solution === 'string') nextMethod.solution = healLatex(nextMethod.solution);
                 return nextMethod;
               });
             }
@@ -5661,17 +5685,17 @@
             if (Array.isArray(nextQ.options)) {
               nextQ.options = nextQ.options.map((opt) => {
                 if (typeof opt === 'string') {
-                  const healed = restoreCorruptedLatex(opt);
+                  const healed = healLatex(opt);
                   return shouldStripPrefixes ? stripOptionPrefix(healed) : healed;
                 }
                 if (opt && typeof opt === 'object') {
                   const nextOpt = { ...opt };
                   if (typeof nextOpt.html === 'string') {
-                    const healed = restoreCorruptedLatex(nextOpt.html);
+                    const healed = healLatex(nextOpt.html);
                     nextOpt.html = shouldStripPrefixes ? stripOptionPrefix(healed) : healed;
                   }
                   if (typeof nextOpt.text === 'string') {
-                    const healed = restoreCorruptedLatex(nextOpt.text);
+                    const healed = healLatex(nextOpt.text);
                     nextOpt.text = shouldStripPrefixes ? stripOptionPrefix(healed) : healed;
                   }
                   return nextOpt;
@@ -6641,6 +6665,7 @@
         generateId,
         parseCbtTestJson,
         restoreCorruptedLatex,
+        normalizeLatexSpacingSuperscripts,
         detectControlCharacters,
         stripOptionPrefix,
         detectOptionPrefix,
@@ -7493,8 +7518,34 @@
         }
       }
 
+      function normalizeTextNodesForKaTeX(root) {
+        if (!root || typeof document === 'undefined' || typeof document.createTreeWalker !== 'function') return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            if (parent.closest('.katex, script, style, textarea, code, pre')) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        let current = walker.nextNode();
+        while (current) {
+          const val = current.nodeValue;
+          if (val && /\\[,;:!]|\\quad|\\qquad/.test(val)) {
+            const fixed = normalizeLatexSpacingSuperscripts(val);
+            if (fixed !== val) {
+              current.nodeValue = fixed;
+            }
+          }
+          current = walker.nextNode();
+        }
+      }
+
       function renderKaTeX(el) {
         if (!el) return;
+        normalizeTextNodesForKaTeX(el);
         if (typeof global.renderMathInElement === 'function') {
           try {
             global.renderMathInElement(el, {

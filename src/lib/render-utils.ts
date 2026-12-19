@@ -63,8 +63,42 @@ export function stripRedundantOptionPrefix(raw: string | undefined | null): stri
   return text;
 }
 
+export function normalizeLatexSpacingSuperscripts(input: string | undefined | null): string {
+  const raw = String(input ?? '');
+  if (!raw) return '';
+  return raw.replace(/(\\[,;:!]|\\quad|\\qquad)\s*\^/g, '$1{}^');
+}
+
+export function normalizeTextNodesForKaTeX(root: HTMLElement | null): void {
+  if (!root || typeof document === 'undefined' || typeof document.createTreeWalker !== 'function') {
+    return;
+  }
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_REJECT;
+      if (parent.closest('.katex, script, style, textarea, code, pre')) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  let current = walker.nextNode();
+  while (current) {
+    const val = current.nodeValue;
+    if (val && /\\[,;:!]|\\quad|\\qquad/.test(val)) {
+      const fixed = normalizeLatexSpacingSuperscripts(val);
+      if (fixed !== val) {
+        current.nodeValue = fixed;
+      }
+    }
+    current = walker.nextNode();
+  }
+}
+
 export function renderKaTeXInElement(el: HTMLElement | null): boolean {
   if (!el) return false;
+  normalizeTextNodesForKaTeX(el);
   const fn = (window as unknown as {
     renderMathInElement?: (elem: HTMLElement, opts: Record<string, unknown>) => void;
   }).renderMathInElement;
