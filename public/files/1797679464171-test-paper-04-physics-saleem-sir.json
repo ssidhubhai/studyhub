@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "lakshya-jee-2027-physics-test-paper-04-saleem-sir",
+  "title": "Test Paper 04 – Physics (Lakshya JEE 2027)",
+  "subtitle": "30 Full-Syllabus Physics Questions by Saleem Ahmed Sir • Official Key & Solutions Included",
+  "subject": "Physics",
+  "tags": [
+    "Lakshya JEE 2027",
+    "Saleem Sir",
+    "Test Paper 04",
+    "Full Syllabus"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-a",
+      "name": "Section A: Multiple Choice Questions (Q1–Q25)"
+    },
+    {
+      "id": "sec-b",
+      "name": "Section B: Numerical Value Questions (Q26–Q30)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Two long straight wires $P$ and $Q$ carrying equal current $10\\text{ A}$ each were kept parallel to each other at $5\\text{ cm}$ distance. Magnitude of magnetic force experienced by $10\\text{ cm}$ length of wire $P$ is $F_1$. If distance between wires is halved and currents on them are doubled, force $F_2$ on $10\\text{ cm}$ length of wire $P$ will be:</p>",
+      "options": [
+        "$8 F_1$",
+        "$10 F_1$",
+        "$F_1/8$",
+        "$F_1/10$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The magnetic force on a length $l$ of a wire due to a parallel current-carrying wire is:</p>$$F = \\frac{\\mu_0 I_1 I_2}{2\\pi d} l$$<p>Taking the ratio of the initial force $F_1$ to the new force $F_2$ for the same length $l = 10\\text{ cm}$:</p>$$\\frac{F_1}{F_2} = \\frac{\\dfrac{\\mu_0 (10)^2}{2\\pi (5\\text{ cm})}}{\\dfrac{\\mu_0 (20)^2}{2\\pi (5/2\\text{ cm})}} = \\frac{100}{400 \\times 2} = \\frac{1}{8}$$$$F_2 = 8F_1$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Given below are two statements:</p><p><strong>Statement-I:</strong> An elevator can go up or down with uniform speed when its weight is balanced with the tension of its cable.</p><p><strong>Statement-II:</strong> Force exerted by the floor of an elevator on the foot of a person standing on it is more than his/her weight when the elevator goes down with increasing speed.</p><p>In the light of the above statements, choose the correct answer from the options given below:</p>",
+      "options": [
+        "Both Statement-I and Statement-II are false",
+        "Statement-I is true but Statement-II is false",
+        "Both Statement-I and Statement-II are true",
+        "Statement-I is false but Statement-II is true"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For uniform speed (either upward or downward), the net acceleration of the elevator is zero, so tension balances the weight:</p>$$T = F_g = Mg$$<p>Thus, Statement-I is true.</p><p>When the elevator goes down with increasing speed, its acceleration $a$ is directed downward. Applying Newton's second law to the person of weight $W = mg$:</p>$$W - N = ma = \\frac{W}{g} a$$$$N = W\\left(1 - \\frac{a}{g}\\right) < W$$<p>The normal force from the floor is less than the person's weight, so Statement-II is false.</p>"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>From the photoelectric effect experiment, following observations are made. Identify which of these are correct:</p><p><strong>A.</strong> The stopping potential depends only on the work function of the metal.<br/><strong>B.</strong> The saturation current increases as the intensity of incident light increases.<br/><strong>C.</strong> The maximum kinetic energy of a photoelectron depends on the intensity of the incident light.<br/><strong>D.</strong> Photoelectric effect can be explained using wave theory of light.</p><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "B, C only",
+        "A, C, D only",
+        "B only",
+        "A, B, D only"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By Einstein's photoelectric equation, the maximum kinetic energy and stopping potential are related as:</p>$$K_{\\max} = eV_0 = h\\nu - \\phi_0$$<p>Evaluating each observation:</p><p>• <strong>A is false:</strong> Stopping potential $V_0$ depends on both the frequency $\\nu$ of incident light and the work function $\\phi_0$.</p><p>• <strong>B is true:</strong> Higher intensity means more incident photons per second, which increases the saturation photocurrent.</p><p>• <strong>C is false:</strong> $K_{\\max}$ depends on frequency $\\nu$, not on intensity.</p><p>• <strong>D is false:</strong> Photoelectric effect is explained by the particle (photon) theory of light, not wave theory.</p><p>Hence, only statement B is correct.</p>"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>The weight of a body at the surface of earth is $18\\text{ N}$. The weight of the body at an altitude of $3200\\\\text{{ km}}$ above the earth's surface is (given, radius of earth $R_e = 6400\\\\text{{ km}}$):</p>",
+      "options": [
+        "$9.8\\text{ N}$",
+        "$4.9\\text{ N}$",
+        "$19.6\\text{ N}$",
+        "$8\\text{ N}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Acceleration due to gravity at height $h$ above the Earth's surface is:</p>$$g' = \\frac{g}{\\left(1 + \\dfrac{h}{R_e}\\right)^2}$$<p>Multiplying by mass $m$, the weight at $h = 3200\\\\text{{ km}} = \\dfrac{R_e}{2}$ is:</p>$$W' = mg' = \\frac{mg}{\\left(1 + \\dfrac{3200}{6400}\\right)^2} = \\frac{18}{\\left(1 + \\dfrac{1}{2}\\right)^2}$$$$W' = \\frac{18}{(3/2)^2} = \\frac{18 \\times 4}{9} = 8\\text{ N}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>A $100\\text{ m}$ long wire having cross-sectional area $6.25 \\times 10^{-4}\\text{ m}^2$ and Young's modulus $10^{10}\\text{ N m}^{-2}$ is subjected to a load of $250\\text{ N}$, then the elongation in the wire will be:</p>",
+      "options": [
+        "$6.25 \\times 10^{-3}\\text{ m}$",
+        "$4 \\times 10^{-4}\\text{ m}$",
+        "$6.25 \\times 10^{-6}\\text{ m}$",
+        "$4 \\times 10^{-3}\\text{ m}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Elongation in a wire under tensile load $F$ is:</p>$$\\delta = \\frac{Fl}{AY}$$<p>Substituting $F = 250\\text{ N}$, $l = 100\\text{ m}$, $A = 6.25 \\times 10^{-4}\\text{ m}^2$, and $Y = 10^{10}\\text{ N m}^{-2}$:</p>$$\\delta = \\frac{250 \\times 100}{6.25 \\times 10^{-4} \\times 10^{10}} = \\frac{2.5 \\times 10^{4}}{6.25 \\times 10^{6}}$$$$\\delta = 4 \\times 10^{-3}\\text{ m}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Match List-I with List-II:</p><table style='width:100%;border-collapse:collapse;margin:10px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid #94a3b8;padding:6px 10px;text-align:left;background:rgba(148,163,184,0.15);' colspan='2'>List-I</th><th style='border:1px solid #94a3b8;padding:6px 10px;text-align:left;background:rgba(148,163,184,0.15);' colspan='2'>List-II</th></tr></thead><tbody><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>(a)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Young's Modulus ($Y$)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>(i)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$[ML^{-1}T^{-1}]$</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>(b)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Co-efficient of Viscosity ($\\eta$)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>(ii)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$[ML^{2}T^{-1}]$</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>(c)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Planck's Constant ($h$)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>(iii)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$[ML^{-1}T^{-2}]$</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>(d)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Work Function ($\\phi$)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>(iv)</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$[ML^{2}T^{-2}]$</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "(a)$\\to$(ii), (b)$\\to$(iii), (c)$\\to$(iv), (d)$\\to$(i)",
+        "(a)$\\to$(iii), (b)$\\to$(i), (c)$\\to$(ii), (d)$\\to$(iv)",
+        "(a)$\\to$(i), (b)$\\to$(iii), (c)$\\to$(iv), (d)$\\to$(ii)",
+        "(a)$\\to$(i), (b)$\\to$(ii), (c)$\\to$(iii), (d)$\\to$(iv)"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Determining the dimensional formula of each physical quantity:</p>$$[Y] = \\frac{[F/A]}{[\\Delta l / l]} = \\frac{[MLT^{-2}]}{[L^2]} = [ML^{-1}T^{-2}] \\implies \\text{(a)}\\to\\text{(iii)}$$<p>From Stokes' law $F = 6\\pi \\eta r v$:</p>$$[\\eta] = \\frac{[F]}{[r][v]} = \\frac{[MLT^{-2}]}{[L][LT^{-1}]} = [ML^{-1}T^{-1}] \\implies \\text{(b)}\\to\\text{(i)}$$<p>From $E = h\\nu$:</p>$$[h] = \\frac{[E]}{[\\nu]} = \\frac{[ML^2T^{-2}]}{[T^{-1}]} = [ML^2T^{-1}] \\implies \\text{(c)}\\to\\text{(ii)}$$<p>Work function has the dimensions of energy:</p>$$[\\phi] = [ML^2T^{-2}] \\implies \\text{(d)}\\to\\text{(iv)}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>According to law of equipartition of energy, the molar specific heat of a diatomic gas at constant volume where the molecule has one additional vibrational mode is:</p>",
+      "options": [
+        "$\\dfrac{9}{2}R$",
+        "$\\dfrac{5}{2}R$",
+        "$\\dfrac{3}{2}R$",
+        "$\\dfrac{7}{2}R$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>A diatomic gas molecule possesses $3$ translational degrees of freedom, $2$ rotational degrees of freedom, and $2$ degrees of freedom (kinetic + potential) for each vibrational mode:</p>$$f = 3 + 2 + 2 = 7$$<p>By the law of equipartition of energy, the molar specific heat at constant volume is:</p>$$C_V = \\frac{f}{2}R = \\frac{7}{2}R$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>The light rays from an object have been reflected towards an observer from a standard flat mirror. The image observed by the observer is:</p><p><strong>A.</strong> Real<br/><strong>B.</strong> Erect<br/><strong>C.</strong> Smaller in size than object<br/><strong>D.</strong> Laterally inverted</p><p>Choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "B and D only",
+        "B and C only",
+        "A and D only",
+        "A, C and D only"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>A standard plane (flat) mirror forms an image of a real object that is:</p><p>• Virtual (behind the mirror, so A is false)</p><p>• Erect (upright, so B is true)</p><p>• Same size as the object (magnification $+1$, so C is false)</p><p>• Laterally inverted (left-right reversed, so D is true)</p><p>Therefore, only B and D are correct.</p>"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>For a moving coil galvanometer, the deflection in the coil is $0.05\\text{ rad}$ when a current of $10\\text{ mA}$ is passed through it. If the torsional constant of suspension wire is $4.0 \\times 10^{-5}\\text{ N m rad}^{-1}$, the magnetic field is $0.01\\text{ T}$ and the number of turns in the coil is $200$, the area of each turn (in $\\text{cm}^2$) is:</p>",
+      "options": [
+        "$2.0$",
+        "$1.0$",
+        "$1.5$",
+        "$0.5$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>In equilibrium, the deflecting magnetic torque equals the restoring torsional torque:</p>$$NIAB = K\\theta$$<p>Solving for the area $A$ of each turn:</p>$$A = \\frac{K\\theta}{NIB} = \\frac{4.0 \\times 10^{-5} \\times 0.05}{200 \\times (10 \\times 10^{-3}) \\times 0.01}$$$$A = \\frac{2.0 \\times 10^{-6}}{2.0 \\times 10^{-2}} = 10^{-4}\\text{ m}^2 = 1.0\\text{ cm}^2$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>The graph between two temperature scales $P$ and $Q$ is shown in the figure. Between upper fixed point and lower fixed point there are $150$ equal divisions of scale $P$ and $100$ divisions on scale $Q$. The relationship for conversion between the two scales is given by:</p><svg viewBox='0 0 280 210' style='max-width:300px;width:100%;height:auto;display:block;margin:10px auto;background:#ffffff;border-radius:8px;padding:6px;border:1px solid #cbd5e1;'>\n  <defs>\n    <marker id='arr10' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>\n      <path d='M 0 1 L 10 5 L 0 9 z' fill='#0f172a'/>\n    </marker>\n  </defs>\n  <line x1='55' y1='175' x2='255' y2='175' stroke='#0f172a' stroke-width='1.8' marker-end='url(#arr10)'/>\n  <line x1='55' y1='175' x2='55' y2='18' stroke='#0f172a' stroke-width='1.8' marker-end='url(#arr10)'/>\n  <line x1='55' y1='145' x2='215' y2='35' stroke='#1d4ed8' stroke-width='2.4'/>\n  <line x1='55' y1='35' x2='215' y2='35' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,3'/>\n  <line x1='215' y1='35' x2='215' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,3'/>\n  <line x1='55' y1='145' x2='215' y2='145' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,3'/>\n  <line x1='55' y1='160' x2='215' y2='160' stroke='#0f172a' stroke-width='1.2' marker-start='url(#arr10)' marker-end='url(#arr10)'/>\n  <line x1='228' y1='35' x2='228' y2='145' stroke='#0f172a' stroke-width='1.2' marker-start='url(#arr10)' marker-end='url(#arr10)'/>\n  <text x='48' y='39' font-size='12' font-family='sans-serif' text-anchor='end' fill='#0f172a' font-weight='600'>180</text>\n  <text x='135' y='156' font-size='11' font-family='sans-serif' text-anchor='middle' fill='#0f172a'>Δt_Q = 100°</text>\n  <text x='233' y='94' font-size='11' font-family='sans-serif' text-anchor='start' fill='#0f172a'>Δt_P = 150°</text>\n  <text x='155' y='198' font-size='12' font-family='sans-serif' text-anchor='middle' fill='#0f172a' font-weight='600'>Temperature (°Q)</text>\n  <text x='18' y='100' font-size='12' font-family='sans-serif' text-anchor='middle' fill='#0f172a' font-weight='600' transform='rotate(-90 18 100)'>Temperature (°P)</text>\n</svg>",
+      "options": [
+        "$\\dfrac{t_Q}{150} = \\dfrac{t_P - 180}{100}$",
+        "$\\dfrac{t_Q}{100} = \\dfrac{t_P - 30}{150}$",
+        "$\\dfrac{t_P}{180} = \\dfrac{t_Q - 40}{100}$",
+        "$\\dfrac{t_P}{100} = \\dfrac{t_Q - 180}{150}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>From the graph, the upper fixed point of scale $P$ is $180^\\circ\\text{P}$ and $\\Delta t_P = 150^\\circ$, so the lower fixed point of scale $P$ is:</p>$$\\text{LFP}_P = 180 - 150 = 30^\\circ\\text{P}$$<p>For scale $Q$, the lower fixed point is $0^\\circ\\text{Q}$ and $\\Delta t_Q = 100^\\circ$. Using the linear temperature scale invariance relation:</p>$$\\frac{\\text{Reading} - \\text{LFP}}{\\text{UFP} - \\text{LFP}} = \\text{constant}$$$$\\frac{t_Q - 0}{100} = \\frac{t_P - 30}{150} \\implies \\frac{t_Q}{100} = \\frac{t_P - 30}{150}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Match List-I with List-II:</p><table style='width:100%;border-collapse:collapse;margin:10px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid #94a3b8;padding:6px 10px;text-align:left;background:rgba(148,163,184,0.15);' colspan='2'>List-I</th><th style='border:1px solid #94a3b8;padding:6px 10px;text-align:left;background:rgba(148,163,184,0.15);' colspan='2'>List-II</th></tr></thead><tbody><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>A</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Gauss's Law in Electrostatics</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>I</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$\\oint \\vec{E} \\cdot d\\vec{l} = -\\dfrac{d\\phi_B}{dt}$</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>B</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Faraday's Law</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>II</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$\\oint \\vec{B} \\cdot d\\vec{A} = 0$</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>C</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Gauss's Law in Magnetism</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>III</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_c + \\mu_0 \\varepsilon_0 \\dfrac{d\\phi_E}{dt}$</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>D</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Ampere-Maxwell Law</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>IV</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$\\oint \\vec{E} \\cdot d\\vec{s} = \\dfrac{q}{\\varepsilon_0}$</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A-IV, B-I, C-II, D-III",
+        "A-I, B-II, C-III, D-IV",
+        "A-III, B-IV, C-I, D-II",
+        "A-II, B-III, C-IV, D-I"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The four Maxwell's equations in integral form are:</p><p>• <strong>Gauss's Law in Electrostatics (A $\\to$ IV):</strong></p>$$\\oint \\vec{E} \\cdot d\\vec{s} = \\frac{q}{\\varepsilon_0}$$<p>• <strong>Faraday's Law (B $\\to$ I):</strong></p>$$\\oint \\vec{E} \\cdot d\\vec{l} = -\\frac{d\\phi_B}{dt}$$<p>• <strong>Gauss's Law in Magnetism (C $\\to$ II):</strong></p>$$\\oint \\vec{B} \\cdot d\\vec{A} = 0$$<p>• <strong>Ampere-Maxwell Law (D $\\to$ III):</strong></p>$$\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_c + \\mu_0 \\varepsilon_0 \\frac{d\\phi_E}{dt}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p><strong>Statement-I:</strong> When a Si sample is doped with Boron, it becomes $P$-type and when doped by Arsenic it becomes $N$-type semiconductor such that $P$-type has excess holes and $N$-type has excess electrons.</p><p><strong>Statement-II:</strong> When such $P$-type and $N$-type semiconductors are fused to make a junction, a current will automatically flow which can be detected with an externally connected ammeter.</p><p>In the light of above statements, choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "Both Statement-I and Statement-II are incorrect",
+        "Statement-I is incorrect but Statement-II is correct",
+        "Both Statement-I and Statement-II are correct",
+        "Statement-I is correct but Statement-II is incorrect"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Boron is a trivalent (Group 13) impurity that creates acceptor levels (excess holes, $P$-type), while Arsenic is a pentavalent (Group 15) impurity that donates free electrons ($N$-type). Thus, Statement-I is correct.</p><p>When a $P$-$N$ junction reaches thermal equilibrium, an internal electric field from $N$ to $P$ creates a barrier potential such that the diffusion current exactly balances the drift current:</p>$$I_{\\text{net}} = I_{\\text{diffusion}} - I_{\\text{drift}} = 0$$<p>Hence, no net current flows through an externally connected ammeter without an external bias voltage, making Statement-II incorrect.</p>"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Consider a block kept on an inclined plane (inclined at $45^\\circ$) as shown in the figure. If the force required to just push it up the incline is $2$ times the force required to just prevent it from sliding down, the coefficient of friction between the block and inclined plane ($\\mu$) is equal to:</p><svg viewBox='0 0 240 155' style='max-width:300px;width:100%;height:auto;display:block;margin:10px auto;background:#ffffff;border-radius:8px;padding:6px;border:1px solid #cbd5e1;'>\n  <line x1='30' y1='130' x2='210' y2='130' stroke='#0f172a' stroke-width='2'/>\n  <line x1='50' y1='130' x2='175' y2='25' stroke='#0f172a' stroke-width='2.2'/>\n  <g transform='translate(112,78) rotate(-40)'>\n    <rect x='-18' y='-26' width='36' height='26' fill='#cbd5e1' stroke='#0f172a' stroke-width='1.8'/>\n  </g>\n  <path d='M 85 130 A 35 35 0 0 0 76 107' fill='none' stroke='#1d4ed8' stroke-width='1.5'/>\n  <text x='92' y='121' font-size='13' font-family='sans-serif' fill='#0f172a' font-weight='600'>45°</text>\n</svg>",
+      "options": [
+        "$0.33$",
+        "$0.60$",
+        "$0.25$",
+        "$0.50$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The normal reaction on the incline is $N = mg\\cos 45^\\circ$, so limiting friction is $f_{\\max} = \\mu mg\\cos 45^\\circ$.</p><p>Force required to just push the block up the incline (friction acts downwards):</p>$$F_1 = mg\\sin 45^\\circ + \\mu mg\\cos 45^\\circ = \\frac{mg}{\\sqrt{2}}(1 + \\mu)$$<p>Force required to just prevent the block from sliding down (friction acts upwards):</p>$$F_2 = mg\\sin 45^\\circ - \\mu mg\\cos 45^\\circ = \\frac{mg}{\\sqrt{2}}(1 - \\mu)$$<p>Using $F_1 = 2F_2$:</p>$$\\frac{mg}{\\sqrt{2}}(1 + \\mu) = 2\\frac{mg}{\\sqrt{2}}(1 - \\mu)$$$$1 + \\mu = 2 - 2\\mu \\implies 3\\mu = 1 \\implies \\mu = \\frac{1}{3} \\approx 0.33$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>A point charge of $10\\text{ }\\mu\\text{C}$ is placed at the origin. At what location on the $X$-axis should a point charge of $40\\text{ }\\mu\\text{C}$ be placed so that the net electric field is zero at $x = 2\\text{ cm}$ on the $X$-axis?</p>",
+      "options": [
+        "$x = 6\\text{ cm}$",
+        "$x = 4\\text{ cm}$",
+        "$x = 8\\text{ cm}$",
+        "$x = -4\\text{ cm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Since both charges are positive, the null point $x = 2\\text{ cm}$ must lie between them, so the $40\\text{ }\\mu\\text{C}$ charge is at $x_0 > 2\\text{ cm}$.</p><p>Setting the net electric field at $x = 2\\text{ cm}$ to zero:</p>$$\\frac{k(10\\text{ }\\mu\\text{C})}{(2)^2} = \\frac{k(40\\text{ }\\mu\\text{C})}{(x_0 - 2)^2}$$$$\\frac{1}{4} = \\frac{4}{(x_0 - 2)^2} \\implies \\frac{1}{2} = \\frac{2}{x_0 - 2}$$$$x_0 - 2 = 4 \\implies x_0 = 6\\text{ cm}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>The energy levels of an atom are shown in the figure. Which one of these transitions will result in the emission of a photon of wavelength $124.1\\text{ nm}$? (Given $h = 6.62 \\times 10^{-34}\\text{ J s}$)</p><svg viewBox='0 0 300 185' style='max-width:300px;width:100%;height:auto;display:block;margin:10px auto;background:#ffffff;border-radius:8px;padding:6px;border:1px solid #cbd5e1;'>\n  <defs>\n    <marker id='arr15' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'>\n      <path d='M 0 1 L 10 5 L 0 9 z' fill='#1d4ed8'/>\n    </marker>\n  </defs>\n  <line x1='45' y1='30' x2='225' y2='30' stroke='#0f172a' stroke-width='1.8'/>\n  <line x1='45' y1='62' x2='225' y2='62' stroke='#0f172a' stroke-width='1.8'/>\n  <line x1='45' y1='102' x2='225' y2='102' stroke='#0f172a' stroke-width='1.8'/>\n  <line x1='45' y1='162' x2='225' y2='162' stroke='#0f172a' stroke-width='1.8'/>\n  <text x='32' y='34' font-size='12' font-family='sans-serif' text-anchor='end' fill='#0f172a' font-weight='600'>1</text>\n  <text x='32' y='66' font-size='12' font-family='sans-serif' text-anchor='end' fill='#0f172a' font-weight='600'>2</text>\n  <text x='32' y='106' font-size='12' font-family='sans-serif' text-anchor='end' fill='#0f172a' font-weight='600'>3</text>\n  <text x='32' y='166' font-size='12' font-family='sans-serif' text-anchor='end' fill='#0f172a' font-weight='600'>4</text>\n  <text x='233' y='34' font-size='12' font-family='sans-serif' fill='#0f172a'>0.0 eV</text>\n  <text x='233' y='66' font-size='12' font-family='sans-serif' fill='#0f172a'>−2.2 eV</text>\n  <text x='233' y='106' font-size='12' font-family='sans-serif' fill='#0f172a'>−5.2 eV</text>\n  <text x='233' y='166' font-size='12' font-family='sans-serif' fill='#0f172a'>−10.0 eV</text>\n  <line x1='78' y1='30' x2='78' y2='60' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arr15)'/>\n  <text x='78' y='22' font-size='12' font-family='sans-serif' text-anchor='middle' fill='#1d4ed8' font-weight='700'>A</text>\n  <line x1='112' y1='30' x2='112' y2='100' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arr15)'/>\n  <text x='112' y='22' font-size='12' font-family='sans-serif' text-anchor='middle' fill='#1d4ed8' font-weight='700'>B</text>\n  <line x1='150' y1='62' x2='150' y2='100' stroke='#1d4ed8' stroke-width='1.8' marker-end='url(#arr15)'/>\n  <text x='150' y='54' font-size='12' font-family='sans-serif' text-anchor='middle' fill='#1d4ed8' font-weight='700'>C</text>\n  <line x1='190' y1='30' x2='190' y2='160' stroke='#dc2626' stroke-width='2' marker-end='url(#arr15)'/>\n  <text x='190' y='22' font-size='12' font-family='sans-serif' text-anchor='middle' fill='#dc2626' font-weight='700'>D</text>\n</svg>",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The energy of the emitted photon in electron-volts is:</p>$$\\Delta E = \\frac{hc}{\\lambda} = \\frac{6.62 \\times 10^{-34} \\times 3 \\times 10^8}{124.1 \\times 10^{-9} \\times 1.6 \\times 10^{-19}}\\text{ eV}$$$$\\Delta E = \\frac{1241.25}{124.1}\\text{ eV} \\approx 10.0\\text{ eV}$$<p>Checking the energy differences for each transition:</p>$$\\Delta E_A = 2.2\\text{ eV}, \\quad \\Delta E_B = 5.2\\text{ eV}, \\quad \\Delta E_C = 3.0\\text{ eV}, \\quad \\Delta E_D = 10.0\\text{ eV}$$<p>Hence, transition D emits the photon of wavelength $124.1\\text{ nm}$.</p>"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>A particle executes simple harmonic motion between $x = -A$ and $x = +A$. If time taken by particle to go from $x = 0$ to $x = A/2$ is $2\\text{ s}$, then time taken by particle in going from $x = \\dfrac{A}{2}$ to $A$ is:</p>",
+      "options": [
+        "$3\\text{ s}$",
+        "$2\\text{ s}$",
+        "$1.5\\text{ s}$",
+        "$4\\text{ s}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Taking $x = A\\sin(\\omega t)$, the phase angle swept from $x = 0$ to $x = A/2$ is $\\omega t_1 = \\dfrac{\\pi}{6}$:</p>$$\\sin(\\omega t_1) = \\frac{1}{2} \\implies \\omega t_1 = \\frac{\\pi}{6}$$<p>From $x = A/2$ to $x = A$, the phase angle increases from $\\dfrac{\\pi}{6}$ to $\\dfrac{\\pi}{2}$, so the phase swept is:</p>$$\\omega t_2 = \\frac{\\pi}{2} - \\frac{\\pi}{6} = \\frac{\\pi}{3}$$<p>Taking the ratio of times:</p>$$\\frac{t_2}{t_1} = \\frac{\\pi/3}{\\pi/6} = 2 \\implies t_2 = 2t_1 = 2 \\times 2 = 4\\text{ s}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Match List-I with List-II:</p><table style='width:100%;border-collapse:collapse;margin:10px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid #94a3b8;padding:6px 10px;text-align:left;background:rgba(148,163,184,0.15);' colspan='2'>List-I</th><th style='border:1px solid #94a3b8;padding:6px 10px;text-align:left;background:rgba(148,163,184,0.15);' colspan='2'>List-II</th></tr></thead><tbody><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>A.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Isothermal Process</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>I.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Work done by the gas decreases internal energy</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>B.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Adiabatic Process</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>II.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>No change in internal energy</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>C.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Isochoric Process</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>III.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>The heat absorbed goes partly to increase internal energy and partly to do work</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>D.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Isobaric Process</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>IV.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>No work is done in or by the gas</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A-II, B-I, C-III, D-IV",
+        "A-II, B-I, C-IV, D-III",
+        "A-I, B-II, C-IV, D-III",
+        "A-I, B-II, C-III, D-IV"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Using the first law of thermodynamics $\\Delta Q = \\Delta U + \\Delta W$ with $\\Delta U = nC_V\\Delta T$:</p><p>• <strong>Isothermal ($T = \\text{const}$):</strong> $\\Delta U = 0 \\implies \\text{A} \\to \\text{II}$.</p><p>• <strong>Adiabatic ($\\Delta Q = 0$):</strong> $\\Delta U = -\\Delta W$, so positive work done by the gas decreases internal energy $\\implies \\text{B} \\to \\text{I}$.</p><p>• <strong>Isochoric ($V = \\text{const}$):</strong> $\\Delta W = 0 \\implies \\text{C} \\to \\text{IV}$.</p><p>• <strong>Isobaric ($P = \\text{const}$):</strong> Both $\\Delta W = P\\Delta V \\neq 0$ and $\\Delta U = nC_V\\Delta T \\neq 0$, so heat absorbed increases internal energy and does work $\\implies \\text{D} \\to \\text{III}$.</p>"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Match List-I with List-II:</p><table style='width:100%;border-collapse:collapse;margin:10px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid #94a3b8;padding:6px 10px;text-align:left;background:rgba(148,163,184,0.15);' colspan='2'>List-I</th><th style='border:1px solid #94a3b8;padding:6px 10px;text-align:left;background:rgba(148,163,184,0.15);' colspan='2'>List-II</th></tr></thead><tbody><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>A.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Troposphere</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>I.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Approximate $65\\text{--}75\\text{ km}$ over Earth's surface</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>B.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$E$-Part of Stratosphere</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>II.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Approximate $300\\text{ km}$ over Earth's surface</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>C.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$F_2$-Part of Thermosphere</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>III.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Approximate $10\\text{ km}$ over Earth's surface</td></tr><tr><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>D.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>$D$-Part of Stratosphere</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>IV.</td><td style='border:1px solid #94a3b8;padding:6px 10px;vertical-align:top;'>Approximate $100\\text{ km}$ over Earth's surface</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A–III, B–IV, C–II, D–I",
+        "A–I, B–II, C–IV, D–III",
+        "A–I, B–IV, C–III, D–II",
+        "A–III, B–II, C–I, D–IV"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>From NCERT standard atmospheric layer altitudes for radio wave propagation:</p><p>• <strong>Troposphere:</strong> up to $\\approx 10\\\\text{{ km}}$ ($\\text{A} \\to \\text{III}$)</p><p>• <strong>$D$-Part of Stratosphere:</strong> $\\approx 65\\text{--}75\\\\text{{ km}}$ ($\\text{D} \\to \\text{I}$)</p><p>• <strong>$E$-Part of Stratosphere:</strong> $\\approx 100\\\\text{{ km}}$ ($\\text{B} \\to \\text{IV}$)</p><p>• <strong>$F_2$-Part of Thermosphere:</strong> $\\approx 300\\\\text{{ km}}$ ($\\text{C} \\to \\text{II}$)</p><p>Hence, the correct matching is A–III, B–IV, C–II, D–I.</p>"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>A body of mass $m$ is taken from earth surface to the height $h$ equal to twice the radius of earth ($R_e$). The increase in potential energy will be ($g$ = acceleration due to gravity on the surface of Earth):</p>",
+      "options": [
+        "$3mgR_e$",
+        "$\\dfrac{1}{3}mgR_e$",
+        "$\\dfrac{2}{3}mgR_e$",
+        "$\\dfrac{1}{2}mgR_e$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The gravitational potential energy at distance $r$ from Earth's centre is $U = -\\dfrac{GM_e m}{r}$. For $h = 2R_e$, $r_f = R_e + 2R_e = 3R_e$:</p>$$\\Delta U = U_f - U_i = \\left(-\\frac{GM_e m}{3R_e}\\right) - \\left(-\\frac{GM_e m}{R_e}\\right) = \\frac{2}{3}\\frac{GM_e m}{R_e}$$<p>Using $g = \\dfrac{GM_e}{R_e^2} \\implies GM_e = gR_e^2$:</p>$$\\Delta U = \\frac{2}{3}mgR_e$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>A wire of length $1\\text{ m}$ moving with velocity $8\\text{ m/s}$ at right angles to a magnetic field of $2\\text{ T}$. The magnitude of induced emf between the ends of the wire will be _______:</p><svg viewBox='0 0 260 155' style='max-width:300px;width:100%;height:auto;display:block;margin:10px auto;background:#ffffff;border-radius:8px;padding:6px;border:1px solid #cbd5e1;'>\n  <defs>\n    <marker id='arr20' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'>\n      <path d='M 0 1 L 10 5 L 0 9 z' fill='#dc2626'/>\n    </marker>\n  </defs>\n  <g font-size='16' font-family='sans-serif' fill='#475569' text-anchor='middle'>\n    <text x='55' y='38'>×</text><text x='115' y='38'>×</text><text x='175' y='38'>×</text>\n    <text x='55' y='82'>×</text><text x='115' y='82'>×</text><text x='175' y='82'>×</text>\n    <text x='55' y='126'>×</text><text x='115' y='126'>×</text><text x='175' y='126'>×</text>\n  </g>\n  <rect x='98' y='32' width='14' height='92' fill='#e2e8f0' stroke='#0f172a' stroke-width='2'/>\n  <line x1='112' y1='78' x2='176' y2='78' stroke='#dc2626' stroke-width='2.2' marker-end='url(#arr20)'/>\n  <text x='184' y='82' font-size='13' font-family='sans-serif' fill='#dc2626' font-weight='700'>8 m/s</text>\n  <text x='195' y='36' font-size='13' font-family='sans-serif' fill='#0f172a' font-weight='600'>B = 2 T</text>\n</svg>",
+      "options": [
+        "$20\\text{ V}$",
+        "$8\\text{ V}$",
+        "$12\\text{ V}$",
+        "$16\\text{ V}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since the wire length, velocity, and magnetic field are mutually perpendicular, the motional emf induced across the ends is:</p>$$\\varepsilon = Bvl$$$$\\varepsilon = 2 \\times 8 \\times 1 = 16\\text{ V}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>The distance travelled by a particle is related to time $t$ as $x = 4t^2$. The velocity of the particle at $t = 5\\text{ s}$ is:</p>",
+      "options": [
+        "$40\\text{ m s}^{-1}$",
+        "$25\\text{ m s}^{-1}$",
+        "$20\\text{ m s}^{-1}$",
+        "$8\\text{ m s}^{-1}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Differentiating $x = 4t^2$ with respect to time $t$:</p>$$v = \\frac{dx}{dt} = 8t$$<p>Evaluating at $t = 5\\text{ s}$:</p>$$v = 8 \\times 5 = 40\\text{ m s}^{-1}$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Two objects are projected with the same velocity $u$, however at different angles $\\alpha$ and $\\beta$ with the horizontal. If $\\alpha + \\beta = 90^\\circ$, the ratio of horizontal range of the first object to the $2\\text{nd}$ object will be:</p>",
+      "options": [
+        "$4 : 1$",
+        "$2 : 1$",
+        "$1 : 2$",
+        "$1 : 1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The horizontal range of a projectile is $R = \\dfrac{u^2\\sin 2\\theta}{g}$. For complementary angles $\\beta = 90^\\circ - \\alpha$:</p>$$R_2 = \\frac{u^2 \\sin 2(90^\\circ - \\alpha)}{g} = \\frac{u^2 \\sin(180^\\circ - 2\\alpha)}{g} = \\frac{u^2 \\sin 2\\alpha}{g} = R_1$$<p>Taking the ratio:</p>$$\\frac{R_1}{R_2} = \\frac{1}{1}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>The resistance of a wire is $5\\text{ }\\Omega$. Its new resistance in ohm if stretched to $5$ times of its original length will be:</p>",
+      "options": [
+        "$625$",
+        "$5$",
+        "$125$",
+        "$25$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>When a wire is stretched to $n = 5$ times its original length, its volume remains constant ($A_i l_i = A_f l_f$):</p>$$A_f = \\frac{A_i}{5}$$<p>The new resistance is:</p>$$R_f = \\frac{\\rho l_f}{A_f} = \\frac{\\rho (5l_i)}{A_i/5} = 25 \\left(\\frac{\\rho l_i}{A_i}\\right) = 25 R_i$$$$R_f = 25 \\times 5 = 125\\text{ }\\Omega$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Given below are two statements:</p><p><strong>Statement-I:</strong> Stopping potential in photoelectric effect does not depend on the power of the light source.</p><p><strong>Statement-II:</strong> For a given metal, the maximum kinetic energy of the photoelectron depends on the wavelength of the incident light.</p><p>In the light of above statements, choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "Statement-I is incorrect but Statement-II is correct",
+        "Both Statement-I and Statement-II are incorrect",
+        "Statement-I is correct but Statement-II is incorrect",
+        "Both Statement-I and Statement-II are correct"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>From Einstein's photoelectric equation:</p>$$eV_s = K_{\\max} = \\frac{hc}{\\lambda} - \\phi_0$$<p>Stopping potential $V_s$ depends only on the wavelength (or frequency) of incident light and work function, not on the intensity or power of the source. Thus, both Statement-I and Statement-II are correct.</p>"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-a",
+      "type": "mcq",
+      "questionHtml": "<p>Every planet revolves around the sun in an elliptical orbit:</p><p><strong>A.</strong> The force acting on a planet is inversely proportional to square of distance from sun.<br/><strong>B.</strong> Force acting on planet is inversely proportional to product of the masses of the planet and the sun.<br/><strong>C.</strong> The centripetal force acting on the planet is directed away from the sun.<br/><strong>D.</strong> The square of time period of revolution of planet around sun is directly proportional to cube of semi-major axis of elliptical orbit.</p><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A and D only",
+        "C and D only",
+        "B and C only",
+        "A and C only"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>By Newton's law of universal gravitation, the attractive force on the planet is:</p>$$F = \\frac{GM_s m_p}{r^2}$$<p>This shows $F \\propto \\dfrac{1}{r^2}$ (A is true), $F \\propto M_s m_p$ (B is false), and the centripetal force is directed towards the sun (C is false).</p><p>By Kepler's third law of planetary motion:</p>$$T^2 \\propto a^3$$<p>Hence, D is also true, so A and D only is correct.</p>"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "<p>A capacitor has capacitance $5\\text{ }\\mu\\text{F}$ when its parallel plates are separated by air medium of thickness $d$. A slab of material of dielectric constant $1.5$ having area equal to that of plates but thickness $\\dfrac{d}{2}$ is inserted between the plates. Capacitance of the capacitor in the presence of slab will be _______ $\\mu\\text{F}$.</p>",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The initial air-filled capacitance is $C_0 = \\dfrac{\\varepsilon_0 A}{d} = 5\\text{ }\\mu\\text{F}$.</p><p>With a dielectric slab of thickness $t = \\dfrac{d}{2}$ and dielectric constant $K = 1.5$ inserted between the plates:</p>$$C_{\\text{new}} = \\frac{\\varepsilon_0 A}{(d - t) + \\dfrac{t}{K}} = \\frac{\\varepsilon_0 A}{\\dfrac{d}{2} + \\dfrac{d/2}{1.5}}$$$$C_{\\text{new}} = \\frac{\\varepsilon_0 A}{\\dfrac{d}{2} + \\dfrac{d}{3}} = \\frac{6}{5}\\left(\\frac{\\varepsilon_0 A}{d}\\right) = \\frac{6}{5} \\times 5\\text{ }\\mu\\text{F} = 6\\text{ }\\mu\\text{F}$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "<p>A train blowing a whistle of frequency $320\\text{ Hz}$ approaches an observer standing on the platform at a speed of $66\\text{ m/s}$. The frequency observed by the observer will be _______ $\\text{Hz}$. (Given speed of sound $= 330\\text{ m s}^{-1}$)</p>",
+      "correctAnswer": 400,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>By the Doppler effect for a source approaching a stationary observer:</p>$$f_{\\text{app}} = f\\left(\\frac{v}{v - v_s}\\right)$$$$f_{\\text{app}} = 320 \\left(\\frac{330}{330 - 66}\\right) = 320 \\times \\frac{330}{264} = 400\\text{ Hz}$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "<p>An object is placed on the principal axis of a convex lens of focal length $10\\text{ cm}$ as shown. A plane mirror is placed on the other side of the lens at a distance of $20\\text{ cm}$. The image produced by the plane mirror is $5\\text{ cm}$ inside the mirror. The distance of the object from the lens is _______ $\\text{cm}$.</p><svg viewBox='0 0 300 135' style='max-width:300px;width:100%;height:auto;display:block;margin:10px auto;background:#ffffff;border-radius:8px;padding:6px;border:1px solid #cbd5e1;'>\n  <defs>\n    <marker id='arr28' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>\n      <path d='M 0 1 L 10 5 L 0 9 z' fill='#0f172a'/>\n    </marker>\n  </defs>\n  <line x1='15' y1='65' x2='275' y2='65' stroke='#0f172a' stroke-width='1.5'/>\n  <circle cx='50' cy='65' r='3.5' fill='#dc2626'/>\n  <text x='50' y='52' font-size='13' font-family='sans-serif' text-anchor='middle' fill='#dc2626' font-weight='700'>O</text>\n  <path d='M 120 20 Q 134 65 120 110 Q 106 65 120 20 Z' fill='#dbeafe' stroke='#1d4ed8' stroke-width='1.8'/>\n  <text x='120' y='127' font-size='13' font-family='sans-serif' text-anchor='middle' fill='#1d4ed8' font-weight='700'>L</text>\n  <line x1='240' y1='20' x2='240' y2='110' stroke='#0f172a' stroke-width='2.4'/>\n  <g stroke='#475569' stroke-width='1.2'>\n    <line x1='240' y1='24' x2='248' y2='30'/><line x1='240' y1='34' x2='248' y2='40'/>\n    <line x1='240' y1='44' x2='248' y2='50'/><line x1='240' y1='54' x2='248' y2='60'/>\n    <line x1='240' y1='64' x2='248' y2='70'/><line x1='240' y1='74' x2='248' y2='80'/>\n    <line x1='240' y1='84' x2='248' y2='90'/><line x1='240' y1='94' x2='248' y2='100'/>\n    <line x1='240' y1='104' x2='248' y2='110'/>\n  </g>\n  <text x='240' y='127' font-size='13' font-family='sans-serif' text-anchor='middle' fill='#0f172a' font-weight='700'>M</text>\n  <line x1='128' y1='88' x2='234' y2='88' stroke='#0f172a' stroke-width='1.3' marker-start='url(#arr28)' marker-end='url(#arr28)'/>\n  <rect x='158' y='78' width='46' height='18' fill='#ffffff'/>\n  <text x='181' y='92' font-size='12' font-family='sans-serif' text-anchor='middle' fill='#0f172a' font-weight='600'>20 cm</text>\n</svg>",
+      "correctAnswer": 30,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since the plane mirror forms a virtual image $5\\text{ cm}$ behind it, the image $I_1$ formed by the convex lens must lie $5\\text{ cm}$ in front of the mirror. Thus, its distance from the lens is:</p>$$v = 20 - 5 = +15\\text{ cm}$$<p>Applying the thin lens formula with $f = +10\\text{ cm}$:</p>$$\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$$$$\\frac{1}{15} - \\frac{1}{u} = \\frac{1}{10} \\implies \\frac{1}{u} = \\frac{1}{15} - \\frac{1}{10} = -\\frac{1}{30}$$$$u = -30\\text{ cm}$$<p>Therefore, the distance of the object from the lens is $30\\text{ cm}$.</p>"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "<p>Two long parallel wires carrying currents $8\\text{ A}$ and $15\\text{ A}$ in opposite directions are placed at a distance of $7\\text{ cm}$ from each other. A point $P$ is equidistant from both the wires such that the lines joining the point $P$ to the wires are perpendicular to each other. The magnitude of magnetic field at $P$ is _______ $\\times 10^{-6}\\text{ T}$. (Given: $\\sqrt{2} = 1.4$)</p>",
+      "correctAnswer": 68,
+      "tolerance": 0.01,
+      "solutionHtml": "<svg viewBox='0 0 250 170' style='max-width:300px;width:100%;height:auto;display:block;margin:10px auto;background:#ffffff;border-radius:8px;padding:6px;border:1px solid #cbd5e1;'>\n  <defs>\n    <marker id='arr29' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'>\n      <path d='M 0 1 L 10 5 L 0 9 z' fill='#dc2626'/>\n    </marker>\n  </defs>\n  <line x1='60' y1='32' x2='60' y2='132' stroke='#0f172a' stroke-width='1.8'/>\n  <line x1='60' y1='132' x2='170' y2='132' stroke='#0f172a' stroke-width='1.8'/>\n  <line x1='60' y1='32' x2='170' y2='132' stroke='#475569' stroke-width='1.5' stroke-dasharray='4,3'/>\n  <rect x='60' y='120' width='12' height='12' fill='none' stroke='#0f172a' stroke-width='1.2'/>\n  <circle cx='60' cy='32' r='8' fill='#ffffff' stroke='#1d4ed8' stroke-width='1.8'/>\n  <circle cx='60' cy='32' r='2.8' fill='#1d4ed8'/>\n  <text x='74' y='35' font-size='12' font-family='sans-serif' fill='#1d4ed8' font-weight='700'>8 A</text>\n  <circle cx='170' cy='132' r='8' fill='#ffffff' stroke='#1d4ed8' stroke-width='1.8'/>\n  <text x='170' y='137' font-size='13' font-family='sans-serif' text-anchor='middle' fill='#1d4ed8' font-weight='700'>×</text>\n  <text x='184' y='136' font-size='12' font-family='sans-serif' fill='#1d4ed8' font-weight='700'>15 A</text>\n  <line x1='60' y1='132' x2='60' y2='88' stroke='#dc2626' stroke-width='2.2' marker-end='url(#arr29)'/>\n  <text x='46' y='105' font-size='12' font-family='sans-serif' text-anchor='end' fill='#dc2626' font-weight='700'>B₂</text>\n  <line x1='60' y1='132' x2='106' y2='132' stroke='#dc2626' stroke-width='2.2' marker-end='url(#arr29)'/>\n  <text x='90' y='124' font-size='12' font-family='sans-serif' text-anchor='middle' fill='#dc2626' font-weight='700'>B₁</text>\n  <text x='52' y='150' font-size='13' font-family='sans-serif' text-anchor='end' fill='#0f172a' font-weight='700'>P</text>\n  <text x='125' y='74' font-size='12' font-family='sans-serif' fill='#0f172a' font-weight='600'>7 cm</text>\n  <text x='46' y='74' font-size='12' font-family='sans-serif' text-anchor='end' fill='#0f172a'>d</text>\n  <text x='122' y='148' font-size='12' font-family='sans-serif' text-anchor='middle' fill='#0f172a'>d</text>\n</svg><p>The two wires and point $P$ form a right-angled isosceles triangle with hypotenuse $7\\text{ cm}$, so the distance of $P$ from each wire is:</p>$$d = \\frac{7}{\\sqrt{2}}\\text{ cm} = \\frac{7}{\\sqrt{2}} \\times 10^{-2}\\text{ m}$$<p>Since the position vectors from the wires to $P$ are perpendicular, the magnetic fields $\\vec{B}_1$ and $\\vec{B}_2$ are also perpendicular to each other:</p>$$B_{\\text{net}} = \\sqrt{B_1^2 + B_2^2} = \\frac{\\mu_0}{2\\pi d}\\sqrt{I_1^2 + I_2^2}$$$$B_{\\text{net}} = \\frac{2 \\times 10^{-7}}{\\dfrac{7}{\\sqrt{2}} \\times 10^{-2}} \\sqrt{8^2 + 15^2} = \\frac{2 \\times 1.4 \\times 17}{7} \\times 10^{-5}\\text{ T}$$$$B_{\\text{net}} = 6.8 \\times 10^{-5}\\text{ T} = 68 \\times 10^{-6}\\text{ T}$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-b",
+      "type": "numerical",
+      "questionHtml": "<p>A spherical drop of liquid splits into $1000$ identical spherical drops. If $u_i$ is the surface energy of the original drop and $u_f$ is the total surface energy of the resulting drops (ignoring evaporation), then $\\dfrac{u_f}{u_i} = \\left(\\dfrac{10}{x}\\right)$. The value of $x$ is _______.</p>",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>By volume conservation between the original drop of radius $R$ and $1000$ identical smaller drops of radius $r$:</p>$$\\frac{4}{3}\\pi R^3 = 1000 \\times \\frac{4}{3}\\pi r^3 \\implies R = 10r$$<p>Surface energy is proportional to surface area ($u = T \\cdot 4\\pi r^2$). Taking the ratio of final to initial surface energy:</p>$$\\frac{u_f}{u_i} = \\frac{1000 \\cdot 4\\pi r^2 T}{4\\pi R^2 T} = \\frac{1000 r^2}{(10r)^2} = 10 = \\frac{10}{1}$$<p>Comparing with $\\dfrac{10}{x}$, we get $x = 1$.</p>"
+    }
+  ]
+}
