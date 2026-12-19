@@ -8,7 +8,6 @@ import {
 } from '../lib/vault-helpers';
 import { SaveConceptPopover } from './SaveConceptPopover';
 import {
-  computeSilentLockState,
   resolveSolutionMethods,
   shouldShowMethodSwitcher,
 } from '../lib/reader-helpers';
@@ -102,8 +101,6 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
   const [jumpOpen, setJumpOpen] = useState<boolean>(false);
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
   const [activeMethodIndex, setActiveMethodIndex] = useState<number>(0);
-  const [enteredAtMs, setEnteredAtMs] = useState<number>(() => Date.now());
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [pinOpen, setPinOpen] = useState<boolean>(false);
   const [capturedClip, setCapturedClip] = useState<{ html: string; fromSelection: boolean }>({
     html: '',
@@ -127,9 +124,6 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
     setIsRevealed(false);
     setActiveMethodIndex(0);
     setPinOpen(false);
-    const stamp = Date.now();
-    setEnteredAtMs(stamp);
-    setNowMs(stamp);
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
     }
@@ -140,21 +134,6 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
       }
     };
   }, [packId, currentQuestion?.id]);
-
-  // Internal silent timestamp checker (no visible timer / countdown / progress bar)
-  useEffect(() => {
-    if (!currentQuestion || isCurrentUnlocked || isRevealed) return;
-    const id = window.setInterval(() => {
-      setNowMs(Date.now());
-    }, 500);
-    return () => window.clearInterval(id);
-  }, [currentQuestion, isCurrentUnlocked, isRevealed]);
-
-  const elapsedMs = Math.max(0, nowMs - enteredAtMs);
-  const lockState = computeSilentLockState({
-    elapsedMs,
-    isUnlocked: isCurrentUnlocked,
-  });
 
   const methods = useMemo(
     () => resolveSolutionMethods(currentQuestion),
@@ -295,9 +274,6 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
 
   const handleRelockAll = () => {
     setIsRevealed(false);
-    const stamp = Date.now();
-    setEnteredAtMs(stamp);
-    setNowMs(stamp);
     onRelockAll();
     setJumpOpen(false);
   };
@@ -417,37 +393,20 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
             ) : null}
           </div>
 
-          {/* Silent Solution Area */}
+          {/* Solution Area */}
           <div className="reader-solution-region">
             {!isRevealed ? (
-              <>
-                {lockState === 'unlock-early' ? (
-                  <div className="reader-lock-prompt is-early">
-                    <button
-                      type="button"
-                      className="reader-unlock-early-link"
-                      onClick={handleRevealSolution}
-                      data-testid="reader-unlock-early"
-                    >
-                      Unlock Early
-                    </button>
-                  </div>
-                ) : null}
-
-                {(lockState === 'view-solution' || lockState === 'unlocked') ? (
-                  <div className="reader-lock-prompt is-ready">
-                    <button
-                      type="button"
-                      className="reader-view-solution-btn"
-                      onClick={handleRevealSolution}
-                      data-testid="reader-view-solution"
-                    >
-                      <Eye size={15} aria-hidden="true" />
-                      <span>View Solution</span>
-                    </button>
-                  </div>
-                ) : null}
-              </>
+              <div className="reader-lock-prompt is-ready">
+                <button
+                  type="button"
+                  className="reader-view-solution-btn"
+                  onClick={handleRevealSolution}
+                  data-testid="reader-view-solution"
+                >
+                  <Eye size={15} aria-hidden="true" />
+                  <span>View Solution</span>
+                </button>
+              </div>
             ) : (
               <section className="reader-solution-panel" aria-label="Solution">
                 <div className="reader-solution-bar">

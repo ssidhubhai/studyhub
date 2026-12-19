@@ -1081,15 +1081,12 @@ test('filterQuestionsForPdfExport and getPdfExportCounts filter wrong/skipped, o
   );
 });
 
-test('Study Reader silent lock transitions cleanly at 30s, 60s, and already-unlocked states', () => {
-  assert.equal(computeSilentLockState({ elapsedMs: 0, isUnlocked: false }), 'hidden');
-  assert.equal(computeSilentLockState({ elapsedMs: 29_999, isUnlocked: false }), 'hidden');
-  assert.equal(computeSilentLockState({ elapsedMs: 30_000, isUnlocked: false }), 'unlock-early');
-  assert.equal(computeSilentLockState({ elapsedMs: 59_999, isUnlocked: false }), 'unlock-early');
+test('Study Reader shows View Solution immediately with no timer limit', () => {
+  assert.equal(computeSilentLockState({ elapsedMs: 0, isUnlocked: false }), 'view-solution');
+  assert.equal(computeSilentLockState({ elapsedMs: 29_999, isUnlocked: false }), 'view-solution');
   assert.equal(computeSilentLockState({ elapsedMs: 60_000, isUnlocked: false }), 'view-solution');
-  assert.equal(computeSilentLockState({ elapsedMs: 180_000, isUnlocked: false }), 'view-solution');
 
-  // Revisiting an already-unlocked question bypasses wait immediately regardless of elapsedMs
+  // Already-read questions remain unlocked immediately
   assert.equal(computeSilentLockState({ elapsedMs: 0, isUnlocked: true }), 'unlocked');
   assert.equal(computeSilentLockState({ elapsedMs: 15_000, isUnlocked: true }), 'unlocked');
 

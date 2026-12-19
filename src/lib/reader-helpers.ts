@@ -1,5 +1,5 @@
-export const SILENT_LOCK_UNLOCK_EARLY_MS = 30_000;
-export const SILENT_LOCK_VIEW_SOLUTION_MS = 60_000;
+export const SILENT_LOCK_UNLOCK_EARLY_MS = 0;
+export const SILENT_LOCK_VIEW_SOLUTION_MS = 0;
 
 export type SilentLockState = 'hidden' | 'unlock-early' | 'view-solution' | 'unlocked';
 
@@ -24,13 +24,6 @@ export function computeSilentLockState(params: {
   isUnlocked: boolean;
 }): SilentLockState {
   if (params.isUnlocked) return 'unlocked';
-  const elapsed = Number(params.elapsedMs);
-  if (!Number.isFinite(elapsed) || elapsed < SILENT_LOCK_UNLOCK_EARLY_MS) {
-    return 'hidden';
-  }
-  if (elapsed < SILENT_LOCK_VIEW_SOLUTION_MS) {
-    return 'unlock-early';
-  }
   return 'view-solution';
 }
 
