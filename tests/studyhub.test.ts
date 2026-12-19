@@ -20,8 +20,16 @@ import {
 import {
   buildFullBackupPayload,
   mergeFullBackupPayload,
+  normalizeRevisionVaultItem,
   sanitizeAttemptForStorage,
+  type RevisionVaultItem,
 } from '../src/lib/db';
+import {
+  resolveVaultSubject,
+  filterRevisionVaultItems,
+  computeRevisionVaultCounts,
+  buildVaultSourceLabel,
+} from '../src/lib/vault-helpers';
 import { LruCache } from '../src/lib/lru-cache';
 import {
   buildPortableReportHtml,
@@ -992,7 +1000,7 @@ test('IndexedDB backup payload and mergeFullBackupPayload merge attempts, newest
     ],
   );
 
-  assert.equal(incomingPayload.version, 3);
+  assert.equal(incomingPayload.version, 4);
   assert.equal(JSON.stringify(incomingPayload).includes('data:image/'), false);
 
   const merged = mergeFullBackupPayload(
@@ -1200,7 +1208,7 @@ test('readerProgress serializes in backups, merges across devices, and keeps Stu
     },
   );
 
-  assert.equal(backupPayload.version, 3);
+  assert.equal(backupPayload.version, 4);
   assert.equal(Object.keys(backupPayload.readerProgress).length, 2);
 
   const merged = mergeFullBackupPayload(
@@ -1276,6 +1284,117 @@ test('groupAndSortBookmarks groups by testId and sorts questions in ascending nu
   const recent = sortBookmarksRecent(sample);
   assert.deepEqual(recent.map((x) => x.id), ['t2__q11', 't2__q2', 't1__q5', 't1__q6', 't1__q11', 't1__q28']);
 });
+
+test('resolveVaultSubject maps Organic and Physical & Inorganic to Chemistry and detects Full Mock sections', () => {
+  assert.equal(resolveVaultSubject('Physics', ''), 'Physics');
+  assert.equal(resolveVaultSubject('Organic', ''), 'Chemistry');
+  assert.equal(resolveVaultSubject('Physical & Inorganic', ''), 'Chemistry');
+  assert.equal(resolveVaultSubject('Maths', ''), 'Maths');
+
+  // Full Mock section auto-detection
+  assert.equal(resolveVaultSubject('Full Mock', 'Section B - Organic Chemistry'), 'Chemistry');
+  assert.equal(resolveVaultSubject('Full Mock', 'Physical Chem & Kinetics'), 'Chemistry');
+  assert.equal(resolveVaultSubject('Full Mock', 'Differential Equations & Calculus'), 'Maths');
+  assert.equal(resolveVaultSubject('Full Mock', 'Electrostatics & Magnetism'), 'Physics');
+  assert.equal(resolveVaultSubject('Full Mock', 'Section A', 'GOC isomerism problem'), 'Chemistry');
+
+  assert.equal(buildVaultSourceLabel('Full Mock 04', 18), 'Full Mock 04 · Q18');
+  assert.equal(buildVaultSourceLabel('', 5), 'Q5');
+});
+
+test('revisionVault filtering, counts, and backup merge deduplicate and preserve active/mastered state', () => {
+  const existingVault: RevisionVaultItem[] = [
+    {
+      id: 'rv-1',
+      subject: 'Physics',
+      status: 'active',
+      type: 'clip',
+      title: 'Check sign before integrating',
+      htmlContent: '<p>Work done $W = -\\int F\\,dx$</p>',
+      sourceLabel: 'Full Mock 04 · Q18',
+      createdAt: 1000,
+    },
+    {
+      id: 'rv-2',
+      subject: 'Chemistry',
+      status: 'mastered',
+      type: 'note',
+      title: 'Aldol needs alpha-H',
+      htmlContent: 'No alpha-H gives Cannizzaro.',
+      createdAt: 2000,
+    },
+    {
+      id: 'rv-3',
+      subject: 'Maths',
+      status: 'active',
+      type: 'image',
+      imageDataUrl: 'data:image/webp;base64,UklGRh4=',
+      sourceLabel: 'Screenshot paste',
+      createdAt: 3000,
+    },
+  ];
+
+  // Counts & default active filtering
+  const activeCounts = computeRevisionVaultCounts(existingVault, 'active');
+  assert.equal(activeCounts.activeTotal, 2);
+  assert.equal(activeCounts.masteredTotal, 1);
+  assert.deepEqual(activeCounts.bySubject, { All: 2, Physics: 1, Chemistry: 0, Maths: 1 });
+
+  const activeAll = filterRevisionVaultItems(existingVault, { subject: 'All', status: 'active' });
+  assert.deepEqual(activeAll.map((i) => i.id), ['rv-3', 'rv-1']);
+
+  const activeSearch = filterRevisionVaultItems(existingVault, {
+    subject: 'Physics',
+    status: 'active',
+    query: 'integrating',
+  });
+  assert.deepEqual(activeSearch.map((i) => i.id), ['rv-1']);
+
+  const masteredChem = filterRevisionVaultItems(existingVault, {
+    subject: 'Chemistry',
+    status: 'mastered',
+    query: 'cannizzaro',
+  });
+  assert.deepEqual(masteredChem.map((i) => i.id), ['rv-2']);
+
+  // Backup serialization & merge deduplication
+  const exported = buildFullBackupPayload({}, {}, [], {}, existingVault);
+  assert.equal(exported.version, 4);
+  assert.equal(exported.revisionVault.length, 3);
+
+  const incomingJson = JSON.stringify({
+    revisionVault: [
+      { ...existingVault[0], title: 'Duplicate should be ignored' },
+      {
+        id: 'rv-4',
+        subject: 'Organic',
+        status: 'active',
+        type: 'note',
+        title: 'Hoffmann vs Saytzeff',
+        createdAt: 4000,
+      },
+      {
+        id: 'rv-bad-img',
+        subject: 'Physics',
+        status: 'active',
+        type: 'image',
+        imageDataUrl: 'javascript:alert(1)',
+        createdAt: 500,
+      },
+    ],
+  });
+
+  const merged = mergeFullBackupPayload({}, {}, [], incomingJson, {}, existingVault);
+  assert.equal(merged.addedRevisionVault, 2);
+  assert.equal(merged.revisionVault.length, 5);
+  assert.equal(merged.revisionVault[0].id, 'rv-4');
+  assert.equal(merged.revisionVault[0].subject, 'Chemistry');
+  const rv1 = merged.revisionVault.find((i) => i.id === 'rv-1');
+  assert.equal(rv1?.title, 'Check sign before integrating');
+  const bad = normalizeRevisionVaultItem(merged.revisionVault.find((i) => i.id === 'rv-bad-img'));
+  assert.equal(bad?.imageDataUrl, undefined);
+});
+
 
 
 

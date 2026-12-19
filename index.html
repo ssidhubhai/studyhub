@@ -4095,6 +4095,10 @@
           <span>Starred Questions</span>
           <span id="navStarredCount" class="nav-count" hidden>0</span>
         </button>
+        <button type="button" id="navQuickReviseTabBtn" class="topbar-nav-link">
+          <span>Quick Revise</span>
+          <span id="navQuickReviseCount" class="nav-count" hidden>0</span>
+        </button>
       </nav>
       <div class="topbar-actions">
         <button type="button" id="backupBtn" class="btn" aria-label="Backup and restore local data">
@@ -4357,6 +4361,11 @@
         <div id="starredList" class="starred-list"></div>
         <div id="starredEmptyState" class="state-panel" hidden></div>
       </section>
+    </section>
+
+    <!-- Quick Revise (Formula & Concept Vault) View -->
+    <section id="quickReviseView" aria-label="Quick Revise" hidden>
+      <div id="quickReviseMount"></div>
     </section>
   </main>
 
@@ -6712,6 +6721,7 @@
         sessions: {},
         bookmarks: [],
         bookmarkMap: new Map(),
+        revisionVault: [],
         readerProgress: {},
         readerFilter: {
           query: '',
@@ -6806,6 +6816,8 @@
         navReaderCount: document.getElementById('navReaderCount'),
         navStarredTabBtn: document.getElementById('navStarredTabBtn'),
         navStarredCount: document.getElementById('navStarredCount'),
+        navQuickReviseTabBtn: document.getElementById('navQuickReviseTabBtn'),
+        navQuickReviseCount: document.getElementById('navQuickReviseCount'),
         dashboardView: document.getElementById('dashboardView'),
         readerView: document.getElementById('readerView'),
         readerMetaText: document.getElementById('readerMetaText'),
@@ -6826,6 +6838,8 @@
         starredClearSearchBtn: document.getElementById('starredClearSearchBtn'),
         starredList: document.getElementById('starredList'),
         starredEmptyState: document.getElementById('starredEmptyState'),
+        quickReviseView: document.getElementById('quickReviseView'),
+        quickReviseMount: document.getElementById('quickReviseMount'),
 
         backupBtn: document.getElementById('backupBtn'),
         themeToggleBtn: document.getElementById('themeToggleBtn'),
@@ -7125,12 +7139,15 @@
         state.attempts = {};
         state.sessions = {};
         state.readerProgress = {};
+        state.revisionVault = [];
         setBookmarksState([]);
+        renderQuickReviseCountChrome();
         state.starredFilter.expandedIds.clear();
         state.starredFilter.collapsedGroupIds.clear();
         if (global.StudyHubDB && typeof global.StudyHubDB.clearAllStores === 'function') {
           await global.StudyHubDB.clearAllStores();
         }
+        if (state.activeTab === 'quick-revise') renderQuickReviseView();
       }
 
       function getQuestionBookmarkId(testId, qId) {
@@ -9200,12 +9217,18 @@
             filterKey: `${attemptIdKey}::${filter}`,
             starredIds,
             scrollRoot: els.cbtReportView,
+            testTitle: (activeTest && activeTest.title) || '',
+            testSubject: (activeTest && activeTest.subject) || '',
             onToggleStar: async (q) => {
               const nowStarred = await toggleQuestionBookmark(q, state.cbt.activeTest);
               if (state.cbt.report.evalResult) {
                 renderCbtReviewSection(false);
               }
               showToast(nowStarred ? `Q${q.num} added to Starred Questions` : `Q${q.num} removed from Starred Questions`);
+            },
+            onSaveConcept: async (item) => {
+              await handleAddRevisionVaultItem(item);
+              showToast('Saved to Quick Revise');
             },
             onDiagramClick: openDiagramLightbox
           });
@@ -10555,6 +10578,7 @@
         global.StudyHubReact.renderStudyReader(els.studyReaderMount, {
           packId: pack.id,
           packTitle: pack.title || testData.title || 'Study Pack',
+          packSubject: pack.subject || testData.subject || '',
           questions: testData.questions,
           initialIndex: progress.lastQuestionIndex || 0,
           unlockedIds: progress.unlockedIds || [],
@@ -10591,6 +10615,10 @@
           onToggleStar: async (q) => {
             await toggleQuestionBookmark(q, pack);
             renderActiveStudyReader();
+          },
+          onSaveConcept: async (item) => {
+            await handleAddRevisionVaultItem(item);
+            showToast('Saved to Quick Revise');
           },
           onDiagramClick: openDiagramLightbox
         });
@@ -10907,20 +10935,92 @@
         }
       }
 
+      function renderQuickReviseCountChrome() {
+        const activeCount = state.revisionVault.filter((item) => item && item.status !== 'mastered').length;
+        if (els.navQuickReviseCount) {
+          els.navQuickReviseCount.textContent = String(activeCount);
+          els.navQuickReviseCount.hidden = activeCount === 0;
+        }
+      }
+
+      async function handleAddRevisionVaultItem(item) {
+        if (!item || !item.id) return;
+        let saved = item;
+        if (global.StudyHubDB && typeof global.StudyHubDB.putRevisionVaultItem === 'function') {
+          try {
+            saved = await global.StudyHubDB.putRevisionVaultItem(item);
+          } catch (err) {
+            showToast(err && err.message ? err.message : 'Failed to save concept locally.', 'error');
+            return;
+          }
+        }
+        state.revisionVault = [saved, ...state.revisionVault.filter((v) => v.id !== saved.id)]
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderQuickReviseCountChrome();
+        if (state.activeTab === 'quick-revise') {
+          renderQuickReviseView();
+        }
+      }
+
+      async function handleToggleRevisionVaultStatus(id, nextStatus) {
+        const status = nextStatus === 'mastered' ? 'mastered' : 'active';
+        state.revisionVault = state.revisionVault.map((item) =>
+          item.id === id ? { ...item, status } : item
+        );
+        renderQuickReviseCountChrome();
+        renderQuickReviseView();
+        if (global.StudyHubDB && typeof global.StudyHubDB.updateRevisionVaultItemStatus === 'function') {
+          await global.StudyHubDB.updateRevisionVaultItemStatus(id, status).catch(() => {});
+        }
+        showToast(status === 'mastered' ? 'Marked as learned' : 'Restored to To Learn');
+      }
+
+      async function handleDeleteRevisionVaultItem(id) {
+        state.revisionVault = state.revisionVault.filter((item) => item.id !== id);
+        renderQuickReviseCountChrome();
+        renderQuickReviseView();
+        if (global.StudyHubDB && typeof global.StudyHubDB.deleteRevisionVaultItem === 'function') {
+          await global.StudyHubDB.deleteRevisionVaultItem(id).catch(() => {});
+        }
+        showToast('Removed from Quick Revise');
+      }
+
+      function renderQuickReviseView() {
+        renderQuickReviseCountChrome();
+        if (!els.quickReviseMount || !global.StudyHubReact || typeof global.StudyHubReact.renderQuickRevise !== 'function') {
+          return;
+        }
+        global.StudyHubReact.renderQuickRevise(els.quickReviseMount, {
+          items: state.revisionVault,
+          onAddItem: handleAddRevisionVaultItem,
+          onToggleStatus: handleToggleRevisionVaultStatus,
+          onDeleteItem: handleDeleteRevisionVaultItem,
+          onDiagramClick: openDiagramLightbox,
+          onNotify: (msg, variant) => showToast(msg, variant === 'error' ? 'error' : undefined)
+        });
+      }
+
       function setActiveTopNavTab(tabName) {
-        const next = tabName === 'starred' ? 'starred' : (tabName === 'reader' ? 'reader' : 'tests');
+        const next = tabName === 'starred'
+          ? 'starred'
+          : (tabName === 'reader'
+            ? 'reader'
+            : (tabName === 'quick-revise' ? 'quick-revise' : 'tests'));
         state.activeTab = next;
         const isTests = next === 'tests';
         const isReader = next === 'reader';
         const isStarred = next === 'starred';
+        const isQuickRevise = next === 'quick-revise';
 
         els.dashboardView.hidden = !isTests;
         if (els.readerView) els.readerView.hidden = !isReader;
         els.starredView.hidden = !isStarred;
+        if (els.quickReviseView) els.quickReviseView.hidden = !isQuickRevise;
 
         els.navTestsTabBtn.classList.toggle('is-active', isTests);
         if (els.navReaderTabBtn) els.navReaderTabBtn.classList.toggle('is-active', isReader);
         els.navStarredTabBtn.classList.toggle('is-active', isStarred);
+        if (els.navQuickReviseTabBtn) els.navQuickReviseTabBtn.classList.toggle('is-active', isQuickRevise);
 
         if (isTests) els.navTestsTabBtn.setAttribute('aria-current', 'page');
         else els.navTestsTabBtn.removeAttribute('aria-current');
@@ -10933,8 +11033,14 @@
         if (isStarred) els.navStarredTabBtn.setAttribute('aria-current', 'page');
         else els.navStarredTabBtn.removeAttribute('aria-current');
 
+        if (els.navQuickReviseTabBtn) {
+          if (isQuickRevise) els.navQuickReviseTabBtn.setAttribute('aria-current', 'page');
+          else els.navQuickReviseTabBtn.removeAttribute('aria-current');
+        }
+
         if (isReader) renderReaderLibrary();
         if (isStarred) renderStarredView();
+        if (isQuickRevise) renderQuickReviseView();
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
@@ -11582,7 +11688,8 @@
         const trackedTests = Object.keys(state.attempts).length;
         const starredCount = state.bookmarks.length;
         const packProgressCount = Object.keys(state.readerProgress).length;
-        els.backupSummaryText.textContent = `${stats.completedAttempts} attempts across ${trackedTests} tests · ${sessionCount} paused ${sessionCount === 1 ? 'session' : 'sessions'} · ${starredCount} starred ${starredCount === 1 ? 'question' : 'questions'} · ${packProgressCount} reader ${packProgressCount === 1 ? 'pack' : 'packs'}`;
+        const vaultCount = state.revisionVault.length;
+        els.backupSummaryText.textContent = `${stats.completedAttempts} attempts across ${trackedTests} tests · ${sessionCount} paused ${sessionCount === 1 ? 'session' : 'sessions'} · ${starredCount} starred ${starredCount === 1 ? 'question' : 'questions'} · ${packProgressCount} reader ${packProgressCount === 1 ? 'pack' : 'packs'} · ${vaultCount} vault ${vaultCount === 1 ? 'card' : 'cards'}`;
         setAlertBox(els.backupModalStatus, null, '');
         els.clearLocalInitialRow.hidden = false;
         els.clearLocalConfirmRow.hidden = true;
@@ -11874,7 +11981,7 @@
 
       function handleExportBackup() {
         const payload = global.StudyHubDB && typeof global.StudyHubDB.buildFullBackupPayload === 'function'
-          ? global.StudyHubDB.buildFullBackupPayload(state.attempts, state.sessions, state.bookmarks, state.readerProgress)
+          ? global.StudyHubDB.buildFullBackupPayload(state.attempts, state.sessions, state.bookmarks, state.readerProgress, state.revisionVault)
           : buildBackupPayload(state.attempts, state.sessions);
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -11899,19 +12006,23 @@
               state.sessions,
               state.bookmarks,
               text,
-              state.readerProgress
+              state.readerProgress,
+              state.revisionVault
             );
             await global.StudyHubDB.replaceMergedBackupInDb(merged);
             state.attempts = merged.attempts;
             state.sessions = merged.sessions;
             state.readerProgress = merged.readerProgress || {};
+            state.revisionVault = merged.revisionVault || [];
             setBookmarksState(merged.bookmarks);
+            renderQuickReviseCountChrome();
             renderAll();
+            if (state.activeTab === 'quick-revise') renderQuickReviseView();
             openBackupModal();
             setAlertBox(
               els.backupModalStatus,
               'success',
-              `Imported ${merged.addedAttempts} new ${merged.addedAttempts === 1 ? 'attempt' : 'attempts'}, ${merged.addedSessions} ${merged.addedSessions === 1 ? 'session' : 'sessions'}, ${merged.addedBookmarks} starred ${merged.addedBookmarks === 1 ? 'question' : 'questions'}, and ${merged.addedReaderProgress || 0} reader progress ${merged.addedReaderProgress === 1 ? 'record' : 'records'}.`
+              `Imported ${merged.addedAttempts} new ${merged.addedAttempts === 1 ? 'attempt' : 'attempts'}, ${merged.addedSessions} ${merged.addedSessions === 1 ? 'session' : 'sessions'}, ${merged.addedBookmarks} starred ${merged.addedBookmarks === 1 ? 'question' : 'questions'}, ${merged.addedReaderProgress || 0} reader ${merged.addedReaderProgress === 1 ? 'pack' : 'packs'}, and ${merged.addedRevisionVault || 0} Quick Revise ${merged.addedRevisionVault === 1 ? 'card' : 'cards'}.`
             );
             showToast('IndexedDB backup history merged');
           } else {
@@ -11995,6 +12106,9 @@
           els.navReaderTabBtn.addEventListener('click', () => setActiveTopNavTab('reader'));
         }
         els.navStarredTabBtn.addEventListener('click', () => setActiveTopNavTab('starred'));
+        if (els.navQuickReviseTabBtn) {
+          els.navQuickReviseTabBtn.addEventListener('click', () => setActiveTopNavTab('quick-revise'));
+        }
         if (els.readerUploadBtn) {
           els.readerUploadBtn.addEventListener('click', () => {
             state.uploadDefaultKind = 'study-pack';
@@ -12639,7 +12753,9 @@
             state.attempts = dbData.attempts || {};
             state.sessions = dbData.sessions || {};
             state.readerProgress = dbData.readerProgress || {};
+            state.revisionVault = dbData.revisionVault || [];
             setBookmarksState(dbData.bookmarks || []);
+            renderQuickReviseCountChrome();
             if (dbData.migration && (dbData.migration.migratedAttempts > 0 || dbData.migration.migratedSessions > 0)) {
               showToast(`Migrated ${dbData.migration.migratedAttempts} attempts & ${dbData.migration.migratedSessions} sessions into IndexedDB`);
             }
@@ -12647,11 +12763,14 @@
             state.attempts = {};
             state.sessions = {};
             state.readerProgress = {};
+            state.revisionVault = [];
             setBookmarksState([]);
+            renderQuickReviseCountChrome();
           }
         }
 
         renderAll();
+        if (state.activeTab === 'quick-revise') renderQuickReviseView();
         loadLibrary();
 
         if (window.location.hash === '#admin') openOwnerModal();

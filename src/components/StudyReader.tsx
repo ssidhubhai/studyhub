@@ -1,5 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, RotateCcw, Star, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Pin, RotateCcw, Star, X } from 'lucide-react';
+import type { RevisionVaultItem } from '../lib/db';
+import {
+  buildVaultSourceLabel,
+  extractSelectionHtmlInside,
+  resolveVaultSubject,
+} from '../lib/vault-helpers';
+import { SaveConceptPopover } from './SaveConceptPopover';
 import {
   computeSilentLockState,
   resolveSolutionMethods,
@@ -35,6 +42,7 @@ export interface StudyReaderQuestion {
 export interface StudyReaderProps {
   packId: string;
   packTitle: string;
+  packSubject?: string;
   questions: StudyReaderQuestion[];
   initialIndex: number;
   unlockedIds: string[];
@@ -45,6 +53,7 @@ export interface StudyReaderProps {
   onUnlockQuestion: (questionId: string) => void;
   onRelockAll: () => void;
   onToggleStar: (question: StudyReaderQuestion) => void;
+  onSaveConcept?: (item: RevisionVaultItem) => Promise<void> | void;
   onDiagramClick?: (target: HTMLElement) => void;
 }
 
@@ -65,6 +74,7 @@ function loadSavedReaderTheme(appTheme: 'light' | 'dark'): ReaderTheme {
 export const StudyReader: React.FC<StudyReaderProps> = ({
   packId,
   packTitle,
+  packSubject,
   questions,
   initialIndex,
   unlockedIds,
@@ -75,6 +85,7 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
   onUnlockQuestion,
   onRelockAll,
   onToggleStar,
+  onSaveConcept,
   onDiagramClick,
 }) => {
   const safeTotal = questions.length;
@@ -93,6 +104,11 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
   const [activeMethodIndex, setActiveMethodIndex] = useState<number>(0);
   const [enteredAtMs, setEnteredAtMs] = useState<number>(() => Date.now());
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [pinOpen, setPinOpen] = useState<boolean>(false);
+  const [capturedClip, setCapturedClip] = useState<{ html: string; fromSelection: boolean }>({
+    html: '',
+    fromSelection: false,
+  });
 
   const questionStageRef = useRef<HTMLDivElement | null>(null);
   const solutionBodyRef = useRef<HTMLDivElement | null>(null);
@@ -110,6 +126,7 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
   useEffect(() => {
     setIsRevealed(false);
     setActiveMethodIndex(0);
+    setPinOpen(false);
     const stamp = Date.now();
     setEnteredAtMs(stamp);
     setNowMs(stamp);
@@ -464,22 +481,68 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
                     )}
                   </div>
 
-                  <div className="reader-solution-bar-right">
+                  <div className="reader-solution-bar-right qv-anchor-wrap">
                     {currentQuestion.correctAnswer ? (
                       <span className="reader-answer-note">
                         {`Ans: ${currentQuestion.correctAnswer}`}
                       </span>
                     ) : null}
 
+                    {onSaveConcept && activeMethod ? (
+                      <button
+                        type="button"
+                        className={`qv-pin-btn is-reader${pinOpen ? ' is-active' : ''}`}
+                        aria-expanded={pinOpen}
+                        aria-label={`Save concept from question ${currentQuestion.num} to Quick Revise`}
+                        onMouseDown={() => {
+                          if (!pinOpen) {
+                            const sel = extractSelectionHtmlInside(solutionBodyRef.current);
+                            setCapturedClip(
+                              sel
+                                ? { html: sel, fromSelection: true }
+                                : { html: sanitizedSolutionHtml, fromSelection: false },
+                            );
+                          }
+                        }}
+                        onClick={() => {
+                          setPinOpen((prev) => {
+                            const next = !prev;
+                            if (next && !capturedClip.html) {
+                              setCapturedClip({ html: sanitizedSolutionHtml, fromSelection: false });
+                            }
+                            return next;
+                          });
+                        }}
+                        data-testid="reader-save-concept"
+                      >
+                        <Pin size={13} aria-hidden="true" />
+                        <span>Save Concept</span>
+                      </button>
+                    ) : null}
+
                     <button
                       type="button"
                       className="reader-hide-btn"
-                      onClick={() => setIsRevealed(false)}
+                      onClick={() => {
+                        setPinOpen(false);
+                        setIsRevealed(false);
+                      }}
                       data-testid="reader-hide-solution"
                     >
                       <EyeOff size={13} aria-hidden="true" />
                       <span>Hide</span>
                     </button>
+
+                    {pinOpen && onSaveConcept ? (
+                      <SaveConceptPopover
+                        defaultSubject={resolveVaultSubject(packSubject, currentQuestion.section, packTitle)}
+                        initialHtml={capturedClip.html}
+                        initialSelectionUsed={capturedClip.fromSelection}
+                        sourceLabel={buildVaultSourceLabel(packTitle, currentQuestion.num)}
+                        onSave={onSaveConcept}
+                        onClose={() => setPinOpen(false)}
+                      />
+                    ) : null}
                   </div>
                 </div>
 

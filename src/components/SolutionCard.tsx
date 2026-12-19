@@ -1,5 +1,12 @@
-import React, { useEffect, useMemo, useRef } from 'react';
-import { Star } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Pin, Star } from 'lucide-react';
+import type { RevisionVaultItem } from '../lib/db';
+import {
+  buildVaultSourceLabel,
+  extractSelectionHtmlInside,
+  resolveVaultSubject,
+} from '../lib/vault-helpers';
+import { SaveConceptPopover } from './SaveConceptPopover';
 import {
   formatClock,
   renderKaTeXInElement,
@@ -33,6 +40,9 @@ export interface SolutionCardProps {
   question: SolutionQuestionData;
   isStarred: boolean;
   onToggleStar: (question: SolutionQuestionData) => void;
+  onSaveConcept?: (item: RevisionVaultItem) => Promise<void> | void;
+  testTitle?: string;
+  testSubject?: string;
   onDiagramClick?: (target: HTMLElement) => void;
 }
 
@@ -40,10 +50,19 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
   question,
   isStarred,
   onToggleStar,
+  onSaveConcept,
+  testTitle,
+  testSubject,
   onDiagramClick,
 }) => {
   const cardRef = useRef<HTMLElement | null>(null);
+  const solutionBodyRef = useRef<HTMLDivElement | null>(null);
   const renderedForIdRef = useRef<string | null>(null);
+  const [pinOpen, setPinOpen] = useState<boolean>(false);
+  const [capturedClip, setCapturedClip] = useState<{ html: string; fromSelection: boolean }>({
+    html: '',
+    fromSelection: false,
+  });
 
   const sanitizedQuestionHtml = useMemo(
     () => sanitizeHtmlFragment(question.questionHtml),
@@ -133,6 +152,32 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
 
   const marksText = `${question.marks > 0 ? '+' + question.marks : question.marks} marks · ${formatClock(question.timeSpentSec)}`;
 
+  const detectedSubject = useMemo(
+    () =>
+      resolveVaultSubject(
+        question._sourceSubject || testSubject,
+        question.section,
+        `${question._sourceTestTitle || testTitle || ''}`,
+      ),
+    [question._sourceSubject, testSubject, question.section, question._sourceTestTitle, testTitle],
+  );
+
+  const sourceLabel = useMemo(
+    () => buildVaultSourceLabel(question._sourceTestTitle || testTitle, question.num),
+    [question._sourceTestTitle, testTitle, question.num],
+  );
+
+  const captureCurrentClip = () => {
+    const selectedFromSol = extractSelectionHtmlInside(solutionBodyRef.current);
+    const selectedFromCard = !selectedFromSol ? extractSelectionHtmlInside(cardRef.current) : '';
+    const selHtml = selectedFromSol || selectedFromCard;
+    if (selHtml) {
+      setCapturedClip({ html: selHtml, fromSelection: true });
+    } else {
+      setCapturedClip({ html: sanitizedSolutionHtml || sanitizedQuestionHtml || '', fromSelection: false });
+    }
+  };
+
   return (
     <article
       ref={cardRef}
@@ -151,8 +196,34 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           {question.pyqTag ? <span className="cbt-q-pyq">{question.pyqTag}</span> : null}
           {question.overtime ? <span className="cbt-q-overtime-flag">OVERTIME</span> : null}
         </div>
-        <div className="cbt-review-q-meta">
+        <div className="cbt-review-q-meta qv-anchor-wrap">
           <span className="cbt-review-score-meta">{marksText}</span>
+          {onSaveConcept ? (
+            <button
+              type="button"
+              className={`qv-pin-btn${pinOpen ? ' is-active' : ''}`}
+              aria-expanded={pinOpen}
+              aria-label={`Save concept from Q${question.num} to Quick Revise`}
+              onMouseDown={() => {
+                // Capture highlighted selection before button click clears focus/selection
+                if (!pinOpen) captureCurrentClip();
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                setPinOpen((prev) => {
+                  const next = !prev;
+                  if (next && !capturedClip.html) {
+                    captureCurrentClip();
+                  }
+                  return next;
+                });
+              }}
+              data-testid={`save-concept-q${question.num}`}
+            >
+              <Pin size={13} aria-hidden="true" />
+              <span>Save Concept</span>
+            </button>
+          ) : null}
           <button
             type="button"
             className={`star-btn${isStarred ? ' is-starred' : ''}`}
@@ -163,6 +234,16 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
             <Star size={14} aria-hidden="true" />
             <span>{isStarred ? 'Starred' : 'Star'}</span>
           </button>
+          {pinOpen && onSaveConcept ? (
+            <SaveConceptPopover
+              defaultSubject={detectedSubject}
+              initialHtml={capturedClip.html}
+              initialSelectionUsed={capturedClip.fromSelection}
+              sourceLabel={sourceLabel}
+              onSave={onSaveConcept}
+              onClose={() => setPinOpen(false)}
+            />
+          ) : null}
         </div>
       </div>
 
@@ -238,6 +319,7 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           <div className="cbt-solution-box">
             <span className="cbt-solution-title">Official Solution</span>
             <div
+              ref={solutionBodyRef}
               className="solution-body"
               dangerouslySetInnerHTML={{ __html: sanitizedSolutionHtml }}
             />
@@ -256,6 +338,9 @@ export const SolutionCard = React.memo(SolutionCardInner, (prev, next) => {
     prev.question.userAnswer === next.question.userAnswer &&
     prev.question.timeSpentSec === next.question.timeSpentSec &&
     prev.question.marks === next.question.marks &&
-    prev.question.overtime === next.question.overtime
+    prev.question.overtime === next.question.overtime &&
+    prev.onSaveConcept === next.onSaveConcept &&
+    prev.testTitle === next.testTitle &&
+    prev.testSubject === next.testSubject
   );
 });

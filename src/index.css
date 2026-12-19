@@ -707,3 +707,633 @@
     font-size: 16.5px;
   }
 }
+
+/* ==========================================================================
+   Quick Revise — Ultra-Minimal Formula & Concept Vault
+   ========================================================================== */
+#quickReviseView {
+  padding-top: 8px;
+  scroll-margin-top: 76px;
+}
+
+.solution-card:has(.qv-popover) {
+  content-visibility: visible;
+  contain: none;
+  overflow: visible;
+  position: relative;
+  z-index: 25;
+}
+
+.qv-anchor-wrap {
+  position: relative;
+}
+
+.qv-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm, 7px);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.qv-pin-btn:hover,
+.qv-pin-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.qv-pin-btn.is-reader {
+  border-color: var(--reader-border);
+  background: transparent;
+  color: var(--reader-muted);
+  min-height: 28px;
+  padding: 4px 9px;
+}
+
+.qv-pin-btn.is-reader:hover,
+.qv-pin-btn.is-reader.is-active {
+  background: var(--reader-accent-soft);
+  border-color: var(--reader-accent);
+  color: var(--reader-accent);
+}
+
+/* Inline Save Concept Popover */
+.qv-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: min(330px, 90vw);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #0f172a);
+  border: 1px solid var(--border-strong, #cbd5e1);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.24);
+  overflow: hidden;
+  text-align: left;
+}
+
+[data-theme="dark"] .qv-popover {
+  background: var(--surface, #131c2e);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.6);
+}
+
+.reader-overlay .qv-popover {
+  top: auto;
+  bottom: calc(100% + 8px);
+  z-index: 120;
+  background: var(--reader-bg);
+  color: var(--reader-ink);
+  border-color: var(--reader-border);
+}
+
+.qv-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border, var(--reader-border));
+  background: var(--surface-subtle, var(--reader-surface));
+}
+
+.qv-popover-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.qv-popover-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted, var(--reader-muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.qv-popover-close:hover {
+  background: var(--border, var(--reader-border));
+  color: var(--ink, var(--reader-ink));
+}
+
+.qv-popover-body {
+  padding: 11px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.qv-subject-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.qv-subject-pill {
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border, var(--reader-border));
+  background: transparent;
+  color: var(--ink-secondary, var(--reader-muted));
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.qv-subject-pill:hover {
+  border-color: var(--border-strong, var(--reader-accent));
+  color: var(--ink, var(--reader-ink));
+}
+
+.qv-subject-pill.is-active {
+  background: var(--accent, var(--reader-accent));
+  border-color: var(--accent, var(--reader-accent));
+  color: #ffffff;
+}
+
+.qv-popover-input,
+.qv-popover-textarea,
+.qv-composer-input,
+.qv-composer-textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border, var(--reader-border));
+  background: var(--bg, var(--reader-surface));
+  color: var(--ink, var(--reader-ink));
+  font-size: 0.84rem;
+  padding: 7px 10px;
+  transition: border-color 120ms ease;
+}
+
+.qv-popover-input:focus,
+.qv-popover-textarea:focus,
+.qv-composer-input:focus,
+.qv-composer-textarea:focus {
+  outline: none;
+  border-color: var(--accent, var(--reader-accent));
+}
+
+.qv-popover-textarea,
+.qv-composer-textarea {
+  resize: vertical;
+  min-height: 54px;
+  line-height: 1.45;
+}
+
+.qv-popover-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+}
+
+.qv-popover-mode-hint {
+  color: var(--ink-muted, var(--reader-muted));
+}
+
+.qv-popover-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent, var(--reader-accent));
+  cursor: pointer;
+}
+
+.qv-popover-link:hover {
+  text-decoration: underline;
+}
+
+.qv-popover-preview {
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px dashed var(--border, var(--reader-border));
+  background: var(--surface-subtle, var(--reader-surface));
+  color: var(--ink-secondary, var(--reader-muted));
+  font-size: 0.75rem;
+  line-height: 1.4;
+  max-height: 60px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.qv-popover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qv-popover-source {
+  font-size: 0.72rem;
+  color: var(--ink-muted, var(--reader-muted));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.qv-popover-save {
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 4px 12px;
+}
+
+/* Quick Revise Page Shell */
+.qv-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qv-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.qv-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qv-paste-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--success-border);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Compact + Add / Paste Composer */
+.qv-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+}
+
+.qv-composer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qv-paste-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.qv-draft-image-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qv-draft-thumb {
+  height: 64px;
+  width: auto;
+  max-width: 160px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+}
+
+.qv-composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qv-composer-save-pair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Minimal Filter Toolbar */
+.qv-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.qv-toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.qv-search-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* High-Density Scannable 2-Column Grid */
+.qv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.qv-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 140ms ease;
+}
+
+.qv-card:hover {
+  border-color: var(--border-strong);
+}
+
+.qv-card.is-mastered {
+  opacity: 0.78;
+}
+
+.qv-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.qv-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.qv-sub-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qv-sub-badge.is-phy {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.qv-sub-badge.is-chem {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.qv-sub-badge.is-maths {
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
+}
+
+[data-theme="dark"] .qv-sub-badge.is-phy {
+  background: rgba(96, 165, 250, 0.18);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .qv-sub-badge.is-chem {
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .qv-sub-badge.is-maths {
+  background: rgba(167, 139, 250, 0.18);
+  color: #c4b5fd;
+}
+
+.qv-card-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qv-card-source-inline {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qv-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.qv-icon-action {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.qv-icon-action.is-check:hover,
+.qv-icon-action.is-restore:hover {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+.qv-icon-action.is-delete:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.qv-card-image-wrap {
+  padding: 10px 12px;
+  background: var(--bg);
+  cursor: zoom-in;
+}
+
+.qv-card-image {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.qv-card-content-wrap {
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qv-card-html {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-x: auto;
+  word-break: break-word;
+}
+
+.qv-card-html p {
+  margin: 0 0 8px;
+}
+
+.qv-card-html p:last-child {
+  margin-bottom: 0;
+}
+
+.qv-card-html.is-clamped {
+  max-height: 160px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+.qv-expand-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.qv-expand-btn:hover {
+  text-decoration: underline;
+}
+
+.qv-card-foot {
+  padding: 6px 13px 9px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qv-card-source {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .qv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .qv-head {
+    align-items: stretch;
+  }
+
+  .qv-head-actions {
+    width: 100%;
+  }
+
+  .qv-head-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .qv-toolbar,
+  .qv-composer {
+    padding: 12px;
+  }
+
+  .qv-popover {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 16px;
+    width: auto;
+    max-width: none;
+  }
+}
+

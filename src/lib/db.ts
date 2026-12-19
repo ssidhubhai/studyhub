@@ -71,6 +71,22 @@ export interface ReaderProgressRecord {
   updatedAt: string;
 }
 
+export type VaultSubject = 'Physics' | 'Chemistry' | 'Maths';
+export type VaultStatus = 'active' | 'mastered';
+export type VaultItemType = 'clip' | 'image' | 'note';
+
+export interface RevisionVaultItem {
+  id: string;
+  subject: VaultSubject;
+  status: VaultStatus;
+  type: VaultItemType;
+  title?: string;
+  htmlContent?: string;
+  imageDataUrl?: string;
+  sourceLabel?: string;
+  createdAt: number;
+}
+
 export interface StudyHubBackupPayload {
   version: number;
   exportedAt: string;
@@ -78,6 +94,7 @@ export interface StudyHubBackupPayload {
   sessions: Record<string, SessionRecord>;
   bookmarks: BookmarkRecord[];
   readerProgress: Record<string, ReaderProgressRecord>;
+  revisionVault: RevisionVaultItem[];
 }
 
 export interface MergeBackupResult {
@@ -85,19 +102,22 @@ export interface MergeBackupResult {
   sessions: Record<string, SessionRecord>;
   bookmarks: BookmarkRecord[];
   readerProgress: Record<string, ReaderProgressRecord>;
+  revisionVault: RevisionVaultItem[];
   addedAttempts: number;
   addedSessions: number;
   addedBookmarks: number;
   addedReaderProgress: number;
+  addedRevisionVault: number;
 }
 
 export const DB_NAME = 'studyhub_db';
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 export const STORES = {
   ATTEMPTS: 'attempts',
   SESSIONS: 'sessions',
   BOOKMARKS: 'bookmarks',
   READER_PROGRESS: 'readerProgress',
+  REVISION_VAULT: 'revisionVault',
 } as const;
 
 const MIGRATION_FLAG_KEY = 'studyhub_idb_migrated_v1';
@@ -217,11 +237,52 @@ export function normalizeReaderProgressRecord(raw: unknown): ReaderProgressRecor
   };
 }
 
+export function normalizeRevisionVaultItem(raw: unknown): RevisionVaultItem | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const id = String(r.id || '').trim();
+  if (!id) return null;
+
+  const rawSub = String(r.subject || '').trim().toLowerCase();
+  const subject: VaultSubject =
+    rawSub === 'chemistry' || rawSub === 'organic' || rawSub === 'physical & inorganic' || rawSub === 'inorganic'
+      ? 'Chemistry'
+      : rawSub === 'maths' || rawSub === 'mathematics' || rawSub === 'math'
+        ? 'Maths'
+        : 'Physics';
+
+  const status: VaultStatus = String(r.status || '').toLowerCase() === 'mastered' ? 'mastered' : 'active';
+
+  const rawType = String(r.type || '').toLowerCase();
+  const type: VaultItemType =
+    rawType === 'image' ? 'image' : rawType === 'note' ? 'note' : 'clip';
+
+  const rawCreated = r.createdAt;
+  const createdAt =
+    typeof rawCreated === 'number' && Number.isFinite(rawCreated)
+      ? rawCreated
+      : typeof rawCreated === 'string' && rawCreated
+        ? Date.parse(rawCreated) || Date.now()
+        : Date.now();
+
+  const item: RevisionVaultItem = { id, subject, status, type, createdAt };
+  if (typeof r.title === 'string' && r.title.trim()) item.title = r.title.trim().slice(0, 240);
+  if (typeof r.htmlContent === 'string' && r.htmlContent.trim()) item.htmlContent = r.htmlContent;
+  if (typeof r.imageDataUrl === 'string' && r.imageDataUrl.startsWith('data:image/')) {
+    item.imageDataUrl = r.imageDataUrl;
+  }
+  if (typeof r.sourceLabel === 'string' && r.sourceLabel.trim()) {
+    item.sourceLabel = r.sourceLabel.trim().slice(0, 180);
+  }
+  return item;
+}
+
 export function buildFullBackupPayload(
   attemptsMap: Record<string, AttemptRecord[]>,
   sessionsMap: Record<string, SessionRecord>,
   bookmarksList: BookmarkRecord[] = [],
   readerProgressMap: Record<string, ReaderProgressRecord> = {},
+  revisionVaultList: RevisionVaultItem[] = [],
 ): StudyHubBackupPayload {
   const cleanReaderProgress: Record<string, ReaderProgressRecord> = {};
   if (readerProgressMap && typeof readerProgressMap === 'object') {
@@ -230,13 +291,21 @@ export function buildFullBackupPayload(
       if (norm) cleanReaderProgress[norm.packId] = norm;
     }
   }
+  const cleanVault: RevisionVaultItem[] = [];
+  if (Array.isArray(revisionVaultList)) {
+    for (const raw of revisionVaultList) {
+      const norm = normalizeRevisionVaultItem(raw);
+      if (norm) cleanVault.push(norm);
+    }
+  }
   return {
-    version: 3,
+    version: 4,
     exportedAt: new Date().toISOString(),
     attempts: attemptsMap || {},
     sessions: sessionsMap || {},
     bookmarks: Array.isArray(bookmarksList) ? bookmarksList : [],
     readerProgress: cleanReaderProgress,
+    revisionVault: cleanVault,
   };
 }
 
@@ -246,6 +315,7 @@ export function mergeFullBackupPayload(
   existingBookmarks: BookmarkRecord[],
   incomingRaw: string | Record<string, unknown>,
   existingReaderProgress: Record<string, ReaderProgressRecord> = {},
+  existingRevisionVault: RevisionVaultItem[] = [],
 ): MergeBackupResult {
   const incoming =
     typeof incomingRaw === 'string' ? (JSON.parse(incomingRaw) as Record<string, unknown>) : incomingRaw;
@@ -257,9 +327,12 @@ export function mergeFullBackupPayload(
   const hasSessions = incoming.sessions !== undefined;
   const hasBookmarks = incoming.bookmarks !== undefined;
   const hasReaderProgress = incoming.readerProgress !== undefined;
+  const hasRevisionVault = incoming.revisionVault !== undefined;
 
-  if (!hasAttempts && !hasSessions && !hasBookmarks && !hasReaderProgress) {
-    throw new Error('Backup JSON must contain "attempts", "sessions", "bookmarks", or "readerProgress".');
+  if (!hasAttempts && !hasSessions && !hasBookmarks && !hasReaderProgress && !hasRevisionVault) {
+    throw new Error(
+      'Backup JSON must contain "attempts", "sessions", "bookmarks", "readerProgress", or "revisionVault".',
+    );
   }
 
   // Normalize incoming attempts (supports both map { [testId]: Attempt[] } and flat Attempt[])
@@ -405,15 +478,38 @@ export function mergeFullBackupPayload(
     }
   }
 
+  const vaultMap = new Map<string, RevisionVaultItem>();
+  for (const v of existingRevisionVault || []) {
+    const norm = normalizeRevisionVaultItem(v);
+    if (norm) vaultMap.set(norm.id, norm);
+  }
+
+  let addedRevisionVault = 0;
+  if (Array.isArray(incoming.revisionVault)) {
+    for (const rawV of incoming.revisionVault) {
+      const norm = normalizeRevisionVaultItem(rawV);
+      if (norm && !vaultMap.has(norm.id)) {
+        vaultMap.set(norm.id, norm);
+        addedRevisionVault++;
+      }
+    }
+  }
+
+  const mergedRevisionVault = Array.from(vaultMap.values()).sort(
+    (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
+  );
+
   return {
     attempts: mergedAttempts,
     sessions: mergedSessions,
     bookmarks: mergedBookmarks,
     readerProgress: mergedReaderProgress,
+    revisionVault: mergedRevisionVault,
     addedAttempts,
     addedSessions,
     addedBookmarks,
     addedReaderProgress,
+    addedRevisionVault,
   };
 }
 
@@ -464,6 +560,12 @@ export function openStudyHubDb(): Promise<IDBDatabase> {
 
       if (!db.objectStoreNames.contains(STORES.READER_PROGRESS)) {
         db.createObjectStore(STORES.READER_PROGRESS, { keyPath: 'packId' });
+      }
+
+      if (!db.objectStoreNames.contains(STORES.REVISION_VAULT)) {
+        const vaultStore = db.createObjectStore(STORES.REVISION_VAULT, { keyPath: 'id' });
+        vaultStore.createIndex('subject', 'subject', { unique: false });
+        vaultStore.createIndex('createdAt', 'createdAt', { unique: false });
       }
     };
 
@@ -652,16 +754,69 @@ export async function clearReaderProgress(packId: string): Promise<void> {
   await txToPromise(tx);
 }
 
+export async function getAllRevisionVaultItems(): Promise<RevisionVaultItem[]> {
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.REVISION_VAULT, 'readonly');
+  const rows = (await requestToPromise(tx.objectStore(STORES.REVISION_VAULT).getAll())) as RevisionVaultItem[];
+  await txToPromise(tx);
+
+  return (rows || [])
+    .map(normalizeRevisionVaultItem)
+    .filter((v): v is RevisionVaultItem => v !== null)
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+export async function putRevisionVaultItem(item: RevisionVaultItem): Promise<RevisionVaultItem> {
+  const norm = normalizeRevisionVaultItem(item);
+  if (!norm) throw new Error('Invalid Quick Revise item.');
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.REVISION_VAULT, 'readwrite');
+  tx.objectStore(STORES.REVISION_VAULT).put(norm);
+  await txToPromise(tx);
+  return norm;
+}
+
+export async function updateRevisionVaultItemStatus(
+  id: string,
+  status: VaultStatus,
+): Promise<RevisionVaultItem | null> {
+  if (!id) return null;
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.REVISION_VAULT, 'readwrite');
+  const store = tx.objectStore(STORES.REVISION_VAULT);
+  const existing = (await requestToPromise(store.get(String(id)))) as RevisionVaultItem | undefined;
+  if (!existing) {
+    await txToPromise(tx);
+    return null;
+  }
+  const updated: RevisionVaultItem = {
+    ...existing,
+    status: status === 'mastered' ? 'mastered' : 'active',
+  };
+  store.put(updated);
+  await txToPromise(tx);
+  return updated;
+}
+
+export async function deleteRevisionVaultItem(id: string): Promise<void> {
+  if (!id) return;
+  const db = await openStudyHubDb();
+  const tx = db.transaction(STORES.REVISION_VAULT, 'readwrite');
+  tx.objectStore(STORES.REVISION_VAULT).delete(String(id));
+  await txToPromise(tx);
+}
+
 export async function clearAllStores(): Promise<void> {
   const db = await openStudyHubDb();
   const tx = db.transaction(
-    [STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS, STORES.READER_PROGRESS],
+    [STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS, STORES.READER_PROGRESS, STORES.REVISION_VAULT],
     'readwrite',
   );
   tx.objectStore(STORES.ATTEMPTS).clear();
   tx.objectStore(STORES.SESSIONS).clear();
   tx.objectStore(STORES.BOOKMARKS).clear();
   tx.objectStore(STORES.READER_PROGRESS).clear();
+  tx.objectStore(STORES.REVISION_VAULT).clear();
   await txToPromise(tx);
 
   try {
@@ -803,30 +958,33 @@ export async function initStudyHubDB(): Promise<{
   sessions: Record<string, SessionRecord>;
   bookmarks: BookmarkRecord[];
   readerProgress: Record<string, ReaderProgressRecord>;
+  revisionVault: RevisionVaultItem[];
   migration: { migratedAttempts: number; migratedSessions: number };
 }> {
   await openStudyHubDb();
   requestPersistentStorage();
   const migration = await migrateLegacyLocalStorage();
-  const [attempts, sessions, bookmarks, readerProgress] = await Promise.all([
+  const [attempts, sessions, bookmarks, readerProgress, revisionVault] = await Promise.all([
     getAllAttemptsMap(),
     getAllSessionsMap(),
     getAllBookmarks(),
     getAllReaderProgressMap(),
+    getAllRevisionVaultItems(),
   ]);
-  return { attempts, sessions, bookmarks, readerProgress, migration };
+  return { attempts, sessions, bookmarks, readerProgress, revisionVault, migration };
 }
 
 export async function replaceMergedBackupInDb(merged: MergeBackupResult): Promise<void> {
   const db = await openStudyHubDb();
   const tx = db.transaction(
-    [STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS, STORES.READER_PROGRESS],
+    [STORES.ATTEMPTS, STORES.SESSIONS, STORES.BOOKMARKS, STORES.READER_PROGRESS, STORES.REVISION_VAULT],
     'readwrite',
   );
   const aStore = tx.objectStore(STORES.ATTEMPTS);
   const sStore = tx.objectStore(STORES.SESSIONS);
   const bStore = tx.objectStore(STORES.BOOKMARKS);
   const rStore = tx.objectStore(STORES.READER_PROGRESS);
+  const vStore = tx.objectStore(STORES.REVISION_VAULT);
 
   for (const [tid, list] of Object.entries(merged.attempts)) {
     for (const att of list) {
@@ -843,6 +1001,10 @@ export async function replaceMergedBackupInDb(merged: MergeBackupResult): Promis
   for (const rp of Object.values(merged.readerProgress || {})) {
     const norm = normalizeReaderProgressRecord(rp);
     if (norm) rStore.put(norm);
+  }
+  for (const rv of merged.revisionVault || []) {
+    const norm = normalizeRevisionVaultItem(rv);
+    if (norm) vStore.put(norm);
   }
   await txToPromise(tx);
 }
@@ -869,6 +1031,10 @@ export const StudyHubDB = {
   getReaderProgress,
   saveReaderProgress,
   clearReaderProgress,
+  getAllRevisionVaultItems,
+  putRevisionVaultItem,
+  updateRevisionVaultItemStatus,
+  deleteRevisionVaultItem,
   clearAllStores,
   buildFullBackupPayload,
   mergeFullBackupPayload,
@@ -876,4 +1042,5 @@ export const StudyHubDB = {
   sanitizeAttemptForStorage,
   normalizeBookmarkRecord,
   normalizeReaderProgressRecord,
+  normalizeRevisionVaultItem,
 };

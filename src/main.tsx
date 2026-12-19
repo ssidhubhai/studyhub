@@ -27,6 +27,13 @@ import { ReportSolutionsList, ReportSolutionsListProps } from './components/Repo
 import { PdfExportModal, PdfExportStage } from './components/PdfExportModal';
 import { PdfPrintPayload, PdfPrintView } from './components/PdfPrintView';
 import { StudyReader, StudyReaderProps } from './components/StudyReader';
+import { QuickReviseView, QuickReviseViewProps } from './components/QuickReviseView';
+import {
+  resolveVaultSubject,
+  filterRevisionVaultItems,
+  computeRevisionVaultCounts,
+  buildVaultSourceLabel,
+} from './lib/vault-helpers';
 import './index.css';
 
 let examTimerRoot: Root | null = null;
@@ -34,6 +41,7 @@ let reportSolutionsRoot: Root | null = null;
 let pdfModalRoot: Root | null = null;
 let pdfPrintRoot: Root | null = null;
 let studyReaderRoot: Root | null = null;
+let quickReviseRoot: Root | null = null;
 let activePdfCloseHandler: (() => void) | null = null;
 
 function ensureHostElement(id: string): HTMLElement {
@@ -54,6 +62,8 @@ export interface StudyHubReactBridge {
   unmountReportSolutions: () => void;
   renderStudyReader: (mountEl: HTMLElement | null, props: StudyReaderProps) => void;
   unmountStudyReader: () => void;
+  renderQuickRevise: (mountEl: HTMLElement | null, props: QuickReviseViewProps) => void;
+  unmountQuickRevise: () => void;
   openPdfExportPicker: (payload: Omit<PdfPrintPayload, 'mode'>) => void;
   closePdfExportPicker: () => void;
 }
@@ -102,6 +112,20 @@ const StudyHubReact: StudyHubReactBridge = {
   unmountStudyReader() {
     if (studyReaderRoot) {
       studyReaderRoot.render(null);
+    }
+  },
+
+  renderQuickRevise(mountEl, props) {
+    if (!mountEl) return;
+    if (!quickReviseRoot) {
+      quickReviseRoot = createRoot(mountEl);
+    }
+    quickReviseRoot.render(<QuickReviseView {...props} />);
+  },
+
+  unmountQuickRevise() {
+    if (quickReviseRoot) {
+      quickReviseRoot.render(null);
     }
   },
 
@@ -296,6 +320,10 @@ declare global {
       filterQuestionsForPdfExport: typeof filterQuestionsForPdfExport;
       getPdfExportCounts: typeof getPdfExportCounts;
       buildPortableReportHtml: typeof buildPortableReportHtml;
+      resolveVaultSubject: typeof resolveVaultSubject;
+      filterRevisionVaultItems: typeof filterRevisionVaultItems;
+      computeRevisionVaultCounts: typeof computeRevisionVaultCounts;
+      buildVaultSourceLabel: typeof buildVaultSourceLabel;
       LruCache: typeof LruCache;
     };
     StudyHubReact?: StudyHubReactBridge;
@@ -318,6 +346,10 @@ window.StudyHubHelpers = {
   filterQuestionsForPdfExport,
   getPdfExportCounts,
   buildPortableReportHtml,
+  resolveVaultSubject,
+  filterRevisionVaultItems,
+  computeRevisionVaultCounts,
+  buildVaultSourceLabel,
   LruCache,
 };
 window.StudyHubReact = StudyHubReact;

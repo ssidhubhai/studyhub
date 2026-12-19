@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import type { RevisionVaultItem } from '../lib/db';
 import { SolutionCard, SolutionQuestionData } from './SolutionCard';
 
 const INITIAL_CARDS = 8;
@@ -9,7 +10,10 @@ export interface ReportSolutionsListProps {
   filterKey: string;
   starredIds: string[];
   scrollRoot: HTMLElement | null;
+  testTitle?: string;
+  testSubject?: string;
   onToggleStar: (question: SolutionQuestionData) => void;
+  onSaveConcept?: (item: RevisionVaultItem) => Promise<void> | void;
   onDiagramClick?: (target: HTMLElement) => void;
 }
 
@@ -18,7 +22,10 @@ export const ReportSolutionsList: React.FC<ReportSolutionsListProps> = ({
   filterKey,
   starredIds,
   scrollRoot,
+  testTitle,
+  testSubject,
   onToggleStar,
+  onSaveConcept,
   onDiagramClick,
 }) => {
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_CARDS);
@@ -74,7 +81,10 @@ export const ReportSolutionsList: React.FC<ReportSolutionsListProps> = ({
               key={`${filterKey}::${q.id}`}
               question={q}
               isStarred={isStarred}
+              testTitle={testTitle}
+              testSubject={testSubject}
               onToggleStar={onToggleStar}
+              onSaveConcept={onSaveConcept}
               onDiagramClick={onDiagramClick}
             />
           );
