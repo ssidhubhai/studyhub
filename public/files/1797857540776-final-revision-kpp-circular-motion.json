@@ -1,0 +1,807 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "final-revision-kpp-circular-motion",
+  "title": "Final Revision KPP — Circular Motion (Lakshya JEE 2027)",
+  "subtitle": "50 Circular Motion PYQs & Practice Questions by Saleem Bhaiya — Official Solutions Included",
+  "subject": "Physics",
+  "tags": [
+    "Circular Motion",
+    "Final Revision KPP",
+    "Lakshya JEE 2027",
+    "PYQ",
+    "Saleem Sir"
+  ],
+  "config": {
+    "defaultDurationMinutes": 100,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Circular Motion — Final Revision KPP (Q1–Q50)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "A car of mass '$m$' moves on a banked road having radius '$r$' and banking angle $\\theta$. To avoid slipping from banked road, the maximum permissible speed of the car is $v_0$. The coefficient of friction $\\mu$ between the wheels of the car and the banked road is:",
+      "options": [
+        "$\\mu = \\frac{v_0^2 + rg\\tan\\theta}{rg - v_0^2\\tan\\theta}$",
+        "$\\mu = \\frac{v_0^2 + rg\\tan\\theta}{rg + v_0^2\\tan\\theta}$",
+        "$\\mu = \\frac{v_0^2 - rg\\tan\\theta}{rg + v_0^2\\tan\\theta}$",
+        "$\\mu = \\frac{v_0^2 - rg\\tan\\theta}{rg - v_0^2\\tan\\theta}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For maximum permissible speed $v_0$, friction $f = \\mu N$ acts down the incline. Resolving forces horizontally and vertically:</p>$$N\\sin\\theta + \\mu N\\cos\\theta = \\frac{mv_0^2}{r}$$$$N\\cos\\theta - \\mu N\\sin\\theta = mg$$<p>Dividing the first equation by the second and dividing numerator and denominator by $\\cos\\theta$:</p>$$\\frac{\\tan\\theta + \\mu}{1 - \\mu\\tan\\theta} = \\frac{v_0^2}{rg}$$$$rg\\tan\\theta + \\mu rg = v_0^2 - \\mu v_0^2\\tan\\theta$$$$\\mu = \\frac{v_0^2 - rg\\tan\\theta}{rg + v_0^2\\tan\\theta}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 April, 2024 (II)",
+      "questionHtml": "A circular table is rotating with an angular velocity of $\\omega\\text{ rad/s}$ about its axis (see figure). There is a smooth groove along a radial direction on the table. A steel ball is gently placed at a distance of $1\\text{ m}$ on the groove. All the surfaces are smooth. If the radius of the table is $3\\text{ m}$, the radial velocity of the ball w.r.t. the table at the time ball leaves the table is $x\\sqrt{2}\\omega\\text{ m/s}$, where the value of $x$ is _______.<svg viewBox='0 0 220 130' style='max-width:220px;height:auto;display:block;margin:8px 0;'><ellipse cx='110' cy='68' rx='80' ry='30' fill='none' stroke='currentColor' stroke-width='1.8'/><line x1='110' y1='12' x2='110' y2='115' stroke='currentColor' stroke-width='1.4' stroke-dasharray='4,3'/><path d='M 98 22 A 14 7 0 1 1 122 22' fill='none' stroke='currentColor' stroke-width='1.4'/><polygon points='122,22 116,18 118,25' fill='currentColor'/><text x='126' y='24' font-size='12' font-style='italic' fill='currentColor'>ω</text><line x1='110' y1='64' x2='190' y2='64' stroke='currentColor' stroke-width='1.4'/><line x1='110' y1='72' x2='190' y2='72' stroke='currentColor' stroke-width='1.4'/><circle cx='140' cy='68' r='4.5' fill='currentColor'/><line x1='110' y1='86' x2='140' y2='86' stroke='currentColor' stroke-width='1.2'/><text x='116' y='83' font-size='10' fill='currentColor'>1 m</text><line x1='110' y1='106' x2='190' y2='106' stroke='currentColor' stroke-width='1.2'/><text x='140' y='120' font-size='10' fill='currentColor'>3 m</text></svg>",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>In the rotating frame of the table, the radial acceleration of the ball due to centrifugal force is $a_r = \\omega^2 x$:</p>$$v\\frac{dv}{dx} = \\omega^2 x$$<p>Integrating from $x = 1\\text{ m}$ (where $v = 0$) to $x = 3\\text{ m}$:</p>$$\\int_0^v v\\,dv = \\omega^2 \\int_1^3 x\\,dx$$$$\\frac{v^2}{2} = \\frac{\\omega^2}{2}(3^2 - 1^2) = 4\\omega^2 \\implies v = 2\\sqrt{2}\\omega\\text{ m/s}$$<p>Comparing with $x\\sqrt{2}\\omega$ gives $x = 2$.</p>"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 April, 2024 (II)",
+      "questionHtml": "A car of $800\\text{ kg}$ is taking turn on a banked road of radius $300\\text{ m}$ and angle of banking $30^\\circ$. If coefficient of static friction is $0.2$ then the maximum speed with which car can negotiate the turn safely: ($g = 10\\text{ m/s}^2$, $\\sqrt{3} = 1.73$)",
+      "options": [
+        "$70.4\\text{ m/s}$",
+        "$51.4\\text{ m/s}$",
+        "$264\\text{ m/s}$",
+        "$102.8\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The maximum safe speed on a rough banked road is:</p>$$v_{\\max} = \\sqrt{Rg\\left(\\frac{\\tan\\theta + \\mu}{1 - \\mu\\tan\\theta}\\right)}$$<p>Substituting $R = 300\\text{ m}$, $g = 10\\text{ m/s}^2$, $\\mu = 0.2$, and $\\tan 30^\\circ = \\frac{1}{1.73} \\approx 0.578$:</p>$$v_{\\max} = \\sqrt{300 \\times 10 \\times \\left(\\frac{0.578 + 0.2}{1 - 0.2 \\times 0.578}\\right)} \\approx 51.4\\text{ m/s}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 April, 2024 (II)",
+      "questionHtml": "A man carrying a monkey on his shoulder does cycling smoothly on a circular track of radius $9\\text{ m}$ and completes $120$ revolutions in $3$ minutes. The magnitude of centripetal acceleration of monkey is (in $\\text{m/s}^2$):",
+      "options": [
+        "zero",
+        "$16\\pi^2\\text{ ms}^{-2}$",
+        "$4\\pi^2\\text{ ms}^{-2}$",
+        "$57600\\pi^2\\text{ ms}^{-2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The angular speed of the circular motion is:</p>$$\\omega = \\frac{2\\pi N}{t} = \\frac{2\\pi \\times 120}{3 \\times 60} = \\frac{4\\pi}{3}\\text{ rad/s}$$<p>The centripetal acceleration is:</p>$$a_c = \\omega^2 R = \\left(\\frac{4\\pi}{3}\\right)^2 \\times 9 = 16\\pi^2\\text{ m/s}^2$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 01 Feb, 2024 (I)",
+      "questionHtml": "A ball of mass $0.5\\text{ kg}$ is attached to a string of length $50\\text{ cm}$. The ball is rotated on a horizontal circular path about its vertical axis. The maximum tension that the string can bear is $400\\text{ N}$. The maximum possible value of angular velocity of the ball in $\\text{rad/s}$ is:",
+      "options": [
+        "$1600$",
+        "$40$",
+        "$1000$",
+        "$20$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The tension provides the centripetal force $T = m\\omega^2 \\ell$:</p>$$\\omega_{\\max} = \\sqrt{\\frac{T_{\\max}}{m\\ell}} = \\sqrt{\\frac{400}{0.5 \\times 0.5}} = \\sqrt{1600} = 40\\text{ rad/s}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (I)",
+      "questionHtml": "If the radius of curvature of the path of two particles of same mass are in the ratio $3 : 4$, then in order to have constant centripetal force, their velocities will be in the ratio of:",
+      "options": [
+        "$1 : \\sqrt{3}$",
+        "$\\sqrt{3} : 1$",
+        "$\\sqrt{3} : 2$",
+        "$2 : \\sqrt{3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For the same mass $m$ and same centripetal force $F = \\frac{mv^2}{r}$, we have $v^2 \\propto r$:</p>$$\\frac{v_1}{v_2} = \\sqrt{\\frac{r_1}{r_2}} = \\sqrt{\\frac{3}{4}} = \\frac{\\sqrt{3}}{2}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 27 Jan, 2024 (I)",
+      "questionHtml": "A train is moving with a speed of $12\\text{ m/s}$ on rails which are $1.5\\text{ m}$ apart. To negotiate a curve radius $400\\text{ m}$, the height by which the outer rail should be raised with respect to the inner rail is (Given, $g = 10\\text{ m/s}^2$):",
+      "options": [
+        "$6.0\\text{ cm}$",
+        "$5.4\\text{ cm}$",
+        "$4.8\\text{ cm}$",
+        "$4.2\\text{ cm}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For a small banking angle $\\theta$, $\\tan\\theta \\approx \\frac{h}{d} = \\frac{v^2}{Rg}$:</p>$$\\frac{h}{1.5} = \\frac{12^2}{400 \\times 10} = \\frac{144}{4000}$$$$h = 1.5 \\times \\frac{144}{4000} = 0.054\\text{ m} = 5.4\\text{ cm}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (II)",
+      "questionHtml": "A stone of mass $900\\text{ g}$ is tied to a string and moved in a vertical circle of radius $1\\text{ m}$ making $10\\text{ rpm}$. The tension in the string, when the stone is at the lowest point is: (if $\\pi^2 = 9.8$ and $g = 9.8\\text{ m/s}^2$)",
+      "options": [
+        "$17.8\\text{ N}$",
+        "$8.82\\text{ N}$",
+        "$97\\text{ N}$",
+        "$9.8\\text{ N}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Converting $m = 0.9\\text{ kg}$ and $\\omega = \\frac{2\\pi(10)}{60} = \\frac{\\pi}{3}\\text{ rad/s}$. At the lowest point of the vertical circle:</p>$$T - mg = mr\\omega^2 \\implies T = mg + mr\\omega^2$$$$T = 0.9 \\times 9.8 + 0.9 \\times 1 \\times \\left(\\frac{\\pi}{3}\\right)^2 = 8.82 + 0.9 \\times \\frac{9.8}{9} = 8.82 + 0.98 = 9.8\\text{ N}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 13 April, 2023 (I)",
+      "questionHtml": "A vehicle of mass $200\\text{ kg}$ is moving along a levelled curved road of radius $70\\text{ m}$ with angular velocity of $0.2\\text{ rad/s}$. The centripetal force acting on the vehicle is:",
+      "options": [
+        "$560\\text{ N}$",
+        "$2800\\text{ N}$",
+        "$14\\text{ N}$",
+        "$2240\\text{ N}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Using $F_c = m\\omega^2 r$:</p>$$F_c = 200 \\times (0.2)^2 \\times 70 = 200 \\times 0.04 \\times 70 = 560\\text{ N}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 April, 2023 (II)",
+      "questionHtml": "A child of mass $5\\text{ kg}$ is going round a merry-go-round that makes $1$ rotation in $3.14\\text{ s}$. The radius of the merry-go-round is $2\\text{ m}$. The centrifugal force on the child will be:",
+      "options": [
+        "$80\\text{ N}$",
+        "$50\\text{ N}$",
+        "$100\\text{ N}$",
+        "$40\\text{ N}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The angular velocity is $\\omega = \\frac{2\\pi}{T} = \\frac{2 \\times 3.14}{3.14} = 2\\text{ rad/s}$. Thus, the centrifugal force is:</p>$$F = m\\omega^2 R = 5 \\times 2^2 \\times 2 = 40\\text{ N}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2023 (I)",
+      "questionHtml": "A car is moving on a horizontal curved road with radius $50\\text{ m}$. The approximate maximum speed of car will be, if friction between tyres and road is $0.34$. [take $g = 10\\text{ ms}^{-2}$]",
+      "options": [
+        "$3.4\\text{ ms}^{-1}$",
+        "$22.4\\text{ ms}^{-1}$",
+        "$13\\text{ ms}^{-1}$",
+        "$17\\text{ ms}^{-1}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Friction supplies the centripetal force at maximum speed, $\\frac{mv_{\\max}^2}{r} = \\mu mg$:</p>$$v_{\\max} = \\sqrt{\\mu r g} = \\sqrt{0.34 \\times 50 \\times 10} = \\sqrt{170} \\approx 13\\text{ m/s}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2023 (II)",
+      "questionHtml": "A car is moving on a circular path of radius $600\\text{ m}$ such that the magnitudes of the tangential acceleration and centripetal acceleration are equal. The time taken by the car to complete first quarter of revolution, if it is moving with an initial speed of $54\\text{ km/hr}$ is $t(1 - e^{-\\pi/2})\\text{ s}$. The value of $t$ is _____.",
+      "correctAnswer": 40,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Initial speed $v_0 = 54 \\times \\frac{5}{18} = 15\\text{ m/s}$. Equating $a_t = a_c$:</p>$$v\\frac{dv}{dx} = \\frac{v^2}{R} \\implies \\int_{15}^v \\frac{dv}{v} = \\int_0^x \\frac{dx}{R}$$$$\\ln\\left(\\frac{v}{15}\\right) = \\frac{x}{R} \\implies v = \\frac{dx}{dt} = 15 e^{x/R}$$<p>Integrating over the first quarter revolution ($x = 0$ to $x = \\frac{\\pi R}{2}$):</p>$$\\int_0^{\\pi R/2} e^{-x/R}\\,dx = 15 \\int_0^{t_0} dt$$$$R\\left(1 - e^{-\\pi/2}\\right) = 15 t_0 \\implies t_0 = \\frac{600}{15}\\left(1 - e^{-\\pi/2}\\right) = 40\\left(1 - e^{-\\pi/2}\\right)\\text{ s}$$<p>Thus, $t = 40$.</p>"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 25 Jan, 2023 (I)",
+      "questionHtml": "A car is moving with a constant speed of $20\\text{ m/s}$ in a circular horizontal track of radius $40\\text{ m}$. A bob is suspended from the roof of the car by a massless string. The angle made by the string with the vertical will be: (Take $g = 10\\text{ m/s}^2$)",
+      "options": [
+        "$\\pi/6$",
+        "$\\pi/2$",
+        "$\\pi/4$",
+        "$\\pi/3$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For the suspended bob, $T\\sin\\theta = \\frac{mv^2}{R}$ and $T\\cos\\theta = mg$. Dividing gives:</p>$$\\tan\\theta = \\frac{v^2}{Rg} = \\frac{20^2}{40 \\times 10} = 1$$$$\\theta = \\frac{\\pi}{4}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 July, 2022 (I)",
+      "questionHtml": "A smooth circular groove has a smooth vertical wall as shown in figure. A block of mass $m$ moves against the wall with a speed $v$. Which of the following curve represents the correct relation between the normal reaction on the block by the wall ($N$) and speed of the block ($v$)?<svg viewBox='0 0 180 90' style='max-width:180px;height:auto;display:block;margin:8px 0;'><ellipse cx='90' cy='48' rx='66' ry='26' fill='none' stroke='currentColor' stroke-width='2'/><ellipse cx='90' cy='38' rx='66' ry='24' fill='none' stroke='currentColor' stroke-width='1.6'/><line x1='24' y1='38' x2='24' y2='48' stroke='currentColor' stroke-width='1.8'/><line x1='156' y1='38' x2='156' y2='48' stroke='currentColor' stroke-width='1.8'/><rect x='74' y='15' width='16' height='10' fill='currentColor' fill-opacity='0.25' stroke='currentColor' stroke-width='1.4'/><line x1='74' y1='20' x2='52' y2='20' stroke='currentColor' stroke-width='1.5'/><polygon points='50,20 57,17 57,23' fill='currentColor'/><text x='40' y='23' font-size='11' font-style='italic' fill='currentColor'>v</text></svg>",
+      "options": [
+        "<svg viewBox='0 0 115 95' style='max-width:115px;height:auto;display:block;'><line x1='22' y1='78' x2='105' y2='78' stroke='currentColor' stroke-width='1.5'/><line x1='22' y1='78' x2='22' y2='12' stroke='currentColor' stroke-width='1.5'/><path d='M 22 78 Q 70 76 92 18' fill='none' stroke='currentColor' stroke-width='2'/><text x='8' y='24' font-size='11' font-style='italic' fill='currentColor'>N</text><text x='88' y='91' font-size='11' font-style='italic' fill='currentColor'>v</text></svg>",
+        "<svg viewBox='0 0 115 95' style='max-width:115px;height:auto;display:block;'><line x1='22' y1='78' x2='105' y2='78' stroke='currentColor' stroke-width='1.5'/><line x1='22' y1='78' x2='22' y2='12' stroke='currentColor' stroke-width='1.5'/><line x1='22' y1='78' x2='92' y2='18' stroke='currentColor' stroke-width='2'/><text x='8' y='24' font-size='11' font-style='italic' fill='currentColor'>N</text><text x='88' y='91' font-size='11' font-style='italic' fill='currentColor'>v</text></svg>",
+        "<svg viewBox='0 0 115 95' style='max-width:115px;height:auto;display:block;'><line x1='22' y1='78' x2='105' y2='78' stroke='currentColor' stroke-width='1.5'/><line x1='22' y1='78' x2='22' y2='12' stroke='currentColor' stroke-width='1.5'/><line x1='22' y1='42' x2='95' y2='42' stroke='currentColor' stroke-width='2'/><text x='8' y='24' font-size='11' font-style='italic' fill='currentColor'>N</text><text x='88' y='91' font-size='11' font-style='italic' fill='currentColor'>v</text></svg>",
+        "<svg viewBox='0 0 115 95' style='max-width:115px;height:auto;display:block;'><line x1='22' y1='78' x2='105' y2='78' stroke='currentColor' stroke-width='1.5'/><line x1='22' y1='78' x2='22' y2='12' stroke='currentColor' stroke-width='1.5'/><path d='M 30 18 Q 36 68 95 74' fill='none' stroke='currentColor' stroke-width='2'/><text x='8' y='24' font-size='11' font-style='italic' fill='currentColor'>N</text><text x='88' y='91' font-size='11' font-style='italic' fill='currentColor'>v</text></svg>"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The normal reaction from the vertical wall supplies the centripetal force:</p>$$N = \\frac{mv^2}{r} \\implies N \\propto v^2$$<p>Therefore, the graph of $N$ versus $v$ is an upward-opening parabola symmetric about the $N$-axis, passing through the origin.</p>"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 25 June, 2022 (II)",
+      "questionHtml": "A curved in a level road has a radius $75\\text{ m}$. The maximum speed of a car turning this curved road can be $30\\text{ m/s}$ without skidding. If radius of curved road is changed to $48\\text{ m}$ and the coefficient of friction between the tyres and the road remains same, then maximum allowed speed would be _____ $\\text{m/s}$.",
+      "correctAnswer": 24,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since $v_{\\max} = \\sqrt{\\mu Rg}$, for constant $\\mu$ we have $v_{\\max} \\propto \\sqrt{R}$:</p>$$v_{2,\\max} = v_{1,\\max}\\sqrt{\\frac{R_2}{R_1}} = 30\\sqrt{\\frac{48}{75}} = 30 \\times \\frac{4}{5} = 24\\text{ m/s}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 June, 2022 (I)",
+      "questionHtml": "A boy ties a stone of mass $100\\text{ g}$ to the end of a $2\\text{ m}$ long string and whirls it around in a horizontal plane. The string can withstand the maximum tension of $80\\text{ N}$. If the maximum speed with which the stone can revolve is $\\frac{K}{\\pi}\\text{ rev./min}$. The value of $K$ is (Assume the string is massless and unstretchable):",
+      "options": [
+        "$400$",
+        "$300$",
+        "$600$",
+        "$800$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Converting angular speed to $\\text{rad/s}$: $\\omega_{\\max} = \\frac{K}{\\pi} \\times \\frac{2\\pi}{60} = \\frac{K}{30}\\text{ rad/s}$. Using $T_{\\max} = m\\omega_{\\max}^2 R$:</p>$$80 = 0.1 \\times \\left(\\frac{K}{30}\\right)^2 \\times 2$$$$K^2 = \\frac{80 \\times 900}{0.2} = 360000 \\implies K = 600$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 June, 2022 (II)",
+      "questionHtml": "A stone of mass $m$, tied to a string is being whirled in a vertical circle with a uniform speed. The tension in the string is:",
+      "options": [
+        "the same throughout the motion.",
+        "minimum at the highest position of the circular path.",
+        "minimum at the lowest position of the circular path.",
+        "minimum when the rope is in the horizontal position."
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>At an angle $\\theta$ measured from the highest point of the vertical circle:</p>$$T + mg\\cos\\theta = \\frac{mv^2}{R} \\implies T = \\frac{mv^2}{R} - mg\\cos\\theta$$<p>Since $v$ is uniform, $T$ is minimum when $\\cos\\theta$ is maximum, i.e., at $\\theta = 0^\\circ$ (the highest position of the circular path).</p>"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 26 Aug, 2021 (II)",
+      "questionHtml": "A particle of mass $m$ is suspended from a ceiling through a string of length $L$. The particle moves in a horizontal circle of radius $r$ such that $r = \\frac{L}{\\sqrt{2}}$. The speed of particle will be:",
+      "options": [
+        "$\\sqrt{rg}$",
+        "$\\sqrt{2rg}$",
+        "$2\\sqrt{rg}$",
+        "$\\sqrt{rg/2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For the conical pendulum, the semi-vertical angle $\\theta$ satisfies:</p>$$\\sin\\theta = \\frac{r}{L} = \\frac{1}{\\sqrt{2}} \\implies \\theta = 45^\\circ$$<p>From $T\\sin\\theta = \\frac{mv^2}{r}$ and $T\\cos\\theta = mg$:</p>$$\\tan\\theta = \\frac{v^2}{rg} \\implies 1 = \\frac{v^2}{rg} \\implies v = \\sqrt{rg}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 16 March, 2021 (I)",
+      "questionHtml": "A block of $200\\text{ g}$ mass moves with a uniform speed in a horizontal circular groove, with vertical side walls of radius $20\\text{ cm}$. If the block takes $40\\text{ s}$ to complete one round, the normal force by the side walls of the groove is:",
+      "options": [
+        "$9.859 \\times 10^{-2}\\text{ N}$",
+        "$9.859 \\times 10^{-4}\\text{ N}$",
+        "$6.28 \\times 10^{-3}\\text{ N}$",
+        "$0.0314\\text{ N}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The normal force supplies the centripetal force $N = m\\omega^2 r$ with $m = 0.2\\text{ kg}$, $r = 0.2\\text{ m}$, and $\\omega = \\frac{2\\pi}{40}\\text{ rad/s}$:</p>$$N = 0.2 \\times \\left(\\frac{2\\pi}{40}\\right)^2 \\times 0.2 = 9.859 \\times 10^{-4}\\text{ N}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 16 March, 2021 (II); 2002 (S)",
+      "questionHtml": "<strong>Statement I:</strong> A cyclist is moving on an unbanked road with a speed of $7\\text{ kmh}^{-1}$ and takes a sharp circular turn along a path of radius of $2\\text{ m}$ without reducing the speed. The static friction coefficient is $0.2$. The cyclist will not slip and pass the curve. ($g = 9.8\\text{ m/s}^2$)<br><strong>Statement II:</strong> If the road is banked at an angle of $45^\\circ$, cyclist can cross the curve of $2\\text{ m}$ radius with the speed of $18.5\\text{ kmh}^{-1}$ without slipping.<br>In the light of the above statements, choose the correct answer from the options given below.",
+      "options": [
+        "Statement I is correct and statement II is incorrect",
+        "Statement I is incorrect and statement II is correct",
+        "Both statement I and statement II are true",
+        "Both statement I and statement II are false"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For Statement I, the maximum safe speed on the unbanked road is:</p>$$v_{\\max} = \\sqrt{\\mu rg} = \\sqrt{0.2 \\times 2 \\times 9.8} = \\sqrt{3.92} \\approx 1.98\\text{ m/s}$$<p>The cyclist's speed is $v = 7 \\times \\frac{5}{18} \\approx 1.94\\text{ m/s} < v_{\\max}$, so Statement I is true.</p><p>For Statement II, on the road banked at $45^\\circ$, the maximum safe speed is:</p>$$v_{\\text{allowable}} = \\sqrt{rg\\left(\\frac{\\mu + \\tan 45^\\circ}{1 - \\mu\\tan 45^\\circ}\\right)} = \\sqrt{2 \\times 9.8 \\times \\frac{1.2}{0.8}} \\approx 5.42\\text{ m/s}$$<p>Since $18.5\\text{ kmh}^{-1} = 18.5 \\times \\frac{5}{18} \\approx 5.14\\text{ m/s} < 5.42\\text{ m/s}$, Statement II is also true.</p>"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM Online 15 April, 2018",
+      "questionHtml": "A disc rotates about its axis of symmetry in a horizontal plane at a steady rate of $3.5$ revolutions per second. A coin placed at a distance of $1.25\\text{ cm}$ from the axis of rotation remains at rest on the disc. The coefficient of friction between the coin and the disc is ($g = 10\\text{ m/s}^2$):",
+      "options": [
+        "$0.5$",
+        "$0.7$",
+        "$0.3$",
+        "$0.6$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The angular speed is $\\omega = 2\\pi n = 2\\pi \\times 3.5 = 7\\pi = 22\\text{ rad/s}$. For no slipping, $\\mu mg = m\\omega^2 r$:</p>$$\\mu = \\frac{r\\omega^2}{g} = \\frac{1.25 \\times 10^{-2} \\times 22^2}{10} = \\frac{6.05}{10} \\approx 0.6$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM Online 09 April, 2017",
+      "questionHtml": "A conical pendulum of length $1\\text{ m}$ makes an angle $\\theta = 45^\\circ$ w.r.t. $Z$-axis and moves in a circle in the $XY$ plane. The radius of the circle is $0.4\\text{ m}$ and its centre is vertically below $O$. The speed of the pendulum, in its circular path, will be: (Take $g = 10\\text{ ms}^{-2}$)<svg viewBox='0 0 180 155' style='max-width:180px;height:auto;display:block;margin:8px 0;'><line x1='90' y1='125' x2='90' y2='14' stroke='currentColor' stroke-width='1.5'/><polygon points='90,12 86,20 94,20' fill='currentColor'/><text x='97' y='20' font-size='12' font-style='italic' fill='currentColor'>Z</text><circle cx='90' cy='36' r='2.5' fill='currentColor'/><text x='97' y='39' font-size='12' font-style='italic' fill='currentColor'>O</text><ellipse cx='90' cy='125' rx='56' ry='18' fill='none' stroke='currentColor' stroke-width='1.5' stroke-dasharray='3,3'/><line x1='90' y1='36' x2='38' y2='120' stroke='currentColor' stroke-width='1.8'/><circle cx='38' cy='120' r='3.5' fill='currentColor'/><line x1='38' y1='120' x2='90' y2='125' stroke='currentColor' stroke-width='1.3' stroke-dasharray='3,2'/><path d='M 90 66 A 30 30 0 0 0 74 61' fill='none' stroke='currentColor' stroke-width='1.3'/><text x='78' y='77' font-size='11' font-style='italic' fill='currentColor'>θ</text><text x='96' y='132' font-size='12' font-style='italic' fill='currentColor'>C</text></svg>",
+      "options": [
+        "$0.4\\text{ m/s}$",
+        "$4\\text{ m/s}$",
+        "$0.2\\text{ m/s}$",
+        "$2\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Balancing forces on the bob gives $T\\sin\\theta = \\frac{mv^2}{r}$ and $T\\cos\\theta = mg$. Dividing the two equations:</p>$$\\tan\\theta = \\frac{v^2}{rg}$$<p>With $\\theta = 45^\\circ$ ($\\tan 45^\\circ = 1$), $r = 0.4\\text{ m}$, and $g = 10\\text{ m/s}^2$:</p>$$v = \\sqrt{rg} = \\sqrt{0.4 \\times 10} = 2\\text{ m/s}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM Online 23 April, 2013",
+      "questionHtml": "A body of mass '$m$' is tied to one end of a spring and whirled round in a horizontal plane with a constant angular velocity. The elongation in the spring is $1\\text{ cm}$. If the angular velocity is doubled, the elongation in the spring is $5\\text{ cm}$. The original length of the spring is:",
+      "options": [
+        "$15\\text{ cm}$",
+        "$12\\text{ cm}$",
+        "$16\\text{ cm}$",
+        "$10\\text{ cm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $L_0$ be the original length of the spring. Equating spring tension to centripetal force in both cases:</p>$$k(1) = m\\omega^2 (L_0 + 1)$$$$k(5) = m(2\\omega)^2 (L_0 + 5) = 4m\\omega^2 (L_0 + 5)$$<p>Dividing the second equation by the first:</p>$$5 = \\frac{4(L_0 + 5)}{L_0 + 1} \\implies 5L_0 + 5 = 4L_0 + 20 \\implies L_0 = 15\\text{ cm}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 2010",
+      "questionHtml": "A point $P$ moves in counter-clockwise direction on a circular path as shown in the figure. The movement of '$P$' is such that it sweeps out a length $s = t^3 + 5$, where $s$ is in metres and $t$ is in seconds. The radius of the path is $20\\text{ m}$. The acceleration of '$P$' when $t = 2\\text{ s}$ is nearly:<svg viewBox='0 0 170 155' style='max-width:170px;height:auto;display:block;margin:8px 0;'><line x1='30' y1='130' x2='152' y2='130' stroke='currentColor' stroke-width='1.5'/><polygon points='154,130 146,126 146,134' fill='currentColor'/><text x='155' y='134' font-size='12' font-style='italic' fill='currentColor'>x</text><line x1='30' y1='130' x2='30' y2='15' stroke='currentColor' stroke-width='1.5'/><polygon points='30,13 26,21 34,21' fill='currentColor'/><text x='26' y='11' font-size='12' font-style='italic' fill='currentColor'>y</text><path d='M 122 130 A 92 92 0 0 0 30 38' fill='none' stroke='currentColor' stroke-width='1.8'/><line x1='30' y1='130' x2='95' y2='65' stroke='currentColor' stroke-width='1.4' stroke-dasharray='4,3'/><circle cx='95' cy='65' r='3.5' fill='currentColor'/><text x='101' y='62' font-size='11' font-style='italic' fill='currentColor'>P(x, y)</text><text x='46' y='92' font-size='11' fill='currentColor'>20m</text><text x='18' y='143' font-size='11' fill='currentColor'>O</text><text x='118' y='144' font-size='11' fill='currentColor'>A</text><text x='16' y='42' font-size='11' fill='currentColor'>B</text></svg>",
+      "options": [
+        "$13\\text{ m/s}^2$",
+        "$12\\text{ m/s}^2$",
+        "$7.2\\text{ m/s}^2$",
+        "$14\\text{ m/s}^2$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Differentiating $s = t^3 + 5$ gives speed and tangential acceleration:</p>$$v = \\frac{ds}{dt} = 3t^2, \\qquad a_t = \\frac{dv}{dt} = 6t$$<p>At $t = 2\\text{ s}$, $v = 12\\text{ m/s}$, $a_t = 12\\text{ m/s}^2$, and the centripetal acceleration is:</p>$$a_c = \\frac{v^2}{R} = \\frac{12^2}{20} = 7.2\\text{ m/s}^2$$<p>The net acceleration magnitude is:</p>$$a = \\sqrt{a_t^2 + a_c^2} = \\sqrt{12^2 + 7.2^2} = \\sqrt{195.84} \\approx 14\\text{ m/s}^2$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 2004",
+      "questionHtml": "Which of the following statements is FALSE for a particle moving in a circle with a constant angular speed?",
+      "options": [
+        "The acceleration vector points to the centre of the circle",
+        "The acceleration vector is tangent to the circle",
+        "The velocity vector is tangent to the circle",
+        "The velocity and acceleration vectors are perpendicular to each other"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>In uniform circular motion (constant angular speed), the tangential acceleration is zero. The net acceleration is purely centripetal, directed radially inward toward the centre of the circle and perpendicular to the tangential velocity vector.</p><p>Hence, the statement that the acceleration vector is tangent to the circle is false.</p>"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (I)",
+      "questionHtml": "A coin is placed on a disc. The coefficient of friction between the coin and the disc is $\\mu$. If the distance of the coin from the center of the disc is $r$, the maximum angular velocity which can be given to the disc, so that the coin does not slip away, is:",
+      "options": [
+        "$\\frac{\\mu}{\\sqrt{rg}}$",
+        "$\\sqrt{\\frac{\\mu g}{r}}$",
+        "$\\frac{\\mu g}{r}$",
+        "$\\sqrt{\\frac{r}{\\mu g}}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For the coin not to slip, the required centripetal force must not exceed the maximum static friction:</p>$$m\\omega^2 r \\le \\mu mg \\implies \\omega_{\\max} = \\sqrt{\\frac{\\mu g}{r}}$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 11 April, 2023 (I)",
+      "questionHtml": "A coin placed on a rotating table just slips when it is placed at a distance of $1\\text{ cm}$ from the centre. If the angular velocity of the table is halved, it will just slip when placed at a distance of _______ from the centre:",
+      "options": [
+        "$2\\text{ cm}$",
+        "$1\\text{ cm}$",
+        "$8\\text{ cm}$",
+        "$4\\text{ cm}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>At the threshold of slipping, $\\mu mg = m\\omega^2 R$, so $R \\propto \\frac{1}{\\omega^2}$:</p>$$R' = R \\left(\\frac{\\omega}{\\omega/2}\\right)^2 = 4R = 4 \\times 1\\text{ cm} = 4\\text{ cm}$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 25 June, 2022 (II)",
+      "questionHtml": "A disc with a flat small bottom beaker placed on it at a distance $R$ from its centre is revolving about an axis passing through the centre and perpendicular to its plane with an angular velocity $\\omega$. The coefficient of static friction of the disc is $\\mu$. The beaker will revolve with disc if:",
+      "options": [
+        "$R \\le \\frac{\\mu g}{2\\omega^2}$",
+        "$R \\le \\frac{\\mu g}{\\omega^2}$",
+        "$R \\ge \\frac{\\mu g}{2\\omega^2}$",
+        "$R \\ge \\frac{\\mu g}{\\omega^2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Static friction supplies the centripetal force, so for the beaker to revolve without slipping:</p>$$m\\omega^2 R \\le \\mu mg \\implies R \\le \\frac{\\mu g}{\\omega^2}$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2026 (II)",
+      "questionHtml": "A car rounds a curve of radius $20\\text{ m}$ at $54\\text{ km/h}$. A pendulum hangs from its roof. Find the steady angle $\\theta$ that its string makes with the vertical ($g = 10\\text{ m/s}^2$).",
+      "options": [
+        "$\\tan^{-1}(0.5)$",
+        "$\\tan^{-1}(0.75)$",
+        "$\\tan^{-1}(1.125)$",
+        "$\\tan^{-1}(0.25)$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Converting speed to SI units: $v = 54 \\times \\frac{5}{18} = 15\\text{ m/s}$. For the pendulum bob, $T\\sin\\theta = \\frac{mv^2}{r}$ and $T\\cos\\theta = mg$:</p>$$\\tan\\theta = \\frac{v^2}{rg} = \\frac{15^2}{20 \\times 10} = \\frac{225}{200} = 1.125$$$$\\theta = \\tan^{-1}(1.125)$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 April, 2026 (I)",
+      "questionHtml": "A small object starts from rest at a height $h$ above the bottom of a frictionless vertical loop of radius $R$. At the very top, the normal force exerted by the track is $3mg$. If $h = \\alpha R$, find $\\alpha$.",
+      "options": [
+        "$2$",
+        "$4$",
+        "$3$",
+        "$6$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>At the top of the loop, both weight and normal force act downward toward the centre:</p>$$mg + 3mg = \\frac{mv^2}{R} \\implies v^2 = 4gR$$<p>Applying conservation of mechanical energy between the starting height $h$ and the top of the loop ($2R$):</p>$$mgh = mg(2R) + \\frac{1}{2}mv^2 = 2mgR + \\frac{1}{2}m(4gR) = 4mgR$$$$h = 4R \\implies \\alpha = 4$$"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2026 (II)",
+      "questionHtml": "A $0.5\\text{ kg}$ object is pressed against the vertical inner wall of a drum with radius $4\\text{ m}$. The drum rotates at the minimum angular speed of $5\\text{ rad/s}$ required to stop the object sliding downward. Find the coefficient of friction ($g = 10\\text{ m/s}^2$).",
+      "options": [
+        "$0.1$",
+        "$0.5$",
+        "$0.7$",
+        "$0.3$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The horizontal normal reaction supplies the centripetal force, $N = m\\omega^2 R$. At limiting equilibrium, upward static friction balances weight:</p>$$\\mu N = mg \\implies \\mu m\\omega^2 R = mg$$$$\\mu = \\frac{g}{\\omega^2 R} = \\frac{10}{5^2 \\times 4} = \\frac{10}{100} = 0.1$$"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2026 (I)",
+      "questionHtml": "The angular position of a particle is $\\theta(t) = \\frac{5t^4}{40} - \\frac{t^3}{3}\\text{ radians}$. Calculate its angular acceleration at $t = 10\\text{ s}$.",
+      "options": [
+        "$150\\text{ rad/s}^2$",
+        "$120\\text{ rad/s}^2$",
+        "$130\\text{ rad/s}^2$",
+        "$170\\text{ rad/s}^2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Simplifying $\\theta(t) = \\frac{t^4}{8} - \\frac{t^3}{3}$ and differentiating twice with respect to time:</p>$$\\omega(t) = \\frac{d\\theta}{dt} = \\frac{t^3}{2} - t^2$$$$\\alpha(t) = \\frac{d\\omega}{dt} = \\frac{3t^2}{2} - 2t$$<p>Evaluating at $t = 10\\text{ s}$:</p>$$\\alpha(10) = \\frac{3(100)}{2} - 2(10) = 150 - 20 = 130\\text{ rad/s}^2$$"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2026 (II)",
+      "questionHtml": "A particle moves in a vertical circle on a light string of length $r$. At an upper position where the radius makes $30^\\circ$ above the horizontal, the tension becomes zero. Find the speed at the lowest point, $A$.",
+      "options": [
+        "$\\sqrt{\\frac{7gr}{2}}$",
+        "$\\sqrt{4gr}$",
+        "$\\sqrt{\\frac{5gr}{2}}$",
+        "$\\sqrt{5gr}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>At $30^\\circ$ above the horizontal with $T = 0$, the radial component of gravity supplies the centripetal force:</p>$$mg\\sin 30^\\circ = \\frac{mv^2}{r} \\implies v^2 = \\frac{gr}{2}$$<p>The height of this point above the lowest point $A$ is $h = r(1 + \\sin 30^\\circ) = \\frac{3r}{2}$. By conservation of mechanical energy:</p>$$\\frac{1}{2}mu^2 = \\frac{1}{2}mv^2 + mgh = \\frac{1}{2}m\\left(\\frac{gr}{2}\\right) + mg\\left(\\frac{3r}{2}\\right)$$$$u^2 = \\frac{gr}{2} + 3gr = \\frac{7gr}{2} \\implies u = \\sqrt{\\frac{7gr}{2}}$$"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 21 Jan, 2026 (II)",
+      "questionHtml": "A mass $M$ is held against the inside of a vertical cylindrical drum of radius $R$ rotating at angular speed $\\omega$. The coefficient of static friction is $\\mu$. Determine the least $\\omega$ that prevents the mass from slipping down in terms of $g$, $\\mu$ and $R$.",
+      "options": [
+        "$\\sqrt{\\frac{g}{\\mu R}}$",
+        "$\\sqrt{\\frac{\\mu g}{R}}$",
+        "$\\sqrt{\\frac{R}{\\mu g}}$",
+        "$\\frac{g}{\\mu R}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The horizontal normal reaction provides the centripetal force, $N = M\\omega^2 R$. To prevent downward slipping, maximum static friction must balance the weight:</p>$$\\mu N \\ge Mg \\implies \\mu M\\omega^2 R \\ge Mg$$$$\\omega_{\\min} = \\sqrt{\\frac{g}{\\mu R}}$$"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A car is moving around a banked circular racetrack of radius $50\\text{ m}$ at $10\\text{ m/s}$. What banking angle $\\theta$ makes tyre wear minimum? Take $g = 10\\text{ m/s}^2$.",
+      "options": [
+        "$\\tan^{-1}(1/5)$",
+        "$\\tan^{-1}(2/5)$",
+        "$\\tan^{-1}(\\sqrt{3}/2)$",
+        "$\\tan^{-1}(2\\sqrt{3})$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Tyre wear is minimum when no sideways friction is required, so the normal reaction alone balances weight and supplies the centripetal force:</p>$$N\\cos\\theta = mg, \\qquad N\\sin\\theta = \\frac{mv^2}{r}$$<p>Dividing the two equations:</p>$$\\tan\\theta = \\frac{v^2}{rg} = \\frac{10^2}{50 \\times 10} = \\frac{1}{5} \\implies \\theta = \\tan^{-1}\\left(\\frac{1}{5}\\right)$$"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two particles, each of unit mass, start together at the top point $A$ of a frictionless horizontal circular wire of unit radius. They move with the same constant angular speed $\\omega$ in opposite directions, finally meeting at the bottom point $B$. Which graph best represents the magnitude of their combined linear momentum $P$ as one particle moves from angular position $\\theta = +\\pi/2$ to $\\theta = -\\pi/2$?",
+      "options": [
+        "A horizontal line (constant $P$)",
+        "A straight line decreasing throughout",
+        "One smooth arch: zero at both ends, maximum at $\\theta = 0$",
+        "Two separate peaks with a zero in the middle"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Each particle has unit mass ($m = 1$) and moves on a circle of unit radius ($r = 1$), so each has momentum magnitude $p = m r \\omega = \\omega$. By mirror symmetry across diameter $AB$, components perpendicular to $AB$ cancel while parallel components add:</p>$$P(\\theta) = 2\\omega\\cos\\theta \\quad \\text{for } -\\frac{\\pi}{2} \\le \\theta \\le +\\frac{\\pi}{2}$$<p>At $\\theta = \\pm\\frac{\\pi}{2}$, $P = 0$, and at $\\theta = 0$, $P = 2\\omega$ (maximum), forming one smooth arch.</p>"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A bob is whirled in a horizontal plane by means of a string with an initial speed of $\\omega\\text{ rpm}$. The tension in the string is $T$. If speed becomes $2\\omega$ while keeping the same radius, the tension in the string becomes:",
+      "options": [
+        "$T$",
+        "$4T$",
+        "$\\frac{T}{4}$",
+        "$\\sqrt{2}T$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The string tension provides the centripetal force $T = mr\\omega^2$. When the angular speed doubles to $2\\omega$ at constant radius $r$:</p>$$T' = mr(2\\omega)^2 = 4mr\\omega^2 = 4T$$"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A particle is executing uniform circular motion with velocity $\\vec{v}$ and acceleration $\\vec{a}$. Which of the following is true?",
+      "options": [
+        "$\\vec{v}$ is a constant; $\\vec{a}$ is not a constant",
+        "$\\vec{v}$ is not a constant; $\\vec{a}$ is not constant",
+        "$\\vec{v}$ is a constant; $\\vec{a}$ is a constant",
+        "$\\vec{v}$ is not a constant; $\\vec{a}$ is a constant"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>In uniform circular motion, although the magnitudes of velocity and centripetal acceleration remain constant, both vectors continuously change direction along the circular path.</p><p>Therefore, neither $\\vec{v}$ nor $\\vec{a}$ is a constant vector.</p>"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A block of mass $10\\text{ kg}$ is in contact against the inner wall of a hollow cylindrical drum of radius $1\\text{ m}$. The coefficient of friction between the block and the inner wall of the cylinder is $0.1$. The minimum angular velocity needed for the cylinder to keep the block stationary when the cylinder is vertical and rotating about its axis, will be ($g = 10\\text{ m/s}^2$):",
+      "options": [
+        "$10\\pi\\text{ rad/s}$",
+        "$\\sqrt{10}\\text{ rad/s}$",
+        "$\\frac{10}{2\\pi}\\text{ rad/s}$",
+        "$10\\text{ rad/s}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>To hold the block against gravity, static friction $\\mu N = \\mu M\\omega^2 r$ must balance $Mg$:</p>$$\\omega_{\\min} = \\sqrt{\\frac{g}{\\mu r}} = \\sqrt{\\frac{10}{0.1 \\times 1}} = \\sqrt{100} = 10\\text{ rad/s}$$"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "One end of string of length $l$ is connected to a particle of mass $m$ and the other end is connected to a small peg on a smooth horizontal table. If the particle moves in circle with speed $v$, the net force on the particle (directed towards centre) will be ($T$ represents the tension in the string):",
+      "options": [
+        "$T + \\frac{mv^2}{l}$",
+        "$T - \\frac{mv^2}{l}$",
+        "Zero",
+        "$T$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Vertical weight $mg$ and normal reaction $N$ cancel each other on the smooth horizontal table. The only horizontal force acting on the particle is the string tension $T$, which itself provides the centripetal force $\\frac{mv^2}{l}$.</p><p>Hence, the net force on the particle directed toward the centre is $T$.</p>"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A car is negotiating a curved road of radius $R$. The road is banked at an angle $\\theta$. The coefficient of friction between the tyres of the car and the road is $\\mu_s$. The maximum safe velocity on this road is:",
+      "options": [
+        "$\\sqrt{\\frac{g}{R}\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$",
+        "$\\sqrt{\\frac{g}{R^2}\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$",
+        "$\\sqrt{gR^2\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$",
+        "$\\sqrt{gR\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>At maximum safe speed, static friction $f = \\mu_s N$ acts down the banked road. Balancing vertical and horizontal forces:</p>$$N\\cos\\theta - \\mu_s N\\sin\\theta = mg$$$$N\\sin\\theta + \\mu_s N\\cos\\theta = \\frac{mv_{\\max}^2}{R}$$<p>Dividing the second equation by the first:</p>$$\\frac{v_{\\max}^2}{Rg} = \\frac{\\sin\\theta + \\mu_s\\cos\\theta}{\\cos\\theta - \\mu_s\\sin\\theta} = \\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}$$$$v_{\\max} = \\sqrt{gR\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$$"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two stones of masses $m$ and $2m$ are whirled in horizontal circles, the heavier one in a radius $r/2$ and the lighter one in radius $r$. The tangential speed of lighter stone is $n$ times that of the value of heavier stone when they experience same centripetal forces. The value of $n$ is:",
+      "options": [
+        "$4$",
+        "$1$",
+        "$2$",
+        "$3$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let $v$ be the speed of the heavier stone ($2m$) and $nv$ be the speed of the lighter stone ($m$). Equating their centripetal forces:</p>$$\\frac{m(nv)^2}{r} = \\frac{(2m)v^2}{r/2}$$$$n^2\\frac{mv^2}{r} = 4\\frac{mv^2}{r} \\implies n^2 = 4 \\implies n = 2$$"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A car is moving in a circular horizontal track of radius $10\\text{ m}$ with a constant speed of $10\\text{ m/s}$. A bob is suspended from the roof of the car by a light wire of length $1.0\\text{ m}$. The angle made by the wire with the vertical is:",
+      "options": [
+        "$\\pi/3$",
+        "$\\pi/6$",
+        "$\\pi/4$",
+        "$0^\\circ$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For the suspended bob in a car turning with speed $v = 10\\text{ m/s}$ and radius $r = 10\\text{ m}$:</p>$$\\tan\\theta = \\frac{v^2}{rg} = \\frac{10^2}{10 \\times 10} = 1$$$$\\theta = \\tan^{-1}(1) = \\frac{\\pi}{4}$$"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A car of mass $1000\\text{ kg}$ negotiates a banked curve of radius $90\\text{ m}$ on a frictionless road. If the banking angle is $45^\\circ$, the speed of the car is:",
+      "options": [
+        "$20\\text{ ms}^{-1}$",
+        "$30\\text{ ms}^{-1}$",
+        "$5\\text{ ms}^{-1}$",
+        "$10\\text{ ms}^{-1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>On a frictionless banked curve, $\\tan\\theta = \\frac{v^2}{Rg}$:</p>$$v = \\sqrt{Rg\\tan\\theta} = \\sqrt{90 \\times 10 \\times \\tan 45^\\circ} = \\sqrt{900} = 30\\text{ ms}^{-1}$$"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A gramophone record is revolving with an angular velocity $\\omega$. A coin is placed at a distance $r$ from the centre of the record. The static coefficient of friction is $\\mu$. The coin will revolve with the record if:",
+      "options": [
+        "$r = mg\\omega^2$",
+        "$r < \\frac{\\omega^2}{\\mu g}$",
+        "$r \\le \\frac{\\mu g}{\\omega^2}$",
+        "$r \\ge \\frac{\\mu g}{\\omega^2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The coin revolves without slipping when maximum static friction is at least equal to the required centripetal force:</p>$$\\mu mg \\ge mr\\omega^2 \\implies r \\le \\frac{\\mu g}{\\omega^2}$$"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A roller coaster is designed such that riders experience “weightlessness” as they go round the top of a hill whose radius of curvature is $20\\text{ m}$. The speed of the car at the top of the hill is between:",
+      "options": [
+        "$16\\text{ m/s}$ and $17\\text{ m/s}$",
+        "$13\\text{ m/s}$ and $14\\text{ m/s}$",
+        "$14\\text{ m/s}$ and $15\\text{ m/s}$",
+        "$15\\text{ m/s}$ and $16\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Weightlessness at the top of the hill corresponds to zero normal reaction ($N = 0$), so gravity provides the centripetal force:</p>$$mg = \\frac{mv^2}{R} \\implies v = \\sqrt{Rg} = \\sqrt{20 \\times 10} = \\sqrt{200} \\approx 14.14\\text{ m/s}$$<p>This lies between $14\\text{ m/s}$ and $15\\text{ m/s}$.</p>"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A $500\\text{ kg}$ car takes a round turn of radius $50\\text{ m}$ with a velocity of $36\\text{ km/hr}$. The centripetal force is:",
+      "options": [
+        "$1000\\text{ N}$",
+        "$750\\text{ N}$",
+        "$250\\text{ N}$",
+        "$1200\\text{ N}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Converting velocity to SI units: $v = 36 \\times \\frac{5}{18} = 10\\text{ m/s}$. The centripetal force is:</p>$$F_c = \\frac{mv^2}{R} = \\frac{500 \\times 10^2}{50} = 1000\\text{ N}$$"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A ball of mass $0.25\\text{ kg}$ attached to the end of a string of length $1.96\\text{ m}$ is moving in a horizontal circle. The string will break if the tension is more than $25\\text{ N}$. What is the maximum speed with which the ball can be moved?",
+      "options": [
+        "$5\\text{ m/s}$",
+        "$3\\text{ m/s}$",
+        "$14\\text{ m/s}$",
+        "$3.92\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Equating maximum tension to centripetal force $\\frac{mv_{\\max}^2}{r} = T_{\\max}$:</p>$$v_{\\max} = \\sqrt{\\frac{T_{\\max} r}{m}} = \\sqrt{\\frac{25 \\times 1.96}{0.25}} = \\sqrt{196} = 14\\text{ m/s}$$"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "When milk is churned, cream gets separated due to:",
+      "options": [
+        "centripetal force",
+        "centrifugal force",
+        "frictional force",
+        "gravitational force"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>During churning, denser milk particles experience a larger outward centrifugal tendency than lighter cream particles, causing the cream to separate and collect near the axis of rotation due to centrifugal force.</p>"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Suppose the gravitational attraction between two bodies varied inversely with their separation $R$, rather than inversely with $R^2$. How would the speed $v$ of a particle moving in a circular orbit under this force depend on $R$?",
+      "options": [
+        "$v \\propto R$",
+        "$v \\propto R^0$ (independent of $R$)",
+        "$v \\propto 1/R^2$",
+        "$v \\propto 1/R$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>With an inverse-distance gravitational force $F = \\frac{k}{R}$ supplying the centripetal force $\\frac{mv^2}{R}$:</p>$$\\frac{mv^2}{R} = \\frac{k}{R} \\implies mv^2 = k \\implies v = \\sqrt{\\frac{k}{m}}$$<p>Since $v$ does not contain $R$, the orbital speed is independent of $R$ ($v \\propto R^0$).</p>"
+    }
+  ]
+}
