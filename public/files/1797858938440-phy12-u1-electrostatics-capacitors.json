@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "phy12-u1-electrostatics-capacitors",
+  "title": "Class 12 Physics Unit 1: Electrostatics & Capacitors",
+  "subject": "Physics",
+  "tags": [
+    "Class 12",
+    "JEE Main",
+    "JEE Adv",
+    "Unit 1",
+    "Electrostatics",
+    "Capacitors"
+  ],
+  "version": 1,
+  "chapters": [
+    {
+      "id": "electrostatics-field-gauss",
+      "title": "Electric Charges, Field & Gauss's Law",
+      "subtopics": [
+        "Charge Properties & Coulomb's Law",
+        "Equilibrium & SHM of Charges",
+        "Electric Field of Standard Bodies",
+        "Field Graphs & Cavity Problems",
+        "Electric Flux & Gauss's Law",
+        "Solid Angle & Cube Symmetry"
+      ]
+    },
+    {
+      "id": "electrostatics-potential-conductors",
+      "title": "Electric Potential, Dipole & Conductors",
+      "subtopics": [
+        "Potential & Field-Potential Relation",
+        "Potential of Standard Bodies & Graphs",
+        "Potential Energy & Self-Energy",
+        "Electric Dipole (E, V, Torque, Force)",
+        "Conductors, Plates & Concentric Shells",
+        "Cavities, Shielding, Pressure & Images"
+      ]
+    },
+    {
+      "id": "capacitors",
+      "title": "Capacitors & Dielectrics",
+      "subtopics": [
+        "Standard Capacitances & Energy",
+        "Series, Parallel & Circuit Symmetry",
+        "Charge Redistribution & Heat Loss",
+        "Dielectrics, Slabs & Variable K(x)",
+        "Battery Connected vs Disconnected",
+        "Force on Dielectric & Breakdown Voltage"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "efg-01",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Charge Properties",
+      "type": "formula",
+      "prompt": "Charge quantization, invariance aur induction se max induced charge ($q_{\\text{ind}}$) ka formula kya hota hai?",
+      "hint": "$q_{\\text{ind}}$ mein $(1 - 1/K)$ factor aata hai",
+      "answerHtml": "<p>$$q = \\pm n e \\quad (e = 1.6 \\times 10^{-19}\\text{ C})$$</p><p><strong>Induced Charge:</strong></p><p>$$q_{\\text{ind}} = -q\\left(1 - \\frac{1}{K}\\right)$$</p><ul><li>Charge is <strong>relativistically invariant</strong> (speed se nahi badalta), jabki mass badhta hai.</li><li>Metal ke liye $K \\to \\infty \\implies q_{\\text{ind}} = -q$.</li></ul>",
+      "yaadRakhna": "Kisi body ko negative charge dene se uska mass thoda badhta hai (electrons aate hain), positive dene se thoda kam hota hai."
+    },
+    {
+      "id": "efg-02",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Coulomb's Law",
+      "type": "formula",
+      "prompt": "Coulomb's Law ka scalar aur vector form kya hota hai, aur dielectric medium ($K$) mein kya badalta hai?",
+      "hint": "Vector form mein niche $|\\vec{r}_1 - \\vec{r}_2|^3$ aata hai",
+      "answerHtml": "<p>$$F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1 q_2|}{r^2} = \\frac{k|q_1 q_2|}{r^2} \\quad (k = 9 \\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2)$$</p><p><strong>Vector Form (force on $q_1$ due to $q_2$):</strong></p><p>$$\\vec{F}_{12} = \\frac{k q_1 q_2}{|\\vec{r}_1 - \\vec{r}_2|^3}(\\vec{r}_1 - \\vec{r}_2)$$</p><p><strong>In medium of dielectric constant $K$:</strong></p><p>$$F_{\\text{net}} = \\frac{F_{\\text{air}}}{K} = \\frac{q_1 q_2}{4\\pi \\varepsilon_0 K r^2}$$</p>",
+      "yaadRakhna": "Vector form mein $q_1, q_2$ ko hamesha WITH SIGN put karna hai."
+    },
+    {
+      "id": "efg-03",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Coulomb's Law",
+      "type": "trap",
+      "prompt": "Do point charges ko poore dielectric medium ($K$) mein dubo diya — kya unke beech ka DIRECT electrostatic force badalta hai?",
+      "hint": "Direct force vs Net force mein fark socho",
+      "answerHtml": "<p><strong>NAHI!</strong> $q_1$ aur $q_2$ ke beech ka <strong>direct force</strong> abhi bhi $\\frac{kq_1 q_2}{r^2}$ hi rehta hai.</p><p>Medium ke induced charges ek opposite force lagate hain, isliye <strong>NET force</strong> $F_{\\text{net}} = \\frac{F_{\\text{air}}}{K}$ ho jata hai.</p>",
+      "yaadRakhna": "JEE statement-based question mein 'force between $q_1$ and $q_2$' bole toh unchanged, 'net force on $q_1$' bole toh $F/K$."
+    },
+    {
+      "id": "efg-04",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Coulomb's Law",
+      "type": "formula",
+      "prompt": "Agar do charges $q_1, q_2$ ke beech $r$ distance mein $t$ thickness ka dielectric slab ($K$) rakh dein, toh effective air distance $r_{\\text{eff}}$ kya hoti hai?",
+      "hint": "Slab ki $t$ thickness ko $t\\sqrt{K}$ se replace kar do",
+      "answerHtml": "<p>$$r_{\\text{eff}} = (r - t) + t\\sqrt{K}$$</p><p>$$F = \\frac{k q_1 q_2}{\\left(r - t + t\\sqrt{K}\\right)^2}$$</p>",
+      "yaadRakhna": "Yeh formula tabhi valid hai jab slab ka area bahut bada ho (infinite slab); chhote dielectric block pe direct nahi lagta."
+    },
+    {
+      "id": "efg-05",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Equilibrium of Charges",
+      "type": "process",
+      "prompt": "Do fixed charges $q_1, q_2$ ($d$ distance pe) ke beech 3rd charge $q_0$ ka equilibrium point kaise aur kahan nikalna hai?",
+      "hint": "Same sign -> beech mein; opposite sign -> bahar, chhote charge ke paas",
+      "answerHtml": "<ol><li><strong>Position identify karo:</strong> Same sign ($q_1 q_2 > 0$) toh line segment ke <strong>beech mein</strong>; opposite sign ($q_1 q_2 < 0$) toh <strong>bahar</strong> aur hamesha <strong>smaller magnitude</strong> wale charge ke paas.</li><li><strong>Direct distance formula (from $q_1$):</strong><p>$$x = \\frac{\\sqrt{|q_1|}}{\\sqrt{|q_1|} \\pm \\sqrt{|q_2|}}\\, d$$</p>($+$ for same sign, $-$ for opposite sign with $|q_1| < |q_2|$).</li><li><strong>Whole system equilibrium</strong> chahiye toh $q_0$ ka sign opposite rakho aur $q_1$ pe bhi $F_{\\text{net}} = 0$ karo: $q_0 = -\\frac{q_1 q_2}{(\\sqrt{q_1} + \\sqrt{q_2})^2}$.</li></ol>",
+      "yaadRakhna": "Fixed charges ke liye equilibrium position $q_0$ ke magnitude aur sign pe depend NAHI karti."
+    },
+    {
+      "id": "efg-06",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Equilibrium of Charges",
+      "type": "trap",
+      "prompt": "Do identical $+Q, +Q$ fixed charges ke midpoint pe $+q$ aur $-q$ rakha — axial vs perpendicular bisector pe stable/unstable equilibrium kaun sa hota hai?",
+      "hint": "Earnshaw's theorem: koi bhi charge 3D mein sabhi directions mein stable nahi ho sakta",
+      "answerHtml": "<ul><li><strong>$+q$ (same sign) at midpoint:</strong> Line joining ke along <strong>STABLE</strong> (SHM karega), perpendicular bisector ke along <strong>UNSTABLE</strong>.</li><li><strong>$-q$ (opposite sign) at midpoint:</strong> Line joining ke along <strong>UNSTABLE</strong>, perpendicular bisector ke along <strong>STABLE</strong> (SHM karega).</li></ul>",
+      "yaadRakhna": "Bas ek direction yaad rakho: $+q$ ko $+Q$ dhakka dega, toh line ke along wapas center bhejega = Stable! Baaki sab automatically ulta hai."
+    },
+    {
+      "id": "efg-07",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Pendulum Charges",
+      "type": "formula",
+      "prompt": "Do identical charged pith balls (length $L$, mass $m$, charge $q$) ko ek point se hang kiya (angle $2\\theta$). Small angle equilibrium separation $x$ aur liquid mein same angle rehne ki condition kya hoti hai?",
+      "hint": "Air mein $\\tan\\theta = F_e/mg$; liquid mein $F_e \\to F_e/K$ aur $mg \\to mg(1 - \\rho_l/\\rho_b)$",
+      "answerHtml": "<p><strong>In Air (small $\\theta$, $\\tan\\theta \\approx \\sin\\theta = \\frac{x}{2L}$):</strong></p><p>$$\\tan\\theta = \\frac{k q^2}{x^2 m g} \\implies x = \\left(\\frac{2 k q^2 L}{m g}\\right)^{1/3} = \\left(\\frac{q^2 L}{2\\pi\\varepsilon_0 m g}\\right)^{1/3}$$</p><p><strong>Same angle $\\theta$ in liquid of density $\\rho_l$ & dielectric $K$:</strong></p><p>$$K = \\frac{\\rho_b}{\\rho_b - \\rho_l} \\iff \\rho_l = \\rho_b\\left(1 - \\frac{1}{K}\\right)$$</p>",
+      "yaadRakhna": "Agar strings ko space/satellite ($g_{\\text{eff}} = 0$) mein le jayein toh angle $180^\\circ$ ho jata hai aur tension $T = \\frac{kq^2}{(2L)^2}$."
+    },
+    {
+      "id": "efg-08",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "SHM of Charges",
+      "type": "formula",
+      "prompt": "Two fixed $+Q, +Q$ ($2d$ apart) ke beech midpoint pe mass $m$ ka charge rakha hai. Small displacement pe SHM ka Time Period $T$ (1) $+q$ along line aur (2) $-q$ along perpendicular bisector kya hota hai?",
+      "hint": "Line pe restoring force $= \\frac{4kQq}{d^3}x$, bisector pe $= \\frac{2kQq}{d^3}y$",
+      "answerHtml": "<p><strong>1. $+q$ displaced by $x \\ll d$ along the line:</strong></p><p>$$F = -\\frac{4kQq}{d^3}x \\implies T = 2\\pi\\sqrt{\\frac{m d^3}{4 k Q q}} = \\pi\\sqrt{\\frac{4\\pi\\varepsilon_0 m d^3}{Q q}}$$</p><p><strong>2. $-q$ displaced by $y \\ll d$ along perpendicular bisector:</strong></p><p>$$F = -\\frac{2kQq}{d^3}y \\implies T = 2\\pi\\sqrt{\\frac{m d^3}{2 k Q q}}$$</p>",
+      "yaadRakhna": "Notice the factor of 2: line ke along $k_{\\text{eff}} = \\frac{4kQq}{d^3}$ aur bisector pe half yaani $\\frac{2kQq}{d^3}$."
+    },
+    {
+      "id": "efg-09",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field Lines",
+      "type": "trap",
+      "prompt": "Electric field lines ke baare mein 4 classic JEE traps kaun se hain (especially particle trajectory ko leke)?",
+      "hint": "Curved field line pe chhoda gaya charge kya line ko follow karega?",
+      "answerHtml": "<ol><li><strong>Trajectory $\\neq$ Field Line:</strong> Curved field line pe rest se chhoda gaya charge field line ko follow <strong>NAHI</strong> karta (sirf straight field line pe rest se chhodne par follow karta hai).</li><li><strong>Closed Loops:</strong> Electrostatic field lines kabhi closed loop nahi banati (kyunki field conservative hai). <em>Induced</em> electric field (EMI) closed loop banati hai!</li><li><strong>No Intersection:</strong> Do lines kabhi cut nahi karti.</li><li><strong>Number of lines $\\propto |q|$:</strong> Relative density of lines field strength $|E|$ batati hai.</li></ol>",
+      "yaadRakhna": "Field line tangent hamesha <strong>acceleration (force)</strong> ki direction deti hai, velocity ki nahi!"
+    },
+    {
+      "id": "efg-10",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Rod",
+      "type": "formula",
+      "prompt": "Uniformly charged finite straight rod (linear charge density $\\lambda$) ke karan perpendicular distance $r$ pe $E_\\perp$ aur $E_\\parallel$ kya hota hai (angles $\\theta_1, \\theta_2$ from perpendicular)?",
+      "hint": "$E_\\perp$ mein $\\sin$ add hote hain, $E_\\parallel$ mein $\\cos$ subtract",
+      "answerHtml": "<p>$$E_\\perp = \\frac{k\\lambda}{r}(\\sin\\theta_1 + \\sin\\theta_2)$$</p><p>$$E_\\parallel = \\frac{k\\lambda}{r}(\\cos\\theta_2 - \\cos\\theta_1)$$</p><p><strong>Special Cases:</strong></p><ul><li><strong>Infinite rod ($\\theta_1 = \\theta_2 = 90^\\circ$):</strong> $E = \\frac{2k\\lambda}{r} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$</li><li><strong>Semi-infinite rod ($\\theta_1 = 90^\\circ, \\theta_2 = 0^\\circ$):</strong> $E_\\perp = E_\\parallel = \\frac{k\\lambda}{r} \\implies E_{\\text{net}} = \\frac{\\sqrt{2}k\\lambda}{r}$ at $45^\\circ$ from rod.</li></ul>",
+      "yaadRakhna": "Agar point rod ke ek side pe hai (perpendicular line rod ko cut nahi karti), toh chhote angle ko negative rakhna ya $E_\\perp = \\frac{k\\lambda}{r}(\\sin\\theta_2 - \\sin\\theta_1)$ use karna."
+    },
+    {
+      "id": "efg-11",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Rod",
+      "type": "formula",
+      "prompt": "Length $L$ aur charge $Q$ ki uniform rod ke axis par, uske ek end se $a$ distance door Electric Field $E$ kya hota hai?",
+      "hint": "Geometric mean of distances $(a)$ aur $(a+L)$",
+      "answerHtml": "<p>$$E = \\frac{k Q}{a(a + L)} = \\frac{k\\lambda L}{a(a + L)}$$</p>",
+      "yaadRakhna": "Direct shortcut: point charge ke $r^2$ ki jagah dono ends ki distances ka product $a(a+L)$ aa jata hai!"
+    },
+    {
+      "id": "efg-12",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Circular Arc",
+      "type": "formula",
+      "prompt": "Radius $R$ aur charge density $\\lambda$ ke circular arc (subtending angle $\\theta$ at center) ke center par $E$ kya hota hai? Semicircle aur quarter circle ke values bhi likho.",
+      "hint": "$E$ hamesha angle bisector ke along hota hai",
+      "answerHtml": "<p>$$E = \\frac{2k\\lambda}{R}\\sin\\left(\\frac{\\theta}{2}\\right) \\quad \\text{(along angle bisector)}$$</p><ul><li><strong>Semicircle ($\\theta = \\pi$):</strong> $E = \\frac{2k\\lambda}{R}$</li><li><strong>Quarter circle ($\\theta = \\pi/2$):</strong> $E = \\frac{\\sqrt{2}k\\lambda}{R}$ (components $E_x = E_y = \\frac{k\\lambda}{R}$)</li><li><strong>Full ring ($\\theta = 2\\pi$):</strong> $E = 0$</li></ul>",
+      "yaadRakhna": "Semicircle ka $E = \\frac{2k\\lambda}{R}$ bilkul infinite straight rod ke $E = \\frac{2k\\lambda}{r}$ jaisa dikhta hai — confuse mat hona, yahan $R$ radius hai!"
+    },
+    {
+      "id": "efg-13",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Charged Ring",
+      "type": "formula",
+      "prompt": "Radius $R$, charge $Q$ ki uniform ring ke axis pe $x$ distance par $E(x)$, uski maximum value + position, aur $E$ vs $x$ graph kya hota hai?",
+      "hint": "$E_{\\max}$ aata hai $x = \\pm R/\\sqrt{2}$ par",
+      "answerHtml": "<p>$$E(x) = \\frac{k Q x}{(R^2 + x^2)^{3/2}}$$</p><p><strong>Maximum $E$:</strong> At $x = \\pm\\frac{R}{\\sqrt{2}}$,</p><p>$$E_{\\max} = \\frac{2}{3\\sqrt{3}}\\frac{kQ}{R^2}$$</p><p><strong>Limiting cases:</strong> $x \\ll R \\implies E \\approx \\frac{kQ}{R^3}x$ (linear $\\implies$ SHM of $-q$ with $T = 2\\pi\\sqrt{\\frac{mR^3}{kQq}}$); $x \\gg R \\implies E \\approx \\frac{kQ}{x^2}$.</p><svg viewBox=\"0 0 260 120\" width=\"260\" height=\"120\" style=\"display:block;margin:8px auto;max-width:100%;\"><line x1=\"20\" y1=\"60\" x2=\"245\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"110\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><path d=\"M 25 63 Q 75 68 95 95 Q 112 108 130 60 Q 148 12 165 25 Q 185 52 235 57\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><line x1=\"160\" y1=\"22\" x2=\"160\" y2=\"60\" stroke=\"#f59e0b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/><line x1=\"100\" y1=\"98\" x2=\"100\" y2=\"60\" stroke=\"#f59e0b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/><text x=\"236\" y=\"54\" fill=\"#cbd5e1\" font-size=\"10\">x</text><text x=\"135\" y=\"18\" fill=\"#cbd5e1\" font-size=\"10\">E</text><text x=\"148\" y=\"73\" fill=\"#f59e0b\" font-size=\"9\">+R/√2</text><text x=\"76\" y=\"54\" fill=\"#f59e0b\" font-size=\"9\">-R/√2</text></svg>",
+      "yaadRakhna": "Ring ke center pe $E = 0$, aur opposite side jaane par $E$ ki direction reverse ho jati hai (odd function of $x$)."
+    },
+    {
+      "id": "efg-14",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Uniform Disc",
+      "type": "formula",
+      "prompt": "Uniformly charged disc (radius $R$, surface charge density $\\sigma$) ke axis pe $x$ distance par $E$ kya hota hai? Half-angle $\\theta$ form aur limiting cases likho.",
+      "hint": "$\\cos\\theta = \\frac{x}{\\sqrt{R^2 + x^2}}$",
+      "answerHtml": "<p>$$E = \\frac{\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{R^2 + x^2}}\\right) = \\frac{\\sigma}{2\\varepsilon_0}(1 - \\cos\\theta)$$</p><ul><li><strong>$x \\to 0$ or $R \\to \\infty$ (Infinite sheet):</strong> $E = \\frac{\\sigma}{2\\varepsilon_0}$</li><li><strong>$x \\gg R$ (Point charge):</strong> $E \\approx \\frac{\\sigma (\\pi R^2)}{4\\pi\\varepsilon_0 x^2} = \\frac{kQ}{x^2}$</li></ul>",
+      "yaadRakhna": "$\\frac{\\sigma}{2\\varepsilon_0}(1 - \\cos\\theta)$ form sabse fast hai — solid angle $\\Omega = 2\\pi(1-\\cos\\theta)$ se seedha connect hota hai: $E = \\frac{\\sigma\\Omega}{4\\pi\\varepsilon_0}$!"
+    },
+    {
+      "id": "efg-15",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Sheets & Plates",
+      "type": "trap",
+      "prompt": "Infinite thin non-conducting sheet vs thick conducting plate ke bahar Electric Field mein factor of 2 ka kya trap hota hai?",
+      "hint": "Conducting plate mein charge dono surfaces pe spread hota hai ya ek pe?",
+      "answerHtml": "<ul><li><strong>Infinite thin non-conducting sheet ($\\sigma$):</strong> $$E = \\frac{\\sigma}{2\\varepsilon_0}$$</li><li><strong>Thick conducting plate (surface charge density $\\sigma$ on ONE face):</strong> $$E_{\\text{just outside}} = \\frac{\\sigma}{\\varepsilon_0}, \\quad E_{\\text{inside}} = 0$$</li></ul><p><strong>Trap:</strong> Agar ek isolated conducting plate (area $A$) ko total charge $Q$ diya jaye, toh dono sides pe $Q/2$ jata hai, isliye har face pe $\\sigma = \\frac{Q}{2A}$ aur bahar $E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{2A\\varepsilon_0}$!</p>",
+      "yaadRakhna": "Hamesha check karo: question mein $\\sigma$ diya hai (per face) ya total charge $Q$ diya hai!"
+    },
+    {
+      "id": "efg-16",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Hollow Sphere",
+      "type": "formula",
+      "prompt": "Hollow sphere (conducting ya non-conducting) aur solid conducting sphere (radius $R$, charge $Q$) ke liye $E(r)$ inside, surface, outside aur graph kya hota hai?",
+      "hint": "Andar charge zero, toh andar $E = 0$ with jump discontinuity at $r = R$",
+      "answerHtml": "<ul><li><strong>Inside ($r < R$):</strong> $E = 0$</li><li><strong>Just outside ($r = R^+$):</strong> $E = \\frac{kQ}{R^2} = \\frac{\\sigma}{\\varepsilon_0}$</li><li><strong>Outside ($r > R$):</strong> $E = \\frac{kQ}{r^2}$</li></ul><svg viewBox=\"0 0 240 110\" width=\"240\" height=\"110\" style=\"display:block;margin:8px auto;max-width:100%;\"><line x1=\"25\" y1=\"90\" x2=\"225\" y2=\"90\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><line x1=\"30\" y1=\"12\" x2=\"30\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><line x1=\"30\" y1=\"90\" x2=\"95\" y2=\"90\" stroke=\"#38bdf8\" stroke-width=\"2.6\"/><circle cx=\"95\" cy=\"90\" r=\"3\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><circle cx=\"95\" cy=\"24\" r=\"3\" fill=\"#38bdf8\"/><line x1=\"95\" y1=\"24\" x2=\"95\" y2=\"90\" stroke=\"#f59e0b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/><path d=\"M 95 24 Q 125 68 215 84\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><text x=\"218\" y=\"103\" fill=\"#cbd5e1\" font-size=\"10\">r</text><text x=\"16\" y=\"20\" fill=\"#cbd5e1\" font-size=\"10\">E</text><text x=\"91\" y=\"103\" fill=\"#f59e0b\" font-size=\"10\">R</text><text x=\"48\" y=\"82\" fill=\"#94a3b8\" font-size=\"9\">E = 0</text><text x=\"140\" y=\"52\" fill=\"#38bdf8\" font-size=\"9\">∝ 1/r²</text></svg>",
+      "yaadRakhna": "Surface par $E$ discontinuous hota hai: $0$ se seedha $\\frac{kQ}{R^2}$ jump karta hai. (Exact surface layer ke andar avg field $\\frac{\\sigma}{2\\varepsilon_0}$ hoti hai — force calculation mein use hota hai)."
+    },
+    {
+      "id": "efg-17",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Solid Non-Conducting Sphere",
+      "type": "formula",
+      "prompt": "Uniformly charged solid non-conducting sphere (radius $R$, charge $Q$, density $\\rho$) ke liye $E(r)$ inside & outside (both $Q$ and $\\rho$ forms) + graph kya hota hai?",
+      "hint": "Andar $E \\propto r$ linearly badhta hai, bahar $E \\propto 1/r^2$",
+      "answerHtml": "<ul><li><strong>Inside ($r \\le R$):</strong> $$\\vec{E} = \\frac{kQ}{R^3}\\vec{r} = \\frac{\\rho \\vec{r}}{3\\varepsilon_0}$$</li><li><strong>Outside ($r \\ge R$):</strong> $$\\vec{E} = \\frac{kQ}{r^2}\\hat{r} = \\frac{\\rho R^3}{3\\varepsilon_0 r^2}\\hat{r}$$</li></ul><svg viewBox=\"0 0 240 110\" width=\"240\" height=\"110\" style=\"display:block;margin:8px auto;max-width:100%;\"><line x1=\"25\" y1=\"90\" x2=\"225\" y2=\"90\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><line x1=\"30\" y1=\"12\" x2=\"30\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><line x1=\"30\" y1=\"90\" x2=\"95\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><line x1=\"95\" y1=\"24\" x2=\"95\" y2=\"90\" stroke=\"#f59e0b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/><path d=\"M 95 24 Q 125 68 215 84\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><text x=\"218\" y=\"103\" fill=\"#cbd5e1\" font-size=\"10\">r</text><text x=\"16\" y=\"20\" fill=\"#cbd5e1\" font-size=\"10\">E</text><text x=\"91\" y=\"103\" fill=\"#f59e0b\" font-size=\"10\">R</text><text x=\"44\" y=\"50\" fill=\"#38bdf8\" font-size=\"9\">∝ r</text><text x=\"140\" y=\"52\" fill=\"#38bdf8\" font-size=\"9\">∝ 1/r²</text></svg>",
+      "yaadRakhna": "$\\vec{E}_{\\text{in}} = \\frac{\\rho \\vec{r}}{3\\varepsilon_0}$ vector form yaad rakho — cavity problems 2 second mein solve ho jayenge!"
+    },
+    {
+      "id": "efg-18",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Cylinder",
+      "type": "formula",
+      "prompt": "Infinite uniformly charged solid non-conducting cylinder (radius $R$, volume density $\\rho$) vs hollow cylinder ($\\lambda$) ke liye $E(r)$ inside aur outside kya hota hai?",
+      "hint": "Sphere mein niche $3\\varepsilon_0$ aata hai, cylinder mein $2\\varepsilon_0$",
+      "answerHtml": "<p><strong>Solid Non-Conducting Cylinder ($\\rho$):</strong></p><ul><li><strong>Inside ($r \\le R$):</strong> $$\\vec{E} = \\frac{\\rho \\vec{r}}{2\\varepsilon_0}$$</li><li><strong>Outside ($r \\ge R$):</strong> $$E = \\frac{\\rho R^2}{2\\varepsilon_0 r} = \\frac{2k\\lambda}{r}$$</li></ul><p><strong>Hollow / Conducting Cylinder:</strong> Inside $E = 0$, Outside $E = \\frac{2k\\lambda}{r} = \\frac{\\sigma R}{\\varepsilon_0 r}$.</p>",
+      "yaadRakhna": "Quick memory trick: Sheet $\\to \\frac{\\sigma}{2\\varepsilon_0}$, Cylinder inside $\\to \\frac{\\rho r}{2\\varepsilon_0}$, Sphere inside $\\to \\frac{\\rho r}{3\\varepsilon_0}$."
+    },
+    {
+      "id": "efg-19",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Non-Uniform Charge Density",
+      "type": "process",
+      "prompt": "Agar solid sphere mein $\\rho(r) = k r^n$ (ya cylinder mein $\\rho(r) = k r^n$) diya ho, toh kisi distance $r$ pe $E(r)$ kaise nikalna hai?",
+      "hint": "Shell/cylindrical shell element lekar $q_{\\text{in}}$ integrate karo, phir Gauss's Law lagao",
+      "answerHtml": "<ol><li><strong>Element choose karo:</strong> Sphere ke liye thin shell $dV = 4\\pi r^2 dr$; Cylinder ke liye thin shell $dV = (2\\pi r L) dr$.</li><li><strong>$q_{\\text{in}}$ integrate karo:</strong> $q_{\\text{in}}(r) = \\int_0^r \\rho(r)\\,dV$ (agar $r > R$, toh upper limit $R$ rakho!).</li><li><strong>Gauss's Law lagao:</strong> $E \\cdot (4\\pi r^2) = \\frac{q_{\\text{in}}}{\\varepsilon_0}$ (sphere) ya $E \\cdot (2\\pi r L) = \\frac{q_{\\text{in}}}{\\varepsilon_0}$ (cylinder).</li></ol><p><strong>JEE Favorite Result:</strong> Constant $E$ inside sphere ke liye $\\rho(r) \\propto \\frac{1}{r}$ hona chahiye ($\\rho = A/r \\implies E = \\frac{A}{2\\varepsilon_0}$ constant!).</p>",
+      "yaadRakhna": "$\\rho \\propto 1/r$ sphere mein $E$ constant aata hai — yeh JEE Main/Adv mein bar-bar pucha gaya hai."
+    },
+    {
+      "id": "efg-20",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Cavity Problems",
+      "type": "formula",
+      "prompt": "Uniformly charged solid non-conducting sphere ($\\rho$) ke andar eccentric spherical cavity kaat di (center-to-center vector $\\vec{a}$ from sphere center to cavity center). Cavity ke andar $E$ kitna hota hai?",
+      "hint": "Superposition: full $+\\rho$ sphere + chhota $-\\rho$ sphere",
+      "answerHtml": "<p>$$\\vec{E}_{\\text{cavity}} = \\frac{\\rho \\vec{a}}{3\\varepsilon_0} \\quad (\\text{UNIFORM in magnitude \\& direction!})$$</p><p><strong>Infinite Solid Cylinder with eccentric cylindrical cavity:</strong></p><p>$$\\vec{E}_{\\text{cavity}} = \\frac{\\rho \\vec{a}}{2\\varepsilon_0} \\quad (\\text{UNIFORM!})$$</p>",
+      "yaadRakhna": "Cavity ka radius kuch bhi ho, andar ka $E$ sirf center-to-center vector $\\vec{a}$ pe depend karta hai — cavity radius pe NAHI!"
+    },
+    {
+      "id": "efg-21",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Cavity Problems",
+      "type": "process",
+      "prompt": "Cavity ke BAHAR kisi point $P$ pe Electric Field (ya Potential) kaise nikalna hai?",
+      "hint": "Superposition hamesha kaam karta hai — bahar ke point pe cavity bhi ek point charge ki tarah behave karti hai",
+      "answerHtml": "<ol><li>Poori body ko bina cavity ke $+\\rho$ maan lo aur uska field $\\vec{E}_1$ (ya $V_1$) nikalo point $P$ par.</li><li>Cavity ki jagah $-\\rho$ ki chhoti sphere/cylinder maan lo aur uska field $\\vec{E}_2$ (ya $V_2$) nikalo point $P$ par.</li><li>Vector addition karo: $\\vec{E}_{\\text{net}} = \\vec{E}_1 + \\vec{E}_2$ (aur scalar addition $V_{\\text{net}} = V_1 + V_2$).</li></ol>",
+      "yaadRakhna": "Dhyan rakhna: yeh superposition sirf NON-CONDUCTING bodies ke liye hai, kyunki conductor mein charge redistribute ho jata hai!"
+    },
+    {
+      "id": "efg-22",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Flux & Gauss's Law",
+      "type": "formula",
+      "prompt": "Electric Flux $\\Phi$ aur Gauss's Law (integral + differential form) kya hota hai?",
+      "hint": "Open surface ke liye $\\int \\vec{E}\\cdot d\\vec{A}$, closed surface ke liye $q_{\\text{in}}/\\varepsilon_0$",
+      "answerHtml": "<p><strong>Flux:</strong> $\\Phi = \\int \\vec{E}\\cdot d\\vec{A}$ (uniform field & flat surface: $\\Phi = E A \\cos\\theta$, jahan $\\theta$ angle hai $\\vec{E}$ aur <strong>area normal</strong> ke beech).</p><p><strong>Gauss's Law (Integral):</strong></p><p>$$\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{in}}}{\\varepsilon_0}$$</p><p><strong>Differential Form (JEE Adv):</strong></p><p>$$\\nabla \\cdot \\vec{E} = \\frac{\\rho}{\\varepsilon_0}$$</p>",
+      "yaadRakhna": "Closed surface ka area vector hamesha <strong>outward normal</strong> hota hai: flux bahar jaaye toh $+$, andar aaye toh $-$."
+    },
+    {
+      "id": "efg-23",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Flux & Gauss's Law",
+      "type": "trap",
+      "prompt": "Gauss's Law $\\oint \\vec{E}\\cdot d\\vec{A} = q_{\\text{in}}/\\varepsilon_0$ mein $\\vec{E}$ kis charge ki wajah se hota hai — sirf $q_{\\text{in}}$ ya sabhi charges (inside + outside)?",
+      "hint": "LHS vs RHS ka sabse bada JEE trap!",
+      "answerHtml": "<ul><li><strong>LHS ka $\\vec{E}$:</strong> <strong>ALL charges</strong> (inside + outside dono) ki wajah se net field hota hai.</li><li><strong>RHS ka $q_{\\text{in}}$:</strong> Sirf Gaussian surface ke <strong>andar</strong> wale charges ka algebraic sum hota hai.</li></ul><p>Isliye agar $q_{\\text{in}} = 0$, toh $\\Phi_{\\text{net}} = 0$ hoga, par <strong>zaroori nahi ki surface pe $E = 0$ ho!</strong></p>",
+      "yaadRakhna": "Bahar ka charge rakhne ya hilane se $\\Phi_{\\text{net}}$ nahi badalta, par surface ke har point pe $\\vec{E}$ badal jata hai."
+    },
+    {
+      "id": "efg-24",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Solid Angle & Flux",
+      "type": "formula",
+      "prompt": "Point charge $q$ kisi circular disc (radius $R$) ke axis pe $x$ distance pe rakha hai (half-apex angle $\\theta$). Disc se pass hone wala Electric Flux $\\Phi$ kya hota hai?",
+      "hint": "Solid angle $\\Omega = 2\\pi(1-\\cos\\theta)$ aur total solid angle $4\\pi$ hota hai",
+      "answerHtml": "<p>$$\\Omega = 2\\pi(1 - \\cos\\theta), \\qquad \\cos\\theta = \\frac{x}{\\sqrt{R^2 + x^2}}$$</p><p>$$\\Phi = \\frac{q}{\\varepsilon_0}\\cdot\\frac{\\Omega}{4\\pi} = \\frac{q}{2\\varepsilon_0}(1 - \\cos\\theta) = \\frac{q}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{R^2 + x^2}}\\right)$$</p>",
+      "yaadRakhna": "Agar $q$ ek closed cone ya cylinder ke base ke center pe (just inside) ho, toh curved surface ka flux $= \\frac{q}{2\\varepsilon_0} - \\Phi_{\\text{other base}}$ — solid angle se 10 second mein nikal aata hai!"
+    },
+    {
+      "id": "efg-25",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Cube Symmetry & Gauss's Law",
+      "type": "formula",
+      "prompt": "Point charge $q$ ko cube ke (1) Center, (2) Face center, (3) Edge center, aur (4) Corner pe rakha — poore cube se aur har individual face se kitna flux pass hoga?",
+      "hint": "Symmetry se kitne cubes milkar $q$ ko poora cover karenge, utne se divide karo",
+      "answerHtml": "<ul><li><strong>Center:</strong> Total $= \\frac{q}{\\varepsilon_0}$; each of 6 faces $= \\frac{q}{6\\varepsilon_0}$.</li><li><strong>Face center (2 cubes):</strong> Total $= \\frac{q}{2\\varepsilon_0}$; touching face $= 0$; baaki 5 faces pe total $\\frac{q}{2\\varepsilon_0}$ (not equal on all 5!).</li><li><strong>Edge center (4 cubes):</strong> Total $= \\frac{q}{4\\varepsilon_0}$; 2 touching faces $= 0$.</li><li><strong>Corner (8 cubes):</strong> Total $= \\frac{q}{8\\varepsilon_0}$; 3 touching faces $= 0$; <strong>baaki 3 opposite faces pe equal:</strong> har ek se $\\frac{q}{24\\varepsilon_0}$!</li></ul>",
+      "yaadRakhna": "Corner case JEE ka all-time favorite hai: 3 touching faces se $0$, aur 3 non-touching faces se har ek se $\\frac{q}{24\\varepsilon_0}$."
+    },
+    {
+      "id": "efg-26",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Cube Symmetry & Gauss's Law",
+      "type": "trap",
+      "prompt": "Agar charge $q$ ek square (side $a$) ke center se $a/2$ upar rakha hai, toh square se flux kitna hoga? Aur agar $a$ upar rakha ho toh?",
+      "hint": "$a/2$ upar = cube ka center! Par $a$ upar pe cube trick nahi lagti!",
+      "answerHtml": "<ul><li><strong>Height $h = a/2$ above square of side $a$:</strong> Imaginary cube bana lo $\\implies \\Phi = \\frac{q}{6\\varepsilon_0}$.</li><li><strong>Height $h = a$ above square of side $a$:</strong> Direct cube nahi banta! Iske liye side $2a$ ka bada square banao (jisme 4 chhote squares honge), uske liye height $a = (2a)/2$ hai $\\implies$ bade square se $\\frac{q}{6\\varepsilon_0}$, par chhote square corner pe nahi center pe hai — dhyan rakhna! Corner pe ho (offset $a/2, a/2$) tab $\\frac{q}{24\\varepsilon_0}$ hota hai.</li></ul>",
+      "yaadRakhna": "Square ke <strong>center</strong> se $a$ upar ho toh $\\frac{q}{24\\varepsilon_0}$ MAT likh dena! $\\frac{q}{24\\varepsilon_0}$ tab aata hai jab charge square ke ek <strong>corner</strong> ke seedha $a$ upar ho."
+    },
+    {
+      "id": "efg-27",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Gauss's Law Applications",
+      "type": "process",
+      "prompt": "Kisi closed 3D surface (cylinder/hemisphere/cone) ko uniform ya variable $\\vec{E}$ mein rakha hai — flux kaise nikalna hai?",
+      "hint": "Uniform field mein closed surface ka net flux hamesha zero hota hai!",
+      "answerHtml": "<ol><li><strong>Uniform $\\vec{E}$ + Closed surface:</strong> $\\Phi_{\\text{net}} = 0$ (no matter what shape!). Isliye $\\Phi_{\\text{curved}} = -\\Phi_{\\text{flat base}}$ use karo.</li><li><strong>Projected Area Trick:</strong> Open curved surface (hemisphere/cone) se uniform $\\vec{E}$ ka flux $= E \\times A_{\\perp}$ (projected flat area perpendicular to $\\vec{E}$).</li><li><strong>Variable $\\vec{E}(x,y,z)$ (e.g., $\\vec{E} = \\alpha x \\hat{i}$):</strong> Har face pe $\\vec{E}\\cdot\\vec{A}$ alag-alag nikalo, phir add karo. $q_{\\text{in}} = \\varepsilon_0 \\Phi_{\\text{net}}$.</li></ol>",
+      "yaadRakhna": "Uniform $\\vec{E}$ mein hemisphere (radius $R$) ke curved surface se flux (agar $\\vec{E} \\perp$ base) $= \\pi R^2 E$, aur agar $\\vec{E} \\parallel$ base toh $\\Phi_{\\text{curved}} = 0$!"
+    },
+    {
+      "id": "efg-28",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Miscellaneous",
+      "type": "formula",
+      "prompt": "Uniformly charged ring (radius $R$, charge $Q$) ke center pe ek point charge $q$ rakh diya — ring mein kitni additional tension $\\Delta T$ develop hogi?",
+      "hint": "Chhote element $d\\theta$ ka FBD banao: $2T\\sin(d\\theta/2) = dF_e$",
+      "answerHtml": "<p>$$2\\Delta T \\cdot \\frac{d\\theta}{2} = \\frac{k q \\, dQ}{R^2} = \\frac{k q}{R^2}\\left(\\frac{Q}{2\\pi}d\\theta\\right)$$</p><p>$$\\Delta T = \\frac{k Q q}{2\\pi R^2} = \\frac{Q q}{8\\pi^2\\varepsilon_0 R^2}$$</p>",
+      "yaadRakhna": "Exact same method radial magnetic field ($B I R$) aur surface tension mein bhi lagta hai: $T = \\frac{dF}{d\\theta}$."
+    },
+    {
+      "id": "efg-29",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Charge in Uniform E",
+      "type": "formula",
+      "prompt": "Charge $q$, mass $m$ ko uniform electric field $E$ ke perpendicular velocity $v_0$ se length $L$ ki plates ke beech fire kiya. Deflection $y$ aur angle of deviation $\\theta$ kya hota hai?",
+      "hint": "Horizontal projectile jaisa hai: bas $g$ ki jagah $a = qE/m$ rakh do",
+      "answerHtml": "<p>$$t = \\frac{L}{v_0}, \\qquad a_y = \\frac{qE}{m}$$</p><p><strong>Vertical Deflection:</strong> $$y = \\frac{1}{2}\\left(\\frac{qE}{m}\\right)\\left(\\frac{L}{v_0}\\right)^2$$</p><p><strong>Angle of Deviation:</strong> $$\\tan\\theta = \\frac{v_y}{v_x} = \\frac{q E L}{m v_0^2} = \\frac{2y}{L}$$</p>",
+      "yaadRakhna": "Agar different particles same Kinetic Energy ($K = \\frac{1}{2}mv_0^2$) se enter karein toh $y \\propto q$ (mass pe depend nahi karta!). Same momentum se enter karein toh $y \\propto qm$."
+    },
+    {
+      "id": "efg-30",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Pendulum in E",
+      "type": "formula",
+      "prompt": "Simple pendulum (mass $m$, charge $q$, length $L$) ko horizontal uniform electric field $E$ mein rakha hai. Equilibrium angle $\\theta$ aur small-oscillation Time Period $T$ kya hota hai?",
+      "hint": "$g_{\\text{eff}} = \\sqrt{g^2 + (qE/m)^2}$",
+      "answerHtml": "<p><strong>Equilibrium Angle:</strong> $$\\tan\\theta = \\frac{qE}{mg}$$</p><p><strong>Time Period:</strong> $$T = 2\\pi\\sqrt{\\frac{L}{g_{\\text{eff}}}}, \\qquad g_{\\text{eff}} = \\sqrt{g^2 + \\left(\\frac{qE}{m}\\right)^2}$$</p>",
+      "yaadRakhna": "Agar $E$ vertically upward ho toh $g_{\\text{eff}} = g - qE/m$; agar vertically downward ho toh $g_{\\text{eff}} = g + qE/m$ (for $+q$)."
+    },
+    {
+      "id": "efg-31",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Ring/Rod Symmetry",
+      "type": "process",
+      "prompt": "Regular $N$-sided polygon ke $(N-1)$ corners pe identical charge $+q$ rakha hai (center se distance $r$). Center pe net Electric Field $E$ 2 second mein kaise nikalein?",
+      "hint": "Full polygon ka center pe $E = 0$ hota hai — superposition lagao!",
+      "answerHtml": "<ol><li>Missing corner pe $+q$ aur $-q$ dono rakh do.</li><li>Saare $N$ corners ke $+q$ milkar center pe $E = 0$ de denge.</li><li>Sirf bacha ek $-q$ missing corner par $\\implies$ Net field $= \\frac{kq}{r^2}$ <strong>towards the missing corner</strong>!</li></ol>",
+      "yaadRakhna": "Same trick broken ring ya sphere mein chhote hole ($dA$) ke liye bhi lagti hai: hole ki jagah $-\\sigma$ rakh do!"
+    },
+    {
+      "id": "efg-32",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Gauss's Law — Shell with Hole",
+      "type": "formula",
+      "prompt": "Uniformly charged conducting hollow sphere (surface density $\\sigma$) mein ek chhota sa pin-hole kar diya. Hole ke center par Electric Field kitna hota hai?",
+      "hint": "Full sphere ka just outside $E = \\sigma/\\varepsilon_0$ do hisson mein banta hai: patch ($\\sigma/2\\varepsilon_0$) + remaining sphere ($\\sigma/2\\varepsilon_0$)",
+      "answerHtml": "<p>$$E_{\\text{hole}} = \\frac{\\sigma}{2\\varepsilon_0} \\quad (\\text{radially outward})$$</p><p>Kyunki andar $E_{\\text{rem}} - E_{\\text{patch}} = 0$ aur bahar $E_{\\text{rem}} + E_{\\text{patch}} = \\frac{\\sigma}{\\varepsilon_0}$, toh remaining sphere ka field exactly $\\frac{\\sigma}{2\\varepsilon_0}$ hota hai.</p>",
+      "yaadRakhna": "Yahi concept electrostatic pressure $P = \\sigma \\cdot E_{\\text{rem}} = \\frac{\\sigma^2}{2\\varepsilon_0}$ derive karne mein use hota hai!"
+    },
+    {
+      "id": "efg-33",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Charge Sharing",
+      "type": "process",
+      "prompt": "Do identical conducting spheres ($q_1, q_2$) ko touch karke alag kar diya, ya unhe ek 3rd uncharged identical sphere $C$ se pehle $A$ phir $B$ touch karaya — final charges kaise nikalte hain?",
+      "hint": "Identical spheres touch hone par average charge $\\frac{q_1 + q_2}{2}$ le lete hain",
+      "answerHtml": "<ol><li><strong>Identical spheres touch:</strong> Dono pe final charge $= \\frac{q_1 + q_2}{2}$.</li><li><strong>Different radii $R_1, R_2$ touch (ya wire se connect):</strong> Potential same hoga $\\implies \\frac{q_1'}{R_1} = \\frac{q_2'}{R_2}$, so $$q_1' = \\frac{R_1}{R_1 + R_2}(q_1 + q_2), \\quad q_2' = \\frac{R_2}{R_1 + R_2}(q_1 + q_2)$$</li></ol>",
+      "yaadRakhna": "Different radii ke case mein surface charge density $\\sigma \\propto \\frac{1}{R}$ hoti hai (chhote sphere pe zyada $\\sigma$ aur zyada $E_{\\text{surface}}$!)."
+    },
+    {
+      "id": "efg-34",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Infinite Sheet + Point Charge",
+      "type": "trap",
+      "prompt": "Two parallel infinite sheets pe surface charge densities $\\sigma_1$ aur $\\sigma_2$ hain. Left, middle aur right regions mein $E$ kya hota hai?",
+      "hint": "Har sheet apni taraf ya door $\\sigma/2\\varepsilon_0$ deti hai (distance se independent!)",
+      "answerHtml": "<ul><li><strong>Left region:</strong> $E = -\\frac{\\sigma_1 + \\sigma_2}{2\\varepsilon_0}$</li><li><strong>Middle region:</strong> $E = \\frac{\\sigma_1 - \\sigma_2}{2\\varepsilon_0}$</li><li><strong>Right region:</strong> $E = +\\frac{\\sigma_1 + \\sigma_2}{2\\varepsilon_0}$</li></ul><p>Special case ($\\sigma_1 = +\\sigma, \\sigma_2 = -\\sigma$): Bahar $E = 0$, andar $E = \\frac{\\sigma}{\\varepsilon_0}$ (yahi parallel plate capacitor hai!).</p>",
+      "yaadRakhna": "Non-conducting sheets ke case mein $\\sigma_1, \\sigma_2$ fixed rehte hain; conducting plates mein charges redistribute hote hain!"
+    },
+    {
+      "id": "efg-35",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Conical/Hemispherical Shell",
+      "type": "formula",
+      "prompt": "Uniformly charged hollow hemisphere (radius $R$, surface charge density $\\sigma$) ke center par Electric Field $E$ kitna hota hai?",
+      "hint": "Rings mein kaat ke integrate karne pe clean result aata hai: $\\sigma / 4\\varepsilon_0$",
+      "answerHtml": "<p>$$E_{\\text{center}} = \\frac{\\sigma}{4\\varepsilon_0} \\quad (\\text{along axis of symmetry, away from dome})$$</p>",
+      "yaadRakhna": "Compare karo: Infinite sheet $= \\frac{\\sigma}{2\\varepsilon_0}$, Hollow hemisphere center $= \\frac{\\sigma}{4\\varepsilon_0}$ (exactly half!)."
+    },
+    {
+      "id": "efg-36",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field — Zero Field Point",
+      "type": "formula",
+      "prompt": "Ek uniform electric field $E_0$ mein point charge $+q$ rakh diya. Null point (jahan $E_{\\text{net}} = 0$) kahan aur kitni door milega?",
+      "hint": "Point charge ka field $E_0$ ke exact opposite direction mein hona chahiye",
+      "answerHtml": "<p>Null point $+q$ se <strong>opposite to $\\vec{E}_0$</strong> direction mein milega at distance:</p><p>$$r = \\sqrt{\\frac{k q}{E_0}}$$</p>",
+      "yaadRakhna": "Agar charge $-q$ ho, toh null point $\\vec{E}_0$ ki direction mein (aage) milega at $r = \\sqrt{\\frac{kq}{E_0}}$."
+    },
+    {
+      "id": "epc-01",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Electric Potential & Work",
+      "type": "formula",
+      "prompt": "Charge $q$ ko point $A$ se $B$ le jaane mein $W_{\\text{elec}}$, $W_{\\text{ext}}$ (slowly vs general) aur $\\Delta U$ ka relation kya hota hai?",
+      "hint": "$W_{\\text{elec}} = -\\Delta U$ hamesha valid hai; $W_{\\text{ext}} = \\Delta U$ sirf jab $\\Delta K = 0$",
+      "answerHtml": "<p>$$W_{\\text{elec}} = -\\Delta U = q(V_A - V_B)$$</p><p><strong>General Work-Energy Theorem:</strong></p><p>$$W_{\\text{ext}} = \\Delta U + \\Delta K = q(V_B - V_A) + \\Delta K$$</p><p><strong>If moved slowly ($\\Delta K = 0$):</strong></p><p>$$W_{\\text{ext}} = \\Delta U = q(V_B - V_A)$$</p>",
+      "yaadRakhna": "Hamesha $q$ ko WITH SIGN rakhna, aur check karna ki question 'work by electric field' puch raha hai ya 'work by external agent'."
+    },
+    {
+      "id": "epc-02",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Field-Potential Relation",
+      "type": "formula",
+      "prompt": "Electric Field $\\vec{E}$ aur Potential $V$ ke beech differential aur integral relations kya hote hain?",
+      "hint": "Minus sign mat bhoolna — $V$ field ki direction mein ghatta hai",
+      "answerHtml": "<p><strong>From $V$ to $\\vec{E}$:</strong></p><p>$$\\vec{E} = -\\nabla V = -\\left(\\frac{\\partial V}{\\partial x}\\hat{i} + \\frac{\\partial V}{\\partial y}\\hat{j} + \\frac{\\partial V}{\\partial z}\\hat{k}\\right)$$</p><p><strong>From $\\vec{E}$ to $V$:</strong></p><p>$$V_B - V_A = -\\int_A^B \\vec{E}\\cdot d\\vec{r} = -\\int_A^B (E_x\\,dx + E_y\\,dy + E_z\\,dz)$$</p>",
+      "yaadRakhna": "Uniform field mein seedha lagao: $\\Delta V = -\\vec{E}\\cdot\\Delta\\vec{r} = -E d \\cos\\theta$."
+    },
+    {
+      "id": "epc-03",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Field-Potential Relation",
+      "type": "process",
+      "prompt": "Agar $\\vec{E} = (y\\hat{i} + x\\hat{j})$ jaisa coupled 2D/3D field diya ho, toh $V(x,y)$ bina galti ke kaise nikalna hai?",
+      "hint": "$dV = -(E_x dx + E_y dy)$ mein exact differential dhoondho!",
+      "answerHtml": "<ol><li>Likho $dV = -(E_x\\,dx + E_y\\,dy + E_z\\,dz)$.</li><li>Coupled terms ko exact differential mein group karo (jaise $y\\,dx + x\\,dy = d(xy)$, ya $2xy\\,dx + x^2\\,dy = d(x^2 y)$).</li><li>Direct integrate karo: $V_2 - V_1 = -\\int d(xy) = -(x_2 y_2 - x_1 y_1)$.</li><li>Agar group na dikhe toh axis-aligned path lo: $(x_1,y_1) \\to (x_2,y_1) \\to (x_2,y_2)$ (kyunki electrostatic field path-independent hai!).</li></ol>",
+      "yaadRakhna": "Conservative field hone ke liye $\\frac{\\partial E_x}{\\partial y} = \\frac{\\partial E_y}{\\partial x}$ hona zaroori hai — kabhi-kabhi JEE check karwa leta hai ki kya yeh electrostatic field possible hai!"
+    },
+    {
+      "id": "epc-04",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Equipotential Surfaces",
+      "type": "trap",
+      "prompt": "Equipotential surfaces ke 4 key properties aur sabse common JEE trap kya hai?",
+      "hint": "$E = 0$ ka matlab $V = 0$ hota hai kya? Ya $V = 0$ ka matlab $E = 0$?",
+      "answerHtml": "<ul><li>$\\vec{E}$ hamesha equipotential surface ke <strong>perpendicular</strong> hota hai aur high $V$ se low $V$ ki taraf point karta hai.</li><li>Equipotential surface pe charge move karne mein $W = 0$.</li><li>Jahan equipotential surfaces zyada paas hon (small $\\Delta r$ for same $\\Delta V$), wahan $E = \\frac{\\Delta V}{\\Delta r}$ <strong>stronger</strong> hota hai.</li><li><strong>Trap:</strong> $E = 0 \\not\\Rightarrow V = 0$ (e.g., hollow sphere ke andar $E=0, V=\\frac{kQ}{R}$). Aur $V = 0 \\not\\Rightarrow E = 0$ (e.g., dipole ka equatorial plane!).</li></ul>",
+      "yaadRakhna": "Agar poore <strong>region</strong> mein $E = 0$ hai toh $V = \\text{constant}$ (zaroori nahi zero). Ek single point pe $E=0$ hone par $V$ local max/min/saddle hota hai."
+    },
+    {
+      "id": "epc-05",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Standard Bodies",
+      "type": "formula",
+      "prompt": "Uniformly charged Ring (axis), Uniform Disc (axis & edge), aur Finite Rod (end se $a$ door) ka Potential $V$ kya hota hai?",
+      "hint": "Ring ke liye sabhi elements $r = \\sqrt{R^2 + x^2}$ distance pe hain",
+      "answerHtml": "<ul><li><strong>Ring (radius $R$, axis at $x$):</strong> $$V = \\frac{kQ}{\\sqrt{R^2 + x^2}}$$ (Center pe $V_{\\max} = \\frac{kQ}{R}$; non-uniform charge ho tab bhi $V_{\\text{center}} = \\frac{kQ_{\\text{total}}}{R}$!)</li><li><strong>Disc (radius $R$, axis at $x$):</strong> $$V = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{R^2 + x^2} - x\\right)$$ Center: $\\frac{\\sigma R}{2\\varepsilon_0}$; <strong>Edge:</strong> $V_{\\text{edge}} = \\frac{\\sigma R}{\\pi\\varepsilon_0}$.</li><li><strong>Finite Rod (length $L$, axis at distance $a$ from near end):</strong> $$V = k\\lambda\\ln\\left(\\frac{a + L}{a}\\right)$$</li></ul>",
+      "yaadRakhna": "Disc ke center se edge ka ratio yaad rakho: $\\frac{V_{\\text{center}}}{V_{\\text{edge}}} = \\frac{\\pi}{2}$."
+    },
+    {
+      "id": "epc-06",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Hollow Sphere",
+      "type": "formula",
+      "prompt": "Hollow sphere (conducting/non-conducting) aur solid conducting sphere (radius $R$, charge $Q$) ka Potential $V(r)$ inside, outside aur graph kya hota hai?",
+      "hint": "Andar $E = 0 \\implies V = \\text{constant} = V_{\\text{surface}}$",
+      "answerHtml": "<ul><li><strong>Inside & Surface ($r \\le R$):</strong> $$V = \\frac{kQ}{R} = \\text{constant}$$</li><li><strong>Outside ($r \\ge R$):</strong> $$V = \\frac{kQ}{r}$$</li></ul><svg viewBox=\"0 0 240 110\" width=\"240\" height=\"110\" style=\"display:block;margin:8px auto;max-width:100%;\"><line x1=\"25\" y1=\"90\" x2=\"225\" y2=\"90\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><line x1=\"30\" y1=\"12\" x2=\"30\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><line x1=\"30\" y1=\"30\" x2=\"95\" y2=\"30\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/><line x1=\"95\" y1=\"30\" x2=\"95\" y2=\"90\" stroke=\"#f59e0b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/><path d=\"M 95 30 Q 130 62 215 78\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><text x=\"218\" y=\"103\" fill=\"#cbd5e1\" font-size=\"10\">r</text><text x=\"16\" y=\"20\" fill=\"#cbd5e1\" font-size=\"10\">V</text><text x=\"91\" y=\"103\" fill=\"#f59e0b\" font-size=\"10\">R</text><text x=\"36\" y=\"23\" fill=\"#38bdf8\" font-size=\"9\">kQ/R (const)</text><text x=\"145\" y=\"54\" fill=\"#38bdf8\" font-size=\"9\">∝ 1/r</text></svg>",
+      "yaadRakhna": "$E$ graph discontinuous hota hai, par $V$ graph hamesha <strong>continuous</strong> hota hai (no sudden jump!)."
+    },
+    {
+      "id": "epc-07",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Solid Non-Conducting Sphere",
+      "type": "formula",
+      "prompt": "Uniformly charged solid non-conducting sphere (radius $R$, charge $Q$) ka Potential $V(r)$ inside, center aur outside + graph kya hota hai?",
+      "hint": "$V_{\\text{center}} = 1.5\\,V_{\\text{surface}}$",
+      "answerHtml": "<ul><li><strong>Inside ($r \\le R$):</strong> $$V(r) = \\frac{kQ}{2R^3}(3R^2 - r^2) = \\frac{\\rho}{6\\varepsilon_0}(3R^2 - r^2)$$</li><li><strong>At Center ($r = 0$):</strong> $$V_{\\text{center}} = \\frac{3}{2}\\frac{kQ}{R} = 1.5\\,V_{\\text{surface}}$$</li><li><strong>Outside ($r \\ge R$):</strong> $$V(r) = \\frac{kQ}{r}$$</li></ul><svg viewBox=\"0 0 240 110\" width=\"240\" height=\"110\" style=\"display:block;margin:8px auto;max-width:100%;\"><line x1=\"25\" y1=\"90\" x2=\"225\" y2=\"90\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><line x1=\"30\" y1=\"12\" x2=\"30\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><path d=\"M 30 18 Q 68 18 95 42\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 95 42 Q 130 68 215 80\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><line x1=\"95\" y1=\"42\" x2=\"95\" y2=\"90\" stroke=\"#f59e0b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/><line x1=\"30\" y1=\"42\" x2=\"95\" y2=\"42\" stroke=\"#f59e0b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/><text x=\"218\" y=\"103\" fill=\"#cbd5e1\" font-size=\"10\">r</text><text x=\"16\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">V</text><text x=\"91\" y=\"103\" fill=\"#f59e0b\" font-size=\"10\">R</text><text x=\"35\" y=\"16\" fill=\"#38bdf8\" font-size=\"8.5\">1.5 kQ/R</text><text x=\"35\" y=\"53\" fill=\"#f59e0b\" font-size=\"8.5\">kQ/R</text><text x=\"145\" y=\"58\" fill=\"#38bdf8\" font-size=\"9\">∝ 1/r</text></svg>",
+      "yaadRakhna": "Andar $V(r)$ inverted parabola hai aur $r = R$ par smooth transition hota hai (kyunki $E = -dV/dr$ bhi continuous hai!)."
+    },
+    {
+      "id": "epc-08",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Infinite Line & Sheet",
+      "type": "trap",
+      "prompt": "Infinite line charge ($\\lambda$) aur infinite sheet ($\\sigma$) ka absolute potential $V(\\infty) = 0$ leke kyun nahi likhte, aur $\\Delta V$ ka formula kya hota hai?",
+      "hint": "Charge $\\infty$ tak faila hai, isliye sirf potential DIFFERENCE define hota hai",
+      "answerHtml": "<ul><li><strong>Infinite Line Charge ($\\lambda$):</strong> $$V(r_2) - V(r_1) = -2k\\lambda\\ln\\left(\\frac{r_2}{r_1}\\right) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{r_1}{r_2}\\right)$$</li><li><strong>Infinite Sheet ($\\sigma$):</strong> $$V(x_2) - V(x_1) = -\\frac{\\sigma}{2\\varepsilon_0}(x_2 - x_1)$$</li></ul>",
+      "yaadRakhna": "Infinite line/sheet ke liye $\\infty$ pe $V=0$ reference nahi le sakte; question hamesha kisi finite $r_0$ pe $V=0$ dega ya $\\Delta V$ puchega."
+    },
+    {
+      "id": "epc-09",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential Energy of System",
+      "type": "process",
+      "prompt": "$N$ point charges ke system (jaise square ya cube ke corners pe charges) ki total Potential Energy $U$ bina double-counting ke kaise nikalni hai?",
+      "hint": "Total pairs $= \\frac{N(N-1)}{2}$ hote hain, ya $U = \\frac{1}{2}\\sum q_i V_i$ use karo",
+      "answerHtml": "<ol><li><strong>Pair Method:</strong> Har unique pair ko ek baar gino ($^N C_2$ pairs): $$U = \\sum_{i < j} \\frac{k q_i q_j}{r_{ij}}$$</li><li><strong>Symmetric Body Shortcut (best for Cube/Polygon):</strong> Kisi ek charge $q$ par baaki $(N-1)$ charges ka potential $V_{\\text{others}}$ nikalo, phir: $$U = \\frac{1}{2} N q V_{\\text{others}}$$</li></ol><p><strong>Cube of side $a$ with $q$ at all 8 corners:</strong> $28$ pairs $= 12(\\text{edge } a) + 12(\\text{face diag } \\sqrt{2}a) + 4(\\text{body diag } \\sqrt{3}a)$.</p>",
+      "yaadRakhna": "$U = \\frac{1}{2}\\sum q_i V_i$ mein $\\frac{1}{2}$ factor mat bhoolna — aur $V_i$ mein $q_i$ ka khud ka potential include NAHI hota."
+    },
+    {
+      "id": "epc-10",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Self-Energy & Energy Density",
+      "type": "formula",
+      "prompt": "Hollow sphere aur Solid non-conducting sphere ki Electrostatic Self-Energy $U_{\\text{self}}$ aur electric field ki Energy Density $u$ kya hoti hai?",
+      "hint": "Hollow: $1/2$, Solid: $3/5$",
+      "answerHtml": "<ul><li><strong>Hollow / Conducting Sphere:</strong> $$U_{\\text{self}} = \\frac{k Q^2}{2R}$$</li><li><strong>Solid Non-Conducting Sphere (uniform):</strong> $$U_{\\text{self}} = \\frac{3}{5}\\frac{k Q^2}{R}$$ (Inside stored: $\\frac{1}{10}\\frac{kQ^2}{R}$, Outside stored: $\\frac{1}{2}\\frac{kQ^2}{R}$!)</li><li><strong>Energy Density (in medium $K$):</strong> $$u = \\frac{dU}{dV} = \\frac{1}{2}\\varepsilon_0 K E^2$$</li></ul>",
+      "yaadRakhna": "Solid sphere ki $U_{\\text{self}} = \\frac{3kQ^2}{5R}$ mein se $\\frac{kQ^2}{10R}$ andar store hoti hai aur $\\frac{kQ^2}{2R}$ bahar — JEE Adv directly puch chuka hai!"
+    },
+    {
+      "id": "epc-11",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Self-Energy & Interaction",
+      "type": "formula",
+      "prompt": "Do concentric shells (radii $R_1 < R_2$, charges $Q_1, Q_2$) ke system ki total electrostatic energy $U_{\\text{total}}$ kya hoti hai?",
+      "hint": "Self energy of 1 + Self energy of 2 + Interaction energy ($Q_1 V_2$)",
+      "answerHtml": "<p>$$U_{\\text{total}} = U_{\\text{self},1} + U_{\\text{self},2} + U_{\\text{int}}$$</p><p>$$U_{\\text{total}} = \\frac{k Q_1^2}{2R_1} + \\frac{k Q_2^2}{2R_2} + \\frac{k Q_1 Q_2}{R_2}$$</p>",
+      "yaadRakhna": "Interaction energy mein niche hamesha <strong>outer radius $R_2$</strong> aata hai (kyunki inner shell $Q_1$, outer shell ke uniform potential $kQ_2/R_2$ mein rakha hai)."
+    },
+    {
+      "id": "epc-12",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Electric Dipole — E & V",
+      "type": "formula",
+      "prompt": "Short electric dipole ($\\vec{p} = q\\vec{d}$, from $-q$ to $+q$) ke karan Axial, Equatorial aur General $(r, \\theta)$ point par $E$, $V$ aur field angle $\\alpha$ kya hota hai?",
+      "hint": "$E_{\\text{axial}} = 2 E_{\\text{eq}}$; general point pe $E_r$ aur $E_\\theta$ components yaad rakho",
+      "answerHtml": "<ul><li><strong>General point $(r, \\theta)$:</strong> $$V = \\frac{k p \\cos\\theta}{r^2} = \\frac{k \\vec{p}\\cdot\\hat{r}}{r^2}$$ $$E_r = \\frac{2kp\\cos\\theta}{r^3}, \\quad E_\\theta = \\frac{kp\\sin\\theta}{r^3}$$ $$E_{\\text{net}} = \\frac{kp}{r^3}\\sqrt{1 + 3\\cos^2\\theta}, \\qquad \\tan\\alpha = \\frac{E_\\theta}{E_r} = \\frac{1}{2}\\tan\\theta$$</li><li><strong>Axial ($\\theta = 0^\\circ$):</strong> $\\vec{E} = \\frac{2k\\vec{p}}{r^3}$ (parallel to $\\vec{p}$), $V = \\frac{kp}{r^2}$.</li><li><strong>Equatorial ($\\theta = 90^\\circ$):</strong> $\\vec{E} = -\\frac{k\\vec{p}}{r^3}$ (anti-parallel to $\\vec{p}$), $V = 0$.</li></ul>",
+      "yaadRakhna": "$\\alpha$ angle hai $\\vec{E}$ aur position vector $\\vec{r}$ ke beech — toh $\\vec{E}$ ka angle $\\vec{p}$ ke saath $(\\theta + \\alpha)$ hota hai!"
+    },
+    {
+      "id": "epc-13",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Electric Dipole — Torque & Energy",
+      "type": "formula",
+      "prompt": "Uniform electric field $\\vec{E}$ mein rakhe dipole $\\vec{p}$ par Net Force, Torque $\\vec{\\tau}$, Potential Energy $U$, Work Done in rotation aur SHM Time Period $T$ kya hota hai?",
+      "hint": "Uniform field mein $F_{\\text{net}} = 0$ hamesha!",
+      "answerHtml": "<ul><li><strong>Net Force:</strong> $\\vec{F}_{\\text{net}} = 0$</li><li><strong>Torque:</strong> $\\vec{\\tau} = \\vec{p} \\times \\vec{E} \\implies \\tau = pE\\sin\\theta$</li><li><strong>Potential Energy:</strong> $U = -\\vec{p}\\cdot\\vec{E} = -pE\\cos\\theta$</li><li><strong>Work done by external agent ($\\theta_1 \\to \\theta_2$):</strong> $$W_{\\text{ext}} = U_2 - U_1 = pE(\\cos\\theta_1 - \\cos\\theta_2)$$</li><li><strong>Small oscillation near stable eq ($\\theta = 0^\\circ$):</strong> $$T = 2\\pi\\sqrt{\\frac{I}{pE}}$$</li></ul>",
+      "yaadRakhna": "Stable equilibrium $\\theta = 0^\\circ$ ($U = -pE$), Unstable equilibrium $\\theta = 180^\\circ$ ($U = +pE$). $0^\\circ \\to 180^\\circ$ ghumane mein $W_{\\text{ext}} = 2pE$."
+    },
+    {
+      "id": "epc-14",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Electric Dipole — Non-Uniform Field",
+      "type": "formula",
+      "prompt": "Non-uniform electric field mein dipole $\\vec{p}$ par Force $\\vec{F}$ aur do dipoles $\\vec{p}_1, \\vec{p}_2$ ke beech ka interaction force (axial vs parallel) kya hota hai?",
+      "hint": "$F = -\\frac{dU}{dr} = p\\frac{dE}{dr}$ (when aligned); dipole-dipole force $\\propto 1/r^4$",
+      "answerHtml": "<p><strong>General Force in Non-Uniform $\\vec{E}$:</strong></p><p>$$\\vec{F} = -\\nabla U = (\\vec{p}\\cdot\\nabla)\\vec{E}$$</p><p>(1D along $x$: $F_x = p_x \\frac{\\partial E_x}{\\partial x}$).</p><p><strong>Dipole-Dipole Force ($r$ apart):</strong></p><ul><li><strong>Co-axial ($\\rightarrow \\ \\rightarrow$):</strong> $F = \\frac{6 k p_1 p_2}{r^4}$ (Attractive)</li><li><strong>Parallel ($\\uparrow \\ \\uparrow$, perpendicular to line):</strong> $F = \\frac{3 k p_1 p_2}{r^4}$ (Repulsive)</li></ul>",
+      "yaadRakhna": "Point charge + Dipole ke beech force $\\propto \\frac{1}{r^3}$ (axial pe $F = \\frac{2kpq}{r^3}$), jabki Dipole + Dipole ke beech force $\\propto \\frac{1}{r^4}$!"
+    },
+    {
+      "id": "epc-15",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Core Properties",
+      "type": "formula",
+      "prompt": "Electrostatic equilibrium mein kisi bhi conductor ki 5 golden properties kya hoti hain?",
+      "hint": "$E_{\\text{in}}, V, q_{\\text{in}}, E_{\\text{surface}}, \\sigma$ vs curvature",
+      "answerHtml": "<ol><li><strong>Inside bulk material:</strong> $\\vec{E}_{\\text{in}} = 0$ (external + induced fields cancel).</li><li><strong>Equipotential volume:</strong> Poore conductor (surface + bulk) ka potential $V$ same hota hai.</li><li><strong>No bulk charge:</strong> Saara excess charge sirf outer surface pe rehta hai ($q_{\\text{in}} = 0$ inside bulk).</li><li><strong>Just outside surface:</strong> $\\vec{E} = \\frac{\\sigma}{\\varepsilon_0}\\hat{n}$ (hamesha surface ke perpendicular).</li><li><strong>Sharp edges:</strong> $\\sigma \\propto \\frac{1}{R_{\\text{curvature}}}$ (sharp points pe $\\sigma$ aur $E$ maximum $\\implies$ corona discharge).</li></ol>",
+      "yaadRakhna": "$\\vec{E}_{\\text{in}} = 0$ ka matlab yeh nahi ki external field penetrate nahi karta — external field andar jata hai, par induced charges exact equal & opposite field bana kar cancel kar dete hain!"
+    },
+    {
+      "id": "epc-16",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Parallel Plates",
+      "type": "process",
+      "prompt": "$n$ large parallel conducting plates ko charges $Q_1, Q_2, \\dots, Q_n$ diye gaye hain. Har plate ke left aur right surface pe charges 15 second mein kaise nikalein?",
+      "hint": "Outermost dono faces pe equal $= \\frac{\\Sigma Q}{2}$; facing inner faces pe equal & opposite",
+      "answerHtml": "<ol><li><strong>Outermost faces:</strong> Sabse left aur sabse right outer face par hamesha equal charge hota hai: $$q_{\\text{outer}} = \\frac{Q_1 + Q_2 + \\dots + Q_n}{2}$$</li><li><strong>Charge conservation on Plate 1:</strong> Plate 1 ke inner face par $q_{1,\\text{right}} = Q_1 - q_{\\text{outer}}$.</li><li><strong>Facing surfaces equal & opposite:</strong> Plate 2 ke left face par $q_{2,\\text{left}} = -q_{1,\\text{right}}$.</li><li>Aise hi aage badhte jao har plate ke liye!</li></ol>",
+      "yaadRakhna": "Agar kisi parallel plate ko <strong>earth</strong> kar dein, toh uske dono outer surfaces pe $0$ nahi, balki uska potential $0$ hota hai — is case mein outermost faces equal nahi rahenge, $E_{\\text{in}} = 0$ aur $\\Delta V$ se solve karna!"
+    },
+    {
+      "id": "epc-17",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Parallel Plates in E",
+      "type": "formula",
+      "prompt": "Ek single isolated conducting plate (area $A$, total charge $Q$) ko uniform external field $E_0$ (perpendicular to plate) mein rakh diya. Dono faces pe charges kya honge?",
+      "hint": "Plate ke andar $E_{\\text{net}} = 0$ karo!",
+      "answerHtml": "<p>Left face pe $q_1$, right face pe $q_2$ ($q_1 + q_2 = Q$). Inside $E_{\\text{net}} = 0$:</p><p>$$E_0 + \\frac{q_1 - q_2}{2A\\varepsilon_0} = 0 \\implies q_2 - q_1 = 2A\\varepsilon_0 E_0$$</p><p>$$q_1 = \\frac{Q}{2} - A\\varepsilon_0 E_0, \\qquad q_2 = \\frac{Q}{2} + A\\varepsilon_0 E_0$$</p>",
+      "yaadRakhna": "Check karo: $E_0$ ki direction wale face ($q_2$) pe $+A\\varepsilon_0 E_0$ aata hai aur opposite face ($q_1$) pe $-A\\varepsilon_0 E_0$."
+    },
+    {
+      "id": "epc-18",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Concentric Shells",
+      "type": "process",
+      "prompt": "Concentric conducting shells (radii $a < b < c$, charges $q_1, q_2, q_3$) mein (1) har surface pe charge aur (2) har shell ka potential kaise nikalte hain?",
+      "hint": "Andar se bahar jao charge ke liye; potential ke liye superposition lagao",
+      "answerHtml": "<ol><li><strong>Surface Charges (andar se bahar):</strong><ul><li>Shell $a$: outer $= q_1$</li><li>Shell $b$: inner $= -q_1$, outer $= q_1 + q_2$</li><li>Shell $c$: inner $= -(q_1 + q_2)$, outer $= q_1 + q_2 + q_3$</li></ul></li><li><strong>Potentials (superposition — andar ho toh shell ka khud ka radius, bahar ho toh apna radius):</strong> $$V_a = \\frac{kq_1}{a} + \\frac{kq_2}{b} + \\frac{kq_3}{c}$$ $$V_b = \\frac{kq_1}{b} + \\frac{kq_2}{b} + \\frac{kq_3}{c}$$ $$V_c = \\frac{k(q_1 + q_2 + q_3)}{c}$$</li></ol>",
+      "yaadRakhna": "Notice karo: $V_a - V_b = kq_1\\left(\\frac{1}{a} - \\frac{1}{b}\\right)$ — yeh sirf andar wale charge $q_1$ pe depend karta hai, bahar ke $q_2, q_3$ pe NAHI!"
+    },
+    {
+      "id": "epc-19",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Earthing Shells",
+      "type": "process",
+      "prompt": "Concentric conducting shells mein kisi ek shell ko EARTH kar diya, ya do shells ko WIRE se connect kar diya — final charges kaise nikalte hain?",
+      "hint": "Earthing $\\implies V = 0$ (not $q=0$!); Wire connect $\\implies V_1 = V_2$ + total charge conserved",
+      "answerHtml": "<ol><li><strong>If Shell $i$ is Earthed:</strong> Uska naya unknown charge $x$ maan lo, baaki un-earthed shells ka charge wahi rakho. Ab $V_i = 0$ equation likho aur $x$ solve karo!</li><li><strong>Charge flown to earth:</strong> $\\Delta q_{\\text{to earth}} = q_{\\text{initial}} - x$.</li><li><strong>If two concentric shells ($a < b$) are connected by wire:</strong> Saara charge inner shell $a$ se nikal kar <strong>outer shell $b$</strong> par chala jata hai! ($q_a' = 0, \\ q_b' = q_a + q_b$).</li></ol>",
+      "yaadRakhna": "Inner shell ko outer shell se wire se jodte hi inner shell pe charge hamesha ZERO ho jata hai — chahe bahar koi aur shells bhi kyun na hon!"
+    },
+    {
+      "id": "epc-20",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Earthing Trap",
+      "type": "trap",
+      "prompt": "Agar radius $R$ ke neutral conducting sphere ko earth kar diya aur uske center se $d$ ($d > R$) distance pe point charge $+q$ rakha hai — sphere pe kitna charge aayega?",
+      "hint": "Center pe potential zero karo: $V_{\\text{center}} = V_{\\text{due to } q} + V_{\\text{due to } q_{\\text{ind}}} = 0$",
+      "answerHtml": "<p>Sphere earthed hai $\\implies$ center pe $V = 0$:</p><p>$$\\frac{k q}{d} + \\frac{k q_{\\text{ind}}}{R} = 0 \\implies q_{\\text{ind}} = -q\\frac{R}{d}$$</p><p><strong>Kyun valid hai?</strong> Induced charge sphere ke surface pe non-uniformly spread hota hai, par har element center se exactly $R$ distance pe hai, toh $V_{\\text{ind}}(\\text{center}) = \\frac{k q_{\\text{ind}}}{R}$ exact hai!</p>",
+      "yaadRakhna": "Bahut log sochte hain earthing se $q_{\\text{ind}} = 0$ ya $-q$ aayega — GALAT! Exact answer $-q(R/d)$ hota hai."
+    },
+    {
+      "id": "epc-21",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Cavity & Shielding",
+      "type": "trap",
+      "prompt": "Conducting sphere ke andar ek off-center cavity hai jisme $+q$ rakha hai (bahar ek charge $Q_{\\text{ext}}$ bhi hai). Andar aur bahar kaun kisko affect karta hai?",
+      "hint": "3 independent zones socho: Cavity ke andar, Conductor bulk, Outer surface",
+      "answerHtml": "<ul><li><strong>Inner wall of cavity:</strong> Total induced charge $= -q$ (non-uniform agar $+q$ off-center ho). Bahar ka $Q_{\\text{ext}}$ cavity ke andar koi field <strong>NAHI</strong> bana sakta (Electrostatic Shielding).</li><li><strong>Outer surface of sphere:</strong> Total charge $= Q_{\\text{sphere}} + q$. Agar $Q_{\\text{ext}} = 0$ aur outer surface spherical hai, toh outer charge <strong>UNIFORMLY</strong> spread hoga — chahe $+q$ cavity ke andar kahin bhi move kare!</li><li><strong>Trap:</strong> $+q$ ko cavity ke andar move karne par <strong>bahar ka field nahi badalta</strong> (if outer surface is spherical), par $+q$ ke hone ki wajah se bahar field <strong>HOTA HAI</strong> (agar outer sphere earthed na ho).</li></ul>",
+      "yaadRakhna": "Short rule: Bahar se andar = 100% shielded. Andar se bahar = only total charge $q$ matter karta hai, uski position nahi (jab tak outer surface earthed na ho; earth kar do toh bahar bhi 0!)."
+    },
+    {
+      "id": "epc-22",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Electrostatic Pressure",
+      "type": "formula",
+      "prompt": "Charged conductor ke surface pe outward Electrostatic Pressure $P$ aur charged hollow sphere (radius $R$, charge $Q$) ke ek half pe doosre half ka repulsive force $F$ kya hota hai?",
+      "hint": "Force $= P \\times \\text{projected area } (\\pi R^2)$",
+      "answerHtml": "<p><strong>Electrostatic Pressure:</strong></p><p>$$P = \\frac{\\sigma^2}{2\\varepsilon_0} = \\frac{1}{2}\\varepsilon_0 E^2 \\quad (\\text{always outward, chahe } +\\sigma \\text{ ho ya } -\\sigma)$$</p><p><strong>Force between two hemispheres of hollow charged sphere:</strong></p><p>$$F = P \\cdot (\\pi R^2) = \\frac{\\sigma^2}{2\\varepsilon_0}\\pi R^2 = \\frac{Q^2}{32\\pi\\varepsilon_0 R^2} = \\frac{k Q^2}{8 R^2}$$</p>",
+      "yaadRakhna": "Same formula soap bubble ke liye lagta hai: $\\frac{4T}{R} = P_{\\text{in}} - P_{\\text{out}} + \\frac{\\sigma^2}{2\\varepsilon_0}$, isliye soap bubble ko $+$ ya $-$ koi bhi charge do, uska radius hamesha <strong>badhta</strong> hai!"
+    },
+    {
+      "id": "epc-23",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Method of Images",
+      "type": "formula",
+      "prompt": "Infinite grounded conducting plane se $d$ distance pe point charge $+q$ rakha hai (JEE Adv). Force on $+q$, Potential Energy $U$, aur plane pe induced surface charge density $\\sigma(r)$ kya hoti hai?",
+      "hint": "Mirror image $-q$ at distance $d$ behind plane; $U$ mein factor of $1/2$ mat bhoolna!",
+      "answerHtml": "<ul><li><strong>Image charge:</strong> $-q$ at distance $d$ behind the plane (sirf real side $z > 0$ mein field valid hai!).</li><li><strong>Force on $+q$:</strong> $$F = \\frac{k q^2}{(2d)^2} = \\frac{k q^2}{4d^2} \\quad (\\text{towards plane})$$</li><li><strong>Potential Energy of system:</strong> $$U = \\frac{1}{2}\\left(-\\frac{kq^2}{2d}\\right) = -\\frac{k q^2}{4d}$$</li><li><strong>Induced charge density at radial distance $r$ on plane:</strong> $$\\sigma(r) = -\\frac{q d}{2\\pi (r^2 + d^2)^{3/2}}, \\qquad q_{\\text{total, ind}} = -q$$</li></ul>",
+      "yaadRakhna": "Sabse bada JEE Adv trap: $U = -\\frac{kq^2}{4d}$ hota hai, $-\\frac{kq^2}{2d}$ NAHI! Kyunki field sirf half-space ($z > 0$) mein exist karta hai (ya integrate $W = \\int_\\infty^d F\\,dx$)."
+    },
+    {
+      "id": "epc-24",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Spherical Drop Merging",
+      "type": "formula",
+      "prompt": "$n$ identical small spherical drops (har ek ka radius $r$, charge $q$, potential $V$, energy $U$) milkar 1 bada drop banate hain. Bade drop ka $R, Q, V_{\\text{big}}, E_{\\text{big}}, U_{\\text{big}}$ kya hoga?",
+      "hint": "Volume conservation: $R = n^{1/3} r$",
+      "answerHtml": "<ul><li><strong>Radius:</strong> $R = n^{1/3} r$</li><li><strong>Charge:</strong> $Q = n q$</li><li><strong>Capacitance:</strong> $C_{\\text{big}} = n^{1/3} C$</li><li><strong>Potential:</strong> $V_{\\text{big}} = \\frac{k(nq)}{n^{1/3}r} = n^{2/3} V$</li><li><strong>Surface Field & $\\sigma$:</strong> $E_{\\text{big}} = n^{1/3} E, \\quad \\sigma_{\\text{big}} = n^{1/3}\\sigma$</li><li><strong>Self-Energy:</strong> $U_{\\text{big}} = \\frac{k(nq)^2}{2(n^{1/3}r)} = n^{5/3} U$</li></ul>",
+      "yaadRakhna": "Powers of $n$ ek line mein rat lo: $R \\to 1/3$, $E \\to 1/3$, $V \\to 2/3$, $Q \\to 1$, $U \\to 5/3$."
+    },
+    {
+      "id": "epc-25",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Dipole in Uniform Field",
+      "type": "formula",
+      "prompt": "Neutral conducting sphere (radius $R$) ko uniform external electric field $\\vec{E}_0$ mein rakha (JEE Adv). Induced dipole moment $p$ aur sphere ke bahar net field kya hota hai?",
+      "hint": "Conductor surface ko equipotential ($V=0$) banane ke liye induced charge ek pure dipole jaisa field deta hai",
+      "answerHtml": "<p><strong>Induced Dipole Moment:</strong></p><p>$$p = 4\\pi\\varepsilon_0 R^3 E_0$$</p><p><strong>Induced Surface Charge Density:</strong></p><p>$$\\sigma(\\theta) = 3\\varepsilon_0 E_0 \\cos\\theta$$</p><p><strong>Max field just outside (at poles $\\theta = 0, \\pi$):</strong> $E_{\\max} = 3 E_0$.</p>",
+      "yaadRakhna": "Yeh classic JEE Adv result hai: uniform $E_0$ mein conducting sphere ke poles pe field $3E_0$ ho jata hai aur equator ($\\theta = 90^\\circ$) pe $0$."
+    },
+    {
+      "id": "epc-26",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Conservation of Energy",
+      "type": "process",
+      "prompt": "Do point charges (ya ring + charge) ko release kar diya aur woh apni mutual repulsion/attraction se move karte hain. Closest approach $r_{\\min}$ ya max speed $v_{\\max}$ kaise nikalte hain?",
+      "hint": "Dono free hon toh Momentum Conservation + Energy Conservation dono lagao!",
+      "answerHtml": "<ol><li><strong>Check karo kaun free hai:</strong> Agar ek fixed hai, toh sirf Energy Conservation ($K_i + U_i = K_f + U_f$).</li><li><strong>Dono free hain (no external force):</strong> Pehle Momentum Conservation ($m_1 v_1 + m_2 v_2 = \\text{const}$).</li><li><strong>Closest approach par:</strong> Dono ki relative velocity $0 \\implies$ dono same velocity $v_{\\text{cm}}$ se chalenge! Use reduced mass $\\mu = \\frac{m_1 m_2}{m_1 + m_2}$: $$\\frac{1}{2}\\mu v_{\\text{rel},i}^2 + \\frac{kq_1 q_2}{r_i} = 0 + \\frac{kq_1 q_2}{r_{\\min}}$$</li><li><strong>Far apart ($r \\to \\infty$):</strong> $U_f = 0$, aur agar initial momentum $0$ tha toh $K_1 : K_2 = m_2 : m_1$.</li></ol>",
+      "yaadRakhna": "Closest approach pe dono charges rest pe nahi aate (agar $v_{\\text{cm}} \\neq 0$) — $\\mu v_{\\text{rel}}^2/2$ use karne se COM frame ka jhanjhat 1 line mein khatam!"
+    },
+    {
+      "id": "epc-27",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Zero Potential Locus",
+      "type": "formula",
+      "prompt": "Do unequal opposite charges $+q_1$ aur $-q_2$ ($|q_1| \\neq |q_2|$) ke liye $V = 0$ surface ka shape kya hota hai (3D mein)?",
+      "hint": "Apollonius circle (2D) $\\to$ Sphere (3D)!",
+      "answerHtml": "<p><strong>$V = 0$ condition:</strong> $\\frac{q_1}{r_1} = \\frac{q_2}{r_2} \\implies \\frac{r_1}{r_2} = \\frac{q_1}{q_2} = \\text{const} \\neq 1$.</p><p>Yeh 2D mein ek <strong>Apollonius Circle</strong> aur 3D mein ek <strong>Sphere</strong> hota hai jo chhote charge ko enclose karta hai!</p><p>(Agar $|q_1| = |q_2|$ ho, toh $V = 0$ surface perpendicular bisector <strong>plane</strong> hota hai.)</p>",
+      "yaadRakhna": "Sphere ka diameter line joining ke dono $V=0$ points ($x_1 = \\frac{q_2 d}{q_1 + q_2}$ aur $x_2 = \\frac{q_2 d}{q_1 - q_2}$ from $-q_2$) ko jodkar nikal aata hai!"
+    },
+    {
+      "id": "epc-28",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Two Spheres Connected",
+      "type": "formula",
+      "prompt": "Do door rakhe conducting spheres (radii $R_1, R_2$, initial charges $Q_1, Q_2$) ko ek lambi patli wire se connect kar diya. Final charges, common potential $V_c$, aur heat lost $H$ kya hoga?",
+      "hint": "Capacitors ($C_1 = 4\\pi\\varepsilon_0 R_1$, $C_2 = 4\\pi\\varepsilon_0 R_2$) ki tarah treat karo!",
+      "answerHtml": "<p>$$V_c = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 (R_1 + R_2)}, \\qquad Q_1' = \\frac{R_1}{R_1+R_2}(Q_1 + Q_2)$$</p><p><strong>Heat Lost in Wire:</strong></p><p>$$H = U_i - U_f = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2$$</p><p><strong>Surface fields ratio:</strong> $\\frac{E_1}{E_2} = \\frac{\\sigma_1}{\\sigma_2} = \\frac{R_2}{R_1}$.</p>",
+      "yaadRakhna": "Heat lost $H = 0$ tabhi hoga jab dono spheres ka initial potential same ho ($\\frac{Q_1}{R_1} = \\frac{Q_2}{R_2}$)."
+    },
+    {
+      "id": "epc-29",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Electric Dipole — Multiple Dipoles",
+      "type": "process",
+      "prompt": "Kisi charge distribution (jaise triangle pe $-2q, +q, +q$ ya ring pe $\\lambda = \\lambda_0 \\cos\\theta$) ka net dipole moment $\\vec{p}$ kaise nikalna hai?",
+      "hint": "Agar total charge $\\sum q_i = 0$ ho, toh $\\vec{p} = \\sum q_i \\vec{r}_i$ origin se independent hota hai!",
+      "answerHtml": "<ol><li><strong>Check $\\sum q_i = 0$:</strong> Tabhi $\\vec{p}$ origin-independent aur unique hota hai.</li><li><strong>Discrete charges:</strong> Split $-2q$ into $(-q) + (-q)$ aur do dipoles bana kar vector add kar do!</li><li><strong>Continuous ring ($\\lambda = \\lambda_0 \\cos\\theta$):</strong> $dq = \\lambda_0 R \\cos\\theta\\,d\\theta$, $p_x = \\int_0^{2\\pi} (R\\cos\\theta)\\,dq = \\pi R^2 \\lambda_0$ (aur $p_y = 0$).</li></ol>",
+      "yaadRakhna": "Agar $\\sum q_i \\neq 0$, toh dipole moment origin ke choice pe depend karta hai!"
+    },
+    {
+      "id": "epc-30",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Electric Dipole — Potential Energy Trap",
+      "type": "trap",
+      "prompt": "Dipole ko uniform field $\\vec{E}$ mein rakha hai — kya $U = -\\vec{p}\\cdot\\vec{E}$ mein dipole ki khud ki internal interaction energy ($-\\frac{kq^2}{d}$) included hoti hai?",
+      "hint": "Dipole rigid hai ($d$ fixed), toh internal energy constant rehti hai",
+      "answerHtml": "<p><strong>NAHI!</strong> $U = -\\vec{p}\\cdot\\vec{E}$ sirf <strong>external field ke saath interaction energy</strong> hai (reference: $\\theta = 90^\\circ$ pe $U = 0$).</p><p>Kyunki rigid dipole ke $+q$ aur $-q$ ki distance $d$ nahi badalti, internal energy constant rehti hai aur $\\Delta U$ mein cancel ho jati hai.</p>",
+      "yaadRakhna": "Reference angle yaad rakho: $U = 0$ at $\\theta = 90^\\circ$, NOT at $\\theta = 0^\\circ$!"
+    },
+    {
+      "id": "epc-31",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Point Charge Near Neutral Sphere",
+      "type": "trap",
+      "prompt": "Isolated neutral conducting sphere (radius $R$) ke center se $d$ ($d > R$) distance pe point charge $+q$ rakha hai. Sphere ka potential $V$ aur center pe induced charge ka field $\\vec{E}_{\\text{ind}}$ kitna hoga?",
+      "hint": "Neutral sphere pe $q_{\\text{ind, total}} = 0$, isliye center pe $V_{\\text{ind}} = 0$!",
+      "answerHtml": "<ul><li><strong>Potential of Sphere:</strong> Center par $V_{\\text{ind}} = \\frac{k \\sum dq_{\\text{ind}}}{R} = 0$, isliye poora sphere ka potential: $$V_{\\text{sphere}} = V_{\\text{center}} = \\frac{k q}{d}$$</li><li><strong>Induced field at center:</strong> Kyunki bulk mein $E_{\\text{net}} = 0$, $$\\vec{E}_{\\text{ind}}(\\text{center}) = -\\vec{E}_q(\\text{center}) = \\frac{k q}{d^2} \\text{ (towards } +q \\text{)}$$</li></ul>",
+      "yaadRakhna": "Yeh JEE ka super-favorite trick question hai: induced charge non-uniform hone ke bawajood center pe $V_{\\text{ind}} = 0$ kyunki saare surface elements center se same distance $R$ pe hain!"
+    },
+    {
+      "id": "epc-32",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Charged Ring Axis Motion",
+      "type": "formula",
+      "prompt": "Fixed ring (radius $R$, charge $+Q$) ke axis pe $+q$ (mass $m$) ko center tak pahunchane ke liye $\\infty$ se kitni minimum speed $v_{\\min}$ chahiye? Aur $-q$ ko $x = \\sqrt{3}R$ se release karein toh center pe speed kya hogi?",
+      "hint": "Ring ke center pe potential max hota hai ($kQ/R$)",
+      "answerHtml": "<ul><li><strong>$+q$ from $\\infty$ to cross center:</strong> $$\\frac{1}{2}m v_{\\min}^2 = q(V_{\\text{center}} - 0) = \\frac{k Q q}{R} \\implies v_{\\min} = \\sqrt{\\frac{2 k Q q}{m R}}$$</li><li><strong>$-q$ released from $x = \\sqrt{3}R$ to center:</strong> $V(\\sqrt{3}R) = \\frac{kQ}{2R}$, $V(0) = \\frac{kQ}{R}$, so: $$\\frac{1}{2}mv^2 = q\\Delta V = \\frac{k Q q}{2R} \\implies v = \\sqrt{\\frac{k Q q}{m R}}$$</li></ul>",
+      "yaadRakhna": "$+q$ agar center se zara sa aage chala gaya toh doosri side repel hokar $\\infty$ tak chala jayega!"
+    },
+    {
+      "id": "epc-33",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Equipotential & Field Graph",
+      "type": "trap",
+      "prompt": "Agar $V$ vs $x$ graph diya ho, toh kisi point pe $E_x$ kaise nikalte hain? Aur $E_x$ vs $x$ graph ka area kya deta hai?",
+      "hint": "Minus sign ka dhyan rakhna: $E_x = -\\text{slope}$ aur $\\Delta V = -\\text{area}$!",
+      "answerHtml": "<ul><li><strong>From $V$-$x$ graph:</strong> $$E_x = -\\frac{dV}{dx} = -(\\text{slope of } V\\text{-}x \\text{ graph})$$</li><li><strong>From $E_x$-$x$ graph:</strong> $$V_2 - V_1 = -\\int_{x_1}^{x_2} E_x\\,dx = -(\\text{signed area under } E_x\\text{-}x \\text{ graph})$$</li></ul>",
+      "yaadRakhna": "Jahan $V$-$x$ graph horizontal hai (slope $0$), wahan $E_x = 0$. Jahan $V$ badh raha hai (positive slope), wahan $E_x$ <strong>negative</strong> hai!"
+    },
+    {
+      "id": "epc-34",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — Force Between Point Charge & Neutral Sphere",
+      "type": "trap",
+      "prompt": "Point charge $+q$ ko ek neutral isolated conducting sphere ke paas rakha — unke beech force attractive hoga, repulsive, ya zero?",
+      "hint": "Near side pe $-q_{\\text{ind}}$ aata hai, far side pe $+q_{\\text{ind}}$",
+      "answerHtml": "<p><strong>Hamesha ATTRACTIVE!</strong> Kyunki opposite induced charge ($-$) paas wale hemisphere pe aata hai aur same sign ($+$) door wale hemisphere pe, isliye attraction hamesha repulsion se zyada hota hai.</p><p><strong>Extra Trap:</strong> Agar sphere pe chhota sa $+Q$ charge ho tab bhi bahut paas laane par induction dominate kar sakta hai aur <strong>two like-charged conductors attract</strong> kar sakte hain!</p>",
+      "yaadRakhna": "Two like point charges kabhi attract nahi karte, par do like-charged conducting spheres (jab ek pe charge bahut kam aur distance kam ho) attract kar sakte hain!"
+    },
+    {
+      "id": "cap-01",
+      "chapterId": "capacitors",
+      "topic": "Standard Capacitances",
+      "type": "formula",
+      "prompt": "Parallel plate, Isolated sphere, Spherical (outer earthed vs inner earthed), aur Cylindrical capacitor ka Capacitance $C$ kya hota hai?",
+      "hint": "Spherical inner earthed mein extra $+4\\pi\\varepsilon_0 b$ term aata hai!",
+      "answerHtml": "<ul><li><strong>Parallel Plate:</strong> $C = \\frac{\\varepsilon_0 A}{d}$</li><li><strong>Isolated Sphere:</strong> $C = 4\\pi\\varepsilon_0 R$</li><li><strong>Spherical (radii $a < b$, outer earthed):</strong> $$C = \\frac{4\\pi\\varepsilon_0 a b}{b - a}$$</li><li><strong>Spherical (inner earthed, charge given to outer):</strong> $$C = \\frac{4\\pi\\varepsilon_0 a b}{b - a} + 4\\pi\\varepsilon_0 b = \\frac{4\\pi\\varepsilon_0 b^2}{b - a}$$</li><li><strong>Cylindrical (radii $a < b$, length $L$):</strong> $$C = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}$$</li></ul>",
+      "yaadRakhna": "Spherical capacitor mein inner shell earth karne par outer shell do capacitors (ek andar $a$-$b$, ek bahar $b$-$\\infty$) ke parallel mein aa jata hai — isliye $C$ badh jata hai!"
+    },
+    {
+      "id": "cap-02",
+      "chapterId": "capacitors",
+      "topic": "Energy & Force Between Plates",
+      "type": "formula",
+      "prompt": "Charged parallel plate capacitor mein Energy stored $U$, Energy density $u$, aur dono plates ke beech Attraction Force $F$ kya hota hai?",
+      "hint": "Force mein factor of $1/2$ aata hai — $QE$ nahi, $\\frac{1}{2}QE$!",
+      "answerHtml": "<p><strong>Energy Stored:</strong></p><p>$$U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\frac{1}{2}QV, \\qquad u = \\frac{1}{2}\\varepsilon_0 E^2$$</p><p><strong>Force between plates:</strong></p><p>$$F = Q \\cdot E_{\\text{one plate}} = Q\\left(\\frac{\\sigma}{2\\varepsilon_0}\\right) = \\frac{Q^2}{2\\varepsilon_0 A} = \\frac{1}{2}\\varepsilon_0 A E^2 = \\frac{CV^2}{2d}$$</p>",
+      "yaadRakhna": "Ek plate apne khud ke field se force feel nahi karti — sirf doosri plate ke field ($\\frac{\\sigma}{2\\varepsilon_0}$) se feel karti hai, isliye $F = \\frac{1}{2}QE_{\\text{net}}$!"
+    },
+    {
+      "id": "cap-03",
+      "chapterId": "capacitors",
+      "topic": "Force Between Plates",
+      "type": "trap",
+      "prompt": "Agar parallel plate capacitor ke plates ke beech liquid dielectric ($K$) bhar diya jaye (at constant $Q$ vs constant $V$), toh plates ke beech electrostatic force pe kya farq padta hai?",
+      "hint": "$F = \\frac{Q^2}{2\\varepsilon_0 K A}$ (liquid fills space) vs $F = \\frac{K \\varepsilon_0 A V^2}{2d^2}$",
+      "answerHtml": "<ul><li><strong>At constant $Q$ (solid slab with tiny air gap):</strong> Plate par field abhi bhi $\\frac{\\sigma}{2\\varepsilon_0}$ (air mein) hai $\\implies F = \\frac{Q^2}{2\\varepsilon_0 A}$ <strong>UNCHANGED!</strong> (Liquid dielectric jo plate ko touch kare usme net force $1/K$ ho jata hai pressure ki wajah se).</li><li><strong>At constant $V$ (battery connected):</strong> Charge $K$ times badh jata hai ($Q' = KQ$), so $F = \\frac{K\\varepsilon_0 A V^2}{2d^2}$ ($K$ times badhta hai — solid slab with air gap ho toh $K^2$ times!).</li></ul>",
+      "yaadRakhna": "JEE mein mostly $F = \\frac{dU}{dx}$ (virtual work) se check karo: constant $Q$ pe $F = -\\frac{d}{dx}\\left(\\frac{Q^2}{2C}\\right)$, constant $V$ pe $F = +\\frac{d}{dx}\\left(\\frac{1}{2}CV^2\\right)$!"
+    },
+    {
+      "id": "cap-04",
+      "chapterId": "capacitors",
+      "topic": "Series & Parallel Combinations",
+      "type": "formula",
+      "prompt": "Series aur Parallel combinations mein $C_{\\text{eq}}$, Voltage Divider (series) aur Charge Divider (parallel) ke direct shortcuts kya hain?",
+      "hint": "Capacitor ka series-parallel resistors ka EXACT ULTA hota hai",
+      "answerHtml": "<ul><li><strong>Series (same $Q$):</strong> $\\frac{1}{C_{\\text{eq}}} = \\frac{1}{C_1} + \\frac{1}{C_2} \\implies C_{\\text{eq}} = \\frac{C_1 C_2}{C_1 + C_2}$<br><strong>Voltage Divider:</strong> $V_1 = \\frac{C_2}{C_1 + C_2}V, \\quad V_2 = \\frac{C_1}{C_1 + C_2}V$ ($V \\propto 1/C$)</li><li><strong>Parallel (same $V$):</strong> $C_{\\text{eq}} = C_1 + C_2$<br><strong>Charge Divider:</strong> $Q_1 = \\frac{C_1}{C_1 + C_2}Q, \\quad Q_2 = \\frac{C_2}{C_1 + C_2}Q$ ($Q \\propto C$)</li></ul>",
+      "yaadRakhna": "Series mein chhote capacitor pe ZYADA voltage aur ZYADA energy ($U = Q^2/2C \\propto 1/C$) hoti hai. Parallel mein bade capacitor pe ZYADA charge aur ZYADA energy ($U = \\frac{1}{2}CV^2 \\propto C$) hoti hai."
+    },
+    {
+      "id": "cap-05",
+      "chapterId": "capacitors",
+      "topic": "Plate Arrangements",
+      "type": "process",
+      "prompt": "$n$ identical parallel plates (area $A$, spacing $d$) ke kuch plates ko aapas mein wire se connect karke $A$ aur $B$ terminals banaye hain. $C_{\\text{eq}}$ bina confuse hue kaise nikalein?",
+      "hint": "Har plate ko node label ($A, B, x, y$) do, aur har gap = 1 capacitor $C = \\varepsilon_0 A/d$!",
+      "answerHtml": "<ol><li>Har plate ko uske potential ka naam de do (connected plates ko same letter: $A, B, x, y$).</li><li>Har adjacent gap (plates $1$-$2$, $2$-$3$, ...) ko ek capacitor $C = \\frac{\\varepsilon_0 A}{d}$ maan lo.</li><li>Jis gap ke dono taraf same letter ho (e.g., $A$-$A$), woh shorted hai — ignore karo!</li><li>Baaki sab capacitors ko $A, B, x, y$ nodes ke beech redraw karke $C_{\\text{eq}}$ nikalo.</li></ol><p><strong>Special Case:</strong> $n$ plates alternately connected to $A$ and $B \\implies C_{\\text{eq}} = (n - 1)\\frac{\\varepsilon_0 A}{d}$.</p>",
+      "yaadRakhna": "Is node-labeling method se koi bhi ajeeb plate-connection question 30 second mein 100% accurately solve ho jata hai!"
+    },
+    {
+      "id": "cap-06",
+      "chapterId": "capacitors",
+      "topic": "Circuit Solving — Symmetry",
+      "type": "process",
+      "prompt": "Complex capacitor network (cube, bridge, grid) mein $C_{\\text{eq}}$ nikalne ke 4 master tools kaun se hain?",
+      "hint": "Wheatstone, Mirror Symmetry, Folding Symmetry, Nodal Analysis",
+      "answerHtml": "<ol><li><strong>Balanced Wheatstone Bridge:</strong> Agar $\\frac{C_1}{C_2} = \\frac{C_3}{C_4}$, toh beech wala capacitor hata do!</li><li><strong>Mirror (Perpendicular) Symmetry:</strong> $A$-$B$ ke perpendicular symmetry plane pe aane wale sabhi junctions equipotential ($V = V_{AB}/2$) hote hain — unhe disconnect/join karke half solve karo.</li><li><strong>Folding (Parallel) Symmetry:</strong> $A$-$B$ line ke about symmetric points pe same potential hota hai — unhe ek saath fold (merge) kar do ($C \\to 2C$).</li><li><strong>Nodal Analysis (universal):</strong> Unknown node pe $x$ maano aur isolated island ke sabhi plates ka total charge $= 0$ (ya initial charge) kar do!</li></ol>",
+      "yaadRakhna": "Cube of identical capacitors $C$: Across body diagonal $= \\frac{6}{5}C$, across face diagonal $= \\frac{4}{3}C$, across adjacent edge $= \\frac{12}{7}C$! (Resistor ke exact reciprocal: $\\frac{5}{6}R, \\frac{3}{4}R, \\frac{7}{12}R$)."
+    },
+    {
+      "id": "cap-07",
+      "chapterId": "capacitors",
+      "topic": "Infinite Ladder Network",
+      "type": "process",
+      "prompt": "Infinite repeating capacitor ladder (series $C_1$, shunt/parallel $C_2$) ka equivalent capacitance $C_{\\text{eq}}$ kaise nikalte hain?",
+      "hint": "First repeating unit ke baad poore bache hue network ko $C_{\\text{eq}}$ se replace kar do",
+      "answerHtml": "<ol><li>Pehla repeating cell rakho ($C_1$ series mein, $C_2$ parallel mein) aur baaki infinite tail ko $x = C_{\\text{eq}}$ se replace karo.</li><li>Equation banao: $x = \\frac{C_1(C_2 + x)}{C_1 + C_2 + x}$.</li><li>Quadratic solve karo (sirf positive root lena hai): $$x^2 + C_2 x - C_1 C_2 = 0 \\implies C_{\\text{eq}} = \\frac{-C_2 + \\sqrt{C_2^2 + 4 C_1 C_2}}{2}$$</li></ol><p><strong>If $C_1 = C_2 = C$:</strong> $C_{\\text{eq}} = \\frac{\\sqrt{5} - 1}{2}C \\approx 0.618\\,C$.</p>",
+      "yaadRakhna": "Agar $C_1$ aur $C_2$ har step pe geometric progression ($C, C/2, C/4, \\dots$) mein ghat rahe hon, toh baaki tail ko $x/2$ se replace karna!"
+    },
+    {
+      "id": "cap-08",
+      "chapterId": "capacitors",
+      "topic": "Charge Redistribution & Heat Loss",
+      "type": "formula",
+      "prompt": "Do charged capacitors ($C_1, V_1$) aur ($C_2, V_2$) ko parallel mein connect kiya — Common Potential $V_c$ aur Heat Loss $\\Delta H$ (same polarity vs opposite polarity) kya hota hai?",
+      "hint": "Opposite polarity mein charges subtract hote hain aur heat loss mein $(V_1 + V_2)^2$ aata hai!",
+      "answerHtml": "<p><strong>Same Polarity ($+$ to $+$, $-$ to $-$):</strong></p><p>$$V_c = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}, \\qquad \\Delta H = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 - V_2)^2$$</p><p><strong>Opposite Polarity ($+$ to $-$, $-$ to $+$):</strong></p><p>$$V_c = \\frac{|C_1 V_1 - C_2 V_2|}{C_1 + C_2}, \\qquad \\Delta H = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 + V_2)^2$$</p>",
+      "yaadRakhna": "Yaad rakhne ka best tarika: Opposite polarity mein $V_2 \\to -V_2$ put kar do, dono formulas automatically aa jayenge!"
+    },
+    {
+      "id": "cap-09",
+      "chapterId": "capacitors",
+      "topic": "Switch Closing & Heat Produced",
+      "type": "process",
+      "prompt": "Kisi circuit mein switch close karne (ya battery reverse/connect karne) par total Heat produced $H$ kaise nikalte hain?",
+      "hint": "Universal Energy Conservation: $W_{\\text{battery}} = \\Delta U + H$",
+      "answerHtml": "<ol><li><strong>Initial state ($t = 0^-$):</strong> Har capacitor pe initial charge $q_i$ aur total initial energy $U_i = \\sum \\frac{q_i^2}{2C}$ nikalo.</li><li><strong>Final state ($t \\to \\infty$):</strong> Har capacitor pe final charge $q_f$ aur total final energy $U_f = \\sum \\frac{q_f^2}{2C}$ nikalo.</li><li><strong>Battery Work:</strong> Har battery ke positive terminal se kitna charge $\\Delta q$ bahar nikla, woh nikalo: $$W_{\\text{battery}} = \\sum (\\Delta q \\cdot \\mathcal{E})$$ (agar charge $+$ terminal ke andar gaya toh $W_{\\text{battery}}$ negative!).</li><li><strong>Heat:</strong> $$H = W_{\\text{battery}} - (U_f - U_i)$$</li></ol>",
+      "yaadRakhna": "Is 4-step energy balance se kabhi galti nahi hoti — chahe 1 battery ho ya 3 batteries!"
+    },
+    {
+      "id": "cap-10",
+      "chapterId": "capacitors",
+      "topic": "Switch Closing — Charging Efficiency Trap",
+      "type": "trap",
+      "prompt": "Uncharged capacitor $C$ ko battery $V$ se resistor $R$ ke through charge kiya: (1) Heat loss $R$ pe depend karta hai kya? (2) Agar charged capacitor ($+CV$) pe battery ki polarity reverse kar dein toh kitni heat niklegi?",
+      "hint": "Battery reverse karne pe $\\Delta q = 2CV$ flow hota hai aur $\\Delta U = 0$!",
+      "answerHtml": "<ul><li><strong>Normal charging ($0 \\to CV$):</strong> $W_{\\text{bat}} = CV^2$, $\\Delta U = \\frac{1}{2}CV^2 \\implies H = \\frac{1}{2}CV^2$ (50% loss, <strong>independent of $R$</strong>!).</li><li><strong>Battery polarity reversed ($-CV \\to +CV$):</strong> $\\Delta q = 2CV$, $W_{\\text{bat}} = 2CV^2$, $\\Delta U = 0 \\implies$ $$H = 2CV^2 \\quad (4\\times \\text{normal charging heat!})$$</li></ul>",
+      "yaadRakhna": "Agar capacitor ko 2 steps mein ($0 \\to V/2 \\to V$) charge karein toh total heat ghat kar $\\frac{1}{4}CV^2$ ho jati hai ($N$ equal steps mein $H = \\frac{1}{2N}CV^2$)!"
+    },
+    {
+      "id": "cap-11",
+      "chapterId": "capacitors",
+      "topic": "Nodal Analysis with Initial Charges",
+      "type": "trap",
+      "prompt": "Agar circuit mein pehle se charged capacitors hon aur switch close kar diya jaye, toh isolated node pe KCL / charge conservation kaise likhte hain?",
+      "hint": "$\\sum q_{\\text{final}} = \\sum q_{\\text{initial}}$ (zero mat kar dena agar initial charge ho!)",
+      "answerHtml": "<p>Isolated island (jo kisi battery ya earth se directly connected nahi hai) ke sabhi capacitor plates par:</p><p>$$\\sum C_i(V_{\\text{node}} - V_i) = \\sum q_{i,\\text{initial}}$$</p><p><strong>Trap:</strong> Bahut students RHS ko $0$ likh dete hain — woh sirf tabhi $0$ hota hai jab capacitors initially <strong>uncharged</strong> hon!</p>",
+      "yaadRakhna": "Har plate ka initial charge sign ke saath mark kar lo switch close karne se pehle, phir $\\sum q_f = \\sum q_i$ lagao."
+    },
+    {
+      "id": "cap-12",
+      "chapterId": "capacitors",
+      "topic": "Dielectrics — Polarization & Bound Charge",
+      "type": "formula",
+      "prompt": "Dielectric slab ($K$) ko electric field $E_0$ mein rakha: Net field $E$, Polarization $P$, Susceptibility $\\chi_e$, aur Induced Bound Charge $q_b$ / $\\sigma_b$ ke formulas kya hain?",
+      "hint": "$q_b = q(1 - 1/K)$ aur $K = 1 + \\chi_e$",
+      "answerHtml": "<ul><li><strong>Net Field inside dielectric:</strong> $E = \\frac{E_0}{K}$</li><li><strong>Dielectric constant & Susceptibility:</strong> $K = 1 + \\chi_e$</li><li><strong>Bound Surface Charge:</strong> $$\\sigma_b = \\sigma_f\\left(1 - \\frac{1}{K}\\right), \\qquad q_b = q_f\\left(1 - \\frac{1}{K}\\right)$$</li><li><strong>Polarization Vector:</strong> $P = \\sigma_b = \\varepsilon_0 \\chi_e E = \\varepsilon_0(K - 1)E$</li></ul>",
+      "yaadRakhna": "Electric Displacement vector $\\vec{D} = \\varepsilon_0 \\vec{E} + \\vec{P} = \\varepsilon_0 K \\vec{E}$ — yeh sirf <strong>free charge</strong> pe depend karta hai ($\\oint \\vec{D}\\cdot d\\vec{A} = q_{\\text{free}}$)."
+    },
+    {
+      "id": "cap-13",
+      "chapterId": "capacitors",
+      "topic": "Dielectric Slab — Partial Insertion",
+      "type": "formula",
+      "prompt": "Parallel plate capacitor ($A, d$) ke beech thickness $t$ ka dielectric slab ($K$) rakha hai (ya conducting slab $K \\to \\infty$). Capacitance $C$ kya hoga?",
+      "hint": "Effective air thickness $d_{\\text{eff}} = d - t + t/K$",
+      "answerHtml": "<p><strong>Dielectric slab (thickness $t$, constant $K$):</strong></p><p>$$C = \\frac{\\varepsilon_0 A}{d - t + \\frac{t}{K}}$$</p><p><strong>Conducting / Metal slab ($K \\to \\infty$):</strong></p><p>$$C = \\frac{\\varepsilon_0 A}{d - t}$$</p><p><strong>Multiple slabs ($t_1, K_1; \\ t_2, K_2; \\dots$):</strong> $$C = \\frac{\\varepsilon_0 A}{d - \\sum t_i + \\sum \\frac{t_i}{K_i}}$$</p>",
+      "yaadRakhna": "Slab ko plates ke beech kahin bhi shift kar do (parallel to plates) — Capacitance $C$ <strong>NAHI badalta</strong> (position-independent)! Thin metal foil ($t \\to 0$) rakhne se $C$ bilkul nahi badalta."
+    },
+    {
+      "id": "cap-14",
+      "chapterId": "capacitors",
+      "topic": "Dielectrics — Series vs Parallel Slabs",
+      "type": "process",
+      "prompt": "Capacitor ke andar multiple dielectric slabs bhare hain — kaise pehchanein ki woh Series mein hain ya Parallel mein?",
+      "hint": "Thickness ($d$) split ho toh Series; Area ($A$) split ho toh Parallel!",
+      "answerHtml": "<ol><li><strong>Thickness $d$ ke along batwara (plates ke parallel cut):</strong> Sabme same charge $q$ (same $\\vec{D}$) $\\implies$ <strong>SERIES</strong>. $$C_{\\text{eq}} = \\frac{\\varepsilon_0 A}{\\frac{d_1}{K_1} + \\frac{d_2}{K_2}}$$ (Equal halves $d/2, d/2 \\implies K_{\\text{eff}} = \\frac{2 K_1 K_2}{K_1 + K_2}$, Harmonic Mean!).</li><li><strong>Area $A$ ke along batwara (plates ke perpendicular cut):</strong> Sabme same voltage $V$ (same $\\vec{E}$) $\\implies$ <strong>PARALLEL</strong>. $$C_{\\text{eq}} = \\frac{\\varepsilon_0}{d}(K_1 A_1 + K_2 A_2)$$ (Equal halves $A/2, A/2 \\implies K_{\\text{eff}} = \\frac{K_1 + K_2}{2}$, Arithmetic Mean!).</li></ol>",
+      "yaadRakhna": "Equal halves ke liye seedha yaad rakho: Parallel = Arithmetic Mean $\\frac{K_1+K_2}{2}$, Series = Harmonic Mean $\\frac{2K_1 K_2}{K_1+K_2}$."
+    },
+    {
+      "id": "cap-15",
+      "chapterId": "capacitors",
+      "topic": "Variable Dielectric K(x)",
+      "type": "process",
+      "prompt": "Agar capacitor ke andar dielectric constant $K(x)$ continuously vary kar raha ho (jaise $K = K_0 + \\alpha x$ ya $K = K_0 e^{\\alpha x}$), toh $C$ integrate karke kaise nikalein?",
+      "hint": "Check karo $x$ plates ke perpendicular hai (series) ya plates ke parallel (parallel)!",
+      "answerHtml": "<ol><li><strong>Case 1: $K(x)$ varies from plate 1 to plate 2 ($x \\in [0, d]$):</strong> Thin parallel slices of thickness $dx$ are in <strong>SERIES</strong>: $$\\frac{1}{C} = \\int_0^d \\frac{dx}{\\varepsilon_0 A \\, K(x)}$$</li><li><strong>Case 2: $K(x)$ varies along plate length ($x \\in [0, L]$, width $b$):</strong> Thin strips of area $dA = b\\,dx$ are in <strong>PARALLEL</strong>: $$C = \\int_0^L \\frac{\\varepsilon_0 K(x) \\, b\\,dx}{d}$$</li></ol>",
+      "yaadRakhna": "Linear $K(x) = K_1 + \\frac{K_2 - K_1}{d}x$ across thickness $d$ ka famous JEE result: $C = \\frac{\\varepsilon_0 A (K_2 - K_1)}{d \\ln(K_2/K_1)}$!"
+    },
+    {
+      "id": "cap-16",
+      "chapterId": "capacitors",
+      "topic": "Battery Connected vs Disconnected",
+      "type": "formula",
+      "prompt": "Charged capacitor mein dielectric slab ($K$) poora insert kiya: (1) Battery CONNECTED ($V$ const) vs (2) Battery DISCONNECTED ($Q$ const) — $C, Q, V, E, U$ kaise badalte hain?",
+      "hint": "Battery connected = $V$ const; Battery disconnected = $Q$ const",
+      "answerHtml": "<table><thead><tr><th>Quantity</th><th>Battery Connected ($V$ const)</th><th>Battery Disconnected ($Q$ const)</th></tr></thead><tbody><tr><td><strong>$C$</strong></td><td>$K C_0$ ($\\uparrow$)</td><td>$K C_0$ ($\\uparrow$)</td></tr><tr><td><strong>$Q$</strong></td><td>$K Q_0$ ($\\uparrow$)</td><td>$Q_0$ (same)</td></tr><tr><td><strong>$V$</strong></td><td>$V_0$ (same)</td><td>$V_0 / K$ ($\\downarrow$)</td></tr><tr><td><strong>$E$</strong></td><td>$E_0$ (same)</td><td>$E_0 / K$ ($\\downarrow$)</td></tr><tr><td><strong>$U$</strong></td><td>$K U_0$ ($\\uparrow$)</td><td>$U_0 / K$ ($\\downarrow$)</td></tr></tbody></table>",
+      "yaadRakhna": "Energy yaad rakhne ka trick: $V$ const pe $U = \\frac{1}{2}CV^2 \\propto C$ (badhega); $Q$ const pe $U = \\frac{Q^2}{2C} \\propto \\frac{1}{C}$ (ghatega)!"
+    },
+    {
+      "id": "cap-17",
+      "chapterId": "capacitors",
+      "topic": "Battery Connected vs Disconnected",
+      "type": "trap",
+      "prompt": "Charged capacitor ki plate separation $d$ ko slowly double ($d \\to 2d$) kar diya (Battery Connected vs Disconnected). $U$, $W_{\\text{ext}}$ aur $W_{\\text{battery}}$ ka kya hota hai?",
+      "hint": "$C$ half ho jata hai! Battery connected mein charge battery mein wapas jata hai ($W_{\\text{bat}} < 0$)",
+      "answerHtml": "<ul><li><strong>Battery Disconnected ($Q$ const):</strong> $C \\to C/2$, $V \\to 2V$, $E$ same, $U \\to 2U$ ($\\Delta U = +U_0$). So $W_{\\text{ext}} = +U_0$ (positive work to pull plates apart).</li><li><strong>Battery Connected ($V$ const):</strong> $C \\to C/2$, $Q \\to Q/2$, $E \\to E/2$, $U \\to U/2$ ($\\Delta U = -U_0/2$).<br>Battery work $W_{\\text{bat}} = (-\\frac{Q}{2})V = -U_0$.<br>Energy balance: $W_{\\text{ext}} + W_{\\text{bat}} = \\Delta U \\implies W_{\\text{ext}} = +U_0/2$!</li></ul>",
+      "yaadRakhna": "Dono cases mein $W_{\\text{ext}} > 0$ hota hai kyunki plates ek doosre ko attract karti hain — chahe $U$ ghate ya badhe!"
+    },
+    {
+      "id": "cap-18",
+      "chapterId": "capacitors",
+      "topic": "Force on Dielectric Slab",
+      "type": "formula",
+      "prompt": "Width $b$, length $L$, separation $d$ ke parallel plate capacitor mein dielectric slab ($K$) ko $x$ andar insert kiya hai. Slab par andar ki taraf lagne wala Force $F$ (Battery Connected vs Disconnected) kya hota hai?",
+      "hint": "$C(x) = \\frac{\\varepsilon_0 b}{d}[L + (K-1)x] \\implies \\frac{dC}{dx} = \\frac{\\varepsilon_0 b (K-1)}{d}$",
+      "answerHtml": "<p><strong>1. Battery Connected ($V$ constant):</strong></p><p>$$F = +\\frac{1}{2}V^2 \\frac{dC}{dx} = \\frac{\\varepsilon_0 b V^2 (K - 1)}{2d} \\quad (\\text{CONSTANT, independent of } x!)$$</p><p><strong>2. Battery Disconnected ($Q$ constant):</strong></p><p>$$F = +\\frac{Q^2}{2C(x)^2}\\frac{dC}{dx} = \\frac{Q^2 d (K - 1)}{2\\varepsilon_0 b \\,[L + (K - 1)x]^2} \\quad (\\text{decreases as } x \\uparrow)$$</p>",
+      "yaadRakhna": "Dono cases mein capacitor slab ko <strong>ANDAR KHEENCHTA</strong> (attract karta) hai! Constant $V$ pe force constant hai $\\implies$ slab ko chhod do toh periodic (non-SHM!) oscillation karega."
+    },
+    {
+      "id": "cap-19",
+      "chapterId": "capacitors",
+      "topic": "Force on Dielectric Slab",
+      "type": "trap",
+      "prompt": "Constant $V$ (battery connected) pe dielectric slab ko chhoda toh capacitor usse andar kheenchta hai — kya yeh motion SHM hota hai? Time period kya hota hai?",
+      "hint": "Force constant hai ($F = \\text{const}$), $F \\propto -x$ NAHI hai!",
+      "answerHtml": "<p><strong>NAHI!</strong> Yeh <strong>periodic oscillatory motion</strong> hai, par <strong>SHM nahi</strong> hai (kyunki force constant hai, displacement ke proportional nahi).</p><p>Agar slab $x_0$ bahar hai aur rest se chhoda jaye ($a = F/m$ constant), toh poora andar jaane ka time $t = \\sqrt{\\frac{2 x_0}{a}}$, aur ek complete oscillation ka time period:</p><p>$$T = 4\\sqrt{\\frac{2 x_0}{a}} = 4\\sqrt{\\frac{2 m x_0 d}{\\varepsilon_0 b V^2 (K - 1)}}$$</p>",
+      "yaadRakhna": "Classic JEE Adv question: $a$ constant hone ke karan $x = \\frac{1}{2}at^2$ lagta hai, $2\\pi\\sqrt{m/k}$ nahi!"
+    },
+    {
+      "id": "cap-20",
+      "chapterId": "capacitors",
+      "topic": "Dielectric Breakdown Voltage",
+      "type": "process",
+      "prompt": "Capacitors $(C_1, V_{1,\\max})$ aur $(C_2, V_{2,\\max})$ ko (1) Parallel aur (2) Series mein lagaya. Pure combination ka maximum safe voltage $V_{\\text{safe}}$ kaise nikalte hain?",
+      "hint": "Parallel mein voltage limit check karo; Series mein CHARGE limit ($q_{\\max} = C_i V_{i,\\max}$) check karo!",
+      "answerHtml": "<ol><li><strong>Parallel:</strong> Dono pe same $V$ lagega $\\implies$ $$V_{\\text{safe}} = \\min(V_{1,\\max}, V_{2,\\max})$$</li><li><strong>Series:</strong> Dono mein same charge $q$ jayega! Pehle har capacitor ka max safe charge nikalo: $q_{1,\\max} = C_1 V_{1,\\max}$, $q_{2,\\max} = C_2 V_{2,\\max}$.</li><li>Limiting charge lo: $q_{\\text{safe}} = \\min(q_{1,\\max}, q_{2,\\max})$.</li><li>Max safe total voltage: $$V_{\\text{safe}} = \\frac{q_{\\text{safe}}}{C_{\\text{eq}}} = q_{\\text{safe}}\\left(\\frac{1}{C_1} + \\frac{1}{C_2}\\right)$$</li></ol>",
+      "yaadRakhna": "Series mein $V_{\\text{safe}} \\neq V_{1,\\max} + V_{2,\\max}$! Hamesha $q_{\\text{safe}} = \\min(C_i V_{i,\\max})$ se nikalo."
+    },
+    {
+      "id": "cap-21",
+      "chapterId": "capacitors",
+      "topic": "Dielectric Breakdown — Slabs Inside",
+      "type": "formula",
+      "prompt": "Ek parallel plate capacitor mein do slabs ($d_1, K_1, E_{1,\\max}$) aur ($d_2, K_2, E_{2,\\max}$) series mein bhare hain. Max safe applied voltage $V_{\\max}$ kaise nikalenge?",
+      "hint": "Dono slabs mein $K_1 E_1 = K_2 E_2 = \\sigma/\\varepsilon_0$ constant hota hai!",
+      "answerHtml": "<p>Kyunki $K_1 E_1 = K_2 E_2 = \\frac{\\sigma}{\\varepsilon_0}$, maximum safe value of $K E$ hai:</p><p>$$(K E)_{\\text{safe}} = \\min(K_1 E_{1,\\max},\\; K_2 E_{2,\\max})$$</p><p>Ab $E_1 = \\frac{(KE)_{\\text{safe}}}{K_1}$ aur $E_2 = \\frac{(KE)_{\\text{safe}}}{K_2}$ se:</p><p>$$V_{\\max} = E_1 d_1 + E_2 d_2$$</p>",
+      "yaadRakhna": "Yahan trap yeh hai: kam dielectric strength ($E_{\\max}$) wala slab zaroori nahi pehle breakdown ho — jiska <strong>$K \\cdot E_{\\max}$</strong> product chhota hoga, woh pehle breakdown hoga!"
+    },
+    {
+      "id": "cap-22",
+      "chapterId": "capacitors",
+      "topic": "RC Circuit — Steady State Bridge",
+      "type": "process",
+      "prompt": "DC circuit mein capacitors aur resistors mix hain — $t = 0^+$ (just after closing switch) aur $t \\to \\infty$ (steady state) par uncharged capacitor ko kaise replace karte hain?",
+      "hint": "$t = 0^+$ pe short wire, $t \\to \\infty$ pe open (broken) wire!",
+      "answerHtml": "<ol><li><strong>At $t = 0^+$ (initially uncharged, $V_C = 0$):</strong> Capacitor ko <strong>zero-resistance wire (short circuit)</strong> se replace kar do. (Agar initially $V_0$ charged ho, toh $V_0$ ki ideal battery se replace karo!).</li><li><strong>At $t \\to \\infty$ (steady state):</strong> Capacitor branch mein current $i = 0 \\implies$ capacitor ko <strong>open circuit (broken wire)</strong> bana do.</li><li>Steady state mein capacitor ke across voltage = uske parallel branch ke resistors ke across potential difference ($V_C = V_{AB}$), aur charge $q = C V_C$.</li></ol>",
+      "yaadRakhna": "Steady state mein capacitor ke saath <strong>series</strong> mein lage resistor mein current $0$ hota hai, isliye us resistor pe koi voltage drop nahi hota!"
+    },
+    {
+      "id": "cap-23",
+      "chapterId": "capacitors",
+      "topic": "Tilted Plate Capacitor",
+      "type": "formula",
+      "prompt": "Parallel plate capacitor (width $b$, length $L$) ki ek plate ko bahut chhote angle $\\theta$ se tilt kar diya (min gap $d$, max gap $d + L\\theta$). Capacitance $C$ kya hoga?",
+      "hint": "Thin parallel strips of width $dx$ integrate karo: $y(x) = d + x\\theta$",
+      "answerHtml": "<p>$$C = \\int_0^L \\frac{\\varepsilon_0 b\\,dx}{d + x\\theta} = \\frac{\\varepsilon_0 b}{\\theta}\\ln\\left(1 + \\frac{L\\theta}{d}\\right)$$</p><p><strong>For very small $\\theta$ ($\\frac{L\\theta}{d} \\ll 1$, using $\\ln(1+u) \\approx u - \\frac{u^2}{2}$):</strong></p><p>$$C \\approx \\frac{\\varepsilon_0 A}{d}\\left(1 - \\frac{L\\theta}{2d}\\right)$$</p>",
+      "yaadRakhna": "Same formula $K$ ke bina ya $K$ ke saath slanted dielectric wedge mein bhi lagta hai!"
+    },
+    {
+      "id": "cap-24",
+      "chapterId": "capacitors",
+      "topic": "Spherical Capacitor with Dielectric",
+      "type": "formula",
+      "prompt": "Spherical capacitor ($a < b$) mein (1) concentric layer $r = c$ tak $K_1$ aur $c$ se $b$ tak $K_2$ bhara hai, (2) upper hemisphere $K_1$ aur lower hemisphere $K_2$ bhara hai. $C_{\\text{eq}}$ kaise likhenge?",
+      "hint": "Concentric layers = Series; Hemispheres = Parallel!",
+      "answerHtml": "<ul><li><strong>Concentric layers ($a \\to c$ with $K_1$, $c \\to b$ with $K_2$):</strong> <strong>SERIES</strong> of $C_1 = \\frac{4\\pi\\varepsilon_0 K_1 a c}{c - a}$ and $C_2 = \\frac{4\\pi\\varepsilon_0 K_2 c b}{b - c}$.</li><li><strong>Two hemispheres ($K_1$ & $K_2$):</strong> <strong>PARALLEL</strong> of two half-capacitors: $$C_{\\text{eq}} = \\frac{2\\pi\\varepsilon_0 a b}{b - a}(K_1 + K_2) = C_{\\text{air}}\\left(\\frac{K_1 + K_2}{2}\\right)$$</li></ul>",
+      "yaadRakhna": "Cylindrical capacitor mein bhi exact same logic: coaxial shells = Series, angular sectors = Parallel!"
+    },
+    {
+      "id": "cap-25",
+      "chapterId": "capacitors",
+      "topic": "Dielectric — Liquid Rise in Vertical Capacitor",
+      "type": "formula",
+      "prompt": "Vertical parallel plate capacitor (gap $d$, voltage $V$ constant) ko dielectric liquid (density $\\rho$, constant $K$) mein dip kiya. Liquid kitni height $h$ tak upar chadhega?",
+      "hint": "Upward electrostatic force on dielectric $=$ weight of raised liquid column!",
+      "answerHtml": "<p>$$F_{\\text{up}} = \\frac{\\varepsilon_0 b V^2 (K - 1)}{2d} = (\\rho \\, b \\, d \\, h)\\, g$$</p><p>$$h = \\frac{\\varepsilon_0 (K - 1) V^2}{2 \\rho g d^2} = \\frac{\\varepsilon_0 (K - 1) E^2}{2 \\rho g}$$</p>",
+      "yaadRakhna": "Notice karo: height $h$ plate width $b$ pe depend nahi karti, aur directly $E^2$ ke proportional hai!"
+    },
+    {
+      "id": "cap-26",
+      "chapterId": "capacitors",
+      "topic": "Dielectric — Work Done in Pulling Slab Out",
+      "type": "formula",
+      "prompt": "Dielectric slab ($K$) ko charged capacitor ($C_0, V_0$) se slowly bahar nikalne mein external agent ko kitna work $W_{\\text{ext}}$ karna padega (Battery Disconnected vs Connected)?",
+      "hint": "Disconnected: $W_{\\text{ext}} = U_f - U_i$; Connected: $W_{\\text{ext}} = U_i - U_f$ (or $\\int F dx$)",
+      "answerHtml": "<ul><li><strong>Battery Disconnected ($Q$ const):</strong> Initially $C_i = K C_0$, finally $C_f = C_0$: $$W_{\\text{ext}} = U_f - U_i = \\frac{Q^2}{2C_0}\\left(1 - \\frac{1}{K}\\right) = \\frac{1}{2}C_0 V_0^2 K(K - 1)$$</li><li><strong>Battery Connected ($V$ const):</strong> Force $F = \\frac{\\varepsilon_0 b V^2(K-1)}{2d}$ constant hai over length $L$: $$W_{\\text{ext}} = F \\cdot L = \\frac{1}{2}C_0 V^2 (K - 1)$$</li></ul>",
+      "yaadRakhna": "Connected case mein $\\Delta U = -\\frac{1}{2}C_0 V^2(K-1)$ aur $W_{\\text{bat}} = -C_0 V^2(K-1)$, toh $W_{\\text{ext}} = \\Delta U - W_{\\text{bat}} = +\\frac{1}{2}C_0 V^2(K-1)$!"
+    },
+    {
+      "id": "cap-27",
+      "chapterId": "capacitors",
+      "topic": "Capacitor — Delta-Star Conversion",
+      "type": "formula",
+      "prompt": "Unbalanced Wheatstone bridge (5 capacitors) mein agar symmetry na ho, toh Delta-to-Star ($\\Delta \\to Y$) conversion ka formula kya hota hai?",
+      "hint": "Resistors ka exact ulta! Capacitor Star mein $C_1 = \\frac{C_{12}C_{31} + C_{23}C_{12} + C_{31}C_{23}}{C_{23}}$",
+      "answerHtml": "<p>For Delta ($C_a, C_b, C_c$) to Star ($C_1, C_2, C_3$, where $C_1$ is opposite to $C_a$):</p><p>$$C_1 = \\frac{C_a C_b + C_b C_c + C_c C_a}{C_a}$$</p><p><strong>Simpler Alternative:</strong> Nodal analysis (2 equations in $V_x, V_y$) ya $1\\text{ V}$ battery laga kar total charge $Q$ nikalo $\\implies C_{\\text{eq}} = Q/1$!</p>",
+      "yaadRakhna": "Exam mein Delta-Star yaad na aaye toh ghabrana mat: $1\\text{ V}$ battery lagao aur sirf 2 nodal equations likh kar $C_{\\text{eq}} = Q$ nikal lo — zero formula memorization!"
+    },
+    {
+      "id": "cap-28",
+      "chapterId": "capacitors",
+      "topic": "Capacitor — Charge on Facing Plates",
+      "type": "trap",
+      "prompt": "Parallel plate capacitor ke ek plate ko $+Q_1$ aur doosre plate ko $+Q_2$ charge diya gaya (isolated). Capacitor ke plates ke beech Potential Difference $V$ kitna hoga?",
+      "hint": "Inner facing surfaces pe $\\pm\\frac{Q_1 - Q_2}{2}$ charge aata hai!",
+      "answerHtml": "<p>Outer surfaces par $\\frac{Q_1 + Q_2}{2}$ jata hai, aur inner facing surfaces par $+\\frac{Q_1 - Q_2}{2}$ aur $-\\frac{Q_1 - Q_2}{2}$ aata hai.</p><p>Isliye capacitor ka effective charge $q = \\frac{|Q_1 - Q_2|}{2}$ aur:</p><p>$$V = \\frac{q}{C} = \\frac{|Q_1 - Q_2|}{2C}$$</p>",
+      "yaadRakhna": "Agar ek plate pe $+Q$ aur doosri pe $0$ charge ho, toh capacitor ka charge $Q/2$ hota hai, $Q$ NAHI! ($V = \\frac{Q}{2C}$)."
+    },
+    {
+      "id": "cap-29",
+      "chapterId": "capacitors",
+      "topic": "Capacitor — Dielectric Slab + Battery Heat",
+      "type": "trap",
+      "prompt": "Battery $V$ se connected capacitor ($C_0$) mein dielectric slab ($K$) ko (1) SLOWLY insert kiya vs (2) SUDDENLY drop/release kiya — Heat dissipated kitni hogi?",
+      "hint": "Slowly mein external agent negative work absorb kar leta hai; suddenly mein $W_{\\text{ext}} = 0$!",
+      "answerHtml": "<ul><li><strong>Slowly inserted (external agent holds it):</strong> $W_{\\text{ext}} = -\\frac{1}{2}C_0 V^2(K-1)$, $W_{\\text{bat}} = C_0 V^2(K-1)$, $\\Delta U = \\frac{1}{2}C_0 V^2(K-1) \\implies$ <strong>$H = 0$</strong>!</li><li><strong>Suddenly inserted / released ($W_{\\text{ext}} = 0$):</strong> Battery extra work karti hai aur woh heat (ya slab ki KE) ban jata hai: $$H = W_{\\text{bat}} - \\Delta U = \\frac{1}{2}C_0 V^2 (K - 1)$$</li></ul>",
+      "yaadRakhna": "Question mein word 'slowly' vs 'suddenly / released from rest' dhyan se padhna — poora answer change ho jata hai!"
+    },
+    {
+      "id": "cap-30",
+      "chapterId": "capacitors",
+      "topic": "Capacitor — Repeated Charge Sharing",
+      "type": "formula",
+      "prompt": "Charged capacitor $C_1$ (initial voltage $V_0$) ko ek uncharged capacitor $C_2$ se connect kiya, phir $C_2$ ko discharge karke dobara $C_1$ se connect kiya — aise $n$ baar karne ke baad $C_1$ ka voltage $V_n$ kya hoga?",
+      "hint": "Har step mein $V$ ek constant factor $\\frac{C_1}{C_1 + C_2}$ se multiply hota hai",
+      "answerHtml": "<p>$$V_n = V_0 \\left(\\frac{C_1}{C_1 + C_2}\\right)^n$$</p><p>$$Q_n = Q_0 \\left(\\frac{C_1}{C_1 + C_2}\\right)^n$$</p>",
+      "yaadRakhna": "GP ban rahi hai! Har step mein fraction retained $= \\frac{C_1}{C_1 + C_2}$."
+    },
+    {
+      "id": "cap-31",
+      "chapterId": "capacitors",
+      "topic": "Capacitor — Leaky Dielectric",
+      "type": "formula",
+      "prompt": "Agar capacitor ke beech ka dielectric thoda conducting ho (resistivity $\\rho$, dielectric constant $K$), toh uska leakage resistance $R$ aur self-discharge time constant $\\tau = RC$ kya hota hai?",
+      "hint": "$R = \\rho \\frac{d}{A}$ aur $C = \\frac{\\varepsilon_0 K A}{d}$ — $A$ aur $d$ cancel ho jate hain!",
+      "answerHtml": "<p>$$R C = \\left(\\rho \\frac{d}{A}\\right)\\left(\\frac{\\varepsilon_0 K A}{d}\\right) = \\varepsilon_0 K \\rho$$</p><p><strong>Self-discharge equation:</strong> $q(t) = q_0 e^{-t / (\\varepsilon_0 K \\rho)}$.</p>",
+      "yaadRakhna": "Kamaal ka result: $RC = \\varepsilon_0 K \\rho$ capacitor ke <strong>shape aur size ($A, d$) se completely independent</strong> hota hai — parallel plate, spherical, cylindrical sabke liye valid!"
+    },
+    {
+      "id": "cap-32",
+      "chapterId": "capacitors",
+      "topic": "Capacitor — Moving Plate Current",
+      "type": "formula",
+      "prompt": "Battery $V$ se connected parallel plate capacitor ki ek plate ko constant speed $v$ se door khinch rahe hain ($d(t) = d_0 + vt$). Circuit mein current $I$ kitna flow hoga?",
+      "hint": "$q = C V = \\frac{\\varepsilon_0 A V}{d}$, differentiate with respect to $t$!",
+      "answerHtml": "<p>$$I = \\frac{dq}{dt} = V \\frac{dC}{dt} = -\\frac{\\varepsilon_0 A V}{d^2}\\frac{dd}{dt} = -\\frac{\\varepsilon_0 A V v}{d^2}$$</p><p>(Minus sign ka matlab current battery ke $+$ terminal ke <strong>andar</strong> wapas ja raha hai, kyunki $C$ ghat raha hai.)</p>",
+      "yaadRakhna": "Agar dielectric slab ko speed $v$ se andar daal rahe hon (constant $V$), toh $I = V \\frac{dC}{dx} v = \\frac{\\varepsilon_0 b V (K-1) v}{d}$ (constant current!)."
+    },
+    {
+      "id": "cap-33",
+      "chapterId": "capacitors",
+      "topic": "Capacitor — Series Combination with Initial Charges",
+      "type": "trap",
+      "prompt": "Do capacitors $C_1, C_2$ initially charged hain ($q_1, q_2$) aur ab unhe series mein battery $V$ ke saath connect kar diya. Kya ab unpe equal charge aayega?",
+      "hint": "Equal CHARGE nahi, equal CHANGE in charge ($\\Delta q$) aata hai!",
+      "answerHtml": "<p><strong>NAHI!</strong> Initially uncharged capacitors pe series mein equal charge aata hai, par initially charged capacitors pe <strong>equal $\\Delta q$</strong> aata hai!</p><p>KVL lagao: $$\\frac{q_1 + \\Delta q}{C_1} + \\frac{q_2 + \\Delta q}{C_2} = V \\implies \\Delta q = C_{\\text{eq}}\\left(V - \\frac{q_1}{C_1} - \\frac{q_2}{C_2}\\right)$$</p>",
+      "yaadRakhna": "Series ka asli rule 'same $q$' nahi, balki <strong>'same $\\Delta q$'</strong> hota hai!"
+    },
+    {
+      "id": "cap-34",
+      "chapterId": "capacitors",
+      "topic": "Capacitor — Spring-Plate Equilibrium",
+      "type": "formula",
+      "prompt": "Parallel plate capacitor ki upper plate (mass $m$, area $A$) spring (constant $k$) se latki hai aur battery $V$ lagi hai (gap $d$). Equilibrium extension $x$ aur pull-in instability condition kya hoti hai?",
+      "hint": "$k x = F_e = \\frac{\\varepsilon_0 A V^2}{2(d_0 - x)^2}$",
+      "answerHtml": "<p><strong>Equilibrium:</strong> $$k x = \\frac{\\varepsilon_0 A V^2}{2(d_0 - x)^2}$$</p><p><strong>Max stable extension (Pull-in Instability, JEE Adv):</strong> $x(d_0 - x)^2$ ki max value $x = \\frac{d_0}{3}$ par aati hai!</p><p>$$V_{\\max} = \\sqrt{\\frac{8 k d_0^3}{27 \\varepsilon_0 A}}$$</p><p>Isse zyada voltage dene par dono plates chipak (collapse ho) jati hain!</p>",
+      "yaadRakhna": "Agar battery disconnected ($Q$ const) ho toh $F_e = \\frac{Q^2}{2\\varepsilon_0 A}$ constant rehta hai, toh koi instability nahi hoti — seedha $x = \\frac{Q^2}{2\\varepsilon_0 A k}$!"
+    }
+  ]
+}
