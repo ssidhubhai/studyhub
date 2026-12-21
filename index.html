@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23254EDB'/%3E%3Cpath d='M9 10.5A2.5 2.5 0 0 1 11.5 8H15v15h-3.5A2.5 2.5 0 0 0 9 25.5V10.5Zm14 0A2.5 2.5 0 0 0 20.5 8H17v15h3.5a2.5 2.5 0 0 1 2.5 2.5V10.5Z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js" crossorigin="anonymous"></script>
@@ -140,38 +140,39 @@
       outline-offset: 2px;
     }
 
-    /* Top Bar */
+    /* Top Bar (Solid/near-solid sticky to prevent bleed-through) */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.88);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     [data-theme="dark"] .topbar {
-      background: rgba(19, 28, 46, 0.86);
+      background: rgba(15, 23, 42, 0.96);
     }
 
     .topbar-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
       height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
+      flex-wrap: nowrap;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: var(--font-display);
-      font-size: 1.125rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -194,22 +195,30 @@
     .topbar-nav {
       display: flex;
       align-items: center;
-      gap: 4px;
-      margin-left: 8px;
+      gap: 2px;
+      margin-left: 6px;
       margin-right: auto;
+      min-width: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .topbar-nav::-webkit-scrollbar {
+      display: none;
     }
 
     .topbar-nav-link {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      min-height: 38px;
-      padding: 6px 13px;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 11px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       background: transparent;
       color: var(--ink-secondary);
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       font-weight: 500;
       white-space: nowrap;
       flex-shrink: 0;
@@ -229,22 +238,86 @@
     }
 
     .nav-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .topbar-nav-link.is-active .nav-count {
+      background: rgba(37, 78, 219, 0.14);
       color: var(--accent);
+    }
+
+    [data-theme="dark"] .topbar-nav-link.is-active .nav-count {
+      background: rgba(96, 165, 250, 0.22);
+      color: #93c5fd;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       flex-shrink: 0;
+      flex-wrap: nowrap;
+    }
+
+    .btn.topbar-icon-btn,
+    .topbar-icon-btn {
+      width: 36px;
+      min-width: 36px;
+      height: 36px;
+      min-height: 36px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn.topbar-icon-btn svg,
+    .topbar-icon-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn.topbar-icon-btn#topbarOwnerBtn.is-unlocked,
+    #topbarOwnerBtn.is-unlocked {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #047857;
+    }
+
+    [data-theme="dark"] .btn.topbar-icon-btn#topbarOwnerBtn.is-unlocked,
+    [data-theme="dark"] #topbarOwnerBtn.is-unlocked {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    .reader-card-prog-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .reader-card-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 220ms ease;
     }
 
     /* Buttons */
@@ -1655,15 +1728,14 @@
     }
 
     @media (max-width: 640px) {
-      .topbar-inner { padding: 0 10px; height: 54px; flex-wrap: nowrap; gap: 4px; }
-      .brand { font-size: 0.9rem; gap: 0; flex-shrink: 0; }
-      .brand > span:last-child { display: none; }
-      .topbar-nav { order: initial; width: auto; min-width: 0; margin-left: 2px; margin-right: auto; padding-top: 0; border-top: 0; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+      .topbar-inner { padding: 8px 12px 6px; height: auto; flex-wrap: wrap; gap: 6px 8px; }
+      .brand { font-size: 0.92rem; gap: 8px; flex-shrink: 0; }
+      .brand > span:last-child { display: inline; }
+      .topbar-nav { order: 3; width: 100%; min-width: 0; margin: 2px 0 0; padding-top: 6px; border-top: 1px solid var(--border); gap: 4px; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
       .topbar-nav::-webkit-scrollbar { display: none; }
-      .topbar-nav-link { min-height: 34px; padding: 5px 7px; font-size: 0.75rem; gap: 4px; }
-      .topbar-actions { gap: 4px; flex-shrink: 0; }
-      #backupBtn span, #themeLabel, #topbarOwnerLabel { display: none; }
-      #backupBtn, #themeToggleBtn, #topbarOwnerBtn { width: 32px; min-width: 32px; min-height: 32px; height: 32px; padding: 0; justify-content: center; }
+      .topbar-nav-link { min-height: 32px; padding: 5px 9px; font-size: 0.78rem; gap: 5px; }
+      .topbar-actions { gap: 5px; flex-shrink: 0; margin-left: auto; }
+      .btn.topbar-icon-btn, #backupBtn, #themeToggleBtn, #topbarOwnerBtn { width: 32px; min-width: 32px; min-height: 32px; height: 32px; padding: 0; justify-content: center; }
       .container { padding: 18px 14px 48px; }
       .perf-strip { grid-template-columns: 1fr; }
       .perf-cell + .perf-cell { border-left: 0; border-top: 1px solid var(--border); }
@@ -4106,11 +4178,15 @@
       <nav class="topbar-nav" aria-label="Primary navigation">
         <button type="button" id="navTestsTabBtn" class="topbar-nav-link is-active" aria-current="page">Dashboard</button>
         <button type="button" id="navReaderTabBtn" class="topbar-nav-link">
-          <span>Study Reader</span>
+          <span>Reader</span>
           <span id="navReaderCount" class="nav-count" hidden>0</span>
         </button>
+        <button type="button" id="navRecallTabBtn" class="topbar-nav-link">
+          <span>Recall</span>
+          <span id="navRecallCount" class="nav-count" hidden>0</span>
+        </button>
         <button type="button" id="navStarredTabBtn" class="topbar-nav-link">
-          <span>Starred Questions</span>
+          <span>Starred</span>
           <span id="navStarredCount" class="nav-count" hidden>0</span>
         </button>
         <button type="button" id="navQuickReviseTabBtn" class="topbar-nav-link">
@@ -4119,21 +4195,18 @@
         </button>
       </nav>
       <div class="topbar-actions">
-        <button type="button" id="backupBtn" class="btn" aria-label="Backup and restore local data">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" id="backupBtn" class="btn topbar-icon-btn" title="Backup &amp; Restore (.json)" aria-label="Backup and restore local data">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <ellipse cx="12" cy="5" rx="9" ry="3" />
             <path d="M3 5v14a9 3 0 0 0 18 0V5" />
             <path d="M3 12a9 3 0 0 0 18 0" />
           </svg>
-          <span>Backup</span>
         </button>
-        <button type="button" id="themeToggleBtn" class="btn" aria-label="Switch to dark mode">
+        <button type="button" id="themeToggleBtn" class="btn topbar-icon-btn" title="Toggle Dark / Light Mode" aria-label="Switch to dark mode">
           <span id="themeIcon" aria-hidden="true"></span>
-          <span id="themeLabel">Dark</span>
         </button>
-        <button type="button" id="topbarOwnerBtn" class="btn" aria-label="Owner Mode settings">
+        <button type="button" id="topbarOwnerBtn" class="btn topbar-icon-btn" title="Owner Mode" aria-label="Owner Mode settings">
           <span id="topbarOwnerIcon" aria-hidden="true"></span>
-          <span id="topbarOwnerLabel">Owner Mode</span>
         </button>
         <div id="cloudAuthMount"></div>
       </div>
@@ -4281,45 +4354,43 @@
 
     <!-- Study Reader Library View (Isolated from Mock Tests & Analytics) -->
     <section id="readerView" aria-label="Study Reader Library" hidden>
-      <section class="library-head" aria-label="Study Reader overview and search">
+      <section class="library-head" aria-label="Study Reader overview">
         <div>
           <h1 class="library-title">Study Reader</h1>
           <p id="readerMetaText" class="library-meta">Loading study packs...</p>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <button type="button" id="readerUploadBtn" class="btn btn-sm" hidden>Upload Study Pack</button>
-          <div class="search-wrap">
-            <span class="search-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
-            </span>
-            <input
-              type="search"
-              id="readerSearchInput"
-              class="search-input"
-              placeholder="Search study packs..."
-              aria-label="Search study packs"
-              autocomplete="off"
-            />
-            <button type="button" id="readerClearSearchBtn" class="search-clear" aria-label="Clear study pack search" hidden>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
+        <button type="button" id="readerUploadBtn" class="btn btn-sm btn-primary" hidden>Upload Study Pack</button>
       </section>
 
-      <section class="toolbar" aria-label="Filter study packs">
-        <nav id="readerSubjectFilters" class="subject-pills" aria-label="Filter study packs by subject"></nav>
-        <div class="toolbar-secondary">
+      <section class="filter-toolbar-card" aria-label="Filter study packs">
+        <div class="filter-toolbar-row">
+          <nav id="readerSubjectFilters" class="subject-pills" aria-label="Filter study packs by subject"></nav>
           <div id="readerSortControls" class="segmented" role="group" aria-label="Sort study packs">
             <button type="button" class="seg-btn" data-sort="newest" aria-pressed="true">Newest</button>
             <button type="button" class="seg-btn" data-sort="az" aria-pressed="false">A–Z</button>
           </div>
+        </div>
+        <div class="filter-toolbar-search">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="readerSearchInput"
+            class="search-input"
+            placeholder="Search study packs..."
+            aria-label="Search study packs"
+            autocomplete="off"
+          />
+          <button type="button" id="readerClearSearchBtn" class="search-clear" aria-label="Clear study pack search" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -4327,6 +4398,11 @@
         <div id="readerGrid" class="cards-grid" data-testid="reader-grid"></div>
         <div id="readerStatePanel" class="state-panel" hidden></div>
       </section>
+    </section>
+
+    <!-- Recall Decks (studyhub-recall-v1 Blank Formula & Process Decks) View -->
+    <section id="recallView" aria-label="Recall Decks" hidden>
+      <div id="recallMount"></div>
     </section>
 
     <!-- Starred Questions View -->
@@ -5275,6 +5351,97 @@
         const kind = String(item.kind || '').toLowerCase().trim();
         const type = String(item.type || '').toLowerCase().trim();
         return kind === 'study-pack' || type === 'study pack';
+      }
+
+      function isRecallDeckItem(item) {
+        if (!item || typeof item !== 'object') return false;
+        const kind = String(item.kind || '').toLowerCase().trim();
+        const type = String(item.type || '').toLowerCase().trim();
+        return kind === 'recall-deck' || type === 'recall deck';
+      }
+
+      const RECALL_CTRL_CHARS = [
+        { ch: '\u0008', code: '\\u0008' },
+        { ch: '\u000C', code: '\\u000C' },
+        { ch: '\u0009', code: '\\u0009' },
+        { ch: '\u000D', code: '\\u000D' }
+      ];
+
+      function detectRecallControlCharacters(str) {
+        if (typeof str !== 'string' || !str) return [];
+        const hits = [];
+        for (const spec of RECALL_CTRL_CHARS) {
+          const idx = str.indexOf(spec.ch);
+          if (idx !== -1) hits.push({ code: spec.code, index: idx });
+        }
+        return hits;
+      }
+
+      function validateRecallDeck(obj) {
+        const errors = [];
+        const warnings = [];
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+          return { valid: false, errors: ['Recall deck JSON must be an object.'], warnings, stats: { chapterCount: 0, cardCount: 0 } };
+        }
+        if (obj.schemaVersion !== 'studyhub-recall-v1') {
+          errors.push(`schemaVersion must be "studyhub-recall-v1" (found ${JSON.stringify(obj.schemaVersion)}).`);
+        }
+        const chapters = Array.isArray(obj.chapters) ? obj.chapters : [];
+        const cards = Array.isArray(obj.cards) ? obj.cards : [];
+        if (chapters.length === 0) errors.push('"chapters" must be a non-empty array.');
+        if (cards.length === 0) errors.push('"cards" must be a non-empty array.');
+
+        const chapterIds = new Set();
+        chapters.forEach((ch, idx) => {
+          if (!ch || typeof ch !== 'object') {
+            errors.push(`chapters[${idx}] must be an object.`);
+            return;
+          }
+          const cid = String(ch.id || '').trim();
+          const ctitle = String(ch.title || ch.name || '').trim();
+          if (!cid) errors.push(`chapters[${idx}] is missing a non-empty "id".`);
+          else if (chapterIds.has(cid)) errors.push(`Duplicate chapter id "${cid}".`);
+          else chapterIds.add(cid);
+          if (!ctitle) errors.push(`chapters[${idx}] ("${cid || '?'}") is missing a title.`);
+        });
+
+        const cardIds = new Set();
+        const fields = ['prompt', 'hint', 'answerHtml', 'yaadRakhna'];
+        cards.forEach((card, idx) => {
+          if (!card || typeof card !== 'object') {
+            errors.push(`cards[${idx}] must be an object.`);
+            return;
+          }
+          const id = String(card.id || '').trim();
+          const label = id ? `Card "${id}"` : `cards[${idx}]`;
+          if (!id) errors.push(`cards[${idx}] is missing a non-empty "id".`);
+          else if (cardIds.has(id)) errors.push(`Duplicate card.id "${id}" at cards[${idx}].`);
+          else cardIds.add(id);
+
+          const chId = String(card.chapterId || '').trim();
+          if (!chId) errors.push(`${label} is missing "chapterId".`);
+          else if (chapterIds.size > 0 && !chapterIds.has(chId)) {
+            errors.push(`${label} references unknown chapterId "${chId}".`);
+          }
+          if (!String(card.prompt || '').trim()) errors.push(`${label} is missing "prompt".`);
+          if (!String(card.answerHtml || '').trim()) errors.push(`${label} is missing "answerHtml".`);
+
+          for (const field of fields) {
+            if (typeof card[field] === 'string') {
+              const hits = detectRecallControlCharacters(card[field]);
+              hits.forEach((h) => {
+                errors.push(`${label}.${field} contains corrupted control char ${h.code} at offset ${h.index}.`);
+              });
+            }
+          }
+        });
+
+        return {
+          valid: errors.length === 0,
+          errors,
+          warnings,
+          stats: { chapterCount: chapters.length, cardCount: cards.length }
+        };
       }
 
       function isNativeCbtItem(item) {
@@ -6368,8 +6535,8 @@
 
       function computeDashboardStats(items, attemptsMap) {
         const allItems = Array.isArray(items) ? items : [];
-        const packIds = new Set(allItems.filter(isStudyPackItem).map((it) => it.id));
-        const list = allItems.filter((it) => it && !isStudyPackItem(it));
+        const packIds = new Set(allItems.filter((it) => isStudyPackItem(it) || isRecallDeckItem(it)).map((it) => it.id));
+        const list = allItems.filter((it) => it && !isStudyPackItem(it) && !isRecallDeckItem(it));
         let completedAttempts = 0;
         let accSum = 0;
         for (const testId of Object.keys(attemptsMap || {})) {
@@ -6539,7 +6706,7 @@
       }
 
       function filterAndSortTests(items, options, sessionsMap, attemptsMap) {
-        const list = (Array.isArray(items) ? items : []).filter((it) => !isStudyPackItem(it));
+        const list = (Array.isArray(items) ? items : []).filter((it) => it && !isStudyPackItem(it) && !isRecallDeckItem(it));
         const query = String((options && options.query) || '').trim().toLowerCase();
         const subject = (options && options.subject) || 'All';
         const status = (options && options.status) || 'All';
@@ -6573,7 +6740,7 @@
       }
 
       function filterAndSortStudyPacks(items, options) {
-        const list = (Array.isArray(items) ? items : []).filter(isStudyPackItem);
+        const list = (Array.isArray(items) ? items : []).filter((it) => isStudyPackItem(it) && !isRecallDeckItem(it));
         const query = String((options && options.query) || '').trim().toLowerCase();
         const subject = (options && options.subject) || 'All';
         const sort = (options && options.sort) || 'newest';
@@ -6602,7 +6769,7 @@
       }
 
       function computeSubjectCounts(items) {
-        const list = (Array.isArray(items) ? items : []).filter((it) => !isStudyPackItem(it));
+        const list = (Array.isArray(items) ? items : []).filter((it) => it && !isStudyPackItem(it) && !isRecallDeckItem(it));
         const counts = { All: list.length };
         for (const sub of SUBJECTS) counts[sub] = 0;
         for (const item of list) {
@@ -6658,6 +6825,9 @@
         formatDate,
         isSafeRelativePath,
         isStudyPackItem,
+        isRecallDeckItem,
+        detectRecallControlCharacters,
+        validateRecallDeck,
         isNativeCbtItem,
         isSupportedTestItem,
         isHtmlTestItem,
@@ -6732,14 +6902,14 @@
         items: [],
         loading: true,
         loadError: null,
-        activeTab: 'tests', // 'tests' | 'reader' | 'starred'
+        activeTab: 'tests', // 'tests' | 'reader' | 'recall' | 'starred' | 'quick-revise'
         query: '',
         subject: 'All',
         status: 'All',
         sort: 'newest',
         ownerConfig: null,
         queue: [],
-        uploadDefaultKind: 'mock-test', // 'mock-test' | 'study-pack'
+        uploadDefaultKind: 'mock-test', // 'mock-test' | 'study-pack' | 'recall-deck'
         isPublishing: false,
         deleteTarget: null,
         activeModalId: null,
@@ -6749,6 +6919,10 @@
         bookmarkMap: new Map(),
         revisionVault: [],
         readerProgress: {},
+        recallProgress: {},
+        recallCache: {},
+        starredPreviewCache: {},
+        starredPreviewLoading: new Set(),
         readerFilter: {
           query: '',
           subject: 'All',
@@ -6840,6 +7014,8 @@
         navTestsTabBtn: document.getElementById('navTestsTabBtn'),
         navReaderTabBtn: document.getElementById('navReaderTabBtn'),
         navReaderCount: document.getElementById('navReaderCount'),
+        navRecallTabBtn: document.getElementById('navRecallTabBtn'),
+        navRecallCount: document.getElementById('navRecallCount'),
         navStarredTabBtn: document.getElementById('navStarredTabBtn'),
         navStarredCount: document.getElementById('navStarredCount'),
         navQuickReviseTabBtn: document.getElementById('navQuickReviseTabBtn'),
@@ -6855,6 +7031,8 @@
         readerGrid: document.getElementById('readerGrid'),
         readerStatePanel: document.getElementById('readerStatePanel'),
         studyReaderMount: document.getElementById('studyReaderMount'),
+        recallView: document.getElementById('recallView'),
+        recallMount: document.getElementById('recallMount'),
         starredView: document.getElementById('starredView'),
         starredMetaText: document.getElementById('starredMetaText'),
         attemptStarredBtn: document.getElementById('attemptStarredBtn'),
@@ -7138,11 +7316,15 @@
       }
 
       function getMockTestItems() {
-        return state.items.filter((it) => it && !isStudyPackItem(it));
+        return state.items.filter((it) => it && !isStudyPackItem(it) && !isRecallDeckItem(it));
       }
 
       function getStudyPackItems() {
-        return state.items.filter(isStudyPackItem);
+        return state.items.filter((it) => isStudyPackItem(it) && !isRecallDeckItem(it));
+      }
+
+      function getRecallDeckItems() {
+        return state.items.filter(isRecallDeckItem);
       }
 
       function updateReaderProgressState(packId, updater) {
@@ -7170,10 +7352,31 @@
         return next;
       }
 
+      function persistRecallProgress(progress) {
+        if (!progress || !progress.deckId) return null;
+        const clean = {
+          deckId: String(progress.deckId),
+          masteredIds: Array.from(new Set(Array.isArray(progress.masteredIds) ? progress.masteredIds.map(String) : [])),
+          forgotIds: Array.from(new Set(Array.isArray(progress.forgotIds) ? progress.forgotIds.map(String) : [])),
+          ...(progress.lastChapterId ? { lastChapterId: String(progress.lastChapterId) } : {}),
+          updatedAt: progress.updatedAt || new Date().toISOString()
+        };
+        state.recallProgress[clean.deckId] = clean;
+        if (global.StudyHubDB && typeof global.StudyHubDB.saveRecallProgress === 'function') {
+          global.StudyHubDB.saveRecallProgress(clean).catch(() => {});
+        }
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.pushRecallProgress === 'function') {
+          global.StudyHubCloud.pushRecallProgress(clean).catch(() => {});
+        }
+        if (state.activeTab === 'recall') renderRecallView();
+        return clean;
+      }
+
       async function clearAllLocalProgress() {
         state.attempts = {};
         state.sessions = {};
         state.readerProgress = {};
+        state.recallProgress = {};
         state.revisionVault = [];
         setBookmarksState([]);
         renderQuickReviseCountChrome();
@@ -7183,6 +7386,7 @@
           await global.StudyHubDB.clearAllStores();
         }
         if (state.activeTab === 'quick-revise') renderQuickReviseView();
+        if (state.activeTab === 'recall') renderRecallView();
       }
 
       function getQuestionBookmarkId(testId, qId) {
@@ -7303,12 +7507,14 @@
         try { localStorage.setItem(STORAGE_KEYS.THEME, next); } catch (e) {}
         if (next === 'dark') {
           els.themeIcon.innerHTML = ICONS.sun;
-          els.themeLabel.textContent = 'Light';
+          if (els.themeLabel) els.themeLabel.textContent = 'Light';
           els.themeToggleBtn.setAttribute('aria-label', 'Switch to light mode');
+          els.themeToggleBtn.setAttribute('title', 'Switch to light mode');
         } else {
           els.themeIcon.innerHTML = ICONS.moon;
-          els.themeLabel.textContent = 'Dark';
+          if (els.themeLabel) els.themeLabel.textContent = 'Dark';
           els.themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
+          els.themeToggleBtn.setAttribute('title', 'Switch to dark mode');
         }
       }
 
@@ -9971,9 +10177,10 @@
           els.ownerTriggerBtn.setAttribute('aria-label', 'Owner Mode unlocked — open settings');
           if (els.topbarOwnerBtn) {
             els.topbarOwnerIcon.innerHTML = ICONS.unlock;
-            els.topbarOwnerLabel.textContent = 'Owner';
+            if (els.topbarOwnerLabel) els.topbarOwnerLabel.textContent = 'Owner';
             els.topbarOwnerBtn.classList.add('is-unlocked');
             els.topbarOwnerBtn.setAttribute('aria-label', 'Owner Mode unlocked — open settings');
+            els.topbarOwnerBtn.setAttribute('title', 'Owner Mode unlocked — open settings');
           }
         } else {
           els.uploaderRepoTarget.textContent = '';
@@ -9984,9 +10191,10 @@
           els.ownerTriggerBtn.setAttribute('aria-label', 'Owner Mode settings');
           if (els.topbarOwnerBtn) {
             els.topbarOwnerIcon.innerHTML = ICONS.lock;
-            els.topbarOwnerLabel.textContent = 'Owner Mode';
+            if (els.topbarOwnerLabel) els.topbarOwnerLabel.textContent = 'Owner Mode';
             els.topbarOwnerBtn.classList.remove('is-unlocked');
             els.topbarOwnerBtn.setAttribute('aria-label', 'Owner Mode settings');
+            els.topbarOwnerBtn.setAttribute('title', 'Owner Mode (locked)');
           }
         }
       }
@@ -10126,12 +10334,14 @@
             statsRow.appendChild(s);
           }
           if (perf) {
-            const s1 = document.createElement('span');
-            s1.appendChild(document.createTextNode('Latest '));
-            const b1 = document.createElement('strong');
-            b1.textContent = `${perf.latest.score}/${perf.latest.maxScore}`;
-            s1.appendChild(b1);
-            statsRow.appendChild(s1);
+            if (perf.count > 1) {
+              const s1 = document.createElement('span');
+              s1.appendChild(document.createTextNode('Latest '));
+              const b1 = document.createElement('strong');
+              b1.textContent = `${perf.latest.score}/${perf.latest.maxScore}`;
+              s1.appendChild(b1);
+              statsRow.appendChild(s1);
+            }
 
             const s2 = document.createElement('span');
             s2.textContent = `${perf.count} ${perf.count === 1 ? 'attempt' : 'attempts'}`;
@@ -10154,7 +10364,7 @@
 
             const pctSpan = document.createElement('span');
             pctSpan.className = 'card-accuracy-pct';
-            pctSpan.textContent = `${acc}%`;
+            pctSpan.textContent = `${acc}% acc`;
 
             barWrap.append(track, pctSpan);
             body.appendChild(barWrap);
@@ -10480,7 +10690,15 @@
         progLine.className = 'reader-card-progress';
         progLine.textContent = `${readCount} / ${totalQuestions} read`;
 
-        body.append(kickerRow, h3, progLine);
+        const progTrack = document.createElement('div');
+        progTrack.className = 'reader-card-prog-track';
+        const progFill = document.createElement('div');
+        progFill.className = 'reader-card-prog-fill';
+        const readPct = totalQuestions > 0 ? Math.min(100, Math.round((readCount / totalQuestions) * 100)) : 0;
+        progFill.style.width = `${readPct}%`;
+        progTrack.appendChild(progFill);
+
+        body.append(kickerRow, h3, progLine, progTrack);
 
         const footer = document.createElement('div');
         footer.className = 'card-footer';
@@ -10739,6 +10957,10 @@
           const prefixTag = cbtEntries.length > 1 ? `[${entry.file.name}] ` : '';
           v.errors.forEach((err) => allErrors.push(prefixTag + err));
           v.warnings.forEach((w) => allWarnings.push(prefixTag + w));
+          if (entry.isRecallDeck) {
+            if (!v.valid) schemaPass = false;
+            return;
+          }
           if (!v.checks.schema) schemaPass = false;
           if (!v.checks.sections) sectionsPass = false;
           if (!v.checks.mcqKeys) mcqPass = false;
@@ -10842,12 +11064,15 @@
           const fn = document.createElement('span');
           fn.className = 'queue-filename';
           const isStudyPack = entry.uploadAs === 'study-pack';
+          const isRecallDeck = Boolean(entry.isRecallDeck || entry.uploadAs === 'recall-deck');
           const statusSuffix = entry.isCbt && entry.validation
             ? (entry.validation.errors.length > 0 ? ` · ${entry.validation.errors.length} errors` : ' · Verified')
             : '';
-          fn.textContent = entry.isCbt
-            ? `${entry.file.name} · ${isStudyPack ? 'Study Pack' : 'Native CBT'} (${entry.questionCount} Qs) · ${formatFileSize(entry.file.size)}${statusSuffix}`
-            : `${entry.file.name} · Legacy HTML · ${formatFileSize(entry.file.size)}`;
+          fn.textContent = isRecallDeck
+            ? `${entry.file.name} · Recall Deck (${entry.chapterCount || 0} ch, ${entry.cardCount || 0} cards) · ${formatFileSize(entry.file.size)}${statusSuffix}`
+            : entry.isCbt
+              ? `${entry.file.name} · ${isStudyPack ? 'Study Pack' : 'Native CBT'} (${entry.questionCount} Qs) · ${formatFileSize(entry.file.size)}${statusSuffix}`
+              : `${entry.file.name} · Legacy HTML · ${formatFileSize(entry.file.size)}`;
           const rmBtn = document.createElement('button');
           rmBtn.type = 'button';
           rmBtn.className = 'icon-btn';
@@ -10861,7 +11086,16 @@
           top.appendChild(fn);
           top.appendChild(rmBtn);
 
-          if (entry.isCbt) {
+          if (isRecallDeck) {
+            const recallNote = document.createElement('div');
+            recallNote.className = 'upload-as-row';
+            const hintSpan = document.createElement('span');
+            hintSpan.className = 'upload-as-hint';
+            hintSpan.textContent = 'Auto-detected "studyhub-recall-v1" → Recall tab only (isolated from Dashboard & Study Reader)';
+            recallNote.appendChild(hintSpan);
+            row.appendChild(top);
+            row.appendChild(recallNote);
+          } else if (entry.isCbt) {
             const uploadAsRow = document.createElement('div');
             uploadAsRow.className = 'upload-as-row';
 
@@ -10926,7 +11160,7 @@
           const titleLbl = document.createElement('label');
           titleLbl.className = 'field-label';
           titleLbl.htmlFor = `q-title-${entry.queueId}`;
-          titleLbl.textContent = isStudyPack ? 'Study Pack Title' : 'Test Title';
+          titleLbl.textContent = isRecallDeck ? 'Recall Deck Title' : (isStudyPack ? 'Study Pack Title' : 'Test Title');
           const titleInp = document.createElement('input');
           titleInp.id = `q-title-${entry.queueId}`;
           titleInp.type = 'text';
@@ -11069,6 +11303,29 @@
         showToast('Removed from Quick Revise');
       }
 
+      async function handleUpdateRevisionVaultTitle(id, title) {
+        const cleanTitle = String(title || '').trim();
+        state.revisionVault = state.revisionVault.map((item) => {
+          if (item.id !== id) return item;
+          const next = { ...item, updatedAt: Date.now() };
+          if (cleanTitle) next.title = cleanTitle;
+          else delete next.title;
+          return next;
+        });
+        renderQuickReviseView();
+        let saved = state.revisionVault.find((item) => item.id === id) || null;
+        if (global.StudyHubDB && typeof global.StudyHubDB.updateRevisionVaultItemTitle === 'function') {
+          const updated = await global.StudyHubDB.updateRevisionVaultItemTitle(id, cleanTitle).catch(() => null);
+          if (updated) {
+            saved = updated;
+            state.revisionVault = state.revisionVault.map((item) => (item.id === id ? updated : item));
+          }
+        }
+        if (saved && global.StudyHubCloud && typeof global.StudyHubCloud.pushRevisionVaultItem === 'function') {
+          global.StudyHubCloud.pushRevisionVaultItem(saved).catch(() => {});
+        }
+      }
+
       function renderQuickReviseView() {
         renderQuickReviseCountChrome();
         if (!els.quickReviseMount || !global.StudyHubReact || typeof global.StudyHubReact.renderQuickRevise !== 'function') {
@@ -11078,7 +11335,80 @@
           items: state.revisionVault,
           onAddItem: handleAddRevisionVaultItem,
           onToggleStatus: handleToggleRevisionVaultStatus,
+          onUpdateTitle: handleUpdateRevisionVaultTitle,
           onDeleteItem: handleDeleteRevisionVaultItem,
+          onDiagramClick: openDiagramLightbox,
+          onNotify: (msg, variant) => showToast(msg, variant === 'error' ? 'error' : undefined)
+        });
+      }
+
+      function renderRecallCountChrome() {
+        const count = getRecallDeckItems().length;
+        if (els.navRecallCount) {
+          els.navRecallCount.textContent = String(count);
+          els.navRecallCount.hidden = count === 0;
+        }
+      }
+
+      async function loadRecallDeckData(item) {
+        if (item && state.recallCache[item.id]) return state.recallCache[item.id];
+        const safePath = toPublicPath(item.path || '');
+        if (!safePath || !isSafeRelativePath(safePath)) throw new Error('Invalid Recall Deck path.');
+        const res = await fetch(safePath, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`Failed to fetch deck (${res.status}).`);
+        const raw = await res.json();
+        const check = validateRecallDeck(raw);
+        if (!check.valid) throw new Error(check.errors[0] || 'Invalid Recall Deck JSON.');
+        const normalized = global.StudyHubHelpers && typeof global.StudyHubHelpers.normalizeRecallDeck === 'function'
+          ? global.StudyHubHelpers.normalizeRecallDeck(raw, item.title || 'Recall Deck')
+          : raw;
+        state.recallCache[item.id] = normalized;
+        return normalized;
+      }
+
+      async function saveRecallDeckToGitHub(item, updatedDeck) {
+        if (!state.ownerConfig) throw new Error('Unlock Owner Mode to edit Recall Decks.');
+        const check = validateRecallDeck(updatedDeck);
+        if (!check.valid) throw new Error(check.errors[0] || 'Deck failed validation.');
+        const repoPath = toRepoPath(item.path || '');
+        if (!repoPath) throw new Error('Missing repository file path for Recall Deck.');
+        const jsonText = JSON.stringify(updatedDeck, null, 2) + '\n';
+        const base64Content = utf8ToBase64(jsonText);
+        await putFileToGitHub(
+          state.ownerConfig,
+          repoPath,
+          base64Content,
+          `Update recall deck (${updatedDeck.cards.length} cards, v${updatedDeck.version}): ${updatedDeck.title || item.title}`
+        );
+        state.recallCache[item.id] = updatedDeck;
+        state.items = state.items.map((it) =>
+          it.id === item.id
+            ? { ...it, cardCount: updatedDeck.cards.length, chapterCount: updatedDeck.chapters.length }
+            : it
+        );
+        renderRecallView();
+      }
+
+      function renderRecallView() {
+        renderRecallCountChrome();
+        if (!els.recallMount || !global.StudyHubReact || typeof global.StudyHubReact.renderRecallView !== 'function') {
+          return;
+        }
+        global.StudyHubReact.renderRecallView(els.recallMount, {
+          decks: getRecallDeckItems(),
+          deckCache: state.recallCache,
+          progressMap: state.recallProgress,
+          isOwner: Boolean(state.ownerConfig),
+          onLoadDeck: loadRecallDeckData,
+          onSaveProgress: persistRecallProgress,
+          onSaveDeckJson: state.ownerConfig ? saveRecallDeckToGitHub : undefined,
+          onEditDeckMeta: (item) => openEditModal(item),
+          onDeleteDeck: (item) => openDeleteModal(item),
+          onOpenOwnerUpload: () => {
+            state.uploadDefaultKind = 'recall-deck';
+            setActiveTopNavTab('tests');
+            if (els.fileInput) els.fileInput.click();
+          },
           onDiagramClick: openDiagramLightbox,
           onNotify: (msg, variant) => showToast(msg, variant === 'error' ? 'error' : undefined)
         });
@@ -11089,20 +11419,25 @@
           ? 'starred'
           : (tabName === 'reader'
             ? 'reader'
-            : (tabName === 'quick-revise' ? 'quick-revise' : 'tests'));
+            : (tabName === 'recall'
+              ? 'recall'
+              : (tabName === 'quick-revise' ? 'quick-revise' : 'tests')));
         state.activeTab = next;
         const isTests = next === 'tests';
         const isReader = next === 'reader';
+        const isRecall = next === 'recall';
         const isStarred = next === 'starred';
         const isQuickRevise = next === 'quick-revise';
 
         els.dashboardView.hidden = !isTests;
         if (els.readerView) els.readerView.hidden = !isReader;
+        if (els.recallView) els.recallView.hidden = !isRecall;
         els.starredView.hidden = !isStarred;
         if (els.quickReviseView) els.quickReviseView.hidden = !isQuickRevise;
 
         els.navTestsTabBtn.classList.toggle('is-active', isTests);
         if (els.navReaderTabBtn) els.navReaderTabBtn.classList.toggle('is-active', isReader);
+        if (els.navRecallTabBtn) els.navRecallTabBtn.classList.toggle('is-active', isRecall);
         els.navStarredTabBtn.classList.toggle('is-active', isStarred);
         if (els.navQuickReviseTabBtn) els.navQuickReviseTabBtn.classList.toggle('is-active', isQuickRevise);
 
@@ -11114,6 +11449,11 @@
           else els.navReaderTabBtn.removeAttribute('aria-current');
         }
 
+        if (els.navRecallTabBtn) {
+          if (isRecall) els.navRecallTabBtn.setAttribute('aria-current', 'page');
+          else els.navRecallTabBtn.removeAttribute('aria-current');
+        }
+
         if (isStarred) els.navStarredTabBtn.setAttribute('aria-current', 'page');
         else els.navStarredTabBtn.removeAttribute('aria-current');
 
@@ -11123,6 +11463,7 @@
         }
 
         if (isReader) renderReaderLibrary();
+        if (isRecall) renderRecallView();
         if (isStarred) renderStarredView();
         if (isQuickRevise) renderQuickReviseView();
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -11209,6 +11550,19 @@
             bodyEl.appendChild(optsGrid);
           }
 
+          const solToggleRow = document.createElement('div');
+          solToggleRow.className = 'starred-solution-toggle-row';
+          const solToggleBtn = document.createElement('button');
+          solToggleBtn.type = 'button';
+          solToggleBtn.className = 'btn btn-sm';
+          solToggleBtn.textContent = 'Show Solution';
+          solToggleRow.appendChild(solToggleBtn);
+          bodyEl.appendChild(solToggleRow);
+
+          const solWrap = document.createElement('div');
+          solWrap.hidden = true;
+          solWrap.style.marginTop = '12px';
+
           const ansRow = document.createElement('div');
           ansRow.className = 'cbt-review-ans-row';
           const cSpan = document.createElement('span');
@@ -11218,7 +11572,7 @@
           cStrong.style.color = 'var(--success)';
           cSpan.appendChild(cStrong);
           ansRow.appendChild(cSpan);
-          bodyEl.appendChild(ansRow);
+          solWrap.appendChild(ansRow);
 
           const resolvedSolHtml = origQ.solutionHtml
             || (Array.isArray(origQ.solutionMethods) && origQ.solutionMethods[0] ? origQ.solutionMethods[0].html : '');
@@ -11232,9 +11586,19 @@
             solContent.className = 'solution-body';
             solContent.innerHTML = sanitizeQuestionHtml(resolvedSolHtml);
             solBox.append(solTitle, solContent);
-            bodyEl.appendChild(solBox);
-            renderKaTeX(solContent);
+            solWrap.appendChild(solBox);
           }
+
+          bodyEl.appendChild(solWrap);
+          solToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const show = solWrap.hidden;
+            solWrap.hidden = !show;
+            solToggleBtn.textContent = show ? 'Hide Solution' : 'Show Solution';
+            if (show) {
+              solWrap.querySelectorAll('.solution-body').forEach((el) => renderKaTeX(el));
+            }
+          });
         } catch (err) {
           bodyEl.textContent = '';
           const errP = document.createElement('p');
@@ -11334,12 +11698,59 @@
         main.setAttribute('tabindex', '0');
         main.setAttribute('aria-expanded', String(isExpanded));
 
+        function stripHtmlPreview(rawHtml) {
+          if (global.StudyHubHelpers && typeof global.StudyHubHelpers.stripHtmlToText === 'function') {
+            return global.StudyHubHelpers.stripHtmlToText(rawHtml);
+          }
+          return String(rawHtml || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function ensureStarredPreviewLoaded(bookmark, targetEl) {
+          if (state.starredPreviewCache[bookmark.id] !== undefined) {
+            targetEl.textContent = state.starredPreviewCache[bookmark.id];
+            return;
+          }
+          const testKey = String(bookmark.testId || '');
+          if (!testKey || state.starredPreviewLoading.has(testKey)) return;
+          state.starredPreviewLoading.add(testKey);
+          fetchTestDataForBookmark(bookmark).then((testData) => {
+            if (testData && Array.isArray(testData.questions)) {
+              testData.questions.forEach((q) => {
+                const bid = getQuestionBookmarkId(testKey, q.id);
+                const plain = stripHtmlPreview(q.questionHtml || '')
+                  .replace(/\$\$?/g, '')
+                  .replace(/\\[a-zA-Z]+/g, '')
+                  .replace(/[{}]/g, '')
+                  .replace(/\s+/g, ' ')
+                  .trim();
+                state.starredPreviewCache[bid] = plain.slice(0, 140) || `Question ${q.num || q.number || ''}`;
+              });
+            }
+            const resolved = state.starredPreviewCache[bookmark.id];
+            if (resolved) {
+              document.querySelectorAll(`[data-starred-preview-id="${bookmark.id}"]`).forEach((el) => {
+                el.textContent = resolved;
+              });
+              if (state.activeTab === 'starred') {
+                document.querySelectorAll('.starred-row-preview[data-test-id="' + testKey + '"]').forEach((el) => {
+                  const id = el.dataset.previewBid;
+                  if (id && state.starredPreviewCache[id]) el.textContent = state.starredPreviewCache[id];
+                });
+              }
+            }
+          }).catch(() => {}).finally(() => {
+            state.starredPreviewLoading.delete(testKey);
+          });
+        }
+
         const qBadge = document.createElement('span');
         qBadge.className = 'starred-q-badge';
         qBadge.textContent = `Q${bm.number}`;
 
         const meta = document.createElement('div');
         meta.className = 'starred-row-meta';
+        meta.style.flex = '1';
+        meta.style.minWidth = '0';
 
         if (showTestMeta) {
           const testName = document.createElement('span');
@@ -11348,18 +11759,19 @@
           meta.appendChild(testName);
         }
 
+        const previewSpan = document.createElement('span');
+        previewSpan.className = 'starred-row-preview';
+        previewSpan.dataset.previewBid = bm.id;
+        previewSpan.dataset.testId = String(bm.testId || '');
+        previewSpan.textContent = state.starredPreviewCache[bm.id] || 'Click to expand question…';
+        meta.appendChild(previewSpan);
+        ensureStarredPreviewLoaded(bm, previewSpan);
+
         if (bm.pyqTag) {
           const pyqTag = document.createElement('span');
           pyqTag.className = 'starred-tag';
           pyqTag.textContent = bm.pyqTag;
           meta.appendChild(pyqTag);
-        }
-
-        if (!bm.pyqTag || showTestMeta) {
-          const subText = document.createElement('span');
-          subText.className = 'starred-row-sub';
-          subText.textContent = showTestMeta ? `· ${bm.subject}` : bm.subject;
-          meta.appendChild(subText);
         }
 
         main.append(qBadge, meta);
@@ -11712,6 +12124,7 @@
       function renderAll() {
         renderBookmarkCountChrome();
         renderReaderCountChrome();
+        renderRecallCountChrome();
         renderPerformanceStrip();
         renderOwnerChrome();
         renderSummaryMeta();
@@ -11722,6 +12135,7 @@
         renderReaderLibrary();
         renderUploadQueue();
         if (state.activeTab === 'starred') renderStarredView();
+        if (state.activeTab === 'recall') renderRecallView();
       }
 
       /* ======================================================================
@@ -11775,8 +12189,9 @@
         const trackedTests = Object.keys(state.attempts).length;
         const starredCount = state.bookmarks.length;
         const packProgressCount = Object.keys(state.readerProgress).length;
+        const recallCount = Object.keys(state.recallProgress || {}).length;
         const vaultCount = state.revisionVault.length;
-        els.backupSummaryText.textContent = `${stats.completedAttempts} attempts across ${trackedTests} tests · ${sessionCount} paused ${sessionCount === 1 ? 'session' : 'sessions'} · ${starredCount} starred ${starredCount === 1 ? 'question' : 'questions'} · ${packProgressCount} reader ${packProgressCount === 1 ? 'pack' : 'packs'} · ${vaultCount} vault ${vaultCount === 1 ? 'card' : 'cards'}`;
+        els.backupSummaryText.textContent = `${stats.completedAttempts} attempts across ${trackedTests} tests · ${sessionCount} paused ${sessionCount === 1 ? 'session' : 'sessions'} · ${starredCount} starred · ${packProgressCount} reader · ${recallCount} recall ${recallCount === 1 ? 'deck' : 'decks'} · ${vaultCount} vault ${vaultCount === 1 ? 'card' : 'cards'}`;
         setAlertBox(els.backupModalStatus, null, '');
         els.clearLocalInitialRow.hidden = false;
         els.clearLocalConfirmRow.hidden = true;
@@ -11786,7 +12201,11 @@
       function openEditModal(item) {
         setAlertBox(els.editModalStatus, null, '');
         const editTitleEl = document.getElementById('editModalTitle');
-        if (editTitleEl) editTitleEl.textContent = isStudyPackItem(item) ? 'Edit Study Pack Details' : 'Edit Test Details';
+        if (editTitleEl) {
+          editTitleEl.textContent = isRecallDeckItem(item)
+            ? 'Edit Recall Deck Details'
+            : (isStudyPackItem(item) ? 'Edit Study Pack Details' : 'Edit Test Details');
+        }
         els.editItemId.value = item.id;
         els.editTitleInput.value = item.title || '';
         els.editSubjectSelect.textContent = '';
@@ -11806,7 +12225,11 @@
         state.deleteTarget = item;
         setAlertBox(els.deleteModalStatus, null, '');
         const delTitleEl = document.getElementById('deleteModalTitle');
-        if (delTitleEl) delTitleEl.textContent = isStudyPackItem(item) ? 'Delete Study Pack' : 'Delete Test';
+        if (delTitleEl) {
+          delTitleEl.textContent = isRecallDeckItem(item)
+            ? 'Delete Recall Deck'
+            : (isStudyPackItem(item) ? 'Delete Study Pack' : 'Delete Test');
+        }
         els.deleteItemTitle.textContent = item.title || item.filename || 'this item';
         els.deleteItemPath.textContent = toRepoPath(item.path || '');
         openModal('deleteModalBackdrop');
@@ -11861,6 +12284,33 @@
             try {
               const text = await file.text();
               const rawObj = JSON.parse(text);
+              const autoDetectedRecallDeck = Boolean(
+                rawObj && (
+                  rawObj.schemaVersion === 'studyhub-recall-v1' ||
+                  String(rawObj.mode || '').toLowerCase().trim() === 'quick-revise'
+                )
+              );
+              if (autoDetectedRecallDeck) {
+                const validation = validateRecallDeck(rawObj);
+                state.queue.push({
+                  queueId: generateId('q'),
+                  file,
+                  isCbt: true,
+                  isRecallDeck: true,
+                  uploadAs: 'recall-deck',
+                  autoDetectedStudyPack: false,
+                  rawObj,
+                  workingObj: rawObj,
+                  validation,
+                  chapterCount: validation.stats.chapterCount,
+                  cardCount: validation.stats.cardCount,
+                  questionCount: validation.stats.cardCount,
+                  title: String(rawObj.title || rawObj.unit || titleFromFilename(file.name)).trim(),
+                  subject: String(rawObj.subject || guessSubject(file.name)).trim(),
+                  tagsText: Array.isArray(rawObj.tags) ? rawObj.tags.join(', ') : ''
+                });
+                continue;
+              }
               const validation = validateStudyHubTest(rawObj);
               const parsed = parseCbtTestJson(rawObj);
               const autoDetectedStudyPack = String((rawObj && rawObj.mode) || '').toLowerCase().trim() === 'study-reader';
@@ -11869,6 +12319,7 @@
                 queueId: generateId('q'),
                 file,
                 isCbt: true,
+                isRecallDeck: false,
                 uploadAs,
                 autoDetectedStudyPack,
                 rawObj,
@@ -11880,13 +12331,14 @@
                 tagsText: parsed.tags.join(', ')
               });
             } catch (err) {
-              errors.push(`"${file.name}": ${err && err.message ? err.message : 'Invalid CBT JSON file.'}`);
+              errors.push(`"${file.name}": ${err && err.message ? err.message : 'Invalid JSON file.'}`);
             }
           } else {
             state.queue.push({
               queueId: generateId('q'),
               file,
               isCbt: false,
+              isRecallDeck: false,
               uploadAs: 'mock-test',
               autoDetectedStudyPack: false,
               questionCount: 0,
@@ -11909,7 +12361,15 @@
             setAlertBox(els.uploadValidationAlert, 'warning', 'Please enter a title for every queued item before publishing.');
             return;
           }
-          if (entry.isCbt) {
+          if (entry.isRecallDeck) {
+            const v = validateRecallDeck(entry.workingObj);
+            entry.validation = v;
+            if (!v.valid) {
+              renderUploadQueue();
+              setAlertBox(els.uploadValidationAlert, 'error', `Cannot publish "${entry.file.name}": ${v.errors[0]}`);
+              return;
+            }
+          } else if (entry.isCbt) {
             const v = validateStudyHubTest(entry.workingObj);
             entry.validation = v;
             if (!v.valid) {
@@ -11935,12 +12395,17 @@
             const entry = batch[i];
             const stepPrefix = total > 1 ? ` (${i + 1}/${total})` : '';
             const basePct = (i / (total + 1)) * 100;
-            const isStudyPack = entry.isCbt && entry.uploadAs === 'study-pack';
+            const isRecallDeck = Boolean(entry.isRecallDeck || entry.uploadAs === 'recall-deck');
+            const isStudyPack = !isRecallDeck && entry.isCbt && entry.uploadAs === 'study-pack';
 
-            setProgress(Math.max(8, basePct + 4), `Reading & sanitizing file${stepPrefix}...`, false);
+            setProgress(Math.max(8, basePct + 4), `Reading & validating file${stepPrefix}...`, false);
             let base64Content;
             let uploadSize = entry.file.size || 0;
-            if (entry.isCbt && entry.workingObj) {
+            if (isRecallDeck && entry.workingObj) {
+              const recallJson = JSON.stringify({ ...entry.workingObj, version: Number(entry.workingObj.version) || 1 }, null, 2) + '\n';
+              base64Content = utf8ToBase64(recallJson);
+              uploadSize = new TextEncoder().encode(recallJson).length;
+            } else if (entry.isCbt && entry.workingObj) {
               const cleanedObj = sanitizeStudyHubTest(entry.workingObj, { stripPrefixes: true });
               if (isStudyPack && !cleanedObj.mode) {
                 cleanedObj.mode = 'study-reader';
@@ -11956,17 +12421,19 @@
             const sanitized = sanitizeFilename(entry.file.name);
             const publicPath = `files/${timestamp}-${sanitized}`;
             const repoPath = toRepoPath(publicPath);
+            const kindLabel = isRecallDeck ? 'recall deck' : (isStudyPack ? 'study pack' : 'test');
 
-            setProgress(Math.max(18, ((i + 0.5) / (total + 1)) * 100), `Uploading ${isStudyPack ? 'study pack' : 'test'}${stepPrefix}...`, false);
-            await putFileToGitHub(cfg, repoPath, base64Content, `Add ${isStudyPack ? 'study pack' : 'test'}: ${entry.title.trim()}`);
+            setProgress(Math.max(18, ((i + 0.5) / (total + 1)) * 100), `Uploading ${kindLabel}${stepPrefix}...`, false);
+            await putFileToGitHub(cfg, repoPath, base64Content, `Add ${kindLabel}: ${entry.title.trim()}`);
 
             newlyUploaded.push({
-              id: generateId(isStudyPack ? 'pack' : 'test'),
+              id: generateId(isRecallDeck ? 'recall' : (isStudyPack ? 'pack' : 'test')),
               title: entry.title.trim(),
               subject: entry.subject,
-              type: isStudyPack ? 'Study Pack' : (entry.isCbt ? 'Native CBT' : 'Interactive Test'),
+              type: isRecallDeck ? 'Recall Deck' : (isStudyPack ? 'Study Pack' : (entry.isCbt ? 'Native CBT' : 'Interactive Test')),
+              ...(isRecallDeck ? { kind: 'recall-deck', chapterCount: entry.chapterCount || 0, cardCount: entry.cardCount || 0 } : {}),
               ...(isStudyPack ? { kind: 'study-pack' } : {}),
-              ...(entry.isCbt ? { format: 'cbt-v1', questionCount: entry.questionCount } : {}),
+              ...(entry.isCbt && !isRecallDeck ? { format: 'cbt-v1', questionCount: entry.questionCount } : {}),
               filename: sanitized,
               path: publicPath,
               size: uploadSize,
@@ -12068,7 +12535,7 @@
 
       function handleExportBackup() {
         const payload = global.StudyHubDB && typeof global.StudyHubDB.buildFullBackupPayload === 'function'
-          ? global.StudyHubDB.buildFullBackupPayload(state.attempts, state.sessions, state.bookmarks, state.readerProgress, state.revisionVault)
+          ? global.StudyHubDB.buildFullBackupPayload(state.attempts, state.sessions, state.bookmarks, state.readerProgress, state.revisionVault, state.recallProgress)
           : buildBackupPayload(state.attempts, state.sessions);
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -12094,22 +12561,25 @@
               state.bookmarks,
               text,
               state.readerProgress,
-              state.revisionVault
+              state.revisionVault,
+              state.recallProgress
             );
             await global.StudyHubDB.replaceMergedBackupInDb(merged);
             state.attempts = merged.attempts;
             state.sessions = merged.sessions;
             state.readerProgress = merged.readerProgress || {};
+            state.recallProgress = merged.recallProgress || {};
             state.revisionVault = merged.revisionVault || [];
             setBookmarksState(merged.bookmarks);
             renderQuickReviseCountChrome();
             renderAll();
             if (state.activeTab === 'quick-revise') renderQuickReviseView();
+            if (state.activeTab === 'recall') renderRecallView();
             openBackupModal();
             setAlertBox(
               els.backupModalStatus,
               'success',
-              `Imported ${merged.addedAttempts} new ${merged.addedAttempts === 1 ? 'attempt' : 'attempts'}, ${merged.addedSessions} ${merged.addedSessions === 1 ? 'session' : 'sessions'}, ${merged.addedBookmarks} starred ${merged.addedBookmarks === 1 ? 'question' : 'questions'}, ${merged.addedReaderProgress || 0} reader ${merged.addedReaderProgress === 1 ? 'pack' : 'packs'}, and ${merged.addedRevisionVault || 0} Quick Revise ${merged.addedRevisionVault === 1 ? 'card' : 'cards'}.`
+              `Imported ${merged.addedAttempts} attempts, ${merged.addedSessions} sessions, ${merged.addedBookmarks} starred, ${merged.addedReaderProgress || 0} reader, ${merged.addedRecallProgress || 0} recall, and ${merged.addedRevisionVault || 0} Quick Revise cards.`
             );
             showToast('IndexedDB backup history merged');
             if (global.StudyHubCloud && typeof global.StudyHubCloud.syncNowWithCloud === 'function') {
@@ -12194,6 +12664,9 @@
         els.navTestsTabBtn.addEventListener('click', () => setActiveTopNavTab('tests'));
         if (els.navReaderTabBtn) {
           els.navReaderTabBtn.addEventListener('click', () => setActiveTopNavTab('reader'));
+        }
+        if (els.navRecallTabBtn) {
+          els.navRecallTabBtn.addEventListener('click', () => setActiveTopNavTab('recall'));
         }
         els.navStarredTabBtn.addEventListener('click', () => setActiveTopNavTab('starred'));
         if (els.navQuickReviseTabBtn) {
@@ -12843,6 +13316,7 @@
             state.attempts = dbData.attempts || {};
             state.sessions = dbData.sessions || {};
             state.readerProgress = dbData.readerProgress || {};
+            state.recallProgress = dbData.recallProgress || {};
             state.revisionVault = dbData.revisionVault || [];
             setBookmarksState(dbData.bookmarks || []);
             renderQuickReviseCountChrome();
@@ -12853,6 +13327,7 @@
             state.attempts = {};
             state.sessions = {};
             state.readerProgress = {};
+            state.recallProgress = {};
             state.revisionVault = [];
             setBookmarksState([]);
             renderQuickReviseCountChrome();
@@ -12861,6 +13336,7 @@
 
         renderAll();
         if (state.activeTab === 'quick-revise') renderQuickReviseView();
+        if (state.activeTab === 'recall') renderRecallView();
         loadLibrary();
 
         const cloudMount = document.getElementById('cloudAuthMount');
@@ -12873,11 +13349,13 @@
           global.StudyHubCloud.setOnCloudDataMerged((merged) => {
             state.attempts = merged.attempts || {};
             state.readerProgress = merged.readerProgress || {};
+            state.recallProgress = merged.recallProgress || {};
             state.revisionVault = merged.revisionVault || [];
             setBookmarksState(merged.bookmarks || []);
             renderQuickReviseCountChrome();
             renderAll();
             if (state.activeTab === 'quick-revise') renderQuickReviseView();
+            if (state.activeTab === 'recall') renderRecallView();
             if (state.activeTab === 'starred') renderStarredView();
             if (merged.pulledCount > 0) {
               showToast(`Synced ${merged.pulledCount} ${merged.pulledCount === 1 ? 'record' : 'records'} from cloud`);

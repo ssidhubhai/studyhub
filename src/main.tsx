@@ -28,6 +28,7 @@ import { PdfExportModal, PdfExportStage } from './components/PdfExportModal';
 import { PdfPrintPayload, PdfPrintView } from './components/PdfPrintView';
 import { StudyReader, StudyReaderProps } from './components/StudyReader';
 import { QuickReviseView, QuickReviseViewProps } from './components/QuickReviseView';
+import { RecallView, RecallViewProps } from './components/RecallView';
 import { CloudAuthControl, CloudAuthControlProps } from './components/CloudAuthControl';
 import { StudyHubCloud } from './lib/cloudSync';
 import {
@@ -35,7 +36,15 @@ import {
   filterRevisionVaultItems,
   computeRevisionVaultCounts,
   buildVaultSourceLabel,
+  isRedundantVaultTitle,
+  stripHtmlToText,
 } from './lib/vault-helpers';
+import {
+  validateRecallDeck,
+  isRecallDeckObject,
+  normalizeRecallDeck,
+  computeDeckMastery,
+} from './lib/recall-helpers';
 import './index.css';
 
 let examTimerRoot: Root | null = null;
@@ -44,6 +53,7 @@ let pdfModalRoot: Root | null = null;
 let pdfPrintRoot: Root | null = null;
 let studyReaderRoot: Root | null = null;
 let quickReviseRoot: Root | null = null;
+let recallRoot: Root | null = null;
 let cloudAuthRoot: Root | null = null;
 let activePdfCloseHandler: (() => void) | null = null;
 
@@ -67,6 +77,8 @@ export interface StudyHubReactBridge {
   unmountStudyReader: () => void;
   renderQuickRevise: (mountEl: HTMLElement | null, props: QuickReviseViewProps) => void;
   unmountQuickRevise: () => void;
+  renderRecallView: (mountEl: HTMLElement | null, props: RecallViewProps) => void;
+  unmountRecallView: () => void;
   renderCloudAuthControl: (mountEl: HTMLElement | null, props?: CloudAuthControlProps) => void;
   unmountCloudAuthControl: () => void;
   openPdfExportPicker: (payload: Omit<PdfPrintPayload, 'mode'>) => void;
@@ -131,6 +143,20 @@ const StudyHubReact: StudyHubReactBridge = {
   unmountQuickRevise() {
     if (quickReviseRoot) {
       quickReviseRoot.render(null);
+    }
+  },
+
+  renderRecallView(mountEl, props) {
+    if (!mountEl) return;
+    if (!recallRoot) {
+      recallRoot = createRoot(mountEl);
+    }
+    recallRoot.render(<RecallView {...props} />);
+  },
+
+  unmountRecallView() {
+    if (recallRoot) {
+      recallRoot.render(null);
     }
   },
 
@@ -344,6 +370,12 @@ declare global {
       filterRevisionVaultItems: typeof filterRevisionVaultItems;
       computeRevisionVaultCounts: typeof computeRevisionVaultCounts;
       buildVaultSourceLabel: typeof buildVaultSourceLabel;
+      isRedundantVaultTitle: typeof isRedundantVaultTitle;
+      stripHtmlToText: typeof stripHtmlToText;
+      validateRecallDeck: typeof validateRecallDeck;
+      isRecallDeckObject: typeof isRecallDeckObject;
+      normalizeRecallDeck: typeof normalizeRecallDeck;
+      computeDeckMastery: typeof computeDeckMastery;
       LruCache: typeof LruCache;
     };
     StudyHubReact?: StudyHubReactBridge;
@@ -371,6 +403,12 @@ window.StudyHubHelpers = {
   filterRevisionVaultItems,
   computeRevisionVaultCounts,
   buildVaultSourceLabel,
+  isRedundantVaultTitle,
+  stripHtmlToText,
+  validateRecallDeck,
+  isRecallDeckObject,
+  normalizeRecallDeck,
+  computeDeckMastery,
   LruCache,
 };
 window.StudyHubReact = StudyHubReact;

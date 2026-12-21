@@ -174,6 +174,33 @@ service cloud.firestore {
         && isValidSyncedAt(data);
     }
 
+    function isValidRecallProgress(data, deckId) {
+      let required = [
+        'deckId',
+        'masteredIds',
+        'forgotIds',
+        'updatedAt',
+        'syncedAt'
+      ];
+      let allowed = [
+        'deckId',
+        'masteredIds',
+        'forgotIds',
+        'lastChapterId',
+        'updatedAt',
+        'syncedAt'
+      ];
+      return data.keys().hasAll(required)
+        && data.keys().hasOnly(allowed)
+        && data.deckId == deckId
+        && isValidId(data.deckId)
+        && data.masteredIds is list && data.masteredIds.size() <= 2000
+        && data.forgotIds is list && data.forgotIds.size() <= 2000
+        && (!('lastChapterId' in data) || isBoundedString(data.lastChapterId, 120))
+        && isNonEmptyBoundedString(data.updatedAt, 64)
+        && isValidSyncedAt(data);
+    }
+
     match /users/{userId} {
       allow read, write: if false;
 
@@ -231,6 +258,19 @@ service cloud.firestore {
           && request.resource.data.id == resource.data.id
           && request.resource.data.createdAt == resource.data.createdAt;
         allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /recallProgress/{deckId} {
+        allow get: if isOwner(userId) && isValidId(deckId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(deckId)
+          && isValidRecallProgress(request.resource.data, deckId);
+        allow update: if isOwner(userId)
+          && isValidId(deckId)
+          && isValidRecallProgress(request.resource.data, deckId)
+          && request.resource.data.deckId == resource.data.deckId;
+        allow delete: if isOwner(userId) && isValidId(deckId);
       }
     }
   }

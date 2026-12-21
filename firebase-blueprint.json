@@ -101,6 +101,20 @@
         "syncedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "subject", "status", "type", "createdAt"]
+    },
+    "RecallProgressRecord": {
+      "title": "RecallProgressRecord",
+      "description": "Recall deck mastery progress storing mastered and forgot card IDs per unit deck.",
+      "type": "object",
+      "properties": {
+        "deckId": { "type": "string" },
+        "masteredIds": { "type": "array" },
+        "forgotIds": { "type": "array" },
+        "lastChapterId": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "syncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deckId", "masteredIds", "forgotIds", "updatedAt"]
     }
   },
   "auth": {
@@ -122,6 +136,10 @@
     "/users/{userId}/revisionVault/{itemId}": {
       "schema": "RevisionVaultItem",
       "description": "User-owned Quick Revise formula/concept cards."
+    },
+    "/users/{userId}/recallProgress/{deckId}": {
+      "schema": "RecallProgressRecord",
+      "description": "User-owned Recall Deck mastery and loop progress."
     }
   }
 }

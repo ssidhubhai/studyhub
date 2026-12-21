@@ -2,9 +2,11 @@ import {
   AttemptRecord,
   BookmarkRecord,
   ReaderProgressRecord,
+  RecallProgressRecord,
   RevisionVaultItem,
   normalizeBookmarkRecord,
   normalizeReaderProgressRecord,
+  normalizeRecallProgressRecord,
   normalizeRevisionVaultItem,
   sanitizeAttemptForStorage,
 } from './db';
@@ -14,6 +16,7 @@ export interface LocalSyncSnapshot {
   bookmarks: BookmarkRecord[];
   readerProgress: Record<string, ReaderProgressRecord>;
   revisionVault: RevisionVaultItem[];
+  recallProgress?: Record<string, RecallProgressRecord>;
 }
 
 export interface CloudSyncSnapshot {
@@ -21,6 +24,7 @@ export interface CloudSyncSnapshot {
   bookmarks: BookmarkRecord[];
   readerProgress: ReaderProgressRecord[];
   revisionVault: RevisionVaultItem[];
+  recallProgress?: RecallProgressRecord[];
 }
 
 export interface MergeCollectionResult<TState, TItem> {
@@ -34,17 +38,20 @@ export interface MergeAllResult {
   bookmarks: BookmarkRecord[];
   readerProgress: Record<string, ReaderProgressRecord>;
   revisionVault: RevisionVaultItem[];
+  recallProgress: Record<string, RecallProgressRecord>;
   toWriteLocal: {
     attempts: AttemptRecord[];
     bookmarks: BookmarkRecord[];
     readerProgress: ReaderProgressRecord[];
     revisionVault: RevisionVaultItem[];
+    recallProgress: RecallProgressRecord[];
   };
   toPushCloud: {
     attempts: AttemptRecord[];
     bookmarks: BookmarkRecord[];
     readerProgress: ReaderProgressRecord[];
     revisionVault: RevisionVaultItem[];
+    recallProgress: RecallProgressRecord[];
   };
   localChanged: boolean;
   pushedCount: number;
@@ -302,6 +309,94 @@ export function mergeRevisionVaultForSync(
   return { merged: mergedList, toWriteLocal, toPushCloud };
 }
 
+export function mergeRecallProgressForSync(
+  localMap: Record<string, RecallProgressRecord>,
+  cloudList: RecallProgressRecord[],
+): MergeCollectionResult<Record<string, RecallProgressRecord>, RecallProgressRecord> {
+  const localById = new Map<string, RecallProgressRecord>();
+  if (localMap && typeof localMap === 'object') {
+    for (const [did, raw] of Object.entries(localMap)) {
+      const norm = normalizeRecallProgressRecord({ ...(raw || {}), deckId: (raw && raw.deckId) || did });
+      if (norm) localById.set(norm.deckId, norm);
+    }
+  }
+
+  const cloudById = new Map<string, RecallProgressRecord>();
+  for (const raw of cloudList || []) {
+    const norm = normalizeRecallProgressRecord(raw);
+    if (norm) cloudById.set(norm.deckId, norm);
+  }
+
+  const allIds = new Set([...localById.keys(), ...cloudById.keys()]);
+  const mergedMap: Record<string, RecallProgressRecord> = {};
+  const toWriteLocal: RecallProgressRecord[] = [];
+  const toPushCloud: RecallProgressRecord[] = [];
+
+  for (const deckId of allIds) {
+    const local = localById.get(deckId);
+    const cloud = cloudById.get(deckId);
+
+    if (local && !cloud) {
+      mergedMap[deckId] = local;
+      toPushCloud.push(local);
+    } else if (!local && cloud) {
+      mergedMap[deckId] = cloud;
+      toWriteLocal.push(cloud);
+    } else if (local && cloud) {
+      const localTs = parseTimestampMs(local.updatedAt);
+      const cloudTs = parseTimestampMs(cloud.updatedAt);
+      const cloudNewer = cloudTs > localTs;
+      const localNewer = localTs > cloudTs;
+
+      // Union mastered IDs only if tie/newer; respect newer unmaster when explicitly forgot later
+      const winner = cloudNewer ? cloud : local;
+      const loser = cloudNewer ? local : cloud;
+      const mergedMastered = new Set(winner.masteredIds);
+      const winnerForgot = new Set(winner.forgotIds);
+      for (const id of loser.masteredIds) {
+        if (!winnerForgot.has(id)) mergedMastered.add(id);
+      }
+      const mergedForgot = Array.from(
+        new Set([...winner.forgotIds, ...loser.forgotIds.filter((id) => !mergedMastered.has(id))]),
+      ).filter((id) => !mergedMastered.has(id));
+
+      const merged: RecallProgressRecord = {
+        deckId,
+        masteredIds: Array.from(mergedMastered),
+        forgotIds: mergedForgot,
+        ...(winner.lastChapterId
+          ? { lastChapterId: winner.lastChapterId }
+          : loser.lastChapterId
+            ? { lastChapterId: loser.lastChapterId }
+            : {}),
+        updatedAt: winner.updatedAt,
+      };
+      mergedMap[deckId] = merged;
+
+      const localSet = new Set(local.masteredIds);
+      const cloudSet = new Set(cloud.masteredIds);
+      const localForgotSet = new Set(local.forgotIds);
+      const cloudForgotSet = new Set(cloud.forgotIds);
+
+      const localNeedsUpdate =
+        cloudNewer ||
+        merged.masteredIds.length !== localSet.size ||
+        merged.forgotIds.length !== localForgotSet.size ||
+        merged.masteredIds.some((id) => !localSet.has(id));
+      const cloudNeedsUpdate =
+        localNewer ||
+        merged.masteredIds.length !== cloudSet.size ||
+        merged.forgotIds.length !== cloudForgotSet.size ||
+        merged.masteredIds.some((id) => !cloudSet.has(id));
+
+      if (localNeedsUpdate) toWriteLocal.push(merged);
+      if (cloudNeedsUpdate) toPushCloud.push(merged);
+    }
+  }
+
+  return { merged: mergedMap, toWriteLocal, toPushCloud };
+}
+
 export function mergeAllCloudRecords(
   local: LocalSyncSnapshot,
   cloud: CloudSyncSnapshot,
@@ -310,35 +405,41 @@ export function mergeAllCloudRecords(
   const bmRes = mergeBookmarksForSync(local.bookmarks || [], cloud.bookmarks || []);
   const rpRes = mergeReaderProgressForSync(local.readerProgress || {}, cloud.readerProgress || []);
   const rvRes = mergeRevisionVaultForSync(local.revisionVault || [], cloud.revisionVault || []);
+  const rcRes = mergeRecallProgressForSync(local.recallProgress || {}, cloud.recallProgress || []);
 
   const pulledCount =
     attRes.toWriteLocal.length +
     bmRes.toWriteLocal.length +
     rpRes.toWriteLocal.length +
-    rvRes.toWriteLocal.length;
+    rvRes.toWriteLocal.length +
+    rcRes.toWriteLocal.length;
 
   const pushedCount =
     attRes.toPushCloud.length +
     bmRes.toPushCloud.length +
     rpRes.toPushCloud.length +
-    rvRes.toPushCloud.length;
+    rvRes.toPushCloud.length +
+    rcRes.toPushCloud.length;
 
   return {
     attempts: attRes.merged,
     bookmarks: bmRes.merged,
     readerProgress: rpRes.merged,
     revisionVault: rvRes.merged,
+    recallProgress: rcRes.merged,
     toWriteLocal: {
       attempts: attRes.toWriteLocal,
       bookmarks: bmRes.toWriteLocal,
       readerProgress: rpRes.toWriteLocal,
       revisionVault: rvRes.toWriteLocal,
+      recallProgress: rcRes.toWriteLocal,
     },
     toPushCloud: {
       attempts: attRes.toPushCloud,
       bookmarks: bmRes.toPushCloud,
       readerProgress: rpRes.toPushCloud,
       revisionVault: rvRes.toPushCloud,
+      recallProgress: rcRes.toPushCloud,
     },
     localChanged: pulledCount > 0,
     pushedCount,

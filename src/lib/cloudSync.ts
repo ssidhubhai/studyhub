@@ -18,10 +18,12 @@ import {
   AttemptRecord,
   BookmarkRecord,
   ReaderProgressRecord,
+  RecallProgressRecord,
   RevisionVaultItem,
   StudyHubDB,
   normalizeBookmarkRecord,
   normalizeReaderProgressRecord,
+  normalizeRecallProgressRecord,
   normalizeRevisionVaultItem,
   sanitizeAttemptForStorage,
 } from './db';
@@ -171,12 +173,28 @@ function sanitizeVaultPayload(item: RevisionVaultItem): {
   return { payload, skippedOversizedImage };
 }
 
+function sanitizeRecallProgressPayload(
+  progress: RecallProgressRecord,
+): Record<string, unknown> | null {
+  const norm = normalizeRecallProgressRecord(progress);
+  if (!norm || !isSafeDocId(norm.deckId)) return null;
+  return stripUndefined({
+    deckId: norm.deckId,
+    masteredIds: norm.masteredIds.slice(0, 2000),
+    forgotIds: norm.forgotIds.slice(0, 2000),
+    lastChapterId: norm.lastChapterId ? norm.lastChapterId.slice(0, 120) : undefined,
+    updatedAt: norm.updatedAt.slice(0, 64),
+    syncedAt: serverTimestamp(),
+  });
+}
+
 type SnapshotListener = (snapshot: CloudAuthSnapshot) => void;
 type DataMergedListener = (merged: {
   attempts: Record<string, AttemptRecord[]>;
   bookmarks: BookmarkRecord[];
   readerProgress: Record<string, ReaderProgressRecord>;
   revisionVault: RevisionVaultItem[];
+  recallProgress: Record<string, RecallProgressRecord>;
   pulledCount: number;
   pushedCount: number;
 }) => void;
@@ -445,6 +463,33 @@ export async function deleteRevisionVaultItemCloud(id: string): Promise<void> {
   }
 }
 
+export async function pushRecallProgress(progress: RecallProgressRecord): Promise<void> {
+  const uid = auth?.currentUser?.uid;
+  if (!db || !uid || !progress) return;
+  const payload = sanitizeRecallProgressPayload(progress);
+  if (!payload) return;
+  const path = `users/${uid}/recallProgress/${progress.deckId}`;
+  try {
+    await setDoc(doc(db, 'users', uid, 'recallProgress', progress.deckId), payload);
+    if (snapshot.status === 'offline' || snapshot.status === 'error') {
+      setStatus('synced', null);
+    }
+  } catch (err) {
+    handleBackgroundWriteError(err, OperationType.WRITE, path);
+  }
+}
+
+export async function deleteRecallProgressCloud(deckId: string): Promise<void> {
+  const uid = auth?.currentUser?.uid;
+  if (!db || !uid || !isSafeDocId(deckId)) return;
+  const path = `users/${uid}/recallProgress/${deckId}`;
+  try {
+    await deleteDoc(doc(db, 'users', uid, 'recallProgress', deckId));
+  } catch (err) {
+    handleBackgroundWriteError(err, OperationType.DELETE, path);
+  }
+}
+
 export async function syncNowWithCloud(): Promise<boolean> {
   const user = auth?.currentUser;
   if (!db || !user) return false;
@@ -455,18 +500,21 @@ export async function syncNowWithCloud(): Promise<boolean> {
     setStatus('syncing', 'Syncing...');
 
     try {
-      const [localAttempts, localBookmarks, localReaderProgress, localVault] = await Promise.all([
-        StudyHubDB.getAllAttemptsMap(),
-        StudyHubDB.getAllBookmarks(),
-        StudyHubDB.getAllReaderProgressMap(),
-        StudyHubDB.getAllRevisionVaultItems(),
-      ]);
+      const [localAttempts, localBookmarks, localReaderProgress, localVault, localRecallProgress] =
+        await Promise.all([
+          StudyHubDB.getAllAttemptsMap(),
+          StudyHubDB.getAllBookmarks(),
+          StudyHubDB.getAllReaderProgressMap(),
+          StudyHubDB.getAllRevisionVaultItems(),
+          StudyHubDB.getAllRecallProgressMap(),
+        ]);
 
-      const [attSnap, bmSnap, rpSnap, rvSnap] = await Promise.all([
+      const [attSnap, bmSnap, rpSnap, rvSnap, rcSnap] = await Promise.all([
         getDocs(query(collection(db!, 'users', uid, 'attempts'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'bookmarks'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'readerProgress'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'revisionVault'), limit(SYNC_QUERY_LIMIT))),
+        getDocs(query(collection(db!, 'users', uid, 'recallProgress'), limit(SYNC_QUERY_LIMIT))),
       ]);
 
       const cloudAttempts: AttemptRecord[] = attSnap.docs
@@ -485,18 +533,24 @@ export async function syncNowWithCloud(): Promise<boolean> {
         .map((d) => normalizeRevisionVaultItem(stripSyncedMeta(d.data() as Record<string, unknown>)))
         .filter((v): v is RevisionVaultItem => v !== null);
 
+      const cloudRecallProgress: RecallProgressRecord[] = rcSnap.docs
+        .map((d) => normalizeRecallProgressRecord(stripSyncedMeta(d.data() as Record<string, unknown>)))
+        .filter((r): r is RecallProgressRecord => r !== null);
+
       const merged = mergeAllCloudRecords(
         {
           attempts: localAttempts,
           bookmarks: localBookmarks,
           readerProgress: localReaderProgress,
           revisionVault: localVault,
+          recallProgress: localRecallProgress,
         },
         {
           attempts: cloudAttempts,
           bookmarks: cloudBookmarks,
           readerProgress: cloudReaderProgress,
           revisionVault: cloudVault,
+          recallProgress: cloudRecallProgress,
         },
       );
 
@@ -512,6 +566,9 @@ export async function syncNowWithCloud(): Promise<boolean> {
       }
       if (merged.toWriteLocal.revisionVault.length > 0) {
         await Promise.all(merged.toWriteLocal.revisionVault.map((v) => StudyHubDB.putRevisionVaultItem(v)));
+      }
+      if (merged.toWriteLocal.recallProgress.length > 0) {
+        await Promise.all(merged.toWriteLocal.recallProgress.map((rc) => StudyHubDB.saveRecallProgress(rc)));
       }
 
       // Push local-only / newer records to Firestore (skipping active sessions & test .json files)
@@ -541,6 +598,12 @@ export async function syncNowWithCloud(): Promise<boolean> {
           pushTasks.push(setDoc(doc(db!, 'users', uid, 'revisionVault', v.id), payload));
         }
       }
+      for (const rc of merged.toPushCloud.recallProgress) {
+        const payload = sanitizeRecallProgressPayload(rc);
+        if (payload) {
+          pushTasks.push(setDoc(doc(db!, 'users', uid, 'recallProgress', rc.deckId), payload));
+        }
+      }
 
       if (pushTasks.length > 0) {
         await Promise.all(pushTasks);
@@ -552,6 +615,7 @@ export async function syncNowWithCloud(): Promise<boolean> {
           bookmarks: merged.bookmarks,
           readerProgress: merged.readerProgress,
           revisionVault: merged.revisionVault,
+          recallProgress: merged.recallProgress,
           pulledCount: merged.pulledCount,
           pushedCount: merged.pushedCount,
         });
@@ -593,6 +657,8 @@ export const StudyHubCloud = {
   deleteReaderProgressCloud,
   pushRevisionVaultItem,
   deleteRevisionVaultItemCloud,
+  pushRecallProgress,
+  deleteRecallProgressCloud,
   setOnCloudDataMerged,
   getCloudAuthSnapshot,
   subscribeCloudAuth,

@@ -30,8 +30,21 @@ import {
   computeRevisionVaultCounts,
   buildVaultSourceLabel,
   estimateDataUrlBytes,
+  isRedundantVaultTitle,
   MAX_VAULT_IMAGE_BYTES,
 } from '../src/lib/vault-helpers';
+import {
+  RECALL_SCHEMA_VERSION,
+  validateRecallDeck,
+  isRecallDeckObject,
+  createEmptyRecallProgress,
+  markCardMastered,
+  markCardForgot,
+  requeueForgotCard,
+  filterRecallCards,
+  computeDeckMastery,
+  getNextSequentialCardId,
+} from '../src/lib/recall-helpers';
 import { LruCache } from '../src/lib/lru-cache';
 import {
   buildPortableReportHtml,
@@ -45,7 +58,7 @@ import {
   computePackProgressSummary,
 } from '../src/lib/reader-helpers';
 import { normalizeLatexSpacingSuperscripts } from '../src/lib/render-utils';
-import { mergeAllCloudRecords } from '../src/lib/cloud-merge';
+import { mergeAllCloudRecords, mergeRecallProgressForSync } from '../src/lib/cloud-merge';
 
 function loadStudyHubCore() {
   const htmlPath = path.resolve(process.cwd(), 'index.html');
@@ -1004,7 +1017,7 @@ test('IndexedDB backup payload and mergeFullBackupPayload merge attempts, newest
     ],
   );
 
-  assert.equal(incomingPayload.version, 4);
+  assert.equal(incomingPayload.version, 5);
   assert.equal(JSON.stringify(incomingPayload).includes('data:image/'), false);
 
   const merged = mergeFullBackupPayload(
@@ -1209,7 +1222,7 @@ test('readerProgress serializes in backups, merges across devices, and keeps Stu
     },
   );
 
-  assert.equal(backupPayload.version, 4);
+  assert.equal(backupPayload.version, 5);
   assert.equal(Object.keys(backupPayload.readerProgress).length, 2);
 
   const merged = mergeFullBackupPayload(
@@ -1360,7 +1373,7 @@ test('revisionVault filtering, counts, and backup merge deduplicate and preserve
 
   // Backup serialization & merge deduplication
   const exported = buildFullBackupPayload({}, {}, [], {}, existingVault);
-  assert.equal(exported.version, 4);
+  assert.equal(exported.version, 5);
   assert.equal(exported.revisionVault.length, 3);
 
   const incomingJson = JSON.stringify({
@@ -1640,6 +1653,239 @@ test('estimateDataUrlBytes computes accurate payload size against 350 KB Firesto
   assert.equal(MAX_VAULT_IMAGE_BYTES, 350 * 1024);
   const big = `data:image/webp;base64,${'A'.repeat(480_000)}`;
   assert.ok(estimateDataUrlBytes(big) > MAX_VAULT_IMAGE_BYTES);
+});
+
+test('validateRecallDeck enforces schemaVersion, chapters/cards, unique IDs, valid chapterIds, and scans control chars', () => {
+  const validDeck = {
+    schemaVersion: RECALL_SCHEMA_VERSION,
+    mode: 'quick-revise',
+    title: 'Electrostatics Formula Deck',
+    subject: 'Physics',
+    version: 1,
+    chapters: [
+      { id: 'ch1', title: 'Coulomb & Field' },
+      { id: 'ch2', title: 'Gauss Law & Flux' },
+    ],
+    cards: [
+      {
+        id: 'c-1',
+        chapterId: 'ch1',
+        type: 'formula',
+        prompt: 'Electric field of an infinite line charge at distance $r$?',
+        hint: 'Use linear charge density $\\lambda$.',
+        answerHtml: '$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$',
+        yaadRakhna: 'Inversely proportional to $r$, not $r^2$!',
+      },
+      {
+        id: 'c-2',
+        chapterId: 'ch2',
+        type: 'trap',
+        prompt: 'Net flux through a closed cube enclosing dipole $p$?',
+        answerHtml: '$\\Phi = 0$',
+        yaadRakhna: 'Total enclosed charge of a dipole is zero.',
+      },
+    ],
+  };
+
+  assert.equal(isRecallDeckObject(validDeck), true);
+  assert.equal(isRecallDeckObject({ schemaVersion: 'studyhub-cbt-v1' }), false);
+
+  const okRes = validateRecallDeck(validDeck);
+  assert.equal(okRes.valid, true);
+  assert.equal(okRes.errors.length, 0);
+  assert.deepEqual(okRes.stats, {
+    chapterCount: 2,
+    cardCount: 2,
+    formulaCount: 1,
+    processCount: 0,
+    trapCount: 1,
+  });
+
+  const coreOk = core.validateRecallDeck(validDeck);
+  assert.equal(coreOk.valid, true);
+  assert.equal(coreOk.errors.length, 0);
+
+  // Wrong schemaVersion
+  assert.equal(validateRecallDeck({ ...validDeck, schemaVersion: 'wrong-v1' }).valid, false);
+  assert.equal(core.validateRecallDeck({ ...validDeck, schemaVersion: 'wrong-v1' }).valid, false);
+
+  // Empty chapters / cards
+  assert.equal(validateRecallDeck({ ...validDeck, chapters: [] }).valid, false);
+  assert.equal(validateRecallDeck({ ...validDeck, cards: [] }).valid, false);
+
+  // Duplicate card IDs + invalid chapterId
+  const dupAndBadChapter = {
+    ...validDeck,
+    cards: [
+      { ...validDeck.cards[0], id: 'dup-1' },
+      { ...validDeck.cards[1], id: 'dup-1', chapterId: 'missing-ch' },
+    ],
+  };
+  const dupRes = validateRecallDeck(dupAndBadChapter);
+  assert.equal(dupRes.valid, false);
+  assert.ok(dupRes.errors.some((e) => /duplicate.*dup-1/i.test(e)));
+  assert.ok(dupRes.errors.some((e) => /chapterId.*missing-ch/i.test(e)));
+
+  const coreDup = core.validateRecallDeck(dupAndBadChapter);
+  assert.equal(coreDup.valid, false);
+  assert.ok(coreDup.errors.some((e: string) => /duplicate.*dup-1/i.test(e)));
+  assert.ok(coreDup.errors.some((e: string) => /chapterId.*missing-ch/i.test(e)));
+
+  // Corrupted LaTeX control characters across prompt, hint, answerHtml, yaadRakhna
+  const corruptedDeck = {
+    ...validDeck,
+    cards: [
+      {
+        id: 'ctrl-1',
+        chapterId: 'ch1',
+        type: 'formula',
+        prompt: 'Find $\u0008eta$',
+        hint: 'Use $\u000crac{a}{b}$',
+        answerHtml: '$\\sin \u0009heta$',
+        yaadRakhna: 'Density $\u000dho$ stays constant',
+      },
+    ],
+  };
+  const ctrlRes = validateRecallDeck(corruptedDeck);
+  assert.equal(ctrlRes.valid, false);
+  assert.ok(ctrlRes.errors.some((e) => e.includes('.prompt')));
+  assert.ok(ctrlRes.errors.some((e) => e.includes('.hint')));
+  assert.ok(ctrlRes.errors.some((e) => e.includes('.answerHtml')));
+  assert.ok(ctrlRes.errors.some((e) => e.includes('.yaadRakhna')));
+
+  const coreCtrl = core.validateRecallDeck(corruptedDeck);
+  assert.equal(coreCtrl.valid, false);
+  assert.ok(coreCtrl.errors.some((e: string) => e.includes('.prompt')));
+  assert.ok(coreCtrl.errors.some((e: string) => e.includes('.hint')));
+  assert.ok(coreCtrl.errors.some((e: string) => e.includes('.answerHtml')));
+  assert.ok(coreCtrl.errors.some((e: string) => e.includes('.yaadRakhna')));
+});
+
+test('recallProgress mastery, forgot re-queue, filtering, sequential ID, and isolation helpers work cleanly', () => {
+  let prog = createEmptyRecallProgress('deck-1');
+  prog = markCardForgot(prog, 'deck-1', 'c1', '2026-12-20T10:01:00.000Z');
+  assert.deepEqual(prog.forgotIds, ['c1']);
+  assert.deepEqual(prog.masteredIds, []);
+
+  // Mastering moves card out of forgotIds into masteredIds
+  prog = markCardMastered(prog, 'deck-1', 'c1', '2026-12-20T10:02:00.000Z');
+  assert.deepEqual(prog.masteredIds, ['c1']);
+  assert.deepEqual(prog.forgotIds, []);
+
+  // Forgetting a mastered card removes it from masteredIds
+  prog = markCardForgot(prog, 'deck-1', 'c1', '2026-12-20T10:03:00.000Z');
+  assert.deepEqual(prog.masteredIds, []);
+  assert.deepEqual(prog.forgotIds, ['c1']);
+
+  // Re-queuing puts card 3-5 spots ahead (gap: 4) and clamps at end
+  const q1 = requeueForgotCard(['c1', 'c2', 'c3', 'c4', 'c5', 'c6'], 0, { gap: 4 });
+  assert.deepEqual(q1, ['c1', 'c2', 'c3', 'c4', 'c5', 'c1', 'c6']);
+
+  const qShort = requeueForgotCard(['c1', 'c2'], 0, { gap: 4 });
+  assert.deepEqual(qShort, ['c1', 'c2', 'c1']);
+
+  const mastery = computeDeckMastery(
+    [
+      { id: 'c1', chapterId: 'ch1', type: 'formula', prompt: 'p1', answerHtml: 'a1' },
+      { id: 'c2', chapterId: 'ch1', type: 'formula', prompt: 'p2', answerHtml: 'a2' },
+      { id: 'c3', chapterId: 'ch1', type: 'formula', prompt: 'p3', answerHtml: 'a3' },
+      { id: 'c4', chapterId: 'ch1', type: 'formula', prompt: 'p4', answerHtml: 'a4' },
+    ],
+    {
+      deckId: 'deck-1',
+      masteredIds: ['c1', 'c3', 'stale-id'],
+      forgotIds: ['c2', 'c3'],
+      updatedAt: '2026-12-20T10:03:00.000Z',
+    },
+  );
+  assert.deepEqual(mastery, { mastered: 2, forgot: 1, total: 4, percent: 50 });
+
+  // Sequential ID generation preserves existing prefix/width
+  assert.equal(getNextSequentialCardId([{ id: 'card-01' }, { id: 'card-09' }]), 'card-10');
+  assert.equal(getNextSequentialCardId([{ id: '1' }, { id: '4' }]), 'c5');
+  assert.equal(getNextSequentialCardId([]), 'c1');
+
+  // Filtering by chapter, type, and status
+  const cards = [
+    { id: 'c1', chapterId: 'ch1', type: 'formula' as const, prompt: 'Gauss law', answerHtml: 'a1' },
+    { id: 'c2', chapterId: 'ch1', type: 'trap' as const, prompt: 'Dipole flux', answerHtml: 'a2' },
+    { id: 'c3', chapterId: 'ch2', type: 'process' as const, prompt: 'SN1 steps', answerHtml: 'a3' },
+  ];
+  assert.deepEqual(
+    filterRecallCards(cards, new Set(['c1']), { chapterId: 'ch1', type: 'trap', status: 'to-learn' }).map((c) => c.id),
+    ['c2'],
+  );
+  assert.deepEqual(
+    filterRecallCards(cards, new Set(['c1', 'c3']), { chapterId: 'All', type: 'All', status: 'mastered' }).map((c) => c.id),
+    ['c1', 'c3'],
+  );
+
+  // Recall decks must stay isolated from StudyHubCore dashboard/reader helpers
+  const mixed = [
+    { id: 't1', title: 'Mock 1', subject: 'Physics', kind: 'mock-test', tags: [] },
+    { id: 'p1', title: 'Pack 1', subject: 'Physics', kind: 'study-pack', tags: [] },
+    { id: 'r1', title: 'Recall 1', subject: 'Physics', kind: 'recall-deck', schemaVersion: 'studyhub-recall-v1', tags: [] },
+  ];
+  assert.equal(core.isRecallDeckItem(mixed[2]), true);
+  assert.equal(core.isRecallDeckItem(mixed[0]), false);
+  assert.deepEqual(core.filterAndSortTests(mixed, {}, {}, {}).map((x: any) => x.id), ['t1']);
+  assert.deepEqual(core.filterAndSortStudyPacks(mixed, {}).map((x: any) => x.id), ['p1']);
+});
+
+test('isRedundantVaultTitle hides placeholder labels and titles duplicating the first line of htmlContent', () => {
+  assert.equal(isRedundantVaultTitle('', '<p>Hello</p>'), true);
+  assert.equal(isRedundantVaultTitle('Photo upload', ''), true);
+  assert.equal(isRedundantVaultTitle('Screenshot paste', ''), true);
+  assert.equal(isRedundantVaultTitle('Work energy theorem', '<p>Work energy theorem states W = ΔK</p>'), true);
+  assert.equal(isRedundantVaultTitle('Work energy theorem…', '<p>Work energy theorem states that net work equals change in KE</p>'), true);
+  assert.equal(isRedundantVaultTitle('Sign trap in work!', '<p>Work energy theorem states W = ΔK</p>'), false);
+});
+
+test('recallProgress merges cleanly in both backup payload and cloud sync without losing mastery', () => {
+  const localRecall = {
+    'deck-1': {
+      deckId: 'deck-1',
+      masteredIds: ['c1', 'c2'],
+      forgotIds: ['c3'],
+      lastChapterId: 'ch1',
+      updatedAt: '2026-12-20T10:00:00.000Z',
+    },
+  };
+  const cloudRecall = [
+    {
+      deckId: 'deck-1',
+      masteredIds: ['c2', 'c3'],
+      forgotIds: ['c4'],
+      lastChapterId: 'ch2',
+      updatedAt: '2026-12-20T12:00:00.000Z',
+    },
+    {
+      deckId: 'deck-2',
+      masteredIds: ['d1'],
+      forgotIds: [],
+      updatedAt: '2026-12-20T09:00:00.000Z',
+    },
+  ];
+
+  const syncMerged = mergeRecallProgressForSync(localRecall, cloudRecall);
+  // Union of masteredIds, and c3 mastered overrides forgotIds
+  assert.deepEqual(syncMerged.merged['deck-1'].masteredIds.sort(), ['c1', 'c2', 'c3']);
+  assert.deepEqual(syncMerged.merged['deck-1'].forgotIds, ['c4']);
+  assert.equal(syncMerged.merged['deck-1'].lastChapterId, 'ch2');
+  assert.equal(syncMerged.merged['deck-2'].masteredIds[0], 'd1');
+  assert.ok(syncMerged.toPushCloud.some((r) => r.deckId === 'deck-1'));
+  assert.ok(syncMerged.toWriteLocal.some((r) => r.deckId === 'deck-2'));
+
+  // Backup roundtrip
+  const backup = buildFullBackupPayload({}, {}, [], {}, [], localRecall);
+  assert.equal(backup.version, 5);
+  assert.deepEqual(backup.recallProgress['deck-1'].masteredIds, ['c1', 'c2']);
+
+  const mergedBackup = mergeFullBackupPayload({}, {}, [], JSON.stringify({ recallProgress: { 'deck-1': cloudRecall[0], 'deck-2': cloudRecall[1] } }), {}, [], localRecall);
+  assert.equal(mergedBackup.addedRecallProgress, 2);
+  assert.deepEqual(mergedBackup.recallProgress['deck-1'].masteredIds.sort(), ['c1', 'c2', 'c3']);
+  assert.deepEqual(mergedBackup.recallProgress['deck-1'].forgotIds, ['c4']);
+  assert.equal(mergedBackup.recallProgress['deck-2'].deckId, 'deck-2');
 });
 
 

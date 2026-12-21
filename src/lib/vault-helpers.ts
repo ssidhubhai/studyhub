@@ -97,6 +97,50 @@ export function buildVaultSourceLabel(
   return title || numStr || '';
 }
 
+function normalizeForTitleCompare(value: string | undefined | null): string {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+export function isRedundantVaultTitle(
+  title: string | undefined | null,
+  htmlContent: string | undefined | null,
+): boolean {
+  const cleanTitle = String(title || '').trim();
+  if (!cleanTitle) return true;
+  const lower = cleanTitle.toLowerCase();
+  if (
+    lower === 'photo upload' ||
+    lower === 'screenshot paste' ||
+    lower === 'image upload' ||
+    lower === 'untitled'
+  ) {
+    return true;
+  }
+  const plainBody = stripHtmlToText(htmlContent);
+  if (!plainBody) return false;
+
+  const normTitle = normalizeForTitleCompare(cleanTitle);
+  const normBody = normalizeForTitleCompare(plainBody);
+  if (!normTitle || !normBody) return false;
+
+  if (normTitle === normBody) return true;
+  // Detect auto-generated titles truncated from the opening line of htmlContent
+  const firstLinePlain = stripHtmlToText(String(htmlContent || '').split(/<br\s*\/?>|\n|<\/p>|<\/div>/i)[0]);
+  const normFirstLine = normalizeForTitleCompare(firstLinePlain);
+  if (normFirstLine && (normFirstLine === normTitle || normFirstLine.startsWith(normTitle))) {
+    return normTitle.length >= Math.min(8, normFirstLine.length);
+  }
+  if (normBody.startsWith(normTitle) && normTitle.length >= 12) {
+    return true;
+  }
+  return false;
+}
+
 export function filterRevisionVaultItems(
   items: RevisionVaultItem[] | undefined | null,
   options: VaultFilterOptions,

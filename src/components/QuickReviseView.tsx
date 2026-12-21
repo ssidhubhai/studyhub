@@ -19,6 +19,7 @@ import {
   escapePlainTextToHtml,
   filterRevisionVaultItems,
   getSubjectMonogram,
+  isRedundantVaultTitle,
   VaultSubjectFilter,
 } from '../lib/vault-helpers';
 import { renderKaTeXInElement, sanitizeHtmlFragment } from '../lib/render-utils';
@@ -27,6 +28,7 @@ export interface QuickReviseViewProps {
   items: RevisionVaultItem[];
   onAddItem: (item: RevisionVaultItem) => Promise<void> | void;
   onToggleStatus: (id: string, nextStatus: VaultStatus) => Promise<void> | void;
+  onUpdateTitle?: (id: string, title: string) => Promise<void> | void;
   onDeleteItem: (id: string) => Promise<void> | void;
   onDiagramClick?: (target: HTMLElement) => void;
   onNotify?: (message: string, variant?: 'success' | 'error') => void;
@@ -38,6 +40,7 @@ const VAULT_SUBJECTS: VaultSubject[] = ['Physics', 'Chemistry', 'Maths'];
 interface VaultCardProps {
   item: RevisionVaultItem;
   onToggleStatus: (id: string, nextStatus: VaultStatus) => void;
+  onUpdateTitle?: (id: string, title: string) => void;
   onDeleteItem: (id: string) => void;
   onDiagramClick?: (target: HTMLElement) => void;
 }
@@ -45,6 +48,7 @@ interface VaultCardProps {
 const VaultCardInner: React.FC<VaultCardProps> = ({
   item,
   onToggleStatus,
+  onUpdateTitle,
   onDeleteItem,
   onDiagramClick,
 }) => {
@@ -52,6 +56,8 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
   const renderedForIdRef = useRef<string | null>(null);
   const [isOverflowing, setIsOverflowing] = useState<boolean>(false);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [editingLabel, setEditingLabel] = useState<boolean>(false);
+  const [labelDraft, setLabelDraft] = useState<string>('');
 
   const sanitizedHtml = useMemo(
     () => sanitizeHtmlFragment(item.htmlContent),
@@ -115,6 +121,22 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
         ? 'is-maths'
         : 'is-phy';
 
+  const hasUsefulTitle = Boolean(
+    item.title && !isRedundantVaultTitle(item.title, item.htmlContent),
+  );
+  const hasUsefulSource = Boolean(
+    item.sourceLabel &&
+      !/^(photo upload|screenshot paste|image upload)$/i.test(item.sourceLabel.trim()),
+  );
+
+  const commitLabel = () => {
+    setEditingLabel(false);
+    const clean = labelDraft.trim();
+    if (onUpdateTitle && clean !== (item.title || '').trim()) {
+      onUpdateTitle(item.id, clean);
+    }
+  };
+
   return (
     <article
       className={`qv-card${isMastered ? ' is-mastered' : ''}`}
@@ -130,17 +152,54 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
           >
             {subjectCode}
           </span>
-          {item.title ? (
-            <span className="qv-card-title" title={item.title}>
+          {editingLabel ? (
+            <input
+              type="text"
+              className="qv-inline-label-input"
+              value={labelDraft}
+              autoFocus
+              maxLength={140}
+              placeholder="Short trap label..."
+              onChange={(e) => setLabelDraft(e.target.value)}
+              onBlur={commitLabel}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  commitLabel();
+                } else if (e.key === 'Escape') {
+                  setEditingLabel(false);
+                }
+              }}
+            />
+          ) : hasUsefulTitle ? (
+            <span
+              className="qv-card-title"
+              title={onUpdateTitle ? `${item.title} (click to edit label)` : item.title}
+              onClick={() => {
+                if (!onUpdateTitle) return;
+                setLabelDraft(item.title || '');
+                setEditingLabel(true);
+              }}
+              style={onUpdateTitle ? { cursor: 'text' } : undefined}
+            >
               {item.title}
             </span>
-          ) : item.sourceLabel ? (
+          ) : hasUsefulSource && !sanitizedHtml ? (
             <span className="qv-card-source-inline" title={item.sourceLabel}>
               {item.sourceLabel}
             </span>
-          ) : (
-            <span className="qv-card-source-inline">{item.subject}</span>
-          )}
+          ) : item.imageDataUrl && !sanitizedHtml && onUpdateTitle ? (
+            <button
+              type="button"
+              className="qv-add-label-btn"
+              onClick={() => {
+                setLabelDraft('');
+                setEditingLabel(true);
+              }}
+            >
+              + Add label
+            </button>
+          ) : null}
         </div>
 
         <div className="qv-card-actions">
@@ -166,14 +225,21 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
       </div>
 
       {item.imageDataUrl ? (
-        <div className="qv-card-image-wrap" onClick={handleMediaClick}>
+        <div
+          className="qv-card-image-wrap group relative cursor-zoom-in"
+          onClick={handleMediaClick}
+          title="Click to zoom screenshot"
+        >
           <img
             src={item.imageDataUrl}
-            alt={item.title || `${item.subject} revision snapshot`}
-            className="qv-card-image"
+            alt={hasUsefulTitle ? item.title : `${item.subject} revision snapshot`}
+            className="qv-card-image max-h-64 object-contain"
             loading="lazy"
             decoding="async"
           />
+          <span className="qv-zoom-hint" aria-hidden="true">
+            Click to zoom
+          </span>
         </div>
       ) : null}
 
@@ -207,7 +273,7 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
         </div>
       ) : null}
 
-      {item.title && item.sourceLabel ? (
+      {hasUsefulSource && (hasUsefulTitle || Boolean(sanitizedHtml)) ? (
         <div className="qv-card-foot">
           <span className="qv-card-source">{item.sourceLabel}</span>
         </div>
@@ -232,6 +298,7 @@ export const QuickReviseView: React.FC<QuickReviseViewProps> = ({
   items,
   onAddItem,
   onToggleStatus,
+  onUpdateTitle,
   onDeleteItem,
   onDiagramClick,
   onNotify,
@@ -283,7 +350,6 @@ export const QuickReviseView: React.FC<QuickReviseViewProps> = ({
             type: 'image',
             createdAt: Date.now(),
             imageDataUrl: webpDataUrl,
-            sourceLabel: opts.sourceLabel || 'Screenshot paste',
           };
           await onAddItem(newItem);
           setStatusFilter('active');
@@ -368,7 +434,6 @@ export const QuickReviseView: React.FC<QuickReviseViewProps> = ({
       ...(cleanTitle ? { title: cleanTitle } : {}),
       ...(cleanText ? { htmlContent: escapePlainTextToHtml(cleanText) } : {}),
       ...(draftImageUrl ? { imageDataUrl: draftImageUrl } : {}),
-      ...(draftImageUrl && !cleanTitle ? { sourceLabel: 'Photo upload' } : {}),
     };
 
     await onAddItem(newItem);
@@ -600,12 +665,16 @@ export const QuickReviseView: React.FC<QuickReviseViewProps> = ({
       </section>
 
       {filteredItems.length > 0 ? (
-        <section className="qv-grid" aria-label="Saved formulas and concepts">
+        <section
+          className="qv-grid columns-1 md:columns-2 gap-4"
+          aria-label="Saved formulas and concepts"
+        >
           {filteredItems.map((item) => (
             <VaultCard
               key={item.id}
               item={item}
               onToggleStatus={onToggleStatus}
+              onUpdateTitle={onUpdateTitle}
               onDeleteItem={onDeleteItem}
               onDiagramClick={onDiagramClick}
             />
