@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "test-paper-05-physics-saleem-sir",
+  "title": "Test Paper 05 — Physics (Lakshya JEE 2027)",
+  "subtitle": "30 Questions (25 MCQ + 5 Numerical) by Saleem Ahmed Sir — Official Solutions Included",
+  "subject": "Physics",
+  "tags": [
+    "Test Paper 05",
+    "Lakshya JEE 2027",
+    "Saleem Sir",
+    "Physics"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-mcq",
+      "name": "Section A — Single Choice MCQs (Q1–Q25)"
+    },
+    {
+      "id": "sec-num",
+      "name": "Section B — Numerical Value (Q26–Q30)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Two cells of same emf but different internal resistances $r_1$ and $r_2$ are connected in series with a resistance $R$. The value of resistance $R$, for which the potential difference across second cell is zero, is:",
+      "options": [
+        "$r_2 - r_1$",
+        "$r_1 - r_2$",
+        "$r_1$",
+        "$r_2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<svg viewBox='0 0 260 110' style='max-width:260px;height:auto;display:block;margin:8px 0;'><rect x='25' y='25' width='210' height='60' fill='none' stroke='currentColor' stroke-width='1.5'/><rect x='65' y='15' width='12' height='20' fill='white'/><line x1='67' y1='16' x2='67' y2='34' stroke='currentColor' stroke-width='2.2'/><line x1='74' y1='20' x2='74' y2='30' stroke='currentColor' stroke-width='1.5'/><text x='66' y='12' font-size='11' fill='currentColor'>E</text><rect x='95' y='20' width='26' height='10' fill='white'/><polyline points='95,25 99,20 104,30 109,20 114,30 118,25 121,25' fill='none' stroke='currentColor' stroke-width='1.5'/><text x='103' y='44' font-size='11' fill='currentColor'>r₂</text><rect x='155' y='15' width='12' height='20' fill='white'/><line x1='157' y1='16' x2='157' y2='34' stroke='currentColor' stroke-width='2.2'/><line x1='164' y1='20' x2='164' y2='30' stroke='currentColor' stroke-width='1.5'/><text x='156' y='12' font-size='11' fill='currentColor'>E</text><rect x='185' y='20' width='26' height='10' fill='white'/><polyline points='185,25 189,20 194,30 199,20 204,30 208,25 211,25' fill='none' stroke='currentColor' stroke-width='1.5'/><text x='193' y='44' font-size='11' fill='currentColor'>r₁</text><rect x='115' y='80' width='30' height='10' fill='white'/><polyline points='115,85 120,80 125,90 130,80 135,90 140,85 145,85' fill='none' stroke='currentColor' stroke-width='1.5'/><text x='125' y='103' font-size='11' fill='currentColor'>R</text><circle cx='42' cy='25' r='2.5' fill='currentColor'/><text x='38' y='42' font-size='11' fill='currentColor'>A</text><circle cx='138' cy='25' r='2.5' fill='currentColor'/><text x='134' y='42' font-size='11' fill='currentColor'>B</text></svg><p>The net current in the series circuit is:</p>$$I = \\frac{2E}{R + r_1 + r_2}$$<p>For the potential difference across the second cell to be zero:</p>$$V_A - V_B = E - I r_2 = 0 \\implies I = \\frac{E}{r_2}$$<p>Equating the two expressions for $I$:</p>$$\\frac{E}{r_2} = \\frac{2E}{R + r_1 + r_2}$$$$R + r_1 + r_2 = 2r_2 \\implies R = r_2 - r_1$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Given below are two statements:<br><strong>Statement-I:</strong> Susceptibilities of paramagnetic and ferromagnetic substances increase with decrease in temperature.<br><strong>Statement-II:</strong> Diamagnetism is a result of orbital motions of electrons developing magnetic moments opposite to the applied magnetic field.<br>Choose the CORRECT answer from the options given below:",
+      "options": [
+        "Both statement – I and statement – II are true",
+        "Both statement – I and statement – II are false",
+        "Statement – I is true but statement – II is false",
+        "Statement – I is false but statement – II are true"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>By Curie's law, the magnetic susceptibility of a paramagnetic substance varies inversely with absolute temperature:</p>$$\\chi = \\frac{C}{T}$$<p>For a ferromagnetic substance above the Curie temperature $T_C$ (Curie-Weiss law):</p>$$\\chi = \\frac{C}{T - T_C}$$<p>In both cases, susceptibility increases as temperature decreases, so Statement-I is true.</p><p>Diamagnetism arises from the non-cooperative orbital motion of electrons acquiring induced magnetic moments opposite to the applied magnetic field, so Statement-II is also true.</p>"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A long solenoid carrying a current produces a magnetic field $B$ along its axis. If the current is doubled and the number of turns per cm is halved, the new value of magnetic field will be equal to:",
+      "options": [
+        "$B$",
+        "$2B$",
+        "$4B$",
+        "$B/2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The magnetic field inside a long solenoid is:</p>$$B_1 = \\mu_0 n I$$<p>When $n \\to \\frac{n}{2}$ and $I \\to 2I$:</p>$$B_2 = \\mu_0 \\left(\\frac{n}{2}\\right)(2I) = \\mu_0 n I = B$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A sinusoidal voltage $V_{(t)} = 210 \\sin 3000t\\text{ volt}$ is applied to a series $LCR$ circuit in which $L = 10\\text{ mH}$, $C = 25\\ \\mu\\text{F}$ and $R = 100\\ \\Omega$. The phase difference ($\\Phi$) between the applied voltage and resultant current will be:",
+      "options": [
+        "$\\tan^{-1}(0.17)$",
+        "$\\tan^{-1}(9.46)$",
+        "$\\tanh^{-1}(0.30)$",
+        "$\\tan^{-1}(13.33)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>From $V_{(t)} = 210 \\sin 3000t$, the angular frequency is $\\omega = 3000\\text{ rad/s}$. Computing the inductive and capacitive reactances:</p>$$X_L = \\omega L = 3000 \\times 10 \\times 10^{-3} = 30\\ \\Omega$$$$X_C = \\frac{1}{\\omega C} = \\frac{1}{3000 \\times 25 \\times 10^{-6}} = \\frac{40}{3}\\ \\Omega$$<p>The net reactance is:</p>$$X = X_L - X_C = 30 - \\frac{40}{3} = \\frac{50}{3}\\ \\Omega$$<p>Therefore, the phase difference $\\Phi$ satisfies:</p>$$\\tan\\Phi = \\frac{X}{R} = \\frac{50}{3 \\times 100} = \\frac{1}{6}$$$$\\Phi = \\tan^{-1}\\left(\\frac{1}{6}\\right) \\approx \\tan^{-1}(0.17)$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The electromagnetic waves travel in a medium at a speed of $2.0 \\times 10^8\\text{ m/s}$. The relative permeability of the medium is $1.0$. The relative permittivity of the medium will be:",
+      "options": [
+        "$2.25$",
+        "$4.25$",
+        "$6.25$",
+        "$8.25$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The refractive index of the medium relates wave speed to $\\mu_r$ and $\\varepsilon_r$:</p>$$\\frac{c}{v} = \\sqrt{\\mu_r \\varepsilon_r}$$<p>Substituting $c = 3 \\times 10^8\\text{ m/s}$, $v = 2.0 \\times 10^8\\text{ m/s}$, and $\\mu_r = 1.0$:</p>$$\\left(\\frac{3 \\times 10^8}{2 \\times 10^8}\\right)^2 = 1 \\times \\varepsilon_r$$$$\\varepsilon_r = \\frac{9}{4} = 2.25$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The interference pattern is obtained with two coherent light sources of intensity ratio $4 : 1$. And the ratio $\\frac{I_{\\max} + I_{\\min}}{I_{\\max} - I_{\\min}}$ is $\\frac{5}{x}$. Then, the value of $x$ will be equal to:",
+      "options": [
+        "$3$",
+        "$4$",
+        "$2$",
+        "$1$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>With $\\frac{I_1}{I_2} = 4$, we have $\\sqrt{I_1} = 2\\sqrt{I_2}$. The ratio of maximum to minimum intensity is:</p>$$\\frac{I_{\\max}}{I_{\\min}} = \\left(\\frac{\\sqrt{I_1} + \\sqrt{I_2}}{\\sqrt{I_1} - \\sqrt{I_2}}\\right)^2 = \\left(\\frac{2\\sqrt{I_2} + \\sqrt{I_2}}{2\\sqrt{I_2} - \\sqrt{I_2}}\\right)^2 = 9$$<p>Applying componendo and dividendo:</p>$$\\frac{I_{\\max} + I_{\\min}}{I_{\\max} - I_{\\min}} = \\frac{9 + 1}{9 - 1} = \\frac{10}{8} = \\frac{5}{4}$$<p>Comparing with $\\frac{5}{x}$ gives $x = 4$.</p>"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A light whose electric field vectors are completely removed by using a good Polaroid, allowed to incident on the surface of the prism at Brewster's angle. Choose the most suitable option for the phenomenon related to the prism.",
+      "options": [
+        "Reflected and refracted rays will be perpendicular to each other.",
+        "Wave will propagate along the surface of prism",
+        "No refraction, and there will be total reflection of light.",
+        "No reflection and there will be total transmission of light."
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>At Brewster's angle, the reflected component is strictly polarized perpendicular to the plane of incidence. When the incident light has its electric field vectors perpendicular to the plane of incidence completely removed by a good Polaroid, no component can be reflected.</p><p>Hence, there is no reflection and there will be total transmission of light.</p>"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A proton, a neutron, an electron and an $\\alpha$-particle have same energy. If $\\lambda_p$, $\\lambda_n$, $\\lambda_e$ and $\\lambda_\\alpha$ are the de-Broglie's wavelength of proton, neutron, electron and $\\alpha$ particle respectively, then choose the correct relation from the following:",
+      "options": [
+        "$\\lambda_p = \\lambda_n > \\lambda_e > \\lambda_\\alpha$",
+        "$\\lambda_\\alpha < \\lambda_n < \\lambda_p < \\lambda_e$",
+        "$\\lambda_e < \\lambda_p = \\lambda_n > \\lambda_\\alpha$",
+        "$\\lambda_e = \\lambda_p = \\lambda_n = \\lambda_\\alpha$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The de-Broglie wavelength in terms of kinetic energy $E$ and mass $m$ is:</p>$$\\lambda = \\frac{h}{\\sqrt{2mE}} \\implies \\lambda \\propto \\frac{1}{\\sqrt{m}}$$<p>Since the masses satisfy $m_\\alpha > m_n > m_p > m_e$, the wavelengths follow the reverse order:</p>$$\\lambda_\\alpha < \\lambda_n < \\lambda_p < \\lambda_e$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Which of the following figure represents the variation of $\\ln\\left(\\frac{R}{R_0}\\right)$ with $\\ln A$ (If $R =$ radius of a nucleus and $A =$ its mass number).",
+      "options": [
+        "<svg viewBox='0 0 130 110' style='max-width:130px;height:auto;display:block;'><line x1='30' y1='90' x2='115' y2='90' stroke='currentColor' stroke-width='1.5'/><polygon points='115,90 109,87 109,93' fill='currentColor'/><line x1='30' y1='90' x2='30' y2='15' stroke='currentColor' stroke-width='1.5'/><polygon points='30,15 27,21 33,21' fill='currentColor'/><path d='M 40 82 Q 95 80 105 25' fill='none' stroke='currentColor' stroke-width='2'/><text x='18' y='98' font-size='10' fill='currentColor'>O</text><text x='92' y='105' font-size='10' fill='currentColor'>ln A</text><text x='4' y='26' font-size='10' fill='currentColor'>ln(R/R₀)</text></svg>",
+        "<svg viewBox='0 0 130 110' style='max-width:130px;height:auto;display:block;'><line x1='30' y1='90' x2='115' y2='90' stroke='currentColor' stroke-width='1.5'/><polygon points='115,90 109,87 109,93' fill='currentColor'/><line x1='30' y1='90' x2='30' y2='15' stroke='currentColor' stroke-width='1.5'/><polygon points='30,15 27,21 33,21' fill='currentColor'/><line x1='38' y1='82' x2='102' y2='28' stroke='currentColor' stroke-width='2'/><text x='18' y='98' font-size='10' fill='currentColor'>O</text><text x='92' y='105' font-size='10' fill='currentColor'>ln A</text><text x='4' y='26' font-size='10' fill='currentColor'>ln(R/R₀)</text></svg>",
+        "<svg viewBox='0 0 130 110' style='max-width:130px;height:auto;display:block;'><line x1='30' y1='90' x2='115' y2='90' stroke='currentColor' stroke-width='1.5'/><polygon points='115,90 109,87 109,93' fill='currentColor'/><line x1='30' y1='90' x2='30' y2='15' stroke='currentColor' stroke-width='1.5'/><polygon points='30,15 27,21 33,21' fill='currentColor'/><path d='M 40 82 Q 48 35 105 30' fill='none' stroke='currentColor' stroke-width='2'/><text x='18' y='98' font-size='10' fill='currentColor'>O</text><text x='92' y='105' font-size='10' fill='currentColor'>ln A</text><text x='4' y='26' font-size='10' fill='currentColor'>ln(R/R₀)</text></svg>",
+        "<svg viewBox='0 0 130 110' style='max-width:130px;height:auto;display:block;'><line x1='30' y1='90' x2='115' y2='90' stroke='currentColor' stroke-width='1.5'/><polygon points='115,90 109,87 109,93' fill='currentColor'/><line x1='30' y1='90' x2='30' y2='15' stroke='currentColor' stroke-width='1.5'/><polygon points='30,15 27,21 33,21' fill='currentColor'/><path d='M 40 30 Q 95 34 105 82' fill='none' stroke='currentColor' stroke-width='2'/><text x='18' y='98' font-size='10' fill='currentColor'>O</text><text x='92' y='105' font-size='10' fill='currentColor'>ln A</text><text x='4' y='26' font-size='10' fill='currentColor'>ln(R/R₀)</text></svg>"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The nuclear radius varies with mass number $A$ as:</p>$$R = R_0 A^{1/3}$$<p>Taking the natural logarithm on both sides:</p>$$\\ln\\left(\\frac{R}{R_0}\\right) = \\frac{1}{3}\\ln A$$<p>This is of the form $y = mx$ with positive slope $\\frac{1}{3}$, representing a straight line passing through the origin.</p>"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Identify the logic operation performed by the given circuit:<svg viewBox='0 0 280 130' style='max-width:280px;height:auto;display:block;margin:8px 0;'><circle cx='28' cy='35' r='3' fill='currentColor'/><text x='12' y='39' font-size='13' font-style='italic' fill='currentColor'>A</text><line x1='28' y1='35' x2='55' y2='35' stroke='currentColor' stroke-width='1.8'/><line x1='55' y1='25' x2='55' y2='45' stroke='currentColor' stroke-width='1.8'/><line x1='55' y1='25' x2='74' y2='25' stroke='currentColor' stroke-width='1.8'/><line x1='55' y1='45' x2='74' y2='45' stroke='currentColor' stroke-width='1.8'/><path d='M 70 18 Q 82 35 70 52 Q 98 52 114 35 Q 98 18 70 18 Z' fill='none' stroke='currentColor' stroke-width='1.8'/><circle cx='119' cy='35' r='4' fill='none' stroke='currentColor' stroke-width='1.8'/><circle cx='28' cy='95' r='3' fill='currentColor'/><text x='12' y='99' font-size='13' font-style='italic' fill='currentColor'>B</text><line x1='28' y1='95' x2='55' y2='95' stroke='currentColor' stroke-width='1.8'/><line x1='55' y1='85' x2='55' y2='105' stroke='currentColor' stroke-width='1.8'/><line x1='55' y1='85' x2='74' y2='85' stroke='currentColor' stroke-width='1.8'/><line x1='55' y1='105' x2='74' y2='105' stroke='currentColor' stroke-width='1.8'/><path d='M 70 78 Q 82 95 70 112 Q 98 112 114 95 Q 98 78 70 78 Z' fill='none' stroke='currentColor' stroke-width='1.8'/><circle cx='119' cy='95' r='4' fill='none' stroke='currentColor' stroke-width='1.8'/><polyline points='123,35 148,35 148,55 170,55' fill='none' stroke='currentColor' stroke-width='1.8'/><polyline points='123,95 148,95 148,75 170,75' fill='none' stroke='currentColor' stroke-width='1.8'/><path d='M 166 48 Q 178 65 166 82 Q 194 82 210 65 Q 194 48 166 48 Z' fill='none' stroke='currentColor' stroke-width='1.8'/><circle cx='215' cy='65' r='4' fill='none' stroke='currentColor' stroke-width='1.8'/><line x1='219' y1='65' x2='252' y2='65' stroke='currentColor' stroke-width='1.8'/><text x='258' y='69' font-size='13' font-style='italic' fill='currentColor'>Y</text></svg>",
+      "options": [
+        "AND gate",
+        "OR gate",
+        "NOR gate",
+        "NAND gate"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Each of the first two NOR gates has its inputs tied together, so they act as NOT gates producing $\\overline{A}$ and $\\overline{B}$.</p><p>Passing these into the final NOR gate and applying De Morgan's law:</p>$$Y = \\overline{\\overline{A} + \\overline{B}} = \\overline{\\overline{A}} \\cdot \\overline{\\overline{B}} = A \\cdot B$$<p>Thus, the circuit performs an AND gate operation.</p>"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Match List-I with List-II:<table style='border-collapse:collapse;width:100%;margin:8px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid currentColor;padding:6px;' colspan='2'>List-I</th><th style='border:1px solid currentColor;padding:6px;' colspan='2'>List-II</th></tr></thead><tbody><tr><td style='border:1px solid currentColor;padding:6px;'>A.</td><td style='border:1px solid currentColor;padding:6px;'>Facsimile</td><td style='border:1px solid currentColor;padding:6px;'>I.</td><td style='border:1px solid currentColor;padding:6px;'>Static document image</td></tr><tr><td style='border:1px solid currentColor;padding:6px;'>B.</td><td style='border:1px solid currentColor;padding:6px;'>Guided media channel</td><td style='border:1px solid currentColor;padding:6px;'>II.</td><td style='border:1px solid currentColor;padding:6px;'>Local Broadcast Radio</td></tr><tr><td style='border:1px solid currentColor;padding:6px;'>C.</td><td style='border:1px solid currentColor;padding:6px;'>Frequency modulation</td><td style='border:1px solid currentColor;padding:6px;'>III.</td><td style='border:1px solid currentColor;padding:6px;'>Rectangular wave</td></tr><tr><td style='border:1px solid currentColor;padding:6px;'>D.</td><td style='border:1px solid currentColor;padding:6px;'>Digital signal</td><td style='border:1px solid currentColor;padding:6px;'>IV.</td><td style='border:1px solid currentColor;padding:6px;'>Optical Fiber</td></tr></tbody></table>Choose the correct answer from the following options:",
+      "options": [
+        "A-IV, B-III, C-II, D-I",
+        "A-I, B-IV, C-II, D-III",
+        "A-IV, B-II, C-III, D-I",
+        "A-I, B-II, C-III, D-IV"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>From standard communication systems concepts:</p><ul><li>Facsimile (FAX) transmits a static document image (A-I).</li><li>Optical fiber is a guided media channel (B-IV).</li><li>Frequency modulation (FM) is used in local broadcast radio (C-II).</li><li>A digital signal is represented as a rectangular wave (D-III).</li></ul><p>Hence, the correct match is A-I, B-IV, C-II, D-III.</p>"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "If $n$ represents the actual number of deflections in a converted galvanometer of resistance $G$ and shunt resistance $S$. Then the total current $I$ when its figure of merit is $K$ will be:",
+      "options": [
+        "$\\frac{KS}{(S + G)}$",
+        "$\\frac{(G + S)}{nKS}$",
+        "$\\frac{nKS}{(G + S)}$",
+        "$\\frac{nK(G + S)}{S}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The figure of merit is $K = \\frac{I_g}{n}$, so the current through the galvanometer is:</p>$$I_g = nK$$<p>Since the shunt $S$ is in parallel with the galvanometer $G$, the potential drops are equal:</p>$$I_g G = (I - I_g) S \\implies I S = I_g (G + S)$$$$I = \\frac{I_g(G + S)}{S} = \\frac{nK(G + S)}{S}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The electric potential at the centre of two concentric half rings of radii $R_1$ and $R_2$, having same linear charge density $\\lambda$ is:<svg viewBox='0 0 240 135' style='max-width:240px;height:auto;display:block;margin:8px 0;'><path d='M 30 110 A 90 90 0 0 1 210 110' fill='none' stroke='currentColor' stroke-width='2'/><path d='M 60 110 A 60 60 0 0 1 180 110' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='120' cy='110' r='3' fill='currentColor'/><text x='115' y='126' font-size='12' font-style='italic' fill='currentColor'>O</text><line x1='120' y1='110' x2='162' y2='68' stroke='currentColor' stroke-width='1.3'/><text x='145' y='97' font-size='11' font-style='italic' fill='currentColor'>R₁</text><line x1='120' y1='110' x2='156' y2='28' stroke='currentColor' stroke-width='1.3'/><text x='125' y='62' font-size='11' font-style='italic' fill='currentColor'>R₂</text><text x='112' y='15' font-size='12' fill='currentColor'>+ + λ + +</text><text x='112' y='45' font-size='12' fill='currentColor'>+ λ +</text></svg>",
+      "options": [
+        "$\\frac{2\\lambda}{\\epsilon_0}$",
+        "$\\frac{\\lambda}{2\\epsilon_0}$",
+        "$\\frac{\\lambda}{4\\epsilon_0}$",
+        "$\\frac{\\lambda}{\\epsilon_0}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Each half ring of radius $R$ carries charge $Q = \\lambda(\\pi R)$ at a uniform distance $R$ from the centre $O$. Summing the potentials due to both half rings:</p>$$V = \\frac{\\lambda \\cdot \\pi R_1}{4\\pi \\epsilon_0 R_1} + \\frac{\\lambda \\cdot \\pi R_2}{4\\pi \\epsilon_0 R_2}$$$$V = \\frac{\\lambda}{4\\epsilon_0} + \\frac{\\lambda}{4\\epsilon_0} = \\frac{\\lambda}{2\\epsilon_0}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Let $\\gamma_1$ be the ratio of molar specific heat at constant pressure and molar specific heat at constant volume of a monoatomic gas and $\\gamma_2$ be the similar ratio of diatomic gas. Considering the diatomic gas molecule as a rigid rotator, the ratio, $\\frac{\\gamma_1}{\\gamma_2}$ is:",
+      "options": [
+        "$27/35$",
+        "$35/27$",
+        "$25/21$",
+        "$21/25$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For a monoatomic gas ($f = 3$) and a rigid diatomic gas ($f = 5$):</p>$$\\gamma_1 = 1 + \\frac{2}{3} = \\frac{5}{3}, \\qquad \\gamma_2 = 1 + \\frac{2}{5} = \\frac{7}{5}$$<p>Taking their ratio:</p>$$\\frac{\\gamma_1}{\\gamma_2} = \\frac{5/3}{7/5} = \\frac{25}{21}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "An $\\alpha$-particle, a proton and an electron have the same kinetic energy. Which one of the following is correct in case of their De-Broglie wavelength:",
+      "options": [
+        "$\\lambda_\\alpha > \\lambda_p > \\lambda_e$",
+        "$\\lambda_\\alpha < \\lambda_p < \\lambda_e$",
+        "$\\lambda_\\alpha = \\lambda_p = \\lambda_e$",
+        "$\\lambda_\\alpha > \\lambda_p < \\lambda_e$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For particles with the same kinetic energy $K$:</p>$$\\lambda_D = \\frac{h}{\\sqrt{2mK}} \\implies \\lambda \\propto \\frac{1}{\\sqrt{m}}$$<p>Since $m_\\alpha > m_p > m_e$, the wavelengths satisfy:</p>$$\\lambda_\\alpha < \\lambda_p < \\lambda_e$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "If the distance of the earth from Sun is $1.5 \\times 10^6\\text{ km}$. Then the distance of an imaginary planet from Sun, if its period of revolution is $2.83\\text{ years}$ is:",
+      "options": [
+        "$6 \\times 10^7\\text{ km}$",
+        "$6 \\times 10^6\\text{ km}$",
+        "$3 \\times 10^6\\text{ km}$",
+        "$3 \\times 10^7\\text{ km}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By Kepler's third law, $T^2 \\propto R^3$:</p>$$\\left(\\frac{T_1}{T_2}\\right)^2 = \\left(\\frac{R_1}{R_2}\\right)^3$$<p>Substituting $T_1 = 1\\text{ yr}$, $T_2 = 2.83\\text{ yr}$ (noting $2.83^2 \\approx 8$), and $R_1 = 1.5 \\times 10^6\\text{ km}$:</p>$$R_2 = R_1 \\left(\\frac{T_2}{T_1}\\right)^{2/3} = 1.5 \\times 10^6 \\times (8)^{1/3} = 3 \\times 10^6\\text{ km}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Match List-I with List-II and choose the correct answer from the options given below:<table style='border-collapse:collapse;width:100%;margin:8px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid currentColor;padding:6px;' colspan='2'>List-I</th><th style='border:1px solid currentColor;padding:6px;' colspan='2'>List-II</th></tr></thead><tbody><tr><td style='border:1px solid currentColor;padding:6px;'>A.</td><td style='border:1px solid currentColor;padding:6px;'>AM Broadcast</td><td style='border:1px solid currentColor;padding:6px;'>I.</td><td style='border:1px solid currentColor;padding:6px;'>88-108 MHz</td></tr><tr><td style='border:1px solid currentColor;padding:6px;'>B.</td><td style='border:1px solid currentColor;padding:6px;'>FM Broadcast</td><td style='border:1px solid currentColor;padding:6px;'>II.</td><td style='border:1px solid currentColor;padding:6px;'>540-1600 kHz</td></tr><tr><td style='border:1px solid currentColor;padding:6px;'>C.</td><td style='border:1px solid currentColor;padding:6px;'>Television</td><td style='border:1px solid currentColor;padding:6px;'>III.</td><td style='border:1px solid currentColor;padding:6px;'>3.7-4.2 GHz</td></tr><tr><td style='border:1px solid currentColor;padding:6px;'>D.</td><td style='border:1px solid currentColor;padding:6px;'>Satellite Communication</td><td style='border:1px solid currentColor;padding:6px;'>IV.</td><td style='border:1px solid currentColor;padding:6px;'>54MHz-90MHz</td></tr></tbody></table>",
+      "options": [
+        "A – II, B – I, C – IV, D – III",
+        "A – IV, B – III, C – I, D – II",
+        "A – II, B – III, C – I, D – IV",
+        "A – I, B – III, C – II, D – IV"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Matching each communication service to its standard frequency band:</p><ul><li>AM Broadcast: $540\\text{–}1600\\text{ kHz}$ (A – II)</li><li>FM Broadcast: $88\\text{–}108\\text{ MHz}$ (B – I)</li><li>Television: $54\\text{–}90\\text{ MHz}$ (VHF band) (C – IV)</li><li>Satellite Communication: $3.7\\text{–}4.2\\text{ GHz}$ (D – III)</li></ul>"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The logic gate equivalent to the given circuit diagram is:<svg viewBox='0 0 220 185' style='max-width:220px;height:auto;display:block;margin:8px 0;'><text x='98' y='18' font-size='12' fill='currentColor'>+5V</text><line x1='110' y1='22' x2='110' y2='36' stroke='currentColor' stroke-width='1.8'/><line x1='65' y1='36' x2='155' y2='36' stroke='currentColor' stroke-width='1.8'/><line x1='65' y1='36' x2='65' y2='52' stroke='currentColor' stroke-width='1.8'/><circle cx='65' cy='55' r='3' fill='currentColor'/><line x1='65' y1='58' x2='55' y2='76' stroke='currentColor' stroke-width='1.8'/><circle cx='78' cy='66' r='2.5' fill='none' stroke='currentColor' stroke-width='1.3'/><text x='36' y='66' font-size='12' font-style='italic' fill='currentColor'>A₁</text><line x1='65' y1='78' x2='65' y2='92' stroke='currentColor' stroke-width='1.8'/><circle cx='65' cy='95' r='3' fill='currentColor'/><line x1='65' y1='98' x2='55' y2='116' stroke='currentColor' stroke-width='1.8'/><circle cx='78' cy='106' r='2.5' fill='none' stroke='currentColor' stroke-width='1.3'/><text x='36' y='106' font-size='12' font-style='italic' fill='currentColor'>B₁</text><line x1='65' y1='118' x2='65' y2='132' stroke='currentColor' stroke-width='1.8'/><line x1='155' y1='36' x2='155' y2='78' stroke='currentColor' stroke-width='1.8'/><circle cx='155' cy='86' r='8' fill='none' stroke='currentColor' stroke-width='1.8'/><line x1='150' y1='81' x2='160' y2='91' stroke='currentColor' stroke-width='1.4'/><line x1='160' y1='81' x2='150' y2='91' stroke='currentColor' stroke-width='1.4'/><text x='168' y='74' font-size='11' fill='currentColor'>1 (Glow)</text><text x='168' y='96' font-size='12' font-style='italic' fill='currentColor'>Y</text><line x1='155' y1='94' x2='155' y2='132' stroke='currentColor' stroke-width='1.8'/><line x1='65' y1='132' x2='155' y2='132' stroke='currentColor' stroke-width='1.8'/><polyline points='110,132 110,142 104,146 116,152 104,158 116,164 110,168 110,175' fill='none' stroke='currentColor' stroke-width='1.8'/><line x1='100' y1='175' x2='120' y2='175' stroke='currentColor' stroke-width='1.8'/><line x1='104' y1='179' x2='116' y2='179' stroke='currentColor' stroke-width='1.5'/><line x1='108' y1='183' x2='112' y2='183' stroke='currentColor' stroke-width='1.2'/></svg>",
+      "options": [
+        "OR",
+        "NAND",
+        "NOR",
+        "AND"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The bulb $Y$ glows ($Y = 1$) whenever current flows through its branch. Only when both switches $A_1$ and $B_1$ are closed ($A_1 = 1, B_1 = 1$) is the bulb short-circuited, making $Y = 0$.</p><table style='border-collapse:collapse;margin:8px 0;font-size:0.9em;'><thead><tr><th style='border:1px solid currentColor;padding:4px 10px;'>$A_1$</th><th style='border:1px solid currentColor;padding:4px 10px;'>$B_1$</th><th style='border:1px solid currentColor;padding:4px 10px;'>$Y$</th></tr></thead><tbody><tr><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>0</td><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>0</td><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>1</td></tr><tr><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>0</td><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>1</td><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>1</td></tr><tr><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>1</td><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>0</td><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>1</td></tr><tr><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>1</td><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>1</td><td style='border:1px solid currentColor;padding:4px 10px;text-align:center;'>0</td></tr></tbody></table><p>This truth table corresponds to $Y = \\overline{A_1 \\cdot B_1}$, which is a NAND gate.</p>"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A long solenoid is formed by winding $70\\text{ turns cm}^{-1}$. If $2.0\\text{ A}$ current flows, then the magnetic field produced inside the solenoid is ________. ($\\mu_0 = 4\\pi \\times 10^{-7}\\text{ TmA}^{-1}$).",
+      "options": [
+        "$1232 \\times 10^{-4}\\text{ T}$",
+        "$176 \\times 10^{-4}\\text{ T}$",
+        "$352 \\times 10^{-4}\\text{ T}$",
+        "$88 \\times 10^{-4}\\text{ T}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Converting turns per unit length to SI units: $n = 70\\text{ cm}^{-1} = 70 \\times 10^2\\text{ m}^{-1}$. Using $B = \\mu_0 n I$:</p>$$B = (4\\pi \\times 10^{-7}) \\times (70 \\times 10^2) \\times 2$$$$B = 56\\pi \\times 10^{-4}\\text{ T} = 56 \\times \\frac{22}{7} \\times 10^{-4}\\text{ T} = 176 \\times 10^{-4}\\text{ T}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Given below are two statements:<br><strong>Statement I:</strong> Acceleration due to earth's gravity decreases as you go 'up' or 'down' from earth's surface.<br><strong>Statement II:</strong> Acceleration due to earth's gravity is same at a height '$h$' and depth '$d$' from earth's surface, if $h = d$.<br>In the light of above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Statement I is incorrect but statement II is correct",
+        "Both Statement I and Statement II are incorrect",
+        "Statement I is correct but statement II is incorrect",
+        "Both Statement I and II are correct"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Above the surface at height $h$ and below the surface at depth $d$:</p>$$g_h = \\frac{g}{\\left(1 + \\frac{h}{R}\\right)^2}, \\qquad g_d = g\\left(1 - \\frac{d}{R}\\right)$$<p>Both $g_h$ and $g_d$ are strictly less than $g$ for $h, d > 0$, so Statement I is correct.</p><p>For small $h, d \\ll R$, $g_h \\approx g\\left(1 - \\frac{2h}{R}\\right)$, which equals $g_d$ when $d = 2h$ (not $h = d$). Hence, Statement II is incorrect.</p>"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A metallic rod of length '$L$' is rotated with an angular speed of '$\\omega$' normal to a uniform magnetic field '$B$' about an axis passing through one end of rod as shown in figure. The induced emf will be:<svg viewBox='0 0 180 150' style='max-width:180px;height:auto;display:block;margin:8px 0;'><g font-size='11' fill='currentColor' opacity='0.65'><text x='18' y='22'>× × × × × × ×</text><text x='18' y='46'>× × × × × × ×</text><text x='18' y='70'>× × × × × × ×</text><text x='18' y='94'>× × × × × × ×</text><text x='18' y='118'>× × × × × × ×</text><text x='18' y='142'>× × × × × × ×</text></g><circle cx='90' cy='78' r='44' fill='none' stroke='currentColor' stroke-width='1.5' stroke-dasharray='4,3'/><circle cx='90' cy='78' r='3' fill='currentColor'/><line x1='90' y1='78' x2='124' y2='48' stroke='currentColor' stroke-width='3'/><text x='108' y='72' font-size='12' font-style='italic' fill='currentColor'>L</text><path d='M 129 64 A 46 46 0 0 0 122 39' fill='none' stroke='currentColor' stroke-width='1.5'/><polygon points='122,39 128,43 122,46' fill='currentColor'/><text x='134' y='52' font-size='12' font-style='italic' fill='currentColor'>ω</text></svg>",
+      "options": [
+        "$\\frac{1}{4}B^2 L\\omega$",
+        "$\\frac{1}{4}BL^2\\omega$",
+        "$\\frac{1}{2}BL^2\\omega$",
+        "$\\frac{1}{2}B^2 L^2\\omega$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Consider a small element $dx$ at distance $x$ from the pivot moving with speed $v = \\omega x$. The elementary motional emf is:</p>$$d\\varepsilon = B (\\omega x)\\,dx$$<p>Integrating from $x = 0$ to $x = L$:</p>$$\\varepsilon = B\\omega \\int_0^L x\\,dx = \\frac{1}{2} B L^2 \\omega$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Let $B_1$ be the magnitude of magnetic field at center of a circular coil of radius $R$ carrying current $I$. Let $B_2$ be the magnitude of magnetic field at an axial distance '$x$' from the center.<br>For $x : R = 3 : 4$, $\\frac{B_2}{B_1}$ is:",
+      "options": [
+        "$4 : 5$",
+        "$16 : 25$",
+        "$64 : 125$",
+        "$25 : 16$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The magnetic fields at the center and on the axis of a circular coil are:</p>$$B_1 = \\frac{\\mu_0 I}{2R}, \\qquad B_2 = \\frac{\\mu_0 I R^2}{2(R^2 + x^2)^{3/2}}$$<p>Taking their ratio with $\\frac{x}{R} = \\frac{3}{4}$:</p>$$\\frac{B_2}{B_1} = \\left(\\frac{R}{\\sqrt{R^2 + x^2}}\\right)^3 = \\left(\\frac{4}{\\sqrt{4^2 + 3^2}}\\right)^3 = \\left(\\frac{4}{5}\\right)^3 = \\frac{64}{125}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The frequency ($\\nu$) of an oscillating liquid drop may depend upon radius ($r$) of the drop, density ($\\rho$) of liquid and the surface tension ($s$) of the liquid as: $\\nu = r^a \\rho^b s^c$. The values of $a$, $b$ and $c$ respectively are:",
+      "options": [
+        "$\\left(-\\frac{3}{2}, -\\frac{1}{2}, \\frac{1}{2}\\right)$",
+        "$\\left(\\frac{3}{2}, -\\frac{1}{2}, \\frac{1}{2}\\right)$",
+        "$\\left(\\frac{3}{2}, \\frac{1}{2}, -\\frac{1}{2}\\right)$",
+        "$\\left(-\\frac{3}{2}, \\frac{1}{2}, \\frac{1}{2}\\right)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Writing the dimensional equation for $\\nu = r^a \\rho^b s^c$:</p>$$[T^{-1}] = [L]^a [M L^{-3}]^b [M T^{-2}]^c = [M^{b+c} L^{a-3b} T^{-2c}]$$<p>Comparing exponents of $T$, $M$, and $L$:</p>$$-2c = -1 \\implies c = \\frac{1}{2}$$$$b + c = 0 \\implies b = -\\frac{1}{2}$$$$a - 3b = 0 \\implies a = 3\\left(-\\frac{1}{2}\\right) = -\\frac{3}{2}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A body of mass $200\\text{ g}$ is tied to a spring of spring constant $12.5\\text{ N/m}$, while the other end of spring is fixed at point $O$. If the body moves about $O$ in a circular path on a smooth horizontal surface with constant angular speed $5\\text{ rad/s}$, then the ratio of extension in the spring to its natural length will be:",
+      "options": [
+        "$1 : 2$",
+        "$1 : 1$",
+        "$2 : 3$",
+        "$2 : 5$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let $L_0$ be the natural length and $x$ be the extension. The spring force supplies the required centripetal force:</p>$$kx = m(L_0 + x)\\omega^2$$<p>Substituting $k = 12.5\\text{ N/m}$, $m = 0.2\\text{ kg}$, and $\\omega = 5\\text{ rad/s}$:</p>$$12.5x = 0.2 \\times 25 (L_0 + x) = 5(L_0 + x)$$$$7.5x = 5L_0 \\implies \\frac{x}{L_0} = \\frac{5}{7.5} = \\frac{2}{3}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A cell of emf $90\\text{ V}$ is connected across series combination of two resistors each of $100\\ \\Omega$ resistance. A voltmeter of resistance $400\\ \\Omega$ is used to measure the potential difference will be:",
+      "options": [
+        "$40\\text{ V}$",
+        "$45\\text{ V}$",
+        "$80\\text{ V}$",
+        "$90\\text{ V}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>When the $400\\ \\Omega$ voltmeter is connected in parallel across one of the $100\\ \\Omega$ resistors, the parallel resistance is:</p>$$R_p = \\frac{400 \\times 100}{400 + 100} = 80\\ \\Omega$$<p>The total equivalent resistance of the circuit is $R_{\\text{eq}} = 80 + 100 = 180\\ \\Omega$, so the main current is:</p>$$I = \\frac{90}{180} = 0.5\\text{ A}$$<p>The voltmeter reads the potential difference across $R_p$:</p>$$V = I R_p = 0.5 \\times 80 = 40\\text{ V}$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "For $z = a^2 x^3 y^{1/2}$, where '$a$' is a constant. If percentage error in measurement of '$x$' and '$y$' are $4\\%$ and $12\\%$, respectively, then the percentage error for '$z$' will be ______%.",
+      "correctAnswer": 18,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since $a$ is a constant ($\\Delta a = 0$), the maximum percentage error in $z$ is:</p>$$\\frac{\\Delta z}{z}\\times 100\\% = 3\\left(\\frac{\\Delta x}{x}\\times 100\\%\\right) + \\frac{1}{2}\\left(\\frac{\\Delta y}{y}\\times 100\\%\\right)$$$$\\frac{\\Delta z}{z}\\times 100\\% = 3(4\\%) + \\frac{1}{2}(12\\%) = 12\\% + 6\\% = 18\\%$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "A curved in a level road has a radius $75\\text{ m}$. The maximum speed of a car turning this curved road can be $30\\text{ m/s}$ without skidding. If radius of curved road is changed to $48\\text{ m}$ and the coefficient of friction between the tyres and the road remains same, then maximum allowed speed would be ______ $\\text{m/s}$.",
+      "correctAnswer": 24,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>On a level curved road, the maximum speed without skidding is $v = \\sqrt{\\mu R g}$, so $v \\propto \\sqrt{R}$:</p>$$\\frac{v_2}{v_1} = \\sqrt{\\frac{R_2}{R_1}}$$$$v_2 = 30 \\sqrt{\\frac{48}{75}} = 30 \\sqrt{\\frac{16}{25}} = 30 \\times \\frac{4}{5} = 24\\text{ m/s}$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "A block of mass $200\\text{ g}$ is kept stationary on a smooth inclined plane by applying a minimum horizontal force $F = \\sqrt{x}\\text{ N}$ as shown in figure. The value of $x =$ _______.<svg viewBox='0 0 190 135' style='max-width:190px;height:auto;display:block;margin:8px 0;'><line x1='20' y1='115' x2='175' y2='115' stroke='currentColor' stroke-width='1.8'/><line x1='60' y1='115' x2='122' y2='15' stroke='currentColor' stroke-width='1.8'/><path d='M 85 115 A 25 25 0 0 0 73 94' fill='none' stroke='currentColor' stroke-width='1.3'/><text x='88' y='108' font-size='12' fill='currentColor'>60°</text><g transform='translate(91,65) rotate(-58)'><rect x='-15' y='-16' width='30' height='16' fill='currentColor' fill-opacity='0.18' stroke='currentColor' stroke-width='1.8'/></g><line x1='35' y1='60' x2='74' y2='60' stroke='currentColor' stroke-width='2'/><polygon points='76,60 68,56 68,64' fill='currentColor'/><text x='22' y='64' font-size='12' font-style='italic' fill='currentColor'>F</text><text x='72' y='28' font-size='11' fill='currentColor'>200g</text></svg>",
+      "correctAnswer": 12,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For equilibrium along the smooth $60^\\circ$ incline, the component of $F$ up the incline balances the component of weight down the incline:</p>$$F \\cos 60^\\circ = mg \\sin 60^\\circ \\implies F = mg \\tan 60^\\circ$$<p>Substituting $m = 0.2\\text{ kg}$ and $g = 10\\text{ m/s}^2$ ($mg = 2\\text{ N}$):</p>$$F = 2\\sqrt{3} = \\sqrt{12}\\text{ N}$$<p>Comparing with $F = \\sqrt{x}\\text{ N}$ gives $x = 12$.</p>"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "Moment of Inertia (M.I.) of four bodies having same mass '$M$' and radius '$2R$' are as follows:<br>$I_1 =$ M.I. of solid sphere about its diameter<br>$I_2 =$ M.I. of solid cylinder about its axis<br>$I_3 =$ M.I. of solid circular disc about its diameter<br>$I_4 =$ M.I. of thin circular ring about its diameter<br>If $2(I_2 + I_3) + I_4 = x \\cdot I_1$ then the value of $x$ will be ______.",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Computing each moment of inertia for mass $M$ and radius $2R$:</p>$$I_1 = \\frac{2}{5} M (2R)^2 = \\frac{8}{5} MR^2$$$$I_2 = \\frac{1}{2} M (2R)^2 = 2 MR^2$$$$I_3 = \\frac{1}{4} M (2R)^2 = MR^2$$$$I_4 = \\frac{1}{2} M (2R)^2 = 2 MR^2$$<p>Substituting into $2(I_2 + I_3) + I_4 = x I_1$:</p>$$2(2MR^2 + MR^2) + 2MR^2 = x \\left(\\frac{8}{5} MR^2\\right)$$$$8MR^2 = \\frac{8}{5} x MR^2 \\implies x = 5$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "Two satellites $S_1$ and $S_2$ are revolving in circular orbits around a planet with radius $R_1 = 3200\\text{ km}$ and $R_2 = 800\\text{ km}$ respectively. The ratio of speed of satellite $S_1$ to the speed of satellite $S_2$ in their respective orbits would be $1/x$ where $x =$ _____.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Orbital speed in a circular orbit is $v = \\sqrt{\\frac{GM}{R}}$, so $v \\propto \\frac{1}{\\sqrt{R}}$:</p>$$\\frac{v_1}{v_2} = \\sqrt{\\frac{R_2}{R_1}} = \\sqrt{\\frac{800}{3200}} = \\sqrt{\\frac{1}{4}} = \\frac{1}{2}$$<p>Comparing with $\\frac{1}{x}$ gives $x = 2$.</p>"
+    }
+  ]
+}
