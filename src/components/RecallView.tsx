@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   BookOpen,
@@ -11,9 +12,12 @@ import {
   FileText,
   Layers,
   Lightbulb,
+  Maximize2,
+  Minimize2,
   Plus,
   RotateCcw,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Trash2,
   X,
@@ -216,7 +220,7 @@ const CardEditorModal: React.FC<CardEditorModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={isNew ? 'Add Recall Card' : `Edit Card ${assignedId}`}
@@ -407,10 +411,72 @@ export const RecallView: React.FC<RecallViewProps> = ({
   // Blank Sheet Mode reveals
   const [sheetRevealedIds, setSheetRevealedIds] = useState<Record<string, boolean>>({});
 
+  // Focus Mode UI state (Filters popover & browser Fullscreen)
+  const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const filtersPopoverRef = useRef<HTMLDivElement | null>(null);
+
   // Owner Mode card editor
   const [editorOpen, setEditorOpen] = useState<boolean>(false);
   const [editingCard, setEditingCard] = useState<RecallCard | null>(null);
   const [savingDeck, setSavingDeck] = useState<boolean>(false);
+
+  const isFocusModeOpen = Boolean(activeDeckItem && activeDeck);
+
+  // Lock background page scroll while true full-screen Focus Mode is mounted
+  useEffect(() => {
+    if (!isFocusModeOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isFocusModeOpen]);
+
+  // Track browser fullscreen state
+  useEffect(() => {
+    const syncFs = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', syncFs);
+    return () => document.removeEventListener('fullscreenchange', syncFs);
+  }, []);
+
+  // Close Filters popover on outside click or Escape
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (filtersPopoverRef.current && !filtersPopoverRef.current.contains(e.target as Node)) {
+        setFiltersOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setFiltersOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown, true);
+    };
+  }, [filtersOpen]);
+
+  const toggleBrowserFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+      } else if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      onNotify?.('Fullscreen mode is blocked by your browser frame.', 'error');
+    }
+  }, [onNotify]);
 
   // Sync activeDeck if cache updated externally
   useEffect(() => {
@@ -507,6 +573,9 @@ export const RecallView: React.FC<RecallViewProps> = ({
   };
 
   const handleBackToLibrary = () => {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
     setActiveDeckItem(null);
     setActiveDeck(null);
     setSessionQueue([]);
@@ -514,6 +583,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
     setShowHint(false);
     setRevealedCardMode(false);
     setSheetRevealedIds({});
+    setFiltersOpen(false);
     setEditorOpen(false);
     setEditingCard(null);
     setLoopNotice('');
@@ -607,6 +677,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
     const handleKeyDown = (e: KeyboardEvent) => {
       const recallView = document.getElementById('recallView');
       if (!recallView || recallView.hidden) return;
+      if (filtersOpen) return;
       const activeEl = document.activeElement;
       const isTyping =
         activeEl &&
@@ -649,6 +720,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
     activeDeck,
     viewMode,
     editorOpen,
+    filtersOpen,
     sessionDone,
     currentCard,
     revealedCardMode,
@@ -721,72 +793,238 @@ export const RecallView: React.FC<RecallViewProps> = ({
   }, [decks, subjectFilter, searchQuery]);
 
   // =========================================================
-  // ACTIVE WORKSPACE VIEW (Notebook Aesthetic)
+  // ACTIVE WORKSPACE VIEW — TRUE FULL-SCREEN FOCUS MODE
   // =========================================================
   if (activeDeckItem && activeDeck) {
     const mastery = computeDeckMastery(activeDeck.cards, activeProgress);
+    const activeFilterCount =
+      (chapterFilter !== 'All' ? 1 : 0) +
+      (typeFilter !== 'All' ? 1 : 0) +
+      (statusFilter !== 'All' ? 1 : 0);
 
-    return (
-      <div className="recall-workspace">
-        <div className="recall-ws-topbar">
-          <div className="recall-ws-left">
+    const activeChapterLabel =
+      viewMode === 'card' && currentCard
+        ? chapterMap.get(currentCard.chapterId) || activeDeck.title || activeDeckItem.title
+        : chapterFilter !== 'All'
+          ? chapterMap.get(chapterFilter) || activeDeck.title || activeDeckItem.title
+          : activeDeck.title || activeDeckItem.title;
+
+    const sessionProgressPct =
+      viewMode === 'card'
+        ? sessionQueue.length > 0
+          ? Math.min(100, Math.round(((sessionDone ? sessionQueue.length : sessionIndex + 1) / sessionQueue.length) * 100))
+          : 0
+        : mastery.percent;
+
+    const focusOverlay = (
+      <div
+        className="fixed inset-0 z-50 flex flex-col bg-[#f8fafc] text-slate-900 dark:bg-slate-950 dark:text-slate-100"
+        role="region"
+        aria-label={`Recall Focus Mode: ${activeDeck.title || activeDeckItem.title}`}
+        data-testid="recall-focus-overlay"
+      >
+        {/* Ultra-Slim Single-Line Top Bar (h-12) */}
+        <header className="relative flex h-12 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-900">
+          {/* Left: ← Exit + compact Chapter/Progress */}
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
-              className="btn btn-sm"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               onClick={handleBackToLibrary}
               data-testid="recall-back-btn"
             >
               <ArrowLeft size={14} aria-hidden="true" />
-              <span>Library</span>
+              <span>Exit</span>
             </button>
-            <div className="recall-ws-title-group">
-              <h1 className="recall-ws-title">{activeDeck.title || activeDeckItem.title}</h1>
-              <span className="recall-ws-meta">
-                {`${activeDeck.subject} · ${mastery.mastered}/${mastery.total} mastered · v${activeDeck.version || 1}`}
+            <div className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+              <span className="shrink-0 font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                {viewMode === 'card'
+                  ? sessionQueue.length > 0
+                    ? `${Math.min(sessionIndex + 1, sessionQueue.length)} / ${sessionQueue.length}`
+                    : '0 / 0'
+                  : `${filteredCards.length} cards`}
               </span>
+              <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
+              <span className="truncate max-w-[160px] sm:max-w-[300px] md:max-w-[420px]">
+                {activeChapterLabel}
+              </span>
+              {loopNotice ? (
+                <span className="ml-1 hidden shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 sm:inline-flex dark:bg-amber-950/60 dark:text-amber-300">
+                  {loopNotice}
+                </span>
+              ) : null}
             </div>
           </div>
 
-          <div className="recall-ws-actions">
-            <div className="segmented" role="group" aria-label="Recall mode">
-              <button
-                type="button"
-                className="seg-btn"
-                aria-pressed={viewMode === 'card'}
-                onClick={() => setViewMode('card')}
-                data-testid="recall-mode-card"
-              >
-                <Layers size={13} aria-hidden="true" />
-                <span>Card Mode</span>
-              </button>
-              <button
-                type="button"
-                className="seg-btn"
-                aria-pressed={viewMode === 'sheet'}
-                onClick={() => setViewMode('sheet')}
-                data-testid="recall-mode-sheet"
-              >
-                <FileText size={13} aria-hidden="true" />
-                <span>Blank Sheet</span>
-              </button>
-            </div>
-
+          {/* Right: Compact minimal controls */}
+          <div className="flex shrink-0 items-center gap-1.5">
             {viewMode === 'sheet' && filteredCards.length > 0 ? (
               <button
                 type="button"
-                className="btn btn-sm"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 onClick={toggleAllSheet}
                 data-testid="recall-toggle-all"
               >
-                {allSheetRevealed ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
-                <span>{allSheetRevealed ? 'Hide All' : 'Reveal All'}</span>
+                {allSheetRevealed ? <EyeOff size={13} aria-hidden="true" /> : <Eye size={13} aria-hidden="true" />}
+                <span className="hidden sm:inline">{allSheetRevealed ? 'Hide All' : 'Reveal All'}</span>
               </button>
             ) : null}
 
+            {/* Filters Popover Trigger & Dropdown */}
+            <div className="relative" ref={filtersPopoverRef}>
+              <button
+                type="button"
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition ${
+                  filtersOpen || activeFilterCount > 0
+                    ? 'border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                }`}
+                onClick={() => setFiltersOpen((prev) => !prev)}
+                aria-expanded={filtersOpen}
+                aria-haspopup="dialog"
+                data-testid="recall-filters-btn"
+              >
+                <SlidersHorizontal size={13} aria-hidden="true" />
+                <span className="hidden sm:inline">Filters</span>
+                {activeFilterCount > 0 ? (
+                  <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-bold text-white">
+                    {activeFilterCount}
+                  </span>
+                ) : null}
+              </button>
+
+              {filtersOpen ? (
+                <div
+                  className="absolute right-0 top-[calc(100%+8px)] z-50 w-80 sm:w-[340px] rounded-xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+                  role="dialog"
+                  aria-label="Filter recall cards"
+                  data-testid="recall-filters-popover"
+                >
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      Filter Cards
+                    </span>
+                    {activeFilterCount > 0 ? (
+                      <button
+                        type="button"
+                        className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                        onClick={() => {
+                          setChapterFilter('All');
+                          setTypeFilter('All');
+                          setStatusFilter('All');
+                          rebuildQueue(activeDeck, 'All', 'All', 'All');
+                        }}
+                      >
+                        Reset
+                      </button>
+                    ) : null}
+                  </div>
+
+                  <div className="space-y-3">
+                    <div>
+                      <div className="mb-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                        Chapter
+                      </div>
+                      <select
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-800 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        value={chapterFilter}
+                        onChange={(e) => handleChapterChange(e.target.value)}
+                      >
+                        <option value="All">All Chapters ({activeDeck.cards.length})</option>
+                        {activeDeck.chapters.map((ch) => {
+                          const count = activeDeck.cards.filter((c) => c.chapterId === ch.id).length;
+                          return (
+                            <option key={ch.id} value={ch.id}>
+                              {ch.title} ({count})
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </div>
+
+                    <div>
+                      <div className="mb-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                        Type
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {TYPE_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap transition ${
+                              typeFilter === opt.value
+                                ? 'border-blue-600 bg-blue-600 text-white'
+                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                            }`}
+                            onClick={() => handleTypeChange(opt.value)}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="mb-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                        Status
+                      </div>
+                      <div className="grid grid-cols-3 gap-1">
+                        {STATUS_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            className={`rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+                              statusFilter === opt.value
+                                ? 'border-blue-600 bg-blue-600 text-white'
+                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                            }`}
+                            onClick={() => handleStatusChange(opt.value)}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                      <span>{`${filteredCards.length} matching cards`}</span>
+                      <span className="font-semibold tabular-nums">{`${mastery.mastered}/${mastery.total} mastered`}</span>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            {/* Compact Card / Sheet Toggle */}
+            <button
+              type="button"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              onClick={() => setViewMode((prev) => (prev === 'card' ? 'sheet' : 'card'))}
+              title={viewMode === 'card' ? 'Switch to Blank Sheet mode' : 'Switch to Card mode'}
+              aria-label={viewMode === 'card' ? 'Switch to Blank Sheet mode' : 'Switch to Card mode'}
+              data-testid={viewMode === 'card' ? 'recall-mode-sheet' : 'recall-mode-card'}
+            >
+              {viewMode === 'card' ? <FileText size={13} aria-hidden="true" /> : <Layers size={13} aria-hidden="true" />}
+              <span className="hidden md:inline">{viewMode === 'card' ? 'Sheet' : 'Card'}</span>
+            </button>
+
+            {/* Browser Fullscreen Toggle */}
+            <button
+              type="button"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              onClick={toggleBrowserFullscreen}
+              title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+              aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+              data-testid="recall-fullscreen-btn"
+            >
+              {isFullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}
+            </button>
+
+            {/* Owner Mode + Add */}
             {isOwner && onSaveDeckJson ? (
               <button
                 type="button"
-                className="btn btn-sm btn-primary"
+                className="inline-flex h-8 items-center gap-1 rounded-lg bg-blue-600 px-2.5 text-xs font-semibold text-white transition hover:bg-blue-700"
                 onClick={() => {
                   setEditingCard(null);
                   setEditorOpen(true);
@@ -794,261 +1032,264 @@ export const RecallView: React.FC<RecallViewProps> = ({
                 data-testid="recall-add-card-btn"
               >
                 <Plus size={14} aria-hidden="true" />
-                <span>Add Card</span>
+                <span className="hidden sm:inline">Add</span>
               </button>
             ) : null}
           </div>
-        </div>
 
-        {/* Workspace Filters Bar */}
-        <section className="recall-ws-filters" aria-label="Filter recall cards">
-          <div className="recall-filter-row">
-            <div className="recall-chapter-pills" role="group" aria-label="Filter by chapter">
-              <button
-                type="button"
-                className="filter-pill"
-                aria-pressed={chapterFilter === 'All'}
-                onClick={() => handleChapterChange('All')}
-              >
-                All Chapters
-              </button>
-              {activeDeck.chapters.map((ch) => (
-                <button
-                  key={ch.id}
-                  type="button"
-                  className="filter-pill"
-                  aria-pressed={chapterFilter === ch.id}
-                  onClick={() => handleChapterChange(ch.id)}
-                >
-                  {ch.title}
-                </button>
-              ))}
-            </div>
+          {/* Unobtrusive thin session progress line along very bottom edge */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-slate-200/70 dark:bg-slate-800"
+            aria-hidden="true"
+          >
+            <div
+              className="h-full bg-blue-600 transition-all duration-200 dark:bg-blue-500"
+              style={{ width: `${sessionProgressPct}%` }}
+            />
           </div>
+        </header>
 
-          <div className="recall-filter-row recall-filter-row-secondary">
-            <div className="recall-inline-group" role="group" aria-label="Filter by card type">
-              {TYPE_OPTIONS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  className="filter-pill filter-pill-sm"
-                  aria-pressed={typeFilter === opt.value}
-                  onClick={() => handleTypeChange(opt.value)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="segmented" role="group" aria-label="Filter by mastery status">
-              {STATUS_OPTIONS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  className="seg-btn"
-                  aria-pressed={statusFilter === opt.value}
-                  onClick={() => handleStatusChange(opt.value)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CARD MODE */}
+        {/* CARD MODE — Full-Viewport Edge-to-Edge Split Focus Canvas */}
         {viewMode === 'card' ? (
           sessionQueue.length === 0 ? (
-            <div className="state-panel">
-              <div className="state-icon">
-                <BookOpen size={22} />
-              </div>
-              <h2 className="state-title">No cards match these filters</h2>
-              <p className="state-desc">
-                Try switching back to All Chapters, All Types, or All Statuses to practice again.
-              </p>
-              <button
-                type="button"
-                className="btn btn-primary"
-                style={{ marginTop: '8px' }}
-                onClick={() => {
-                  setChapterFilter('All');
-                  setTypeFilter('All');
-                  setStatusFilter('All');
-                  rebuildQueue(activeDeck, 'All', 'All', 'All');
-                }}
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : sessionDone ? (
-            <div className="recall-paper recall-done-panel">
-              <div className="recall-done-icon">
-                <Sparkles size={28} />
-              </div>
-              <h2 className="recall-hand-title">Session Complete!</h2>
-              <p className="recall-done-desc">
-                {`You ran through ${sessionQueue.length} recall checks. ${mastery.mastered} of ${mastery.total} cards in this deck are now mastered.`}
-              </p>
-              <div className="recall-done-actions">
+            <div className="flex flex-1 min-h-0 items-center justify-center bg-[#fffdf8] p-6 dark:bg-slate-950">
+              <div className="w-full max-w-md rounded-2xl border border-[#e9e4d8] bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300">
+                  <BookOpen size={20} />
+                </div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                  No cards match these filters
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+                  Reset filters to return to the full deck.
+                </p>
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  onClick={() => rebuildQueue(activeDeck, chapterFilter, typeFilter, statusFilter)}
+                  className="btn btn-primary mt-5"
+                  onClick={() => {
+                    setChapterFilter('All');
+                    setTypeFilter('All');
+                    setStatusFilter('All');
+                    rebuildQueue(activeDeck, 'All', 'All', 'All');
+                  }}
                 >
-                  <RotateCcw size={14} aria-hidden="true" />
-                  <span>Practice Again</span>
+                  Reset Filters
                 </button>
-                <button type="button" className="btn" onClick={() => setViewMode('sheet')}>
-                  <FileText size={14} aria-hidden="true" />
-                  <span>Review Blank Sheet</span>
-                </button>
+              </div>
+            </div>
+          ) : sessionDone ? (
+            <div className="flex flex-1 min-h-0 items-center justify-center bg-[#fffdf8] p-6 dark:bg-slate-950">
+              <div className="recall-paper recall-done-panel w-full max-w-lg">
+                <div className="recall-done-icon">
+                  <Sparkles size={26} />
+                </div>
+                <h2 className="recall-hand-title">Session Complete!</h2>
+                <p className="recall-done-desc">
+                  {`You ran through ${sessionQueue.length} recall checks. ${mastery.mastered} of ${mastery.total} cards in this deck are now mastered.`}
+                </p>
+                <div className="recall-done-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => rebuildQueue(activeDeck, chapterFilter, typeFilter, statusFilter)}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    <span>Practice Again</span>
+                  </button>
+                  <button type="button" className="btn" onClick={() => setViewMode('sheet')}>
+                    <FileText size={14} aria-hidden="true" />
+                    <span>Review Blank Sheet</span>
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
-            <div className="recall-card-stage">
-              <div className="recall-stage-meta">
-                <span>
-                  {`Card ${sessionIndex + 1} of ${sessionQueue.length}`}
-                  {chapterMap.get(currentCard!.chapterId)
-                    ? ` · ${chapterMap.get(currentCard!.chapterId)}`
-                    : ''}
-                </span>
-                <div className="recall-stage-meta-right">
-                  {loopNotice ? <span className="recall-loop-toast">{loopNotice}</span> : null}
-                  {masteredSet.has(currentCard!.id) ? (
-                    <span className="recall-mastered-tag">
-                      <Check size={12} aria-hidden="true" /> Mastered
-                    </span>
-                  ) : forgotSet.has(currentCard!.id) ? (
-                    <span className="recall-forgot-tag">Looping</span>
-                  ) : null}
-                </div>
-              </div>
-
-              <article
-                className="recall-paper recall-card"
-                data-card-id={currentCard!.id}
-                data-card-type={currentCard!.type}
-              >
-                <div className="recall-card-head">
-                  <div className="recall-card-badges">
-                    <span className={getTypeBadgeClass(currentCard!.type)}>
-                      {getTypeLabel(currentCard!.type)}
-                    </span>
-                    <span className="recall-card-id">{currentCard!.id}</span>
-                  </div>
-                  {isOwner && onSaveDeckJson ? (
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => {
-                        setEditingCard(currentCard);
-                        setEditorOpen(true);
-                      }}
-                    >
-                      <Edit3 size={13} aria-hidden="true" />
-                      <span>Edit</span>
-                    </button>
-                  ) : null}
-                </div>
-
-                {currentCard!.topic ? (
-                  <h2 className="recall-hand-title">{currentCard!.topic}</h2>
-                ) : null}
-
-                <KaTeXBlock
-                  html={currentCard!.prompt}
-                  className="recall-prompt"
-                  renderKey={`prompt-${currentCard!.id}-${sessionIndex}`}
-                  onDiagramClick={onDiagramClick}
-                />
-
-                {currentCard!.hint ? (
-                  <div className="recall-hint-wrap">
-                    <button
-                      type="button"
-                      className="recall-hint-toggle"
-                      onClick={() => setShowHint((prev) => !prev)}
-                      aria-expanded={showHint}
-                    >
-                      <Lightbulb size={14} aria-hidden="true" />
-                      <span>{showHint ? 'Hide Hint' : 'Show Hint'}</span>
-                    </button>
-                    {showHint ? (
-                      <KaTeXBlock
-                        html={currentCard!.hint}
-                        className="recall-hint-box"
-                        renderKey={`hint-${currentCard!.id}`}
-                        onDiagramClick={onDiagramClick}
-                      />
+            <div
+              className="flex flex-1 min-h-0 flex-col bg-[#fffdf8] dark:bg-slate-950"
+              data-card-id={currentCard!.id}
+              data-card-type={currentCard!.type}
+            >
+              {/* Full-Screen 2-Pane Split Canvas on Desktop, Seamless Stack on Mobile */}
+              <div className="grid flex-1 min-h-0 grid-cols-1 overflow-y-auto lg:grid-cols-[minmax(320px,38%)_1fr] lg:overflow-hidden">
+                {/* Left Pane: Prompt, Hint & Yaad Rakhna */}
+                <section
+                  className="flex flex-col justify-start border-b border-[#e9e4d8] bg-[#faf5e8]/80 px-6 py-6 sm:px-8 sm:py-7 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-10 lg:py-9 dark:border-slate-800 dark:bg-slate-900/75"
+                  aria-label="Recall prompt"
+                >
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className={getTypeBadgeClass(currentCard!.type)}>
+                        {getTypeLabel(currentCard!.type)}
+                      </span>
+                      <span className="recall-card-id">{currentCard!.id}</span>
+                      {masteredSet.has(currentCard!.id) ? (
+                        <span className="recall-mastered-tag">
+                          <Check size={11} aria-hidden="true" /> Mastered
+                        </span>
+                      ) : forgotSet.has(currentCard!.id) ? (
+                        <span className="recall-forgot-tag">Looping</span>
+                      ) : null}
+                      {loopNotice ? (
+                        <span className="recall-loop-toast sm:hidden">{loopNotice}</span>
+                      ) : null}
+                    </div>
+                    {isOwner && onSaveDeckJson ? (
+                      <button
+                        type="button"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        title="Edit card"
+                        aria-label={`Edit card ${currentCard!.id}`}
+                        onClick={() => {
+                          setEditingCard(currentCard);
+                          setEditorOpen(true);
+                        }}
+                      >
+                        <Edit3 size={15} aria-hidden="true" />
+                      </button>
                     ) : null}
                   </div>
-                ) : null}
 
-                <div className={`recall-answer-zone${revealedCardMode ? ' is-revealed' : ''}`}>
+                  {currentCard!.topic ? (
+                    <h2 className="recall-hand-title !text-[1.75rem] sm:!text-[2rem] !leading-[1.2] !mb-3">
+                      {currentCard!.topic}
+                    </h2>
+                  ) : null}
+
+                  <KaTeXBlock
+                    html={currentCard!.prompt}
+                    className="recall-prompt !text-[1.12rem] sm:!text-[1.2rem] !leading-[1.65]"
+                    renderKey={`prompt-${currentCard!.id}-${sessionIndex}`}
+                    onDiagramClick={onDiagramClick}
+                  />
+
+                  {currentCard!.hint ? (
+                    <div className="mt-2">
+                      <button
+                        type="button"
+                        className="recall-hint-toggle"
+                        onClick={() => setShowHint((prev) => !prev)}
+                        aria-expanded={showHint}
+                      >
+                        <Lightbulb size={13} aria-hidden="true" />
+                        <span>{showHint ? 'Hide Hint' : 'Show Hint'}</span>
+                      </button>
+                      {showHint ? (
+                        <KaTeXBlock
+                          html={currentCard!.hint}
+                          className="recall-hint-box"
+                          renderKey={`hint-${currentCard!.id}`}
+                          onDiagramClick={onDiagramClick}
+                        />
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  {/* On Desktop, show Yaad Rakhna cleanly inside the left pane after reveal */}
+                  {revealedCardMode && currentCard!.yaadRakhna ? (
+                    <div className="recall-yaad-box mt-6 hidden lg:block">
+                      <div className="recall-yaad-label">Yaad Rakhna</div>
+                      <KaTeXBlock
+                        html={currentCard!.yaadRakhna}
+                        className="recall-yaad-text"
+                        renderKey={`yaad-desktop-${currentCard!.id}`}
+                        onDiagramClick={onDiagramClick}
+                      />
+                    </div>
+                  ) : null}
+                </section>
+
+                {/* Right Pane: Expansive Full-Height Answer Sheet */}
+                <section
+                  className="flex flex-1 flex-col bg-[#fffdf8] px-6 py-6 sm:px-8 sm:py-7 lg:overflow-y-auto lg:px-12 lg:py-9 dark:bg-slate-950"
+                  aria-label="Recall answer"
+                >
                   {!revealedCardMode ? (
                     <button
                       type="button"
-                      className="recall-reveal-mask"
+                      className="flex h-full min-h-[260px] w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-blue-300/60 bg-white/55 px-6 py-10 text-center text-slate-600 transition hover:border-blue-500 hover:bg-blue-50/40 dark:border-blue-400/30 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:border-blue-400 dark:hover:bg-blue-950/25"
                       onClick={() => setRevealedCardMode(true)}
                       data-testid="recall-reveal-btn"
                     >
-                      <Eye size={18} aria-hidden="true" />
-                      <span className="recall-reveal-mask-title">
-                        Write on rough paper, then press <kbd>Space</kbd> to reveal
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400">
+                        <Eye size={22} aria-hidden="true" />
                       </span>
-                      <span className="recall-reveal-mask-sub">or click here to check answer</span>
+                      <span className="text-base font-semibold text-slate-800 dark:text-slate-100">
+                        Write on rough paper, then press{' '}
+                        <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-xs font-bold dark:border-slate-600 dark:bg-slate-800">
+                          Space
+                        </kbd>{' '}
+                        to reveal
+                      </span>
+                      <span className="text-sm text-slate-500 dark:text-slate-400">
+                        or click anywhere in this answer sheet
+                      </span>
                     </button>
                   ) : (
-                    <div className="recall-answer-body" data-testid="recall-answer-body">
+                    <div
+                      className="flex h-full flex-col justify-start lg:justify-center"
+                      data-testid="recall-answer-body"
+                    >
+                      <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 dark:text-slate-500">
+                        Answer
+                      </div>
                       <KaTeXBlock
                         html={currentCard!.answerHtml}
-                        className="recall-answer-ink"
+                        className="recall-answer-ink is-focus-canvas"
                         renderKey={`ans-${currentCard!.id}`}
                         onDiagramClick={onDiagramClick}
                       />
+                      {/* Mobile Yaad Rakhna below answer */}
                       {currentCard!.yaadRakhna ? (
-                        <div className="recall-yaad-box">
+                        <div className="recall-yaad-box mt-5 lg:hidden">
                           <div className="recall-yaad-label">Yaad Rakhna</div>
                           <KaTeXBlock
                             html={currentCard!.yaadRakhna}
                             className="recall-yaad-text"
-                            renderKey={`yaad-${currentCard!.id}`}
+                            renderKey={`yaad-mobile-${currentCard!.id}`}
                             onDiagramClick={onDiagramClick}
                           />
                         </div>
                       ) : null}
                     </div>
                   )}
-                </div>
-              </article>
+                </section>
+              </div>
 
-              {/* Action Controls */}
-              <div className="recall-controls-bar">
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={handlePrevCard}
-                  disabled={sessionIndex === 0}
-                  aria-label="Previous card"
-                >
-                  <ChevronLeft size={16} aria-hidden="true" />
-                  <span>Prev</span>
-                </button>
-
+              {/* Pinned Full-Width Bottom Action Dock */}
+              <footer className="flex h-16 shrink-0 items-center justify-center gap-3 border-t border-[#e9e4d8] bg-[#fffdf8]/95 px-4 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
                 {!revealedCardMode ? (
-                  <button
-                    type="button"
-                    className="btn btn-primary recall-cta-main"
-                    onClick={() => setRevealedCardMode(true)}
-                  >
-                    <Eye size={15} aria-hidden="true" />
-                    <span>Reveal Answer (Space)</span>
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={handlePrevCard}
+                      disabled={sessionIndex === 0}
+                      aria-label="Previous card"
+                    >
+                      <ChevronLeft size={15} aria-hidden="true" />
+                      <span>Prev</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary min-w-[210px] justify-center"
+                      onClick={() => setRevealedCardMode(true)}
+                    >
+                      <Eye size={15} aria-hidden="true" />
+                      <span>Reveal Answer (Space)</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={handleNextCard}
+                      disabled={sessionIndex >= sessionQueue.length - 1}
+                      aria-label="Next card"
+                    >
+                      <span>Next</span>
+                      <ChevronRight size={15} aria-hidden="true" />
+                    </button>
+                  </>
                 ) : (
-                  <div className="recall-grade-pair">
+                  <>
                     <button
                       type="button"
                       className="btn recall-btn-forgot"
@@ -1064,128 +1305,125 @@ export const RecallView: React.FC<RecallViewProps> = ({
                       onClick={handleMarkGotIt}
                       data-testid="recall-gotit-btn"
                     >
-                      <Check size={15} aria-hidden="true" />
                       <span>Got It ✓ (2)</span>
                     </button>
-                  </div>
+                  </>
                 )}
-
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={handleNextCard}
-                  disabled={sessionIndex >= sessionQueue.length - 1}
-                  aria-label="Next card"
-                >
-                  <span>Next</span>
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
-              </div>
+              </footer>
             </div>
           )
         ) : (
-          /* BLANK SHEET MODE */
-          <div className="recall-sheet-list">
-            {filteredCards.length === 0 ? (
-              <div className="state-panel">
-                <h2 className="state-title">No cards match these filters</h2>
-                <p className="state-desc">Reset filters to view the blank sheet.</p>
-              </div>
-            ) : (
-              filteredCards.map((card, idx) => {
-                const isRevealed = Boolean(sheetRevealedIds[card.id]);
-                const isMastered = masteredSet.has(card.id);
-                return (
-                  <article
-                    key={card.id}
-                    className={`recall-paper recall-sheet-card${isRevealed ? ' is-revealed' : ''}`}
-                    data-card-id={card.id}
-                    onClick={() =>
-                      setSheetRevealedIds((prev) => ({
-                        ...prev,
-                        [card.id]: !prev[card.id],
-                      }))
-                    }
-                  >
-                    <div className="recall-card-head">
-                      <div className="recall-card-badges">
-                        <span className="recall-sheet-num">#{idx + 1}</span>
-                        <span className={getTypeBadgeClass(card.type)}>
-                          {getTypeLabel(card.type)}
-                        </span>
-                        <span className="recall-card-id">
-                          {chapterMap.get(card.chapterId) || card.id}
-                        </span>
-                        {isMastered ? (
-                          <span className="recall-mastered-tag">
-                            <Check size={11} aria-hidden="true" /> Mastered
-                          </span>
-                        ) : null}
-                      </div>
-                      <div className="recall-sheet-head-actions">
-                        <button
-                          type="button"
-                          className="recall-hint-toggle"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSheetRevealedIds((prev) => ({
-                              ...prev,
-                              [card.id]: !prev[card.id],
-                            }));
-                          }}
-                        >
-                          {isRevealed ? <EyeOff size={13} /> : <Eye size={13} />}
-                          <span>{isRevealed ? 'Hide' : 'Reveal'}</span>
-                        </button>
-                        {isOwner && onSaveDeckJson ? (
-                          <button
-                            type="button"
-                            className="btn btn-sm"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setEditingCard(card);
-                              setEditorOpen(true);
-                            }}
-                          >
-                            <Edit3 size={13} aria-hidden="true" />
-                            <span>Edit</span>
-                          </button>
-                        ) : null}
-                      </div>
-                    </div>
+          /* BLANK SHEET MODE — Full-Width 2-Column Sheet inside Full-Screen Shell */
+          <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-[1440px]">
+              {filteredCards.length === 0 ? (
+                <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                    No cards match these filters
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Reset filters to view the blank sheet.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+                  {filteredCards.map((card, idx) => {
+                    const isRevealed = Boolean(sheetRevealedIds[card.id]);
+                    const isMastered = masteredSet.has(card.id);
+                    return (
+                      <article
+                        key={card.id}
+                        className={`recall-paper recall-sheet-card${isRevealed ? ' is-revealed' : ''}`}
+                        data-card-id={card.id}
+                        onClick={() =>
+                          setSheetRevealedIds((prev) => ({
+                            ...prev,
+                            [card.id]: !prev[card.id],
+                          }))
+                        }
+                      >
+                        <div className="recall-card-head">
+                          <div className="recall-card-badges">
+                            <span className="recall-sheet-num">#{idx + 1}</span>
+                            <span className={getTypeBadgeClass(card.type)}>
+                              {getTypeLabel(card.type)}
+                            </span>
+                            <span className="recall-card-id">
+                              {chapterMap.get(card.chapterId) || card.id}
+                            </span>
+                            {isMastered ? (
+                              <span className="recall-mastered-tag">
+                                <Check size={11} aria-hidden="true" /> Mastered
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="recall-sheet-head-actions">
+                            <button
+                              type="button"
+                              className="recall-hint-toggle"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSheetRevealedIds((prev) => ({
+                                  ...prev,
+                                  [card.id]: !prev[card.id],
+                                }));
+                              }}
+                            >
+                              {isRevealed ? <EyeOff size={13} /> : <Eye size={13} />}
+                              <span>{isRevealed ? 'Hide' : 'Reveal'}</span>
+                            </button>
+                            {isOwner && onSaveDeckJson ? (
+                              <button
+                                type="button"
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                                title="Edit card"
+                                aria-label={`Edit card ${card.id}`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setEditingCard(card);
+                                  setEditorOpen(true);
+                                }}
+                              >
+                                <Edit3 size={13} aria-hidden="true" />
+                              </button>
+                            ) : null}
+                          </div>
+                        </div>
 
-                    {card.topic ? <h3 className="recall-hand-title-sm">{card.topic}</h3> : null}
+                        {card.topic ? <h3 className="recall-hand-title-sm">{card.topic}</h3> : null}
 
-                    <KaTeXBlock
-                      html={card.prompt}
-                      className="recall-prompt recall-prompt-sheet"
-                      renderKey={`sheet-prompt-${card.id}`}
-                      onDiagramClick={onDiagramClick}
-                    />
+                        <KaTeXBlock
+                          html={card.prompt}
+                          className="recall-prompt recall-prompt-sheet"
+                          renderKey={`sheet-prompt-${card.id}`}
+                          onDiagramClick={onDiagramClick}
+                        />
 
-                    <div className={`recall-sheet-answer${isRevealed ? ' is-revealed' : ' is-blurred'}`}>
-                      <KaTeXBlock
-                        html={card.answerHtml}
-                        className="recall-answer-ink"
-                        renderKey={`sheet-ans-${card.id}`}
-                        onDiagramClick={onDiagramClick}
-                      />
-                      {card.yaadRakhna ? (
-                        <div className="recall-yaad-box">
-                          <div className="recall-yaad-label">Yaad Rakhna</div>
+                        <div className={`recall-sheet-answer${isRevealed ? ' is-revealed' : ' is-blurred'}`}>
                           <KaTeXBlock
-                            html={card.yaadRakhna}
-                            className="recall-yaad-text"
-                            renderKey={`sheet-yaad-${card.id}`}
+                            html={card.answerHtml}
+                            className="recall-answer-ink"
+                            renderKey={`sheet-ans-${card.id}`}
                             onDiagramClick={onDiagramClick}
                           />
+                          {card.yaadRakhna ? (
+                            <div className="recall-yaad-box">
+                              <div className="recall-yaad-label">Yaad Rakhna</div>
+                              <KaTeXBlock
+                                html={card.yaadRakhna}
+                                className="recall-yaad-text"
+                                renderKey={`sheet-yaad-${card.id}`}
+                                onDiagramClick={onDiagramClick}
+                              />
+                            </div>
+                          ) : null}
                         </div>
-                      ) : null}
-                    </div>
-                  </article>
-                );
-              })
-            )}
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -1205,6 +1443,8 @@ export const RecallView: React.FC<RecallViewProps> = ({
         />
       </div>
     );
+
+    return typeof document !== 'undefined' ? createPortal(focusOverlay, document.body) : focusOverlay;
   }
 
   // =========================================================
@@ -1287,7 +1527,10 @@ export const RecallView: React.FC<RecallViewProps> = ({
       </section>
 
       {filteredDecks.length > 0 ? (
-        <section className="card-grid" aria-label="Available Recall Decks">
+        <section
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+          aria-label="Available Recall Decks"
+        >
           {filteredDecks.map((item) => {
             const cached = deckCache[item.id];
             const prog = progressMap[item.id];
@@ -1304,15 +1547,21 @@ export const RecallView: React.FC<RecallViewProps> = ({
             const pct = totalCards > 0 ? Math.round((clampedMastered / totalCards) * 100) : 0;
 
             return (
-              <article key={item.id} className="test-card recall-deck-card">
-                <div className="card-top">
-                  <span className="subject-badge">{item.subject || 'Other'}</span>
+              <article
+                key={item.id}
+                className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+              >
+                {/* Top row: Subject badge left, muted Edit/Delete icons top-right (Owner Mode only) */}
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                    {item.subject || 'Other'}
+                  </span>
                   {isOwner ? (
-                    <div className="owner-card-actions">
+                    <div className="flex items-center gap-1">
                       {onEditDeckMeta ? (
                         <button
                           type="button"
-                          className="card-action-btn"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                           title="Edit deck info"
                           aria-label={`Edit ${item.title}`}
                           onClick={() => onEditDeckMeta(item)}
@@ -1323,7 +1572,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
                       {onDeleteDeck ? (
                         <button
                           type="button"
-                          className="card-action-btn is-danger"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600 dark:text-slate-500 dark:hover:bg-red-950/50 dark:hover:text-red-400"
                           title="Delete deck"
                           aria-label={`Delete ${item.title}`}
                           onClick={() => onDeleteDeck(item)}
@@ -1335,29 +1584,38 @@ export const RecallView: React.FC<RecallViewProps> = ({
                   ) : null}
                 </div>
 
-                <h2 className="card-title">{item.title}</h2>
-                <p className="card-meta">
-                  {totalChapters > 0 ? `${totalChapters} chapters` : 'Unit deck'}
-                  {totalCards > 0 ? ` · ${totalCards} cards` : ''}
+                {/* Middle: Bold Unit Title, compact metadata, thin progress bar */}
+                <h2 className="text-base font-bold leading-snug text-slate-900 dark:text-slate-100">
+                  {item.title}
+                </h2>
+                <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {totalChapters > 0
+                    ? `${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'}`
+                    : 'Unit deck'}
+                  {totalCards > 0 ? ` · ${totalCards} ${totalCards === 1 ? 'card' : 'cards'}` : ''}
                 </p>
 
-                <div className="recall-deck-progress">
-                  <div className="progress-track">
-                    <div className="progress-fill" style={{ width: `${pct}%` }} />
+                <div className="mt-4 mb-5 space-y-1.5">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div
+                      className="h-full rounded-full bg-blue-600 transition-all duration-200 dark:bg-blue-500"
+                      style={{ width: `${pct}%` }}
+                    />
                   </div>
-                  <div className="recall-deck-progress-label">
+                  <div className="flex items-center justify-between text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
                     <span>{`${clampedMastered} / ${totalCards || '?'} mastered`}</span>
-                    <span>{`${pct}%`}</span>
+                    <span className="font-semibold text-slate-700 dark:text-slate-200">{`${pct}%`}</span>
                   </div>
                 </div>
 
-                <div className="card-footer">
+                {/* Bottom: Clean normal-sized Start Recall button */}
+                <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                   <button
                     type="button"
-                    className="btn btn-primary"
-                    style={{ width: '100%' }}
+                    className="btn btn-primary btn-sm"
                     disabled={loadingDeckId === item.id}
                     onClick={() => openDeck(item)}
+                    data-testid={`start-recall-${item.id}`}
                   >
                     {loadingDeckId === item.id ? 'Opening…' : 'Start Recall'}
                   </button>
