@@ -187,6 +187,8 @@ service cloud.firestore {
         'masteredIds',
         'forgotIds',
         'lastChapterId',
+        'lastCardId',
+        'cardStates',
         'updatedAt',
         'syncedAt'
       ];
@@ -197,6 +199,8 @@ service cloud.firestore {
         && data.masteredIds is list && data.masteredIds.size() <= 2000
         && data.forgotIds is list && data.forgotIds.size() <= 2000
         && (!('lastChapterId' in data) || isBoundedString(data.lastChapterId, 120))
+        && (!('lastCardId' in data) || isBoundedString(data.lastCardId, 120))
+        && (!('cardStates' in data) || (data.cardStates is map && data.cardStates.size() <= 2000))
         && isNonEmptyBoundedString(data.updatedAt, 64)
         && isValidSyncedAt(data);
     }

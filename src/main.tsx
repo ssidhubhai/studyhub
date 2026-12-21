@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { createRoot, Root } from 'react-dom/client';
 import { StudyHubDB } from './lib/db';
 import {
@@ -10,6 +10,7 @@ import {
 } from './lib/timer';
 import {
   extractTargetedReattemptIds,
+  extractQuestionSnippet,
   buildBookmarkId,
   resolveBookmarkSubject,
   groupAndSortBookmarks,
@@ -22,14 +23,14 @@ import {
   getPdfExportCounts,
   PdfExportMode,
 } from './lib/pdf-export';
-import { ExamTimer, ExamTimerControllerProps } from './components/ExamTimer';
-import { ReportSolutionsList, ReportSolutionsListProps } from './components/ReportSolutionsList';
-import { PdfExportModal, PdfExportStage } from './components/PdfExportModal';
-import { PdfPrintPayload, PdfPrintView } from './components/PdfPrintView';
-import { StudyReader, StudyReaderProps } from './components/StudyReader';
-import { QuickReviseView, QuickReviseViewProps } from './components/QuickReviseView';
-import { RecallView, RecallViewProps } from './components/RecallView';
 import { CloudAuthControl, CloudAuthControlProps } from './components/CloudAuthControl';
+import type { ExamTimerControllerProps } from './components/ExamTimer';
+import type { ReportSolutionsListProps } from './components/ReportSolutionsList';
+import type { PdfExportStage } from './components/PdfExportModal';
+import type { PdfPrintPayload } from './components/PdfPrintView';
+import type { StudyReaderProps } from './components/StudyReader';
+import type { QuickReviseViewProps } from './components/QuickReviseView';
+import type { RecallViewProps } from './components/RecallView';
 import { StudyHubCloud } from './lib/cloudSync';
 import {
   resolveVaultSubject,
@@ -46,6 +47,41 @@ import {
   computeDeckMastery,
 } from './lib/recall-helpers';
 import './index.css';
+
+// Lazy-load heavy workspaces and overlays so initial Dashboard bundle stays lean
+const ExamTimer = lazy(() =>
+  import('./components/ExamTimer').then((m) => ({ default: m.ExamTimer })),
+);
+const ReportSolutionsList = lazy(() =>
+  import('./components/ReportSolutionsList').then((m) => ({ default: m.ReportSolutionsList })),
+);
+const PdfExportModal = lazy(() =>
+  import('./components/PdfExportModal').then((m) => ({ default: m.PdfExportModal })),
+);
+const PdfPrintView = lazy(() =>
+  import('./components/PdfPrintView').then((m) => ({ default: m.PdfPrintView })),
+);
+const StudyReader = lazy(() =>
+  import('./components/StudyReader').then((m) => ({ default: m.StudyReader })),
+);
+const QuickReviseView = lazy(() =>
+  import('./components/QuickReviseView').then((m) => ({ default: m.QuickReviseView })),
+);
+const RecallView = lazy(() =>
+  import('./components/RecallView').then((m) => ({ default: m.RecallView })),
+);
+
+function ViewFallback({ label }: { label: string }) {
+  return (
+    <div
+      className="flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-10 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+      role="status"
+      aria-live="polite"
+    >
+      {label}
+    </div>
+  );
+}
 
 let examTimerRoot: Root | null = null;
 let reportSolutionsRoot: Root | null = null;
@@ -95,7 +131,11 @@ const StudyHubReact: StudyHubReactBridge = {
     if (!examTimerRoot) {
       examTimerRoot = createRoot(mountEl);
     }
-    examTimerRoot.render(<ExamTimer {...props} />);
+    examTimerRoot.render(
+      <Suspense fallback={null}>
+        <ExamTimer {...props} />
+      </Suspense>,
+    );
   },
 
   unmountExamTimer() {
@@ -109,7 +149,11 @@ const StudyHubReact: StudyHubReactBridge = {
     if (!reportSolutionsRoot) {
       reportSolutionsRoot = createRoot(mountEl);
     }
-    reportSolutionsRoot.render(<ReportSolutionsList {...props} />);
+    reportSolutionsRoot.render(
+      <Suspense fallback={<ViewFallback label="Loading solutions…" />}>
+        <ReportSolutionsList {...props} />
+      </Suspense>,
+    );
   },
 
   unmountReportSolutions() {
@@ -123,7 +167,17 @@ const StudyHubReact: StudyHubReactBridge = {
     if (!studyReaderRoot) {
       studyReaderRoot = createRoot(host);
     }
-    studyReaderRoot.render(<StudyReader key={props.packId} {...props} />);
+    studyReaderRoot.render(
+      <Suspense
+        fallback={
+          <div className="reader-overlay items-center justify-center">
+            <ViewFallback label="Loading Study Reader…" />
+          </div>
+        }
+      >
+        <StudyReader key={props.packId} {...props} />
+      </Suspense>,
+    );
   },
 
   unmountStudyReader() {
@@ -137,7 +191,11 @@ const StudyHubReact: StudyHubReactBridge = {
     if (!quickReviseRoot) {
       quickReviseRoot = createRoot(mountEl);
     }
-    quickReviseRoot.render(<QuickReviseView {...props} />);
+    quickReviseRoot.render(
+      <Suspense fallback={<ViewFallback label="Loading Quick Revise…" />}>
+        <QuickReviseView {...props} />
+      </Suspense>,
+    );
   },
 
   unmountQuickRevise() {
@@ -151,7 +209,11 @@ const StudyHubReact: StudyHubReactBridge = {
     if (!recallRoot) {
       recallRoot = createRoot(mountEl);
     }
-    recallRoot.render(<RecallView {...props} />);
+    recallRoot.render(
+      <Suspense fallback={<ViewFallback label="Loading Recall…" />}>
+        <RecallView {...props} />
+      </Suspense>,
+    );
   },
 
   unmountRecallView() {
@@ -289,44 +351,48 @@ const StudyHubReact: StudyHubReactBridge = {
 
       const fullPayload: PdfPrintPayload = { ...basePayload, mode };
       pdfPrintRoot?.render(
-        <PdfPrintView
-          key={myToken}
-          payload={fullPayload}
-          onProgress={(done, total) => {
-            if (!isOpen || myToken !== exportToken) return;
-            progressDone = done;
-            progressTotal = total;
-            renderModal();
-          }}
-          onReadyToPrint={(rootHtml) => {
-            if (!isOpen || myToken !== exportToken) return;
-            preparedRootHtml = rootHtml;
-            progressDone = progressTotal;
-            stage = 'ready';
-            renderModal();
-            triggerBrowserPrint();
-          }}
-        />,
+        <Suspense fallback={null}>
+          <PdfPrintView
+            key={myToken}
+            payload={fullPayload}
+            onProgress={(done, total) => {
+              if (!isOpen || myToken !== exportToken) return;
+              progressDone = done;
+              progressTotal = total;
+              renderModal();
+            }}
+            onReadyToPrint={(rootHtml) => {
+              if (!isOpen || myToken !== exportToken) return;
+              preparedRootHtml = rootHtml;
+              progressDone = progressTotal;
+              stage = 'ready';
+              renderModal();
+              triggerBrowserPrint();
+            }}
+          />
+        </Suspense>,
       );
     };
 
     const renderModal = () => {
       if (!isOpen || !pdfModalRoot) return;
       pdfModalRoot.render(
-        <PdfExportModal
-          open={true}
-          testTitle={basePayload.testTitle}
-          questions={basePayload.questions}
-          stage={stage}
-          progressDone={progressDone}
-          progressTotal={progressTotal}
-          selectedCount={selectedCount}
-          onClose={closePicker}
-          onConfirmExport={handleConfirm}
-          onCancelPreparing={handleCancelPreparing}
-          onTriggerPrint={triggerBrowserPrint}
-          onDownloadHtmlFallback={handleDownloadHtmlFallback}
-        />,
+        <Suspense fallback={null}>
+          <PdfExportModal
+            open={true}
+            testTitle={basePayload.testTitle}
+            questions={basePayload.questions}
+            stage={stage}
+            progressDone={progressDone}
+            progressTotal={progressTotal}
+            selectedCount={selectedCount}
+            onClose={closePicker}
+            onConfirmExport={handleConfirm}
+            onCancelPreparing={handleCancelPreparing}
+            onTriggerPrint={triggerBrowserPrint}
+            onDownloadHtmlFallback={handleDownloadHtmlFallback}
+          />
+        </Suspense>,
       );
     };
 
@@ -359,6 +425,7 @@ declare global {
       resumeTimestampTimer: typeof resumeTimestampTimer;
       switchQuestionTimer: typeof switchQuestionTimer;
       extractTargetedReattemptIds: typeof extractTargetedReattemptIds;
+      extractQuestionSnippet: typeof extractQuestionSnippet;
       buildBookmarkId: typeof buildBookmarkId;
       resolveBookmarkSubject: typeof resolveBookmarkSubject;
       groupAndSortBookmarks: typeof groupAndSortBookmarks;
@@ -392,6 +459,7 @@ window.StudyHubHelpers = {
   resumeTimestampTimer,
   switchQuestionTimer,
   extractTargetedReattemptIds,
+  extractQuestionSnippet,
   buildBookmarkId,
   resolveBookmarkSubject,
   groupAndSortBookmarks,

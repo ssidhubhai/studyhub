@@ -12,6 +12,7 @@ import {
 } from '../src/lib/timer';
 import {
   extractTargetedReattemptIds,
+  extractQuestionSnippet,
   buildBookmarkId,
   resolveBookmarkSubject,
   groupAndSortBookmarks,
@@ -20,6 +21,7 @@ import {
 import {
   buildFullBackupPayload,
   mergeFullBackupPayload,
+  normalizeBookmarkRecord,
   normalizeRevisionVaultItem,
   sanitizeAttemptForStorage,
   type RevisionVaultItem,
@@ -44,6 +46,12 @@ import {
   filterRecallCards,
   computeDeckMastery,
   getNextSequentialCardId,
+  buildSmartRecallQueue,
+  computeDeckScheduleStats,
+  computeNextReviewState,
+  computeRetrievability,
+  previewNextIntervals,
+  recordRecallGrade,
 } from '../src/lib/recall-helpers';
 import { LruCache } from '../src/lib/lru-cache';
 import {
@@ -58,7 +66,11 @@ import {
   computePackProgressSummary,
 } from '../src/lib/reader-helpers';
 import { normalizeLatexSpacingSuperscripts } from '../src/lib/render-utils';
-import { mergeAllCloudRecords, mergeRecallProgressForSync } from '../src/lib/cloud-merge';
+import {
+  mergeAllCloudRecords,
+  mergeBookmarksForSync,
+  mergeRecallProgressForSync,
+} from '../src/lib/cloud-merge';
 
 function loadStudyHubCore() {
   const htmlPath = path.resolve(process.cwd(), 'index.html');
@@ -848,16 +860,27 @@ test('recalculateAttemptsWithTestData auto-repairs stale localStorage scores fro
   assert.equal(repaired.attempts[0].questionBreakdown[1].correctAnswer, 'C');
 });
 
-test('all CBT .json files in public/files/ pass validateStudyHubTest with zero errors and warnings', () => {
+test('all CBT and Recall .json files in public/files/ pass their respective schema validators with zero errors and warnings', () => {
   const filesDir = path.resolve(process.cwd(), 'public/files');
   const jsonFiles = fs.readdirSync(filesDir).filter((f) => f.endsWith('.json'));
-  assert.ok(jsonFiles.length >= 5, 'Expected existing CBT JSON files in public/files/');
+  assert.ok(jsonFiles.length >= 5, 'Expected existing JSON files in public/files/');
+  let cbtCount = 0;
+  let recallCount = 0;
   for (const file of jsonFiles) {
     const obj = JSON.parse(fs.readFileSync(path.join(filesDir, file), 'utf8'));
-    const v = core.validateStudyHubTest(obj);
-    assert.equal(v.valid, true, `${file} failed validation: ${v.errors.join('; ')}`);
-    assert.equal(v.warnings.length, 0, `${file} produced unexpected warnings: ${v.warnings.join('; ')}`);
+    if (isRecallDeckObject(obj)) {
+      const rv = validateRecallDeck(obj);
+      assert.equal(rv.valid, true, `${file} failed Recall validation: ${rv.errors.join('; ')}`);
+      recallCount += 1;
+    } else {
+      const v = core.validateStudyHubTest(obj);
+      assert.equal(v.valid, true, `${file} failed CBT validation: ${v.errors.join('; ')}`);
+      assert.equal(v.warnings.length, 0, `${file} produced unexpected warnings: ${v.warnings.join('; ')}`);
+      cbtCount += 1;
+    }
   }
+  assert.ok(cbtCount >= 4, 'Expected CBT JSON files in public/files/');
+  assert.ok(recallCount >= 1, 'Expected Recall JSON files in public/files/');
 });
 
 test('timestamp-delta timer computes elapsed and remaining time without drift across background sleep, pause/resume, and question switches', () => {
@@ -1888,9 +1911,208 @@ test('recallProgress merges cleanly in both backup payload and cloud sync withou
   assert.equal(mergedBackup.recallProgress['deck-2'].deckId, 'deck-2');
 });
 
+test('SM-2 spaced repetition, forgetting curve, smart resume queue, and per-card state sync work mathematically', () => {
+  const t0 = Date.parse('2026-12-20T00:00:00.000Z');
+  const iso = (daysFromT0: number) => new Date(t0 + daysFromT0 * 86_400_000).toISOString();
 
+  // 1. SM-2 interval progression
+  const s1 = computeNextReviewState(null, 'good', iso(0));
+  assert.equal(s1.reps, 1);
+  assert.equal(s1.intervalDays, 1);
+  const s2 = computeNextReviewState(s1, 'good', iso(1));
+  assert.equal(s2.reps, 2);
+  assert.equal(s2.intervalDays, 3);
+  const s3 = computeNextReviewState(s2, 'good', iso(4));
+  assert.equal(s3.reps, 3);
+  assert.ok(s3.intervalDays >= 7);
 
+  // Easy skips ahead faster than Good
+  const e1 = computeNextReviewState(null, 'easy', iso(0));
+  assert.equal(e1.intervalDays, 4);
+  assert.ok(e1.ease > s1.ease);
 
+  // Forgot resets reps, increments lapses, drops ease, schedules now
+  const f1 = computeNextReviewState(s2, 'forgot', iso(2));
+  assert.equal(f1.reps, 0);
+  assert.equal(f1.lapses, 1);
+  assert.equal(f1.intervalDays, 0);
+  assert.ok(f1.ease < s2.ease);
 
+  // Lapsed card graded Good gets a cautious 12h re-check
+  const afterLapse = computeNextReviewState(f1, 'good', iso(2));
+  assert.equal(afterLapse.intervalDays, 0.5);
 
+  const preview = previewNextIntervals(null, iso(0));
+  assert.deepEqual(preview, { forgot: 'Loop now', good: '+1d', easy: '+4d' });
 
+  // 2. Ebbinghaus exponential forgetting curve R(t) = exp(-t / S)
+  const r0 = computeRetrievability(s2, Date.parse(iso(1)));
+  const rAtDue = computeRetrievability(s2, Date.parse(iso(4)));
+  const rOverdue = computeRetrievability(s2, Date.parse(iso(7)));
+  assert.ok(r0 !== null && Math.abs(r0 - 1) < 0.001);
+  assert.ok(rAtDue !== null && Math.abs(rAtDue - Math.exp(-1)) < 0.01);
+  assert.ok(rOverdue !== null && rOverdue < rAtDue);
+
+  // 3. Smart Resume Queue NEVER restarts at card 1 when earlier cards are scheduled
+  const deckCards = Array.from({ length: 12 }, (_, i) => ({
+    id: `c${i + 1}`,
+    chapterId: i < 6 ? 'ch1' : 'ch2',
+    type: 'formula' as const,
+    prompt: `Q${i + 1}`,
+    answerHtml: `A${i + 1}`,
+  }));
+
+  let prog = createEmptyRecallProgress('deck-sr');
+  // Master c1..c3 on day 0 (scheduled for day 1 / day 4)
+  prog = recordRecallGrade(prog, 'deck-sr', 'c1', 'easy', iso(0)); // due day 4
+  prog = recordRecallGrade(prog, 'deck-sr', 'c2', 'good', iso(0)); // due day 1
+  prog = recordRecallGrade(prog, 'deck-sr', 'c3', 'good', iso(0)); // due day 1
+  // c4 forgotten twice (chronic weak!)
+  prog = recordRecallGrade(prog, 'deck-sr', 'c4', 'forgot', iso(0));
+  prog = recordRecallGrade(prog, 'deck-sr', 'c4', 'forgot', iso(0.1));
+  // c5 forgotten once
+  prog = recordRecallGrade(prog, 'deck-sr', 'c5', 'forgot', iso(0.2));
+
+  // Reopen at day 1.5 -> c4 (2x weak), c5 (1x weak), c2/c3 (overdue), c6..c12 (new); c1 is scheduled (day 4)!
+  const nowMs = Date.parse(iso(1.5));
+  const stats = computeDeckScheduleStats(deckCards, prog, nowMs);
+  assert.equal(stats.weak, 2);
+  assert.equal(stats.due, 2);
+  assert.equal(stats.scheduled, 1);
+  assert.equal(stats.newCount, 7);
+  assert.ok(stats.avgRetention !== null && stats.avgRetention > 0 && stats.avgRetention < 100);
+
+  // Smart session of size 6 with maxReviewShare 0.6 -> 4 reviews (c4, c5, c2, c3) + 2 new (c6, c7)
+  const smart = buildSmartRecallQueue(deckCards, prog, {
+    mode: 'smart',
+    sessionSize: 6,
+    nowMs,
+  });
+  assert.deepEqual(smart.queue.map((c) => c.id), ['c4', 'c5', 'c2', 'c3', 'c6', 'c7']);
+  assert.equal(smart.isEarlyReview, false);
+
+  // When all cards are scheduled in future, Early Review orders earliest-due first
+  const early = buildSmartRecallQueue(deckCards.slice(0, 4), {
+    ...prog,
+    cardStates: {
+      c1: { reps: 2, intervalDays: 4, ease: 2.5, lapses: 0, dueAt: iso(4), lastReviewedAt: iso(0) },
+      c2: { reps: 2, intervalDays: 5, ease: 2.5, lapses: 0, dueAt: iso(5), lastReviewedAt: iso(0) },
+      c3: { reps: 1, intervalDays: 3, ease: 2.4, lapses: 0, dueAt: iso(3), lastReviewedAt: iso(0) },
+      c4: { reps: 1, intervalDays: 6, ease: 2.5, lapses: 0, dueAt: iso(6), lastReviewedAt: iso(0) },
+    },
+    masteredIds: ['c1', 'c2', 'c3', 'c4'],
+    forgotIds: [],
+  }, { mode: 'smart', sessionSize: 4, nowMs: Date.parse(iso(0.5)) });
+  assert.equal(early.isEarlyReview, true);
+  assert.deepEqual(early.queue.map((c) => c.id), ['c3', 'c1', 'c2', 'c4']);
+
+  // 4. Cloud sync merges cardStates per-card keeping the newer lastReviewedAt timestamp
+  const localStates = {
+    'deck-sr': {
+      deckId: 'deck-sr',
+      masteredIds: ['c1'],
+      forgotIds: [],
+      lastCardId: 'c1',
+      cardStates: {
+        c1: { reps: 1, intervalDays: 1, ease: 2.35, lapses: 0, dueAt: iso(1), lastReviewedAt: iso(0) },
+        c2: { reps: 2, intervalDays: 3, ease: 2.4, lapses: 0, dueAt: iso(5), lastReviewedAt: iso(2) },
+      },
+      updatedAt: iso(2),
+    },
+  };
+  const cloudStates = [
+    {
+      deckId: 'deck-sr',
+      masteredIds: ['c1'],
+      forgotIds: [],
+      lastCardId: 'c3',
+      cardStates: {
+        c1: { reps: 2, intervalDays: 3, ease: 2.4, lapses: 0, dueAt: iso(6), lastReviewedAt: iso(3) },
+        c3: { reps: 1, intervalDays: 1, ease: 2.35, lapses: 0, dueAt: iso(4), lastReviewedAt: iso(3) },
+      },
+      updatedAt: iso(3),
+    },
+  ];
+  const synced = mergeRecallProgressForSync(localStates, cloudStates);
+  assert.equal(synced.merged['deck-sr'].cardStates?.c1.reps, 2); // cloud newer
+  assert.equal(synced.merged['deck-sr'].cardStates?.c2.reps, 2); // preserved from local
+  assert.equal(synced.merged['deck-sr'].cardStates?.c3.reps, 1); // pulled from cloud
+  assert.equal(synced.merged['deck-sr'].lastCardId, 'c3');
+  assert.equal(synced.toWriteLocal.length, 1);
+  assert.equal(synced.toPushCloud.length, 1);
+});
+
+test('extractQuestionSnippet strips HTML/LaTeX cleanly and caps at maxLength', () => {
+  const html = '<p>A particle moves with $\\vec{v} = 3\\hat{i} + 4\\hat{j}$ &amp; speed <strong>5 m/s</strong>.</p>';
+  const snippet = extractQuestionSnippet(html, 7, 140);
+  assert.equal(snippet.includes('<'), false);
+  assert.equal(snippet.includes('$'), false);
+  assert.equal(snippet.includes('&amp;'), false);
+  assert.match(snippet, /A particle moves/);
+  assert.match(snippet, /5 m\/s/);
+
+  assert.equal(extractQuestionSnippet('<img src="diagram.png" />', 12), 'Question 12');
+  const longText = extractQuestionSnippet('<p>' + 'word '.repeat(60) + '</p>', 1, 80);
+  assert.ok(longText.length <= 80);
+});
+
+test('normalizeBookmarkRecord and mergeBookmarksForSync preserve local questionSnippet', () => {
+  const local = normalizeBookmarkRecord({
+    id: 't1__q1',
+    testId: 't1',
+    testFilename: 't1.json',
+    testTitle: 'Test 1',
+    subject: 'Physics',
+    qId: 'q1',
+    number: 1,
+    pyqTag: 'JEE 2024',
+    questionSnippet: 'Find electric field at center',
+    createdAt: '2026-12-10T10:00:00.000Z',
+  });
+  assert.ok(local);
+  assert.equal(local.questionSnippet, 'Find electric field at center');
+
+  const merged = mergeBookmarksForSync(
+    [local],
+    [
+      {
+        id: 't1__q1',
+        testId: 't1',
+        testFilename: 't1.json',
+        testTitle: 'Test 1 Updated',
+        subject: 'Physics',
+        qId: 'q1',
+        number: 1,
+        pyqTag: 'JEE 2024',
+        createdAt: '2026-12-12T10:00:00.000Z',
+      },
+    ],
+  );
+  assert.equal(merged.merged[0].testTitle, 'Test 1 Updated');
+  assert.equal(merged.merged[0].questionSnippet, 'Find electric field at center');
+});
+
+test('startup performance invariants: zero static firebase imports in facade, no eager reverify, non-blocking fonts/KaTeX, immutable asset caching', () => {
+  const cloudFacade = fs.readFileSync(path.resolve(process.cwd(), 'src/lib/cloudSync.ts'), 'utf8');
+  assert.equal(/from ['"]firebase\//.test(cloudFacade), false);
+  assert.equal(/from ['"]\.\/firebase['"]/.test(cloudFacade), false);
+  assert.match(cloudFacade, /import\(['"]\.\/cloudSyncRuntime['"]\)/);
+
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  const headMatch = html.match(/<head>([\s\S]*?)<\/head>/i);
+  assert.ok(headMatch);
+  assert.equal(headMatch[1].includes('family=Kalam'), false);
+  assert.match(headMatch[1], /media="print" onload="this\.media='all'"/);
+
+  const loadLibMatch = html.match(/async function loadLibrary\(\) \{([\s\S]*?)\n      \}/);
+  assert.ok(loadLibMatch);
+  assert.equal(loadLibMatch[1].includes('reverifyAllSuspiciousAttempts'), false);
+
+  const vercel = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8'));
+  const assetsRule = vercel.headers.find((h: any) => h.source === '/assets/(.*)');
+  assert.ok(assetsRule);
+  assert.match(assetsRule.headers[0].value, /max-age=31536000,\s*immutable/);
+  const manifestRule = vercel.headers.find((h: any) => h.source === '/data/manifest.json');
+  assert.ok(manifestRule);
+  assert.match(manifestRule.headers[0].value, /no-cache/);
+});

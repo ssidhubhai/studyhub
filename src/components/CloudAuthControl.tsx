@@ -180,6 +180,7 @@ export const CloudAuthControl: React.FC<CloudAuthControlProps> = ({ onNotify }) 
               alt=""
               className="cloud-avatar-img"
               referrerPolicy="no-referrer"
+              decoding="async"
               onError={() => setAvatarFailed(true)}
             />
           ) : (

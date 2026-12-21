@@ -104,13 +104,15 @@
     },
     "RecallProgressRecord": {
       "title": "RecallProgressRecord",
-      "description": "Recall deck mastery progress storing mastered and forgot card IDs per unit deck.",
+      "description": "Recall deck mastery and SM-2 spaced-repetition state storing mastered/forgot IDs and per-card review schedule.",
       "type": "object",
       "properties": {
         "deckId": { "type": "string" },
         "masteredIds": { "type": "array" },
         "forgotIds": { "type": "array" },
         "lastChapterId": { "type": "string" },
+        "lastCardId": { "type": "string" },
+        "cardStates": { "type": "object" },
         "updatedAt": { "type": "string" },
         "syncedAt": { "type": "string", "format": "date-time" }
       },

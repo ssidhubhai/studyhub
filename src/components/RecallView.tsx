@@ -24,19 +24,28 @@ import {
 } from 'lucide-react';
 import type { RecallProgressRecord } from '../lib/db';
 import {
-  computeDeckMastery,
+  buildSmartRecallQueue,
+  classifyRecallCard,
+  computeDeckScheduleStats,
+  computeRetrievability,
+  DEFAULT_RECALL_SESSION_SIZE,
   filterRecallCards,
+  formatTimeUntilDue,
+  getEffectiveCardState,
   getNextSequentialCardId,
-  markCardForgot,
-  markCardMastered,
   matchesRecallSubjectFilter,
   normalizeRecallCardType,
+  previewNextIntervals,
   RECALL_SUBJECT_FILTERS,
+  recordRecallGrade,
   requeueForgotCard,
   validateRecallDeck,
   type RecallCard,
+  type RecallCardBucket,
   type RecallCardType,
   type RecallDeck,
+  type RecallGrade,
+  type RecallQueueMode,
 } from '../lib/recall-helpers';
 import { renderKaTeXInElement, sanitizeHtmlFragment } from '../lib/render-utils';
 
@@ -84,6 +93,21 @@ const STATUS_OPTIONS: Array<{ value: 'All' | 'to-learn' | 'mastered'; label: str
   { value: 'mastered', label: 'Mastered' },
 ];
 
+const QUEUE_MODE_OPTIONS: Array<{ value: RecallQueueMode; label: string }> = [
+  { value: 'smart', label: 'Smart' },
+  { value: 'due', label: 'Due & Weak' },
+  { value: 'new', label: 'New Only' },
+  { value: 'all', label: 'All Cards' },
+];
+
+const SESSION_SIZE_OPTIONS: Array<{ value: number; label: string }> = [
+  { value: 10, label: '10' },
+  { value: 15, label: '15' },
+  { value: 20, label: '20' },
+  { value: 30, label: '30' },
+  { value: 0, label: 'All' },
+];
+
 function getTypeBadgeClass(type: RecallCardType): string {
   if (type === 'process') return 'recall-type-badge is-process';
   if (type === 'trap') return 'recall-type-badge is-trap';
@@ -94,6 +118,42 @@ function getTypeLabel(type: RecallCardType): string {
   if (type === 'process') return 'Process';
   if (type === 'trap') return 'Trap';
   return 'Formula';
+}
+
+function getBucketBadge(
+  bucket: RecallCardBucket,
+  lapses: number,
+  retentionPct: number | null,
+  dueLabel: string | null,
+): { label: string; className: string } {
+  if (bucket === 'weak') {
+    const missText = lapses > 1 ? ` · ${lapses}× missed` : '';
+    return {
+      label: `Weak${missText}`,
+      className:
+        'inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-700 dark:bg-red-950/60 dark:text-red-300',
+    };
+  }
+  if (bucket === 'due') {
+    const retText = retentionPct !== null ? ` · ${retentionPct}% R` : '';
+    return {
+      label: `Due${retText}`,
+      className:
+        'inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+    };
+  }
+  if (bucket === 'scheduled') {
+    return {
+      label: dueLabel ? `Scheduled · ${dueLabel}` : 'Scheduled',
+      className:
+        'inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+    };
+  }
+  return {
+    label: 'New',
+    className:
+      'inline-flex items-center rounded-full bg-slate-200/75 px-2 py-0.5 text-[11px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+  };
 }
 
 interface KaTeXBlockProps {
@@ -387,6 +447,17 @@ export const RecallView: React.FC<RecallViewProps> = ({
   onDiagramClick,
   onNotify,
 }) => {
+  // Load Kalam handwriting font on demand only when the Recall workspace opens
+  useEffect(() => {
+    const id = 'studyhub-kalam-font';
+    if (typeof document === 'undefined' || document.getElementById(id)) return;
+    const link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap';
+    document.head.appendChild(link);
+  }, []);
+
   const [subjectFilter, setSubjectFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -395,18 +466,30 @@ export const RecallView: React.FC<RecallViewProps> = ({
   const [loadingDeckId, setLoadingDeckId] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string>('');
 
-  // Workspace filters
+  // Workspace filters & smart scheduler config
   const [chapterFilter, setChapterFilter] = useState<string>('All');
   const [typeFilter, setTypeFilter] = useState<'All' | RecallCardType>('All');
   const [statusFilter, setStatusFilter] = useState<'All' | 'to-learn' | 'mastered'>('All');
+  const [queueMode, setQueueMode] = useState<RecallQueueMode>('smart');
+  const [sessionSize, setSessionSize] = useState<number>(DEFAULT_RECALL_SESSION_SIZE);
   const [viewMode, setViewMode] = useState<'card' | 'sheet'>('card');
 
   // Card Mode session queue
   const [sessionQueue, setSessionQueue] = useState<RecallCard[]>([]);
+  const [sessionBuckets, setSessionBuckets] = useState<Record<string, RecallCardBucket>>({});
+  const [sessionIsEarlyReview, setSessionIsEarlyReview] = useState<boolean>(false);
   const [sessionIndex, setSessionIndex] = useState<number>(0);
+  const [sessionReviewedCount, setSessionReviewedCount] = useState<number>(0);
+  const [sessionForgotCount, setSessionForgotCount] = useState<number>(0);
   const [showHint, setShowHint] = useState<boolean>(false);
   const [revealedCardMode, setRevealedCardMode] = useState<boolean>(false);
   const [loopNotice, setLoopNotice] = useState<string>('');
+
+  // Keep latest progress synchronously so "Next 20 Cards" always sees just-graded cards
+  const latestProgressRef = useRef<Record<string, RecallProgressRecord>>(progressMap);
+  useEffect(() => {
+    latestProgressRef.current = progressMap;
+  }, [progressMap]);
 
   // Blank Sheet Mode reveals
   const [sheetRevealedIds, setSheetRevealedIds] = useState<Record<string, boolean>>({});
@@ -490,10 +573,6 @@ export const RecallView: React.FC<RecallViewProps> = ({
     () => new Set(activeProgress?.masteredIds || []),
     [activeProgress?.masteredIds],
   );
-  const forgotSet = useMemo(
-    () => new Set(activeProgress?.forgotIds || []),
-    [activeProgress?.forgotIds],
-  );
 
   const chapterMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -514,23 +593,38 @@ export const RecallView: React.FC<RecallViewProps> = ({
     });
   }, [activeDeck, masteredSet, chapterFilter, typeFilter, statusFilter]);
 
-  // Keep Card Mode queue initialized when deck or filters change (NOT on every single mastery toggle
-  // so clicking "Got It" or "Forgot" keeps the active loop predictable).
+  // Build a mathematically prioritized, bite-sized revision queue using latest saved state
   const rebuildQueue = useCallback(
-    (deck: RecallDeck, ch: string, ty: 'All' | RecallCardType, st: 'All' | 'to-learn' | 'mastered') => {
-      const mSet = new Set(progressMap[deck.id || activeDeckItem?.id || '']?.masteredIds || []);
-      const nextList = filterRecallCards(deck.cards, mSet, {
+    (
+      deck: RecallDeck,
+      ch: string,
+      ty: 'All' | RecallCardType,
+      st: 'All' | 'to-learn' | 'mastered',
+      nextMode: RecallQueueMode = queueMode,
+      nextSize: number = sessionSize,
+      explicitProgress?: RecallProgressRecord | null,
+      deckIdOverride?: string,
+    ) => {
+      const targetDeckId = deckIdOverride || activeDeckItem?.id || deck.id || '';
+      const prog = explicitProgress ?? latestProgressRef.current[targetDeckId];
+      const built = buildSmartRecallQueue(deck.cards, prog, {
+        mode: nextMode,
+        sessionSize: nextSize,
         chapterId: ch,
         type: ty,
         status: st,
       });
-      setSessionQueue(nextList);
+      setSessionQueue(built.queue);
+      setSessionBuckets(built.bucketByCardId);
+      setSessionIsEarlyReview(built.isEarlyReview);
       setSessionIndex(0);
+      setSessionReviewedCount(0);
+      setSessionForgotCount(0);
       setShowHint(false);
       setRevealedCardMode(false);
       setLoopNotice('');
     },
-    [progressMap, activeDeckItem?.id],
+    [queueMode, sessionSize, activeDeckItem?.id],
   );
 
   const openDeck = async (item: RecallDeckManifestItem) => {
@@ -541,7 +635,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
       const loaded = cached || (await onLoadDeck(item));
       setActiveDeckItem(item);
       setActiveDeck(loaded);
-      const savedProgress = progressMap[item.id];
+      const savedProgress = latestProgressRef.current[item.id];
       const initialChapter =
         savedProgress?.lastChapterId &&
         loaded.chapters.some((c) => c.id === savedProgress.lastChapterId)
@@ -550,16 +644,23 @@ export const RecallView: React.FC<RecallViewProps> = ({
       setChapterFilter(initialChapter);
       setTypeFilter('All');
       setStatusFilter('All');
+      setQueueMode('smart');
+      setSessionSize(DEFAULT_RECALL_SESSION_SIZE);
       setViewMode('card');
       setSheetRevealedIds({});
-      const mSet = new Set(savedProgress?.masteredIds || []);
-      const initialCards = filterRecallCards(loaded.cards, mSet, {
+      const built = buildSmartRecallQueue(loaded.cards, savedProgress, {
+        mode: 'smart',
+        sessionSize: DEFAULT_RECALL_SESSION_SIZE,
         chapterId: initialChapter,
         type: 'All',
         status: 'All',
       });
-      setSessionQueue(initialCards);
+      setSessionQueue(built.queue);
+      setSessionBuckets(built.bucketByCardId);
+      setSessionIsEarlyReview(built.isEarlyReview);
       setSessionIndex(0);
+      setSessionReviewedCount(0);
+      setSessionForgotCount(0);
       setShowHint(false);
       setRevealedCardMode(false);
       setLoopNotice('');
@@ -579,7 +680,11 @@ export const RecallView: React.FC<RecallViewProps> = ({
     setActiveDeckItem(null);
     setActiveDeck(null);
     setSessionQueue([]);
+    setSessionBuckets({});
+    setSessionIsEarlyReview(false);
     setSessionIndex(0);
+    setSessionReviewedCount(0);
+    setSessionForgotCount(0);
     setShowHint(false);
     setRevealedCardMode(false);
     setSheetRevealedIds({});
@@ -592,66 +697,100 @@ export const RecallView: React.FC<RecallViewProps> = ({
   const handleChapterChange = (nextChapterId: string) => {
     setChapterFilter(nextChapterId);
     if (activeDeck) {
-      rebuildQueue(activeDeck, nextChapterId, typeFilter, statusFilter);
+      rebuildQueue(activeDeck, nextChapterId, typeFilter, statusFilter, queueMode, sessionSize);
     }
     if (activeDeckItem) {
-      const prev = progressMap[activeDeckItem.id] || {
+      const prev = latestProgressRef.current[activeDeckItem.id] || {
         deckId: activeDeckItem.id,
         masteredIds: [],
         forgotIds: [],
+        cardStates: {},
         updatedAt: new Date().toISOString(),
       };
-      onSaveProgress({
+      const updated: RecallProgressRecord = {
         ...prev,
         lastChapterId: nextChapterId === 'All' ? undefined : nextChapterId,
         updatedAt: new Date().toISOString(),
-      });
+      };
+      latestProgressRef.current = { ...latestProgressRef.current, [activeDeckItem.id]: updated };
+      onSaveProgress(updated);
     }
   };
 
   const handleTypeChange = (nextType: 'All' | RecallCardType) => {
     setTypeFilter(nextType);
     if (activeDeck) {
-      rebuildQueue(activeDeck, chapterFilter, nextType, statusFilter);
+      rebuildQueue(activeDeck, chapterFilter, nextType, statusFilter, queueMode, sessionSize);
     }
   };
 
   const handleStatusChange = (nextStatus: 'All' | 'to-learn' | 'mastered') => {
     setStatusFilter(nextStatus);
     if (activeDeck) {
-      rebuildQueue(activeDeck, chapterFilter, typeFilter, nextStatus);
+      rebuildQueue(activeDeck, chapterFilter, typeFilter, nextStatus, queueMode, sessionSize);
+    }
+  };
+
+  const handleQueueModeChange = (nextMode: RecallQueueMode) => {
+    setQueueMode(nextMode);
+    if (activeDeck) {
+      rebuildQueue(activeDeck, chapterFilter, typeFilter, statusFilter, nextMode, sessionSize);
+    }
+  };
+
+  const handleSessionSizeChange = (nextSize: number) => {
+    setSessionSize(nextSize);
+    if (activeDeck) {
+      rebuildQueue(activeDeck, chapterFilter, typeFilter, statusFilter, queueMode, nextSize);
     }
   };
 
   const currentCard = sessionQueue[sessionIndex] || null;
   const sessionDone = sessionQueue.length > 0 && sessionIndex >= sessionQueue.length;
 
-  const handleMarkForgot = useCallback(() => {
-    if (!activeDeckItem || !currentCard) return;
-    const updatedProgress = markCardForgot(activeProgress, activeDeckItem.id, currentCard.id);
-    onSaveProgress(updatedProgress);
+  const commitGrade = useCallback(
+    (grade: RecallGrade) => {
+      if (!activeDeckItem || !currentCard) return;
+      const latest = latestProgressRef.current[activeDeckItem.id] ?? activeProgress;
+      const updatedProgress = recordRecallGrade(
+        latest,
+        activeDeckItem.id,
+        currentCard.id,
+        grade,
+      );
+      latestProgressRef.current = {
+        ...latestProgressRef.current,
+        [activeDeckItem.id]: updatedProgress,
+      };
+      onSaveProgress(updatedProgress);
 
-    const nextQueue = requeueForgotCard(sessionQueue, sessionIndex, { minGap: 3, maxGap: 5 });
-    const reInsertedIndex = nextQueue.lastIndexOf(currentCard);
-    const spotsAhead = Math.max(1, reInsertedIndex - sessionIndex);
-    setSessionQueue(nextQueue);
-    setSessionIndex((prev) => prev + 1);
-    setShowHint(false);
-    setRevealedCardMode(false);
-    setLoopNotice(`Looping back in ${spotsAhead} card${spotsAhead === 1 ? '' : 's'}`);
-    window.setTimeout(() => setLoopNotice(''), 2000);
-  }, [activeDeckItem, activeProgress, currentCard, onSaveProgress, sessionIndex, sessionQueue]);
+      if (grade === 'forgot') {
+        const nextQueue = requeueForgotCard(sessionQueue, sessionIndex, { minGap: 3, maxGap: 5 });
+        const reInsertedIndex = nextQueue.lastIndexOf(currentCard);
+        const spotsAhead = Math.max(1, reInsertedIndex - sessionIndex);
+        setSessionQueue(nextQueue);
+        setSessionBuckets((prev) => ({ ...prev, [currentCard.id]: 'weak' }));
+        setSessionIndex((prev) => prev + 1);
+        setSessionForgotCount((prev) => prev + 1);
+        setSessionReviewedCount((prev) => prev + 1);
+        setShowHint(false);
+        setRevealedCardMode(false);
+        setLoopNotice(`Looping back in ${spotsAhead} card${spotsAhead === 1 ? '' : 's'}`);
+        window.setTimeout(() => setLoopNotice(''), 2000);
+      } else {
+        setSessionIndex((prev) => prev + 1);
+        setSessionReviewedCount((prev) => prev + 1);
+        setShowHint(false);
+        setRevealedCardMode(false);
+        setLoopNotice('');
+      }
+    },
+    [activeDeckItem, activeProgress, currentCard, onSaveProgress, sessionIndex, sessionQueue],
+  );
 
-  const handleMarkGotIt = useCallback(() => {
-    if (!activeDeckItem || !currentCard) return;
-    const updatedProgress = markCardMastered(activeProgress, activeDeckItem.id, currentCard.id);
-    onSaveProgress(updatedProgress);
-
-    setSessionIndex((prev) => prev + 1);
-    setShowHint(false);
-    setRevealedCardMode(false);
-    setLoopNotice('');
-  }, [activeDeckItem, activeProgress, currentCard, onSaveProgress]);
+  const handleMarkForgot = useCallback(() => commitGrade('forgot'), [commitGrade]);
+  const handleMarkGotIt = useCallback(() => commitGrade('good'), [commitGrade]);
+  const handleMarkEasy = useCallback(() => commitGrade('easy'), [commitGrade]);
 
   const handlePrevCard = useCallback(() => {
     if (sessionIndex <= 0) return;
@@ -709,6 +848,9 @@ export const RecallView: React.FC<RecallViewProps> = ({
         } else if (e.key === '2') {
           e.preventDefault();
           handleMarkGotIt();
+        } else if (e.key === '3') {
+          e.preventDefault();
+          handleMarkEasy();
         }
       }
     };
@@ -728,6 +870,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
     handleNextCard,
     handleMarkForgot,
     handleMarkGotIt,
+    handleMarkEasy,
   ]);
 
   const handleSaveCard = async (card: RecallCard, isNew: boolean) => {
@@ -796,11 +939,12 @@ export const RecallView: React.FC<RecallViewProps> = ({
   // ACTIVE WORKSPACE VIEW — TRUE FULL-SCREEN FOCUS MODE
   // =========================================================
   if (activeDeckItem && activeDeck) {
-    const mastery = computeDeckMastery(activeDeck.cards, activeProgress);
+    const deckStats = computeDeckScheduleStats(activeDeck.cards, activeProgress);
     const activeFilterCount =
       (chapterFilter !== 'All' ? 1 : 0) +
       (typeFilter !== 'All' ? 1 : 0) +
-      (statusFilter !== 'All' ? 1 : 0);
+      (statusFilter !== 'All' ? 1 : 0) +
+      (queueMode !== 'smart' ? 1 : 0);
 
     const activeChapterLabel =
       viewMode === 'card' && currentCard
@@ -814,7 +958,28 @@ export const RecallView: React.FC<RecallViewProps> = ({
         ? sessionQueue.length > 0
           ? Math.min(100, Math.round(((sessionDone ? sessionQueue.length : sessionIndex + 1) / sessionQueue.length) * 100))
           : 0
-        : mastery.percent;
+        : deckStats.percent;
+
+    const currentCardState = currentCard
+      ? getEffectiveCardState(activeProgress, currentCard.id)
+      : null;
+    const currentCardBucket: RecallCardBucket = currentCard
+      ? sessionBuckets[currentCard.id] || classifyRecallCard(currentCard.id, activeProgress)
+      : 'new';
+    const currentRetentionPct = currentCardState
+      ? (() => {
+          const r = computeRetrievability(currentCardState);
+          return r !== null ? Math.round(r * 100) : null;
+        })()
+      : null;
+    const currentDueLabel = currentCardState ? formatTimeUntilDue(currentCardState.dueAt) : null;
+    const currentIntervalPreview = previewNextIntervals(currentCardState);
+    const bucketBadge = getBucketBadge(
+      currentCardBucket,
+      currentCardState?.lapses ?? 0,
+      currentRetentionPct,
+      currentDueLabel,
+    );
 
     const focusOverlay = (
       <div
@@ -895,16 +1060,16 @@ export const RecallView: React.FC<RecallViewProps> = ({
 
               {filtersOpen ? (
                 <div
-                  className="absolute right-0 top-[calc(100%+8px)] z-50 w-80 sm:w-[340px] rounded-xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+                  className="absolute right-0 top-[calc(100%+8px)] z-50 w-80 sm:w-[360px] rounded-xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-900"
                   role="dialog"
-                  aria-label="Filter recall cards"
+                  aria-label="Filter and schedule recall cards"
                   data-testid="recall-filters-popover"
                 >
                   <div className="mb-3 flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                      Filter Cards
+                      Smart Queue &amp; Filters
                     </span>
-                    {activeFilterCount > 0 ? (
+                    {activeFilterCount > 0 || sessionSize !== DEFAULT_RECALL_SESSION_SIZE ? (
                       <button
                         type="button"
                         className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
@@ -912,7 +1077,9 @@ export const RecallView: React.FC<RecallViewProps> = ({
                           setChapterFilter('All');
                           setTypeFilter('All');
                           setStatusFilter('All');
-                          rebuildQueue(activeDeck, 'All', 'All', 'All');
+                          setQueueMode('smart');
+                          setSessionSize(DEFAULT_RECALL_SESSION_SIZE);
+                          rebuildQueue(activeDeck, 'All', 'All', 'All', 'smart', DEFAULT_RECALL_SESSION_SIZE);
                         }}
                       >
                         Reset
@@ -921,6 +1088,50 @@ export const RecallView: React.FC<RecallViewProps> = ({
                   </div>
 
                   <div className="space-y-3">
+                    <div>
+                      <div className="mb-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                        Study Queue
+                      </div>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {QUEUE_MODE_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap transition ${
+                              queueMode === opt.value
+                                ? 'border-blue-600 bg-blue-600 text-white'
+                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                            }`}
+                            onClick={() => handleQueueModeChange(opt.value)}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="mb-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                        Session Size
+                      </div>
+                      <div className="grid grid-cols-5 gap-1">
+                        {SESSION_SIZE_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            className={`rounded-lg border px-1.5 py-1 text-[11px] font-semibold transition ${
+                              sessionSize === opt.value
+                                ? 'border-blue-600 bg-blue-600 text-white'
+                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                            }`}
+                            onClick={() => handleSessionSizeChange(opt.value)}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
                     <div>
                       <div className="mb-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                         Chapter
@@ -986,9 +1197,21 @@ export const RecallView: React.FC<RecallViewProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                      <span>{`${filteredCards.length} matching cards`}</span>
-                      <span className="font-semibold tabular-nums">{`${mastery.mastered}/${mastery.total} mastered`}</span>
+                    <div className="space-y-1 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                      <div className="flex items-center justify-between tabular-nums">
+                        <span className="font-medium text-red-600 dark:text-red-400">{`${deckStats.weak} weak`}</span>
+                        <span className="font-medium text-amber-600 dark:text-amber-400">{`${deckStats.due} due`}</span>
+                        <span>{`${deckStats.newCount} new`}</span>
+                        <span className="font-medium text-emerald-600 dark:text-emerald-400">{`${deckStats.scheduled} scheduled`}</span>
+                      </div>
+                      <div className="flex items-center justify-between tabular-nums">
+                        <span>{`Active queue: ${sessionQueue.length}`}</span>
+                        <span className="font-semibold">
+                          {deckStats.avgRetention !== null
+                            ? `Est. ${deckStats.avgRetention}% retention`
+                            : `${deckStats.mastered}/${deckStats.total} mastered`}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1058,10 +1281,16 @@ export const RecallView: React.FC<RecallViewProps> = ({
                   <BookOpen size={20} />
                 </div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-                  No cards match these filters
+                  {queueMode === 'due'
+                    ? 'No cards due right now!'
+                    : queueMode === 'new'
+                      ? 'All cards already seen!'
+                      : 'No cards match these filters'}
                 </h2>
                 <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-                  Reset filters to return to the full deck.
+                  {deckStats.nextDueLabel
+                    ? `Next review scheduled ${deckStats.nextDueLabel}. Switch to Smart or All Cards to study ahead.`
+                    : 'Reset filters or switch queue mode to continue practicing.'}
                 </p>
                 <button
                   type="button"
@@ -1070,35 +1299,106 @@ export const RecallView: React.FC<RecallViewProps> = ({
                     setChapterFilter('All');
                     setTypeFilter('All');
                     setStatusFilter('All');
-                    rebuildQueue(activeDeck, 'All', 'All', 'All');
+                    setQueueMode('smart');
+                    setSessionSize(DEFAULT_RECALL_SESSION_SIZE);
+                    rebuildQueue(activeDeck, 'All', 'All', 'All', 'smart', DEFAULT_RECALL_SESSION_SIZE);
                   }}
                 >
-                  Reset Filters
+                  Open Smart Session
                 </button>
               </div>
             </div>
           ) : sessionDone ? (
             <div className="flex flex-1 min-h-0 items-center justify-center bg-[#fffdf8] p-6 dark:bg-slate-950">
-              <div className="recall-paper recall-done-panel w-full max-w-lg">
+              <div className="recall-paper recall-done-panel w-full max-w-xl" data-testid="recall-session-done">
                 <div className="recall-done-icon">
                   <Sparkles size={26} />
                 </div>
-                <h2 className="recall-hand-title">Session Complete!</h2>
+                <h2 className="recall-hand-title">
+                  {deckStats.actionableNow > 0 ? 'Batch Complete!' : 'All Caught Up!'}
+                </h2>
                 <p className="recall-done-desc">
-                  {`You ran through ${sessionQueue.length} recall checks. ${mastery.mastered} of ${mastery.total} cards in this deck are now mastered.`}
+                  {deckStats.actionableNow > 0
+                    ? `Nice work! You finished ${sessionReviewedCount} recall checks this round (${sessionForgotCount} looped). ${deckStats.actionableNow} cards remain ready (${deckStats.weak + deckStats.due} due · ${deckStats.newCount} new).`
+                    : `Every card in this deck is scheduled. ${deckStats.mastered} of ${deckStats.total} mastered${deckStats.nextDueLabel ? ` · Next review ${deckStats.nextDueLabel}` : ''}.`}
                 </p>
+                <div className="mb-5 grid grid-cols-3 gap-2 rounded-xl border border-[#e9e4d8] bg-[#faf5e8]/70 p-3 text-center dark:border-slate-800 dark:bg-slate-900/70">
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      Mastered
+                    </div>
+                    <div className="mt-0.5 text-base font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                      {`${deckStats.mastered}/${deckStats.total}`}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      Retention
+                    </div>
+                    <div className="mt-0.5 text-base font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+                      {deckStats.avgRetention !== null ? `${deckStats.avgRetention}%` : '—'}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                      Due Next
+                    </div>
+                    <div className="mt-0.5 text-base font-bold tabular-nums text-amber-700 dark:text-amber-400">
+                      {deckStats.weak + deckStats.due > 0
+                        ? `${deckStats.weak + deckStats.due} now`
+                        : deckStats.nextDueLabel || '—'}
+                    </div>
+                  </div>
+                </div>
                 <div className="recall-done-actions">
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => rebuildQueue(activeDeck, chapterFilter, typeFilter, statusFilter)}
-                  >
-                    <RotateCcw size={14} aria-hidden="true" />
-                    <span>Practice Again</span>
-                  </button>
+                  {deckStats.actionableNow > 0 ? (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      data-testid="recall-next-batch-btn"
+                      onClick={() =>
+                        rebuildQueue(
+                          activeDeck,
+                          chapterFilter,
+                          typeFilter,
+                          statusFilter,
+                          queueMode,
+                          sessionSize,
+                          latestProgressRef.current[activeDeckItem.id],
+                        )
+                      }
+                    >
+                      <span>
+                        {`Next ${sessionSize > 0 ? Math.min(sessionSize, deckStats.actionableNow) : deckStats.actionableNow} Cards →`}
+                      </span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() =>
+                        rebuildQueue(
+                          activeDeck,
+                          chapterFilter,
+                          typeFilter,
+                          statusFilter,
+                          queueMode,
+                          sessionSize,
+                          latestProgressRef.current[activeDeckItem.id],
+                        )
+                      }
+                    >
+                      <RotateCcw size={14} aria-hidden="true" />
+                      <span>Review Early</span>
+                    </button>
+                  )}
                   <button type="button" className="btn" onClick={() => setViewMode('sheet')}>
                     <FileText size={14} aria-hidden="true" />
-                    <span>Review Blank Sheet</span>
+                    <span>Blank Sheet</span>
+                  </button>
+                  <button type="button" className="btn" onClick={handleBackToLibrary}>
+                    <ArrowLeft size={14} aria-hidden="true" />
+                    <span>Library</span>
                   </button>
                 </div>
               </div>
@@ -1121,13 +1421,14 @@ export const RecallView: React.FC<RecallViewProps> = ({
                       <span className={getTypeBadgeClass(currentCard!.type)}>
                         {getTypeLabel(currentCard!.type)}
                       </span>
+                      <span className={bucketBadge.className} data-testid="recall-card-bucket">
+                        {bucketBadge.label}
+                      </span>
                       <span className="recall-card-id">{currentCard!.id}</span>
-                      {masteredSet.has(currentCard!.id) ? (
-                        <span className="recall-mastered-tag">
-                          <Check size={11} aria-hidden="true" /> Mastered
+                      {sessionIsEarlyReview ? (
+                        <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                          Early review
                         </span>
-                      ) : forgotSet.has(currentCard!.id) ? (
-                        <span className="recall-forgot-tag">Looping</span>
                       ) : null}
                       {loopNotice ? (
                         <span className="recall-loop-toast sm:hidden">{loopNotice}</span>
@@ -1256,7 +1557,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
               </div>
 
               {/* Pinned Full-Width Bottom Action Dock */}
-              <footer className="flex h-16 shrink-0 items-center justify-center gap-3 border-t border-[#e9e4d8] bg-[#fffdf8]/95 px-4 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
+              <footer className="flex h-16 shrink-0 items-center justify-center gap-2.5 border-t border-[#e9e4d8] bg-[#fffdf8]/95 px-4 backdrop-blur-sm sm:gap-3 dark:border-slate-800 dark:bg-slate-900/95">
                 {!revealedCardMode ? (
                   <>
                     <button
@@ -1297,7 +1598,12 @@ export const RecallView: React.FC<RecallViewProps> = ({
                       data-testid="recall-forgot-btn"
                     >
                       <RotateCcw size={14} aria-hidden="true" />
-                      <span>Forgot — Loop Again (1)</span>
+                      <span>
+                        Forgot (1)
+                        <span className="ml-1.5 hidden font-mono text-[11px] opacity-80 sm:inline">
+                          · {currentIntervalPreview.forgot}
+                        </span>
+                      </span>
                     </button>
                     <button
                       type="button"
@@ -1305,7 +1611,25 @@ export const RecallView: React.FC<RecallViewProps> = ({
                       onClick={handleMarkGotIt}
                       data-testid="recall-gotit-btn"
                     >
-                      <span>Got It ✓ (2)</span>
+                      <span>
+                        Got It ✓ (2)
+                        <span className="ml-1.5 font-mono text-[11px] opacity-90">
+                          · {currentIntervalPreview.good}
+                        </span>
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn recall-btn-easy"
+                      onClick={handleMarkEasy}
+                      data-testid="recall-easy-btn"
+                    >
+                      <span>
+                        Easy (3)
+                        <span className="ml-1.5 hidden font-mono text-[11px] opacity-85 sm:inline">
+                          · {currentIntervalPreview.easy}
+                        </span>
+                      </span>
                     </button>
                   </>
                 )}
@@ -1534,17 +1858,36 @@ export const RecallView: React.FC<RecallViewProps> = ({
           {filteredDecks.map((item) => {
             const cached = deckCache[item.id];
             const prog = progressMap[item.id];
+            const sched = cached ? computeDeckScheduleStats(cached.cards, prog) : null;
             const totalCards = cached
-              ? cached.cards.length
+              ? sched!.total
               : Number(item.cards ?? item.cardCount ?? 0) || 0;
             const totalChapters = cached
               ? cached.chapters.length
               : Number(item.chapters ?? item.chapterCount ?? 0) || 0;
             const masteredCount = cached
-              ? computeDeckMastery(cached.cards, prog).mastered
+              ? sched!.mastered
               : (prog?.masteredIds || []).length;
             const clampedMastered = totalCards > 0 ? Math.min(totalCards, masteredCount) : masteredCount;
             const pct = totalCards > 0 ? Math.round((clampedMastered / totalCards) * 100) : 0;
+            const hasStarted = Boolean(
+              prog &&
+                ((prog.masteredIds || []).length > 0 ||
+                  (prog.forgotIds || []).length > 0 ||
+                  (prog.cardStates && Object.keys(prog.cardStates).length > 0)),
+            );
+            const fallbackRemaining = Math.max(0, totalCards - clampedMastered);
+            const batchSize = sched
+              ? sched.suggestedSessionSize
+              : Math.min(DEFAULT_RECALL_SESSION_SIZE, fallbackRemaining || totalCards);
+            const ctaLabel =
+              loadingDeckId === item.id
+                ? 'Opening…'
+                : sched && sched.actionableNow === 0 && totalCards > 0
+                  ? 'Review Early'
+                  : hasStarted
+                    ? `Resume Recall (${batchSize})`
+                    : `Start Recall (${batchSize})`;
 
             return (
               <article
@@ -1553,9 +1896,16 @@ export const RecallView: React.FC<RecallViewProps> = ({
               >
                 {/* Top row: Subject badge left, muted Edit/Delete icons top-right (Owner Mode only) */}
                 <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
-                    {item.subject || 'Other'}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                      {item.subject || 'Other'}
+                    </span>
+                    {sched && sched.avgRetention !== null ? (
+                      <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 tabular-nums dark:bg-emerald-950/50 dark:text-emerald-300">
+                        {`${sched.avgRetention}% ret.`}
+                      </span>
+                    ) : null}
+                  </div>
                   {isOwner ? (
                     <div className="flex items-center gap-1">
                       {onEditDeckMeta ? (
@@ -1595,7 +1945,33 @@ export const RecallView: React.FC<RecallViewProps> = ({
                   {totalCards > 0 ? ` · ${totalCards} ${totalCards === 1 ? 'card' : 'cards'}` : ''}
                 </p>
 
-                <div className="mt-4 mb-5 space-y-1.5">
+                {sched ? (
+                  <p className="mt-1.5 text-[11px] font-semibold tabular-nums text-slate-600 dark:text-slate-300">
+                    {sched.actionableNow === 0 ? (
+                      <span className="text-emerald-600 dark:text-emerald-400">
+                        {`All caught up${sched.nextDueLabel ? ` · Next review ${sched.nextDueLabel}` : ''}`}
+                      </span>
+                    ) : (
+                      <>
+                        {sched.weak > 0 ? (
+                          <span className="text-red-600 dark:text-red-400">{`${sched.weak} weak`}</span>
+                        ) : null}
+                        {sched.weak > 0 && (sched.due > 0 || sched.newCount > 0) ? ' · ' : null}
+                        {sched.due > 0 ? (
+                          <span className="text-amber-600 dark:text-amber-400">{`${sched.due} due`}</span>
+                        ) : null}
+                        {sched.due > 0 && sched.newCount > 0 ? ' · ' : null}
+                        {sched.newCount > 0 ? <span>{`${sched.newCount} new`}</span> : null}
+                      </>
+                    )}
+                  </p>
+                ) : hasStarted ? (
+                  <p className="mt-1.5 text-[11px] font-semibold tabular-nums text-blue-600 dark:text-blue-400">
+                    {`${fallbackRemaining} remaining to recall`}
+                  </p>
+                ) : null}
+
+                <div className="mt-3.5 mb-5 space-y-1.5">
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div
                       className="h-full rounded-full bg-blue-600 transition-all duration-200 dark:bg-blue-500"
@@ -1608,7 +1984,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
                   </div>
                 </div>
 
-                {/* Bottom: Clean normal-sized Start Recall button */}
+                {/* Bottom: Clean normal-sized Start / Resume Recall button */}
                 <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                   <button
                     type="button"
@@ -1617,7 +1993,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
                     onClick={() => openDeck(item)}
                     data-testid={`start-recall-${item.id}`}
                   >
-                    {loadingDeckId === item.id ? 'Opening…' : 'Start Recall'}
+                    {ctaLabel}
                   </button>
                 </div>
               </article>

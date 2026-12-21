@@ -554,6 +554,8 @@ export const QuickReviseView: React.FC<QuickReviseViewProps> = ({
                 src={draftImageUrl}
                 alt="Compressed image preview"
                 className="qv-draft-thumb"
+                loading="lazy"
+                decoding="async"
               />
               <button
                 type="button"

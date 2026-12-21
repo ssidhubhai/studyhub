@@ -180,8 +180,12 @@ export function mergeBookmarksForSync(
       const localTs = parseTimestampMs(local.createdAt);
       const cloudTs = parseTimestampMs(cloud.createdAt);
       if (cloudTs > localTs) {
-        mergedList.push(cloud);
-        toWriteLocal.push(cloud);
+        const merged =
+          !cloud.questionSnippet && local.questionSnippet
+            ? { ...cloud, questionSnippet: local.questionSnippet }
+            : cloud;
+        mergedList.push(merged);
+        toWriteLocal.push(merged);
       } else if (localTs > cloudTs) {
         mergedList.push(local);
         toPushCloud.push(local);
@@ -360,6 +364,36 @@ export function mergeRecallProgressForSync(
         new Set([...winner.forgotIds, ...loser.forgotIds.filter((id) => !mergedMastered.has(id))]),
       ).filter((id) => !mergedMastered.has(id));
 
+      // Per-card SM-2 merge: keep whichever side reviewed each card more recently
+      const mergedCardStates: NonNullable<RecallProgressRecord['cardStates']> = {};
+      const allCardIds = new Set([
+        ...Object.keys(local.cardStates || {}),
+        ...Object.keys(cloud.cardStates || {}),
+      ]);
+      let localCardStateChanged = false;
+      let cloudCardStateChanged = false;
+      for (const cid of allCardIds) {
+        const l = local.cardStates?.[cid];
+        const c = cloud.cardStates?.[cid];
+        if (l && !c) {
+          mergedCardStates[cid] = l;
+          cloudCardStateChanged = true;
+        } else if (!l && c) {
+          mergedCardStates[cid] = c;
+          localCardStateChanged = true;
+        } else if (l && c) {
+          const lTs = parseTimestampMs(l.lastReviewedAt || l.dueAt);
+          const cTs = parseTimestampMs(c.lastReviewedAt || c.dueAt);
+          if (cTs > lTs) {
+            mergedCardStates[cid] = c;
+            localCardStateChanged = true;
+          } else {
+            mergedCardStates[cid] = l;
+            if (lTs > cTs) cloudCardStateChanged = true;
+          }
+        }
+      }
+
       const merged: RecallProgressRecord = {
         deckId,
         masteredIds: Array.from(mergedMastered),
@@ -369,6 +403,12 @@ export function mergeRecallProgressForSync(
           : loser.lastChapterId
             ? { lastChapterId: loser.lastChapterId }
             : {}),
+        ...(winner.lastCardId
+          ? { lastCardId: winner.lastCardId }
+          : loser.lastCardId
+            ? { lastCardId: loser.lastCardId }
+            : {}),
+        ...(Object.keys(mergedCardStates).length > 0 ? { cardStates: mergedCardStates } : {}),
         updatedAt: winner.updatedAt,
       };
       mergedMap[deckId] = merged;
@@ -380,11 +420,13 @@ export function mergeRecallProgressForSync(
 
       const localNeedsUpdate =
         cloudNewer ||
+        localCardStateChanged ||
         merged.masteredIds.length !== localSet.size ||
         merged.forgotIds.length !== localForgotSet.size ||
         merged.masteredIds.some((id) => !localSet.has(id));
       const cloudNeedsUpdate =
         localNewer ||
+        cloudCardStateChanged ||
         merged.masteredIds.length !== cloudSet.size ||
         merged.forgotIds.length !== cloudForgotSet.size ||
         merged.masteredIds.some((id) => !cloudSet.has(id));

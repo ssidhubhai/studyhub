@@ -1,7 +1,7 @@
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer, type Firestore } from 'firebase/firestore';
-import appletConfig from '../../firebase-applet-config.json';
+import { resolveFirebaseConfig } from './cloud-config';
 
 export enum OperationType {
   CREATE = 'create',
@@ -28,53 +28,6 @@ export interface FirestoreErrorInfo {
       email: string | null;
       photoUrl: string | null;
     }>;
-  };
-}
-
-interface ResolvedFirebaseConfig {
-  apiKey: string;
-  authDomain: string;
-  projectId: string;
-  storageBucket?: string;
-  messagingSenderId?: string;
-  appId: string;
-  firestoreDatabaseId?: string;
-}
-
-function readEnv(key: string): string {
-  try {
-    const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
-    const val = env && env[key];
-    return typeof val === 'string' ? val.trim() : '';
-  } catch {
-    return '';
-  }
-}
-
-function resolveFirebaseConfig(): ResolvedFirebaseConfig | null {
-  const apiKey = readEnv('VITE_FIREBASE_API_KEY') || String(appletConfig?.apiKey || '').trim();
-  const authDomain = readEnv('VITE_FIREBASE_AUTH_DOMAIN') || String(appletConfig?.authDomain || '').trim();
-  const projectId = readEnv('VITE_FIREBASE_PROJECT_ID') || String(appletConfig?.projectId || '').trim();
-  const storageBucket =
-    readEnv('VITE_FIREBASE_STORAGE_BUCKET') || String(appletConfig?.storageBucket || '').trim();
-  const messagingSenderId =
-    readEnv('VITE_FIREBASE_MESSAGING_SENDER_ID') || String(appletConfig?.messagingSenderId || '').trim();
-  const appId = readEnv('VITE_FIREBASE_APP_ID') || String(appletConfig?.appId || '').trim();
-  const firestoreDatabaseId =
-    readEnv('VITE_FIREBASE_DATABASE_ID') || String(appletConfig?.firestoreDatabaseId || '').trim();
-
-  if (!apiKey || !projectId || !appId || !authDomain) {
-    return null;
-  }
-
-  return {
-    apiKey,
-    authDomain,
-    projectId,
-    storageBucket: storageBucket || undefined,
-    messagingSenderId: messagingSenderId || undefined,
-    appId,
-    firestoreDatabaseId: firestoreDatabaseId || undefined,
   };
 }
 

@@ -61,6 +61,7 @@ export interface BookmarkRecord {
   qId: string;
   number: number;
   pyqTag: string;
+  questionSnippet?: string;
   createdAt: string;
 }
 
@@ -88,11 +89,22 @@ export interface RevisionVaultItem {
   updatedAt?: number;
 }
 
+export interface RecallCardReviewState {
+  reps: number;
+  intervalDays: number;
+  ease: number;
+  lapses: number;
+  dueAt: string;
+  lastReviewedAt: string;
+}
+
 export interface RecallProgressRecord {
   deckId: string;
   masteredIds: string[];
   forgotIds: string[];
   lastChapterId?: string;
+  lastCardId?: string;
+  cardStates?: Record<string, RecallCardReviewState>;
   updatedAt: string;
 }
 
@@ -208,6 +220,10 @@ export function normalizeBookmarkRecord(raw: unknown): BookmarkRecord | null {
   const qId = String(r.qId || '').trim();
   if (!testId || !qId) return null;
   const id = String(r.id || `${testId}__${qId}`);
+  const snippet =
+    typeof r.questionSnippet === 'string' && r.questionSnippet.trim()
+      ? r.questionSnippet.trim().slice(0, 200)
+      : undefined;
   return {
     id,
     testId,
@@ -217,6 +233,7 @@ export function normalizeBookmarkRecord(raw: unknown): BookmarkRecord | null {
     qId,
     number: Number.isFinite(Number(r.number)) ? Number(r.number) : 1,
     pyqTag: String(r.pyqTag || '').trim(),
+    ...(snippet ? { questionSnippet: snippet } : {}),
     createdAt: typeof r.createdAt === 'string' && r.createdAt ? r.createdAt : new Date().toISOString(),
   };
 }
@@ -297,6 +314,42 @@ export function normalizeRevisionVaultItem(raw: unknown): RevisionVaultItem | nu
   return item;
 }
 
+function normalizeCardStatesMap(raw: unknown): Record<string, RecallCardReviewState> | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const out: Record<string, RecallCardReviewState> = {};
+  let count = 0;
+  for (const [cardId, val] of Object.entries(raw as Record<string, unknown>)) {
+    if (count >= 2000) break;
+    const cleanId = String(cardId || '').trim().slice(0, 120);
+    if (!cleanId || !val || typeof val !== 'object' || Array.isArray(val)) continue;
+    const s = val as Record<string, unknown>;
+    const dueAt = typeof s.dueAt === 'string' && s.dueAt.trim() ? s.dueAt.trim().slice(0, 64) : '';
+    const lastReviewedAt =
+      typeof s.lastReviewedAt === 'string' && s.lastReviewedAt.trim()
+        ? s.lastReviewedAt.trim().slice(0, 64)
+        : dueAt;
+    if (!dueAt || !Number.isFinite(Date.parse(dueAt))) continue;
+    const reps = Number(s.reps);
+    const intervalDays = Number(s.intervalDays);
+    const ease = Number(s.ease);
+    const lapses = Number(s.lapses);
+    out[cleanId] = {
+      reps: Number.isFinite(reps) ? Math.max(0, Math.min(500, Math.floor(reps))) : 0,
+      intervalDays: Number.isFinite(intervalDays)
+        ? Math.max(0, Math.min(90, Math.round(intervalDays * 100) / 100))
+        : 0,
+      ease: Number.isFinite(ease)
+        ? Math.max(1.3, Math.min(3.0, Math.round(ease * 100) / 100))
+        : 2.35,
+      lapses: Number.isFinite(lapses) ? Math.max(0, Math.min(500, Math.floor(lapses))) : 0,
+      dueAt,
+      lastReviewedAt: Number.isFinite(Date.parse(lastReviewedAt)) ? lastReviewedAt : dueAt,
+    };
+    count++;
+  }
+  return count > 0 ? out : undefined;
+}
+
 export function normalizeRecallProgressRecord(raw: unknown): RecallProgressRecord | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
@@ -326,8 +379,13 @@ export function normalizeRecallProgressRecord(raw: unknown): RecallProgressRecor
     updatedAt: typeof r.updatedAt === 'string' && r.updatedAt ? r.updatedAt : new Date().toISOString(),
   };
   if (typeof r.lastChapterId === 'string' && r.lastChapterId.trim()) {
-    out.lastChapterId = r.lastChapterId.trim();
+    out.lastChapterId = r.lastChapterId.trim().slice(0, 120);
   }
+  if (typeof r.lastCardId === 'string' && r.lastCardId.trim()) {
+    out.lastCardId = r.lastCardId.trim().slice(0, 120);
+  }
+  const cardStates = normalizeCardStatesMap(r.cardStates);
+  if (cardStates) out.cardStates = cardStates;
   return out;
 }
 
@@ -611,23 +669,53 @@ export function mergeFullBackupPayload(
     const masteredSet = new Set(masteredUnion);
     const mergedForgot = forgotPool.filter((id) => !masteredSet.has(id));
 
-    if (incomingIsNewer || masteredUnion.length > prev.masteredIds.length) {
+    // Per-card SM-2 merge: keep whichever record has the newer lastReviewedAt timestamp
+    const mergedCardStates: Record<string, RecallCardReviewState> = {};
+    const allCardIds = new Set([
+      ...Object.keys(prev.cardStates || {}),
+      ...Object.keys(incomingNorm.cardStates || {}),
+    ]);
+    let cardStateAddedOrNewer = false;
+    for (const cid of allCardIds) {
+      const a = prev.cardStates?.[cid];
+      const b = incomingNorm.cardStates?.[cid];
+      if (a && !b) {
+        mergedCardStates[cid] = a;
+      } else if (!a && b) {
+        mergedCardStates[cid] = b;
+        cardStateAddedOrNewer = true;
+      } else if (a && b) {
+        const aTs = Date.parse(a.lastReviewedAt || a.dueAt) || 0;
+        const bTs = Date.parse(b.lastReviewedAt || b.dueAt) || 0;
+        if (bTs > aTs) {
+          mergedCardStates[cid] = b;
+          cardStateAddedOrNewer = true;
+        } else {
+          mergedCardStates[cid] = a;
+        }
+      }
+    }
+
+    const winner = incomingIsNewer ? incomingNorm : prev;
+    const loser = incomingIsNewer ? prev : incomingNorm;
+
+    if (incomingIsNewer || masteredUnion.length > prev.masteredIds.length || cardStateAddedOrNewer) {
       mergedRecallProgress[incomingNorm.deckId] = {
         deckId: incomingNorm.deckId,
         masteredIds: masteredUnion,
         forgotIds: mergedForgot,
-        ...(incomingIsNewer
-          ? incomingNorm.lastChapterId
-            ? { lastChapterId: incomingNorm.lastChapterId }
-            : prev.lastChapterId
-              ? { lastChapterId: prev.lastChapterId }
-              : {}
-          : prev.lastChapterId
-            ? { lastChapterId: prev.lastChapterId }
-            : incomingNorm.lastChapterId
-              ? { lastChapterId: incomingNorm.lastChapterId }
-              : {}),
-        updatedAt: incomingIsNewer ? incomingNorm.updatedAt : prev.updatedAt,
+        ...(winner.lastChapterId
+          ? { lastChapterId: winner.lastChapterId }
+          : loser.lastChapterId
+            ? { lastChapterId: loser.lastChapterId }
+            : {}),
+        ...(winner.lastCardId
+          ? { lastCardId: winner.lastCardId }
+          : loser.lastCardId
+            ? { lastCardId: loser.lastCardId }
+            : {}),
+        ...(Object.keys(mergedCardStates).length > 0 ? { cardStates: mergedCardStates } : {}),
+        updatedAt: winner.updatedAt,
       };
       addedRecallProgress++;
     }

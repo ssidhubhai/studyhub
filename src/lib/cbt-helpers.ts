@@ -82,7 +82,36 @@ export interface StarredBookmarkLike {
   qId: string;
   number: number;
   pyqTag?: string;
+  questionSnippet?: string;
   createdAt?: string;
+}
+
+export function extractQuestionSnippet(
+  rawHtml: string | undefined | null,
+  fallbackNumber?: number,
+  maxLength = 140,
+): string {
+  const plain = String(rawHtml || '')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\$\$?/g, '')
+    .replace(/\\[a-zA-Z]+/g, '')
+    .replace(/[{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (plain) {
+    return plain.slice(0, Math.max(16, maxLength));
+  }
+  return Number.isFinite(Number(fallbackNumber)) && Number(fallbackNumber) > 0
+    ? `Question ${Number(fallbackNumber)}`
+    : '';
 }
 
 export interface StarredQuestionGroup<T extends StarredBookmarkLike = StarredBookmarkLike> {

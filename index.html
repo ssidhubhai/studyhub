@@ -12,8 +12,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23254EDB'/%3E%3Cpath d='M9 10.5A2.5 2.5 0 0 1 11.5 8H15v15h-3.5A2.5 2.5 0 0 0 9 25.5V10.5Zm14 0A2.5 2.5 0 0 0 20.5 8H17v15h3.5a2.5 2.5 0 0 1 2.5 2.5V10.5Z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  </noscript>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -7359,6 +7364,8 @@
           masteredIds: Array.from(new Set(Array.isArray(progress.masteredIds) ? progress.masteredIds.map(String) : [])),
           forgotIds: Array.from(new Set(Array.isArray(progress.forgotIds) ? progress.forgotIds.map(String) : [])),
           ...(progress.lastChapterId ? { lastChapterId: String(progress.lastChapterId) } : {}),
+          ...(progress.lastCardId ? { lastCardId: String(progress.lastCardId) } : {}),
+          ...(progress.cardStates && typeof progress.cardStates === 'object' ? { cardStates: progress.cardStates } : {}),
           updatedAt: progress.updatedAt || new Date().toISOString()
         };
         state.recallProgress[clean.deckId] = clean;
@@ -7401,6 +7408,52 @@
           return global.StudyHubHelpers.resolveBookmarkSubject(testSubject, questionSection);
         }
         return normalizeSubject(testSubject);
+      }
+
+      function buildQuestionSnippetText(rawHtml, fallbackNumber) {
+        if (global.StudyHubHelpers && typeof global.StudyHubHelpers.extractQuestionSnippet === 'function') {
+          return global.StudyHubHelpers.extractQuestionSnippet(rawHtml, fallbackNumber, 140);
+        }
+        const plain = String(rawHtml || '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\$\$?/g, '')
+          .replace(/\\[a-zA-Z]+/g, '')
+          .replace(/[{}]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return plain.slice(0, 140) || (fallbackNumber ? `Question ${fallbackNumber}` : '');
+      }
+
+      function cacheAndPersistBookmarkSnippets(testId, testData) {
+        if (!testData || !Array.isArray(testData.questions)) return;
+        const testKey = String(testId || '');
+        if (!testKey) return;
+        testData.questions.forEach((q) => {
+          const bid = getQuestionBookmarkId(testKey, q.id);
+          const snippet = buildQuestionSnippetText(q.questionHtml || '', q.num || q.number);
+          if (snippet) state.starredPreviewCache[bid] = snippet;
+        });
+        // Update visible preview nodes for this test in-place
+        document.querySelectorAll('.starred-row-preview[data-test-id="' + testKey + '"]').forEach((el) => {
+          const id = el.dataset.previewBid;
+          if (id && state.starredPreviewCache[id]) el.textContent = state.starredPreviewCache[id];
+        });
+        // Backfill missing questionSnippet into IndexedDB so future Starred visits need ZERO network fetches
+        let updatedAny = false;
+        const nextBookmarks = state.bookmarks.map((b) => {
+          if (String(b.testId || '') !== testKey || b.questionSnippet) return b;
+          const cached = state.starredPreviewCache[b.id];
+          if (!cached) return b;
+          updatedAny = true;
+          const patched = { ...b, questionSnippet: cached };
+          if (global.StudyHubDB && typeof global.StudyHubDB.putBookmark === 'function') {
+            global.StudyHubDB.putBookmark(patched).catch(() => {});
+          }
+          return patched;
+        });
+        if (updatedAny) {
+          setBookmarksState(nextBookmarks);
+        }
       }
 
       function getQuestionSourceInfo(q, fallbackTestItem) {
@@ -7447,6 +7500,7 @@
           if (state.activeTab === 'starred') renderStarredView();
           return false;
         } else {
+          const snippet = buildQuestionSnippetText(q && q.questionHtml, q && (q.num || q.number));
           const record = {
             id,
             testId: src.testId,
@@ -7456,8 +7510,10 @@
             qId: src.qId,
             number: Number(q.num || q.number) || 1,
             pyqTag: String(q.pyqTag || '').trim(),
+            ...(snippet ? { questionSnippet: snippet } : {}),
             createdAt: new Date().toISOString()
           };
+          if (snippet) state.starredPreviewCache[id] = snippet;
           setBookmarksState([record, ...state.bookmarks.filter((b) => b.id !== id)]);
           if (global.StudyHubDB && typeof global.StudyHubDB.putBookmark === 'function') {
             global.StudyHubDB.putBookmark(record).catch(() => {});
@@ -10120,7 +10176,6 @@
           state.loading = false;
           renderAll();
           tryAutoResumeFromHash();
-          reverifyAllSuspiciousAttempts();
         }
 
         if (state.ownerConfig) syncOwnerManifestSilently();
@@ -11507,6 +11562,7 @@
 
         try {
           const testData = await fetchTestDataForBookmark(bm);
+          cacheAndPersistBookmarkSnippets(bm.testId, testData);
           if (!state.starredFilter.expandedIds.has(bm.id)) return;
           const origQ = testData.questions.find((q) => String(q.id) === String(bm.qId));
           bodyEl.textContent = '';
@@ -11698,51 +11754,6 @@
         main.setAttribute('tabindex', '0');
         main.setAttribute('aria-expanded', String(isExpanded));
 
-        function stripHtmlPreview(rawHtml) {
-          if (global.StudyHubHelpers && typeof global.StudyHubHelpers.stripHtmlToText === 'function') {
-            return global.StudyHubHelpers.stripHtmlToText(rawHtml);
-          }
-          return String(rawHtml || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        }
-
-        function ensureStarredPreviewLoaded(bookmark, targetEl) {
-          if (state.starredPreviewCache[bookmark.id] !== undefined) {
-            targetEl.textContent = state.starredPreviewCache[bookmark.id];
-            return;
-          }
-          const testKey = String(bookmark.testId || '');
-          if (!testKey || state.starredPreviewLoading.has(testKey)) return;
-          state.starredPreviewLoading.add(testKey);
-          fetchTestDataForBookmark(bookmark).then((testData) => {
-            if (testData && Array.isArray(testData.questions)) {
-              testData.questions.forEach((q) => {
-                const bid = getQuestionBookmarkId(testKey, q.id);
-                const plain = stripHtmlPreview(q.questionHtml || '')
-                  .replace(/\$\$?/g, '')
-                  .replace(/\\[a-zA-Z]+/g, '')
-                  .replace(/[{}]/g, '')
-                  .replace(/\s+/g, ' ')
-                  .trim();
-                state.starredPreviewCache[bid] = plain.slice(0, 140) || `Question ${q.num || q.number || ''}`;
-              });
-            }
-            const resolved = state.starredPreviewCache[bookmark.id];
-            if (resolved) {
-              document.querySelectorAll(`[data-starred-preview-id="${bookmark.id}"]`).forEach((el) => {
-                el.textContent = resolved;
-              });
-              if (state.activeTab === 'starred') {
-                document.querySelectorAll('.starred-row-preview[data-test-id="' + testKey + '"]').forEach((el) => {
-                  const id = el.dataset.previewBid;
-                  if (id && state.starredPreviewCache[id]) el.textContent = state.starredPreviewCache[id];
-                });
-              }
-            }
-          }).catch(() => {}).finally(() => {
-            state.starredPreviewLoading.delete(testKey);
-          });
-        }
-
         const qBadge = document.createElement('span');
         qBadge.className = 'starred-q-badge';
         qBadge.textContent = `Q${bm.number}`;
@@ -11763,9 +11774,10 @@
         previewSpan.className = 'starred-row-preview';
         previewSpan.dataset.previewBid = bm.id;
         previewSpan.dataset.testId = String(bm.testId || '');
-        previewSpan.textContent = state.starredPreviewCache[bm.id] || 'Click to expand question…';
+        const cachedSnippet = bm.questionSnippet || state.starredPreviewCache[bm.id];
+        if (cachedSnippet) state.starredPreviewCache[bm.id] = cachedSnippet;
+        previewSpan.textContent = cachedSnippet || 'Click to expand question…';
         meta.appendChild(previewSpan);
-        ensureStarredPreviewLoaded(bm, previewSpan);
 
         if (bm.pyqTag) {
           const pyqTag = document.createElement('span');
@@ -12000,6 +12012,17 @@
               state.starredFilter.collapsedGroupIds.add(group.testId);
             } else {
               state.starredFilter.collapsedGroupIds.delete(group.testId);
+              // Lazy-fetch only this expanded test group if any item lacks a cached snippet
+              const missing = group.items.find((bm) => !bm.questionSnippet && !state.starredPreviewCache[bm.id]);
+              if (missing && !state.starredPreviewLoading.has(group.testId)) {
+                state.starredPreviewLoading.add(group.testId);
+                fetchTestDataForBookmark(missing)
+                  .then((td) => cacheAndPersistBookmarkSnippets(group.testId, td))
+                  .catch(() => {})
+                  .finally(() => {
+                    state.starredPreviewLoading.delete(group.testId);
+                  });
+              }
             }
             groupCard.classList.toggle('is-collapsed', nextCollapsed);
             toggleBtn.setAttribute('aria-expanded', String(!nextCollapsed));
