@@ -191,10 +191,60 @@ export function extractSelectionHtmlInside(container: HTMLElement | null): strin
   }
 }
 
+export const MAX_VAULT_IMAGE_BYTES = 350 * 1024;
+export const MAX_VAULT_IMAGE_DATA_URL_CHARS = 490_000;
+
+export function estimateDataUrlBytes(dataUrl: string | undefined | null): number {
+  if (!dataUrl || typeof dataUrl !== 'string') return 0;
+  const commaIdx = dataUrl.indexOf(',');
+  if (commaIdx === -1) return dataUrl.length;
+  const payloadLen = dataUrl.length - commaIdx - 1;
+  const padding = dataUrl.endsWith('==') ? 2 : dataUrl.endsWith('=') ? 1 : 0;
+  return Math.max(0, Math.floor((payloadLen * 3) / 4) - padding);
+}
+
+function encodeCanvasUnderLimit(
+  img: HTMLImageElement,
+  naturalW: number,
+  naturalH: number,
+  widthLimit: number,
+  quality: number,
+): string {
+  const scale = naturalW > widthLimit ? widthLimit / naturalW : 1;
+  const targetW = Math.max(1, Math.round(naturalW * scale));
+  const targetH = Math.max(1, Math.round(naturalH * scale));
+
+  const canvas = document.createElement('canvas');
+  canvas.width = targetW;
+  canvas.height = targetH;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D context unavailable.');
+
+  ctx.drawImage(img, 0, 0, targetW, targetH);
+
+  let dataUrl = canvas.toDataURL('image/webp', quality);
+  if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
+    const fallbackCanvas = document.createElement('canvas');
+    fallbackCanvas.width = targetW;
+    fallbackCanvas.height = targetH;
+    const fCtx = fallbackCanvas.getContext('2d');
+    if (fCtx) {
+      fCtx.fillStyle = '#ffffff';
+      fCtx.fillRect(0, 0, targetW, targetH);
+      fCtx.drawImage(img, 0, 0, targetW, targetH);
+      dataUrl = fallbackCanvas.toDataURL('image/jpeg', quality);
+    } else {
+      dataUrl = canvas.toDataURL('image/jpeg', quality);
+    }
+  }
+  return dataUrl;
+}
+
 export async function compressImageToWebP(
   fileOrBlob: Blob,
   maxWidth = 1200,
   quality = 0.78,
+  maxBytes = MAX_VAULT_IMAGE_BYTES,
 ): Promise<string> {
   if (typeof document === 'undefined' || typeof Image === 'undefined') {
     throw new Error('Image compression requires a browser environment.');
@@ -211,36 +261,26 @@ export async function compressImageToWebP(
 
     const naturalW = img.naturalWidth || img.width || 1;
     const naturalH = img.naturalHeight || img.height || 1;
-    const scale = naturalW > maxWidth ? maxWidth / naturalW : 1;
-    const targetW = Math.max(1, Math.round(naturalW * scale));
-    const targetH = Math.max(1, Math.round(naturalH * scale));
 
-    const canvas = document.createElement('canvas');
-    canvas.width = targetW;
-    canvas.height = targetH;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('Canvas 2D context unavailable.');
+    const qualitySteps = Array.from(
+      new Set([quality, 0.68, 0.56, 0.44, 0.34].filter((q) => q > 0 && q <= quality)),
+    ).sort((a, b) => b - a);
+    const widthSteps = Array.from(
+      new Set([maxWidth, 960, 760, 580, 440].filter((w) => w > 0 && w <= maxWidth)),
+    ).sort((a, b) => b - a);
 
-    // Preserve transparent screenshots cleanly with a crisp white background if falling back to JPEG
-    ctx.drawImage(img, 0, 0, targetW, targetH);
-
-    let dataUrl = canvas.toDataURL('image/webp', quality);
-    if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
-      const fallbackCanvas = document.createElement('canvas');
-      fallbackCanvas.width = targetW;
-      fallbackCanvas.height = targetH;
-      const fCtx = fallbackCanvas.getContext('2d');
-      if (fCtx) {
-        fCtx.fillStyle = '#ffffff';
-        fCtx.fillRect(0, 0, targetW, targetH);
-        fCtx.drawImage(img, 0, 0, targetW, targetH);
-        dataUrl = fallbackCanvas.toDataURL('image/jpeg', quality);
-      } else {
-        dataUrl = canvas.toDataURL('image/jpeg', quality);
+    let bestDataUrl = '';
+    for (const w of widthSteps) {
+      for (const q of qualitySteps) {
+        const candidate = encodeCanvasUnderLimit(img, naturalW, naturalH, w, q);
+        bestDataUrl = candidate;
+        if (estimateDataUrlBytes(candidate) <= maxBytes && candidate.length <= MAX_VAULT_IMAGE_DATA_URL_CHARS) {
+          return candidate;
+        }
       }
     }
 
-    return dataUrl;
+    return bestDataUrl;
   } finally {
     URL.revokeObjectURL(objectUrl);
   }

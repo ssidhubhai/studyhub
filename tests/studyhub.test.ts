@@ -29,6 +29,8 @@ import {
   filterRevisionVaultItems,
   computeRevisionVaultCounts,
   buildVaultSourceLabel,
+  estimateDataUrlBytes,
+  MAX_VAULT_IMAGE_BYTES,
 } from '../src/lib/vault-helpers';
 import { LruCache } from '../src/lib/lru-cache';
 import {
@@ -43,6 +45,7 @@ import {
   computePackProgressSummary,
 } from '../src/lib/reader-helpers';
 import { normalizeLatexSpacingSuperscripts } from '../src/lib/render-utils';
+import { mergeAllCloudRecords } from '../src/lib/cloud-merge';
 
 function loadStudyHubCore() {
   const htmlPath = path.resolve(process.cwd(), 'index.html');
@@ -1433,6 +1436,212 @@ test('normalizeLatexSpacingSuperscripts fixes spacing-before-superscript LaTeX a
   assert.equal(q.options[0].html, expected);
   assert.equal(q.options[1], String.raw`5 \times ${expected}`);
 });
+
+test('mergeAllCloudRecords performs zero-data-loss merge across all 4 synced stores', () => {
+  const local = {
+    attempts: {
+      'test-1': [
+        sanitizeAttemptForStorage({
+          attemptId: 'att-local-only',
+          testId: 'test-1',
+          attemptNumber: 1,
+          timestamp: '2026-12-10T10:00:00.000Z',
+          score: 40,
+          maxScore: 100,
+          accuracy: 60,
+          correct: 10,
+          wrong: 5,
+          unattempted: 10,
+          timeSpentSeconds: 900,
+          notes: 'local only',
+        }),
+        sanitizeAttemptForStorage({
+          attemptId: 'att-shared',
+          testId: 'test-1',
+          attemptNumber: 2,
+          timestamp: '2026-12-12T10:00:00.000Z',
+          score: 70,
+          maxScore: 100,
+          accuracy: 80,
+          correct: 18,
+          wrong: 2,
+          unattempted: 5,
+          timeSpentSeconds: 1000,
+          notes: 'older local',
+        }),
+      ],
+    },
+    bookmarks: [
+      {
+        id: 'test-1__q1',
+        testId: 'test-1',
+        testFilename: 'test-1.json',
+        testTitle: 'Test 1',
+        subject: 'Physics',
+        qId: 'q1',
+        number: 1,
+        pyqTag: '2024',
+        createdAt: '2026-12-10T10:00:00.000Z',
+      },
+    ],
+    readerProgress: {
+      'pack-1': {
+        packId: 'pack-1',
+        lastQuestionIndex: 5,
+        unlockedIds: ['q1', 'q2'],
+        updatedAt: '2026-12-10T10:00:00.000Z',
+      },
+    },
+    revisionVault: [
+      {
+        id: 'rv-local-only',
+        subject: 'Physics' as const,
+        status: 'active' as const,
+        type: 'note' as const,
+        title: 'Local Formula',
+        htmlContent: 'F = ma',
+        createdAt: 1000,
+      },
+      {
+        id: 'rv-shared',
+        subject: 'Chemistry' as const,
+        status: 'active' as const,
+        type: 'note' as const,
+        title: 'Shared Card',
+        htmlContent: 'PV = nRT',
+        createdAt: 2000,
+        updatedAt: 2500,
+      },
+    ],
+  };
+
+  const cloud = {
+    attempts: [
+      sanitizeAttemptForStorage({
+        attemptId: 'att-cloud-only',
+        testId: 'test-2',
+        attemptNumber: 1,
+        timestamp: '2026-12-11T10:00:00.000Z',
+        score: 88,
+        maxScore: 100,
+        accuracy: 92,
+        correct: 22,
+        wrong: 1,
+        unattempted: 2,
+        timeSpentSeconds: 1200,
+        notes: 'from cloud',
+      }),
+      sanitizeAttemptForStorage({
+        attemptId: 'att-shared',
+        testId: 'test-1',
+        attemptNumber: 2,
+        timestamp: '2026-12-15T10:00:00.000Z',
+        score: 70,
+        maxScore: 100,
+        accuracy: 80,
+        correct: 18,
+        wrong: 2,
+        unattempted: 5,
+        timeSpentSeconds: 1000,
+        notes: 'newer cloud note',
+      }),
+    ],
+    bookmarks: [
+      {
+        id: 'test-2__q9',
+        testId: 'test-2',
+        testFilename: 'test-2.json',
+        testTitle: 'Test 2',
+        subject: 'Maths',
+        qId: 'q9',
+        number: 9,
+        pyqTag: '2025',
+        createdAt: '2026-12-14T10:00:00.000Z',
+      },
+    ],
+    readerProgress: [
+      {
+        packId: 'pack-1',
+        lastQuestionIndex: 12,
+        unlockedIds: ['q2', 'q3', 'q4'],
+        updatedAt: '2026-12-16T10:00:00.000Z',
+      },
+    ],
+    revisionVault: [
+      {
+        id: 'rv-shared',
+        subject: 'Chemistry' as const,
+        status: 'mastered' as const,
+        type: 'note' as const,
+        title: 'Shared Card',
+        htmlContent: 'PV = nRT',
+        createdAt: 2000,
+        updatedAt: 5000,
+      },
+      {
+        id: 'rv-cloud-only',
+        subject: 'Maths' as const,
+        status: 'active' as const,
+        type: 'note' as const,
+        title: 'Cloud Identity',
+        htmlContent: 'sin^2 x + cos^2 x = 1',
+        createdAt: 3000,
+      },
+    ],
+  };
+
+  const result = mergeAllCloudRecords(local, cloud);
+
+  // Attempts: keeps local-only, keeps cloud-only, newer cloud wins on att-shared
+  assert.equal(result.attempts['test-1'].length, 2);
+  assert.equal(result.attempts['test-2'].length, 1);
+  assert.equal(
+    result.attempts['test-1'].find((a) => a.attemptId === 'att-shared')?.notes,
+    'newer cloud note',
+  );
+  assert.deepEqual(
+    result.toPushCloud.attempts.map((a) => a.attemptId),
+    ['att-local-only'],
+  );
+  assert.deepEqual(
+    result.toWriteLocal.attempts.map((a) => a.attemptId).sort(),
+    ['att-cloud-only', 'att-shared'],
+  );
+
+  // Bookmarks: union of both sorted newest-first
+  assert.deepEqual(
+    result.bookmarks.map((b) => b.id),
+    ['test-2__q9', 'test-1__q1'],
+  );
+  assert.deepEqual(result.toPushCloud.bookmarks.map((b) => b.id), ['test-1__q1']);
+  assert.deepEqual(result.toWriteLocal.bookmarks.map((b) => b.id), ['test-2__q9']);
+
+  // ReaderProgress: union of unlockedIds and newer lastQuestionIndex wins
+  assert.equal(result.readerProgress['pack-1'].lastQuestionIndex, 12);
+  assert.deepEqual(result.readerProgress['pack-1'].unlockedIds, ['q1', 'q2', 'q3', 'q4']);
+  assert.equal(result.toPushCloud.readerProgress.length, 1); // cloud didn't have q1
+  assert.equal(result.toWriteLocal.readerProgress.length, 1); // local didn't have q3, q4, or idx 12
+
+  // RevisionVault: newer updatedAt wins status conflict, both local-only and cloud-only preserved
+  const shared = result.revisionVault.find((v) => v.id === 'rv-shared');
+  assert.equal(shared?.status, 'mastered');
+  assert.deepEqual(result.toPushCloud.revisionVault.map((v) => v.id), ['rv-local-only']);
+  assert.deepEqual(
+    result.toWriteLocal.revisionVault.map((v) => v.id).sort(),
+    ['rv-cloud-only', 'rv-shared'],
+  );
+  assert.equal(result.localChanged, true);
+});
+
+test('estimateDataUrlBytes computes accurate payload size against 350 KB Firestore guard', () => {
+  assert.equal(estimateDataUrlBytes(''), 0);
+  assert.equal(estimateDataUrlBytes('data:image/webp;base64,AAAA'), 3);
+  assert.equal(estimateDataUrlBytes('data:image/webp;base64,AA=='), 1);
+  assert.equal(MAX_VAULT_IMAGE_BYTES, 350 * 1024);
+  const big = `data:image/webp;base64,${'A'.repeat(480_000)}`;
+  assert.ok(estimateDataUrlBytes(big) > MAX_VAULT_IMAGE_BYTES);
+});
+
 
 
 

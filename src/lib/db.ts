@@ -85,6 +85,7 @@ export interface RevisionVaultItem {
   imageDataUrl?: string;
   sourceLabel?: string;
   createdAt: number;
+  updatedAt?: number;
 }
 
 export interface StudyHubBackupPayload {
@@ -273,6 +274,13 @@ export function normalizeRevisionVaultItem(raw: unknown): RevisionVaultItem | nu
   }
   if (typeof r.sourceLabel === 'string' && r.sourceLabel.trim()) {
     item.sourceLabel = r.sourceLabel.trim().slice(0, 180);
+  }
+  const rawUpdated = r.updatedAt;
+  if (typeof rawUpdated === 'number' && Number.isFinite(rawUpdated) && rawUpdated > 0) {
+    item.updatedAt = rawUpdated;
+  } else if (typeof rawUpdated === 'string' && rawUpdated) {
+    const parsed = Date.parse(rawUpdated);
+    if (Number.isFinite(parsed) && parsed > 0) item.updatedAt = parsed;
   }
   return item;
 }
@@ -792,6 +800,7 @@ export async function updateRevisionVaultItemStatus(
   const updated: RevisionVaultItem = {
     ...existing,
     status: status === 'mastered' ? 'mastered' : 'active',
+    updatedAt: Date.now(),
   };
   store.put(updated);
   await txToPromise(tx);

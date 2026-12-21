@@ -4135,6 +4135,7 @@
           <span id="topbarOwnerIcon" aria-hidden="true"></span>
           <span id="topbarOwnerLabel">Owner Mode</span>
         </button>
+        <div id="cloudAuthMount"></div>
       </div>
     </div>
   </header>
@@ -7102,12 +7103,18 @@
         if (global.StudyHubDB && typeof global.StudyHubDB.saveAttempt === 'function') {
           global.StudyHubDB.saveAttempt(attempt).catch(() => {});
         }
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.pushAttempt === 'function') {
+          global.StudyHubCloud.pushAttempt(attempt).catch(() => {});
+        }
       }
 
       function persistTestAttemptsToDb(testId, list) {
         if (!testId) return;
         if (global.StudyHubDB && typeof global.StudyHubDB.saveAttemptsForTest === 'function') {
           global.StudyHubDB.saveAttemptsForTest(testId, list).catch(() => {});
+        }
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.pushAttemptsBatch === 'function') {
+          global.StudyHubCloud.pushAttemptsBatch(list).catch(() => {});
         }
       }
 
@@ -7156,6 +7163,9 @@
         state.readerProgress[packId] = next;
         if (global.StudyHubDB && typeof global.StudyHubDB.saveReaderProgress === 'function') {
           global.StudyHubDB.saveReaderProgress(next).catch(() => {});
+        }
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.pushReaderProgress === 'function') {
+          global.StudyHubCloud.pushReaderProgress(next).catch(() => {});
         }
         return next;
       }
@@ -7226,6 +7236,9 @@
           if (global.StudyHubDB && typeof global.StudyHubDB.removeBookmark === 'function') {
             global.StudyHubDB.removeBookmark(id).catch(() => {});
           }
+          if (global.StudyHubCloud && typeof global.StudyHubCloud.deleteBookmarkCloud === 'function') {
+            global.StudyHubCloud.deleteBookmarkCloud(id).catch(() => {});
+          }
           renderBookmarkCountChrome();
           if (state.activeTab === 'starred') renderStarredView();
           return false;
@@ -7244,6 +7257,9 @@
           setBookmarksState([record, ...state.bookmarks.filter((b) => b.id !== id)]);
           if (global.StudyHubDB && typeof global.StudyHubDB.putBookmark === 'function') {
             global.StudyHubDB.putBookmark(record).catch(() => {});
+          }
+          if (global.StudyHubCloud && typeof global.StudyHubCloud.pushBookmark === 'function') {
+            global.StudyHubCloud.pushBookmark(record).catch(() => {});
           }
           renderBookmarkCountChrome();
           if (state.activeTab === 'starred') renderStarredView();
@@ -11011,17 +11027,31 @@
         if (state.activeTab === 'quick-revise') {
           renderQuickReviseView();
         }
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.pushRevisionVaultItem === 'function') {
+          global.StudyHubCloud.pushRevisionVaultItem(saved).catch(() => {});
+        }
       }
 
       async function handleToggleRevisionVaultStatus(id, nextStatus) {
         const status = nextStatus === 'mastered' ? 'mastered' : 'active';
+        const now = Date.now();
         state.revisionVault = state.revisionVault.map((item) =>
-          item.id === id ? { ...item, status } : item
+          item.id === id ? { ...item, status, updatedAt: now } : item
         );
         renderQuickReviseCountChrome();
         renderQuickReviseView();
+        let saved = state.revisionVault.find((item) => item.id === id) || null;
         if (global.StudyHubDB && typeof global.StudyHubDB.updateRevisionVaultItemStatus === 'function') {
-          await global.StudyHubDB.updateRevisionVaultItemStatus(id, status).catch(() => {});
+          const updated = await global.StudyHubDB.updateRevisionVaultItemStatus(id, status).catch(() => null);
+          if (updated) {
+            saved = updated;
+            state.revisionVault = state.revisionVault.map((item) =>
+              item.id === id ? updated : item
+            );
+          }
+        }
+        if (saved && global.StudyHubCloud && typeof global.StudyHubCloud.pushRevisionVaultItem === 'function') {
+          global.StudyHubCloud.pushRevisionVaultItem(saved).catch(() => {});
         }
         showToast(status === 'mastered' ? 'Marked as learned' : 'Restored to To Learn');
       }
@@ -11032,6 +11062,9 @@
         renderQuickReviseView();
         if (global.StudyHubDB && typeof global.StudyHubDB.deleteRevisionVaultItem === 'function') {
           await global.StudyHubDB.deleteRevisionVaultItem(id).catch(() => {});
+        }
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.deleteRevisionVaultItemCloud === 'function') {
+          global.StudyHubCloud.deleteRevisionVaultItemCloud(id).catch(() => {});
         }
         showToast('Removed from Quick Revise');
       }
@@ -11349,6 +11382,9 @@
           e.stopPropagation();
           if (global.StudyHubDB && typeof global.StudyHubDB.removeBookmark === 'function') {
             await global.StudyHubDB.removeBookmark(bm.id).catch(() => {});
+          }
+          if (global.StudyHubCloud && typeof global.StudyHubCloud.deleteBookmarkCloud === 'function') {
+            global.StudyHubCloud.deleteBookmarkCloud(bm.id).catch(() => {});
           }
           setBookmarksState(state.bookmarks.filter((b) => b.id !== bm.id));
           state.starredFilter.expandedIds.delete(bm.id);
@@ -12076,6 +12112,9 @@
               `Imported ${merged.addedAttempts} new ${merged.addedAttempts === 1 ? 'attempt' : 'attempts'}, ${merged.addedSessions} ${merged.addedSessions === 1 ? 'session' : 'sessions'}, ${merged.addedBookmarks} starred ${merged.addedBookmarks === 1 ? 'question' : 'questions'}, ${merged.addedReaderProgress || 0} reader ${merged.addedReaderProgress === 1 ? 'pack' : 'packs'}, and ${merged.addedRevisionVault || 0} Quick Revise ${merged.addedRevisionVault === 1 ? 'card' : 'cards'}.`
             );
             showToast('IndexedDB backup history merged');
+            if (global.StudyHubCloud && typeof global.StudyHubCloud.syncNowWithCloud === 'function') {
+              global.StudyHubCloud.syncNowWithCloud().catch(() => {});
+            }
           } else {
             const merged = mergeBackupPayload(state.attempts, state.sessions, text);
             state.attempts = merged.attempts;
@@ -12823,6 +12862,29 @@
         renderAll();
         if (state.activeTab === 'quick-revise') renderQuickReviseView();
         loadLibrary();
+
+        const cloudMount = document.getElementById('cloudAuthMount');
+        if (global.StudyHubReact && typeof global.StudyHubReact.renderCloudAuthControl === 'function' && cloudMount) {
+          global.StudyHubReact.renderCloudAuthControl(cloudMount, {
+            onNotify: (msg, variant) => showToast(msg, variant === 'error' ? 'error' : undefined)
+          });
+        }
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.setOnCloudDataMerged === 'function') {
+          global.StudyHubCloud.setOnCloudDataMerged((merged) => {
+            state.attempts = merged.attempts || {};
+            state.readerProgress = merged.readerProgress || {};
+            state.revisionVault = merged.revisionVault || [];
+            setBookmarksState(merged.bookmarks || []);
+            renderQuickReviseCountChrome();
+            renderAll();
+            if (state.activeTab === 'quick-revise') renderQuickReviseView();
+            if (state.activeTab === 'starred') renderStarredView();
+            if (merged.pulledCount > 0) {
+              showToast(`Synced ${merged.pulledCount} ${merged.pulledCount === 1 ? 'record' : 'records'} from cloud`);
+            }
+          });
+          global.StudyHubCloud.initCloudSync();
+        }
 
         if (window.location.hash === '#admin') openOwnerModal();
       }

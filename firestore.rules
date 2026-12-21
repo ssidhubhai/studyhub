@@ -1,0 +1,237 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny for everything unless explicitly matched below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 180 && id.matches('^[a-zA-Z0-9._-]+$');
+    }
+
+    function isValidSyncedAt(data) {
+      return data.syncedAt is timestamp && data.syncedAt == request.time;
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isNonEmptyBoundedString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isValidAttempt(data, attemptId) {
+      let required = [
+        'attemptId',
+        'testId',
+        'attemptNumber',
+        'timestamp',
+        'score',
+        'maxScore',
+        'accuracy',
+        'correct',
+        'wrong',
+        'unattempted',
+        'timeSpentSeconds',
+        'notes',
+        'syncedAt'
+      ];
+      let allowed = [
+        'attemptId',
+        'testId',
+        'attemptNumber',
+        'timestamp',
+        'engine',
+        'redoMode',
+        'redoLabel',
+        'score',
+        'maxScore',
+        'accuracy',
+        'correct',
+        'wrong',
+        'unattempted',
+        'timeSpentSeconds',
+        'perQuestionLimitSec',
+        'overtimeCount',
+        'sectionStats',
+        'speedQuadrants',
+        'questionBreakdown',
+        'notes',
+        'syncedAt'
+      ];
+      return data.keys().hasAll(required)
+        && data.keys().hasOnly(allowed)
+        && data.attemptId == attemptId
+        && isValidId(data.attemptId)
+        && isNonEmptyBoundedString(data.testId, 180)
+        && data.attemptNumber is number && data.attemptNumber >= 1 && data.attemptNumber <= 10000
+        && isNonEmptyBoundedString(data.timestamp, 64)
+        && (!('engine' in data) || isBoundedString(data.engine, 40))
+        && (!('redoMode' in data) || data.redoMode is bool)
+        && (!('redoLabel' in data) || isBoundedString(data.redoLabel, 120))
+        && data.score is number && data.score >= -10000 && data.score <= 100000
+        && data.maxScore is number && data.maxScore >= 0 && data.maxScore <= 100000
+        && data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100
+        && data.correct is number && data.correct >= 0 && data.correct <= 10000
+        && data.wrong is number && data.wrong >= 0 && data.wrong <= 10000
+        && data.unattempted is number && data.unattempted >= 0 && data.unattempted <= 10000
+        && data.timeSpentSeconds is number && data.timeSpentSeconds >= 0 && data.timeSpentSeconds <= 1000000
+        && (!('perQuestionLimitSec' in data) || (data.perQuestionLimitSec is number && data.perQuestionLimitSec >= 0 && data.perQuestionLimitSec <= 86400))
+        && (!('overtimeCount' in data) || (data.overtimeCount is number && data.overtimeCount >= 0 && data.overtimeCount <= 10000))
+        && (!('sectionStats' in data) || (data.sectionStats is list && data.sectionStats.size() <= 30))
+        && (!('speedQuadrants' in data) || data.speedQuadrants is map)
+        && (!('questionBreakdown' in data) || (data.questionBreakdown is list && data.questionBreakdown.size() <= 500))
+        && isBoundedString(data.notes, 8000)
+        && isValidSyncedAt(data);
+    }
+
+    function isValidBookmark(data, bookmarkId) {
+      let required = [
+        'id',
+        'testId',
+        'testFilename',
+        'testTitle',
+        'subject',
+        'qId',
+        'number',
+        'pyqTag',
+        'createdAt',
+        'syncedAt'
+      ];
+      return data.keys().hasAll(required)
+        && data.keys().hasOnly(required)
+        && data.id == bookmarkId
+        && isValidId(data.id)
+        && isNonEmptyBoundedString(data.testId, 180)
+        && isBoundedString(data.testFilename, 240)
+        && isBoundedString(data.testTitle, 300)
+        && isBoundedString(data.subject, 80)
+        && isNonEmptyBoundedString(data.qId, 120)
+        && data.number is number && data.number >= 0 && data.number <= 10000
+        && isBoundedString(data.pyqTag, 160)
+        && isNonEmptyBoundedString(data.createdAt, 64)
+        && isValidSyncedAt(data);
+    }
+
+    function isValidReaderProgress(data, packId) {
+      let required = [
+        'packId',
+        'lastQuestionIndex',
+        'unlockedIds',
+        'updatedAt',
+        'syncedAt'
+      ];
+      return data.keys().hasAll(required)
+        && data.keys().hasOnly(required)
+        && data.packId == packId
+        && isValidId(data.packId)
+        && data.lastQuestionIndex is number && data.lastQuestionIndex >= 0 && data.lastQuestionIndex <= 10000
+        && data.unlockedIds is list && data.unlockedIds.size() <= 2000
+        && isNonEmptyBoundedString(data.updatedAt, 64)
+        && isValidSyncedAt(data);
+    }
+
+    function isValidRevisionVaultItem(data, itemId) {
+      let required = ['id', 'subject', 'status', 'type', 'createdAt', 'syncedAt'];
+      let allowed = [
+        'id',
+        'subject',
+        'status',
+        'type',
+        'title',
+        'htmlContent',
+        'imageDataUrl',
+        'sourceLabel',
+        'createdAt',
+        'updatedAt',
+        'syncedAt'
+      ];
+      return data.keys().hasAll(required)
+        && data.keys().hasOnly(allowed)
+        && data.id == itemId
+        && isValidId(data.id)
+        && data.subject in ['Physics', 'Chemistry', 'Maths']
+        && data.status in ['active', 'mastered']
+        && data.type in ['clip', 'image', 'note']
+        && (!('title' in data) || isBoundedString(data.title, 240))
+        && (!('htmlContent' in data) || isBoundedString(data.htmlContent, 60000))
+        && (!('imageDataUrl' in data) || (isBoundedString(data.imageDataUrl, 490000) && data.imageDataUrl.matches('^data:image/(webp|jpeg|png|gif);base64,[A-Za-z0-9+/=]+$')))
+        && (!('sourceLabel' in data) || isBoundedString(data.sourceLabel, 180))
+        && data.createdAt is number && data.createdAt > 0
+        && (!('updatedAt' in data) || (data.updatedAt is number && data.updatedAt > 0))
+        && isValidSyncedAt(data);
+    }
+
+    match /users/{userId} {
+      allow read, write: if false;
+
+      match /attempts/{attemptId} {
+        allow get: if isOwner(userId) && isValidId(attemptId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(attemptId)
+          && isValidAttempt(request.resource.data, attemptId);
+        allow update: if isOwner(userId)
+          && isValidId(attemptId)
+          && isValidAttempt(request.resource.data, attemptId)
+          && request.resource.data.attemptId == resource.data.attemptId
+          && request.resource.data.testId == resource.data.testId;
+        allow delete: if isOwner(userId) && isValidId(attemptId);
+      }
+
+      match /bookmarks/{bookmarkId} {
+        allow get: if isOwner(userId) && isValidId(bookmarkId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(bookmarkId)
+          && isValidBookmark(request.resource.data, bookmarkId);
+        allow update: if isOwner(userId)
+          && isValidId(bookmarkId)
+          && isValidBookmark(request.resource.data, bookmarkId)
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.testId == resource.data.testId
+          && request.resource.data.qId == resource.data.qId;
+        allow delete: if isOwner(userId) && isValidId(bookmarkId);
+      }
+
+      match /readerProgress/{packId} {
+        allow get: if isOwner(userId) && isValidId(packId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(packId)
+          && isValidReaderProgress(request.resource.data, packId);
+        allow update: if isOwner(userId)
+          && isValidId(packId)
+          && isValidReaderProgress(request.resource.data, packId)
+          && request.resource.data.packId == resource.data.packId;
+        allow delete: if isOwner(userId) && isValidId(packId);
+      }
+
+      match /revisionVault/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(itemId)
+          && isValidRevisionVaultItem(request.resource.data, itemId);
+        allow update: if isOwner(userId)
+          && isValidId(itemId)
+          && isValidRevisionVaultItem(request.resource.data, itemId)
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+    }
+  }
+}

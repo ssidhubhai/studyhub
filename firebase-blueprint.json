@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "AttemptRecord": {
+      "title": "AttemptRecord",
+      "description": "Completed CBT test attempt summary and compact per-question breakdown (no Base64 images or HTML question bodies).",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string" },
+        "testId": { "type": "string" },
+        "attemptNumber": { "type": "number" },
+        "timestamp": { "type": "string" },
+        "engine": { "type": "string" },
+        "redoMode": { "type": "boolean" },
+        "redoLabel": { "type": "string" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "correct": { "type": "number" },
+        "wrong": { "type": "number" },
+        "unattempted": { "type": "number" },
+        "timeSpentSeconds": { "type": "number" },
+        "perQuestionLimitSec": { "type": "number" },
+        "overtimeCount": { "type": "number" },
+        "sectionStats": { "type": "array" },
+        "speedQuadrants": { "type": "object" },
+        "questionBreakdown": { "type": "array" },
+        "notes": { "type": "string" },
+        "syncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "attemptId",
+        "testId",
+        "attemptNumber",
+        "timestamp",
+        "score",
+        "maxScore",
+        "accuracy",
+        "correct",
+        "wrong",
+        "unattempted",
+        "timeSpentSeconds",
+        "notes"
+      ]
+    },
+    "BookmarkRecord": {
+      "title": "BookmarkRecord",
+      "description": "Starred question bookmark metadata referencing a live question in a test or study pack.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "testId": { "type": "string" },
+        "testFilename": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "subject": { "type": "string" },
+        "qId": { "type": "string" },
+        "number": { "type": "number" },
+        "pyqTag": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "syncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "testId",
+        "testFilename",
+        "testTitle",
+        "subject",
+        "qId",
+        "number",
+        "pyqTag",
+        "createdAt"
+      ]
+    },
+    "ReaderProgressRecord": {
+      "title": "ReaderProgressRecord",
+      "description": "Study Reader progress for a single Study Pack including last viewed index and unlocked question IDs.",
+      "type": "object",
+      "properties": {
+        "packId": { "type": "string" },
+        "lastQuestionIndex": { "type": "number" },
+        "unlockedIds": { "type": "array" },
+        "updatedAt": { "type": "string" },
+        "syncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["packId", "lastQuestionIndex", "unlockedIds", "updatedAt"]
+    },
+    "RevisionVaultItem": {
+      "title": "RevisionVaultItem",
+      "description": "Quick Revise formula, clipped solution snippet, short note, or compressed WebP image (<350 KB).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string", "enum": ["Physics", "Chemistry", "Maths"] },
+        "status": { "type": "string", "enum": ["active", "mastered"] },
+        "type": { "type": "string", "enum": ["clip", "image", "note"] },
+        "title": { "type": "string" },
+        "htmlContent": { "type": "string" },
+        "imageDataUrl": { "type": "string" },
+        "sourceLabel": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" },
+        "syncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "subject", "status", "type", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": "AttemptRecord",
+      "description": "User-owned test attempt history synced across devices."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": "BookmarkRecord",
+      "description": "User-owned starred question bookmarks synced across devices."
+    },
+    "/users/{userId}/readerProgress/{packId}": {
+      "schema": "ReaderProgressRecord",
+      "description": "User-owned Study Reader progress per study pack."
+    },
+    "/users/{userId}/revisionVault/{itemId}": {
+      "schema": "RevisionVaultItem",
+      "description": "User-owned Quick Revise formula/concept cards."
+    }
+  }
+}

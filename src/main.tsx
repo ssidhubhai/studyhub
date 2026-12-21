@@ -28,6 +28,8 @@ import { PdfExportModal, PdfExportStage } from './components/PdfExportModal';
 import { PdfPrintPayload, PdfPrintView } from './components/PdfPrintView';
 import { StudyReader, StudyReaderProps } from './components/StudyReader';
 import { QuickReviseView, QuickReviseViewProps } from './components/QuickReviseView';
+import { CloudAuthControl, CloudAuthControlProps } from './components/CloudAuthControl';
+import { StudyHubCloud } from './lib/cloudSync';
 import {
   resolveVaultSubject,
   filterRevisionVaultItems,
@@ -42,6 +44,7 @@ let pdfModalRoot: Root | null = null;
 let pdfPrintRoot: Root | null = null;
 let studyReaderRoot: Root | null = null;
 let quickReviseRoot: Root | null = null;
+let cloudAuthRoot: Root | null = null;
 let activePdfCloseHandler: (() => void) | null = null;
 
 function ensureHostElement(id: string): HTMLElement {
@@ -64,6 +67,8 @@ export interface StudyHubReactBridge {
   unmountStudyReader: () => void;
   renderQuickRevise: (mountEl: HTMLElement | null, props: QuickReviseViewProps) => void;
   unmountQuickRevise: () => void;
+  renderCloudAuthControl: (mountEl: HTMLElement | null, props?: CloudAuthControlProps) => void;
+  unmountCloudAuthControl: () => void;
   openPdfExportPicker: (payload: Omit<PdfPrintPayload, 'mode'>) => void;
   closePdfExportPicker: () => void;
 }
@@ -126,6 +131,20 @@ const StudyHubReact: StudyHubReactBridge = {
   unmountQuickRevise() {
     if (quickReviseRoot) {
       quickReviseRoot.render(null);
+    }
+  },
+
+  renderCloudAuthControl(mountEl, props = {}) {
+    if (!mountEl) return;
+    if (!cloudAuthRoot) {
+      cloudAuthRoot = createRoot(mountEl);
+    }
+    cloudAuthRoot.render(<CloudAuthControl {...props} />);
+  },
+
+  unmountCloudAuthControl() {
+    if (cloudAuthRoot) {
+      cloudAuthRoot.render(null);
     }
   },
 
@@ -306,6 +325,7 @@ const StudyHubReact: StudyHubReactBridge = {
 declare global {
   interface Window {
     StudyHubDB?: typeof StudyHubDB;
+    StudyHubCloud?: typeof StudyHubCloud;
     StudyHubHelpers?: {
       createTimestampTimerState: typeof createTimestampTimerState;
       computeTimerSnapshot: typeof computeTimerSnapshot;
@@ -332,6 +352,7 @@ declare global {
 }
 
 window.StudyHubDB = StudyHubDB;
+window.StudyHubCloud = StudyHubCloud;
 window.StudyHubHelpers = {
   createTimestampTimerState,
   computeTimerSnapshot,
