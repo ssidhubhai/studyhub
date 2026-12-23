@@ -18,12 +18,30 @@ import {
 } from './lib/cbt-helpers';
 import { LruCache } from './lib/lru-cache';
 import {
+  loadStudyFile,
+  writeStudyFileCache,
+  evictStudyFileCache,
+  clearStudyFileMemoryCache,
+  computeManifestItemVersion,
+  resolveStudyFileKey,
+} from './lib/file-loader';
+import {
   buildPortableReportHtml,
   filterQuestionsForPdfExport,
   getPdfExportCounts,
   PdfExportMode,
 } from './lib/pdf-export';
 import { CloudAuthControl, CloudAuthControlProps } from './components/CloudAuthControl';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import {
+  MISTAKE_TAGS,
+  buildMistakeTagKey,
+  toggleMistakeTagInMap,
+  countMistakeTagsForAttempt,
+  loadMistakeTagMap,
+  saveMistakeTagMap,
+} from './lib/mistake-tags';
 import type { ExamTimerControllerProps } from './components/ExamTimer';
 import type { ReportSolutionsListProps } from './components/ReportSolutionsList';
 import type { PdfExportStage } from './components/PdfExportModal';
@@ -45,6 +63,7 @@ import {
   isRecallDeckObject,
   normalizeRecallDeck,
   computeDeckMastery,
+  searchRecallCards,
 } from './lib/recall-helpers';
 import './index.css';
 
@@ -91,6 +110,8 @@ let studyReaderRoot: Root | null = null;
 let quickReviseRoot: Root | null = null;
 let recallRoot: Root | null = null;
 let cloudAuthRoot: Root | null = null;
+let pwaInstallRoot: Root | null = null;
+let offlineIndicatorRoot: Root | null = null;
 let activePdfCloseHandler: (() => void) | null = null;
 
 function ensureHostElement(id: string): HTMLElement {
@@ -443,6 +464,19 @@ declare global {
       isRecallDeckObject: typeof isRecallDeckObject;
       normalizeRecallDeck: typeof normalizeRecallDeck;
       computeDeckMastery: typeof computeDeckMastery;
+      searchRecallCards: typeof searchRecallCards;
+      MISTAKE_TAGS: typeof MISTAKE_TAGS;
+      buildMistakeTagKey: typeof buildMistakeTagKey;
+      toggleMistakeTagInMap: typeof toggleMistakeTagInMap;
+      countMistakeTagsForAttempt: typeof countMistakeTagsForAttempt;
+      loadMistakeTagMap: typeof loadMistakeTagMap;
+      saveMistakeTagMap: typeof saveMistakeTagMap;
+      loadStudyFile: typeof loadStudyFile;
+      writeStudyFileCache: typeof writeStudyFileCache;
+      evictStudyFileCache: typeof evictStudyFileCache;
+      clearStudyFileMemoryCache: typeof clearStudyFileMemoryCache;
+      computeManifestItemVersion: typeof computeManifestItemVersion;
+      resolveStudyFileKey: typeof resolveStudyFileKey;
       LruCache: typeof LruCache;
     };
     StudyHubReact?: StudyHubReactBridge;
@@ -477,9 +511,42 @@ window.StudyHubHelpers = {
   isRecallDeckObject,
   normalizeRecallDeck,
   computeDeckMastery,
+  searchRecallCards,
+  MISTAKE_TAGS,
+  buildMistakeTagKey,
+  toggleMistakeTagInMap,
+  countMistakeTagsForAttempt,
+  loadMistakeTagMap,
+  saveMistakeTagMap,
+  loadStudyFile,
+  writeStudyFileCache,
+  evictStudyFileCache,
+  clearStudyFileMemoryCache,
+  computeManifestItemVersion,
+  resolveStudyFileKey,
   LruCache,
 };
 window.StudyHubReact = StudyHubReact;
+
+function mountPwaChrome() {
+  if (typeof document === 'undefined') return;
+  const installHost = document.getElementById('pwaInstallMount');
+  if (installHost && !pwaInstallRoot) {
+    pwaInstallRoot = createRoot(installHost);
+    pwaInstallRoot.render(<PWAInstallButton />);
+  }
+  const offlineHost = ensureHostElement('offlineIndicatorHost');
+  if (!offlineIndicatorRoot) {
+    offlineIndicatorRoot = createRoot(offlineHost);
+    offlineIndicatorRoot.render(<OfflineIndicator />);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', mountPwaChrome, { once: true });
+} else {
+  mountPwaChrome();
+}
 
 if (typeof window.__studyhubBoot === 'function') {
   window.__studyhubBoot();

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { RevisionVaultItem } from '../lib/db';
+import type { MistakeTag } from '../lib/mistake-tags';
 import { SolutionCard, SolutionQuestionData } from './SolutionCard';
 
 const INITIAL_CARDS = 8;
@@ -9,10 +10,12 @@ export interface ReportSolutionsListProps {
   questions: SolutionQuestionData[];
   filterKey: string;
   starredIds: string[];
+  mistakeTagByQuestionId?: Record<string, MistakeTag>;
   scrollRoot: HTMLElement | null;
   testTitle?: string;
   testSubject?: string;
   onToggleStar: (question: SolutionQuestionData) => void;
+  onToggleMistakeTag?: (question: SolutionQuestionData, tag: MistakeTag) => void;
   onSaveConcept?: (item: RevisionVaultItem) => Promise<void> | void;
   onDiagramClick?: (target: HTMLElement) => void;
 }
@@ -21,10 +24,12 @@ export const ReportSolutionsList: React.FC<ReportSolutionsListProps> = ({
   questions,
   filterKey,
   starredIds,
+  mistakeTagByQuestionId,
   scrollRoot,
   testTitle,
   testSubject,
   onToggleStar,
+  onToggleMistakeTag,
   onSaveConcept,
   onDiagramClick,
 }) => {
@@ -76,14 +81,17 @@ export const ReportSolutionsList: React.FC<ReportSolutionsListProps> = ({
         {visibleItems.map((q) => {
           const compositeId = `${q._sourceTestId || ''}__${q._sourceQId || q.id}`;
           const isStarred = starredSet.has(compositeId) || starredSet.has(String(q.id));
+          const mistakeTag = mistakeTagByQuestionId ? mistakeTagByQuestionId[String(q.id)] || null : null;
           return (
             <SolutionCard
               key={`${filterKey}::${q.id}`}
               question={q}
               isStarred={isStarred}
+              mistakeTag={mistakeTag}
               testTitle={testTitle}
               testSubject={testSubject}
               onToggleStar={onToggleStar}
+              onToggleMistakeTag={onToggleMistakeTag}
               onSaveConcept={onSaveConcept}
               onDiagramClick={onDiagramClick}
             />

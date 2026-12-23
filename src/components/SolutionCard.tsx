@@ -13,6 +13,7 @@ import {
   sanitizeHtmlFragment,
   stripRedundantOptionPrefix,
 } from '../lib/render-utils';
+import { MISTAKE_TAGS, type MistakeTag } from '../lib/mistake-tags';
 
 export interface SolutionQuestionData {
   id: string;
@@ -41,6 +42,8 @@ export interface SolutionCardProps {
   isStarred: boolean;
   onToggleStar: (question: SolutionQuestionData) => void;
   onSaveConcept?: (item: RevisionVaultItem) => Promise<void> | void;
+  mistakeTag?: MistakeTag | null;
+  onToggleMistakeTag?: (question: SolutionQuestionData, tag: MistakeTag) => void;
   testTitle?: string;
   testSubject?: string;
   onDiagramClick?: (target: HTMLElement) => void;
@@ -51,6 +54,8 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
   isStarred,
   onToggleStar,
   onSaveConcept,
+  mistakeTag,
+  onToggleMistakeTag,
   testTitle,
   testSubject,
   onDiagramClick,
@@ -315,6 +320,28 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           </span>
         </div>
 
+        {onToggleMistakeTag && (question.status === 'wrong' || question.overtime || Boolean(mistakeTag)) ? (
+          <div className="mistake-tag-row" role="group" aria-label={`Tag mistake type for Q${question.num}`}>
+            <span className="mistake-tag-label">Tag mistake:</span>
+            {MISTAKE_TAGS.map((tagMeta) => {
+              const active = mistakeTag === tagMeta.id;
+              return (
+                <button
+                  key={tagMeta.id}
+                  type="button"
+                  className={`mistake-tag-btn is-${tagMeta.id}${active ? ' is-active' : ''}`}
+                  aria-pressed={active}
+                  title={tagMeta.hint}
+                  onClick={() => onToggleMistakeTag(question, tagMeta.id)}
+                  data-testid={`mistake-tag-${question.id}-${tagMeta.id}`}
+                >
+                  {tagMeta.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
         {sanitizedSolutionHtml ? (
           <div className="cbt-solution-box">
             <span className="cbt-solution-title">Official Solution</span>
@@ -334,6 +361,8 @@ export const SolutionCard = React.memo(SolutionCardInner, (prev, next) => {
   return (
     prev.question.id === next.question.id &&
     prev.isStarred === next.isStarred &&
+    prev.mistakeTag === next.mistakeTag &&
+    prev.onToggleMistakeTag === next.onToggleMistakeTag &&
     prev.question.status === next.question.status &&
     prev.question.userAnswer === next.question.userAnswer &&
     prev.question.timeSpentSec === next.question.timeSpentSec &&

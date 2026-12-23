@@ -134,8 +134,15 @@ export interface MergeBackupResult {
   addedRecallProgress: number;
 }
 
+export interface FileCacheRecord {
+  filename: string;
+  version: string;
+  data: unknown;
+  cachedAt: number;
+}
+
 export const DB_NAME = 'studyhub_db';
-export const DB_VERSION = 4;
+export const DB_VERSION = 5;
 export const STORES = {
   ATTEMPTS: 'attempts',
   SESSIONS: 'sessions',
@@ -143,6 +150,7 @@ export const STORES = {
   READER_PROGRESS: 'readerProgress',
   REVISION_VAULT: 'revisionVault',
   RECALL_PROGRESS: 'recallProgress',
+  FILE_CACHE: 'fileCache',
 } as const;
 
 const MIGRATION_FLAG_KEY = 'studyhub_idb_migrated_v1';
@@ -795,6 +803,10 @@ export function openStudyHubDb(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(STORES.RECALL_PROGRESS)) {
         db.createObjectStore(STORES.RECALL_PROGRESS, { keyPath: 'deckId' });
       }
+
+      if (!db.objectStoreNames.contains(STORES.FILE_CACHE)) {
+        db.createObjectStore(STORES.FILE_CACHE, { keyPath: 'filename' });
+      }
     };
 
     req.onsuccess = () => {
@@ -1108,6 +1120,69 @@ export async function clearRecallProgress(deckId: string): Promise<void> {
   await txToPromise(tx);
 }
 
+export async function getCachedFile(filename: string): Promise<FileCacheRecord | null> {
+  const key = String(filename || '').trim();
+  if (!key) return null;
+  try {
+    const db = await openStudyHubDb();
+    if (!db.objectStoreNames.contains(STORES.FILE_CACHE)) return null;
+    const tx = db.transaction(STORES.FILE_CACHE, 'readonly');
+    const row = (await requestToPromise(
+      tx.objectStore(STORES.FILE_CACHE).get(key),
+    )) as FileCacheRecord | undefined;
+    await txToPromise(tx);
+    if (!row || typeof row !== 'object' || row.filename === undefined) return null;
+    return row;
+  } catch {
+    return null;
+  }
+}
+
+export async function putCachedFile(record: FileCacheRecord): Promise<void> {
+  const key = String(record?.filename || '').trim();
+  if (!key) return;
+  try {
+    const db = await openStudyHubDb();
+    if (!db.objectStoreNames.contains(STORES.FILE_CACHE)) return;
+    const tx = db.transaction(STORES.FILE_CACHE, 'readwrite');
+    tx.objectStore(STORES.FILE_CACHE).put({
+      filename: key,
+      version: String(record.version || '1'),
+      data: record.data,
+      cachedAt: Number(record.cachedAt) || Date.now(),
+    });
+    await txToPromise(tx);
+  } catch {
+    // Gracefully ignore storage quota or private-mode cache errors
+  }
+}
+
+export async function deleteCachedFile(filename: string): Promise<void> {
+  const key = String(filename || '').trim();
+  if (!key) return;
+  try {
+    const db = await openStudyHubDb();
+    if (!db.objectStoreNames.contains(STORES.FILE_CACHE)) return;
+    const tx = db.transaction(STORES.FILE_CACHE, 'readwrite');
+    tx.objectStore(STORES.FILE_CACHE).delete(key);
+    await txToPromise(tx);
+  } catch {
+    // Ignore cache delete errors
+  }
+}
+
+export async function clearFileCache(): Promise<void> {
+  try {
+    const db = await openStudyHubDb();
+    if (!db.objectStoreNames.contains(STORES.FILE_CACHE)) return;
+    const tx = db.transaction(STORES.FILE_CACHE, 'readwrite');
+    tx.objectStore(STORES.FILE_CACHE).clear();
+    await txToPromise(tx);
+  } catch {
+    // Ignore cache clear errors
+  }
+}
+
 export async function clearAllStores(): Promise<void> {
   const db = await openStudyHubDb();
   const tx = db.transaction(
@@ -1365,6 +1440,10 @@ export const StudyHubDB = {
   getRecallProgress,
   saveRecallProgress,
   clearRecallProgress,
+  getCachedFile,
+  putCachedFile,
+  deleteCachedFile,
+  clearFileCache,
   clearAllStores,
   buildFullBackupPayload,
   mergeFullBackupPayload,

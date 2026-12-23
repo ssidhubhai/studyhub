@@ -23,6 +23,7 @@ import {
   VaultSubjectFilter,
 } from '../lib/vault-helpers';
 import { renderKaTeXInElement, sanitizeHtmlFragment } from '../lib/render-utils';
+import { KaTeXText } from './KaTeXText';
 
 export interface QuickReviseViewProps {
   items: RevisionVaultItem[];
@@ -64,16 +65,17 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
     [item.id, item.htmlContent],
   );
 
-  // Run KaTeX strictly once per item.id
+  // Run KaTeX once per item.id + sanitizedHtml signature
   useEffect(() => {
     const el = bodyRef.current;
     if (!el || !sanitizedHtml) return;
-    if (renderedForIdRef.current === item.id) return;
+    const renderKey = `${item.id}::${sanitizedHtml.length}::${sanitizedHtml.slice(0, 64)}`;
+    if (renderedForIdRef.current === renderKey) return;
 
     const tryRender = () => {
       if (!bodyRef.current) return false;
       const ok = renderKaTeXInElement(bodyRef.current);
-      if (ok) renderedForIdRef.current = item.id;
+      if (ok) renderedForIdRef.current = renderKey;
       return ok;
     };
 
@@ -172,7 +174,8 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
               }}
             />
           ) : hasUsefulTitle ? (
-            <span
+            <KaTeXText
+              text={item.title || ''}
               className="qv-card-title"
               title={onUpdateTitle ? `${item.title} (click to edit label)` : item.title}
               onClick={() => {
@@ -181,9 +184,7 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
                 setEditingLabel(true);
               }}
               style={onUpdateTitle ? { cursor: 'text' } : undefined}
-            >
-              {item.title}
-            </span>
+            />
           ) : hasUsefulSource && !sanitizedHtml ? (
             <span className="qv-card-source-inline" title={item.sourceLabel}>
               {item.sourceLabel}

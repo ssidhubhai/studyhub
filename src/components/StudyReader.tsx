@@ -16,6 +16,7 @@ import {
   sanitizeHtmlFragment,
   stripRedundantOptionPrefix,
 } from '../lib/render-utils';
+import { KaTeXText } from './KaTeXText';
 
 export type ReaderTheme = 'light' | 'paper' | 'dark';
 
@@ -442,9 +443,10 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
 
                   <div className="reader-solution-bar-right qv-anchor-wrap">
                     {currentQuestion.correctAnswer ? (
-                      <span className="reader-answer-note">
-                        {`Ans: ${currentQuestion.correctAnswer}`}
-                      </span>
+                      <KaTeXText
+                        text={`Ans: ${currentQuestion.correctAnswer}`}
+                        className="reader-answer-note"
+                      />
                     ) : null}
 
                     {onSaveConcept && activeMethod ? (
@@ -573,7 +575,7 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
           <div className="reader-jump-drawer">
             <div className="reader-jump-head">
               <div>
-                <h2 className="reader-jump-title">{packTitle}</h2>
+                <KaTeXText as="h2" text={packTitle} className="reader-jump-title" />
                 <p className="reader-jump-sub">
                   {`${unlockedSet.size} of ${safeTotal} read`}
                 </p>

@@ -14,6 +14,7 @@ import {
   Lightbulb,
   Maximize2,
   Minimize2,
+  Pin,
   Plus,
   RotateCcw,
   Search,
@@ -22,7 +23,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import type { RecallProgressRecord } from '../lib/db';
+import type { RecallProgressRecord, RevisionVaultItem } from '../lib/db';
 import {
   buildSmartRecallQueue,
   classifyRecallCard,
@@ -39,6 +40,7 @@ import {
   RECALL_SUBJECT_FILTERS,
   recordRecallGrade,
   requeueForgotCard,
+  searchRecallCards,
   validateRecallDeck,
   type RecallCard,
   type RecallCardBucket,
@@ -47,7 +49,10 @@ import {
   type RecallGrade,
   type RecallQueueMode,
 } from '../lib/recall-helpers';
+import { resolveVaultSubject } from '../lib/vault-helpers';
 import { renderKaTeXInElement, sanitizeHtmlFragment } from '../lib/render-utils';
+import { KaTeXText } from './KaTeXText';
+import { SaveConceptPopover } from './SaveConceptPopover';
 
 export interface RecallDeckManifestItem {
   id: string;
@@ -72,6 +77,7 @@ export interface RecallViewProps {
   isOwner: boolean;
   onLoadDeck: (item: RecallDeckManifestItem) => Promise<RecallDeck>;
   onSaveProgress: (progress: RecallProgressRecord) => Promise<void> | void;
+  onSaveConcept?: (item: RevisionVaultItem) => Promise<void> | void;
   onSaveDeckJson?: (item: RecallDeckManifestItem, updatedDeck: RecallDeck) => Promise<void>;
   onEditDeckMeta?: (item: RecallDeckManifestItem) => void;
   onDeleteDeck?: (item: RecallDeckManifestItem) => void;
@@ -91,6 +97,14 @@ const STATUS_OPTIONS: Array<{ value: 'All' | 'to-learn' | 'mastered'; label: str
   { value: 'All', label: 'All' },
   { value: 'to-learn', label: 'To Learn' },
   { value: 'mastered', label: 'Mastered' },
+];
+
+const BROWSE_BUCKET_OPTIONS: Array<{ value: 'All' | RecallCardBucket; label: string }> = [
+  { value: 'All', label: 'All Status' },
+  { value: 'weak', label: 'Weak' },
+  { value: 'due', label: 'Due' },
+  { value: 'new', label: 'New' },
+  { value: 'scheduled', label: 'Scheduled' },
 ];
 
 const QUEUE_MODE_OPTIONS: Array<{ value: RecallQueueMode; label: string }> = [
@@ -440,6 +454,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
   isOwner,
   onLoadDeck,
   onSaveProgress,
+  onSaveConcept,
   onSaveDeckJson,
   onEditDeckMeta,
   onDeleteDeck,
@@ -472,7 +487,16 @@ export const RecallView: React.FC<RecallViewProps> = ({
   const [statusFilter, setStatusFilter] = useState<'All' | 'to-learn' | 'mastered'>('All');
   const [queueMode, setQueueMode] = useState<RecallQueueMode>('smart');
   const [sessionSize, setSessionSize] = useState<number>(DEFAULT_RECALL_SESSION_SIZE);
-  const [viewMode, setViewMode] = useState<'card' | 'sheet'>('card');
+  const [viewMode, setViewMode] = useState<'card' | 'sheet' | 'browse'>('card');
+
+  // Searchable Card Browser state
+  const [browseQuery, setBrowseQuery] = useState<string>('');
+  const [browseChapter, setBrowseChapter] = useState<string>('All');
+  const [browseType, setBrowseType] = useState<'All' | RecallCardType>('All');
+  const [browseBucket, setBrowseBucket] = useState<'All' | RecallCardBucket>('All');
+
+  // Save to Quick Revise popover state (Card Mode & Sheet Mode)
+  const [pinCardId, setPinCardId] = useState<string | null>(null);
 
   // Card Mode session queue
   const [sessionQueue, setSessionQueue] = useState<RecallCard[]>([]);
@@ -593,6 +617,16 @@ export const RecallView: React.FC<RecallViewProps> = ({
     });
   }, [activeDeck, masteredSet, chapterFilter, typeFilter, statusFilter]);
 
+  const browsedCards = useMemo(() => {
+    if (!activeDeck) return [];
+    return searchRecallCards(activeDeck.cards, activeDeck.chapters, activeProgress, {
+      query: browseQuery,
+      chapterId: browseChapter,
+      type: browseType,
+      bucket: browseBucket,
+    });
+  }, [activeDeck, activeProgress, browseQuery, browseChapter, browseType, browseBucket]);
+
   // Build a mathematically prioritized, bite-sized revision queue using latest saved state
   const rebuildQueue = useCallback(
     (
@@ -648,6 +682,11 @@ export const RecallView: React.FC<RecallViewProps> = ({
       setSessionSize(DEFAULT_RECALL_SESSION_SIZE);
       setViewMode('card');
       setSheetRevealedIds({});
+      setBrowseQuery('');
+      setBrowseChapter('All');
+      setBrowseType('All');
+      setBrowseBucket('All');
+      setPinCardId(null);
       const built = buildSmartRecallQueue(loaded.cards, savedProgress, {
         mode: 'smart',
         sessionSize: DEFAULT_RECALL_SESSION_SIZE,
@@ -673,6 +712,26 @@ export const RecallView: React.FC<RecallViewProps> = ({
     }
   };
 
+  const handleJumpToCardFromBrowser = (card: RecallCard) => {
+    if (!activeDeck) return;
+    const prog = activeDeckItem ? latestProgressRef.current[activeDeckItem.id] : undefined;
+    const remaining = browsedCards.filter((c) => c.id !== card.id);
+    const ordered = [card, ...remaining];
+    const buckets: Record<string, RecallCardBucket> = {};
+    for (const c of ordered) {
+      buckets[c.id] = classifyRecallCard(c.id, prog);
+    }
+    setSessionQueue(ordered);
+    setSessionBuckets(buckets);
+    setSessionIsEarlyReview(false);
+    setSessionIndex(0);
+    setShowHint(false);
+    setRevealedCardMode(false);
+    setPinCardId(null);
+    setLoopNotice('');
+    setViewMode('card');
+  };
+
   const handleBackToLibrary = () => {
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
@@ -688,6 +747,11 @@ export const RecallView: React.FC<RecallViewProps> = ({
     setShowHint(false);
     setRevealedCardMode(false);
     setSheetRevealedIds({});
+    setBrowseQuery('');
+    setBrowseChapter('All');
+    setBrowseType('All');
+    setBrowseBucket('All');
+    setPinCardId(null);
     setFiltersOpen(false);
     setEditorOpen(false);
     setEditingCard(null);
@@ -988,18 +1052,25 @@ export const RecallView: React.FC<RecallViewProps> = ({
         aria-label={`Recall Focus Mode: ${activeDeck.title || activeDeckItem.title}`}
         data-testid="recall-focus-overlay"
       >
-        {/* Ultra-Slim Single-Line Top Bar (h-12) */}
-        <header className="relative flex h-12 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-900">
+        {/* Ultra-Slim Single-Line Top Bar with safe-area inset support */}
+        <header
+          className="relative flex min-h-12 shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 sm:px-4 dark:border-slate-800 dark:bg-slate-900"
+          style={{
+            paddingTop: 'env(safe-area-inset-top)',
+            paddingLeft: 'max(12px, env(safe-area-inset-left))',
+            paddingRight: 'max(12px, env(safe-area-inset-right))',
+          }}
+        >
           {/* Left: ← Exit + compact Chapter/Progress */}
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-950 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               onClick={handleBackToLibrary}
               data-testid="recall-back-btn"
             >
               <ArrowLeft size={14} aria-hidden="true" />
-              <span>Exit</span>
+              <span className="hidden xs:inline sm:inline">Exit</span>
             </button>
             <div className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
               <span className="shrink-0 font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
@@ -1007,12 +1078,15 @@ export const RecallView: React.FC<RecallViewProps> = ({
                   ? sessionQueue.length > 0
                     ? `${Math.min(sessionIndex + 1, sessionQueue.length)} / ${sessionQueue.length}`
                     : '0 / 0'
-                  : `${filteredCards.length} cards`}
+                  : viewMode === 'browse'
+                    ? `${browsedCards.length} / ${activeDeck.cards.length}`
+                    : `${filteredCards.length} cards`}
               </span>
-              <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">·</span>
-              <span className="truncate max-w-[160px] sm:max-w-[300px] md:max-w-[420px]">
-                {activeChapterLabel}
-              </span>
+              <span className="hidden text-slate-300 sm:inline dark:text-slate-600" aria-hidden="true">·</span>
+              <KaTeXText
+                text={activeChapterLabel}
+                className="hidden truncate max-w-[160px] sm:inline sm:max-w-[260px] md:max-w-[380px]"
+              />
               {loopNotice ? (
                 <span className="ml-1 hidden shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 sm:inline-flex dark:bg-amber-950/60 dark:text-amber-300">
                   {loopNotice}
@@ -1022,7 +1096,7 @@ export const RecallView: React.FC<RecallViewProps> = ({
           </div>
 
           {/* Right: Compact minimal controls */}
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             {viewMode === 'sheet' && filteredCards.length > 0 ? (
               <button
                 type="button"
@@ -1218,17 +1292,41 @@ export const RecallView: React.FC<RecallViewProps> = ({
               ) : null}
             </div>
 
+            {/* Searchable Card Browser Toggle */}
+            <button
+              type="button"
+              className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2 sm:px-2.5 text-xs font-semibold transition ${
+                viewMode === 'browse'
+                  ? 'border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+              }`}
+              onClick={() => {
+                setPinCardId(null);
+                setViewMode((prev) => (prev === 'browse' ? 'card' : 'browse'));
+              }}
+              title={viewMode === 'browse' ? 'Return to Card Mode' : 'Browse & search all cards'}
+              aria-label={viewMode === 'browse' ? 'Return to Card Mode' : 'Browse and search cards in deck'}
+              aria-pressed={viewMode === 'browse'}
+              data-testid="recall-browse-btn"
+            >
+              <Search size={13} aria-hidden="true" />
+              <span className="hidden md:inline">Browse</span>
+            </button>
+
             {/* Compact Card / Sheet Toggle */}
             <button
               type="button"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-              onClick={() => setViewMode((prev) => (prev === 'card' ? 'sheet' : 'card'))}
-              title={viewMode === 'card' ? 'Switch to Blank Sheet mode' : 'Switch to Card mode'}
-              aria-label={viewMode === 'card' ? 'Switch to Blank Sheet mode' : 'Switch to Card mode'}
-              data-testid={viewMode === 'card' ? 'recall-mode-sheet' : 'recall-mode-card'}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 sm:px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              onClick={() => {
+                setPinCardId(null);
+                setViewMode((prev) => (prev === 'sheet' ? 'card' : 'sheet'));
+              }}
+              title={viewMode === 'sheet' ? 'Switch to Card mode' : 'Switch to Blank Sheet mode'}
+              aria-label={viewMode === 'sheet' ? 'Switch to Card mode' : 'Switch to Blank Sheet mode'}
+              data-testid={viewMode === 'sheet' ? 'recall-mode-card' : 'recall-mode-sheet'}
             >
-              {viewMode === 'card' ? <FileText size={13} aria-hidden="true" /> : <Layers size={13} aria-hidden="true" />}
-              <span className="hidden md:inline">{viewMode === 'card' ? 'Sheet' : 'Card'}</span>
+              {viewMode === 'sheet' ? <Layers size={13} aria-hidden="true" /> : <FileText size={13} aria-hidden="true" />}
+              <span className="hidden md:inline">{viewMode === 'sheet' ? 'Card' : 'Sheet'}</span>
             </button>
 
             {/* Browser Fullscreen Toggle */}
@@ -1434,26 +1532,69 @@ export const RecallView: React.FC<RecallViewProps> = ({
                         <span className="recall-loop-toast sm:hidden">{loopNotice}</span>
                       ) : null}
                     </div>
-                    {isOwner && onSaveDeckJson ? (
-                      <button
-                        type="button"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-                        title="Edit card"
-                        aria-label={`Edit card ${currentCard!.id}`}
-                        onClick={() => {
-                          setEditingCard(currentCard);
-                          setEditorOpen(true);
-                        }}
-                      >
-                        <Edit3 size={15} aria-hidden="true" />
-                      </button>
-                    ) : null}
+                    <div className="qv-anchor-wrap flex shrink-0 items-center gap-1.5">
+                      {onSaveConcept ? (
+                        <>
+                          <button
+                            type="button"
+                            className={`qv-pin-btn${pinCardId === currentCard!.id ? ' is-active' : ''}`}
+                            aria-expanded={pinCardId === currentCard!.id}
+                            aria-label={`Pin ${currentCard!.id} to Quick Revise`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setPinCardId((prev) => (prev === currentCard!.id ? null : currentCard!.id));
+                            }}
+                            data-testid="recall-pin-btn"
+                          >
+                            <Pin size={13} aria-hidden="true" />
+                            <span className="hidden sm:inline">Pin</span>
+                          </button>
+                          {pinCardId === currentCard!.id ? (
+                            <SaveConceptPopover
+                              defaultSubject={resolveVaultSubject(
+                                activeDeck.subject || activeDeckItem.subject,
+                                chapterMap.get(currentCard!.chapterId),
+                                activeDeck.title || activeDeckItem.title,
+                              )}
+                              initialHtml={
+                                currentCard!.topic
+                                  ? `<p><strong>${currentCard!.topic.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</strong></p>${currentCard!.answerHtml}`
+                                  : currentCard!.answerHtml
+                              }
+                              initialSelectionUsed={false}
+                              sourceLabel={`${activeDeck.title || activeDeckItem.title} · ${currentCard!.id}`}
+                              onSave={async (item) => {
+                                await onSaveConcept(item);
+                                setPinCardId(null);
+                              }}
+                              onClose={() => setPinCardId(null)}
+                            />
+                          ) : null}
+                        </>
+                      ) : null}
+                      {isOwner && onSaveDeckJson ? (
+                        <button
+                          type="button"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                          title="Edit card"
+                          aria-label={`Edit card ${currentCard!.id}`}
+                          onClick={() => {
+                            setEditingCard(currentCard);
+                            setEditorOpen(true);
+                          }}
+                        >
+                          <Edit3 size={15} aria-hidden="true" />
+                        </button>
+                      ) : null}
+                    </div>
                   </div>
 
                   {currentCard!.topic ? (
-                    <h2 className="recall-hand-title !text-[1.75rem] sm:!text-[2rem] !leading-[1.2] !mb-3">
-                      {currentCard!.topic}
-                    </h2>
+                    <KaTeXText
+                      as="h2"
+                      text={currentCard!.topic}
+                      className="recall-hand-title !text-[1.75rem] sm:!text-[2rem] !leading-[1.5] max-w-full break-words !mb-3"
+                    />
                   ) : null}
 
                   <KaTeXBlock
@@ -1556,8 +1697,15 @@ export const RecallView: React.FC<RecallViewProps> = ({
                 </section>
               </div>
 
-              {/* Pinned Full-Width Bottom Action Dock */}
-              <footer className="flex h-16 shrink-0 items-center justify-center gap-2.5 border-t border-[#e9e4d8] bg-[#fffdf8]/95 px-4 backdrop-blur-sm sm:gap-3 dark:border-slate-800 dark:bg-slate-900/95">
+              {/* Pinned Full-Width Bottom Action Dock with safe-area padding */}
+              <footer
+                className="flex min-h-16 shrink-0 items-center justify-center gap-2 border-t border-[#e9e4d8] bg-[#fffdf8]/95 px-3 py-2 backdrop-blur-sm sm:gap-3 sm:px-4 dark:border-slate-800 dark:bg-slate-900/95"
+                style={{
+                  paddingBottom: 'max(8px, env(safe-area-inset-bottom))',
+                  paddingLeft: 'max(12px, env(safe-area-inset-left))',
+                  paddingRight: 'max(12px, env(safe-area-inset-right))',
+                }}
+              >
                 {!revealedCardMode ? (
                   <>
                     <button
@@ -1568,15 +1716,15 @@ export const RecallView: React.FC<RecallViewProps> = ({
                       aria-label="Previous card"
                     >
                       <ChevronLeft size={15} aria-hidden="true" />
-                      <span>Prev</span>
+                      <span className="hidden sm:inline">Prev</span>
                     </button>
                     <button
                       type="button"
-                      className="btn btn-primary min-w-[210px] justify-center"
+                      className="btn btn-primary min-w-[180px] sm:min-w-[210px] flex-1 sm:flex-none justify-center"
                       onClick={() => setRevealedCardMode(true)}
                     >
                       <Eye size={15} aria-hidden="true" />
-                      <span>Reveal Answer (Space)</span>
+                      <span>Reveal <span className="hidden sm:inline">Answer (Space)</span></span>
                     </button>
                     <button
                       type="button"
@@ -1585,21 +1733,21 @@ export const RecallView: React.FC<RecallViewProps> = ({
                       disabled={sessionIndex >= sessionQueue.length - 1}
                       aria-label="Next card"
                     >
-                      <span>Next</span>
+                      <span className="hidden sm:inline">Next</span>
                       <ChevronRight size={15} aria-hidden="true" />
                     </button>
                   </>
                 ) : (
-                  <>
+                  <div className="grid w-full max-w-xl grid-cols-3 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-3">
                     <button
                       type="button"
-                      className="btn recall-btn-forgot"
+                      className="btn recall-btn-forgot justify-center px-2 sm:px-4 text-xs sm:text-sm"
                       onClick={handleMarkForgot}
                       data-testid="recall-forgot-btn"
                     >
-                      <RotateCcw size={14} aria-hidden="true" />
+                      <RotateCcw size={13} aria-hidden="true" className="hidden sm:inline" />
                       <span>
-                        Forgot (1)
+                        Forgot <span className="hidden sm:inline">(1)</span>
                         <span className="ml-1.5 hidden font-mono text-[11px] opacity-80 sm:inline">
                           · {currentIntervalPreview.forgot}
                         </span>
@@ -1607,38 +1755,235 @@ export const RecallView: React.FC<RecallViewProps> = ({
                     </button>
                     <button
                       type="button"
-                      className="btn recall-btn-gotit"
+                      className="btn recall-btn-gotit justify-center px-2 sm:px-4 text-xs sm:text-sm"
                       onClick={handleMarkGotIt}
                       data-testid="recall-gotit-btn"
                     >
                       <span>
-                        Got It ✓ (2)
-                        <span className="ml-1.5 font-mono text-[11px] opacity-90">
+                        Got It ✓ <span className="hidden sm:inline">(2)</span>
+                        <span className="ml-1 hidden font-mono text-[11px] opacity-90 sm:inline">
                           · {currentIntervalPreview.good}
                         </span>
                       </span>
                     </button>
                     <button
                       type="button"
-                      className="btn recall-btn-easy"
+                      className="btn recall-btn-easy justify-center px-2 sm:px-4 text-xs sm:text-sm"
                       onClick={handleMarkEasy}
                       data-testid="recall-easy-btn"
                     >
                       <span>
-                        Easy (3)
+                        Easy <span className="hidden sm:inline">(3)</span>
                         <span className="ml-1.5 hidden font-mono text-[11px] opacity-85 sm:inline">
                           · {currentIntervalPreview.easy}
                         </span>
                       </span>
                     </button>
-                  </>
+                  </div>
                 )}
               </footer>
             </div>
           )
+        ) : viewMode === 'browse' ? (
+          /* SEARCHABLE CARD BROWSER — Find, filter & jump to any card in this deck */
+          <div
+            className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8"
+            style={{ paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}
+            data-testid="recall-browser-view"
+          >
+            <div className="mx-auto max-w-[1440px] space-y-4">
+              <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs sm:p-4 dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+                  <div className="relative flex-1">
+                    <Search
+                      size={15}
+                      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="search"
+                      className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-9 text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white [&::-webkit-search-cancel-button]:hidden dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+                      placeholder="Search cards by topic, formula, ID, chapter, or trap..."
+                      value={browseQuery}
+                      onChange={(e) => setBrowseQuery(e.target.value)}
+                      data-testid="recall-browser-search"
+                      autoComplete="off"
+                    />
+                    {browseQuery ? (
+                      <button
+                        type="button"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                        aria-label="Clear card search"
+                        onClick={() => setBrowseQuery('')}
+                      >
+                        <X size={15} aria-hidden="true" />
+                      </button>
+                    ) : null}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+                    <select
+                      className="col-span-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-800 outline-none focus:border-blue-500 sm:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      value={browseChapter}
+                      onChange={(e) => setBrowseChapter(e.target.value)}
+                      aria-label="Filter cards by chapter"
+                    >
+                      <option value="All">All Chapters ({activeDeck.cards.length})</option>
+                      {activeDeck.chapters.map((ch) => (
+                        <option key={ch.id} value={ch.id}>
+                          {ch.title}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-800 outline-none focus:border-blue-500 sm:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      value={browseType}
+                      onChange={(e) => setBrowseType(e.target.value as 'All' | RecallCardType)}
+                      aria-label="Filter cards by type"
+                    >
+                      {TYPE_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label === 'All' ? 'All Types' : opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-800 outline-none focus:border-blue-500 sm:w-auto dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      value={browseBucket}
+                      onChange={(e) => setBrowseBucket(e.target.value as 'All' | RecallCardBucket)}
+                      aria-label="Filter cards by review status"
+                    >
+                      {BROWSE_BUCKET_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    {(browseQuery || browseChapter !== 'All' || browseType !== 'All' || browseBucket !== 'All') ? (
+                      <button
+                        type="button"
+                        className="col-span-2 justify-self-start text-xs font-semibold text-blue-600 hover:underline sm:col-span-1 sm:justify-self-auto dark:text-blue-400"
+                        onClick={() => {
+                          setBrowseQuery('');
+                          setBrowseChapter('All');
+                          setBrowseType('All');
+                          setBrowseBucket('All');
+                        }}
+                      >
+                        Reset
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+                <div className="mt-2.5 flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <span>{`Showing ${browsedCards.length} of ${activeDeck.cards.length} cards`}</span>
+                  <span className="hidden sm:inline">Tap any card to study it in Focus Mode</span>
+                </div>
+              </div>
+
+              {browsedCards.length === 0 ? (
+                <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                    No matching cards
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Try a different keyword or reset the browser filters.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {browsedCards.map((card) => {
+                    const b = classifyRecallCard(card.id, activeProgress);
+                    const cState = getEffectiveCardState(activeProgress, card.id);
+                    const badge = getBucketBadge(b, cState?.lapses ?? 0, null, formatTimeUntilDue(cState?.dueAt));
+                    const isPinOpen = pinCardId === `browse-${card.id}`;
+                    return (
+                      <article
+                        key={card.id}
+                        className="group relative flex cursor-pointer flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
+                        onClick={() => handleJumpToCardFromBrowser(card)}
+                        data-testid={`recall-browse-card-${card.id}`}
+                      >
+                        <div className="mb-2 flex items-start justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="recall-card-id">{card.id}</span>
+                            <span className={getTypeBadgeClass(card.type)}>
+                              {getTypeLabel(card.type)}
+                            </span>
+                            <span className={badge.className}>{badge.label}</span>
+                          </div>
+                          {onSaveConcept ? (
+                            <div
+                              className="qv-anchor-wrap shrink-0"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <button
+                                type="button"
+                                className={`inline-flex h-7 w-7 items-center justify-center rounded-lg border transition ${
+                                  isPinOpen
+                                    ? 'border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                                    : 'border-slate-200 text-slate-400 hover:bg-slate-50 hover:text-blue-600 dark:border-slate-700 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-blue-400'
+                                }`}
+                                title={`Pin ${card.id} to Quick Revise`}
+                                aria-label={`Pin ${card.id} to Quick Revise`}
+                                onClick={() => setPinCardId(isPinOpen ? null : `browse-${card.id}`)}
+                              >
+                                <Pin size={13} aria-hidden="true" />
+                              </button>
+                              {isPinOpen ? (
+                                <SaveConceptPopover
+                                  defaultSubject={resolveVaultSubject(
+                                    activeDeck.subject || activeDeckItem.subject,
+                                    chapterMap.get(card.chapterId),
+                                    activeDeck.title || activeDeckItem.title,
+                                  )}
+                                  initialHtml={
+                                    card.topic
+                                      ? `<p><strong>${card.topic.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</strong></p>${card.answerHtml}`
+                                      : card.answerHtml
+                                  }
+                                  initialSelectionUsed={false}
+                                  sourceLabel={`${activeDeck.title || activeDeckItem.title} · ${card.id}`}
+                                  onSave={async (item) => {
+                                    await onSaveConcept(item);
+                                    setPinCardId(null);
+                                  }}
+                                  onClose={() => setPinCardId(null)}
+                                />
+                              ) : null}
+                            </div>
+                          ) : null}
+                        </div>
+
+                        {card.topic ? (
+                          <KaTeXText
+                            as="h3"
+                            text={card.topic}
+                            className="mb-1 text-sm font-bold leading-snug text-slate-900 dark:text-slate-100"
+                          />
+                        ) : null}
+
+                        <KaTeXBlock
+                          html={card.prompt}
+                          className="line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300"
+                          renderKey={`browse-prompt-${card.id}`}
+                        />
+
+                        <div className="mt-auto flex items-center justify-between pt-3 text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                          <span className="truncate">{chapterMap.get(card.chapterId) || ''}</span>
+                          <span className="shrink-0 font-semibold text-blue-600 opacity-80 group-hover:opacity-100 dark:text-blue-400">
+                            Open →
+                          </span>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
         ) : (
           /* BLANK SHEET MODE — Full-Width 2-Column Sheet inside Full-Screen Shell */
-          <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8">
+          <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8" style={{ paddingBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
             <div className="mx-auto max-w-[1440px]">
               {filteredCards.length === 0 ? (
                 <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -1672,16 +2017,53 @@ export const RecallView: React.FC<RecallViewProps> = ({
                             <span className={getTypeBadgeClass(card.type)}>
                               {getTypeLabel(card.type)}
                             </span>
-                            <span className="recall-card-id">
-                              {chapterMap.get(card.chapterId) || card.id}
-                            </span>
+                            <KaTeXText
+                              text={chapterMap.get(card.chapterId) || card.id}
+                              className="recall-card-id"
+                            />
                             {isMastered ? (
                               <span className="recall-mastered-tag">
                                 <Check size={11} aria-hidden="true" /> Mastered
                               </span>
                             ) : null}
                           </div>
-                          <div className="recall-sheet-head-actions">
+                          <div className="recall-sheet-head-actions qv-anchor-wrap">
+                            {onSaveConcept ? (
+                              <>
+                                <button
+                                  type="button"
+                                  className={`qv-pin-btn${pinCardId === `sheet-${card.id}` ? ' is-active' : ''}`}
+                                  aria-label={`Pin ${card.id} to Quick Revise`}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setPinCardId((prev) => (prev === `sheet-${card.id}` ? null : `sheet-${card.id}`));
+                                  }}
+                                >
+                                  <Pin size={12} aria-hidden="true" />
+                                </button>
+                                {pinCardId === `sheet-${card.id}` ? (
+                                  <SaveConceptPopover
+                                    defaultSubject={resolveVaultSubject(
+                                      activeDeck.subject || activeDeckItem.subject,
+                                      chapterMap.get(card.chapterId),
+                                      activeDeck.title || activeDeckItem.title,
+                                    )}
+                                    initialHtml={
+                                      card.topic
+                                        ? `<p><strong>${card.topic.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</strong></p>${card.answerHtml}`
+                                        : card.answerHtml
+                                    }
+                                    initialSelectionUsed={false}
+                                    sourceLabel={`${activeDeck.title || activeDeckItem.title} · ${card.id}`}
+                                    onSave={async (item) => {
+                                      await onSaveConcept(item);
+                                      setPinCardId(null);
+                                    }}
+                                    onClose={() => setPinCardId(null)}
+                                  />
+                                ) : null}
+                              </>
+                            ) : null}
                             <button
                               type="button"
                               className="recall-hint-toggle"
@@ -1714,7 +2096,13 @@ export const RecallView: React.FC<RecallViewProps> = ({
                           </div>
                         </div>
 
-                        {card.topic ? <h3 className="recall-hand-title-sm">{card.topic}</h3> : null}
+                        {card.topic ? (
+                          <KaTeXText
+                            as="h3"
+                            text={card.topic}
+                            className="recall-hand-title-sm"
+                          />
+                        ) : null}
 
                         <KaTeXBlock
                           html={card.prompt}
@@ -1935,9 +2323,11 @@ export const RecallView: React.FC<RecallViewProps> = ({
                 </div>
 
                 {/* Middle: Bold Unit Title, compact metadata, thin progress bar */}
-                <h2 className="text-base font-bold leading-snug text-slate-900 dark:text-slate-100">
-                  {item.title}
-                </h2>
+                <KaTeXText
+                  as="h2"
+                  text={item.title}
+                  className="text-base font-bold leading-snug text-slate-900 dark:text-slate-100"
+                />
                 <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                   {totalChapters > 0
                     ? `${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'}`

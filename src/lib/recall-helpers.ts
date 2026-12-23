@@ -1023,3 +1023,69 @@ export function matchesRecallSubjectFilter(
   }
   return sub === f;
 }
+
+export interface RecallBrowseFilters {
+  query?: string;
+  chapterId?: string;
+  type?: 'All' | RecallCardType;
+  bucket?: 'All' | RecallCardBucket;
+}
+
+function stripTagsForSearch(raw: string | undefined | null): string {
+  return String(raw || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+export function searchRecallCards(
+  cards: RecallCard[],
+  chapters: RecallChapter[],
+  progress: RecallProgressRecord | null | undefined,
+  filters: RecallBrowseFilters,
+  nowMs: number = Date.now(),
+): RecallCard[] {
+  if (!Array.isArray(cards) || cards.length === 0) return [];
+  const chapterTitleMap = new Map<string, string>();
+  for (const ch of chapters || []) {
+    if (ch && ch.id) {
+      chapterTitleMap.set(ch.id, String(ch.title || '').toLowerCase());
+    }
+  }
+  const q = String(filters.query || '').trim().toLowerCase();
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const chapterId = filters.chapterId || 'All';
+  const type = filters.type || 'All';
+  const bucketFilter = filters.bucket || 'All';
+
+  return cards.filter((card) => {
+    if (!card) return false;
+    if (chapterId !== 'All' && card.chapterId !== chapterId) return false;
+    if (type !== 'All' && card.type !== type) return false;
+    if (bucketFilter !== 'All') {
+      const b = classifyRecallCard(card.id, progress, nowMs);
+      if (b !== bucketFilter) return false;
+    }
+    if (tokens.length > 0) {
+      const chTitle = chapterTitleMap.get(card.chapterId) || '';
+      const haystack = [
+        card.id,
+        card.topic || '',
+        card.prompt || '',
+        card.hint || '',
+        card.yaadRakhna || '',
+        stripTagsForSearch(card.answerHtml),
+        chTitle,
+      ]
+        .join(' ')
+        .toLowerCase();
+      for (const tok of tokens) {
+        if (!haystack.includes(tok)) return false;
+      }
+    }
+    return true;
+  });
+}
+

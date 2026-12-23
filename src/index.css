@@ -1192,10 +1192,11 @@
 .qv-card-title {
   font-size: 0.84rem;
   font-weight: 600;
+  line-height: 1.5;
   color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .qv-card-source-inline {
@@ -1914,8 +1915,10 @@
   font-family: 'Kalam', cursive, sans-serif;
   font-size: 1.45rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.5;
   color: #0f172a;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .recall-hand-title-sm {
@@ -1923,13 +1926,61 @@
   font-family: 'Kalam', cursive, sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.5;
   color: #0f172a;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 [data-theme="dark"] .recall-hand-title,
 [data-theme="dark"] .recall-hand-title-sm {
   color: #f8fafc;
+}
+
+/* Keep KaTeX math typography crisp inside handwritten titles and compact previews */
+.recall-hand-title .katex,
+.recall-hand-title-sm .katex,
+.recall-yaad-text .katex,
+.recall-yaad-label .katex,
+.qv-card-title .katex,
+.starred-row-preview .katex,
+.starred-group-title .katex,
+.cbt-sec-tab .katex,
+.cbt-exam-title .katex,
+.reader-jump-title .katex {
+  font-family: KaTeX_Main, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-size: 0.94em;
+}
+
+.recall-hand-title .katex-display,
+.recall-hand-title-sm .katex-display,
+.recall-yaad-text .katex-display {
+  margin: 0.35em 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.recall-paper .katex svg,
+.qv-card .katex svg,
+.starred-row-preview .katex svg {
+  display: block;
+  position: absolute;
+  width: 100%;
+  max-width: none;
+  height: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-sizing: content-box;
+  box-shadow: none;
+  cursor: inherit;
 }
 
 .recall-prompt {
@@ -2136,8 +2187,10 @@
 .recall-yaad-text {
   font-family: 'Kalam', cursive, sans-serif;
   font-size: 1.02rem;
-  line-height: 1.48;
+  line-height: 1.5;
   color: #78350f;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 [data-theme="dark"] .recall-yaad-text,
@@ -2348,10 +2401,18 @@
   flex: 1;
   min-width: 0;
   font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.starred-row-preview:has(.katex) {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
+  padding-block: 2px;
 }
 
 .starred-row-expanded-body {
@@ -2367,5 +2428,157 @@
   gap: 8px;
 }
 
+/* Mistake Tagging (Silly / Concept / Time) inside Detailed Reports */
+.mistake-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 6px;
+}
 
+.mistake-tag-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-right: 2px;
+}
+
+.mistake-tag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.mistake-tag-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.mistake-tag-btn.is-silly.is-active {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(217, 119, 6, 0.5);
+  color: #b45309;
+}
+
+.mistake-tag-btn.is-concept.is-active {
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.45);
+  color: #b91c1c;
+}
+
+.mistake-tag-btn.is-time.is-active {
+  background: rgba(37, 78, 219, 0.12);
+  border-color: rgba(37, 78, 219, 0.45);
+  color: #1d4ed8;
+}
+
+[data-theme="dark"] .mistake-tag-btn.is-silly.is-active {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.2);
+}
+
+[data-theme="dark"] .mistake-tag-btn.is-concept.is-active {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+[data-theme="dark"] .mistake-tag-btn.is-time.is-active {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.22);
+}
+
+/* PWA Install button subtle accent */
+.pwa-install-btn {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.pwa-install-btn:hover {
+  background: rgba(37, 78, 219, 0.14);
+}
+
+/* Mobile & Tablet PWA Safe-Area Polish */
+.reader-topbar {
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
+
+.reader-bottombar {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
+
+@media (max-width: 768px) {
+  .qv-popover {
+    width: min(320px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+  }
+  .mistake-tag-btn {
+    min-height: 32px;
+    padding: 4px 12px;
+  }
+  #cbtReviewFilters {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+  #cbtReviewFilters::-webkit-scrollbar {
+    display: none;
+  }
+  #cbtReviewFilters .seg-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .qv-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .qv-head-actions {
+    width: 100%;
+  }
+  .qv-head-actions .btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  .qv-toolbar-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .subject-pills {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+  .subject-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .subject-pills .filter-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
 

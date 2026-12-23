@@ -52,8 +52,21 @@ import {
   computeRetrievability,
   previewNextIntervals,
   recordRecallGrade,
+  searchRecallCards,
 } from '../src/lib/recall-helpers';
+import {
+  buildMistakeTagKey,
+  countMistakeTagsForAttempt,
+  isValidMistakeTag,
+  toggleMistakeTagInMap,
+} from '../src/lib/mistake-tags';
 import { LruCache } from '../src/lib/lru-cache';
+import {
+  buildStudyFileUrl,
+  computeManifestItemVersion,
+  createStudyFileLoader,
+  resolveStudyFileKey,
+} from '../src/lib/file-loader';
 import {
   buildPortableReportHtml,
   filterQuestionsForPdfExport,
@@ -2116,3 +2129,225 @@ test('startup performance invariants: zero static firebase imports in facade, no
   assert.ok(manifestRule);
   assert.match(manifestRule.headers[0].value, /no-cache/);
 });
+
+test('file-loader: version-safe memory LRU -> IndexedDB fileCache -> network fetch + dedup + invalidation', async () => {
+  const idbMap = new Map<string, { filename: string; version: string; data: unknown; cachedAt: number }>();
+  let fetchCalls = 0;
+  let lastUrl = '';
+
+  const loader = createStudyFileLoader({
+    storage: {
+      async getCachedFile(filename) {
+        return idbMap.get(filename) || null;
+      },
+      async putCachedFile(record) {
+        idbMap.set(record.filename, record);
+      },
+      async deleteCachedFile(filename) {
+        idbMap.delete(filename);
+      },
+    },
+    fetcher: (async (url: string) => {
+      fetchCalls++;
+      lastUrl = url;
+      await new Promise((r) => setTimeout(r, 15));
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return { title: 'Deck v' + (url.includes('v2') ? '2' : '1'), fetchCalls };
+        },
+      } as unknown as Response;
+    }) as typeof fetch,
+    now: () => 1234567890,
+  });
+
+  const itemV1 = {
+    id: 'recall-1',
+    filename: 'electrostatics.json',
+    path: 'files/1797865223831-electrostatics.json',
+    updatedAt: 'v1',
+  };
+
+  assert.equal(resolveStudyFileKey(itemV1), '1797865223831-electrostatics.json');
+  assert.equal(computeManifestItemVersion(itemV1), 'v1');
+  assert.equal(
+    buildStudyFileUrl('1797865223831-electrostatics.json', '2026-12-22T05:00:00Z'),
+    './files/1797865223831-electrostatics.json?v=2026-12-22T05%3A00%3A00Z',
+  );
+  assert.equal(resolveStudyFileKey({ path: '../secret.json' }), '');
+
+  // Concurrent requests share a single fetch
+  const [a, b] = await Promise.all([
+    loader.loadStudyFile<{ title: string }>(itemV1),
+    loader.loadStudyFile<{ title: string }>(itemV1),
+  ]);
+  assert.equal(fetchCalls, 1);
+  assert.equal(a.title, 'Deck v1');
+  assert.equal(b.title, 'Deck v1');
+  assert.equal(lastUrl, './files/1797865223831-electrostatics.json?v=v1');
+  assert.equal(idbMap.get('1797865223831-electrostatics.json')?.cachedAt, 1234567890);
+
+  // Clearing memory LRU simulates full page reload -> served from IndexedDB fileCache with 0 fetches
+  loader.clearMemoryCache();
+  const fromIdb = await loader.loadStudyFile<{ title: string }>(itemV1);
+  assert.equal(fetchCalls, 1);
+  assert.equal(fromIdb.title, 'Deck v1');
+
+  // Version bump invalidates both memory and IndexedDB cache and fetches once
+  const itemV2 = { ...itemV1, updatedAt: 'v2' };
+  const updated = await loader.loadStudyFile<{ title: string }>(itemV2);
+  assert.equal(fetchCalls, 2);
+  assert.equal(updated.title, 'Deck v2');
+  assert.equal(idbMap.get('1797865223831-electrostatics.json')?.version, 'v2');
+
+  // Evict removes from both memory and IndexedDB
+  await loader.evictStudyFileCache(itemV2);
+  assert.equal(idbMap.has('1797865223831-electrostatics.json'), false);
+});
+
+test('db.ts upgrades studyhub_db to v5 with fileCache excluded from backup JSON and cloud sync', () => {
+  const dbSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/lib/db.ts'), 'utf8');
+  assert.match(dbSrc, /export const DB_VERSION = 5;/);
+  assert.match(dbSrc, /FILE_CACHE:\s*'fileCache'/);
+  assert.match(dbSrc, /createObjectStore\(STORES\.FILE_CACHE,\s*\{\s*keyPath:\s*'filename'\s*\}\)/);
+
+  const backupPayload = buildFullBackupPayload({}, {}, []);
+  assert.equal('fileCache' in backupPayload, false);
+
+  const cloudSyncRuntime = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/lib/cloudSyncRuntime.ts'),
+    'utf8',
+  );
+  assert.equal(cloudSyncRuntime.includes('fileCache'), false);
+
+  const recallSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/RecallView.tsx'), 'utf8');
+  assert.match(recallSrc, /<KaTeXText[\s\S]*?currentCard!\.topic/);
+  assert.match(recallSrc, /<KaTeXText[\s\S]*?card\.topic/);
+
+  const qvSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/QuickReviseView.tsx'), 'utf8');
+  assert.match(qvSrc, /<KaTeXText[\s\S]*?item\.title/);
+
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.equal(html.includes('fetch(`./${publicRel}?t=${Date.now()}`'), false);
+  assert.match(html, /loadStudyFile/);
+  assert.match(html, /renderKaTeX\(previewSpan\)/);
+  assert.match(html, /renderKaTeX\(btn\)/);
+});
+
+test('searchRecallCards filters by multi-token text, chapter, type, and review bucket', () => {
+  const chapters = [
+    { id: 'indefinite-int', title: 'Indefinite Integration' },
+    { id: 'diff-eq', title: 'Differential Equations' },
+  ];
+  const cards = [
+    {
+      id: 'ind-01',
+      chapterId: 'indefinite-int',
+      type: 'formula' as const,
+      topic: 'King Property',
+      prompt: 'Evaluate integral with symmetry',
+      answerHtml: '<p><strong>Substitute x = a + b - t</strong></p>',
+    },
+    {
+      id: 'de-02',
+      chapterId: 'diff-eq',
+      type: 'trap' as const,
+      topic: 'Exact Differential',
+      prompt: 'Check dM/dy = dN/dx',
+      answerHtml: '<p>Integrating factor trick</p>',
+      yaadRakhna: 'Never miss sign flip',
+    },
+  ];
+  const nowIso = '2026-12-22T05:00:00.000Z';
+  const progress = recordRecallGrade(null, 'deck-1', 'de-02', 'forgot', nowIso);
+
+  assert.equal(searchRecallCards(cards, chapters, progress, { query: 'king substitute' }).length, 1);
+  assert.equal(searchRecallCards(cards, chapters, progress, { query: 'king substitute' })[0].id, 'ind-01');
+  assert.equal(searchRecallCards(cards, chapters, progress, { query: 'sign flip' })[0].id, 'de-02');
+  assert.equal(searchRecallCards(cards, chapters, progress, { chapterId: 'diff-eq' }).length, 1);
+  assert.equal(searchRecallCards(cards, chapters, progress, { type: 'formula' })[0].id, 'ind-01');
+  assert.equal(
+    searchRecallCards(cards, chapters, progress, { bucket: 'weak' }, Date.parse(nowIso)).map((c) => c.id).join(','),
+    'de-02',
+  );
+  assert.equal(
+    searchRecallCards(cards, chapters, progress, { bucket: 'new' }, Date.parse(nowIso)).map((c) => c.id).join(','),
+    'ind-01',
+  );
+});
+
+test('mistake-tags helpers toggle, validate, and count per-attempt tags safely', () => {
+  assert.equal(isValidMistakeTag('silly'), true);
+  assert.equal(isValidMistakeTag('concept'), true);
+  assert.equal(isValidMistakeTag('time'), true);
+  assert.equal(isValidMistakeTag('other'), false);
+
+  const k1 = buildMistakeTagKey('att-1', 'q1');
+  const k2 = buildMistakeTagKey('att-1', 'q2');
+  const kOther = buildMistakeTagKey('att-2', 'q1');
+  assert.equal(k1, 'att-1::q1');
+
+  let map = toggleMistakeTagInMap({}, k1, 'silly');
+  map = toggleMistakeTagInMap(map, k2, 'concept');
+  map = toggleMistakeTagInMap(map, kOther, 'time');
+  assert.deepEqual(countMistakeTagsForAttempt(map, 'att-1', ['q1', 'q2', 'q3']), {
+    silly: 1,
+    concept: 1,
+    time: 0,
+    total: 2,
+  });
+
+  // Re-toggling same tag removes it
+  map = toggleMistakeTagInMap(map, k1, 'silly');
+  assert.equal(map[k1], undefined);
+  assert.deepEqual(countMistakeTagsForAttempt(map, 'att-1', ['q1', 'q2']), {
+    silly: 0,
+    concept: 1,
+    time: 0,
+    total: 1,
+  });
+});
+
+test('PWA offline setup, icons, headers, and Recall pin/browse wiring stay intact', () => {
+  const requiredIcons = [
+    'public/icon.svg',
+    'public/apple-touch-icon.png',
+    'public/pwa-192x192.png',
+    'public/pwa-512x512.png',
+    'public/pwa-maskable-512x512.png',
+  ];
+  for (const rel of requiredIcons) {
+    const abs = path.resolve(process.cwd(), rel);
+    assert.equal(fs.existsSync(abs), true, `Missing ${rel}`);
+    assert.ok(fs.statSync(abs).size > 200, `${rel} looks empty`);
+  }
+
+  const viteCfg = fs.readFileSync(path.resolve(process.cwd(), 'vite.config.ts'), 'utf8');
+  assert.match(viteCfg, /VitePWA\(/);
+  assert.match(viteCfg, /purpose:\s*'maskable'/);
+  assert.match(viteCfg, /handler:\s*'NetworkFirst'/);
+  assert.match(viteCfg, /manifest\\\.json/);
+  assert.match(viteCfg, /cdn\\\.jsdelivr\\\.net\\\/npm\\\/katex/);
+  assert.equal(viteCfg.includes("globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}']"), true);
+
+  const vercelCfg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8'));
+  const headerSources = (vercelCfg.headers || []).map((h: { source: string }) => h.source);
+  assert.equal(headerSources.includes('/sw.js'), true);
+  assert.equal(headerSources.includes('/manifest.webmanifest'), true);
+  assert.equal(headerSources.includes('/data/manifest.json'), true);
+
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.match(html, /viewport-fit=cover/);
+  assert.match(html, /apple-touch-icon\.png/);
+  assert.match(html, /id="pwaInstallMount"/);
+  assert.match(html, /Pinned card to Quick Revise/);
+  assert.match(html, /onToggleMistakeTag/);
+
+  const recallSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/RecallView.tsx'), 'utf8');
+  assert.match(recallSrc, /SaveConceptPopover/);
+  assert.match(recallSrc, /data-testid="recall-browse-btn"/);
+  assert.match(recallSrc, /data-testid="recall-browser-search"/);
+  assert.match(recallSrc, /data-testid="recall-pin-btn"/);
+});
+

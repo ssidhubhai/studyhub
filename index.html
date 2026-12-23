@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#254edb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>Study Hub — Interactive Test Engine &amp; Performance Hub</title>
   <meta name="description" content="Personal interactive HTML test engine and performance hub with pause/resume persistence, attempt analytics, mistake comparison, and GitHub-backed publishing." />
   <meta property="og:title" content="Study Hub — Interactive Test Engine &amp; Performance Hub" />
   <meta property="og:description" content="Personal interactive HTML test engine and performance hub with pause/resume persistence, attempt analytics, mistake comparison, and GitHub-backed publishing." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23254EDB'/%3E%3Cpath d='M9 10.5A2.5 2.5 0 0 1 11.5 8H15v15h-3.5A2.5 2.5 0 0 0 9 25.5V10.5Zm14 0A2.5 2.5 0 0 0 20.5 8H17v15h3.5a2.5 2.5 0 0 1 2.5 2.5V10.5Z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -1724,6 +1730,31 @@
     }
 
     /* Responsive */
+    @media (max-width: 960px) {
+      .topbar-inner {
+        padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
+        height: auto;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .topbar-nav {
+        order: 3;
+        width: 100%;
+        min-width: 0;
+        margin: 2px 0 0;
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        justify-content: flex-start;
+      }
+      .topbar-nav::-webkit-scrollbar { display: none; }
+      .topbar-nav-link { flex-shrink: 0; white-space: nowrap; }
+      .topbar-actions { margin-left: auto; }
+    }
+
     @media (max-width: 820px) {
       .queue-grid { grid-template-columns: 1fr; }
       .analysis-summary-grid { grid-template-columns: 1fr 1fr; }
@@ -1733,15 +1764,20 @@
     }
 
     @media (max-width: 640px) {
-      .topbar-inner { padding: 8px 12px 6px; height: auto; flex-wrap: wrap; gap: 6px 8px; }
+      .topbar-inner {
+        padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+        height: auto;
+        flex-wrap: wrap;
+        gap: 6px 8px;
+      }
       .brand { font-size: 0.92rem; gap: 8px; flex-shrink: 0; }
       .brand > span:last-child { display: inline; }
-      .topbar-nav { order: 3; width: 100%; min-width: 0; margin: 2px 0 0; padding-top: 6px; border-top: 1px solid var(--border); gap: 4px; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+      .topbar-nav { order: 3; width: 100%; min-width: 0; margin: 2px 0 0; padding-top: 6px; border-top: 1px solid var(--border); gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; justify-content: flex-start; }
       .topbar-nav::-webkit-scrollbar { display: none; }
-      .topbar-nav-link { min-height: 32px; padding: 5px 9px; font-size: 0.78rem; gap: 5px; }
+      .topbar-nav-link { min-height: 36px; padding: 6px 10px; font-size: 0.79rem; gap: 5px; flex-shrink: 0; white-space: nowrap; }
       .topbar-actions { gap: 5px; flex-shrink: 0; margin-left: auto; }
-      .btn.topbar-icon-btn, #backupBtn, #themeToggleBtn, #topbarOwnerBtn { width: 32px; min-width: 32px; min-height: 32px; height: 32px; padding: 0; justify-content: center; }
-      .container { padding: 18px 14px 48px; }
+      .btn.topbar-icon-btn, #backupBtn, #themeToggleBtn, #topbarOwnerBtn { width: 36px; min-width: 36px; min-height: 36px; height: 36px; padding: 0; justify-content: center; }
+      .container { padding: 18px max(14px, env(safe-area-inset-right)) max(56px, calc(48px + env(safe-area-inset-bottom))) max(14px, env(safe-area-inset-left)); }
       .perf-strip { grid-template-columns: 1fr; }
       .perf-cell + .perf-cell { border-left: 0; border-top: 1px solid var(--border); }
       .uploader-panel { padding: 16px; }
@@ -1749,14 +1785,14 @@
       .library-head { align-items: stretch; }
       .search-wrap { max-width: none; min-width: 0 !important; width: 100%; }
       .cards-grid { grid-template-columns: 1fr; }
-      .runner-bar { height: auto; padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+      .runner-bar { height: auto; padding: max(10px, env(safe-area-inset-top)) 12px 10px; flex-wrap: wrap; gap: 8px; }
       .runner-title { max-width: 210px; font-size: 0.9rem; }
       .runner-controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
-      .footer-inner { padding: 14px 16px; flex-wrap: wrap; }
-      .toast-region { left: 16px; right: 16px; bottom: 16px; }
+      .footer-inner { padding: 14px 16px max(14px, env(safe-area-inset-bottom)); flex-wrap: wrap; }
+      .toast-region { left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
       .toast { max-width: none; width: 100%; }
-      .btn, .filter-pill { min-height: 44px; }
-      .topbar-actions .btn { min-height: 32px; }
+      .btn, .filter-pill { min-height: 40px; }
+      .topbar-actions .btn { min-height: 36px; }
       .icon-btn { width: 40px; height: 40px; }
     }
 
@@ -3309,13 +3345,13 @@
 
     @media (max-width: 640px) {
       .cbt-setup-settings-row { grid-template-columns: 1fr; }
-      .cbt-exam-header { flex-wrap: wrap; padding: 8px 12px; }
+      .cbt-exam-header { flex-wrap: wrap; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); }
       .cbt-exam-controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
       .cbt-q-scroll { padding: 16px 14px 22px; }
-      .cbt-action-bar { padding: 10px 12px; }
+      .cbt-action-bar { padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
       .cbt-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cbt-review-opts { grid-template-columns: 1fr; }
-      .cbt-report-view { padding: 14px 10px 44px; }
+      .cbt-report-view { padding: 14px max(10px, env(safe-area-inset-right)) max(44px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
       .cbt-setup-topbar { flex-wrap: wrap; gap: 8px; }
       .cbt-setup-topbar .runner-attempt-tag { white-space: normal; flex-shrink: 1; }
       .cbt-report-hero { padding: 16px; gap: 12px; }
@@ -4200,6 +4236,7 @@
         </button>
       </nav>
       <div class="topbar-actions">
+        <div id="pwaInstallMount"></div>
         <button type="button" id="backupBtn" class="btn topbar-icon-btn" title="Backup &amp; Restore (.json)" aria-label="Backup and restore local data">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <ellipse cx="12" cy="5" rx="9" ry="3" />
@@ -7436,7 +7473,10 @@
         // Update visible preview nodes for this test in-place
         document.querySelectorAll('.starred-row-preview[data-test-id="' + testKey + '"]').forEach((el) => {
           const id = el.dataset.previewBid;
-          if (id && state.starredPreviewCache[id]) el.textContent = state.starredPreviewCache[id];
+          if (id && state.starredPreviewCache[id]) {
+            el.textContent = state.starredPreviewCache[id];
+            renderKaTeX(el);
+          }
         });
         // Backfill missing questionSnippet into IndexedDB so future Starred visits need ZERO network fetches
         let updatedAny = false;
@@ -7821,6 +7861,19 @@
         }
       }
 
+      let pendingKaTeXTimer = 0;
+
+      function schedulePendingKaTeXFlush() {
+        if (pendingKaTeXTimer) return;
+        pendingKaTeXTimer = setInterval(() => {
+          if (typeof global.renderMathInElement === 'function') {
+            clearInterval(pendingKaTeXTimer);
+            pendingKaTeXTimer = 0;
+            flushPendingKaTeX();
+          }
+        }, 150);
+      }
+
       function renderKaTeX(el) {
         if (!el) return;
         normalizeTextNodesForKaTeX(el);
@@ -7840,6 +7893,7 @@
           } catch (e) {}
         } else {
           el.dataset.katexPending = '1';
+          schedulePendingKaTeXFlush();
         }
       }
 
@@ -8264,15 +8318,29 @@
       }
 
       async function fetchCbtTestData(testItem) {
-        const publicRel = toPublicPath(testItem.path);
+        const publicRel = toPublicPath(testItem.path || (testItem.filename ? `files/${testItem.filename}` : ''));
         if (!isSafeRelativePath(publicRel)) throw new Error('Invalid CBT JSON path.');
+        const version = global.StudyHubHelpers && typeof global.StudyHubHelpers.computeManifestItemVersion === 'function'
+          ? global.StudyHubHelpers.computeManifestItemVersion(testItem)
+          : String(testItem.updatedAt || testItem.id || '1');
         const cache = getCbtTestCache();
-        const cached = cache.get(testItem.id);
+        const memKey = `${testItem.id}::${version}`;
+        const cached = cache.get(memKey);
         if (cached) return cached;
-        const res = await fetch(`./${publicRel}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`Could not load CBT test file (HTTP ${res.status}).`);
-        const json = await res.json();
+        let json;
+        if (global.StudyHubHelpers && typeof global.StudyHubHelpers.loadStudyFile === 'function') {
+          json = await global.StudyHubHelpers.loadStudyFile({
+            ...testItem,
+            path: publicRel,
+            updatedAt: testItem.updatedAt,
+          });
+        } else {
+          const res = await fetch(`./${publicRel}?v=${encodeURIComponent(version)}`, { cache: 'default' });
+          if (!res.ok) throw new Error(`Could not load CBT test file (HTTP ${res.status}).`);
+          json = await res.json();
+        }
         const parsed = parseCbtTestJson(json);
+        cache.set(memKey, parsed);
         cache.set(testItem.id, parsed);
         return parsed;
       }
@@ -8758,6 +8826,7 @@
           const active = Boolean(curQ && curQ.sectionId === sec.id);
           btn.setAttribute('aria-selected', String(active));
           btn.textContent = sec.name;
+          renderKaTeX(btn);
           btn.addEventListener('click', () => {
             const targetIdx = ex.questions.findIndex((q) => q.sectionId === sec.id);
             if (targetIdx >= 0) navigateToCbtQuestion(targetIdx);
@@ -8828,9 +8897,11 @@
         ex.visited[q.id] = true;
         els.cbtQNumberLabel.textContent = `Question ${ex.currentQuestionIndex + 1} of ${ex.questions.length}` + (q.num !== ex.currentQuestionIndex + 1 ? ` (Q${q.num})` : '');
         els.cbtQSectionLabel.textContent = q._sourceTestTitle ? `· ${q._sourceTestTitle} · ${q.section}` : `· ${q.section}`;
+        renderKaTeX(els.cbtQSectionLabel);
         els.cbtQTypeLabel.textContent = q.type === 'numerical' ? '· Numerical' : '· Single Choice MCQ';
         els.cbtQPyqTag.textContent = q.pyqTag || '';
         els.cbtQPyqTag.hidden = !q.pyqTag;
+        if (q.pyqTag) renderKaTeX(els.cbtQPyqTag);
         els.cbtMarkingBadge.textContent = formatMarkingLabel(q.marking || state.cbt.testData.config.marking);
         updateExamStarButtonUI(q);
 
@@ -8886,6 +8957,7 @@
         const ex = state.cbt.exam;
         const prefix = ex.redoLabel ? `[${ex.redoLabel}] ` : (ex.redoMode ? '[Practice Drill] ' : '');
         els.cbtExamTitle.textContent = prefix + (testData.title || state.cbt.activeTest.title || 'NTA CBT Exam');
+        renderKaTeX(els.cbtExamTitle);
         renderCbtCurrentQuestion();
       }
 
@@ -9124,8 +9196,23 @@
         });
       }
 
+      function getAttemptMistakeTagMap(attemptId, list) {
+        const helpers = global.StudyHubHelpers;
+        if (!helpers || typeof helpers.loadMistakeTagMap !== 'function') return {};
+        const fullMap = helpers.loadMistakeTagMap();
+        const byQ = {};
+        for (let i = 0; i < (list || []).length; i++) {
+          const qid = String(list[i].id);
+          const key = helpers.buildMistakeTagKey(attemptId, qid);
+          if (key && fullMap[key]) byQ[qid] = fullMap[key];
+        }
+        return byQ;
+      }
+
       function renderCbtReviewFilterTabs(list, filter) {
         const activeTest = state.cbt.activeTest;
+        const attemptId = (state.cbt.report.attempt && state.cbt.report.attempt.attemptId) || 'report';
+        const helpers = global.StudyHubHelpers;
         let wrong = 0;
         let overtime = 0;
         let unattempted = 0;
@@ -9141,6 +9228,9 @@
           if (q.overtime) overtime++;
           if (isQuestionBookmarked(q, activeTest)) starred++;
         }
+        const tagCounts = helpers && typeof helpers.countMistakeTagsForAttempt === 'function'
+          ? helpers.countMistakeTagsForAttempt(helpers.loadMistakeTagMap(), attemptId, list.map((q) => String(q.id)))
+          : { silly: 0, concept: 0, time: 0, total: 0 };
         const counts = { all: list.length, wrong, unattempted, overtime, correct, starred, unverified };
 
         els.cbtReviewFilters.textContent = '';
@@ -9155,6 +9245,9 @@
         if (counts.unverified > 0) {
           tabs.push(['unverified', `Unverified (${counts.unverified})`]);
         }
+        if (tagCounts.silly > 0) tabs.push(['tag-silly', `Silly (${tagCounts.silly})`]);
+        if (tagCounts.concept > 0) tabs.push(['tag-concept', `Concept (${tagCounts.concept})`]);
+        if (tagCounts.time > 0) tabs.push(['tag-time', `Time (${tagCounts.time})`]);
         tabs.forEach(([id, label]) => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -9523,6 +9616,9 @@
           rep.renderedCount = 0;
         }
 
+        const attemptIdKey = (rep.attempt && rep.attempt.attemptId) || 'report';
+        const mistakeTagByQ = getAttemptMistakeTagMap(attemptIdKey, list);
+
         const filtered = list.filter((q) => {
           if (filter === 'wrong') return q.status === 'wrong';
           if (filter === 'overtime') return q.overtime;
@@ -9530,6 +9626,9 @@
           if (filter === 'correct') return q.status === 'correct';
           if (filter === 'starred') return isQuestionBookmarked(q, activeTest);
           if (filter === 'unverified') return q.status === 'unverified';
+          if (filter === 'tag-silly') return mistakeTagByQ[String(q.id)] === 'silly';
+          if (filter === 'tag-concept') return mistakeTagByQ[String(q.id)] === 'concept';
+          if (filter === 'tag-time') return mistakeTagByQ[String(q.id)] === 'time';
           return true;
         });
 
@@ -9540,11 +9639,11 @@
           const starredIds = isVirtual
             ? Array.from(state.bookmarkMap.keys())
             : filtered.filter((q) => isQuestionBookmarked(q, activeTest)).map((q) => String(q.id));
-          const attemptIdKey = (rep.attempt && rep.attempt.attemptId) || 'report';
           global.StudyHubReact.renderReportSolutions(els.cbtReviewList, {
             questions: filtered,
             filterKey: `${attemptIdKey}::${filter}`,
             starredIds,
+            mistakeTagByQuestionId: mistakeTagByQ,
             scrollRoot: els.cbtReportView,
             testTitle: (activeTest && activeTest.title) || '',
             testSubject: (activeTest && activeTest.subject) || '',
@@ -9554,6 +9653,16 @@
                 renderCbtReviewSection(false);
               }
               showToast(nowStarred ? `Q${q.num} added to Starred Questions` : `Q${q.num} removed from Starred Questions`);
+            },
+            onToggleMistakeTag: (q, tag) => {
+              const helpers = global.StudyHubHelpers;
+              if (!helpers || typeof helpers.toggleMistakeTagInMap !== 'function') return;
+              const key = helpers.buildMistakeTagKey(attemptIdKey, q.id);
+              const nextMap = helpers.toggleMistakeTagInMap(helpers.loadMistakeTagMap(), key, tag);
+              helpers.saveMistakeTagMap(nextMap);
+              if (state.cbt.report.evalResult) {
+                renderCbtReviewSection(false);
+              }
             },
             onSaveConcept: async (item) => {
               await handleAddRevisionVaultItem(item);
@@ -11406,18 +11515,33 @@
       }
 
       async function loadRecallDeckData(item) {
-        if (item && state.recallCache[item.id]) return state.recallCache[item.id];
-        const safePath = toPublicPath(item.path || '');
+        if (!item) throw new Error('Missing Recall Deck item.');
+        const version = global.StudyHubHelpers && typeof global.StudyHubHelpers.computeManifestItemVersion === 'function'
+          ? global.StudyHubHelpers.computeManifestItemVersion(item)
+          : String(item.updatedAt || item.id || '1');
+        const memKey = `${item.id}::${version}`;
+        if (state.recallCache[memKey]) return state.recallCache[memKey];
+        const safePath = toPublicPath(item.path || (item.filename ? `files/${item.filename}` : ''));
         if (!safePath || !isSafeRelativePath(safePath)) throw new Error('Invalid Recall Deck path.');
-        const res = await fetch(safePath, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(`Failed to fetch deck (${res.status}).`);
-        const raw = await res.json();
+        let raw;
+        if (global.StudyHubHelpers && typeof global.StudyHubHelpers.loadStudyFile === 'function') {
+          raw = await global.StudyHubHelpers.loadStudyFile({
+            ...item,
+            path: safePath,
+            updatedAt: item.updatedAt,
+          });
+        } else {
+          const res = await fetch(`./${safePath}?v=${encodeURIComponent(version)}`, { cache: 'default' });
+          if (!res.ok) throw new Error(`Failed to fetch deck (${res.status}).`);
+          raw = await res.json();
+        }
         const check = validateRecallDeck(raw);
         if (!check.valid) throw new Error(check.errors[0] || 'Invalid Recall Deck JSON.');
         const normalized = global.StudyHubHelpers && typeof global.StudyHubHelpers.normalizeRecallDeck === 'function'
           ? global.StudyHubHelpers.normalizeRecallDeck(raw, item.title || 'Recall Deck')
           : raw;
         state.recallCache[item.id] = normalized;
+        state.recallCache[memKey] = normalized;
         return normalized;
       }
 
@@ -11435,7 +11559,14 @@
           base64Content,
           `Update recall deck (${updatedDeck.cards.length} cards, v${updatedDeck.version}): ${updatedDeck.title || item.title}`
         );
+        const version = global.StudyHubHelpers && typeof global.StudyHubHelpers.computeManifestItemVersion === 'function'
+          ? global.StudyHubHelpers.computeManifestItemVersion(item)
+          : String(item.updatedAt || item.id || '1');
         state.recallCache[item.id] = updatedDeck;
+        state.recallCache[`${item.id}::${version}`] = updatedDeck;
+        if (global.StudyHubHelpers && typeof global.StudyHubHelpers.writeStudyFileCache === 'function') {
+          await global.StudyHubHelpers.writeStudyFileCache(item, updatedDeck);
+        }
         state.items = state.items.map((it) =>
           it.id === item.id
             ? { ...it, cardCount: updatedDeck.cards.length, chapterCount: updatedDeck.chapters.length }
@@ -11456,6 +11587,10 @@
           isOwner: Boolean(state.ownerConfig),
           onLoadDeck: loadRecallDeckData,
           onSaveProgress: persistRecallProgress,
+          onSaveConcept: async (item) => {
+            await handleAddRevisionVaultItem(item);
+            showToast('Pinned card to Quick Revise');
+          },
           onSaveDeckJson: state.ownerConfig ? saveRecallDeckToGitHub : undefined,
           onEditDeckMeta: (item) => openEditModal(item),
           onDeleteDeck: (item) => openDeleteModal(item),
@@ -11767,6 +11902,7 @@
           const testName = document.createElement('span');
           testName.className = 'starred-row-test';
           testName.textContent = bm.testTitle || 'Untitled Test';
+          renderKaTeX(testName);
           meta.appendChild(testName);
         }
 
@@ -11777,12 +11913,14 @@
         const cachedSnippet = bm.questionSnippet || state.starredPreviewCache[bm.id];
         if (cachedSnippet) state.starredPreviewCache[bm.id] = cachedSnippet;
         previewSpan.textContent = cachedSnippet || 'Click to expand question…';
+        renderKaTeX(previewSpan);
         meta.appendChild(previewSpan);
 
         if (bm.pyqTag) {
           const pyqTag = document.createElement('span');
           pyqTag.className = 'starred-tag';
           pyqTag.textContent = bm.pyqTag;
+          renderKaTeX(pyqTag);
           meta.appendChild(pyqTag);
         }
 
@@ -11974,6 +12112,8 @@
           const titleEl = document.createElement('span');
           titleEl.className = 'starred-group-title';
           titleEl.textContent = group.testTitle;
+          renderKaTeX(titleEl);
+          renderKaTeX(titleEl);
 
           const metaEl = document.createElement('span');
           metaEl.className = 'starred-group-meta';
@@ -12542,6 +12682,9 @@
           );
           state.items = updatedItems;
           removeSessionFromStorage(target.id);
+          if (global.StudyHubHelpers && typeof global.StudyHubHelpers.evictStudyFileCache === 'function') {
+            global.StudyHubHelpers.evictStudyFileCache(target).catch(() => {});
+          }
           state.deleteTarget = null;
           els.deleteItemTitle.textContent = '';
           els.deleteItemPath.textContent = '';
