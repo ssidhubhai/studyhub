@@ -1,0 +1,763 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "kpp-centre-of-mass-part-01",
+  "title": "Final Revision KPP — Centre of Mass (Part 01)",
+  "subtitle": "51 JEE Main & Advanced PYQs | Lakshya JEE 2027 | By Saleem Sir",
+  "subject": "Physics",
+  "tags": [
+    "Centre of Mass",
+    "KPP",
+    "Lakshya JEE 2027",
+    "PYQ"
+  ],
+  "config": {
+    "defaultDurationMinutes": 120,
+    "defaultPerQuestionTimeSec": 140,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Centre of Mass — Final Revision KPP (Q1–Q51)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - Feb. 1, 2024 (I)",
+      "questionHtml": "Two identical spheres each of mass $2M$ are placed at the corners of a right angled triangle with mutually perpendicular sides equal to $4\\text{ m}$ each. Taking point of intersection of these two sides as origin, the magnitude of position vector of the centre of mass of the system is $\\dfrac{4\\sqrt{2}}{x}$, where the value of $x$ is ______.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The two spheres are located at $\\vec{r}_1 = 4\\hat{i}$ and $\\vec{r}_2 = 4\\hat{j}$ with equal mass $2M$:</p>$$\\vec{r}_{\\text{cm}} = \\frac{m_1\\vec{r}_1 + m_2\\vec{r}_2}{m_1 + m_2} = \\frac{2M(4\\hat{i}) + 2M(4\\hat{j})}{2M + 2M} = 2\\hat{i} + 2\\hat{j}$$<p>Taking the magnitude of the position vector:</p>$$|\\vec{r}_{\\text{cm}}| = \\sqrt{2^2 + 2^2} = 2\\sqrt{2} = \\frac{4\\sqrt{2}}{2}$$<p>Comparing with $\\dfrac{4\\sqrt{2}}{x}$ gives $x = 2$.</p>"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - July 25, 2022 (II)",
+      "questionHtml": "Three identical spheres each of mass $M$ are placed at the corners of a right angled triangle with mutually perpendicular sides equal to $3\\text{ m}$ each. Taking point of intersection of mutually perpendicular sides as origin, the magnitude of position vector of centre of mass of the system will be $\\sqrt{x}\\text{ m}$. The value of $x$ is ______.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The three spheres of mass $M$ lie at $(0,0)$, $(3,0)$, and $(0,3)$:</p>$$\\vec{r}_{\\text{cm}} = \\frac{M(0\\hat{i}+0\\hat{j}) + M(3\\hat{i}) + M(3\\hat{j})}{3M} = \\hat{i} + \\hat{j}$$<p>The magnitude of the centre of mass position vector is:</p>$$|\\vec{r}_{\\text{cm}}| = \\sqrt{1^2 + 1^2} = \\sqrt{2}\\text{ m}$$<p>Comparing with $\\sqrt{x}\\text{ m}$ gives $x = 2$.</p>"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - July 29, 2022 (I)",
+      "questionHtml": "Two bodies of mass $1\\text{ kg}$ and $3\\text{ kg}$ have position vectors $\\hat{i} + 2\\hat{j} + \\hat{k}$ and $-3\\hat{i} - 2\\hat{j} + \\hat{k}$ respectively. The magnitude of position vector of centre of mass of this system will be similar to the magnitude of vector:",
+      "options": [
+        "$\\hat{i} - 2\\hat{j} + \\hat{k}$",
+        "$-3\\hat{i} - 2\\hat{j} + \\hat{k}$",
+        "$-2\\hat{i} + 2\\hat{k}$",
+        "$-2\\hat{i} - \\hat{j} + 2\\hat{k}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Position vector of the centre of mass:</p>$$\\vec{r}_{\\text{cm}} = \\frac{1(\\hat{i} + 2\\hat{j} + \\hat{k}) + 3(-3\\hat{i} - 2\\hat{j} + \\hat{k})}{1 + 3} = -2\\hat{i} - \\hat{j} + \\hat{k}$$<p>Its magnitude is:</p>$$|\\vec{r}_{\\text{cm}}| = \\sqrt{(-2)^2 + (-1)^2 + 1^2} = \\sqrt{6}$$<p>Only option (A) has the same magnitude:</p>$$|\\hat{i} - 2\\hat{j} + \\hat{k}| = \\sqrt{1^2 + (-2)^2 + 1^2} = \\sqrt{6}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - April 8, 2024 (I)",
+      "questionHtml": "A uniform thin metal plate of mass $10\\text{ kg}$ with dimensions is shown. The ratio of $x$ and $y$ coordinates of center of mass of plate is $n/9$. The value of $n$ is ______.<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 260 190' width='260' height='190'><defs><pattern id='hatch4' width='8' height='6' patternUnits='userSpaceOnUse'><line x1='0' y1='3' x2='8' y2='3' stroke='#334155' stroke-width='0.9' stroke-dasharray='3,2'/></pattern></defs><polygon points='45,150 45,40 105,40 105,95 165,95 165,40 225,40 225,150' fill='url(#hatch4)' stroke='#0f172a' stroke-width='2'/><line x1='45' y1='150' x2='248' y2='150' stroke='#0f172a' stroke-width='1.5'/><polygon points='248,146 256,150 248,154' fill='#0f172a'/><line x1='45' y1='150' x2='45' y2='18' stroke='#0f172a' stroke-width='1.5'/><polygon points='41,18 45,10 49,18' fill='#0f172a'/><line x1='105' y1='95' x2='105' y2='150' stroke='#64748b' stroke-width='1' stroke-dasharray='3,3'/><line x1='165' y1='95' x2='165' y2='150' stroke='#64748b' stroke-width='1' stroke-dasharray='3,3'/><line x1='105' y1='95' x2='165' y2='95' stroke='#64748b' stroke-width='1' stroke-dasharray='3,3'/><text x='32' y='168' font-size='12' font-family='sans-serif' fill='#0f172a'>(0,0)</text><text x='212' y='168' font-size='12' font-family='sans-serif' fill='#0f172a'>(3,0)</text><text x='8' y='44' font-size='12' font-family='sans-serif' fill='#0f172a'>(0,2)</text><text x='92' y='34' font-size='12' font-family='sans-serif' fill='#0f172a'>(1,2)</text><text x='152' y='34' font-size='12' font-family='sans-serif' fill='#0f172a'>(2,2)</text><text x='214' y='34' font-size='12' font-family='sans-serif' fill='#0f172a'>(3,2)</text><text x='108' y='90' font-size='11' font-family='sans-serif' fill='#0f172a'>(1,1)</text><text x='168' y='90' font-size='11' font-family='sans-serif' fill='#0f172a'>(2,1)</text></svg></div>",
+      "correctAnswer": 15,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Total area of the plate is $5$ unit squares ($2\\text{ kg}$ per unit square). Split into three rectangles: $m_1 = 4\\text{ kg}$ at $(0.5, 1)$, $m_2 = 2\\text{ kg}$ at $(1.5, 0.5)$, and $m_3 = 4\\text{ kg}$ at $(2.5, 1)$.</p>$$x_{\\text{cm}} = \\frac{4(0.5) + 2(1.5) + 4(2.5)}{10} = \\frac{15}{10} = 1.5$$$$y_{\\text{cm}} = \\frac{4(1) + 2(0.5) + 4(1)}{10} = \\frac{9}{10} = 0.9$$<p>Taking the ratio:</p>$$\\frac{x_{\\text{cm}}}{y_{\\text{cm}}} = \\frac{1.5}{0.9} = \\frac{15}{9} = \\frac{n}{9} \\implies n = 15$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - Feb. 24, 2021 (II)",
+      "questionHtml": "A circular hole of radius $(a/2)$ is cut out of a circular disc of radius '$a$' as shown in figure. The centroid of the remaining circular portion with respect to point '$O$' will be:<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 240 190' width='240' height='190'><line x1='45' y1='175' x2='45' y2='18' stroke='#0f172a' stroke-width='1.5'/><polygon points='41,18 45,10 49,18' fill='#0f172a'/><line x1='25' y1='95' x2='215' y2='95' stroke='#0f172a' stroke-width='1.5'/><polygon points='215,91 223,95 215,99' fill='#0f172a'/><circle cx='115' cy='95' r='70' fill='#e2e8f0' fill-opacity='0.35' stroke='#0f172a' stroke-width='2'/><circle cx='150' cy='95' r='35' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><circle cx='115' cy='95' r='2.5' fill='#0f172a'/><circle cx='150' cy='95' r='2.5' fill='#0f172a'/><line x1='150' y1='95' x2='175' y2='70' stroke='#0f172a' stroke-width='1.3'/><text x='156' y='88' font-size='11' font-family='sans-serif' fill='#0f172a'>a/2</text><text x='74' y='110' font-size='13' font-style='italic' font-family='serif' fill='#0f172a'>a</text><text x='30' y='108' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>O</text><text x='52' y='20' font-size='12' font-family='sans-serif' fill='#0f172a'>Y-axis</text><text x='190' y='112' font-size='12' font-family='sans-serif' fill='#0f172a'>X-axis</text><line x1='48' y1='103' x2='112' y2='103' stroke='#0f172a' stroke-width='1'/><polygon points='52,100 46,103 52,106' fill='#0f172a'/><polygon points='108,100 114,103 108,106' fill='#0f172a'/></svg></div>",
+      "options": [
+        "$\\dfrac{1}{6}a$",
+        "$\\dfrac{10}{11}a$",
+        "$\\dfrac{5}{6}a$",
+        "$\\dfrac{2}{3}a$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>If the full disc of radius $a$ has mass $M$ and surface density $\\sigma = M/(\\pi a^2)$, the removed disc of radius $a/2$ has mass:</p>$$M' = \\sigma \\cdot \\pi\\left(\\frac{a}{2}\\right)^2 = \\frac{M}{4}$$<p>With respect to origin $O$, the centres of the full disc and hole lie at $a$ and $\\dfrac{3a}{2}$ respectively:</p>$$X_{\\text{cm}} = \\frac{M \\cdot a - \\dfrac{M}{4}\\cdot\\dfrac{3a}{2}}{M - \\dfrac{M}{4}} = \\frac{\\dfrac{5}{8}a}{\\dfrac{3}{4}} = \\frac{5}{6}a$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - Sep. 02, 2020 (II)",
+      "questionHtml": "A square shaped hole of side $l = \\dfrac{a}{2}$ is carved out at a distance $d = \\dfrac{a}{2}$ from the centre '$O$' of a uniform circular disc of radius $a$. If the distance of the centre of mass of the remaining portion from $O$ is $-\\dfrac{a}{X}$, value of $X$ (to the nearest integer) is ______.<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 220 190' width='220' height='190'><circle cx='105' cy='95' r='68' fill='#e2e8f0' fill-opacity='0.3' stroke='#0f172a' stroke-width='2'/><line x1='15' y1='95' x2='200' y2='95' stroke='#0f172a' stroke-width='1' stroke-dasharray='4,3'/><line x1='105' y1='12' x2='105' y2='178' stroke='#0f172a' stroke-width='1' stroke-dasharray='4,3'/><rect x='122' y='78' width='34' height='34' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><circle cx='105' cy='95' r='2.5' fill='#0f172a'/><circle cx='139' cy='95' r='2.5' fill='#0f172a'/><line x1='105' y1='95' x2='68' y2='42' stroke='#0f172a' stroke-width='1.4'/><text x='78' y='64' font-size='13' font-style='italic' font-family='serif' fill='#0f172a'>a</text><text x='91' y='109' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>O</text><text x='119' y='110' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>d</text><text x='117' y='128' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>l = a/2</text></svg></div>",
+      "correctAnswer": 23,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>With surface mass density $\\sigma$, original mass $m_0 = \\pi a^2 \\sigma$ (at $x_0 = 0$) and removed square mass $m = \\dfrac{a^2}{4}\\sigma$ (at $x = \\dfrac{a}{2}$):</p>$$X_{\\text{cm}} = \\frac{m_0(0) - m\\left(\\dfrac{a}{2}\\right)}{m_0 - m} = \\frac{-\\dfrac{a^3}{8}\\sigma}{\\left(\\pi - \\dfrac{1}{4}\\right)a^2\\sigma} = \\frac{-a}{2(4\\pi - 1)} = \\frac{-a}{8\\pi - 2}$$<p>Using $\\pi \\approx 3.14$:</p>$$8\\pi - 2 \\approx 25.13 - 2 = 23.13 \\approx 23 \\implies X = 23$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 8 Jan. 2020 (II)",
+      "questionHtml": "As shown in fig., when a spherical cavity (centred at $O$) of radius $1$ is cut out of a uniform sphere of radius $R$ (centred at $C$), the centre of mass of remaining (shaded) part of sphere is at $G$, i.e., on the surface of the cavity. $R$ can be determined by the equation:<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 210 175' width='210' height='175'><defs><pattern id='stripes7' width='10' height='7' patternUnits='userSpaceOnUse'><line x1='0' y1='3.5' x2='10' y2='3.5' stroke='#334155' stroke-width='1'/></pattern></defs><circle cx='105' cy='88' r='66' fill='url(#stripes7)' stroke='#0f172a' stroke-width='2'/><circle cx='134' cy='88' r='37' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><line x1='105' y1='88' x2='105' y2='22' stroke='#0f172a' stroke-width='1.4'/><line x1='134' y1='88' x2='134' y2='51' stroke='#0f172a' stroke-width='1.4'/><line x1='97' y1='88' x2='171' y2='88' stroke='#0f172a' stroke-width='1' stroke-dasharray='3,2'/><circle cx='97' cy='88' r='2.5' fill='#0f172a'/><circle cx='105' cy='88' r='2.5' fill='#0f172a'/><circle cx='134' cy='88' r='2.5' fill='#0f172a'/><text x='80' y='92' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>G</text><text x='101' y='103' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>C</text><text x='131' y='103' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>O</text><text x='109' y='44' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>R</text><text x='138' y='72' font-size='12' font-family='serif' fill='#0f172a'>1</text></svg></div>",
+      "options": [
+        "$(R^2 + R + 1)(2 - R) = 1$",
+        "$(R^2 - R - 1)(2 - R) = 1$",
+        "$(R^2 - R + 1)(2 - R) = 1$",
+        "$(R^2 + R - 1)(2 - R) = 1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Taking $C$ as the origin, the cavity centre $O$ is at $+(R-1)$ and point $G$ (on the left surface of the cavity) is at $(R-1)-1 = -(2-R)$.</p>$$X_{\\text{cm}} = \\frac{\\dfrac{4}{3}\\pi R^3\\rho(0) + \\dfrac{4}{3}\\pi(1)^3(-\\rho)(R-1)}{\\dfrac{4}{3}\\pi R^3\\rho - \\dfrac{4}{3}\\pi(1)^3\\rho} = -(2-R)$$<p>Simplifying the negative masses and factoring $R^3 - 1$:</p>$$\\frac{R-1}{R^3-1} = 2 - R \\implies \\frac{R-1}{(R-1)(R^2+R+1)} = 2 - R$$$$(R^2 + R + 1)(2 - R) = 1$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - Jan. 28, 2025 (I)",
+      "questionHtml": "The centre of mass of a thin rectangular plate (fig-x) with sides of length $a$ and $b$, whose mass per unit area ($\\sigma$) varies as $\\sigma = \\dfrac{\\sigma_0 x}{ab}$ (where $\\sigma_0$ is a constant), would be ______.<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 210 155' width='210' height='155'><rect x='45' y='35' width='115' height='85' fill='#e2e8f0' fill-opacity='0.35' stroke='#0f172a' stroke-width='1.8'/><line x1='45' y1='120' x2='188' y2='120' stroke='#0f172a' stroke-width='1.5'/><polygon points='188,116 196,120 188,124' fill='#0f172a'/><line x1='45' y1='120' x2='45' y2='16' stroke='#0f172a' stroke-width='1.5'/><polygon points='41,16 45,8 49,16' fill='#0f172a'/><text x='51' y='20' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>y</text><text x='194' y='124' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>x</text><text x='32' y='133' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>O</text><text x='98' y='134' font-size='13' font-style='italic' font-family='serif' fill='#0f172a'>a</text><text x='166' y='80' font-size='13' font-style='italic' font-family='serif' fill='#0f172a'>b</text><text x='86' y='150' font-size='12' font-family='sans-serif' fill='#334155'>fig-x</text></svg></div>",
+      "options": [
+        "$\\left(\\dfrac{2}{3}a, \\dfrac{b}{2}\\right)$",
+        "$\\left(\\dfrac{2}{3}a, \\dfrac{2}{3}b\\right)$",
+        "$\\left(\\dfrac{a}{2}, \\dfrac{b}{2}\\right)$",
+        "$\\left(\\dfrac{1}{3}a, \\dfrac{b}{2}\\right)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Since $\\sigma$ is independent of $y$, by symmetry $y_{\\text{cm}} = \\dfrac{b}{2}$. For $x_{\\text{cm}}$, take a vertical strip of width $dx$ and area $dA = b\\,dx$:</p>$$x_{\\text{cm}} = \\frac{\\int_0^a x\\left(\\dfrac{\\sigma_0 x}{ab}\\right)b\\,dx}{\\int_0^a \\left(\\dfrac{\\sigma_0 x}{ab}\\right)b\\,dx} = \\frac{\\int_0^a x^2\\,dx}{\\int_0^a x\\,dx}$$$$x_{\\text{cm}} = \\frac{a^3/3}{a^2/2} = \\frac{2a}{3}$$<p>Thus, the centre of mass is at $\\left(\\dfrac{2}{3}a, \\dfrac{b}{2}\\right)$.</p>"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - July 28, 2022 (II)",
+      "questionHtml": "The distance of centre of mass from end $A$ of a one dimensional rod ($AB$) having mass density $\\lambda = \\lambda_0\\left(1 - \\dfrac{x^2}{L^2}\\right)\\text{ kg/m}$ and length $L$ (in meter) is $\\dfrac{3L}{\\alpha}\\text{ m}$. The value of $\\alpha$ is ______. (where $x$ is the distance from end $A$)",
+      "correctAnswer": 8,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For a small element $dx$ at distance $x$ from end $A$, $dm = \\lambda_0\\left(1 - \\dfrac{x^2}{L^2}\\right)dx$:</p>$$x_{\\text{cm}} = \\frac{\\int_0^L x\\,dm}{\\int_0^L dm} = \\frac{\\lambda_0\\int_0^L \\left(x - \\dfrac{x^3}{L^2}\\right)dx}{\\lambda_0\\int_0^L \\left(1 - \\dfrac{x^2}{L^2}\\right)dx}$$$$x_{\\text{cm}} = \\frac{\\dfrac{L^2}{2} - \\dfrac{L^4}{4L^2}}{L - \\dfrac{L^3}{3L^2}} = \\frac{L^2/4}{2L/3} = \\frac{3L}{8}\\text{ m}$$<p>Comparing with $\\dfrac{3L}{\\alpha}\\text{ m}$ gives $\\alpha = 8$.</p>"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - June 27, 2022 (I)",
+      "questionHtml": "Two blocks of masses $10\\text{ kg}$ and $30\\text{ kg}$ are placed on the same straight line with coordinates $(0, 0)\\text{ cm}$ and $(x, 0)\\text{ cm}$ respectively. The block of $10\\text{ kg}$ is moved on the same line through a distance of $6\\text{ cm}$ towards the other block. The distance through which the block of $30\\text{ kg}$ must be moved to keep the position of centre of mass of the system unchanged is:",
+      "options": [
+        "$4\\text{ cm}$ towards the $10\\text{ kg}$ block",
+        "$2\\text{ cm}$ away from the $10\\text{ kg}$ block",
+        "$2\\text{ cm}$ towards the $10\\text{ kg}$ block",
+        "$4\\text{ cm}$ away from the $10\\text{ kg}$ block"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For the centre of mass to remain unchanged, $\\Delta x_{\\text{cm}} = 0$:</p>$$m_1\\Delta x_1 + m_2\\Delta x_2 = 0$$$$10(+6\\hat{i}) + 30\\Delta\\vec{x}_2 = 0 \\implies \\Delta\\vec{x}_2 = -2\\hat{i}\\text{ cm}$$<p>Hence, the $30\\text{ kg}$ block must move $2\\text{ cm}$ towards the $10\\text{ kg}$ block.</p>"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - April 4, 2024 (II)",
+      "questionHtml": "In a system two particles of masses $m_1 = 3\\text{ kg}$ and $m_2 = 2\\text{ kg}$ are placed at certain distance from each other. The particle of mass $m_1$ is moved towards the center of mass of the system through a distance $2\\text{ cm}$. In order to keep the center of mass of the system at the original position, the particle of mass $m_2$ should move towards the center of mass by the distance ______ $\\text{cm}$.",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>To keep the centre of mass stationary:</p>$$m_1\\Delta x_1 = m_2\\Delta x_2$$$$3 \\times 2 = 2\\,\\Delta x_2 \\implies \\Delta x_2 = 3\\text{ cm}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 2006",
+      "questionHtml": "Consider a two particle system with particles having masses $m_1$ and $m_2$. If the first particle is pushed towards the centre of mass through a distance $d$, by what distance should the second particle be moved, so as to keep the centre of mass at the same position?",
+      "options": [
+        "$\\dfrac{m_2}{m_1}d$",
+        "$\\dfrac{m_1}{m_1 + m_2}d$",
+        "$\\dfrac{m_1}{m_2}d$",
+        "$d$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Keeping the centre of mass fixed requires $m_1\\Delta x_1 + m_2\\Delta x_2 = 0$:</p>$$m_1 d + m_2\\Delta x_2 = 0 \\implies |\\Delta x_2| = \\frac{m_1}{m_2}d$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 29 Jan, 2025 (I)",
+      "questionHtml": "As shown below, bob $A$ of a pendulum having massless string of length '$R$' is released from $60^\\circ$ to the vertical. It hits another bob $B$ of half the mass that is at rest on a frictionless table in the centre. Assuming elastic collision, the magnitude of the velocity of bob $A$ after the collision will be (take $g$ as acceleration due to gravity):<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 240 165' width='240' height='165'><line x1='35' y1='25' x2='205' y2='25' stroke='#0f172a' stroke-width='2'/><path d='M45,25 L55,15 M60,25 L70,15 M75,25 L85,15 M90,25 L100,15 M105,25 L115,15 M120,25 L130,15 M135,25 L145,15 M150,25 L160,15 M165,25 L175,15 M180,25 L190,15 M195,25 L205,15' stroke='#475569' stroke-width='1.1'/><line x1='120' y1='25' x2='120' y2='130' stroke='#0f172a' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='120' y1='25' x2='196' y2='70' stroke='#0f172a' stroke-width='1.8'/><path d='M120,58 A33,33 0 0,0 148,42' fill='none' stroke='#0f172a' stroke-width='1.2'/><text x='126' y='67' font-size='12' font-family='sans-serif' fill='#0f172a'>60&#176;</text><path d='M120,130 A105,105 0 0,0 196,70' fill='none' stroke='#64748b' stroke-width='1.1' stroke-dasharray='4,3'/><circle cx='196' cy='70' r='8' fill='#0f172a'/><text x='208' y='74' font-size='12' font-family='sans-serif' fill='#0f172a'>A</text><text x='194' y='92' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text><rect x='110' y='121' width='18' height='14' rx='7' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><text x='94' y='132' font-size='12' font-family='sans-serif' fill='#0f172a'>B</text><text x='128' y='112' font-size='11' font-style='italic' font-family='serif' fill='#0f172a'>m/2</text><line x1='45' y1='135' x2='200' y2='135' stroke='#0f172a' stroke-width='2'/><path d='M50,135 L42,145 M65,135 L57,145 M80,135 L72,145 M95,135 L87,145 M110,135 L102,145 M125,135 L117,145 M140,135 L132,145 M155,135 L147,145 M170,135 L162,145 M185,135 L177,145' stroke='#475569' stroke-width='1.1'/></svg></div>",
+      "options": [
+        "$\\dfrac{1}{3}\\sqrt{Rg}$",
+        "$\\sqrt{Rg}$",
+        "$\\dfrac{4}{3}\\sqrt{Rg}$",
+        "$\\dfrac{2}{3}\\sqrt{Rg}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The vertical height fallen by bob $A$ is $h = R(1 - \\cos 60^\\circ) = R/2$. Its speed just before collision is:</p>$$u = \\sqrt{2g\\left(\\frac{R}{2}\\right)} = \\sqrt{gR}$$<p>For a 1D elastic collision with $m_1 = m$ and $m_2 = m/2$ initially at rest:</p>$$v_1 = \\left(\\frac{m_1 - m_2}{m_1 + m_2}\\right)u = \\left(\\frac{m - m/2}{m + m/2}\\right)\\sqrt{gR} = \\frac{1}{3}\\sqrt{Rg}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 4 April, 2024 (I)",
+      "questionHtml": "If a rubber ball falls from a height $h$ and rebounds upto the height of $h/2$, the percentage loss of total energy of the initial system as well as velocity of the ball before it strikes the ground, respectively, are:",
+      "options": [
+        "$50\\%,\\ \\sqrt{\\dfrac{gh}{2}}$",
+        "$50\\%,\\ \\sqrt{gh}$",
+        "$40\\%,\\ \\sqrt{2gh}$",
+        "$50\\%,\\ \\sqrt{2gh}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Speed of the ball just before striking the ground is:</p>$$v = \\sqrt{2gh}$$<p>Initial energy is $E_i = mgh$ and after rebounding to $h/2$ the energy is $E_f = mg(h/2)$, so:</p>$$\\%\\text{ loss} = \\frac{mgh - \\frac{1}{2}mgh}{mgh} \\times 100\\% = 50\\%$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 31 Jan, 2024 (I)",
+      "questionHtml": "A body starts falling freely from height $H$ and hits an inclined plane in its path at height $h$. As a result of this perfectly elastic impact, the direction of the velocity of the body becomes horizontal. The value of $H/h$ for which the body will take the maximum time to reach the ground is ______.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Time to fall from $H$ to $h$ is $t_1 = \\sqrt{\\dfrac{2(H-h)}{g}}$. After rebounding horizontally, time to reach ground from height $h$ is $t_2 = \\sqrt{\\dfrac{2h}{g}}$:</p>$$T = \\sqrt{\\frac{2(H-h)}{g}} + \\sqrt{\\frac{2h}{g}}$$<p>Setting $\\dfrac{dT}{dh} = 0$ for maximum total time:</p>$$\\frac{-1}{2\\sqrt{H-h}} + \\frac{1}{2\\sqrt{h}} = 0 \\implies H - h = h \\implies \\frac{H}{h} = 2$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 10 April, 2023 (I)",
+      "questionHtml": "A particle of mass $m$ moving with velocity $v$ collides with a stationary particle of mass $2m$. After collision, they stick together and continue to move together with velocity:",
+      "options": [
+        "$v$",
+        "$v/2$",
+        "$v/3$",
+        "$v/4$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By conservation of linear momentum:</p>$$mv + 2m(0) = (m + 2m)v' \\implies v' = \\frac{v}{3}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 30 Jan, 2023 (I)",
+      "questionHtml": "A ball of mass $200\\text{ g}$ rests on a vertical post of height $20\\text{ m}$. A bullet of mass $10\\text{ g}$, travelling in horizontal direction, hits the centre of the ball. After collision both travel independently. The ball hits the ground at a distance $30\\text{ m}$ and the bullet at a distance of $120\\text{ m}$ from the foot of the post. The value of initial velocity of the bullet will be (if $g = 10\\text{ m/s}^2$):",
+      "options": [
+        "$120\\text{ m/s}$",
+        "$60\\text{ m/s}$",
+        "$400\\text{ m/s}$",
+        "$360\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Time taken by both to fall through height $h = 20\\text{ m}$:</p>$$t = \\sqrt{\\frac{2h}{g}} = \\sqrt{\\frac{2\\times 20}{10}} = 2\\text{ s}$$<p>Horizontal speeds after collision are $v_1 = \\dfrac{30}{2} = 15\\text{ m/s}$ (ball) and $v_2 = \\dfrac{120}{2} = 60\\text{ m/s}$ (bullet). By conservation of horizontal momentum:</p>$$(0.01)u = (0.2)(15) + (0.01)(60) = 3 + 0.6 = 3.6 \\implies u = 360\\text{ m/s}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 30 Jan, 2023 (I)",
+      "questionHtml": "As per the given figure, a small ball $P$ slides down the quadrant of a circle and hits the other ball $Q$ of equal mass which is initially at rest. Neglecting the effect of friction and assuming the collision to be elastic, the velocity of ball $Q$ after collision will be ($g = 10\\text{ m/s}^2$):<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 230 140' width='230' height='140'><path d='M55,25 A80,80 0 0,0 135,105' fill='none' stroke='#0f172a' stroke-width='2.2'/><line x1='55' y1='25' x2='135' y2='25' stroke='#475569' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='135' y1='25' x2='135' y2='105' stroke='#475569' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='105' y1='105' x2='205' y2='105' stroke='#0f172a' stroke-width='2'/><path d='M110,105 L103,115 M125,105 L118,115 M140,105 L133,115 M155,105 L148,115 M170,105 L163,115 M185,105 L178,115 M200,105 L193,115' stroke='#475569' stroke-width='1.1'/><circle cx='59' cy='28' r='5' fill='#334155'/><circle cx='135' cy='99' r='5' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><line x1='143' y1='99' x2='170' y2='99' stroke='#0f172a' stroke-width='1.3'/><polygon points='170,96 177,99 170,102' fill='#0f172a'/><text x='42' y='26' font-size='12' font-family='sans-serif' fill='#0f172a'>P</text><text x='128' y='125' font-size='12' font-family='sans-serif' fill='#0f172a'>Q</text><text x='180' y='101' font-size='11' font-style='italic' font-family='serif' fill='#0f172a'>v = ?</text><text x='78' y='20' font-size='11' font-family='sans-serif' fill='#0f172a'>20 cm</text></svg></div>",
+      "options": [
+        "$0$",
+        "$0.25\\text{ m/s}$",
+        "$2\\text{ m/s}$",
+        "$4\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Speed of ball $P$ at the bottom after falling through $h = 20\\text{ cm} = 0.2\\text{ m}$:</p>$$v_P = \\sqrt{2gh} = \\sqrt{2 \\times 10 \\times 0.2} = 2\\text{ m/s}$$<p>Since both balls have equal mass and the collision is head-on elastic, they interchange velocities, so $v_Q = 2\\text{ m/s}$.</p>"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 25 Jan, 2023 (II)",
+      "questionHtml": "A body of mass $1\\text{ kg}$ collides head on elastically with a stationary body of mass $3\\text{ kg}$. After collision, the smaller body reverses its direction of motion and moves with a speed of $2\\text{ m/s}$. The initial speed of the smaller body before collision is ______ $\\text{ms}^{-1}$.",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Applying conservation of linear momentum (with $v$ as the velocity of the $3\\text{ kg}$ block after collision):</p>$$1\\cdot u_1 + 0 = -1(2) + 3v \\implies u_1 = 3v - 2$$<p>For an elastic collision ($e = 1$), velocity of separation equals velocity of approach:</p>$$v + 2 = u_1 \\implies v + 2 = 3v - 2 \\implies v = 2\\text{ m/s}$$<p>Substituting back gives $u_1 = 2 + 2 = 4\\text{ m/s}$.</p>"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 25 July, 2022",
+      "questionHtml": "Two billiard balls of mass $0.05\\text{ kg}$ each moving in opposite directions with $10\\text{ ms}^{-1}$ collide and rebound with the same speed. If the time duration of contact is $t = 0.005\\text{ s}$, then what is the force exerted on the ball due to each other?",
+      "options": [
+        "$100\\text{ N}$",
+        "$200\\text{ N}$",
+        "$300\\text{ N}$",
+        "$400\\text{ N}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Magnitude of change in momentum of either ball:</p>$$|\\Delta\\vec{p}| = m|v_f - v_i| = 0.05 \\times (10 - (-10)) = 1\\text{ kg}\\cdot\\text{m/s}$$<p>Average force exerted during contact time $\\Delta t = 0.005\\text{ s}$:</p>$$F_{\\text{avg}} = \\frac{|\\Delta\\vec{p}|}{\\Delta t} = \\frac{1}{0.005} = 200\\text{ N}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 29 June, 2022",
+      "questionHtml": "A body of mass $M$ at rest explodes into three pieces, in the ratio of masses $1 : 1 : 2$. Two smaller pieces fly off perpendicular to each other with velocities of $30\\text{ ms}^{-1}$ and $40\\text{ ms}^{-1}$ respectively. The velocity of the third piece will be:",
+      "options": [
+        "$15\\text{ ms}^{-1}$",
+        "$25\\text{ ms}^{-1}$",
+        "$35\\text{ ms}^{-1}$",
+        "$50\\text{ ms}^{-1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Let the masses be $m$, $m$, and $2m$. By conservation of linear momentum:</p>$$0 = m(30\\hat{i} + 40\\hat{j}) + 2m\\vec{v}$$$$\\vec{v} = -15\\hat{i} - 20\\hat{j}$$<p>Its magnitude is:</p>$$|\\vec{v}| = \\sqrt{(-15)^2 + (-20)^2} = \\sqrt{625} = 25\\text{ ms}^{-1}$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 31 Aug. 2021 (I)",
+      "questionHtml": "A body of mass $M$ moving at speed $V_0$ collides elastically with a mass '$m$' at rest. After the collision, the two masses move at angles $\\theta_1$ and $\\theta_2$ with respect to the initial direction of motion of the body of mass $M$. The largest possible value of the ratio $M/m$, for which the angles $\\theta_1$ and $\\theta_2$ will be equal, is:",
+      "options": [
+        "$4$",
+        "$1$",
+        "$3$",
+        "$2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let $\\theta_1 = \\theta_2 = \\theta$. By conservation of momentum perpendicular to the initial direction:</p>$$mv_1\\sin\\theta = Mv_2\\sin\\theta \\implies v_2 = \\frac{m}{M}v_1$$<p>Along the initial direction:</p>$$MV_0 = mv_1\\cos\\theta + M\\left(\\frac{mv_1}{M}\\right)\\cos\\theta = 2mv_1\\cos\\theta$$<p>Substituting into conservation of kinetic energy $\\frac{1}{2}MV_0^2 = \\frac{1}{2}mv_1^2 + \\frac{1}{2}Mv_2^2$:</p>$$\\frac{4m^2v_1^2\\cos^2\\theta}{M} = mv_1^2 + \\frac{m^2v_1^2}{M} \\implies 4\\cos^2\\theta = \\frac{M}{m} + 1$$<p>For the maximum value of $M/m$, set $\\cos\\theta = 1$:</p>$$\\frac{M}{m} = 4(1) - 1 = 3$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 2006",
+      "questionHtml": "A bomb of mass $16\\text{ kg}$ at rest explodes into two pieces of masses $4\\text{ kg}$ and $12\\text{ kg}$. The velocity of the $12\\text{ kg}$ mass is $4\\text{ ms}^{-1}$. The kinetic energy of the other mass is:",
+      "options": [
+        "$144\\text{ J}$",
+        "$288\\text{ J}$",
+        "$192\\text{ J}$",
+        "$96\\text{ J}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By conservation of momentum:</p>$$0 = -4v_1 + 12(4) \\implies v_1 = 12\\text{ ms}^{-1}$$<p>Kinetic energy of the $4\\text{ kg}$ piece:</p>$$K = \\frac{1}{2}m_1 v_1^2 = \\frac{1}{2}(4)(12)^2 = 288\\text{ J}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 31 Aug. 2021 (II)",
+      "questionHtml": "A block moving horizontally on a smooth surface with a speed of $40\\text{ m/s}$ splits into two parts with masses in the ratio of $1 : 2$. If the smaller part moves at $60\\text{ m/s}$ in the same direction, then the fractional change in kinetic energy is:",
+      "options": [
+        "$1/3$",
+        "$2/3$",
+        "$1/8$",
+        "$2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let the masses be $m$ and $2m$ (total $3m$). By conservation of momentum:</p>$$3m(40) = m(60) + 2mv \\implies v = 30\\text{ m/s}$$<p>Fractional change in kinetic energy:</p>$$\\frac{\\Delta K}{K_i} = \\frac{\\frac{1}{2}m(60)^2 + \\frac{1}{2}(2m)(30)^2 - \\frac{1}{2}(3m)(40)^2}{\\frac{1}{2}(3m)(40)^2} = \\frac{3600 + 1800 - 4800}{4800} = \\frac{600}{4800} = \\frac{1}{8}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 18 March, 2021 (I)",
+      "questionHtml": "A ball of mass $10\\text{ kg}$ moving with a velocity $10\\sqrt{3}\\text{ m/s}$ along the $x$-axis hits another ball of mass $20\\text{ kg}$ which is at rest. The second ball disintegrates into two equal pieces. One piece starts moving along $y$-axis with a speed of $10\\text{ m/s}$. The second piece starts moving at an angle of $30^\\circ$ with respect to the $x$-axis. The velocity of the ball moving at $30^\\circ$ with $x$-axis is $x\\text{ m/s}$. The configuration of pieces after collision is shown in the figure below. The value of $x$ to the nearest integer is ______.<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 240 165' width='240' height='165'><line x1='30' y1='80' x2='200' y2='80' stroke='#0f172a' stroke-width='1.5'/><polygon points='200,76 208,80 200,84' fill='#0f172a'/><line x1='105' y1='150' x2='105' y2='18' stroke='#0f172a' stroke-width='1.5'/><polygon points='101,18 105,10 109,18' fill='#0f172a'/><line x1='105' y1='80' x2='105' y2='36' stroke='#0f172a' stroke-width='1.8'/><polygon points='101,38 105,28 109,38' fill='#0f172a'/><circle cx='105' cy='22' r='4' fill='#0f172a'/><text x='56' y='24' font-size='11' font-family='sans-serif' fill='#0f172a'>y-axis</text><text x='114' y='22' font-size='11' font-family='sans-serif' fill='#0f172a'>Piece-1</text><text x='114' y='45' font-size='11' font-family='sans-serif' fill='#0f172a'>v&#8321; = 10 m/s</text><line x1='105' y1='80' x2='176' y2='121' stroke='#0f172a' stroke-width='1.8'/><polygon points='172,123 182,124 176,116' fill='#0f172a'/><circle cx='186' cy='127' r='4' fill='#0f172a'/><path d='M138,80 A33,33 0 0,1 134,97' fill='none' stroke='#0f172a' stroke-width='1.2'/><text x='140' y='96' font-size='11' font-family='sans-serif' fill='#0f172a'>30&#176;</text><text x='194' y='84' font-size='11' font-family='sans-serif' fill='#0f172a'>x-axis</text><text x='132' y='136' font-size='11' font-family='sans-serif' fill='#0f172a'>Piece-2</text><text x='194' y='132' font-size='11' font-style='italic' font-family='serif' fill='#0f172a'>v&#8322;</text></svg></div>",
+      "correctAnswer": 20,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Each piece of the second ball has mass $10\\text{ kg}$. By conservation of momentum along the $y$-axis:</p>$$0 = 10(10) - 10(x\\sin 30^\\circ)$$$$5x = 100 \\implies x = 20\\text{ m/s}$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 16 March, 2021 (II)",
+      "questionHtml": "A large block of wood of mass $M = 5.99\\text{ kg}$ is hanging from two long massless cords. A bullet of mass $m = 10\\text{ g}$ is fired into the block and gets embedded in it. The (block + bullet) then swing upwards, their centre of mass rising a vertical distance $h = 9.8\\text{ cm}$ before the (block + bullet) pendulum comes momentarily to rest at the end of its arc. The speed of the bullet just before collision is (take $g = 9.8\\text{ ms}^{-2}$):<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 260 150' width='260' height='150'><line x1='55' y1='18' x2='195' y2='18' stroke='#0f172a' stroke-width='2'/><path d='M60,18 L68,10 M75,18 L83,10 M90,18 L98,10 M105,18 L113,10 M120,18 L128,10 M135,18 L143,10 M150,18 L158,10 M165,18 L173,10 M180,18 L188,10' stroke='#475569' stroke-width='1.1'/><line x1='70' y1='18' x2='70' y2='100' stroke='#0f172a' stroke-width='1.5'/><line x1='150' y1='18' x2='150' y2='100' stroke='#0f172a' stroke-width='1.5'/><line x1='70' y1='18' x2='110' y2='78' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='150' y1='18' x2='190' y2='78' stroke='#64748b' stroke-width='1.2' stroke-dasharray='3,3'/><rect x='70' y='100' width='80' height='26' fill='#ffffff' stroke='#0f172a' stroke-width='1.8'/><rect x='110' y='78' width='80' height='26' fill='#e2e8f0' fill-opacity='0.35' stroke='#475569' stroke-width='1.3' stroke-dasharray='3,2'/><text x='104' y='118' font-size='13' font-style='italic' font-family='serif' fill='#0f172a'>M</text><line x1='18' y1='113' x2='58' y2='113' stroke='#0f172a' stroke-width='2'/><polygon points='58,109 67,113 58,117' fill='#0f172a'/><text x='32' y='106' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text><text x='24' y='128' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>v</text><line x1='205' y1='78' x2='205' y2='126' stroke='#0f172a' stroke-width='1.2'/><polygon points='202,84 205,77 208,84' fill='#0f172a'/><polygon points='202,120 205,127 208,120' fill='#0f172a'/><text x='212' y='106' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>h</text><line x1='150' y1='126' x2='210' y2='126' stroke='#64748b' stroke-width='1' stroke-dasharray='3,2'/><line x1='190' y1='78' x2='210' y2='78' stroke='#64748b' stroke-width='1' stroke-dasharray='3,2'/></svg></div>",
+      "options": [
+        "$821.4\\text{ m/s}$",
+        "$831.4\\text{ m/s}$",
+        "$841.4\\text{ m/s}$",
+        "$811.4\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By energy conservation after the collision:</p>$$(M+m)gh = \\frac{1}{2}(M+m)V_1^2 \\implies V_1 = \\sqrt{2gh}$$<p>By conservation of momentum during the collision:</p>$$mV = (M+m)V_1 \\implies V = \\left(\\frac{M+m}{m}\\right)\\sqrt{2gh}$$$$V = \\frac{5.99 + 0.01}{0.01}\\sqrt{2 \\times 9.8 \\times 9.8 \\times 10^{-2}} = 600 \\times 1.3856 \\approx 831.4\\text{ m/s}$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 24 Feb, 2021 (II)",
+      "questionHtml": "<p>Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.</p><p><b>Assertion A:</b> Body 'P' having mass $M$ moving with speed '$u$' has head-on collision elastically with another body 'Q' having mass '$m$' initially at rest. If $m \\ll M$, body 'Q' will have a maximum speed equal to '$2u$' after collision.</p><p><b>Reason R:</b> During elastic collision, the momentum and kinetic energy are both conserved.</p><p>In the light of the above statements, choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "Both A and R are correct and R is the correct explanation of A",
+        "A is not correct but R is correct",
+        "A is correct but R is not correct",
+        "Both A and R are correct but R is NOT the correct explanation of A"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>During an elastic collision both linear momentum and kinetic energy are conserved, which yields $e = 1$ (velocity of separation equals velocity of approach):</p>$$v_2 = \\left(\\frac{2M}{M+m}\\right)u$$<p>For $m \\ll M$, $v_2 \\approx 2u$. Hence both A and R are correct and R is the correct explanation of A.</p>"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 24 Feb, 2021 (I)",
+      "questionHtml": "A ball with a speed of $9\\text{ m/s}$ collides with another identical ball at rest. After the collision, the direction of each ball makes an angle of $30^\\circ$ with the original direction. The ratio of velocities of the balls after collision is $x : y$, where $x$ is ______.",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Conserving momentum perpendicular to the original direction ($y$-axis):</p>$$0 = mv_1\\sin 30^\\circ - mv_2\\sin 30^\\circ \\implies v_1 = v_2$$<p>So the ratio $v_1 : v_2 = 1 : 1$, giving $x = 1$.</p>"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 6 Sep, 2020 (I)",
+      "questionHtml": "Two bodies of the same mass are moving with the same speed, but in different directions in a plane. They have a completely inelastic collision and move together thereafter with a final speed which is half of their initial speed. The angle between the initial velocities of the two bodies (in degree) is ______.",
+      "correctAnswer": 120,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let each body have mass $m$, initial speed $v_0$, and make angle $\\theta$ with the direction of final velocity (so the angle between them is $2\\theta$). By momentum conservation:</p>$$2mv_0\\cos\\theta = 2m\\left(\\frac{v_0}{2}\\right) \\implies \\cos\\theta = \\frac{1}{2} \\implies \\theta = 60^\\circ$$<p>The angle between the two initial velocity vectors is $2\\theta = 120^\\circ$.</p>"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 2 Sep, 2020 (I)",
+      "questionHtml": "A particle of mass $m$ with an initial velocity $u\\hat{i}$ collides perfectly elastically with a mass $3m$ at rest. It moves with a velocity $v\\hat{j}$ after collision, then $v$ is given by:",
+      "options": [
+        "$v = \\sqrt{\\dfrac{2}{3}}u$",
+        "$v = \\dfrac{u}{\\sqrt{3}}$",
+        "$v = \\dfrac{u}{\\sqrt{2}}$",
+        "$v = \\dfrac{1}{\\sqrt{6}}u$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By conservation of linear momentum:</p>$$mu\\hat{i} = mv\\hat{j} + 3m\\vec{v}' \\implies \\vec{v}' = \\frac{u}{3}\\hat{i} - \\frac{v}{3}\\hat{j}$$<p>By conservation of kinetic energy:</p>$$\\frac{1}{2}mu^2 = \\frac{1}{2}mv^2 + \\frac{1}{2}(3m)\\left(\\frac{u^2}{9} + \\frac{v^2}{9}\\right)$$$$u^2 = v^2 + \\frac{u^2 + v^2}{3} \\implies \\frac{2}{3}u^2 = \\frac{4}{3}v^2 \\implies v = \\frac{u}{\\sqrt{2}}$$"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 9 Jan, 2020 (I)",
+      "questionHtml": "Two particles of equal mass $m$ have respective initial velocities $u\\hat{i}$ and $u\\left(\\dfrac{\\hat{i}+\\hat{j}}{2}\\right)$. They collide completely inelastically. The energy lost in the process is:",
+      "options": [
+        "$\\dfrac{1}{3}mu^2$",
+        "$\\dfrac{1}{8}mu^2$",
+        "$\\dfrac{3}{4}mu^2$",
+        "$\\sqrt{\\dfrac{2}{3}}mu^2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By conservation of linear momentum, the common final velocity is:</p>$$\\vec{v}_f = \\frac{m(u\\hat{i}) + m\\left(\\frac{u}{2}\\hat{i} + \\frac{u}{2}\\hat{j}\\right)}{2m} = \\frac{3u}{4}\\hat{i} + \\frac{u}{4}\\hat{j}$$<p>Initial and final kinetic energies are:</p>$$K_i = \\frac{1}{2}mu^2 + \\frac{1}{2}m\\left(\\frac{u^2}{4} + \\frac{u^2}{4}\\right) = \\frac{3}{4}mu^2$$$$K_f = \\frac{1}{2}(2m)\\left(\\frac{9u^2}{16} + \\frac{u^2}{16}\\right) = \\frac{5}{8}mu^2$$<p>Energy lost:</p>$$\\Delta K = K_i - K_f = \\frac{6}{8}mu^2 - \\frac{5}{8}mu^2 = \\frac{1}{8}mu^2$$"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 8 Jan, 2020 (I) NA",
+      "questionHtml": "A body $A$, of mass $m = 0.1\\text{ kg}$ has an initial velocity of $3\\hat{i}\\text{ ms}^{-1}$. It collides elastically with another body $B$ of the same mass which has an initial velocity of $5\\hat{j}\\text{ ms}^{-1}$. After collision, $A$ moves with a velocity $\\vec{v} = 4(\\hat{i} + \\hat{j})$. The energy of $B$ after collision is written as $\\dfrac{x}{10}\\text{ J}$. The value of $x$ is ______.",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since the collision is elastic, total kinetic energy is conserved:</p>$$\\frac{1}{2}m(3^2) + \\frac{1}{2}m(5^2) = \\frac{1}{2}m(4^2 + 4^2) + K_B$$$$K_B = \\frac{1}{2}(0.1)(9 + 25 - 32) = 0.1\\text{ J} = \\frac{1}{10}\\text{ J}$$<p>Hence $x = 1$.</p>"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 8 April, 2019 (II)",
+      "questionHtml": "A body of mass $m_1$ moving with an unknown velocity of $v_1\\hat{i}$, undergoes a collinear collision with a body of mass $m_2$ moving with a velocity $v_2\\hat{i}$. After collision, $m_1$ and $m_2$ move with velocities of $v_3\\hat{i}$ and $v_4\\hat{i}$, respectively. If $m_2 = 0.5m_1$ and $v_3 = 0.5v_1$, then $v_1$ is:",
+      "options": [
+        "$v_4 - \\dfrac{v_2}{2}$",
+        "$v_4 - v_2$",
+        "$v_4 - \\dfrac{v_2}{4}$",
+        "$v_4 + v_2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Applying conservation of linear momentum:</p>$$m_1v_1 + (0.5m_1)v_2 = m_1(0.5v_1) + (0.5m_1)v_4$$$$0.5v_1 = 0.5v_4 - 0.5v_2 \\implies v_1 = v_4 - v_2$$"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 2005",
+      "questionHtml": "A mass '$m$' moves with a velocity '$v$' and collides inelastically with another identical mass. After collision the 1st mass moves with velocity $\\dfrac{v}{\\sqrt{3}}$ in a direction perpendicular to the initial direction of motion. Find the speed of the 2nd mass after collision.<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 280 95' width='280' height='95'><circle cx='35' cy='45' r='7' fill='#0f172a'/><line x1='45' y1='45' x2='82' y2='45' stroke='#0f172a' stroke-width='1.8'/><polygon points='80,41 88,45 80,49' fill='#0f172a'/><text x='30' y='65' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text><text x='56' y='38' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>v</text><circle cx='118' cy='45' r='7' fill='#334155'/><text x='113' y='65' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text><text x='38' y='84' font-size='11' font-family='sans-serif' fill='#334155'>before collision</text><line x1='155' y1='12' x2='155' y2='82' stroke='#94a3b8' stroke-width='1' stroke-dasharray='4,3'/><line x1='192' y1='58' x2='192' y2='22' stroke='#0f172a' stroke-width='1.8'/><polygon points='188,24 192,16 196,24' fill='#0f172a'/><circle cx='192' cy='58' r='5' fill='#0f172a'/><text x='204' y='38' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>v/&#8730;3</text><text x='215' y='66' font-size='11' font-family='sans-serif' fill='#334155'>after collision</text></svg></div>",
+      "options": [
+        "$\\sqrt{3}v$",
+        "$v$",
+        "$\\dfrac{v}{\\sqrt{3}}$",
+        "$\\dfrac{2}{\\sqrt{3}}v$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Let the velocity of the second mass after collision be $\\vec{v}_1 = v_{1x}\\hat{i} + v_{1y}\\hat{j}$. By momentum conservation:</p>$$mv = mv_{1x} \\implies v_{1x} = v$$$$0 = \\frac{mv}{\\sqrt{3}} + mv_{1y} \\implies v_{1y} = -\\frac{v}{\\sqrt{3}}$$<p>Speed of the second mass:</p>$$v_1 = \\sqrt{v^2 + \\frac{v^2}{3}} = \\frac{2}{\\sqrt{3}}v$$"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 6 Sep, 2020 (II)",
+      "questionHtml": "Particle $A$ of mass $m_1$ moving with velocity $(\\sqrt{3}\\hat{i} + \\hat{j})\\text{ ms}^{-1}$ collides with another particle $B$ of mass $m_2$ which is at rest initially. Let $\\vec{V}_1$ and $\\vec{V}_2$ be the velocities of particles $A$ and $B$ after collision respectively. If $m_1 = 2m_2$ and after collision $\\vec{V}_1 = (\\hat{i} + \\sqrt{3}\\hat{j})\\text{ ms}^{-1}$, the angle between $\\vec{V}_1$ and $\\vec{V}_2$ is:",
+      "options": [
+        "$15^\\circ$",
+        "$60^\\circ$",
+        "$-45^\\circ$",
+        "$105^\\circ$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>By conservation of momentum with $m_1 = 2m_2$:</p>$$2m_2(\\sqrt{3}\\hat{i} + \\hat{j}) = 2m_2(\\hat{i} + \\sqrt{3}\\hat{j}) + m_2\\vec{V}_2$$$$\\vec{V}_2 = 2\\bigl[(\\sqrt{3}-1)\\hat{i} - (\\sqrt{3}-1)\\hat{j}\\bigr]$$<p>Note that $\\vec{V}_1$ makes $+60^\\circ$ with the $+x$-axis and $\\vec{V}_2$ makes $-45^\\circ$ with the $+x$-axis, so the angle between them is:</p>$$\\theta = 60^\\circ - (-45^\\circ) = 105^\\circ$$"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 4 Sep, 2020 (I)",
+      "questionHtml": "Blocks of masses $m, 2m, 4m$ and $8m$ are arranged in a line on a frictionless floor. Another block of mass $m$, moving with speed $v$ along the same line (see figure), collides with mass $m$ in perfectly inelastic manner. All the subsequent collisions are also perfectly inelastic. By the time the last block of mass $8m$ starts moving, the total energy loss is $p\\%$ of the original energy. Value of '$p$' is close to:<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 320 90' width='320' height='90'><defs><pattern id='hatch36' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='6' stroke='#475569' stroke-width='1.1'/></pattern></defs><line x1='18' y1='58' x2='302' y2='58' stroke='#0f172a' stroke-width='1.8'/><rect x='30' y='34' width='28' height='24' fill='url(#hatch36)' stroke='#0f172a' stroke-width='1.5'/><line x1='40' y1='24' x2='68' y2='24' stroke='#0f172a' stroke-width='1.5'/><polygon points='66,20 74,24 66,28' fill='#0f172a'/><text x='77' y='28' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>v</text><rect x='86' y='34' width='28' height='24' fill='url(#hatch36)' stroke='#0f172a' stroke-width='1.5'/><rect x='138' y='34' width='32' height='24' fill='url(#hatch36)' stroke='#0f172a' stroke-width='1.5'/><rect x='194' y='34' width='34' height='24' fill='url(#hatch36)' stroke='#0f172a' stroke-width='1.5'/><rect x='252' y='34' width='36' height='24' fill='url(#hatch36)' stroke='#0f172a' stroke-width='1.5'/><text x='39' y='75' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text><text x='95' y='75' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text><text x='146' y='75' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>2m</text><text x='203' y='75' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>4m</text><text x='262' y='75' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>8m</text></svg></div>",
+      "options": [
+        "$77$",
+        "$94$",
+        "$37$",
+        "$87$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Total mass after all collisions is $m + m + 2m + 4m + 8m = 16m$. By momentum conservation:</p>$$mv = 16mv' \\implies v' = \\frac{v}{16}$$<p>Ratio of final to initial kinetic energy:</p>$$\\frac{E_f}{E_i} = \\frac{\\frac{1}{2}(16m)(v/16)^2}{\\frac{1}{2}mv^2} = \\frac{1}{16}$$<p>Percentage energy loss:</p>$$p = \\left(1 - \\frac{1}{16}\\right)\\times 100 = \\frac{15}{16}\\times 100 = 93.75\\% \\approx 94\\%$$"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 3 Sep, 2020 (II)",
+      "questionHtml": "A block of mass $1.9\\text{ kg}$ is at rest at the edge of a table of height $1\\text{ m}$. A bullet of mass $0.1\\text{ kg}$ collides with the block and sticks to it. If the velocity of the bullet is $20\\text{ m/s}$ in the horizontal direction just before the collision, then the kinetic energy just before the combined system strikes the floor is (take $g = 10\\text{ m/s}^2$; assume no rotational motion and negligible energy loss after collision):",
+      "options": [
+        "$20\\text{ J}$",
+        "$21\\text{ J}$",
+        "$19\\text{ J}$",
+        "$23\\text{ J}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Velocity of the combined block-bullet system just after collision:</p>$$(0.1)(20) = (0.1 + 1.9)v \\implies v = 1\\text{ m/s}$$<p>By mechanical energy conservation during the fall of height $h = 1\\text{ m}$:</p>$$K_f = \\frac{1}{2}(2)(1)^2 + (2)(10)(1) = 1 + 20 = 21\\text{ J}$$"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JA-Adv. 2009",
+      "questionHtml": "Look at the drawing given in the figure which has been drawn with ink of uniform line-thickness. The mass of ink used to draw each of the two inner circles, and each of the two line segments is $m$. The mass of the ink used to draw the outer circle is $6m$. The coordinates of the centres of the different parts are: outer circle $(0, 0)$, left inner circle $(-a, a)$, right inner circle $(a, a)$, vertical line $(0, 0)$ and horizontal line $(0, -a)$. The $y$-coordinate of the centre of mass of the ink in this drawing is:<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 180 155' width='180' height='155'><line x1='85' y1='145' x2='85' y2='14' stroke='#0f172a' stroke-width='1' stroke-dasharray='4,3'/><polygon points='82,16 85,8 88,16' fill='#0f172a'/><line x1='18' y1='80' x2='156' y2='80' stroke='#0f172a' stroke-width='1' stroke-dasharray='4,3'/><polygon points='154,77 162,80 154,83' fill='#0f172a'/><circle cx='85' cy='80' r='50' fill='none' stroke='#0f172a' stroke-width='2'/><circle cx='65' cy='60' r='10' fill='none' stroke='#0f172a' stroke-width='1.5'/><circle cx='65' cy='60' r='2' fill='#0f172a'/><circle cx='105' cy='60' r='10' fill='none' stroke='#0f172a' stroke-width='1.5'/><circle cx='105' cy='60' r='2' fill='#0f172a'/><line x1='85' y1='64' x2='85' y2='96' stroke='#0f172a' stroke-width='1.8'/><line x1='66' y1='106' x2='104' y2='106' stroke='#0f172a' stroke-width='1.8'/><text x='91' y='18' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>y</text><text x='164' y='84' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>x</text></svg></div>",
+      "options": [
+        "$\\dfrac{a}{10}$",
+        "$\\dfrac{a}{8}$",
+        "$\\dfrac{a}{12}$",
+        "$\\dfrac{a}{3}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Computing the $y$-coordinate of the centre of mass across all five parts (total mass $6m + m + m + m + m = 10m$):</p>$$y_{\\text{cm}} = \\frac{6m(0) + m(a) + m(a) + m(0) + m(-a)}{10m} = \\frac{ma}{10m} = \\frac{a}{10}$$"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JA-Adv. 2002",
+      "questionHtml": "Two blocks of masses $10\\text{ kg}$ and $4\\text{ kg}$ are connected by a spring of negligible mass and placed on a frictionless horizontal surface. An impulse gives a velocity of $14\\text{ m/s}$ to the heavier block in the direction of the lighter block. The velocity of the centre of mass is:",
+      "options": [
+        "$30\\text{ m/s}$",
+        "$20\\text{ m/s}$",
+        "$10\\text{ m/s}$",
+        "$5\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Velocity of the centre of mass of the two-block system:</p>$$v_{\\text{cm}} = \\frac{m_1v_1 + m_2v_2}{m_1 + m_2} = \\frac{10(14) + 4(0)}{10 + 4} = \\frac{140}{14} = 10\\text{ m/s}$$"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JA-Adv. 2017",
+      "questionHtml": "Consider regular polygons with number of sides $n = 3, 4, 5\\dots$ as shown in the figure. The centre of mass of all the polygons is at height $h$ from the ground. They roll on a horizontal surface about the leading vertex without slipping and sliding as depicted. The maximum increase in height of the locus of the center of mass for each polygon is $\\Delta$. Then $\\Delta$ depends on $n$ and $h$ as:<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 360 115' width='360' height='115'><line x1='12' y1='96' x2='348' y2='96' stroke='#0f172a' stroke-width='1.5'/><polygon points='30,96 62,36 94,96' fill='none' stroke='#0f172a' stroke-width='1.6'/><polygon points='62,36 122,52 94,96' fill='none' stroke='#475569' stroke-width='1.2' stroke-dasharray='3,2'/><circle cx='62' cy='76' r='2' fill='#0f172a'/><line x1='52' y1='76' x2='52' y2='96' stroke='#0f172a' stroke-width='1'/><text x='41' y='89' font-size='11' font-style='italic' font-family='serif' fill='#0f172a'>h</text><path d='M62,76 Q92,38 118,58' fill='none' stroke='#0f172a' stroke-width='1.1' stroke-dasharray='2,2'/><rect x='152' y='52' width='44' height='44' fill='none' stroke='#0f172a' stroke-width='1.6'/><polygon points='196,96 227,65 196,34 165,65' fill='none' stroke='#475569' stroke-width='1.2' stroke-dasharray='3,2'/><circle cx='174' cy='74' r='2' fill='#0f172a'/><line x1='164' y1='74' x2='164' y2='96' stroke='#0f172a' stroke-width='1'/><text x='154' y='89' font-size='11' font-style='italic' font-family='serif' fill='#0f172a'>h</text><polygon points='258,96 248,66 274,46 300,66 290,96' fill='none' stroke='#0f172a' stroke-width='1.6'/><circle cx='274' cy='72' r='2' fill='#0f172a'/><line x1='265' y1='72' x2='265' y2='96' stroke='#0f172a' stroke-width='1'/><text x='255' y='89' font-size='11' font-style='italic' font-family='serif' fill='#0f172a'>h</text><path d='M274,72 Q305,40 330,68' fill='none' stroke='#0f172a' stroke-width='1.2'/><polygon points='326,68 332,74 333,65' fill='#0f172a'/></svg></div>",
+      "options": [
+        "$\\Delta = h\\sin^2\\left(\\dfrac{\\pi}{n}\\right)$",
+        "$\\Delta = h\\tan^2\\left(\\dfrac{\\pi}{2n}\\right)$",
+        "$\\Delta = h\\left(\\dfrac{1}{\\cos\\left(\\dfrac{\\pi}{n}\\right)} - 1\\right)$",
+        "$\\Delta = h\\sin\\left(\\dfrac{2\\pi}{n}\\right)$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For a regular $n$-sided polygon, the angle subtended by half a side at the centre is $\\dfrac{\\pi}{n}$. If the perpendicular distance (apothem) from the centre to a side is $h$, the circumradius (distance from centre to a vertex) is:</p>$$R = \\frac{h}{\\cos(\\pi/n)}$$<p>When rotating about the leading vertex, the centre of mass reaches its maximum height $h' = R$ directly above that vertex:</p>$$\\Delta = h' - h = h\\left(\\frac{1}{\\cos\\left(\\dfrac{\\pi}{n}\\right)} - 1\\right)$$"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JA-Adv. 2021",
+      "questionHtml": "<p><b>Question Stem:</b> A projectile is thrown from a point $O$ on the ground at an angle $45^\\circ$ from the vertical and with a speed $5\\sqrt{2}\\text{ m s}^{-1}$. The projectile at the highest point of its trajectory splits into two equal parts. One part falls vertically down to the ground, $0.5\\text{ s}$ after the splitting. The other part, $t$ seconds after the splitting, falls to the ground at a distance $x$ meters from the point $O$. The acceleration due to gravity $g = 10\\text{ ms}^{-2}$.</p><p>The value of $t$ is ______.</p>",
+      "correctAnswer": 0.5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The angle with the horizontal is $90^\\circ - 45^\\circ = 45^\\circ$. Time of flight before splitting would be:</p>$$T = \\frac{2u\\sin 45^\\circ}{g} = \\frac{2(5\\sqrt{2})(1/\\sqrt{2})}{10} = 1\\text{ s}$$<p>At the highest point (time $T/2 = 0.5\\text{ s}$), the explosion imparts only horizontal impulse since the first part falls vertically down from rest in $0.5\\text{ s}$.</p><p>Thus the second part also has zero initial vertical velocity at the highest point and reaches the ground in the same time:</p>$$t = 0.5\\text{ s}$$"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JA-Adv. 2021",
+      "questionHtml": "<p><b>Question Stem:</b> A projectile is thrown from a point $O$ on the ground at an angle $45^\\circ$ from the vertical and with a speed $5\\sqrt{2}\\text{ m s}^{-1}$. The projectile at the highest point of its trajectory splits into two equal parts. One part falls vertically down to the ground, $0.5\\text{ s}$ after the splitting. The other part, $t$ seconds after the splitting, falls to the ground at a distance $x$ meters from the point $O$. The acceleration due to gravity $g = 10\\text{ ms}^{-2}$.</p><p>The value of $x$ is ______.</p>",
+      "correctAnswer": 7.5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The horizontal range of the unexploded projectile is:</p>$$R = \\frac{2u_x u_y}{g} = \\frac{2(5)(5)}{10} = 5\\text{ m}$$<p>At the highest point ($x = R/2 = 2.5\\text{ m}$), by conservation of horizontal momentum:</p>$$2m(5) = m(0) + mv \\implies v = 10\\text{ m/s}$$<p>In $t = 0.5\\text{ s}$ after splitting, the second part travels an extra horizontal distance $v t = 10 \\times 0.5 = 5\\text{ m}$, so:</p>$$x = \\frac{R}{2} + vt = 2.5 + 5 = 7.5\\text{ m}$$"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JA-Adv. 2011",
+      "questionHtml": "A ball of mass $0.2\\text{ kg}$ rests on a vertical post of height $5\\text{ m}$. A bullet of mass $0.01\\text{ kg}$, travelling with a velocity $V\\text{ m/s}$ in a horizontal direction, hits the centre of the ball. After the collision, the ball and bullet travel independently. The ball hits the ground at a distance of $20\\text{ m}$ and the bullet at a distance of $100\\text{ m}$ from the foot of the post. The initial velocity $V$ of the bullet is:<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 240 140' width='240' height='140'><line x1='30' y1='115' x2='220' y2='115' stroke='#0f172a' stroke-width='1.6'/><line x1='70' y1='115' x2='70' y2='28' stroke='#0f172a' stroke-width='2'/><circle cx='70' cy='24' r='4.5' fill='#ffffff' stroke='#0f172a' stroke-width='1.6'/><line x1='32' y1='24' x2='58' y2='24' stroke='#0f172a' stroke-width='1.6'/><polygon points='56,20 64,24 56,28' fill='#0f172a'/><text x='24' y='18' font-size='11' font-family='sans-serif' fill='#0f172a'>V m/s</text><path d='M70,24 Q102,24 115,115' fill='none' stroke='#0f172a' stroke-width='1.3' stroke-dasharray='4,2'/><path d='M70,24 Q158,24 185,115' fill='none' stroke='#0f172a' stroke-width='1.3'/><text x='62' y='132' font-size='11' font-style='italic' font-family='serif' fill='#0f172a'>O</text><text x='108' y='132' font-size='11' font-family='sans-serif' fill='#0f172a'>20</text><text x='174' y='132' font-size='11' font-family='sans-serif' fill='#0f172a'>100</text><text x='36' y='74' font-size='11' font-family='sans-serif' fill='#334155'>h = 5 m</text></svg></div>",
+      "options": [
+        "$250\\text{ m/s}$",
+        "$250\\sqrt{2}\\text{ m/s}$",
+        "$400\\text{ m/s}$",
+        "$500\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Time of fall from height $h = 5\\text{ m}$:</p>$$t = \\sqrt{\\frac{2h}{g}} = \\sqrt{\\frac{2 \\times 5}{10}} = 1\\text{ s}$$<p>Horizontal speeds after collision are $v_{\\text{ball}} = 20\\text{ m/s}$ and $v_{\\text{bullet}} = 100\\text{ m/s}$. By conservation of linear momentum:</p>$$0.01V = 0.2(20) + 0.01(100) = 4 + 1 = 5 \\implies V = 500\\text{ m/s}$$"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JA-Adv. 2007",
+      "questionHtml": "<p><b>Statement-I:</b> In an elastic collision between two bodies, the relative speed of the bodies after collision is equal to the relative speed before the collision.</p><p><b>Statement-II:</b> In an elastic collision, the linear momentum of the system is conserved.</p>",
+      "options": [
+        "Statement-I is True, Statement-II is True; Statement-II is a correct explanation for Statement-I",
+        "Statement-I is True, Statement-II is True; Statement-II is not a correct explanation for Statement-I",
+        "Statement-I is True, Statement-II is False",
+        "Statement-I is False, Statement-II is True"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For an elastic collision, coefficient of restitution $e = 1$, which implies:</p>$$\\vec{v}_2 - \\vec{v}_1 = \\vec{u}_1 - \\vec{u}_2$$<p>So Statement-I is true. Linear momentum is conserved in all isolated collisions (elastic and inelastic), so Statement-II is also true, but it alone does not explain Statement-I (energy conservation is also required). Note: the PDF prints <em>Ans. (2, 4)</em>, while the solution proves Option (B).</p>"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JA-Adv. 2009",
+      "questionHtml": "Three objects $A$, $B$ and $C$ are kept in a straight line on a frictionless horizontal surface. These have masses $m$, $2m$ and $m$, respectively. The object $A$ moves towards $B$ with a speed $9\\text{ m/s}$ and makes an elastic collision with it. Thereafter, $B$ makes completely inelastic collision with $C$. All motions occur on the same straight line. Find the final speed (in m/s) of the object $C$.<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 260 85' width='260' height='85'><line x1='25' y1='58' x2='235' y2='58' stroke='#0f172a' stroke-width='1.8'/><rect x='55' y='30' width='28' height='28' fill='#ffffff' stroke='#0f172a' stroke-width='1.6'/><text x='63' y='48' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text><text x='64' y='74' font-size='12' font-family='sans-serif' fill='#0f172a'>A</text><rect x='110' y='24' width='36' height='34' fill='#ffffff' stroke='#0f172a' stroke-width='1.6'/><text x='119' y='45' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>2m</text><text x='123' y='74' font-size='12' font-family='sans-serif' fill='#0f172a'>B</text><rect x='172' y='30' width='28' height='28' fill='#ffffff' stroke='#0f172a' stroke-width='1.6'/><text x='180' y='48' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text><text x='181' y='74' font-size='12' font-family='sans-serif' fill='#0f172a'>C</text><line x1='85' y1='20' x2='103' y2='20' stroke='#0f172a' stroke-width='1.4'/><polygon points='101,16 108,20 101,24' fill='#0f172a'/><text x='72' y='15' font-size='10' font-family='sans-serif' fill='#0f172a'>9 m/s</text></svg></div>",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>After the elastic collision between $A(m)$ and $B(2m)$, the speed acquired by $B$ is:</p>$$v_B = \\left(\\frac{2m}{m + 2m}\\right)u = \\frac{2}{3}\\times 9 = 6\\text{ m/s}$$<p>Next, $B(2m)$ collides completely inelastically with $C(m)$ at rest:</p>$$(2m)(6) + m(0) = (2m + m)v_C \\implies v_C = 4\\text{ m/s}$$"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JA-Adv. 2010",
+      "questionHtml": "<p>A point mass of $1\\text{ kg}$ collides elastically with a stationary point mass of $5\\text{ kg}$. After their collision, the $1\\text{ kg}$ mass reverses its direction and moves with a speed of $2\\text{ m/s}$. Consider the following statements for the system of these two masses:</p><p>(I) Total momentum of the system is $3\\text{ kg m/s}$<br/>(II) Momentum of $5\\text{ kg}$ mass after collision is $4\\text{ kg m/s}$<br/>(III) Kinetic energy of the centre of mass is $0.75\\text{ J}$<br/>(IV) Total kinetic energy of the system is $4\\text{ J}$</p><p>Which of the above statements is/are correct?</p>",
+      "options": [
+        "Both (I) and (III)",
+        "Both (I) and (II)",
+        "Both (II) and (IV)",
+        "All (I), (II), (III) and (IV)"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $u$ be the initial speed of the $1\\text{ kg}$ mass and $v$ be the speed of the $5\\text{ kg}$ mass after collision. From $e = 1$ and momentum conservation:</p>$$u = v + 2,\\qquad u = 5v - 2$$$$v + 2 = 5v - 2 \\implies v = 1\\text{ m/s},\\quad u = 3\\text{ m/s}$$<p>Checking each statement:</p>$$P_{\\text{sys}} = 1 \\times 3 = 3\\text{ kg m/s}\\quad\\text{(I is correct)}$$$$P_{5\\text{ kg}} = 5 \\times 1 = 5\\text{ kg m/s}\\quad\\text{(II is incorrect)}$$$$K_{\\text{cm}} = \\frac{P_{\\text{sys}}^2}{2(m_1+m_2)} = \\frac{9}{12} = 0.75\\text{ J}\\quad\\text{(III is correct)}$$$$K_{\\text{total}} = \\frac{1}{2}(1)(3)^2 = 4.5\\text{ J}\\quad\\text{(IV is incorrect)}$$<p>Therefore, statements (I) and (III) are correct.</p>"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JA-Adv. 2013",
+      "questionHtml": "A bob of mass $m$, suspended by a string of length $\\ell_1$, is given a minimum velocity required to complete a full circle in the vertical plane. At the highest point, it collides elastically with another bob of mass $m$ suspended by a string of length $\\ell_2$, which is initially at rest. Both the strings are massless and inextensible. If the second bob, after collision, acquires the minimum speed required to complete a full circle in the vertical plane, the ratio $\\dfrac{\\ell_1}{\\ell_2}$ is ______.",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>To just complete a vertical circle of radius $\\ell_1$, the first bob has speed $\\sqrt{g\\ell_1}$ at its highest point. Since the two bobs have equal mass and collide elastically, they interchange velocities.</p><p>For the second bob to just complete a vertical circle of radius $\\ell_2$ starting from its lowest point, it needs speed $\\sqrt{5g\\ell_2}$:</p>$$\\sqrt{g\\ell_1} = \\sqrt{5g\\ell_2} \\implies \\frac{\\ell_1}{\\ell_2} = 5$$"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JA-Adv. 2014",
+      "questionHtml": "A tennis ball is dropped on a horizontal smooth surface. It bounces back to its original position after hitting the surface. The force on the ball during the collision is proportional to the length of compression of the ball. Which one of the following sketches describes the variation of its kinetic energy $K$ with time $t$ most appropriately? The figures are only illustrative and not to the scale.",
+      "options": [
+        "<img src='data:image/webp;base64,UklGRmYEAABXRUJQVlA4IFoEAADwGwCdASqxAFcAPmEskUYkIqGhLPWIMIAMCWkAFtA+RP6N2b/2vll8UnaLfVz8f/Q+K3a8/y+8EYi7xb+O9CPqN/kPU9/S/8vxwlAD+Rf0n/Q/1/8bvjH/5P7d56Pyv/O/9b3Df5R/Vf91/a+zl6Dv7AEHIGY5xuc0+4WuW5sXt+kwuMjofALXwl0bHmr4nq7XVZHyy0qBDoi45meTA8ebIt7eVOJgcSWOK/tDX+aU0YR07b6ZKCCSeTLJtEHfQd1VnsDFI12Uy2poZxSmicy5xz8th99bhCUp8aYyQfVtkwuLldoHLmKAAP7to9tVZiYyXwlu4Ap9iuAOV7RB8+VS3sk4n4E4ish1S26xJjpe7lFgBW2BMcCPYUPITLUNI2Ccm6XtACNFIIwzrx4c4hS8RFZ5lvx/GAO/8Tf8RG3xU+Bj5pIKZEd41de09SoS7C8qXUGdwJE5bghQezTtS+WAZt/LceBIy+cFodc3ptflq3qwgrL00aYf9pf8tmMRzS/G4qYd3LofPc1xgwWb2hwjLht3k5qvjV2kHuzhiPo+lFRn/5MGuiiaC9VS9r8kHTIuy60BGZXepM8mqmnz8DpQtc1cl1dRa/9KQPpUZZf9r2XUVO6ulYVZ5qZ9Vx9663q4j2lbvObDwwPAcUukByjN7+3/UyJ2nes/4zJH99Ax+X1DivHjLH6mf/P8XqmYkGrXl3+23B9o8D07BAIGNQQuHXrWXGWXEuoy/a6253s3stCPxLePsoL+dSH1V1Nc5qOt24i9zniR8X5Vk7PUwoPLy7RcNzmmM34RWhirSqe/W5hhrAlOQX//r+C7lh3ioysy7R3SZNtCxaFB/55BeQX/6ijn2jzEfGh4AAt9xsRQjRRjaPQzket2JU2kAprmtP2P9frkJNBda999xPZn9oCIJOtqaTtrw7K+3eCOGY3HYB3JfVKSjGbmsiVD75FcXdfsPkLGoNM5/ZyTmxMMGmtlFdXk7oHsLTuiPR/l5ZGnzmhOAXooLJQMYfrbStIlMhWhPYcNKwP3ffLEZslGW1ntbels8CYPNsG/tzcmPbNcsfecJxsQyA1FGTzpa9RQOyVFF+QxlSjrz4do8avfp+H1zaKgSuCYSkcaScMOQwYrDg+8MHauf+0tgKCZetg2Nod9WovZkKrXoibVhOx4E+a8tq4dVcT2brUJ59tBC9iUgiLryMYBCIRekzw53kT7U1EX4dcs4IDe3ZzbWtAUvX5t7KF2kRPJTC+o6Sdt+tqJCpoaMLdvFY2Yer96jTyes8qvhbycBKUFQeIWCzQaP9TeavOOSymn8k+S/zV+VrT375FzCCaivpUrjxN29lPpv5eKktassaiaQazqSg/WzOssEYTDa0qEdHIKc1r5WLrfecQD2gYV1R5BHApaiKzTJ5C0Zaq4/3frA48xrq/y56Haanx3AaX3Nad9RklWrAu5p4EvYwEEqQUZVdZk9JuE7tyoLcZZpHwoQAAA' alt='Option A graph' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,UklGRkwEAABXRUJQVlA4IEAEAADwGgCdASqxAFcAPmEwlUYkIyIhKPZpYIAMCWkAFtA+M/6B2d/5PoEPFzyr5DPq/9+4V9hLeYsj/czzE/AB6SH5S8wNQA/kn9P/w/27/Dz/qf5Pz3fQ//D9w3+Vf1//Yf2bsv+jSUs1ulx6iIMjMkS1K57cFXp9NaHu3Mx/yV2wWT+J5SoAAYEHSAoeld69WlUsMkNrag5tE8VLpAJ3rcWCx4HKwpbBJwLLA9TSRiTggq1tC39Gh43tStYEMfkS6T8oVP54wL7mKUgOINYD+SPNeLFwnh/XSAJGJDXa41zsAAD+7XLYZ6DF9ChZsB9ofJ/TfMwpZr2G96J0WBvOlltHzu49EYwkr+Z+MSGnKFMXRHRc/U9/Fnp9t7695WAAe0yHzBpPhprTzN/H9DHz9asnUgacfXReinOhoHDY7c+cnz/b/AoTIQ1RLNYDPGMj8+xO2CkTGVZtFbWrkK825Wp+dEJLCRd4z1O/dFDJiJ81tv1onMa4OLwm24LxB9O7Za2OH3MUpamAYHUHENGtkctPNu/+kbyFEwcrT9PM5Lnd/3exLID+9Le2tGLf+NHt5JSBGjlvNYgy0quMPT8AbHhF8aqLkMZ6EH1v8gnz3BgvCUYasaaVkBmRkmrBGhdFLMpbPs/SeceCbkevMF7F8xptHkliuZg7XTaPotpd5osk3/+DRFFa11XPi6cqstekX5ker7c2L+LoTa2Tm8r++lSZUXB2DEVUFfat5H7DsJciiniGpB+PSkkTjVzXg7X0i8ZBSdPN8BGlU7p2QL6uIR+aHGxfmbXGKhJkkjWE/YSl9qStsk0qR8abn7p57cBHw7wFOnLv9DlqScnpDPzZkelVCDKFgu/xmnJXRo9xHh9X9QMHaJyOL5x1YfuV+QeBX64dYx4J64HmUody2k9Io9/6oe5Pgv6eETu0riE/GeJbWLkofUdF3GLKNCGj5+2bFfHdbjdLXCCRgQZXj/zB0r+g1hAjV7MsM69vD7U15MRUL7sJAxMCohYb55EST2i1ZrdFQ6h0YqSQ5FwcNfsP6dcKPTFVLNAiKhSXBqxXOY0W0U6cMnYUcFqx1t5rVoHYCtaokMRNAgHvg29aC+/pZJSLpj0r6XQB8rsXVoxGD/4rCcJP/MQSqPNspuLYY+5kaXvxWst772wnETG7dg4HAA1IdSZ2Fz/wDAguiv2jBNw0rJfDB2sO8w1dHT/YB2HBo9oYL1OXmO6Uck39Vw38bjnJ3zZg3g1cQNYMirlAh/gl5fQsegsOEIRyOIO2lzlT+tEwWFJn1d4B8hTLdiYV37DtyXStjTAZJY3Dut+2rU30x00HByiY+wTwZJBELdIhSrDuzwCIlGKb9IHBTf3GHm4us+kZcp8Gwy54sxViRczQ2CzLBoaX8+VxARi00mrLXMcyCNYDKqrlUSYajUZiQPBNjozMdzZL/46yHjq4YAAAAA==' alt='Option B graph' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,UklGRiwDAABXRUJQVlA4ICADAACwFACdASqxAFcAPmEslEakIqIhLBVYAIAMCWlu3Qpofpz1hcbluA7cz5Thbl2nqHjWou/9n6V/+b9zPtl+f/+T7hv6o/8TsAejl+po8mtxFGyyawAFuHtOJiK4cMO2RxOd/ZB+RRX9u+kgJINCJZxnYE0lLp9HlnDtRrPpM0hDeHdJmA4as5Ug80cHEev0E51SR/bg9J4CRibC1mx9Af1TT3/bcYqPzMZWYUOXRQAA/vtogKVAZUqIs5eITt//PdE+Ss4mNjcLzdp80L2ZfTmt3Gz4Xd5s5I8IHzP48D/8P4AqVTIp8XIKGRDRJFsxII5b+B/lE1jUYZFyc8qaHlMPSDNo07Ib/6xQs3aHMwj4WGOf0PpQj82ygr8PcME2nK7LJsO/RCZZGQNs/EhgtWMfyTKvELxH0PPFItFyjDSH5LX88KiTf+fDwwxZKRhAd03pPxeWT7XpTc0F1Rquj9PTMEm8hLeTZ8SiOb03Vzyd/5NF77IJ+NFbwKxuuUd7xfXhyeoZ/DY+HSjOLqzaA1y7o11rLYunF5E9A4b9PUm0Ekh/v2oENPsQAeTbGImJSm/IrinWlEeFErvO05ts3/wUfA5r1CTpYIblWdioNrqblWsv01XcJbPxUtwZ9zp6fBJGMjj9JWUtMHbY6LgZ/BeKlg6Kqo5ObtE7gz9Ql9e32/H0VNY0H3seHlUd4gpoJRawULqJzas1OkduNnxiF1b/bPu77gjZjq/CdLF3rsJilwGtixdCqrf/zmNrg9Fh2JBF6ZfYu7I4514FCezzChxDeLrQDypxRY0u/ST2WhIvdQ7/2/zLiAy4sfa62zGVp3BMJ62qdu23yYoBjJikU1B559JujY0snQ/XqAn+P9LuK4IIMYh6UTMsNe5eScKV7/9tlDs7CYz8cbpl8XGPeg/9sLf0qY05DX1iTV1HANeevbHp6NAG+yH6F8BHR683/+B0ONJWnMZOsd/EWuC6ZS7V79LKeW09zukv0xOOckBFCeXaFxSAxwgyxTXqp6wbP+evJTS7OdLQILKXcdvpH2RVzw1uD/Q7S+XMPWOaEAAAAA==' alt='Option C graph' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,UklGRmIEAABXRUJQVlA4IFYEAAAQGwCdASqxAFoAPmEwk0ckIyIhJBVayIAMCWkAFec/0ns7/wHRAePfY30Wf0DVlfgPyo9Vbpq5H/z2kSf6T8s+b7oAflL/af0v8jvhe/uf8F5x/on/mf4P4DP5F/Uv+r/bvaV9YH7Dew1+wpPaIelNNbzNiAxAOoV6EdHtomSzA5DPakYSDNvAHJTZR7X+wpS3qp9LTj6cM4ozlczYd/uLDfTgzkTrdvCllahi9NgMEe4V6pqcqCi0RcDnR/ebl6ly8Kt4s7+k0Plku3CeIW6OF9ImSj2maWcCMVpdnMOjUAAA/vz0VX50f/lWY3/lwoQf9soFRAD9/7EIgAPey1ojaINF/jHRHNMmtyxIu6PGxEaxGYljAZSVM3ZzzzCYeH9tylPSSxlQ8lkbfUF8e6MWDjQlzqp1g50OPGR+Bs7zjDmE7lX2+GmrJ2e0nFBV6pehyBMwxNf/dHaEvFnSdRpyj+lX5xzyI25xdoX0lKJ5fVwHj+/7IHMUVWS8bLXIADxIqjdTmWG7Q3garECICC2apPvltC2T34wWj+6+2+F0HjRy+fE2PXrRjWRKuZgF35IPqoufTfm2XcO42n0Xak+aCMCaAF0KuI6vEfTnUB0Hs+Hilww1/qBHirWtKuj85o82+TdJ6+oJDxatxc94n2VDbFtbkXsmUYsvQtaIW3e4W6N0ivXBw+Gdr2TCggFw3dTTYPL//Cz8IfDzfLwGGuUgfyrHJp80Yd1niGQSfcY/8/Q7QpIJrza+0YQRcywoIJi/sd7JQ6jpp5gSN8MAlUQ9+2T2kDiCxe/6vWCic+PMJZELumgQUw/wQ4j0/Nf+QTJIRDqJ0AGkDBaHgmn6CxiN8f+2a8ioEC6EjwVeTTS8iSKsa2N5OUX2hh920zlV5fUJAopQGTkdY9RMp0nwG6zmD+x78lh8gIxu2fyVTXu3MUC18VrjNmj/+Kzvy0vekO1//r2bWV2RozbvrOSA5+gfcPg5ld3b1Y47QkkJwGO5wJ8/BF2BYxpDzdzhsojSLx3ioe2O1KCZ+9u/Vu+NoXao9Kfl/Pi2JKKPoZxzuEBGyoLjZBMBA5c8AKGfgxQbObsb9+38Gg16etck83RXtc8h+jiiIR3PZTkEn/LhUagnhRuA6gyMvUv33DKOF7M98qD9Fb1uzf3ce4aIJZuBNuT0gftUF5Z3/j+J2HPbnAFKVrsOcXAD4bGTetjvPTQIw2nAUyoWOw7I3cWnrunoV2yXoY77w91Bi3g7fJ1TGX0y5s78ll5A5uDgNfYKgD9qZptgJC3C7U8c1Xc9g+FK4r4a88XlHzm39xM2ADPQEJhnb+QP6dby3cE9ZwEvaaepYMGekXIBY1WHZJq+fYqOQWF6Ofp3oa3duID3ZuBfQnLexLoMAzr8lOrqAMml6uIzdMRc8hQuN/G5fxcLG/MYhpEgf6fSbATWBEAjhsaNn4IIAYfG6LldTFa7uy2fwH+O2ShqWDAAAAA=' alt='Option D graph' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Before hitting the surface, the ball falls freely under gravity ($v = gt$), so its kinetic energy increases parabolically (concave upward):</p>$$K = \\frac{1}{2}mg^2 t^2 \\propto t^2$$<p>During collision, the restoring force is Hookean ($F \\propto x$), so the motion is SHM-like: kinetic energy rapidly converts to elastic potential energy (dropping to zero smoothly) and then rises back symmetrically. After leaving the surface, it decelerates under gravity, decreasing parabolically back to zero. This matches graph (B).</p>"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JA-Adv. 2018",
+      "questionHtml": "A ball is projected from the ground at an angle of $45^\\circ$ with the horizontal surface. It reaches a maximum height of $120\\text{ m}$ and returns to the ground. Upon hitting the ground for the first time, it loses half of its kinetic energy. Immediately after the bounce, the velocity of the ball makes an angle of $30^\\circ$ with the horizontal surface. The maximum height it reaches after the bounce, in metres, is ______.",
+      "correctAnswer": 30,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Before the bounce, the maximum height reached is:</p>$$H = \\frac{u^2\\sin^2 45^\\circ}{2g} = \\frac{u^2}{4g} = 120\\text{ m}$$<p>After losing half its kinetic energy, the speed becomes $v = u/\\sqrt{2}$, launched at angle $30^\\circ$:</p>$$h = \\frac{v^2\\sin^2 30^\\circ}{2g} = \\frac{(u^2/2)(1/4)}{2g} = \\frac{u^2}{16g} = \\frac{H}{4} = \\frac{120}{4} = 30\\text{ m}$$"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JA-Adv. 2025",
+      "questionHtml": "In a scattering experiment, a particle of mass $2m$ collides with another particle of mass $m$, which is initially at rest. Assuming the collision to be perfectly elastic, the maximum angular deviation $\\theta$ of the heavier particle, as shown in the figure, in radians is:<div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 260 130' width='260' height='130'><line x1='25' y1='68' x2='225' y2='68' stroke='#475569' stroke-width='1.1' stroke-dasharray='4,3'/><circle cx='48' cy='68' r='5' fill='#0f172a'/><line x1='53' y1='68' x2='115' y2='68' stroke='#0f172a' stroke-width='1.8'/><polygon points='113,64 121,68 113,72' fill='#0f172a'/><text x='40' y='56' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>2m</text><circle cx='145' cy='68' r='4' fill='#334155'/><text x='132' y='62' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text><line x1='145' y1='68' x2='196' y2='26' stroke='#0f172a' stroke-width='1.7' stroke-dasharray='4,2'/><polygon points='191,25 200,23 196,31' fill='#0f172a'/><text x='176' y='24' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>2m</text><path d='M168,68 A23,23 0 0,0 163,53' fill='none' stroke='#0f172a' stroke-width='1.2'/><text x='172' y='61' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>&#952;</text><line x1='145' y1='68' x2='184' y2='106' stroke='#0f172a' stroke-width='1.7'/><polygon points='179,106 188,110 185,101' fill='#0f172a'/><text x='166' y='118' font-size='12' font-style='italic' font-family='serif' fill='#0f172a'>m</text></svg></div>",
+      "options": [
+        "$\\pi$",
+        "$\\tan^{-1}\\left(\\dfrac{1}{2}\\right)$",
+        "$\\dfrac{\\pi}{3}$",
+        "$\\dfrac{\\pi}{6}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In a 2D elastic collision where mass $m_1 = 2m$ strikes stationary mass $m_2 = m$, the maximum scattering angle $\\theta_{\\max}$ of the heavier particle satisfies:</p>$$\\sin\\theta_{\\max} = \\frac{m_2}{m_1} = \\frac{m}{2m} = \\frac{1}{2}$$<p>Thus:</p>$$\\theta_{\\max} = \\frac{\\pi}{6}\\text{ rad}$$"
+    },
+    {
+      "id": "q51",
+      "number": 51,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JA-Adv. 2018",
+      "questionHtml": "A solid horizontal surface is covered with a thin layer of oil. A rectangular block of mass $m = 0.4\\text{ kg}$ is at rest on this surface. An impulse of $1.0\\text{ N s}$ is applied to the block at time $t = 0$ so that it starts moving along the $x$-axis with a velocity $v(t) = v_0 e^{-t/\\tau}$, where $v_0$ is a constant and $\\tau = 4\\text{ s}$. The displacement of the block, in metres, at $t = \\tau$ is ______. (Take $e^{-1} = 0.37$.)",
+      "correctAnswer": 6.3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Initial velocity from the applied impulse $J = 1.0\\text{ N s}$:</p>$$v_0 = \\frac{J}{m} = \\frac{1.0}{0.4} = 2.5\\text{ m/s}$$<p>Integrating velocity from $t = 0$ to $t = \\tau$:</p>$$x = \\int_0^\\tau v_0 e^{-t/\\tau}\\,dt = v_0\\left[-\\tau e^{-t/\\tau}\\right]_0^\\tau = v_0\\tau(1 - e^{-1})$$$$x = 2.5 \\times 4 \\times (1 - 0.37) = 10 \\times 0.63 = 6.30\\text{ m}$$"
+    }
+  ]
+}
