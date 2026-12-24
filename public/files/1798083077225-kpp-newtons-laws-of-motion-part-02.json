@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "kpp-newtons-laws-of-motion-part-02",
+  "title": "Final Revision KPP — Newton's Laws of Motion (Part 02)",
+  "subtitle": "20 JEE Main PYQs (Language Cracking) | Lakshya JEE 2027 | By Saleem Sir",
+  "subject": "Physics",
+  "tags": [
+    "Newton's Laws of Motion",
+    "NLM",
+    "KPP",
+    "Lakshya JEE 2027",
+    "PYQ"
+  ],
+  "config": {
+    "defaultDurationMinutes": 45,
+    "defaultPerQuestionTimeSec": 135,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Newton's Laws of Motion (Part 02) — Q1–Q20"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - January 23, 2026 (II)",
+      "questionHtml": "A block is sliding down on an inclined plane of slope $\\theta$ and at an instant $t = 0$ this block is given an upward momentum so that it starts moving up on the inclined surface with velocity $u$. The distance ($S$) travelled by the block before its velocity becomes zero, is _____.<br/>($g$ = gravitational acceleration)",
+      "options": [
+        "$\\dfrac{2u^2}{g\\cos\\theta}$",
+        "$\\dfrac{u^2}{\\sqrt{2}g\\cos\\theta}$",
+        "$\\dfrac{u^2}{2g\\sin\\theta}$",
+        "$\\dfrac{u^2}{2g\\cos\\theta}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>While the block moves up the smooth incline, gravity pulls it downward along the plane:</p>$$F = -mg\\sin\\theta \\implies a = -g\\sin\\theta$$<p>Using the third equation of motion with $v_i = u$ and $v_f = 0$:</p>$$v_f^2 = v_i^2 + 2aS$$$$0^2 = u^2 + 2(-g\\sin\\theta)S$$$$S = \\frac{u^2}{2g\\sin\\theta}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - April 7, 2026 (II)",
+      "questionHtml": "A $4\\text{ kg}$ mass moves under the influence of a force $\\vec{F} = (4t^3\\hat{i} - 3t\\hat{j})\\text{ N}$ where $t$ is the time in second. If the mass starts from origin at $t = 0$, the velocity and position after $t = 2\\text{ s}$ will be:",
+      "options": [
+        "$\\vec{v} = 3\\hat{i} + \\dfrac{3}{2}\\hat{j}, \\quad \\vec{r} = \\dfrac{6}{5}\\hat{i} + \\hat{j}$",
+        "$\\vec{v} = 4\\hat{i} - \\dfrac{3}{2}\\hat{j}, \\quad \\vec{r} = \\dfrac{6}{5}\\hat{i} - \\hat{j}$",
+        "$\\vec{v} = 4\\hat{i} - \\dfrac{3}{2}\\hat{j}, \\quad \\vec{r} = \\dfrac{8}{5}\\hat{i} - \\hat{j}$",
+        "$\\vec{v} = 4\\hat{i} + \\dfrac{5}{2}\\hat{j}, \\quad \\vec{r} = \\dfrac{8}{5}\\hat{i} + 2\\hat{j}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>From Newton's second law, acceleration is:</p>$$\\vec{a} = \\frac{\\vec{F}}{m} = \\frac{4t^3\\hat{i} - 3t\\hat{j}}{4} = \\left(t^3\\hat{i} - \\frac{3}{4}t\\hat{j}\\right)\\text{ m/s}^2$$<p>Integrating with respect to $t$ from rest ($\\vec{v}(0) = 0$):</p>$$\\vec{v}(t) = \\int_0^t \\left(t^3\\hat{i} - \\frac{3}{4}t\\hat{j}\\right)dt = \\frac{t^4}{4}\\hat{i} - \\frac{3t^2}{8}\\hat{j}$$<p>At $t = 2\\text{ s}$:</p>$$\\vec{v} = \\frac{16}{4}\\hat{i} - \\frac{12}{8}\\hat{j} = 4\\hat{i} - \\frac{3}{2}\\hat{j}\\text{ m/s}$$<p>Integrating velocity from the origin ($\\vec{r}(0) = 0$):</p>$$\\vec{r}(t) = \\int_0^t \\left(\\frac{t^4}{4}\\hat{i} - \\frac{3t^2}{8}\\hat{j}\\right)dt = \\frac{t^5}{20}\\hat{i} - \\frac{t^3}{8}\\hat{j}$$<p>At $t = 2\\text{ s}$:</p>$$\\vec{r} = \\frac{32}{20}\\hat{i} - \\frac{8}{8}\\hat{j} = \\frac{8}{5}\\hat{i} - \\hat{j}\\text{ m}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - June 28, 2022 (II)",
+      "questionHtml": "A block of mass $2\\text{ kg}$ moving on a horizontal surface with speed of $4\\text{ ms}^{-1}$ enters a rough surface ranging from $x = 0.5\\text{ m}$ to $x = 1.5\\text{ m}$. The retarding force in this range of rough surface is related to distance by $F = -kx$ where $k = 12\\text{ Nm}^{-1}$. The speed of the block as it just crosses the rough surface will be:",
+      "options": [
+        "Zero",
+        "$1.5\\text{ ms}^{-1}$",
+        "$2.0\\text{ ms}^{-1}$",
+        "$2.5\\text{ ms}^{-1}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Using $a = v\\dfrac{dv}{dx} = -\\dfrac{kx}{m}$ and integrating across the rough patch:</p>$$\\int_{0.5}^{1.5} -\\frac{kx}{m}\\,dx = \\int_4^v v\\,dv$$$$-\\frac{k}{2m}\\left(1.5^2 - 0.5^2\\right) = \\frac{v^2 - 4^2}{2}$$$$-\\frac{12}{2 \\times 2}(2) = \\frac{v^2 - 16}{2}$$$$-12 = v^2 - 16 \\implies v^2 = 4 \\implies v = 2.0\\text{ m/s}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - Aug. 27, 2021 (II)",
+      "questionHtml": "A particle of mass $M$ originally at rest is subjected to a force whose direction is constant but magnitude varies with time according to the relation$$F = F_0\\left[1 - \\left(\\frac{t - T}{T}\\right)^2\\right]$$Where $F_0$ and $T$ are constants. The force acts only for the time interval $2T$. The velocity $v$ of the particle after time $2T$ is:",
+      "options": [
+        "$2F_0 T / M$",
+        "$F_0 T / 2M$",
+        "$4F_0 T / 3M$",
+        "$F_0 T / 3M$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Writing acceleration from Newton's second law:</p>$$a = \\frac{dv}{dt} = \\frac{F_0}{M}\\left[1 - \\left(\\frac{T - t}{T}\\right)^2\\right]$$<p>Integrating from $t = 0$ to $t = 2T$ starting from rest:</p>$$\\int_0^v dv = \\frac{F_0}{M}\\int_0^{2T}\\left[1 - \\left(\\frac{T - t}{T}\\right)^2\\right]dt$$$$v = \\frac{F_0}{M}\\left[t + \\frac{(T - t)^3}{3T^2}\\right]_0^{2T}$$$$v = \\frac{F_0}{M}\\left[\\left(2T - \\frac{T}{3}\\right) - \\left(0 + \\frac{T}{3}\\right)\\right] = \\frac{4F_0 T}{3M}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - Sep 04, 2020 (II)",
+      "questionHtml": "A small ball of mass $m$ is thrown upward with velocity $u$ from the ground. The ball experiences a resistive force $mkv^2$ where $v$ is its speed. The maximum height attained by the ball is:",
+      "options": [
+        "$\\dfrac{1}{2k}\\tan^{-1}\\dfrac{ku^2}{g}$",
+        "$\\dfrac{1}{k}\\ln\\left(1 + \\dfrac{ku^2}{2g}\\right)$",
+        "$\\dfrac{1}{k}\\tan^{-1}\\dfrac{ku^2}{2g}$",
+        "$\\dfrac{1}{2k}\\ln\\left(1 + \\dfrac{ku^2}{g}\\right)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>During upward motion, both gravity and drag act downward:</p>$$F = -mkv^2 - mg \\implies a = v\\frac{dv}{dh} = -(kv^2 + g)$$<p>Separating variables and integrating from $v = u$ at $h = 0$ to $v = 0$ at $h = H$:</p>$$\\int_u^0 \\frac{v\\,dv}{kv^2 + g} = -\\int_0^H dh$$$$\\frac{1}{2k}\\left[\\ln(kv^2 + g)\\right]_u^0 = -H$$$$H = \\frac{1}{2k}\\ln\\left(\\frac{ku^2 + g}{g}\\right) = \\frac{1}{2k}\\ln\\left(1 + \\frac{ku^2}{g}\\right)$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - 10 April 2019 I",
+      "questionHtml": "A ball is thrown upward with an initial velocity $v_0$ from the surface of the earth. The motion of the ball is affected by a drag force equal to $m\\gamma v^2$ (where $m$ is mass of the ball, $v$ is its instantaneous velocity and $\\gamma$ is a constant). Time taken by the ball to rise to its zenith is:",
+      "options": [
+        "$\\dfrac{1}{\\sqrt{\\gamma g}}\\tan^{-1}\\left(\\sqrt{\\dfrac{\\gamma}{g}}\\,v_0\\right)$",
+        "$\\dfrac{1}{\\sqrt{\\gamma g}}\\sin^{-1}\\left(\\sqrt{\\dfrac{\\gamma}{g}}\\,v_0\\right)$",
+        "$\\dfrac{1}{\\sqrt{\\gamma g}}\\ln\\left(1 + \\sqrt{\\dfrac{\\gamma}{g}}\\,v_0\\right)$",
+        "$\\dfrac{1}{\\sqrt{2\\gamma g}}\\tan^{-1}\\left(\\sqrt{\\dfrac{2\\gamma}{g}}\\,v_0\\right)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The net acceleration during the ascent is:</p>$$\\frac{dv}{dt} = -(g + \\gamma v^2)$$<p>Integrating from $v = v_0$ at $t = 0$ to $v = 0$ at $t = T$:</p>$$\\int_{v_0}^0 \\frac{-dv}{g + \\gamma v^2} = \\int_0^t dt$$$$-\\frac{1}{\\gamma}\\int_{v_0}^0 \\frac{dv}{\\left(\\sqrt{\\frac{g}{\\gamma}}\\right)^2 + v^2} = t$$$$t = -\\frac{1}{\\sqrt{\\gamma g}}\\left[\\tan^{-1}\\left(\\sqrt{\\frac{\\gamma}{g}}\\,v\\right)\\right]_{v_0}^0 = \\frac{1}{\\sqrt{\\gamma g}}\\tan^{-1}\\left(\\sqrt{\\frac{\\gamma}{g}}\\,v_0\\right)$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - 9 April 2019 I",
+      "questionHtml": "A ball is thrown vertically up (taken as $+z$-axis) from the ground. The correct momentum-height ($p$-$h$) diagram is:",
+      "options": [
+        "<svg viewBox='0 0 140 138' width='125' height='123' style='display:inline-block;vertical-align:middle;background:#fff;'><defs><marker id='ax_a' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#111827'/></marker></defs><line x1='15' y1='70' x2='124' y2='70' stroke='#111827' stroke-width='1.5' marker-end='url(#ax_a)'/><line x1='60' y1='128' x2='60' y2='14' stroke='#111827' stroke-width='1.5' marker-end='url(#ax_a)'/><path d='M 60 26 Q 106 26 106 70 Q 106 114 60 114' fill='none' stroke='#111827' stroke-width='2'/><path d='M 97 44 L 91 37 L 99 35' fill='none' stroke='#111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M 86 107 L 95 103 L 89 96' fill='none' stroke='#111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><text x='67' y='18' font-family='serif' font-size='14' font-style='italic' fill='#111827'>p</text><text x='128' y='74' font-family='serif' font-size='14' font-style='italic' fill='#111827'>h</text><text x='48' y='84' font-family='serif' font-size='13' fill='#111827'>o</text></svg>",
+        "<svg viewBox='0 0 140 138' width='125' height='123' style='display:inline-block;vertical-align:middle;background:#fff;'><defs><marker id='ax_b' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#111827'/></marker></defs><line x1='15' y1='70' x2='124' y2='70' stroke='#111827' stroke-width='1.5' marker-end='url(#ax_b)'/><line x1='60' y1='128' x2='60' y2='14' stroke='#111827' stroke-width='1.5' marker-end='url(#ax_b)'/><path d='M 60 26 L 106 70 L 60 114' fill='none' stroke='#111827' stroke-width='2'/><path d='M 88 45 L 81 46 L 83 54' fill='none' stroke='#111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M 82 99 L 85 90 L 76 92' fill='none' stroke='#111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><text x='67' y='18' font-family='serif' font-size='14' font-style='italic' fill='#111827'>p</text><text x='128' y='74' font-family='serif' font-size='14' font-style='italic' fill='#111827'>h</text><text x='48' y='84' font-family='serif' font-size='13' fill='#111827'>o</text></svg>",
+        "<svg viewBox='0 0 140 138' width='125' height='123' style='display:inline-block;vertical-align:middle;background:#fff;'><defs><marker id='ax_c' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#111827'/></marker></defs><line x1='15' y1='70' x2='124' y2='70' stroke='#111827' stroke-width='1.5' marker-end='url(#ax_c)'/><line x1='60' y1='128' x2='60' y2='14' stroke='#111827' stroke-width='1.5' marker-end='url(#ax_c)'/><path d='M 60 26 L 106 70 L 60 114' fill='none' stroke='#111827' stroke-width='2'/><path d='M 78 51 L 85 50 L 83 41' fill='none' stroke='#111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M 84 84 L 81 94 L 90 91' fill='none' stroke='#111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><text x='67' y='18' font-family='serif' font-size='14' font-style='italic' fill='#111827'>p</text><text x='128' y='74' font-family='serif' font-size='14' font-style='italic' fill='#111827'>h</text><text x='48' y='84' font-family='serif' font-size='13' fill='#111827'>o</text></svg>",
+        "<svg viewBox='0 0 140 138' width='125' height='123' style='display:inline-block;vertical-align:middle;background:#fff;'><defs><marker id='ax_d' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#111827'/></marker></defs><line x1='15' y1='70' x2='124' y2='70' stroke='#111827' stroke-width='1.5' marker-end='url(#ax_d)'/><line x1='60' y1='128' x2='60' y2='14' stroke='#111827' stroke-width='1.5' marker-end='url(#ax_d)'/><path d='M 60 26 Q 106 26 106 70 Q 106 114 60 114' fill='none' stroke='#111827' stroke-width='2'/><path d='M 87 34 L 95 40 L 86 43' fill='none' stroke='#111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M 99 98 L 91 105 L 90 95' fill='none' stroke='#111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><text x='67' y='18' font-family='serif' font-size='14' font-style='italic' fill='#111827'>p</text><text x='128' y='74' font-family='serif' font-size='14' font-style='italic' fill='#111827'>h</text><text x='48' y='84' font-family='serif' font-size='13' fill='#111827'>o</text></svg>"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using kinematics for vertical motion under gravity:</p>$$v^2 = u^2 - 2gh \\implies p = mv = \\pm m\\sqrt{u^2 - 2gh}$$<p>This represents a parabola opening toward the negative $h$-axis with intercepts $p = \\pm mu$ at $h = 0$ and vertex at $h = \\dfrac{u^2}{2g}$ where $p = 0$.</p><p>Since the upward direction is positive, the ball starts at $(h=0, p=+mu)$, rises to $(h_{\\max}, 0)$, and returns downward to $(h=0, p=-mu)$, tracing the parabola clockwise as shown in option (D).</p>"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - 11 Jan. 2019 II",
+      "questionHtml": "A particle of mass $m$ is moving in a straight line with momentum $p$. Starting at time $t = 0$, a force $F = kt$ acts in the same direction on the moving particle during time interval $T$ so that its momentum changes from $p$ to $3p$. Here $k$ is a constant. The value of $T$ is:",
+      "options": [
+        "$2\\sqrt{\\dfrac{k}{p}}$",
+        "$2\\sqrt{\\dfrac{p}{k}}$",
+        "$\\sqrt{\\dfrac{2k}{p}}$",
+        "$\\sqrt{\\dfrac{2p}{k}}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Applying Newton's second law $\\dfrac{dp}{dt} = F = kt$ and integrating over the interval:</p>$$\\int_p^{3p} dp = \\int_0^T kt\\,dt$$$$3p - p = \\frac{kT^2}{2}$$$$2p = \\frac{kT^2}{2} \\implies T = 2\\sqrt{\\frac{p}{k}}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - January 24, 2026 (II)",
+      "questionHtml": "A flexible chain of mass $m$ hangs between two fixed points at the same level. The inclination of the chain with the horizontal at the two points of support is $30^\\circ$. Considering the equilibrium of each half of the chain, the tension of the chain at the lowest point is ____.",
+      "options": [
+        "$mg$",
+        "$\\dfrac{\\sqrt{3}}{2}mg$",
+        "$\\dfrac{1}{2}mg$",
+        "$\\sqrt{3}mg$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Consider the equilibrium of one half of the chain of weight $W = \\dfrac{mg}{2}$, support tension $T_2$ at $30^\\circ$ to the horizontal, and horizontal tension $T_1$ at the lowest point.</p><p>Balancing vertical forces:</p>$$T_2\\sin 30^\\circ = \\frac{mg}{2} \\implies T_2\\left(\\frac{1}{2}\\right) = \\frac{mg}{2} \\implies T_2 = mg$$<p>Balancing horizontal forces:</p>$$T_1 = T_2\\cos 30^\\circ = mg\\left(\\frac{\\sqrt{3}}{2}\\right) = \\frac{\\sqrt{3}}{2}mg$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - January 28, 2026 (II)",
+      "questionHtml": "A small block of mass $m$ slides down from the top of a frictionless inclined surface, while the inclined plane is moving towards left with constant acceleration $a_0$. The angle between the inclined plane and ground is $\\theta$ and its base length is $L$. Assuming that initially the small block is at the top of the inclined plane, the time it takes to reach the lowest point of the inclined plane is _______.<div style='text-align:center;margin:8px 0;'><svg viewBox='0 0 240 175' width='220' height='160' style='background:#fff;'><defs><marker id='ar10' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0,0 L7,3.5 L0,7 Z' fill='#111827'/></marker></defs><polygon points='65,135 190,135 190,22' fill='none' stroke='#111827' stroke-width='2'/><rect x='180' y='125' width='10' height='10' fill='none' stroke='#111827' stroke-width='1.2'/><g transform='translate(166,43) rotate(-42)'><rect x='-15' y='-18' width='30' height='18' fill='#fff' stroke='#111827' stroke-width='1.8'/><text x='0' y='-5' text-anchor='middle' font-family='serif' font-size='13' font-style='italic' fill='#111827'>m</text></g><path d='M 90 135 A 25 25 0 0 0 83 118' fill='none' stroke='#111827' stroke-width='1.3'/><text x='92' y='129' font-family='serif' font-size='13' font-style='italic' fill='#111827'>θ</text><line x1='74' y1='88' x2='44' y2='88' stroke='#111827' stroke-width='1.6' marker-end='url(#ar10)'/><text x='24' y='92' font-family='serif' font-size='14' font-style='italic' fill='#111827'>a<tspan dy='3' font-size='10' font-style='normal'>0</tspan></text><line x1='65' y1='148' x2='190' y2='148' stroke='#111827' stroke-width='1.1'/><line x1='65' y1='142' x2='65' y2='154' stroke='#111827' stroke-width='1.1'/><line x1='190' y1='142' x2='190' y2='154' stroke='#111827' stroke-width='1.1'/><text x='127' y='165' text-anchor='middle' font-family='serif' font-size='14' font-style='italic' fill='#111827'>L</text></svg></div>",
+      "options": [
+        "$\\sqrt{\\dfrac{2L}{g\\sin\\theta - a_0\\cos\\theta}}$",
+        "$\\sqrt{\\dfrac{4L}{g\\sin 2\\theta - a_0(1 + \\cos 2\\theta)}}$",
+        "$\\sqrt{\\dfrac{2L}{g\\sin 2\\theta - a_0(1 + \\cos 2\\theta)}}$",
+        "$\\sqrt{\\dfrac{4L}{g\\cos^2\\theta - a_0\\sin\\theta\\cos\\theta}}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>In the non-inertial frame of the wedge, a pseudo-force $ma_0$ acts to the right on the block. Along the incline:</p>$$a_{\\text{rel}} = \\frac{mg\\sin\\theta - ma_0\\cos\\theta}{m} = g\\sin\\theta - a_0\\cos\\theta$$<p>The length of the incline is $s = \\dfrac{L}{\\cos\\theta}$. Starting from rest along the incline:</p>$$\\frac{L}{\\cos\\theta} = \\frac{1}{2}(g\\sin\\theta - a_0\\cos\\theta)t^2$$$$t^2 = \\frac{2L}{g\\sin\\theta\\cos\\theta - a_0\\cos^2\\theta} = \\frac{4L}{2g\\sin\\theta\\cos\\theta - 2a_0\\cos^2\\theta}$$<p>Using $2\\sin\\theta\\cos\\theta = \\sin 2\\theta$ and $2\\cos^2\\theta = 1 + \\cos 2\\theta$:</p>$$t = \\sqrt{\\frac{4L}{g\\sin 2\\theta - a_0(1 + \\cos 2\\theta)}}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - July 26, 2022 (I)",
+      "questionHtml": "Three masses $M = 100\\text{ kg}$, $m_1 = 10\\text{ kg}$ and $m_2 = 20\\text{ kg}$ are arranged in a system as shown in figure. All the surfaces are frictionless and strings are inextensible and weightless. The pulleys are also weightless and frictionless. A force $F$ is applied on the system so that the mass $m_2$ moves upward with an acceleration of $2\\text{ ms}^{-2}$. The value of $F$ is: (Take $g = 10\\text{ ms}^{-2}$).<div style='text-align:center;margin:8px 0;'><svg viewBox='0 0 320 155' width='290' height='140' style='background:#fff;'><defs><marker id='ar11' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0,0 L7,3.5 L0,7 Z' fill='#111827'/></marker></defs><line x1='18' y1='134' x2='300' y2='134' stroke='#111827' stroke-width='2'/><rect x='82' y='62' width='132' height='72' fill='#fff' stroke='#111827' stroke-width='2'/><text x='148' y='103' text-anchor='middle' font-family='serif' font-size='14' fill='#111827'><tspan font-style='italic'>M</tspan> = 100 kg</text><rect x='132' y='38' width='40' height='24' fill='#fff' stroke='#111827' stroke-width='1.8'/><text x='152' y='28' text-anchor='middle' font-family='serif' font-size='13' fill='#111827'><tspan font-style='italic'>m</tspan><tspan dy='3' font-size='9'>1</tspan><tspan dy='-3'> = 10 kg</tspan></text><line x1='214' y1='62' x2='230' y2='48' stroke='#111827' stroke-width='2'/><circle cx='230' cy='48' r='9' fill='#fff' stroke='#111827' stroke-width='1.8'/><circle cx='230' cy='48' r='2' fill='#111827'/><line x1='172' y1='42' x2='227' y2='39' stroke='#111827' stroke-width='1.6'/><line x1='239' y1='48' x2='239' y2='82' stroke='#111827' stroke-width='1.6'/><rect x='215' y='82' width='36' height='36' fill='#fff' stroke='#111827' stroke-width='1.8'/><text x='258' y='104' font-family='serif' font-size='13' fill='#111827'><tspan font-style='italic'>m</tspan><tspan dy='3' font-size='9'>2</tspan><tspan dy='-3'> = 20 kg</tspan></text><line x1='38' y1='98' x2='80' y2='98' stroke='#111827' stroke-width='1.8' marker-end='url(#ar11)'/><text x='54' y='90' font-family='serif' font-size='14' font-style='italic' fill='#111827'>F</text></svg></div>",
+      "options": [
+        "$3360\\text{ N}$",
+        "$3380\\text{ N}$",
+        "$3120\\text{ N}$",
+        "$3240\\text{ N}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $a_1$ be the rightward acceleration of the $100\\text{ kg}$ block. For the $20\\text{ kg}$ block moving upward at $2\\text{ m/s}^2$:</p>$$T - 20g = 20(2) \\implies T = 200 + 40 = 240\\text{ N}$$$$N_1 = 20a_1$$<p>For the $10\\text{ kg}$ block in the non-inertial frame of $M$ (it accelerates $2\\text{ m/s}^2$ to the left relative to $M$ as $m_2$ rises, with pseudo-force $10a_1$ acting left and tension $T$ acting right):</p>$$10a_1 - T = 10(2) \\implies 10a_1 - 240 = 20 \\implies a_1 = 26\\text{ m/s}^2$$<p>For the $100\\text{ kg}$ block horizontally:</p>$$F - T - N_1 = 100a_1$$$$F = 240 + 20(26) + 100(26) = 3360\\text{ N}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "Main - June 26, 2022 (II)",
+      "questionHtml": "A system of $10$ balls each of mass $2\\text{ kg}$ are connected via massless and un-stretchable string. The system is allowed to slip over the edge of a smooth table as shown in figure. Tension on the string between the $7^{\\text{th}}$ and $8^{\\text{th}}$ ball is _______ N when $6^{\\text{th}}$ ball just leaves the table.<div style='text-align:center;margin:8px 0;'><svg viewBox='0 0 260 130' width='240' height='120' style='background:#fff;'><rect x='22' y='44' width='162' height='18' fill='#fff' stroke='#111827' stroke-width='1.6'/><line x1='22' y1='62' x2='22' y2='106' stroke='#111827' stroke-width='1.6'/><line x1='184' y1='62' x2='184' y2='106' stroke='#111827' stroke-width='1.6'/><line x1='184' y1='44' x2='200' y2='44' stroke='#111827' stroke-width='1.4'/><line x1='45' y1='37' x2='196' y2='37' stroke='#111827' stroke-width='1.3'/><line x1='196' y1='37' x2='196' y2='108' stroke='#111827' stroke-width='1.3'/><circle cx='45' cy='37' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><circle cx='67' cy='37' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><circle cx='89' cy='37' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><circle cx='111' cy='37' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><circle cx='133' cy='37' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><circle cx='155' cy='37' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><circle cx='177' cy='37' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><circle cx='196' cy='62' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><circle cx='196' cy='84' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><circle cx='196' cy='106' r='6.5' fill='#fff' stroke='#111827' stroke-width='1.5'/><text x='45' y='21' text-anchor='middle' font-family='serif' font-size='12' fill='#111827'>10<tspan dy='-4' font-size='8'>th</tspan><tspan dy='4'> ball</tspan></text><text x='224' y='112' text-anchor='middle' font-family='serif' font-size='12' fill='#111827'>1<tspan dy='-4' font-size='8'>st</tspan><tspan dy='4'> ball</tspan></text></svg></div>",
+      "correctAnswer": 36,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>When the $6^{\\text{th}}$ ball just leaves the table, $6$ balls hang vertically and $4$ balls ($7^{\\text{th}}, 8^{\\text{th}}, 9^{\\text{th}}, 10^{\\text{th}}$) lie on the smooth table. The acceleration of the system is:</p>$$a = \\frac{6mg}{10m} = \\frac{3g}{5}$$<p>Taking balls $8, 9, 10$ together as a single subsystem pulled by the tension $T$ between the $7^{\\text{th}}$ and $8^{\\text{th}}$ ball:</p>$$T = (3m)a = 3m \\times \\frac{3g}{5} = \\frac{9mg}{5}$$<p>Substituting $m = 2\\text{ kg}$ and $g = 10\\text{ m/s}^2$:</p>$$T = \\frac{9 \\times 2 \\times 10}{5} = 36\\text{ N}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "Main - Aug. 31, 2021 (I)",
+      "questionHtml": "A car is moving on a plane inclined at $30^\\circ$ to the horizontal with an acceleration of $10\\text{ ms}^{-2}$ parallel to the plane upward. A bob is suspended by a string from the roof of the car. The angle in degrees which the string makes with the vertical is ______.<br/>(Take $g = 10\\text{ ms}^{-2}$)",
+      "correctAnswer": 30,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>In the accelerating frame of the car, let $\\alpha$ be the angle made by the string with the normal to the inclined plane. Resolving forces parallel and perpendicular to the incline:</p>$$T\\sin\\alpha = ma + mg\\sin 30^\\circ$$$$T\\cos\\alpha = mg\\cos 30^\\circ$$<p>Dividing the two equations:</p>$$\\tan\\alpha = \\frac{a + g\\sin 30^\\circ}{g\\cos 30^\\circ} = \\frac{10 + 5}{5\\sqrt{3}} = \\sqrt{3} \\implies \\alpha = 60^\\circ$$<p>Since the normal to the plane makes $30^\\circ$ with the vertical, the angle $\\theta$ made by the string with the vertical is:</p>$$\\theta = \\alpha - 30^\\circ = 60^\\circ - 30^\\circ = 30^\\circ$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "Main - April 6, 2026 (II)",
+      "questionHtml": "A block takes $t$ time to slide down a plane inclined at $45^\\circ$ to the horizontal. If the surface is made smooth (frictionless), the block takes time $t/2$ to slide down the plane. The coefficient of friction between the block and the inclined plane is $\\left(\\dfrac{\\alpha}{100}\\right)$. The value of $\\alpha$ is ______.",
+      "correctAnswer": 75,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For a fixed distance $s$ starting from rest, $s = \\dfrac{1}{2}at^2 \\implies a \\propto \\dfrac{1}{t^2}$.</p>$$\\frac{a_{\\text{smooth}}}{a_{\\text{rough}}} = \\left(\\frac{t_{\\text{rough}}}{t_{\\text{smooth}}}\\right)^2 = \\left(\\frac{t}{t/2}\\right)^2 = 4$$<p>Substituting $a_{\\text{smooth}} = g\\sin 45^\\circ$ and $a_{\\text{rough}} = g(\\sin 45^\\circ - \\mu\\cos 45^\\circ)$:</p>$$\\frac{g\\sin 45^\\circ}{g(\\sin 45^\\circ - \\mu\\cos 45^\\circ)} = 4 \\implies \\frac{1}{1 - \\mu} = 4$$$$1 = 4 - 4\\mu \\implies \\mu = \\frac{3}{4} = \\frac{75}{100} \\implies \\alpha = 75$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "Main - January 24, 2026 (I)",
+      "questionHtml": "In the given figure the blocks A, B and C weigh $4\\text{ kg}$, $6\\text{ kg}$ and $8\\text{ kg}$ respectively. The co-efficient of sliding friction between any two surfaces is $0.5$. The force $\\vec{F}$ required to slide the block C with constant speed is _____ N. [Use $g = 10\\text{ m/s}^2$]<div style='text-align:center;margin:8px 0;'><svg viewBox='0 0 300 155' width='275' height='142' style='background:#fff;'><defs><marker id='ar15' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0,0 L7,3.5 L0,7 Z' fill='#111827'/></marker></defs><rect x='14' y='128' width='270' height='10' fill='#e5e7eb' stroke='#111827' stroke-width='1'/><line x1='14' y1='128' x2='284' y2='128' stroke='#111827' stroke-width='2'/><rect x='256' y='52' width='12' height='76' fill='#e5e7eb' stroke='#111827' stroke-width='1.2'/><rect x='84' y='88' width='92' height='40' fill='#fff' stroke='#111827' stroke-width='2'/><text x='130' y='113' text-anchor='middle' font-family='serif' font-size='15' fill='#111827'>C</text><rect x='98' y='52' width='78' height='36' fill='#fff' stroke='#111827' stroke-width='2'/><text x='137' y='75' text-anchor='middle' font-family='serif' font-size='15' fill='#111827'>B</text><rect x='110' y='20' width='66' height='32' fill='#fff' stroke='#111827' stroke-width='2'/><text x='143' y='41' text-anchor='middle' font-family='serif' font-size='15' fill='#111827'>A</text><line x1='240' y1='88' x2='256' y2='88' stroke='#111827' stroke-width='2'/><circle cx='236' cy='88' r='16' fill='#fff' stroke='#111827' stroke-width='1.8'/><circle cx='236' cy='88' r='2.5' fill='#111827'/><line x1='176' y1='72' x2='236' y2='72' stroke='#111827' stroke-width='1.6'/><line x1='176' y1='104' x2='236' y2='104' stroke='#111827' stroke-width='1.6'/><line x1='84' y1='108' x2='44' y2='108' stroke='#111827' stroke-width='1.8' marker-end='url(#ar15)'/><text x='32' y='112' text-anchor='middle' font-family='serif' font-size='14' font-style='italic' fill='#111827'>F</text><line x1='28' y1='99' x2='37' y2='99' stroke='#111827' stroke-width='1.2'/></svg></div>",
+      "correctAnswer": 210,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Normal reactions at each interface (with $g = 10\\text{ m/s}^2$) and corresponding kinetic friction forces ($\\mu = 0.5$):</p>$$N_{AB} = m_A g = 40\\text{ N} \\implies f_{AB} = 0.5 \\times 40 = 20\\text{ N}$$$$N_{BC} = (m_A + m_B)g = 100\\text{ N} \\implies f_{BC} = 0.5 \\times 100 = 50\\text{ N}$$$$N_C = (m_A + m_B + m_C)g = 180\\text{ N} \\implies f_g = 0.5 \\times 180 = 90\\text{ N}$$<p>As block B moves right at constant speed, the net force on B is zero:</p>$$T = f_{AB} + f_{BC} = 20 + 50 = 70\\text{ N}$$<p>As block C moves left at constant speed, the net force on C is zero:</p>$$F = T + f_{BC} + f_g = 70 + 50 + 90 = 210\\text{ N}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - April 6, 2026 (I)",
+      "questionHtml": "Two blocks (P and Q) with respective masses $2\\text{ kg}$ and $1.5\\text{ kg}$ are joined by a massless thread. These blocks are mounted on a frictionless pulley which is fixed on the edge of a cube (S), as shown in the figure below. Block P is positioned on the top surface which has no friction and block Q is in contact with side-surface, having coefficient of friction $\\mu$. The cube (S) moves towards the right with acceleration of $g/2$, where $g$ is gravitational acceleration. During this movement the blocks P and Q remain stationary (relative to S). The value of $\\mu$ is _____. (take $g = 10\\text{ m/s}^2$).<div style='text-align:center;margin:8px 0;'><svg viewBox='0 0 240 190' width='220' height='174' style='background:#fff;'><polygon points='28,172 162,172 192,146 192,26 58,26 28,52' fill='#fff' stroke='#111827' stroke-width='1.6'/><rect x='28' y='52' width='134' height='120' fill='none' stroke='#111827' stroke-width='1.6'/><line x1='162' y1='52' x2='192' y2='26' stroke='#111827' stroke-width='1.4'/><text x='42' y='162' font-family='serif' font-size='15' fill='#111827'>S</text><circle cx='182' cy='38' r='10' fill='#fff' stroke='#111827' stroke-width='1.6'/><circle cx='182' cy='38' r='2' fill='#111827'/><rect x='76' y='20' width='40' height='26' fill='#fff' stroke='#111827' stroke-width='1.8'/><text x='96' y='38' text-anchor='middle' font-family='serif' font-size='14' fill='#111827'>P</text><text x='96' y='64' text-anchor='middle' font-family='serif' font-size='12' fill='#111827'>2 kg</text><line x1='116' y1='32' x2='180' y2='28' stroke='#111827' stroke-width='1.5'/><line x1='192' y1='38' x2='192' y2='82' stroke='#111827' stroke-width='1.5'/><rect x='176' y='82' width='32' height='36' fill='#fff' stroke='#111827' stroke-width='1.8'/><text x='192' y='105' text-anchor='middle' font-family='serif' font-size='14' fill='#111827'>Q</text><text x='192' y='133' text-anchor='middle' font-family='serif' font-size='12' fill='#111827'>1.5 kg</text></svg></div>",
+      "options": [
+        "$0.33$",
+        "$0.67$",
+        "$1$",
+        "$0.5$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Working in the accelerating frame of cube S ($a = g/2$ to the right), horizontal equilibrium of block P gives the string tension:</p>$$T = m_P a = 2 \\times \\frac{10}{2} = 10\\text{ N}$$<p>For block Q, the normal force from the side face balances its pseudo-force:</p>$$N_Q = m_Q a = 1.5 \\times \\frac{10}{2} = 7.5\\text{ N}$$<p>Vertical equilibrium of block Q requires upward friction $f$ to assist tension $T$:</p>$$T + f = m_Q g \\implies 10 + f = 15 \\implies f = 5\\text{ N}$$<p>Using $f = \\mu N_Q$:</p>$$\\mu = \\frac{5}{7.5} = \\frac{2}{3} \\approx 0.67$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "Main - April 4, 2026 (I)",
+      "questionHtml": "The time taken by a block of mass $m$ to slide down from the highest point to the lowest point on a rough inclined plane is $50\\%$ more compared to the time taken by the same block on identical inclined smooth plane. Both inclined planes are at $45^\\circ$ with the horizontal. The coefficient of kinetic friction between the rough inclined surface and block is ___.",
+      "options": [
+        "$3/4$",
+        "$2/3$",
+        "$5/9$",
+        "$4/9$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Equating sliding times with $t_1 = 1.5\\,t_2 = \\dfrac{3}{2}t_2$ for length $\\ell$:</p>$$\\sqrt{\\frac{2\\ell}{g(\\sin\\theta - \\mu\\cos\\theta)}} = \\frac{3}{2}\\sqrt{\\frac{2\\ell}{g\\sin\\theta}}$$<p>Squaring both sides and rearranging:</p>$$\\sin\\theta - \\mu\\cos\\theta = \\frac{4}{9}\\sin\\theta \\implies \\mu\\cos\\theta = \\frac{5}{9}\\sin\\theta$$$$\\mu = \\frac{5}{9}\\tan 45^\\circ = \\frac{5}{9}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "Main - Sep. 1, 2021 (II)",
+      "questionHtml": "When a body slides down from rest along a smooth inclined plane making an angle of $30^\\circ$ with the horizontal, it takes time $T$. When the same body slides down from rest along a rough inclined plane making the same angle and through the same distance, it takes time $\\alpha T$, where $\\alpha$ is a constant greater than $1$. The coefficient of friction between the body and the rough plane is $\\dfrac{1}{\\sqrt{x}}\\left(\\dfrac{\\alpha^2 - 1}{\\alpha^2}\\right)$ where $x = $ ________.",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the smooth incline ($\\theta = 30^\\circ$), $a_{\\text{smooth}} = g\\sin 30^\\circ = \\dfrac{g}{2}$, so:</p>$$S = \\frac{1}{2}\\left(\\frac{g}{2}\\right)T^2 = \\frac{gT^2}{4}$$<p>For the rough incline, $a_{\\text{rough}} = g(\\sin 30^\\circ - \\mu\\cos 30^\\circ) = \\dfrac{g}{2}(1 - \\sqrt{3}\\mu)$, so:</p>$$S = \\frac{1}{4}g(1 - \\sqrt{3}\\mu)(\\alpha T)^2$$<p>Equating the two expressions for $S$:</p>$$1 = (1 - \\sqrt{3}\\mu)\\alpha^2 \\implies 1 - \\sqrt{3}\\mu = \\frac{1}{\\alpha^2}$$$$\\mu = \\frac{1}{\\sqrt{3}}\\left(\\frac{\\alpha^2 - 1}{\\alpha^2}\\right) \\implies x = 3$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "Main - Feb. 26, 2021 (I)",
+      "questionHtml": "As shown in the figure, a block of mass $\\sqrt{3}\\text{ kg}$ is kept on a horizontal rough surface of coefficient of friction $\\dfrac{1}{3\\sqrt{3}}$. The critical force to be applied on the vertical surface as shown at an angle $60^\\circ$ with horizontal such that it does not move, will be $3x$. The value of $x$ will be:<br/>[$g = 10\\text{ m/s}^2$; $\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}$; $\\cos 60^\\circ = \\dfrac{1}{2}$]<div style='text-align:center;margin:8px 0;'><svg viewBox='0 0 260 115' width='240' height='106' style='background:#fff;'><defs><marker id='ar19' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0,0 L7,3.5 L0,7 Z' fill='#111827'/></marker></defs><line x1='76' y1='96' x2='244' y2='96' stroke='#111827' stroke-width='2'/><rect x='108' y='44' width='62' height='52' fill='#fff' stroke='#111827' stroke-width='2'/><text x='139' y='74' text-anchor='middle' font-family='serif' font-size='12' fill='#111827'><tspan font-style='italic'>m</tspan> = √3 kg</text><line x1='224' y1='18' x2='172' y2='54' stroke='#111827' stroke-width='1.4' marker-end='url(#ar19)'/><line x1='228' y1='32' x2='172' y2='69' stroke='#111827' stroke-width='1.4' marker-end='url(#ar19)'/><line x1='232' y1='46' x2='172' y2='84' stroke='#111827' stroke-width='1.4' marker-end='url(#ar19)'/><line x1='234' y1='58' x2='175' y2='94' stroke='#111827' stroke-width='1.5' marker-end='url(#ar19)'/><path d='M 193 96 A 18 18 0 0 0 189 85' fill='none' stroke='#111827' stroke-width='1.2'/><text x='206' y='92' font-family='serif' font-size='12' fill='#111827'>60°</text><line x1='74' y1='64' x2='100' y2='95' stroke='#111827' stroke-width='1.2' marker-end='url(#ar19)'/><text x='14' y='64' font-family='serif' font-size='13' fill='#111827'>μ =</text><text x='50' y='54' text-anchor='middle' font-family='serif' font-size='12' fill='#111827'>1</text><line x1='36' y1='58' x2='66' y2='58' stroke='#111827' stroke-width='1.2'/><text x='51' y='73' text-anchor='middle' font-family='serif' font-size='12' fill='#111827'>3√3</text></svg></div>",
+      "correctAnswer": 3.33,
+      "tolerance": 0.02,
+      "solutionHtml": "<p>Vertical equilibrium yields the normal reaction from the horizontal surface:</p>$$N = mg + F\\sin 60^\\circ$$<p>For the block not to move horizontally:</p>$$F\\cos 60^\\circ \\le \\mu N = \\mu(mg + F\\sin 60^\\circ)$$$$F(\\cos 60^\\circ - \\mu\\sin 60^\\circ) \\le \\mu mg$$$$F_{\\text{critical}} = \\frac{\\mu mg}{\\cos 60^\\circ - \\mu\\sin 60^\\circ} = \\frac{\\frac{1}{3\\sqrt{3}}\\cdot \\sqrt{3}\\cdot 10}{\\frac{1}{2} - \\frac{1}{3\\sqrt{3}}\\cdot\\frac{\\sqrt{3}}{2}} = \\frac{10/3}{1/3} = 10\\text{ N}$$<p>Since $F_{\\text{critical}} = 3x$:</p>$$3x = 10 \\implies x = 3.33$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "Main - Feb. 24, 2021 (I), 2003 S",
+      "questionHtml": "An inclined plane is bent in such a way that the vertical cross-section is given by $y = \\dfrac{x^2}{4}$ where $y$ is in vertical and $x$ in horizontal direction. If the upper surface of this curved plane is rough with coefficient of friction $\\mu = 0.5$, the maximum height in cm at which a stationary block will not slip downward is ________ cm.",
+      "correctAnswer": 25,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>At the limiting height, the slope equals the angle of repose ($\\tan\\theta = \\mu$):</p>$$\\tan\\theta = \\frac{dy}{dx} = \\frac{d}{dx}\\left(\\frac{x^2}{4}\\right) = \\frac{x}{2}$$<p>Setting $\\tan\\theta = \\mu = 0.5$:</p>$$\\frac{x}{2} = 0.5 \\implies x = 1\\text{ m}$$<p>Substituting into the curve equation:</p>$$y = \\frac{x^2}{4} = \\frac{1^2}{4} = 0.25\\text{ m} = 25\\text{ cm}$$"
+    }
+  ]
+}
