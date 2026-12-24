@@ -1,0 +1,932 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "kpp-work-energy-and-power",
+  "title": "Final Revision KPP — Work, Energy and Power",
+  "subtitle": "60 JEE Main PYQs | Lakshya JEE 2027 | By Saleem Sir",
+  "subject": "Physics",
+  "tags": [
+    "Work Energy and Power",
+    "KPP",
+    "Lakshya JEE 2027",
+    "PYQ"
+  ],
+  "config": {
+    "defaultDurationMinutes": 120,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Work, Energy and Power — Final Revision KPP (Q1–Q60)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 24 Jan, 2025 (I)",
+      "questionHtml": "A force $F = \\alpha + \\beta x^2$ acts on an object in the $x$-direction. The work done by the force is $5\\text{ J}$ when the object is displaced by $1\\text{ m}$. If the constant $\\alpha = 1\\text{ N}$, then $\\beta$ will be:",
+      "options": [
+        "$15\\text{ N/m}^2$",
+        "$10\\text{ N/m}^2$",
+        "$12\\text{ N/m}^2$",
+        "$8\\text{ N/m}^2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Work done by the variable force from $x = 0$ to $x = 1\\text{ m}$:</p>$$W = \\int_{0}^{1} F\\,dx = \\int_{0}^{1} (\\alpha + \\beta x^2)\\,dx$$$$5 = \\left[\\alpha x + \\frac{\\beta x^3}{3}\\right]_{0}^{1} = \\alpha + \\frac{\\beta}{3}$$<p>Substituting $\\alpha = 1\\text{ N}$:</p>$$5 = 1 + \\frac{\\beta}{3} \\implies \\frac{\\beta}{3} = 4$$$$\\beta = 12\\text{ N/m}^2$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 23 Jan, 2025 (I)",
+      "questionHtml": "A force $\\vec{F} = x^2 y\\hat{i} + y^2\\hat{j}$ acts on a particle in a plane $x + y = 10$. The work done by this force during a displacement from $(0, 0)$ to $(4\\text{ m}, 2\\text{ m})$ is _____ joule (round off to the nearest integer).",
+      "correctAnswer": 152,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Along the line $x + y = 10$, substitute $y = 10 - x$ in the $x$-component of force:</p>$$W = \\int \\vec{F}\\cdot d\\vec{r} = \\int_{0}^{4} x^2(10 - x)\\,dx + \\int_{0}^{2} y^2\\,dy$$$$W = \\left[\\frac{10x^3}{3} - \\frac{x^4}{4}\\right]_{0}^{4} + \\left[\\frac{y^3}{3}\\right]_{0}^{2}$$$$W = \\left(\\frac{640}{3} - 64\\right) + \\frac{8}{3} = \\frac{648}{3} - 64 = 216 - 64 = 152\\text{ J}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 22 Jan, 2025 (I)",
+      "questionHtml": "A force $\\vec{F} = 2\\hat{i} + b\\hat{j} + \\hat{k}$ is applied on a particle and it undergoes a displacement $\\vec{S} = \\hat{i} - 2\\hat{j} - \\hat{k}$. What will be the value of $b$, if work done on the particle is zero?",
+      "options": [
+        "$0$",
+        "$1/2$",
+        "$-1/2$",
+        "$2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since the work done by the force is zero, the dot product vanishes:</p>$$W = \\vec{F}\\cdot\\vec{S} = 0$$$$(2\\hat{i} + b\\hat{j} + \\hat{k})\\cdot(\\hat{i} - 2\\hat{j} - \\hat{k}) = 0$$$$2 - 2b - 1 = 0 \\implies 2b = 1 \\implies b = \\frac{1}{2}$$<p><em>Note:</em> In the source PDF, options (2) and (3) are both printed as $1/2$; option (3) is corrected to $-1/2$ to match the original JEE Main paper while keeping the official key (2).</p>"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 9 April, 2024 (I)",
+      "questionHtml": "A particle of mass $m$ moves on a straight line with its velocity increasing with distance according to the equation $v = \\alpha\\sqrt{x}$, where $\\alpha$ is a constant. The total work done by all the forces applied on the particle during its displacement from $x = 0$ to $x = d$, will be:",
+      "options": [
+        "$\\dfrac{m}{2\\alpha^2 d}$",
+        "$\\dfrac{md}{2\\alpha^2}$",
+        "$\\dfrac{m\\alpha^2 d}{2}$",
+        "$2m\\alpha^2 d$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>At $x = 0$, $v_i = 0$; at $x = d$, $v_f = \\alpha\\sqrt{d}$. By the work-energy theorem:</p>$$W = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2$$$$W = \\frac{1}{2}m(\\alpha\\sqrt{d})^2 - 0 = \\frac{m\\alpha^2 d}{2}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 30 Jan, 2024 (II)",
+      "questionHtml": "<p>A block of mass $1\\text{ kg}$ is pushed up a surface inclined to the horizontal at an angle of $60^\\circ$ by a force of $10\\text{ N}$ parallel to the inclined surface as shown in the figure. When the block is pushed up by $10\\text{ m}$ along the inclined surface, the work done against frictional force is: [$g = 10\\text{ m/s}^2$]</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 220 155' width='220' style='max-width:100%;height:auto;'><polygon points='30,135 190,135 30,25' fill='#f8fafc' stroke='#1e293b' stroke-width='2'/><rect x='30' y='125' width='10' height='10' fill='none' stroke='#1e293b' stroke-width='1.5'/><g transform='translate(105,76) rotate(34.5)'><rect x='-22' y='-26' width='44' height='26' fill='#e2e8f0' stroke='#0f172a' stroke-width='2'/><text x='0' y='-9' text-anchor='middle' font-size='13' font-family='sans-serif' font-weight='600' fill='#0f172a'>M</text><line x1='-62' y1='-13' x2='-24' y2='-13' stroke='#0f172a' stroke-width='2'/><polygon points='-66,-13 -56,-18 -56,-8' fill='#0f172a'/><text x='-50' y='-22' text-anchor='middle' font-size='12' font-family='sans-serif' fill='#0f172a'>10 N</text></g><path d='M 162,135 A 28,28 0 0 1 167,119' fill='none' stroke='#0f172a' stroke-width='1.5'/><text x='145' y='128' font-size='12' font-family='sans-serif' fill='#0f172a'>60°</text><text x='42' y='98' font-size='12' font-family='sans-serif' fill='#0f172a'>μₛ = 0.1</text></svg></div>",
+      "options": [
+        "$5\\sqrt{3}\\text{ J}$",
+        "$5\\text{ J}$",
+        "$5 \\times 10^3\\text{ J}$",
+        "$10\\text{ J}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The normal reaction on the inclined plane is $N = mg\\cos 60^\\circ$:</p>$$f = \\mu_s N = \\mu_s mg\\cos 60^\\circ = 0.1 \\times 1 \\times 10 \\times \\frac{1}{2} = 0.5\\text{ N}$$<p>Work done against the frictional force over $s = 10\\text{ m}$:</p>$$W_{\\text{against }f} = f \\cdot s = 0.5 \\times 10 = 5\\text{ J}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 29 Jan, 2024 (I)",
+      "questionHtml": "A block of mass $100\\text{ kg}$ slides over a distance of $10\\text{ m}$ on a horizontal surface. If the coefficient of friction between the surfaces is $0.4$, then the work done against friction (in $\\text{J}$) is:",
+      "options": [
+        "$4000$",
+        "$3900$",
+        "$4200$",
+        "$4500$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The frictional force on the horizontal surface is:</p>$$f = \\mu N = \\mu mg = 0.4 \\times 100 \\times 10 = 400\\text{ N}$$<p>Over a displacement of $s = 10\\text{ m}$, the work done against friction is:</p>$$W_{\\text{against }f} = f \\cdot s = 400 \\times 10 = 4000\\text{ J}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 29 Jan, 2023 (II)",
+      "questionHtml": "<p>Identify the correct statements from the following:</p><p>(A) Work done by a man in lifting a bucket out of a well by means of a rope tied to the bucket is negative.<br/>(B) Work done by gravitational force in lifting a bucket out of a well by a rope tied to the bucket is negative.<br/>(C) Work done by friction on a body sliding down an inclined plane is positive.<br/>(D) Work done by an applied force on a body moving on a rough horizontal plane with uniform velocity is zero.<br/>(E) Work done by the air resistance on an oscillating pendulum is negative.</p><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "B and E only",
+        "A and C only",
+        "B, D and E only",
+        "B and D only"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Work done $W = \\vec{F}\\cdot\\vec{S}$ is positive when force and displacement have the same direction, and negative when they act opposite to each other:</p><ul><li><strong>(A) Incorrect:</strong> Upward tension/force by man is along the upward displacement, so work is positive.</li><li><strong>(B) Correct:</strong> Gravity acts downward while displacement is upward, so work is negative.</li><li><strong>(C) Incorrect:</strong> Friction opposes sliding down the incline, so work is negative.</li><li><strong>(D) Incorrect:</strong> Applied force balances friction in the direction of motion, so work is positive.</li><li><strong>(E) Correct:</strong> Air resistance always opposes the velocity of the pendulum, so work is negative.</li></ul><p>Thus, only statements B and E are correct.</p>"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 25 July, 2022",
+      "questionHtml": "A body of mass $0.5\\text{ kg}$ travels on a straight line path with velocity $v = (3x^2 + 4)\\text{ m/s}$. The net work done by the force during its displacement from $x = 0$ to $x = 2\\text{ m}$ is:",
+      "options": [
+        "$64\\text{ J}$",
+        "$60\\text{ J}$",
+        "$120\\text{ J}$",
+        "$128\\text{ J}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Evaluating the velocity at the endpoints:</p>$$v_i = v(0) = 3(0)^2 + 4 = 4\\text{ m/s}, \\qquad v_f = v(2) = 3(2)^2 + 4 = 16\\text{ m/s}$$<p>By the work-energy theorem:</p>$$W = \\Delta K = \\frac{1}{2}m(v_f^2 - v_i^2) = \\frac{1}{2}(0.5)(16^2 - 4^2)$$$$W = \\frac{1}{4}(256 - 16) = \\frac{240}{4} = 60\\text{ J}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 29 June, 2022 (I)",
+      "questionHtml": "A particle of mass $500\\text{ gm}$ is moving in a straight line with velocity $v = bx^{5/2}$. The work done by the net force during its displacement from $x = 0$ to $x = 4\\text{ m}$ is:",
+      "options": [
+        "$2\\text{ J}$",
+        "$4\\text{ J}$",
+        "$8\\text{ J}$",
+        "$16\\text{ J}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p><em>Note:</em> The PDF question text omits the numerical value of $b$; using the official solution value $b = \\dfrac{1}{4} = 0.25\\text{ m}^{-3/2}\\text{s}^{-1}$ (from the original JEE Main question):</p>$$m = 0.5\\text{ kg}, \\qquad v_i = 0, \\qquad v_f = b(4)^{5/2} = \\frac{1}{4}\\times 32 = 8\\text{ m/s}$$<p>By the work-energy theorem:</p>$$W = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2 = \\frac{1}{2}\\times 0.5 \\times \\left(b^2 \\cdot 4^5\\right)$$$$W = \\frac{1}{2}\\times\\frac{1}{2}\\times\\frac{1}{4^2}\\times 4^5 = \\frac{4^3}{4} = 16\\text{ J}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 2 Sep. 2020 (I)",
+      "questionHtml": "<p>A small block starts slipping down from a point $B$ on an inclined plane $AB$, which is making an angle $\\theta$ with the horizontal. Section $BC$ is smooth and the remaining section $CA$ is rough with a coefficient of friction $\\mu$. It is found that the block comes to rest as it reaches the bottom (point $A$) of the inclined plane. If $BC = 2AC$, the coefficient of friction is given by $\\mu = k\\tan\\theta$. The value of $k$ is __________.</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 260 120' width='260' style='max-width:100%;height:auto;'><line x1='20' y1='100' x2='240' y2='100' stroke='#0f172a' stroke-width='2'/><line x1='40' y1='100' x2='210' y2='28' stroke='#0f172a' stroke-width='2'/><line x1='115' y1='68' x2='118' y2='75' stroke='#0f172a' stroke-width='1.5'/><g transform='translate(188,37) rotate(-23)'><rect x='-10' y='-14' width='20' height='14' fill='#e2e8f0' stroke='#0f172a' stroke-width='1.8'/></g><path d='M 76,100 A 36,36 0 0 0 73,86' fill='none' stroke='#0f172a' stroke-width='1.5'/><text x='82' y='95' font-size='13' font-family='serif' font-style='italic' fill='#0f172a'>θ</text><text x='28' y='105' font-size='13' font-family='serif' font-weight='600' fill='#0f172a'>A</text><text x='108' y='62' font-size='13' font-family='serif' font-weight='600' fill='#0f172a'>C</text><text x='214' y='32' font-size='13' font-family='serif' font-weight='600' fill='#0f172a'>B</text><text x='145' y='44' font-size='11' font-family='sans-serif' fill='#475569'>smooth (2l)</text><text x='56' y='74' font-size='11' font-family='sans-serif' fill='#475569'>rough, μ (l)</text></svg></div>",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $AC = l$. Then $BC = 2l$ and total length $AB = 3l$. Since the block starts and ends at rest, net work done by all forces is zero:</p>$$W_g + W_f = 0$$$$mg(3l)\\sin\\theta - \\mu mg\\cos\\theta\\cdot l = 0$$$$\\mu\\cos\\theta = 3\\sin\\theta \\implies \\mu = 3\\tan\\theta$$<p>Comparing with $\\mu = k\\tan\\theta$ gives $k = 3$.</p>"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 9 Jan, 2020 (I)",
+      "questionHtml": "<p>Consider a force $\\vec{F} = -x\\hat{i} + y\\hat{j}$. The work done by this force in moving a particle from point $A(1,0)$ to $B(0,1)$ along the line segment is: (all quantities are in SI units).</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 210 175' width='210' style='max-width:100%;height:auto;'><line x1='45' y1='140' x2='185' y2='140' stroke='#0f172a' stroke-width='1.8'/><polygon points='189,140 180,136 180,144' fill='#0f172a'/><line x1='55' y1='150' x2='55' y2='20' stroke='#0f172a' stroke-width='1.8'/><polygon points='55,16 51,25 59,25' fill='#0f172a'/><line x1='150' y1='140' x2='55' y2='45' stroke='#0f172a' stroke-width='2.2'/><polygon points='97,87 107,90 100,97' fill='#0f172a'/><circle cx='150' cy='140' r='3' fill='#0f172a'/><circle cx='55' cy='45' r='3' fill='#0f172a'/><text x='50' y='15' text-anchor='middle' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>Y</text><text x='194' y='144' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>X</text><text x='48' y='158' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>(0, 0)</text><text x='150' y='158' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>A(1, 0)</text><text x='86' y='46' font-size='11' font-family='sans-serif' fill='#0f172a'>B(0, 1)</text></svg></div>",
+      "options": [
+        "$2\\text{ J}$",
+        "$1/2\\text{ J}$",
+        "$1\\text{ J}$",
+        "$3/2\\text{ J}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Integrating $\\vec{F}\\cdot d\\vec{s}$ from $A(1,0)$ to $B(0,1)$:</p>$$W = \\int (-x\\hat{i} + y\\hat{j})\\cdot(dx\\,\\hat{i} + dy\\,\\hat{j}) = -\\int_{1}^{0} x\\,dx + \\int_{0}^{1} y\\,dy$$$$W = \\left[-\\frac{x^2}{2}\\right]_{1}^{0} + \\left[\\frac{y^2}{2}\\right]_{0}^{1} = \\left(0 + \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - 0\\right) = 1\\text{ J}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 10 Jan, 2019 (I)",
+      "questionHtml": "<p>A block of mass $m$ is kept on a platform which starts from rest with constant acceleration $g/2$ upward, as shown in the figure. Work done by normal reaction on the block in time $t$ is:</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 240 105' width='240' style='max-width:100%;height:auto;'><rect x='25' y='72' width='160' height='10' fill='#e2e8f0' stroke='#0f172a' stroke-width='1.8'/><rect x='78' y='36' width='54' height='36' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><text x='105' y='59' text-anchor='middle' font-size='14' font-family='serif' font-style='italic' fill='#0f172a'>m</text><line x1='202' y1='78' x2='202' y2='28' stroke='#0f172a' stroke-width='2'/><polygon points='202,22 197,32 207,32' fill='#0f172a'/><text x='212' y='56' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>a = g/2</text></svg></div>",
+      "options": [
+        "$-\\dfrac{mg^2 t^2}{8}$",
+        "$\\dfrac{mg^2 t^2}{8}$",
+        "$0$",
+        "$\\dfrac{3mg^2 t^2}{8}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Applying Newton's second law to the block in the upward direction:</p>$$N - mg = ma = \\frac{mg}{2} \\implies N = \\frac{3mg}{2}$$<p>Upward displacement in time $t$ starting from rest:</p>$$S = \\frac{1}{2}at^2 = \\frac{1}{2}\\left(\\frac{g}{2}\\right)t^2 = \\frac{gt^2}{4}$$<p>Work done by the normal reaction:</p>$$W = N \\cdot S = \\left(\\frac{3mg}{2}\\right)\\left(\\frac{gt^2}{4}\\right) = \\frac{3mg^2 t^2}{8}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 3 April, 2025 (II)",
+      "questionHtml": "A block of mass $1\\text{ kg}$, moving along $x$ with speed $v_i = 10\\text{ m/s}$, enters a rough region ranging from $x = 0.1\\text{ m}$ to $x = 1.9\\text{ m}$. The retarding force acting on the block in this range is $F_r = -kx\\text{ N}$, with $k = 10\\text{ N/m}$. Then the final speed of the block as it crosses the rough region is:",
+      "options": [
+        "$10\\text{ m/s}$",
+        "$4\\text{ m/s}$",
+        "$6\\text{ m/s}$",
+        "$8\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The acceleration of the block in the rough region is:</p>$$a = \\frac{F_r}{m} = -\\frac{kx}{m} = -10x$$<p>Using $a = v\\dfrac{dv}{dx}$ and integrating across the rough patch:</p>$$\\int_{10}^{v} v\\,dv = -10\\int_{0.1}^{1.9} x\\,dx$$$$\\frac{v^2 - 100}{2} = -10\\left[\\frac{1.9^2 - 0.1^2}{2}\\right] = -10\\left(\\frac{3.61 - 0.01}{2}\\right) = -18$$$$v^2 = 100 - 36 = 64 \\implies v = 8\\text{ m/s}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - April 3, 2025 (I)",
+      "questionHtml": "A particle is released from height $S$ above the surface of the earth. At a certain height its kinetic energy is three times its potential energy. The height from the surface of the earth and the speed of the particle at that instant are respectively:",
+      "options": [
+        "$\\dfrac{S}{2},\\; \\sqrt{\\dfrac{3gS}{2}}$",
+        "$\\dfrac{S}{2},\\; \\dfrac{3gS}{2}$",
+        "$\\dfrac{S}{4},\\; \\dfrac{3gS}{2}$",
+        "$\\dfrac{S}{4},\\; \\sqrt{\\dfrac{3gS}{2}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>At height $x$ above the surface, $U = mgx$ and by kinematics:</p>$$v^2 = 2g(S - x)$$<p>Since $K = 3U$:</p>$$\\frac{1}{2}mv^2 = 3mgx \\implies v^2 = 6gx$$<p>Equating the two expressions for $v^2$:</p>$$2g(S - x) = 6gx \\implies 4x = S \\implies x = \\frac{S}{4}$$$$v = \\sqrt{6g\\cdot\\frac{S}{4}} = \\sqrt{\\frac{3gS}{2}}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 29 Jan, 2025 (I)",
+      "questionHtml": "A body of mass $m$ connected to a massless and unstretchable string goes in a vertical circle of radius $R$ under gravity $g$. The other end of the string is fixed at the center of the circle. If velocity at the top of the circular path is $n\\sqrt{gR}$, where $n \\ge 1$, then the ratio of kinetic energy of the body at bottom to that at top of the circle is:",
+      "options": [
+        "$\\dfrac{n}{n + 4}$",
+        "$\\dfrac{n + 4}{n}$",
+        "$\\dfrac{n^2}{n^2 + 4}$",
+        "$\\dfrac{n^2 + 4}{n^2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>By conservation of mechanical energy between the bottom and the top of the circle (height difference $2R$):</p>$$v_B^2 = v_T^2 + 2g(2R) = v_T^2 + 4gR$$<p>Taking the ratio of kinetic energies with $v_T = n\\sqrt{gR}$:</p>$$\\frac{(\\text{KE})_B}{(\\text{KE})_T} = \\frac{v_B^2}{v_T^2} = \\frac{n^2 gR + 4gR}{n^2 gR} = \\frac{n^2 + 4}{n^2}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 28 Jan, 2025 (I)",
+      "questionHtml": "<p>A bead of mass $m$ slides without friction on the wall of a vertical circular hoop of radius $R$ as shown in the figure. The bead moves under the combined action of gravity and a massless spring ($k$) attached to the bottom of the hoop. The equilibrium length of the spring is $R$. If the bead is released from the top of the hoop with negligible (zero) initial speed, velocity of the bead when the length of the spring becomes $R$ would be: (spring constant is $k$, $g$ is acceleration due to gravity)</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 210 170' width='210' style='max-width:100%;height:auto;'><line x1='20' y1='150' x2='190' y2='150' stroke='#0f172a' stroke-width='2'/><path d='M 45,150 L 72,126 M 165,150 L 138,126' stroke='#0f172a' stroke-width='2'/><circle cx='105' cy='86' r='58' fill='none' stroke='#0f172a' stroke-width='2'/><path d='M 105,34 L 105,40 L 98,44 L 112,50 L 98,56 L 112,62 L 98,68 L 112,74 L 98,80 L 112,86 L 98,92 L 112,98 L 98,104 L 112,110 L 98,116 L 112,122 L 98,128 L 105,132 L 105,144' fill='none' stroke='#0f172a' stroke-width='1.5'/><circle cx='105' cy='28' r='5' fill='#334155' stroke='#0f172a' stroke-width='1.5'/><text x='115' y='24' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>m</text><rect x='74' y='77' width='22' height='16' fill='#ffffff' stroke='#0f172a' stroke-width='1.2'/><text x='85' y='89' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>2R</text></svg></div>",
+      "options": [
+        "$2\\sqrt{gR + \\dfrac{kR^2}{m}}$",
+        "$\\sqrt{2Rg + \\dfrac{4kR^2}{m}}$",
+        "$\\sqrt{2Rg + \\dfrac{kR^2}{m}}$",
+        "$\\sqrt{3Rg + \\dfrac{kR^2}{m}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Initially the spring is stretched from its natural length $R$ to $2R$, so initial extension is $x_i = R$. When the spring length becomes $R$ (forming an equilateral triangle with the hoop center and bottom), the bead makes an angle of $60^\\circ$ below the center, so its vertical drop is:</p>$$h = R + R\\cos 60^\\circ = \\frac{3R}{2}$$<p>Applying conservation of energy (final extension $x_f = 0$):</p>$$mg\\left(\\frac{3R}{2}\\right) + \\frac{1}{2}kR^2 = \\frac{1}{2}mv^2$$$$v^2 = 3Rg + \\frac{kR^2}{m} \\implies v = \\sqrt{3Rg + \\frac{kR^2}{m}}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 24 Jan, 2025 (II)",
+      "questionHtml": "<p>A string of length $L$ is fixed at one end and carries a mass $M$ at the other end. The mass makes $(3/\\pi)$ rotations per second about the vertical axis passing through the fixed end of the string as shown. The tension in the string is _______ $ML$.</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 180 160' width='180' style='max-width:100%;height:auto;'><line x1='45' y1='18' x2='135' y2='18' stroke='#0f172a' stroke-width='2'/><line x1='55' y1='18' x2='49' y2='12' stroke='#0f172a' stroke-width='1.2'/><line x1='70' y1='18' x2='64' y2='12' stroke='#0f172a' stroke-width='1.2'/><line x1='85' y1='18' x2='79' y2='12' stroke='#0f172a' stroke-width='1.2'/><line x1='100' y1='18' x2='94' y2='12' stroke='#0f172a' stroke-width='1.2'/><line x1='115' y1='18' x2='109' y2='12' stroke='#0f172a' stroke-width='1.2'/><line x1='130' y1='18' x2='124' y2='12' stroke='#0f172a' stroke-width='1.2'/><line x1='90' y1='18' x2='90' y2='132' stroke='#64748b' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='90' y1='18' x2='135' y2='118' stroke='#0f172a' stroke-width='2'/><ellipse cx='90' cy='118' rx='45' ry='12' fill='none' stroke='#0f172a' stroke-width='1.5'/><line x1='90' y1='118' x2='135' y2='118' stroke='#0f172a' stroke-width='1.2'/><circle cx='135' cy='118' r='4.5' fill='#0f172a'/><circle cx='90' cy='118' r='2.5' fill='#0f172a'/><path d='M 90,46 A 28,28 0 0 0 101,43' fill='none' stroke='#0f172a' stroke-width='1.3'/><text x='98' y='56' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>θ</text><text x='117' y='64' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>L</text><text x='108' y='88' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>T</text><text x='90' y='148' text-anchor='middle' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>R</text></svg></div>",
+      "correctAnswer": 36,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The horizontal component of tension provides the centripetal force:</p>$$T\\sin\\theta = M\\omega^2 R$$<p>Since $R = L\\sin\\theta$, the $\\sin\\theta$ term cancels:</p>$$T = M\\omega^2 L$$<p>With frequency $f = \\dfrac{3}{\\pi}\\text{ rev/s}$, the angular speed is $\\omega = 2\\pi f = 6\\text{ rad/s}$:</p>$$T = M(6)^2 L = 36\\,ML$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 23 Jan, 2025 (II)",
+      "questionHtml": "A ball having kinetic energy $\\text{KE}$ is projected at an angle of $60^\\circ$ from the horizontal. What will be the kinetic energy of the ball at the highest point of its flight?",
+      "options": [
+        "$\\dfrac{\\text{KE}}{8}$",
+        "$\\dfrac{\\text{KE}}{4}$",
+        "$\\dfrac{\\text{KE}}{16}$",
+        "$\\dfrac{\\text{KE}}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>At the highest point of the trajectory, the vertical velocity is zero and only the horizontal component remains:</p>$$v_{\\text{top}} = u\\cos 60^\\circ = \\frac{u}{2}$$<p>Therefore, the kinetic energy at the highest point is:</p>$$\\text{KE}_{\\text{top}} = \\frac{1}{2}m\\left(\\frac{u}{2}\\right)^2 = \\frac{1}{4}\\left(\\frac{1}{2}mu^2\\right) = \\frac{\\text{KE}}{4}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 22 Jan, 2025 (II)",
+      "questionHtml": "<p>A body of mass $100\\text{ g}$ is moving in a circular path of radius $2\\text{ m}$ on a vertical plane as shown in the figure. The velocity of the body at point $A$ is $10\\text{ m/s}$. The ratio of its kinetic energies at points $B$ and $C$ is: (Take acceleration due to gravity as $10\\text{ m/s}^2$)</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 180 175' width='180' style='max-width:100%;height:auto;'><circle cx='90' cy='86' r='58' fill='none' stroke='#0f172a' stroke-width='2'/><line x1='90' y1='28' x2='90' y2='144' stroke='#0f172a' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='90' y1='86' x2='119' y2='136' stroke='#0f172a' stroke-width='1.4'/><line x1='90' y1='86' x2='119' y2='36' stroke='#0f172a' stroke-width='1.4'/><circle cx='90' cy='86' r='2.5' fill='#0f172a'/><circle cx='90' cy='144' r='3' fill='#0f172a'/><circle cx='119' cy='136' r='3' fill='#0f172a'/><circle cx='119' cy='36' r='3' fill='#0f172a'/><circle cx='90' cy='28' r='3' fill='#0f172a'/><text x='79' y='90' font-size='12' font-family='serif' fill='#0f172a'>O</text><text x='90' y='159' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>A</text><text x='127' y='142' font-size='12' font-family='serif' fill='#0f172a'>B</text><text x='127' y='34' font-size='12' font-family='serif' fill='#0f172a'>C</text><text x='90' y='21' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>D</text><text x='95' y='121' font-size='10' font-family='sans-serif' fill='#0f172a'>30°</text><text x='106' y='89' font-size='10' font-family='sans-serif' fill='#0f172a'>90°</text></svg></div>",
+      "options": [
+        "$\\dfrac{2 + \\sqrt{3}}{3}$",
+        "$\\dfrac{2 + \\sqrt{2}}{3}$",
+        "$\\dfrac{3 + \\sqrt{3}}{3}$",
+        "$\\dfrac{3 - \\sqrt{2}}{3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Taking $A$ as the zero-potential reference with $R = 2\\text{ m}$ and $v_A = 10\\text{ m/s}$:</p>$$h_B = R - R\\cos 30^\\circ = 2\\left(1 - \\frac{\\sqrt{3}}{2}\\right) = 2 - \\sqrt{3}\\text{ m}$$$$v_B^2 = v_A^2 - 2gh_B = 100 - 20(2 - \\sqrt{3}) = 60 + 20\\sqrt{3}$$<p>Point $C$ is at $30^\\circ + 90^\\circ = 120^\\circ$ from the bottom, so:</p>$$h_C = R - R\\cos 120^\\circ = R + \\frac{R}{2} = \\frac{3R}{2} = 3\\text{ m}$$$$v_C^2 = v_A^2 - 2gh_C = 100 - 60 = 40$$<p>Taking the ratio of kinetic energies:</p>$$\\frac{(\\text{KE})_B}{(\\text{KE})_C} = \\frac{v_B^2}{v_C^2} = \\frac{60 + 20\\sqrt{3}}{40} = \\frac{3 + \\sqrt{3}}{2}$$<p><em>Note:</em> The PDF prints option (3) with a denominator typo as $\\dfrac{3+\\sqrt{3}}{3}$ while the exact derived value in the PDF's own solution is $\\dfrac{3+\\sqrt{3}}{2}$. Official key is (3).</p>"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (I)",
+      "questionHtml": "<p>A bob of mass $m$ is suspended at a point $O$ by a light string of length $l$ and left to perform vertical circular motion as shown in the figure. Initially, by applying horizontal velocity $v_0$ at the point $A$, the string becomes slack when the bob reaches point $D$. The ratio of the kinetic energy of the bob at points $B$ and $C$ is _____.</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 180 180' width='180' style='max-width:100%;height:auto;'><circle cx='90' cy='86' r='56' fill='none' stroke='#0f172a' stroke-width='2'/><line x1='90' y1='30' x2='90' y2='142' stroke='#0f172a' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='90' y1='86' x2='138' y2='114' stroke='#0f172a' stroke-width='1.4'/><line x1='90' y1='86' x2='138' y2='58' stroke='#0f172a' stroke-width='1.4'/><line x1='90' y1='142' x2='122' y2='142' stroke='#0f172a' stroke-width='1.5'/><polygon points='127,142 119,138 119,146' fill='#0f172a'/><circle cx='90' cy='86' r='2.5' fill='#0f172a'/><circle cx='90' cy='142' r='3.5' fill='#0f172a'/><circle cx='138' cy='114' r='3.5' fill='#0f172a'/><circle cx='138' cy='58' r='3.5' fill='#0f172a'/><circle cx='90' cy='30' r='3.5' fill='#0f172a'/><text x='77' y='90' font-size='12' font-family='serif' fill='#0f172a'>O</text><text x='90' y='157' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>A</text><text x='147' y='118' font-size='12' font-family='serif' fill='#0f172a'>B</text><text x='147' y='59' font-size='12' font-family='serif' fill='#0f172a'>C</text><text x='90' y='21' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>D</text><text x='131' y='146' font-size='11' font-family='serif' font-style='italic' fill='#0f172a'>v₀</text><text x='96' y='110' font-size='10' font-family='sans-serif' fill='#0f172a'>60°</text><text x='96' y='69' font-size='10' font-family='sans-serif' fill='#0f172a'>60°</text></svg></div>",
+      "options": [
+        "$2$",
+        "$1$",
+        "$4$",
+        "$3$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For the string to just become slack at the topmost point $D$, we have $v_D = \\sqrt{gl}$ and $v_0 = \\sqrt{5gl}$. At point $B$ (height $l - l\\cos 60^\\circ = \\dfrac{l}{2}$ above $A$):</p>$$\\text{KE}_B = \\frac{1}{2}mv_0^2 - mg\\frac{l}{2} = \\frac{5mgl}{2} - \\frac{mgl}{2} = 2mgl$$<p>At point $C$ (vertical distance $l - l\\cos 60^\\circ = \\dfrac{l}{2}$ below $D$):</p>$$\\text{KE}_C = \\frac{1}{2}mv_D^2 + mg\\frac{l}{2} = \\frac{mgl}{2} + \\frac{mgl}{2} = mgl$$$$\\frac{\\text{KE}_B}{\\text{KE}_C} = \\frac{2mgl}{mgl} = 2$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 8 April, 2024 (I)",
+      "questionHtml": "Three bodies $A$, $B$ and $C$ have equal kinetic energies and their masses are $400\\text{ g}$, $1.2\\text{ kg}$ and $1.3\\text{ kg}$ respectively. The ratio of their linear momenta is:",
+      "options": [
+        "$1 : \\sqrt{3} : 2$",
+        "$1 : \\sqrt{3} : \\sqrt{2}$",
+        "$\\sqrt{2} : \\sqrt{3} : 1$",
+        "$\\sqrt{3} : \\sqrt{2} : 1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p><em>Note:</em> The PDF question text contains a misprint ($1.3\\text{ kg}$ for body $C$ instead of $1.6\\text{ kg}$). Using the original JEE Main value $m_C = 1.6\\text{ kg} = 1600\\text{ g}$ as in the official solution:</p>$$P = \\sqrt{2mK} \\implies P \\propto \\sqrt{m} \\quad (\\text{since } K \\text{ is same})$$$$P_A : P_B : P_C = \\sqrt{400} : \\sqrt{1200} : \\sqrt{1600} = 1 : \\sqrt{3} : 2$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 8 April, 2024 (I)",
+      "questionHtml": "A stationary particle breaks into two parts of masses $m_A$ and $m_B$ which move with velocities $v_A$ and $v_B$ respectively. The ratio of their kinetic energies $(K_B : K_A)$ is:",
+      "options": [
+        "$v_B : v_A$",
+        "$m_B : m_A$",
+        "$m_B v_B : m_A v_A$",
+        "$1 : 1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>By conservation of linear momentum, both fragments carry equal magnitudes of momentum:</p>$$m_A v_A = m_B v_B = p$$<p>Expressing kinetic energy as $K = \\dfrac{p^2}{2m} = \\dfrac{1}{2}pv$:</p>$$\\frac{K_B}{K_A} = \\frac{\\frac{1}{2}p v_B}{\\frac{1}{2}p v_A} = \\frac{v_B}{v_A}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 8 April, 2024 (II)",
+      "questionHtml": "<p>A block is simply released from the top of an inclined plane as shown in the figure. The maximum compression in the spring when the block hits the spring is:</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 320 130' width='320' style='max-width:100%;height:auto;'><line x1='20' y1='98' x2='285' y2='98' stroke='#0f172a' stroke-width='2'/><line x1='285' y1='98' x2='285' y2='45' stroke='#0f172a' stroke-width='2.2'/><line x1='20' y1='42' x2='118' y2='98' stroke='#0f172a' stroke-width='2'/><g transform='translate(46,56) rotate(29.7)'><rect x='-15' y='-22' width='30' height='22' fill='#e2e8f0' stroke='#0f172a' stroke-width='1.8'/><text x='0' y='-7' text-anchor='middle' font-size='10' font-family='sans-serif' fill='#0f172a'>5 kg</text></g><path d='M 185,78 L 193,78 L 197,70 L 204,86 L 211,70 L 218,86 L 225,70 L 232,86 L 239,70 L 246,86 L 250,78 L 285,78' fill='none' stroke='#0f172a' stroke-width='1.6'/><line x1='118' y1='98' x2='118' y2='112' stroke='#475569' stroke-width='1.2'/><line x1='185' y1='98' x2='185' y2='112' stroke='#475569' stroke-width='1.2'/><line x1='120' y1='107' x2='183' y2='107' stroke='#0f172a' stroke-width='1.2'/><text x='151' y='121' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>2 m (μ = 0.5)</text><text x='72' y='60' font-size='11' font-family='sans-serif' fill='#0f172a'>μ = 0</text><text x='48' y='88' font-size='11' font-family='sans-serif' fill='#0f172a'>10 m</text><text x='84' y='94' font-size='10' font-family='sans-serif' fill='#0f172a'>30°</text><text x='232' y='52' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>k = 100 N/m</text><line x1='222' y1='56' x2='218' y2='69' stroke='#0f172a' stroke-width='1.1'/></svg></div>",
+      "options": [
+        "$\\sqrt{6}\\text{ m}$",
+        "$2\\text{ m}$",
+        "$1\\text{ m}$",
+        "$\\sqrt{5}\\text{ m}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By the work-energy theorem between release from rest and maximum compression $x$ of the spring (where the block comes momentarily to rest):</p>$$W_g + W_f + W_s = \\Delta K = 0$$$$mgl\\sin 30^\\circ - \\mu mgd - \\frac{1}{2}kx^2 = 0$$$$5\\times 10\\times 10\\times\\frac{1}{2} - 0.5\\times 5\\times 10\\times 2 - \\frac{1}{2}(100)x^2 = 0$$$$250 - 50 = 50x^2 \\implies x^2 = 4 \\implies x = 2\\text{ m}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 6 April, 2024 (I)",
+      "questionHtml": "A bullet of mass $50\\text{ g}$ is fired with a speed of $100\\text{ m/s}$ on a plywood and emerges with $40\\text{ m/s}$. The percentage loss of kinetic energy is:",
+      "options": [
+        "$32\\%$",
+        "$44\\%$",
+        "$16\\%$",
+        "$84\\%$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using $K = \\dfrac{1}{2}mv^2$, the fractional loss of kinetic energy is:</p>$$\\%\\Delta K = \\frac{K_i - K_f}{K_i}\\times 100 = \\frac{v_i^2 - v_f^2}{v_i^2}\\times 100$$$$\\%\\Delta K = \\frac{100^2 - 40^2}{100^2}\\times 100 = \\frac{10000 - 1600}{100} = 84\\%$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 4 April, 2024 (II)",
+      "questionHtml": "<p>A body of $m\\text{ kg}$ slides from rest along the curve of a vertical circle from point $A$ to $B$ on a frictionless path. The velocity of the body at $B$ is: (given, $R = 14\\text{ m}$, $g = 10\\text{ m/s}^2$ and $\\sqrt{2} = 1.4$)</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 210 155' width='210' style='max-width:100%;height:auto;'><circle cx='85' cy='76' r='54' fill='none' stroke='#0f172a' stroke-width='2'/><line x1='85' y1='76' x2='139' y2='76' stroke='#475569' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='85' y1='76' x2='85' y2='130' stroke='#475569' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='85' y1='76' x2='123' y2='38' stroke='#0f172a' stroke-width='1.6'/><circle cx='85' cy='76' r='2.5' fill='#0f172a'/><circle cx='123' cy='38' r='4' fill='#0f172a'/><circle cx='85' cy='130' r='4' fill='#0f172a'/><text x='128' y='34' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>A</text><text x='85' y='146' text-anchor='middle' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>B</text><text x='101' y='71' font-size='10' font-family='sans-serif' fill='#0f172a'>45°</text><text x='144' y='80' font-size='11' font-family='sans-serif' fill='#0f172a'>(Vertical Circle)</text></svg></div>",
+      "options": [
+        "$19.8\\text{ m/s}$",
+        "$21.9\\text{ m/s}$",
+        "$16.7\\text{ m/s}$",
+        "$10.6\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The vertical height fallen from $A$ to $B$ is:</p>$$h = R + R\\sin 45^\\circ = R\\left(1 + \\frac{1}{\\sqrt{2}}\\right) = \\frac{R(\\sqrt{2} + 1)}{\\sqrt{2}}$$<p>By conservation of mechanical energy ($v_A = 0$):</p>$$\\frac{1}{2}mv_B^2 = mgh \\implies v_B = \\sqrt{2gh} = \\sqrt{\\frac{2gR(\\sqrt{2}+1)}{\\sqrt{2}}}$$$$v_B = \\sqrt{\\frac{2 \\times 10 \\times 14 \\times 2.4}{1.4}} = \\sqrt{480} \\approx 21.9\\text{ m/s}$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 30 Jan, 2024 (I)",
+      "questionHtml": "<p>A particle is placed at the point $A$ of a frictionless track $ABC$ as shown in the figure. It is gently pushed towards right. The speed of the particle when it reaches the point $B$ is: (Take $g = 10\\text{ m/s}^2$)</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 260 115' width='260' style='max-width:100%;height:auto;'><line x1='20' y1='96' x2='240' y2='96' stroke='#0f172a' stroke-width='1.8'/><path d='M 45,30 C 60,96 90,96 105,64 C 125,96 185,96 208,32' fill='none' stroke='#0f172a' stroke-width='2.2'/><circle cx='45' cy='30' r='3.5' fill='#0f172a'/><circle cx='105' cy='64' r='3.5' fill='#0f172a'/><circle cx='208' cy='32' r='3.5' fill='#0f172a'/><line x1='30' y1='30' x2='30' y2='96' stroke='#0f172a' stroke-width='1.2'/><line x1='105' y1='64' x2='105' y2='96' stroke='#0f172a' stroke-width='1.2'/><text x='35' y='24' font-size='12' font-family='serif' fill='#0f172a'>A</text><text x='110' y='60' font-size='12' font-family='serif' fill='#0f172a'>B</text><text x='208' y='24' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>C</text><text x='16' y='67' font-size='11' font-family='sans-serif' fill='#0f172a'>1 m</text><text x='110' y='84' font-size='11' font-family='sans-serif' fill='#0f172a'>0.5 m</text></svg></div>",
+      "options": [
+        "$20\\text{ m/s}$",
+        "$\\sqrt{10}\\text{ m/s}$",
+        "$2\\sqrt{10}\\text{ m/s}$",
+        "$10\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Applying conservation of mechanical energy between points $A$ ($h_A = 1\\text{ m}$, $v_A = 0$) and $B$ ($h_B = 0.5\\text{ m}$):</p>$$K_A + U_A = K_B + U_B$$$$0 + mg(1) = \\frac{1}{2}mv_B^2 + mg(0.5)$$$$\\frac{1}{2}v_B^2 = 0.5g \\implies v_B = \\sqrt{g} = \\sqrt{10}\\text{ m/s}$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 29 Jan, 2024 (II)",
+      "questionHtml": "<p>A bob of mass $m$ is suspended by a light string of length $L$. It is imparted a minimum horizontal velocity at the lowest point $A$ such that it just completes a circle reaching the topmost position $B$. The ratio of kinetic energies $\\dfrac{(\\text{K.E.})_A}{(\\text{K.E.})_B}$ is:</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 210 180' width='210' style='max-width:100%;height:auto;'><circle cx='105' cy='90' r='58' fill='none' stroke='#0f172a' stroke-width='2'/><line x1='105' y1='32' x2='105' y2='148' stroke='#0f172a' stroke-width='1.5'/><line x1='105' y1='90' x2='163' y2='90' stroke='#0f172a' stroke-width='1.2' stroke-dasharray='3,3'/><line x1='105' y1='32' x2='68' y2='32' stroke='#0f172a' stroke-width='1.6'/><polygon points='62,32 71,28 71,36' fill='#0f172a'/><line x1='105' y1='148' x2='144' y2='148' stroke='#0f172a' stroke-width='1.6'/><polygon points='150,148 141,144 141,152' fill='#0f172a'/><circle cx='105' cy='90' r='2.5' fill='#0f172a'/><circle cx='105' cy='148' r='4' fill='#0f172a'/><circle cx='105' cy='32' r='4' fill='#0f172a'/><circle cx='163' cy='90' r='3.5' fill='#0f172a'/><text x='91' y='94' font-size='12' font-family='serif' fill='#0f172a'>O</text><text x='92' y='152' font-size='12' font-family='serif' fill='#0f172a'>A</text><text x='105' y='21' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>B</text><text x='172' y='94' font-size='12' font-family='serif' fill='#0f172a'>C</text><text x='50' y='36' font-size='11' font-family='serif' font-style='italic' fill='#0f172a'>V_H</text><text x='155' y='152' font-size='11' font-family='serif' font-style='italic' fill='#0f172a'>V_L</text><text x='93' y='123' font-size='11' font-family='serif' font-style='italic' fill='#0f172a'>L</text></svg></div>",
+      "options": [
+        "$3 : 2$",
+        "$5 : 1$",
+        "$2 : 5$",
+        "$1 : 5$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For just completing a vertical circle, the minimum speeds at the lowest point $A$ and highest point $B$ are:</p>$$V_L = \\sqrt{5gL}, \\qquad V_H = \\sqrt{gL}$$<p>Taking the ratio of kinetic energies:</p>$$\\frac{(\\text{K.E.})_A}{(\\text{K.E.})_B} = \\frac{\\frac{1}{2}mV_L^2}{\\frac{1}{2}mV_H^2} = \\frac{5gL}{gL} = \\frac{5}{1}$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 27 Jan, 2024 (II)",
+      "questionHtml": "A ball suspended by a thread swings in a vertical plane so that its magnitude of acceleration in the extreme position and lowest position are equal. The angle $(\\theta)$ of thread deflection in the extreme position will be:",
+      "options": [
+        "$\\tan^{-1}(\\sqrt{2})$",
+        "$2\\tan^{-1}\\!\\left(\\dfrac{1}{2}\\right)$",
+        "$\\tan^{-1}\\!\\left(\\dfrac{1}{2}\\right)$",
+        "$2\\tan^{-1}\\!\\left(\\dfrac{1}{\\sqrt{5}}\\right)$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By energy conservation between the extreme position (angle $\\theta$) and the lowest point:</p>$$\\frac{1}{2}mv^2 = mgl(1 - \\cos\\theta) \\implies \\frac{v^2}{l} = 2g(1 - \\cos\\theta)$$<p>Equating the centripetal acceleration at the lowest point to the tangential acceleration at the extreme position:</p>$$\\frac{v^2}{l} = g\\sin\\theta \\implies 2(1 - \\cos\\theta) = \\sin\\theta$$$$2\\left(2\\sin^2\\frac{\\theta}{2}\\right) = 2\\sin\\frac{\\theta}{2}\\cos\\frac{\\theta}{2} \\implies \\tan\\frac{\\theta}{2} = \\frac{1}{2}$$$$\\theta = 2\\tan^{-1}\\!\\left(\\frac{1}{2}\\right)$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main - 6 April, 2023 (II)",
+      "questionHtml": "A body is dropped on the ground from a height $h_1$ and after hitting the ground, it rebounds to a height $h_2$. If the ratio of velocities of the body just before and after hitting the ground is $4$, then percentage loss in kinetic energy of the body is $x/4$. The value of $x$ is __________.",
+      "correctAnswer": 375,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $v_1$ and $v_2$ be the speeds just before and after impact, so $\\dfrac{v_1}{v_2} = 4 \\implies v_2 = \\dfrac{v_1}{4}$:</p>$$K_i = \\frac{1}{2}mv_1^2, \\qquad K_f = \\frac{1}{2}mv_2^2 = \\frac{1}{16}\\left(\\frac{1}{2}mv_1^2\\right) = \\frac{K_i}{16}$$<p>Percentage loss in kinetic energy:</p>$$\\frac{K_i - K_f}{K_i}\\times 100 = \\left(1 - \\frac{1}{16}\\right)\\times 100 = \\frac{15}{16}\\times 100 = \\frac{375}{4}\\%$$<p>Comparing with $\\dfrac{x}{4}$ gives $x = 375$.</p>"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main - 29 Jan, 2023 (I)",
+      "questionHtml": "A $0.4\\text{ kg}$ mass takes $8\\text{ s}$ to reach the ground when dropped from a certain height $P$ above the surface of earth. The loss of potential energy in the last second of fall is _______ (in $\\text{J}$).",
+      "correctAnswer": 300,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Distance fallen during the $8^{\\text{th}}$ (last) second from rest ($u = 0$, $g = 10\\text{ m/s}^2$):</p>$$D_8 = u + \\frac{1}{2}g(2n - 1) = 0 + \\frac{1}{2}(10)(2\\times 8 - 1) = 75\\text{ m}$$<p>Loss of gravitational potential energy in the last second:</p>$$\\Delta U = mgD_8 = 0.4 \\times 10 \\times 75 = 300\\text{ J}$$"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 25 Jan, 2023 (I)",
+      "questionHtml": "<p>An object of mass $m$ initially at rest on a smooth horizontal plane starts moving under the action of force $F = 2\\text{ N}$. In the process of its linear motion, the angle $\\theta$ (as shown in the figure) between the direction of force and horizontal varies as $\\theta = kx$, where $k$ is a constant and $x$ is the distance covered by the object from its initial position. The expression of kinetic energy of the object will be $E = \\dfrac{n}{k}\\sin\\theta$. The value of $n$ is _________.</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 260 105' width='260' style='max-width:100%;height:auto;'><line x1='20' y1='80' x2='240' y2='80' stroke='#0f172a' stroke-width='2'/><rect x='75' y='46' width='48' height='34' fill='#cbd5e1' stroke='#0f172a' stroke-width='1.8'/><text x='99' y='67' text-anchor='middle' font-size='13' font-family='serif' font-style='italic' fill='#0f172a'>m</text><line x1='123' y1='63' x2='196' y2='63' stroke='#475569' stroke-width='1.2' stroke-dasharray='4,3'/><line x1='123' y1='63' x2='184' y2='30' stroke='#0f172a' stroke-width='2'/><polygon points='189,27 179,28 183,35' fill='#0f172a'/><path d='M 155,63 A 32,32 0 0 0 151,48' fill='none' stroke='#0f172a' stroke-width='1.4'/><text x='161' y='58' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>θ</text><text x='194' y='24' font-size='12' font-family='serif' font-weight='600' fill='#0f172a'>F</text><text x='130' y='96' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>Smooth horizontal surface</text></svg></div>",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Only the horizontal component $F\\cos\\theta$ does work along the $x$-axis:</p>$$E = W = \\int_{0}^{x} F\\cos\\theta\\,dx = \\int_{0}^{x} 2\\cos(kx)\\,dx$$$$E = \\frac{2}{k}\\sin(kx) = \\frac{2}{k}\\sin\\theta$$<p>Comparing with $E = \\dfrac{n}{k}\\sin\\theta$ gives $n = 2$.</p>"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM - 28 July, 2022 (I)",
+      "questionHtml": "<p>A block of mass $m$ (as shown in the figure) moving with kinetic energy $E$ compresses a spring through a distance $25\\text{ cm}$ when its speed is halved. The value of spring constant of the used spring will be $nE\\text{ Nm}^{-1}$ for $n =$ _________.</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 250 100' width='250' style='max-width:100%;height:auto;'><line x1='20' y1='76' x2='215' y2='76' stroke='#0f172a' stroke-width='2'/><line x1='215' y1='25' x2='215' y2='76' stroke='#0f172a' stroke-width='2.5'/><rect x='50' y='44' width='38' height='32' fill='#e2e8f0' stroke='#0f172a' stroke-width='1.8'/><text x='69' y='65' text-anchor='middle' font-size='13' font-family='serif' font-style='italic' fill='#0f172a'>m</text><line x1='69' y1='31' x2='106' y2='31' stroke='#0f172a' stroke-width='1.6'/><polygon points='111,31 102,27 102,35' fill='#0f172a'/><text x='117' y='35' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>E</text><path d='M 118,60 L 128,60 L 132,50 L 138,70 L 144,50 L 150,70 L 156,50 L 162,70 L 168,50 L 174,70 L 180,50 L 186,70 L 190,60 L 215,60' fill='none' stroke='#0f172a' stroke-width='1.6'/><text x='125' y='92' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>Smooth surface</text></svg></div>",
+      "correctAnswer": 24,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>When speed is halved, kinetic energy drops to $\\dfrac{E}{4}$. By the work-energy theorem:</p>$$-\\frac{1}{2}kx^2 = \\frac{E}{4} - E = -\\frac{3E}{4}$$$$k = \\frac{3E}{2x^2} = \\frac{3E}{2(0.25)^2} = \\frac{3E}{2 \\times \\frac{1}{16}} = 24E\\text{ N/m}$$<p>Comparing with $k = nE$ gives $n = 24$.</p>"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 28 July, 2022 (II)",
+      "questionHtml": "<p>A bullet of mass $200\\text{ g}$ having initial kinetic energy $90\\text{ J}$ is shot inside a long swimming pool as shown in the figure. If its kinetic energy reduces to $40\\text{ J}$ within $1\\text{ s}$, the minimum length of the pool the bullet has to travel so that it completely comes to rest is:</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 240 100' width='240' style='max-width:100%;height:auto;'><rect x='30' y='18' width='180' height='66' fill='#eff6ff' stroke='none'/><line x1='30' y1='18' x2='30' y2='84' stroke='#0f172a' stroke-width='2'/><line x1='210' y1='18' x2='210' y2='84' stroke='#0f172a' stroke-width='2'/><line x1='30' y1='84' x2='210' y2='84' stroke='#0f172a' stroke-width='2'/><line x1='36' y1='26' x2='204' y2='26' stroke='#3b82f6' stroke-width='1.5' stroke-dasharray='14,6'/><line x1='36' y1='40' x2='204' y2='40' stroke='#3b82f6' stroke-width='1.5' stroke-dasharray='10,8'/><line x1='36' y1='54' x2='204' y2='54' stroke='#3b82f6' stroke-width='1.5' stroke-dasharray='16,6'/><line x1='36' y1='68' x2='204' y2='68' stroke='#3b82f6' stroke-width='1.5' stroke-dasharray='12,7'/><text x='150' y='36' font-size='11' font-family='sans-serif' fill='#0f172a'>Water</text><text x='155' y='78' font-size='11' font-family='sans-serif' fill='#0f172a'>Pool</text></svg></div>",
+      "options": [
+        "$45\\text{ m}$",
+        "$90\\text{ m}$",
+        "$125\\text{ m}$",
+        "$25\\text{ m}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Finding the initial and final speeds from $v = \\sqrt{\\dfrac{2K}{m}}$ with $m = 0.2\\text{ kg}$:</p>$$u = \\sqrt{\\frac{2 \\times 90}{0.2}} = 30\\text{ m/s}, \\qquad v = \\sqrt{\\frac{2 \\times 40}{0.2}} = 20\\text{ m/s}$$<p>Assuming uniform retardation over $t = 1\\text{ s}$:</p>$$a = \\frac{v - u}{t} = \\frac{20 - 30}{1} = -10\\text{ m/s}^2$$<p>Stopping distance:</p>$$s = -\\frac{u^2}{2a} = -\\frac{30^2}{2(-10)} = 45\\text{ m}$$"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main - 27 July, 2022 (II)",
+      "questionHtml": "<p>Two inclined planes are placed as shown in the figure. A block is projected from point $A$ of inclined plane $AB$ along its surface with a velocity just sufficient to carry it to the top point $B$ at a height $10\\text{ m}$. After reaching point $B$, the block slides down on inclined plane $BC$. Time it takes to reach point $C$ from point $A$ is $t(\\sqrt{2}+1)\\text{ s}$. The value of $t$ is ______ (use $g = 10\\text{ m/s}^2$).</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 280 120' width='280' style='max-width:100%;height:auto;'><line x1='20' y1='96' x2='260' y2='96' stroke='#0f172a' stroke-width='2'/><polygon points='48,96 118,26 239,96' fill='#f8fafc' stroke='#0f172a' stroke-width='2'/><line x1='118' y1='26' x2='118' y2='96' stroke='#0f172a' stroke-width='1.5'/><polygon points='118,26 114,35 122,35' fill='#0f172a'/><polygon points='118,96 114,87 122,87' fill='#0f172a'/><text x='124' y='65' font-size='11' font-family='sans-serif' fill='#0f172a'>10 m</text><text x='44' y='111' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>A</text><text x='118' y='19' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>B</text><text x='241' y='111' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>C</text><text x='72' y='90' font-size='11' font-family='sans-serif' fill='#0f172a'>45°</text><text x='204' y='90' font-size='11' font-family='sans-serif' fill='#0f172a'>30°</text></svg></div>",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>By energy conservation on $AB$, the launch speed needed to just reach $B$ ($h = 10\\text{ m}$) is:</p>$$u = \\sqrt{2gh} = \\sqrt{2\\times 10\\times 10} = 10\\sqrt{2}\\text{ m/s}$$<p>Time to climb $AB$ with deceleration $a_1 = -g\\sin 45^\\circ = -\\dfrac{10}{\\sqrt{2}}\\text{ m/s}^2$:</p>$$0 = 10\\sqrt{2} - \\frac{10}{\\sqrt{2}}t_1 \\implies t_1 = 2\\text{ s}$$<p>Time to slide down $BC$ of length $s_2 = \\dfrac{10}{\\sin 30^\\circ} = 20\\text{ m}$ with acceleration $a_2 = g\\sin 30^\\circ = 5\\text{ m/s}^2$:</p>$$20 = \\frac{1}{2}(5)t_2^2 \\implies t_2^2 = 8 \\implies t_2 = 2\\sqrt{2}\\text{ s}$$<p>Total time:</p>$$T = t_1 + t_2 = 2 + 2\\sqrt{2} = 2(\\sqrt{2} + 1)\\text{ s} \\implies t = 2$$"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 7 Jan, 2020 (II)",
+      "questionHtml": "<p>A particle moves in one dimension from rest under the influence of a force that varies with the distance travelled by the particle as shown in the figure. The kinetic energy of the particle after it has travelled $3\\text{ m}$ is:</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 250 165' width='250' style='max-width:100%;height:auto;'><line x1='70' y1='125' x2='220' y2='125' stroke='#0f172a' stroke-width='1.8'/><polygon points='225,125 216,121 216,129' fill='#0f172a'/><line x1='70' y1='125' x2='70' y2='20' stroke='#0f172a' stroke-width='1.8'/><polygon points='70,15 66,24 74,24' fill='#0f172a'/><polyline points='70,65 150,65 190,35 190,125' fill='none' stroke='#0f172a' stroke-width='2.2'/><line x1='70' y1='35' x2='190' y2='35' stroke='#64748b' stroke-width='1' stroke-dasharray='3,3'/><line x1='150' y1='65' x2='150' y2='125' stroke='#64748b' stroke-width='1' stroke-dasharray='3,3'/><text x='62' y='100' text-anchor='end' font-size='11' font-family='sans-serif' fill='#0f172a'>1</text><text x='62' y='69' text-anchor='end' font-size='11' font-family='sans-serif' fill='#0f172a'>2</text><text x='62' y='39' text-anchor='end' font-size='11' font-family='sans-serif' fill='#0f172a'>3</text><text x='110' y='140' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>1</text><text x='150' y='140' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>2</text><text x='190' y='140' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>3</text><text x='145' y='158' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>Distance (in m)</text><text x='30' y='68' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>Force</text><text x='30' y='82' text-anchor='middle' font-size='11' font-family='sans-serif' fill='#0f172a'>(in N)</text></svg></div>",
+      "options": [
+        "$4\\text{ J}$",
+        "$2.5\\text{ J}$",
+        "$6.5\\text{ J}$",
+        "$5\\text{ J}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The kinetic energy gained from rest equals the area under the $F$-$x$ curve from $x = 0$ to $x = 3\\text{ m}$ (a rectangle plus a trapezium):</p>$$W = (2 \\times 2) + \\frac{1}{2}(2 + 3)(3 - 2) = 4 + 2.5 = 6.5\\text{ J}$$"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 9 Jan, 2019 (I)",
+      "questionHtml": "<p>A block of mass $m$, lying on a smooth horizontal surface, is attached to a spring (of negligible mass) of spring constant $k$. The other end of the spring is fixed, as shown in the figure. The block is initially at rest in its equilibrium position. If now the block is pulled with a constant force $F$, the maximum speed of the block is:</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 260 80' width='260' style='max-width:100%;height:auto;'><line x1='30' y1='15' x2='30' y2='60' stroke='#0f172a' stroke-width='2.5'/><line x1='30' y1='60' x2='240' y2='60' stroke='#0f172a' stroke-width='2'/><path d='M 30,42 L 46,42 L 50,32 L 56,52 L 62,32 L 68,52 L 74,32 L 80,52 L 86,32 L 92,52 L 96,42 L 122,42' fill='none' stroke='#0f172a' stroke-width='1.6'/><rect x='122' y='26' width='36' height='34' fill='#e2e8f0' stroke='#0f172a' stroke-width='1.8'/><text x='140' y='48' text-anchor='middle' font-size='13' font-family='serif' font-style='italic' fill='#0f172a'>m</text><line x1='158' y1='43' x2='202' y2='43' stroke='#0f172a' stroke-width='1.8'/><polygon points='207,43 198,39 198,47' fill='#0f172a'/><text x='214' y='47' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>F</text></svg></div>",
+      "options": [
+        "$\\dfrac{2F}{\\sqrt{mk}}$",
+        "$\\dfrac{F}{\\pi\\sqrt{mk}}$",
+        "$\\dfrac{\\pi F}{\\sqrt{mk}}$",
+        "$\\dfrac{F}{\\sqrt{mk}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The block attains maximum speed at the new equilibrium position where net force is zero:</p>$$F = kx \\implies x = \\frac{F}{k}$$<p>Applying the work-energy theorem up to this position:</p>$$Fx - \\frac{1}{2}kx^2 = \\frac{1}{2}mv_{\\max}^2$$$$\\frac{F^2}{k} - \\frac{F^2}{2k} = \\frac{1}{2}mv_{\\max}^2 \\implies \\frac{F^2}{2k} = \\frac{1}{2}mv_{\\max}^2$$$$v_{\\max} = \\frac{F}{\\sqrt{mk}}$$"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 9 Jan, 2019 (II)",
+      "questionHtml": "A force acts on a $2\\text{ kg}$ object so that its position is given as a function of time as $x = 3t^2 + 5$. What is the work done by this force in the first $5$ seconds?",
+      "options": [
+        "$850\\text{ J}$",
+        "$950\\text{ J}$",
+        "$875\\text{ J}$",
+        "$900\\text{ J}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Differentiating $x(t)$ with respect to time gives the velocity:</p>$$v = \\frac{dx}{dt} = 6t$$<p>At $t = 0$, $v_i = 0$; at $t = 5\\text{ s}$, $v_f = 30\\text{ m/s}$. By the work-energy theorem:</p>$$W = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2 = \\frac{1}{2}(2)(30)^2 - 0 = 900\\text{ J}$$"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 2018",
+      "questionHtml": "A particle is moving in a circular path of radius $a$ under the action of an attractive potential $U = -\\dfrac{k}{2r^2}$. Its total energy is:",
+      "options": [
+        "$-\\dfrac{k}{4a^2}$",
+        "$-\\dfrac{k}{2a^2}$",
+        "$\\text{zero}$",
+        "$-\\dfrac{3k}{2a^2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The central force magnitude is obtained from the negative radial derivative of potential energy:</p>$$F = -\\frac{\\partial U}{\\partial r} = -\\frac{k}{r^3}$$<p>For circular motion of radius $r$, the inward force supplies the centripetal force:</p>$$\\frac{mv^2}{r} = \\frac{k}{r^3} \\implies K = \\frac{1}{2}mv^2 = \\frac{k}{2r^2}$$<p>Total mechanical energy:</p>$$E = K + U = \\frac{k}{2r^2} - \\frac{k}{2r^2} = 0$$"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 16 April 2018",
+      "questionHtml": "Two particles of the same mass $m$ are moving in circular orbits because of a central force given by $F(r) = -\\dfrac{16}{r} - r^3$. The first particle is at a distance $r = 1$, and the second at $r = 4$. The best estimate for the ratio of kinetic energies of the first and the second particle is closest to:",
+      "options": [
+        "$10^{-1}$",
+        "$6 \\times 10^{-2}$",
+        "$6 \\times 10^2$",
+        "$3 \\times 10^{-3}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For circular motion under the inward force magnitude $|F(r)| = \\dfrac{16}{r} + r^3$:</p>$$\\frac{mv^2}{r} = \\frac{16}{r} + r^3 \\implies K = \\frac{1}{2}mv^2 = \\frac{1}{2}(16 + r^4)$$<p>Taking the ratio for $r_1 = 1$ and $r_2 = 4$:</p>$$\\frac{K_1}{K_2} = \\frac{16 + 1^4}{16 + 4^4} = \\frac{17}{16 + 256} = \\frac{17}{272} = \\frac{1}{16} = 0.0625 \\approx 6 \\times 10^{-2}$$"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 2016",
+      "questionHtml": "<p>A point particle of mass $m$ moves along the uniformly rough track $PQR$ as shown in the figure. The coefficient of friction between the particle and the rough track equals $\\mu$. The particle is released from rest from point $P$ and comes to rest at point $R$. The energies lost by the ball over the parts $PQ$ and $QR$ of the track are equal to each other, and no energy is lost when the particle changes direction from $PQ$ to $QR$. The value of the coefficient of friction $\\mu$ and the distance $x$ ($= QR$) are respectively close to:</p><div style='text-align:center;margin:10px 0;'><svg viewBox='0 0 250 135' width='250' style='max-width:100%;height:auto;'><line x1='30' y1='102' x2='225' y2='102' stroke='#0f172a' stroke-width='2'/><line x1='78' y1='26' x2='158' y2='102' stroke='#0f172a' stroke-width='2.2'/><line x1='52' y1='26' x2='52' y2='102' stroke='#0f172a' stroke-width='1.3'/><polygon points='52,24 48,32 56,32' fill='#0f172a'/><polygon points='52,102 48,94 56,94' fill='#0f172a'/><circle cx='78' cy='26' r='3.5' fill='#0f172a'/><circle cx='205' cy='102' r='3.5' fill='#0f172a'/><text x='74' y='20' font-size='12' font-family='serif' fill='#0f172a'>P</text><text x='158' y='118' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>Q</text><text x='205' y='92' text-anchor='middle' font-size='12' font-family='serif' fill='#0f172a'>R</text><text x='24' y='67' font-size='11' font-family='sans-serif' fill='#0f172a'>h = 2 m</text><text x='128' y='96' font-size='11' font-family='sans-serif' fill='#0f172a'>30°</text><text x='78' y='118' text-anchor='middle' font-size='10' font-family='sans-serif' fill='#0f172a'>Horizontal surface</text></svg></div>",
+      "options": [
+        "$0.29\\text{ and }3.5\\text{ m}$",
+        "$0.29\\text{ and }6.5\\text{ m}$",
+        "$0.2\\text{ and }6.5\\text{ m}$",
+        "$0.2\\text{ and }3.5\\text{ m}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The length of the inclined portion $PQ$ is:</p>$$PQ = \\frac{h}{\\sin 30^\\circ} = \\frac{2}{1/2} = 4\\text{ m}$$<p>Work done against friction on $PQ$ and $QR$ are equal:</p>$$W_{f,PQ} = \\mu mg\\cos 30^\\circ \\cdot 4 = 2\\sqrt{3}\\mu mg, \\qquad W_{f,QR} = \\mu mgx$$$$x = 2\\sqrt{3} \\approx 3.46\\text{ m} \\approx 3.5\\text{ m}$$<p>By the work-energy theorem, the gravitational potential energy is completely dissipated by friction over both parts:</p>$$mgh = 2\\left(2\\sqrt{3}\\mu mg\\right) \\implies 2 = 4\\sqrt{3}\\mu \\implies \\mu = \\frac{1}{2\\sqrt{3}} \\approx 0.29$$"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 2016",
+      "questionHtml": "A person trying to lose weight by burning fat lifts a mass of $10\\text{ kg}$ up to a height of $1\\text{ m}$, $1000$ times. Assume that the potential energy lost each time he lowers the mass is dissipated. How much fat will he use up considering the work done only when the weight is lifted up? Fat supplies $3.8 \\times 10^7\\text{ J}$ of energy per $\\text{kg}$ which is converted to mechanical energy with a $20\\%$ efficiency rate. Take $g = 9.8\\text{ ms}^{-2}$.",
+      "options": [
+        "$9.89 \\times 10^{-3}\\text{ kg}$",
+        "$12.89 \\times 10^{-3}\\text{ kg}$",
+        "$2.45 \\times 10^{-3}\\text{ kg}$",
+        "$6.45 \\times 10^{-3}\\text{ kg}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Total useful mechanical work done in lifting the mass $1000$ times:</p>$$W = 1000\\,mgh = 1000 \\times 10 \\times 9.8 \\times 1 = 9.8 \\times 10^4\\text{ J}$$<p>With $20\\%$ conversion efficiency, the required input energy from fat is:</p>$$E_{\\text{in}} = \\frac{W}{\\eta} = \\frac{9.8 \\times 10^4}{0.2} = 49 \\times 10^4\\text{ J}$$<p>Mass of fat burned:</p>$$m_{\\text{fat}} = \\frac{49 \\times 10^4}{3.8 \\times 10^7} \\approx 12.89 \\times 10^{-3}\\text{ kg}$$"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 11 April, 2015",
+      "questionHtml": "A particle is moving in a circle of radius $r$ under the action of a force $F = \\alpha r^2$ which is directed towards the centre of the circle. Total mechanical energy (kinetic energy $+$ potential energy) of the particle is (take potential energy $= 0$ for $r = 0$):",
+      "options": [
+        "$\\dfrac{1}{2}\\alpha r^3$",
+        "$\\dfrac{5}{6}\\alpha r^3$",
+        "$\\dfrac{4}{3}\\alpha r^3$",
+        "$\\alpha r^3$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since the force is directed radially inward ($\\vec{F} = -\\alpha r^2\\hat{r}$), the potential energy relative to $r = 0$ is:</p>$$U(r) = -\\int_{0}^{r} \\vec{F}\\cdot d\\vec{r} = \\int_{0}^{r} \\alpha r^2\\,dr = \\frac{\\alpha r^3}{3}$$<p>From the centripetal force condition for circular motion:</p>$$\\frac{mv^2}{r} = \\alpha r^2 \\implies K = \\frac{1}{2}mv^2 = \\frac{\\alpha r^3}{2}$$<p>Total mechanical energy:</p>$$E = K + U = \\frac{\\alpha r^3}{2} + \\frac{\\alpha r^3}{3} = \\frac{5}{6}\\alpha r^3$$"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 19 April, 2014",
+      "questionHtml": "A bullet loses $(1/n)^{\\text{th}}$ of its velocity passing through one plank. The number of such planks that are required to stop the bullet can be:",
+      "options": [
+        "$\\dfrac{n^2}{2n - 1}$",
+        "$\\dfrac{2n^2}{n - 1}$",
+        "$\\text{infinite}$",
+        "$n$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>After passing through one plank of thickness $x$, the bullet speed reduces to $v = u - \\dfrac{u}{n} = \\dfrac{u(n - 1)}{n}$. By the work-energy theorem for one plank with retarding force $f$:</p>$$fx = \\frac{1}{2}mu^2 - \\frac{1}{2}m\\frac{u^2(n-1)^2}{n^2} = \\frac{1}{2}mu^2\\left(\\frac{2n - 1}{n^2}\\right)$$<p>If $P$ identical planks are required to stop the bullet completely:</p>$$P(fx) = \\frac{1}{2}mu^2 \\implies P = \\frac{n^2}{2n - 1}$$"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 9 April, 2013",
+      "questionHtml": "Two springs of force constants $300\\text{ N/m}$ (Spring $A$) and $400\\text{ N/m}$ (Spring $B$) are joined together in series. The combination is compressed by $8.75\\text{ cm}$. The ratio of energy stored in $A$ and $B$ is $\\dfrac{E_A}{E_B}$. Then $\\dfrac{E_A}{E_B}$ is equal to:",
+      "options": [
+        "$4/3$",
+        "$16/9$",
+        "$3/4$",
+        "$9/19$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>In a series combination, the restoring force $F$ is identical in both springs, so potential energy is $E = \\dfrac{F^2}{2k}$:</p>$$\\frac{E_A}{E_B} = \\frac{k_B}{k_A} = \\frac{400}{300} = \\frac{4}{3}$$"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 2010",
+      "questionHtml": "The potential energy function for the force between two atoms in a diatomic molecule is approximately given by $U(x) = \\dfrac{a}{x^{12}} - \\dfrac{b}{x^6}$, where $a$ and $b$ are constants and $x$ is the distance between the atoms. If the dissociation energy of the molecule is $D = \\left[U(x = \\infty) - U_{\\text{at equilibrium}}\\right]$, $D$ is:",
+      "options": [
+        "$\\dfrac{b^2}{2a}$",
+        "$\\dfrac{b^2}{12a}$",
+        "$\\dfrac{b^2}{4a}$",
+        "$\\dfrac{b^2}{6a}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>At equilibrium, force vanishes ($dU/dx = 0$):</p>$$\\frac{dU}{dx} = -\\frac{12a}{x^{13}} + \\frac{6b}{x^7} = 0 \\implies x^6 = \\frac{2a}{b}$$<p>Evaluating the potential energy at equilibrium:</p>$$U_{\\text{eq}} = \\frac{a}{(2a/b)^2} - \\frac{b}{2a/b} = \\frac{b^2}{4a} - \\frac{b^2}{2a} = -\\frac{b^2}{4a}$$<p>Since $U(\\infty) = 0$, the dissociation energy is:</p>$$D = 0 - \\left(-\\frac{b^2}{4a}\\right) = \\frac{b^2}{4a}$$"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 2006",
+      "questionHtml": "The potential energy of a $1\\text{ kg}$ particle free to move along the $x$-axis is given by $V(x) = \\left(\\dfrac{x^4}{4} - \\dfrac{x^2}{2}\\right)\\text{ J}$. The total mechanical energy of the particle is $2\\text{ J}$. Then, the maximum speed (in $\\text{m/s}$) is:",
+      "options": [
+        "$\\dfrac{3}{\\sqrt{2}}$",
+        "$\\sqrt{2}$",
+        "$\\dfrac{1}{\\sqrt{2}}$",
+        "$2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Speed is maximum where potential energy is minimum ($dV/dx = 0$):</p>$$\\frac{dV}{dx} = x^3 - x = 0 \\implies x = 0,\\; \\pm 1$$<p>Checking the potential energy at $x = \\pm 1$ (global minima):</p>$$V_{\\min} = \\frac{1}{4} - \\frac{1}{2} = -\\frac{1}{4}\\text{ J}$$<p>Using $K_{\\max} = E - V_{\\min}$ with $E = 2\\text{ J}$ and $m = 1\\text{ kg}$:</p>$$\\frac{1}{2}(1)v_{\\max}^2 = 2 - \\left(-\\frac{1}{4}\\right) = \\frac{9}{4} \\implies v_{\\max} = \\frac{3}{\\sqrt{2}}\\text{ m/s}$$"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 2006",
+      "questionHtml": "A mass of $M\\text{ kg}$ is suspended by a weightless string. The horizontal force that is required to displace it until the string makes an angle of $45^\\circ$ with the initial vertical direction is:",
+      "options": [
+        "$Mg(\\sqrt{2} + 1)$",
+        "$Mg\\sqrt{2}$",
+        "$\\dfrac{Mg}{\\sqrt{2}}$",
+        "$Mg(\\sqrt{2} - 1)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Applying the work-energy theorem from the initial vertical position to the $45^\\circ$ displaced position (work done by tension is zero, $\\Delta K = 0$):</p>$$W_F + W_g = 0 \\implies F(l\\sin 45^\\circ) - Mg\\,l(1 - \\cos 45^\\circ) = 0$$$$F\\left(\\frac{1}{\\sqrt{2}}\\right) = Mg\\left(1 - \\frac{1}{\\sqrt{2}}\\right) \\implies F = Mg(\\sqrt{2} - 1)$$"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 7 April, 2025 (I)",
+      "questionHtml": "An object of mass $1000\\text{ g}$ experiences a time-dependent force $\\vec{F} = (2t\\hat{i} + 3t^2\\hat{j})\\text{ N}$. The power generated by the force at time $t$ is:",
+      "options": [
+        "$(2t^2 + 3t^3)\\text{ W}$",
+        "$(2t^2 + 18t^3)\\text{ W}$",
+        "$(3t^3 + 5t^5)\\text{ W}$",
+        "$(2t^3 + 3t^5)\\text{ W}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since $m = 1000\\text{ g} = 1\\text{ kg}$, the acceleration is $\\vec{a} = \\dfrac{\\vec{F}}{m} = 2t\\hat{i} + 3t^2\\hat{j}$. Integrating from rest:</p>$$\\vec{v}(t) = \\int_{0}^{t} (2t\\hat{i} + 3t^2\\hat{j})\\,dt = t^2\\hat{i} + t^3\\hat{j}$$<p>Instantaneous power:</p>$$P = \\vec{F}\\cdot\\vec{v} = (2t\\hat{i} + 3t^2\\hat{j})\\cdot(t^2\\hat{i} + t^3\\hat{j}) = (2t^3 + 3t^5)\\text{ W}$$"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 29 Jan, 2025 (II)",
+      "questionHtml": "A sand dropper drops sand of mass $m(t)$ on a conveyor belt at a rate proportional to the square root of speed $(v)$ of the belt, i.e. $\\dfrac{dm}{dt} \\propto \\sqrt{v}$. If $P$ is the power delivered to run the belt at constant speed, then which of the following relationships is true?",
+      "options": [
+        "$P^2 \\propto v^3$",
+        "$P \\propto \\sqrt{v}$",
+        "$P \\propto v$",
+        "$P^2 \\propto v^5$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Force required to keep the belt moving at constant speed $v$ is:</p>$$F = v\\frac{dm}{dt} = C v\\sqrt{v} = C v^{3/2}$$<p>Power delivered to the belt:</p>$$P = Fv = C v^{5/2} \\implies P^2 \\propto v^5$$"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 28 Jan, 2025 (I)",
+      "questionHtml": "A body of mass $4\\text{ kg}$ is placed on a plane at a point $P$ having coordinates $(3, 4)\\text{ m}$. Under the action of force $\\vec{F} = (2\\hat{i} + 3\\hat{j})\\text{ N}$, it moves to a new point $Q$ having coordinates $(6, 10)\\text{ m}$ in $4\\text{ sec}$. The average power and instantaneous power at the end of $4\\text{ sec}$ are in the ratio of:",
+      "options": [
+        "$13 : 6$",
+        "$6 : 13$",
+        "$1 : 2$",
+        "$4 : 3$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Displacement is $\\Delta\\vec{r} = (6 - 3)\\hat{i} + (10 - 4)\\hat{j} = 3\\hat{i} + 6\\hat{j}$, so average power over $t = 4\\text{ s}$ is:</p>$$\\langle P \\rangle = \\frac{\\vec{F}\\cdot\\Delta\\vec{r}}{t} = \\frac{(2\\hat{i} + 3\\hat{j})\\cdot(3\\hat{i} + 6\\hat{j})}{4} = \\frac{6 + 18}{4} = 6\\text{ W}$$<p>Acceleration is $\\vec{a} = \\dfrac{\\vec{F}}{m} = \\dfrac{2\\hat{i} + 3\\hat{j}}{4}$, so velocity at $t = 4\\text{ s}$ (starting from rest) is $\\vec{v}_f = \\vec{a}t = 2\\hat{i} + 3\\hat{j}$:</p>$$P_{\\text{inst}} = \\vec{F}\\cdot\\vec{v}_f = (2\\hat{i} + 3\\hat{j})\\cdot(2\\hat{i} + 3\\hat{j}) = 4 + 9 = 13\\text{ W}$$$$\\frac{\\langle P \\rangle}{P_{\\text{inst}}} = \\frac{6}{13}$$"
+    },
+    {
+      "id": "q51",
+      "number": 51,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 5 April, 2024 (II)",
+      "questionHtml": "A body is moving unidirectionally under the influence of a constant power source. Its displacement in time $t$ is proportional to:",
+      "options": [
+        "$t^2$",
+        "$t^{2/3}$",
+        "$t^{3/2}$",
+        "$t$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For constant power $P$:</p>$$P = Fv = mv\\frac{dv}{dt} \\implies \\frac{1}{2}mv^2 = Pt \\implies v \\propto t^{1/2}$$<p>Integrating $v = \\dfrac{ds}{dt}$ with respect to time:</p>$$s = \\int v\\,dt \\propto \\int t^{1/2}\\,dt \\implies s \\propto t^{3/2}$$"
+    },
+    {
+      "id": "q52",
+      "number": 52,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 31 Jan, 2024 (II)",
+      "questionHtml": "A body of mass $2\\text{ kg}$ begins to move under the action of a time-dependent force given by $\\vec{F} = (6t\\hat{i} + 6t^2\\hat{j})\\text{ N}$. The power developed by the force at time $t$ is given by:",
+      "options": [
+        "$(6t^4 + 9t^5)\\text{ W}$",
+        "$(3t^3 + 6t^5)\\text{ W}$",
+        "$(9t^5 + 6t^3)\\text{ W}$",
+        "$(9t^3 + 6t^5)\\text{ W}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>With $m = 2\\text{ kg}$, the acceleration is:</p>$$\\vec{a} = \\frac{\\vec{F}}{m} = 3t\\hat{i} + 3t^2\\hat{j}$$<p>Integrating from rest gives the velocity:</p>$$\\vec{v}(t) = \\frac{3t^2}{2}\\hat{i} + t^3\\hat{j}$$<p>Instantaneous power:</p>$$P = \\vec{F}\\cdot\\vec{v} = (6t\\hat{i} + 6t^2\\hat{j})\\cdot\\left(\\frac{3t^2}{2}\\hat{i} + t^3\\hat{j}\\right) = (9t^3 + 6t^5)\\text{ W}$$"
+    },
+    {
+      "id": "q53",
+      "number": 53,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main - 10 April, 2023 (I)",
+      "questionHtml": "A block of mass $5\\text{ kg}$ starting from rest is pulled up on a smooth inclined plane making an angle of $30^\\circ$ with the horizontal with an effective acceleration of $1\\text{ ms}^{-2}$. The power delivered by the pulling force at $t = 10\\text{ s}$ from the start is _____ $\\text{W}$. [Use $g = 10\\text{ ms}^{-2}$] (nearest integer value)",
+      "correctAnswer": 300,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Velocity of the block at $t = 10\\text{ s}$:</p>$$v = u + at = 0 + 1(10) = 10\\text{ m/s}$$<p>From Newton's second law along the incline:</p>$$F - mg\\sin 30^\\circ = ma \\implies F = 5(10)\\left(\\frac{1}{2}\\right) + 5(1) = 30\\text{ N}$$<p>Power delivered at $t = 10\\text{ s}$:</p>$$P = Fv = 30 \\times 10 = 300\\text{ W}$$"
+    },
+    {
+      "id": "q54",
+      "number": 54,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main - 10 April, 2023 (II)",
+      "questionHtml": "If the maximum load carried by an elevator is $1400\\text{ kg}$ ($600\\text{ kg}$ passengers $+ 800\\text{ kg}$ elevator), which is moving up with a uniform speed of $3\\text{ ms}^{-1}$, and the frictional force acting on it is $2000\\text{ N}$, then the maximum power used by the motor is _______ $\\text{kW}$ ($g = 10\\text{ m/s}^2$).",
+      "correctAnswer": 48,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since the elevator moves upward at constant speed, the motor balances both weight and friction:</p>$$F_{\\max} = mg + f = 1400(10) + 2000 = 16000\\text{ N}$$<p>Maximum power used by the motor:</p>$$P_{\\max} = F_{\\max} v = 16000 \\times 3 = 48000\\text{ W} = 48\\text{ kW}$$"
+    },
+    {
+      "id": "q55",
+      "number": 55,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main - 30 Jan, 2023 (II)",
+      "questionHtml": "A body of mass $2\\text{ kg}$ is initially at rest. It starts moving unidirectionally under the influence of a source of constant power $P$. Its displacement in $4\\text{ s}$ is $\\dfrac{1}{3}\\alpha^2\\sqrt{P}\\text{ m}$. The value of $\\alpha$ will be ________.",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For constant power $P$ starting from rest, $\\dfrac{1}{2}mv^2 = Pt$, so:</p>$$v = \\sqrt{\\frac{2Pt}{m}} = \\sqrt{Pt} \\quad (\\text{since } m = 2\\text{ kg})$$<p>Integrating from $t = 0$ to $t = 4\\text{ s}$:</p>$$x = \\int_{0}^{4} \\sqrt{P}\\,t^{1/2}\\,dt = \\sqrt{P}\\cdot\\frac{2}{3}\\left[t^{3/2}\\right]_{0}^{4} = \\frac{2}{3}\\sqrt{P}(8) = \\frac{16}{3}\\sqrt{P}$$<p>Comparing with $\\dfrac{1}{3}\\alpha^2\\sqrt{P}$ gives $\\alpha^2 = 16 \\implies \\alpha = 4$.</p>"
+    },
+    {
+      "id": "q56",
+      "number": 56,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main - 24 Jan, 2023 (II)",
+      "questionHtml": "A body of mass $1\\text{ kg}$ begins to move under the action of a time-dependent force $\\vec{F} = (t\\hat{i} + 3t^2\\hat{j})\\text{ N}$ where $\\hat{i}$ and $\\hat{j}$ are the unit vectors along $x$ and $y$ axis. The power developed by the above force at time $t = 2\\text{ s}$ will be _______ $\\text{W}$.",
+      "correctAnswer": 100,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>With $m = 1\\text{ kg}$, integrating $\\vec{a} = \\vec{F}/m = t\\hat{i} + 3t^2\\hat{j}$ from rest:</p>$$\\vec{v}(t) = \\frac{t^2}{2}\\hat{i} + t^3\\hat{j}$$<p>Power at time $t$:</p>$$P = \\vec{F}\\cdot\\vec{v} = \\frac{t^3}{2} + 3t^5$$<p>At $t = 2\\text{ s}$:</p>$$P = \\frac{8}{2} + 3(32) = 4 + 96 = 100\\text{ W}$$"
+    },
+    {
+      "id": "q57",
+      "number": 57,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main - 5 Sep., 2020 (II)",
+      "questionHtml": "A body of mass $2\\text{ kg}$ is driven by an engine delivering a constant power of $1\\text{ J/s}$. After $9\\text{ seconds}$, the body has moved a distance (in $\\text{m}$) _______.",
+      "correctAnswer": 18,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From constant power $P = 1\\text{ W}$ and mass $m = 2\\text{ kg}$:</p>$$\\frac{1}{2}mv^2 = Pt \\implies v = \\sqrt{\\frac{2Pt}{m}} = \\sqrt{t}$$<p>Integrating from $t = 0$ to $t = 9\\text{ s}$:</p>$$x = \\int_{0}^{9} t^{1/2}\\,dt = \\frac{2}{3}\\left[t^{3/2}\\right]_{0}^{9} = \\frac{2}{3}(27) = 18\\text{ m}$$"
+    },
+    {
+      "id": "q58",
+      "number": 58,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 3 Sep., 2020 (II)",
+      "questionHtml": "A particle is moving unidirectionally on a horizontal plane under the action of a constant power supplying energy source. The displacement ($s$)–time ($t$) graph that describes the motion of the particle is (graphs are drawn schematically and are not to scale):",
+      "options": [
+        "<svg viewBox='0 0 130 95' width='125' style='vertical-align:middle;'><line x1='22' y1='78' x2='114' y2='78' stroke='#0f172a' stroke-width='1.8'/><polygon points='118,78 110,74 110,82' fill='#0f172a'/><line x1='22' y1='78' x2='22' y2='14' stroke='#0f172a' stroke-width='1.8'/><polygon points='22,10 18,18 26,18' fill='#0f172a'/><line x1='22' y1='78' x2='96' y2='20' stroke='#0f172a' stroke-width='2.2'/><text x='14' y='16' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>s</text><text x='122' y='82' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>t</text></svg>",
+        "<svg viewBox='0 0 130 95' width='125' style='vertical-align:middle;'><line x1='22' y1='78' x2='114' y2='78' stroke='#0f172a' stroke-width='1.8'/><polygon points='118,78 110,74 110,82' fill='#0f172a'/><line x1='22' y1='78' x2='22' y2='14' stroke='#0f172a' stroke-width='1.8'/><polygon points='22,10 18,18 26,18' fill='#0f172a'/><path d='M 22,78 Q 65,72 98,18' fill='none' stroke='#0f172a' stroke-width='2.2'/><text x='14' y='16' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>s</text><text x='122' y='82' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>t</text></svg>",
+        "<svg viewBox='0 0 130 95' width='125' style='vertical-align:middle;'><line x1='22' y1='78' x2='114' y2='78' stroke='#0f172a' stroke-width='1.8'/><polygon points='118,78 110,74 110,82' fill='#0f172a'/><line x1='22' y1='78' x2='22' y2='14' stroke='#0f172a' stroke-width='1.8'/><polygon points='22,10 18,18 26,18' fill='#0f172a'/><path d='M 22,78 Q 28,26 100,24' fill='none' stroke='#0f172a' stroke-width='2.2'/><text x='14' y='16' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>s</text><text x='122' y='82' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>t</text></svg>",
+        "<svg viewBox='0 0 130 95' width='125' style='vertical-align:middle;'><line x1='22' y1='78' x2='114' y2='78' stroke='#0f172a' stroke-width='1.8'/><polygon points='118,78 110,74 110,82' fill='#0f172a'/><line x1='22' y1='78' x2='22' y2='14' stroke='#0f172a' stroke-width='1.8'/><polygon points='22,10 18,18 26,18' fill='#0f172a'/><path d='M 22,78 Q 52,32 104,22' fill='none' stroke='#0f172a' stroke-width='2.2'/><text x='14' y='16' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>s</text><text x='122' y='82' font-size='12' font-family='serif' font-style='italic' fill='#0f172a'>t</text></svg>"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Under constant power $P$:</p>$$P = mv\\frac{dv}{dt} \\implies \\frac{1}{2}mv^2 = Pt \\implies v = \\sqrt{\\frac{2P}{m}}\\,t^{1/2}$$<p>Integrating to obtain displacement as a function of time:</p>$$s = \\int_{0}^{t} v\\,dt = \\sqrt{\\frac{8P}{9m}}\\,t^{3/2} \\implies s \\propto t^{3/2}$$<p>Because $\\dfrac{d^2s}{dt^2} > 0$, the slope ($v = ds/dt$) increases continuously with time, giving a concave-up curve starting from the origin—matching graph (2).</p>"
+    },
+    {
+      "id": "q59",
+      "number": 59,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM - 25 April, 2013",
+      "questionHtml": "A wind-powered generator converts wind energy into electrical energy. Assume that the generator converts a fixed fraction of the wind energy intercepted by its blades into electrical energy. For wind speed $v$, the electrical power output will be most likely proportional to:",
+      "options": [
+        "$v^4$",
+        "$v^2$",
+        "$v^3$",
+        "$v$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The force exerted by wind of density $\\rho$ and speed $v$ on blades of swept area $A$ is:</p>$$F = v\\frac{dm}{dt} = v\\rho A\\frac{dl}{dt} = \\rho A v^2$$<p>Hence, the mechanical (and thus electrical) power output is:</p>$$P = Fv = \\rho A v^3 \\implies P \\propto v^3$$"
+    },
+    {
+      "id": "q60",
+      "number": 60,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main - 2004",
+      "questionHtml": "A body of mass $m$ accelerates uniformly from rest to $v_1$ in time $t_1$. The instantaneous power delivered to the body as a function of time $t$ is:",
+      "options": [
+        "$\\dfrac{mv_1 t^2}{t_1}$",
+        "$\\dfrac{mv_1^2 t}{t_1^2}$",
+        "$\\dfrac{mv_1 t}{t_1}$",
+        "$\\dfrac{mv_1^2 t}{t_1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The uniform acceleration from rest to $v_1$ in time $t_1$ is:</p>$$a = \\frac{v_1}{t_1}$$<p>Velocity at any instant $t$ is $v = at = \\dfrac{v_1 t}{t_1}$. Therefore, the instantaneous power delivered is:</p>$$P = Fv = (ma)v = \\left(\\frac{mv_1}{t_1}\\right)\\left(\\frac{v_1 t}{t_1}\\right) = \\frac{mv_1^2 t}{t_1^2}$$"
+    }
+  ]
+}
