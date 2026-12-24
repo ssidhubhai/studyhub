@@ -1,0 +1,722 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "kpp-motion-in-a-plane",
+  "title": "Final Revision KPP — Motion in a Plane",
+  "subtitle": "49 Physics Questions | Lakshya JEE 2027 | By Saleem Sir",
+  "subject": "Physics",
+  "tags": [
+    "Motion in a Plane",
+    "Kinematics",
+    "KPP",
+    "Lakshya JEE 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 100,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Motion in a Plane — Final Revision KPP (Q1–Q49)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A particle is moving along the $x$-axis with its coordinate $x(t)$ as a function of time $t$ given by $x(t) = 10 + 8t - 3t^2$. Another particle is moving along the $y$-axis with its coordinate as a function of time given by $y(t) = 5 - 8t^3$. At $t = 1\\text{ s}$, the speed of the second particle as measured in the frame of the first particle is given as $\\sqrt{v}$. Then $v$ (in $\\text{m}^2/\\text{s}^2$) is _______.",
+      "correctAnswer": 580,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Differentiating the coordinates with respect to time gives the velocities of the two particles:</p>$$v_x(t) = \\frac{dx}{dt} = 8 - 6t \\implies \\vec{v}_1(1) = 2\\hat{i}\\text{ m/s}$$$$v_y(t) = \\frac{dy}{dt} = -24t^2 \\implies \\vec{v}_2(1) = -24\\hat{j}\\text{ m/s}$$<p>The relative velocity of the second particle with respect to the first is:</p>$$\\vec{v}_{2/1} = \\vec{v}_2 - \\vec{v}_1 = -2\\hat{i} - 24\\hat{j}\\text{ m/s}$$<p>Taking the magnitude gives:</p>$$\\sqrt{v} = \\sqrt{(-2)^2 + (-24)^2} = \\sqrt{4 + 576} = \\sqrt{580} \\implies v = 580$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A particle moves such that its position vector $\\vec{r}(t) = \\cos\\omega t\\,\\hat{i} + \\sin\\omega t\\,\\hat{j}$, where $\\omega$ is a constant and $t$ is time. Then which of the following statements is true for the velocity $\\vec{v}(t)$ and acceleration $\\vec{a}(t)$ of the particle?",
+      "options": [
+        "$\\vec{v}$ is perpendicular to $\\vec{r}$ and $\\vec{a}$ is directed towards the origin",
+        "$\\vec{v}$ and $\\vec{a}$ both are parallel to $\\vec{r}$",
+        "$\\vec{v}$ and $\\vec{a}$ both are perpendicular to $\\vec{r}$",
+        "$\\vec{v}$ is perpendicular to $\\vec{r}$ and $\\vec{a}$ is directed away from the origin"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Differentiating the position vector $\\vec{r}(t) = \\cos\\omega t\\,\\hat{i} + \\sin\\omega t\\,\\hat{j}$ twice with respect to $t$:</p>$$\\vec{v}(t) = \\frac{d\\vec{r}}{dt} = -\\omega\\sin\\omega t\\,\\hat{i} + \\omega\\cos\\omega t\\,\\hat{j}$$$$\\vec{a}(t) = \\frac{d\\vec{v}}{dt} = -\\omega^2\\left(\\cos\\omega t\\,\\hat{i} + \\sin\\omega t\\,\\hat{j}\\right) = -\\omega^2\\vec{r}(t)$$<p>Checking the dot product $\\vec{v}\\cdot\\vec{r}$:</p>$$\\vec{v}\\cdot\\vec{r} = -\\omega\\sin\\omega t\\cos\\omega t + \\omega\\cos\\omega t\\sin\\omega t = 0$$<p>Hence $\\vec{v}$ is perpendicular to $\\vec{r}$, and since $\\vec{a} = -\\omega^2\\vec{r}$, the acceleration is directed towards the origin.</p>"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A ball is dropped from the top of a $100\\text{ m}$ high tower on a planet. In the last $\\frac{1}{2}\\text{ s}$ before hitting the ground, it covers a distance of $19\\text{ m}$. Acceleration due to gravity (in $\\text{m s}^{-2}$) near the surface on that planet is _______.",
+      "correctAnswer": 8,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $t$ be the time taken to fall the first $100 - 19 = 81\\text{ m}$ under acceleration $a = g$:</p>$$81 = \\frac{1}{2}at^2 \\implies t = 9\\sqrt{\\frac{2}{a}}$$<p>The full $100\\text{ m}$ is covered in time $t + \\frac{1}{2}$:</p>$$100 = \\frac{1}{2}a\\left(t + \\frac{1}{2}\\right)^2 \\implies t + \\frac{1}{2} = 10\\sqrt{\\frac{2}{a}}$$<p>Subtracting the first equation from the second:</p>$$\\frac{1}{2} = \\sqrt{\\frac{2}{a}} \\implies \\frac{1}{4} = \\frac{2}{a} \\implies a = 8\\text{ m/s}^2$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Starting from the origin at time $t = 0$, with initial velocity $5\\hat{j}\\text{ m s}^{-1}$, a particle moves in the $x\\text{--}y$ plane with a constant acceleration of $(10\\hat{i} + 4\\hat{j})\\text{ m s}^{-2}$. At time $t$, its coordinates are $(20\\text{ m},\\, y_0\\text{ m})$. The values of $t$ and $y_0$ are, respectively:",
+      "options": [
+        "$4\\text{ s}$ and $52\\text{ m}$",
+        "$2\\text{ s}$ and $24\\text{ m}$",
+        "$2\\text{ s}$ and $18\\text{ m}$",
+        "$5\\text{ s}$ and $25\\text{ m}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Along the $x$-axis, $u_x = 0$ and $a_x = 10\\text{ m/s}^2$:</p>$$x = u_x t + \\frac{1}{2}a_x t^2 \\implies 20 = 0 + \\frac{1}{2}(10)t^2 \\implies t^2 = 4 \\implies t = 2\\text{ s}$$<p>Along the $y$-axis, $u_y = 5\\text{ m/s}$ and $a_y = 4\\text{ m/s}^2$:</p>$$y_0 = u_y t + \\frac{1}{2}a_y t^2 = 5(2) + \\frac{1}{2}(4)(2)^2 = 10 + 8 = 18\\text{ m}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A tennis ball is released from a height $h$ and after freely falling on a wooden floor it rebounds and reaches height $\\frac{h}{2}$. The velocity versus height of the ball during its motion may be represented graphically by:",
+      "options": [
+        "<svg viewBox='0 0 180 120' style='max-width:170px;height:auto;background:#fff;'><line x1='30' y1='62' x2='158' y2='62' stroke='#111' stroke-width='1.5'/><polygon points='158,62 151,58 151,66' fill='#111'/><line x1='38' y1='110' x2='38' y2='10' stroke='#111' stroke-width='1.5'/><polygon points='38,10 34,17 42,17' fill='#111'/><text x='30' y='18' font-size='12' font-style='italic' font-family='serif'>v</text><text x='158' y='66' font-size='11' font-family='serif'>h(v)</text><text x='128' y='56' font-size='11' font-style='italic' font-family='serif'>h</text><text x='72' y='76' font-size='10' font-style='italic' font-family='serif'>h/2</text><line x1='130' y1='62' x2='130' y2='86' stroke='#111' stroke-width='1.4'/><path d='M 130 86 Q 82 88 38 102' fill='none' stroke='#1d4ed8' stroke-width='1.8'/><line x1='38' y1='102' x2='38' y2='28' stroke='#1d4ed8' stroke-width='1.6'/><path d='M 38 28 Q 68 38 82 62' fill='none' stroke='#1d4ed8' stroke-width='1.8'/></svg>",
+        "<svg viewBox='0 0 180 120' style='max-width:170px;height:auto;background:#fff;'><line x1='30' y1='62' x2='158' y2='62' stroke='#111' stroke-width='1.5'/><polygon points='158,62 151,58 151,66' fill='#111'/><line x1='38' y1='110' x2='38' y2='10' stroke='#111' stroke-width='1.5'/><polygon points='38,10 34,17 42,17' fill='#111'/><text x='30' y='18' font-size='12' font-style='italic' font-family='serif'>v</text><text x='158' y='66' font-size='11' font-family='serif'>h(v)</text><text x='74' y='55' font-size='10' font-style='italic' font-family='serif'>h/2</text><text x='128' y='76' font-size='11' font-style='italic' font-family='serif'>h</text><line x1='130' y1='62' x2='38' y2='102' stroke='#1d4ed8' stroke-width='1.8'/><line x1='38' y1='102' x2='38' y2='30' stroke='#1d4ed8' stroke-width='1.6'/><line x1='38' y1='30' x2='84' y2='62' stroke='#1d4ed8' stroke-width='1.8'/></svg>",
+        "<svg viewBox='0 0 180 120' style='max-width:170px;height:auto;background:#fff;'><line x1='30' y1='62' x2='158' y2='62' stroke='#111' stroke-width='1.5'/><polygon points='158,62 151,58 151,66' fill='#111'/><line x1='38' y1='110' x2='38' y2='10' stroke='#111' stroke-width='1.5'/><polygon points='38,10 34,17 42,17' fill='#111'/><text x='30' y='18' font-size='12' font-style='italic' font-family='serif'>v</text><text x='158' y='66' font-size='11' font-family='serif'>h(v)</text><text x='126' y='55' font-size='11' font-style='italic' font-family='serif'>h</text><text x='72' y='76' font-size='10' font-style='italic' font-family='serif'>h/2</text><path d='M 130 62 C 130 84 90 98 38 104' fill='none' stroke='#1d4ed8' stroke-width='1.9'/><line x1='38' y1='104' x2='38' y2='30' stroke='#1d4ed8' stroke-width='1.6'/><path d='M 38 30 C 66 34 86 44 86 62' fill='none' stroke='#1d4ed8' stroke-width='1.9'/></svg>",
+        "<svg viewBox='0 0 180 120' style='max-width:170px;height:auto;background:#fff;'><line x1='30' y1='62' x2='158' y2='62' stroke='#111' stroke-width='1.5'/><polygon points='158,62 151,58 151,66' fill='#111'/><line x1='38' y1='110' x2='38' y2='10' stroke='#111' stroke-width='1.5'/><polygon points='38,10 34,17 42,17' fill='#111'/><text x='30' y='18' font-size='12' font-style='italic' font-family='serif'>v</text><text x='158' y='66' font-size='11' font-family='serif'>h(v)</text><text x='70' y='55' font-size='10' font-style='italic' font-family='serif'>h/2</text><text x='128' y='76' font-size='11' font-style='italic' font-family='serif'>h</text><path d='M 130 62 C 100 62 55 72 38 104' fill='none' stroke='#1d4ed8' stroke-width='1.9'/><line x1='38' y1='104' x2='38' y2='30' stroke='#1d4ed8' stroke-width='1.6'/><path d='M 38 30 C 44 50 62 62 84 62' fill='none' stroke='#1d4ed8' stroke-width='1.9'/></svg>"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Taking upward direction as positive, during downward fall from $h$ to $0$, velocity is negative and satisfies:</p>$$v^2 = 2g(h - y)$$<p>At the ground ($y = 0$), the velocity is nonzero and suddenly reverses direction with a smaller magnitude $\\sqrt{gh}$ to rise up to $h/2$:</p>$$v^2 = 2g\\left(\\frac{h}{2} - y\\right)$$<p>Differentiating $v^2 = 2g(h - y)$ with respect to height gives the slope:</p>$$\\frac{dv}{dy} = -\\frac{g}{v}$$<p>Thus the curve is parabolic (non-linear) with very steep slope near $v = 0$ (at $h$ and $h/2$) and gentler slope near the ground, which matches graph C.</p>"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A helicopter rises from rest on the ground vertically upwards with a constant acceleration $g$. A food packet is dropped from the helicopter when it is at a height $h$. The time taken by the packet to reach the ground is close to ($g$ is the acceleration due to gravity):",
+      "options": [
+        "$t = \\sqrt{\\frac{2h}{3g}}$",
+        "$t = 1.8\\sqrt{\\frac{h}{g}}$",
+        "$t = 3.4\\sqrt{\\frac{h}{g}}$",
+        "$t = \\frac{2}{3}\\sqrt{\\frac{h}{g}}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>At height $h$, the upward velocity of the helicopter (and the packet just when dropped) is:</p>$$u = \\sqrt{2gh}$$<p>After being dropped, the packet moves under gravity alone. Let $v$ be its downward speed upon hitting the ground:</p>$$v^2 = u^2 + 2gh = 2gh + 2gh = 4gh \\implies v = \\sqrt{4gh} = 2\\sqrt{gh}$$<p>Using $v = u - gt$ with downward as positive ($v = -u + gt$):</p>$$t = \\frac{\\sqrt{4gh} + \\sqrt{2gh}}{g} = (2 + \\sqrt{2})\\sqrt{\\frac{h}{g}} \\approx 3.4\\sqrt{\\frac{h}{g}}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The velocity ($v$) and time ($t$) graph of a body in a straight line motion is shown in the figure. The point $S$ is at $4.333\\text{ s}$. The total distance covered by the body in $6\\text{ s}$ is:<svg viewBox='0 0 320 185' style='max-width:310px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='60' y1='165' x2='60' y2='16' stroke='#111' stroke-width='1.5'/><polygon points='60,12 56,20 64,20' fill='#111'/><line x1='48' y1='110' x2='290' y2='110' stroke='#111' stroke-width='1.5'/><polygon points='294,110 286,106 286,114' fill='#111'/><text x='12' y='28' font-size='12' font-family='serif' font-style='italic'>v(m/s)</text><text x='262' y='100' font-size='12' font-family='serif' font-style='italic'>t(in s)</text><text x='46' y='44' font-size='11' font-family='serif'>4</text><text x='46' y='78' font-size='11' font-family='serif'>2</text><text x='46' y='114' font-size='11' font-family='serif'>0</text><text x='38' y='148' font-size='11' font-family='serif'>-2</text><line x1='57' y1='40' x2='63' y2='40' stroke='#111' stroke-width='1.2'/><line x1='57' y1='75' x2='63' y2='75' stroke='#111' stroke-width='1.2'/><line x1='57' y1='145' x2='63' y2='145' stroke='#111' stroke-width='1.2'/><line x1='92' y1='107' x2='92' y2='113' stroke='#111' stroke-width='1.2'/><line x1='124' y1='107' x2='124' y2='113' stroke='#111' stroke-width='1.2'/><line x1='156' y1='107' x2='156' y2='113' stroke='#111' stroke-width='1.2'/><line x1='188' y1='107' x2='188' y2='113' stroke='#111' stroke-width='1.2'/><line x1='220' y1='107' x2='220' y2='113' stroke='#111' stroke-width='1.2'/><line x1='252' y1='107' x2='252' y2='113' stroke='#111' stroke-width='1.2'/><text x='89' y='126' font-size='11' font-family='serif'>1</text><text x='121' y='126' font-size='11' font-family='serif'>2</text><text x='153' y='126' font-size='11' font-family='serif'>3</text><text x='185' y='126' font-size='11' font-family='serif'>4</text><text x='217' y='126' font-size='11' font-family='serif'>5</text><text x='249' y='126' font-size='11' font-family='serif'>6</text><polyline points='60,110 124,40 156,40 198.7,110 220,145 252,110' fill='none' stroke='#1d4ed8' stroke-width='2.1'/><text x='118' y='34' font-size='12' font-style='italic' font-family='serif'>A</text><text x='154' y='34' font-size='12' font-style='italic' font-family='serif'>B</text><text x='194' y='100' font-size='12' font-style='italic' font-family='serif'>S</text><text x='216' y='162' font-size='12' font-style='italic' font-family='serif'>C</text><text x='250' y='100' font-size='12' font-style='italic' font-family='serif'>D</text></svg>",
+      "options": [
+        "$12\\text{ m}$",
+        "$\\frac{49}{4}\\text{ m}$",
+        "$11\\text{ m}$",
+        "$\\frac{37}{3}\\text{ m}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Converting the intercept $S = 4.333\\text{ s} = 4 + \\frac{1}{3} = \\frac{13}{3}\\text{ s}$, the base of the negative triangle $SCD$ is:</p>$$SD = 6 - \\frac{13}{3} = \\frac{5}{3}\\text{ s}$$<p>Area of the positive trapezoid $OABS$:</p>$$A_1 = \\frac{1}{2}\\left(\\frac{13}{3} + 1\\right)\\times 4 = \\frac{32}{3}\\text{ m}$$<p>Area of the negative triangle $SCD$:</p>$$|A_2| = \\frac{1}{2}\\times\\frac{5}{3}\\times 2 = \\frac{5}{3}\\text{ m}$$<p>Total distance is the sum of magnitudes of the areas:</p>$$\\text{Distance} = |A_1| + |A_2| = \\frac{32}{3} + \\frac{5}{3} = \\frac{37}{3}\\text{ m}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A particle is projected with velocity $v_0$ along the $x$-axis. A damping force is acting on the particle which is proportional to the square of the distance from the origin, i.e., $ma = -\\alpha x^2$. The distance at which the particle stops is (taking $m = 1\\text{ kg}$):",
+      "options": [
+        "$\\left(\\frac{3v_0^2}{2\\alpha}\\right)^{1/2}$",
+        "$\\left(\\frac{2v_0}{3\\alpha}\\right)^{1/3}$",
+        "$\\left(\\frac{2v_0^2}{3\\alpha}\\right)^{1/2}$",
+        "$\\left(\\frac{3v_0^2}{2\\alpha}\\right)^{1/3}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>From $ma = -\\alpha x^2$, writing $a = v\\frac{dv}{dx}$:</p>$$v\\frac{dv}{dx} = -\\frac{\\alpha}{m}x^2$$<p>Integrating from $(x=0,\\, v=v_0)$ to $(x,\\, v=0)$:</p>$$\\int_{v_0}^{0} v\\,dv = -\\frac{\\alpha}{m}\\int_{0}^{x} x^2\\,dx$$$$-\\frac{v_0^2}{2} = -\\frac{\\alpha x^3}{3m} \\implies x = \\left(\\frac{3mv_0^2}{2\\alpha}\\right)^{1/3}$$<p>For unit mass ($m = 1$), this gives $x = \\left(\\frac{3v_0^2}{2\\alpha}\\right)^{1/3}$.</p>"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "An engine of a train, moving with uniform acceleration, passes the signal-post with velocity $u$ and the last compartment with velocity $v$. The velocity with which the middle point of the train passes the signal-post is:",
+      "options": [
+        "$\\sqrt{\\frac{v^2 + u^2}{2}}$",
+        "$\\frac{v - u}{2}$",
+        "$\\frac{u + v}{2}$",
+        "$\\sqrt{\\frac{v^2 - u^2}{2}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let the length of the train be $2d$ and the velocity of the midpoint at the signal-post be $v'$. Applying the third equation of motion to each half:</p>$$(v')^2 = u^2 + 2ad$$$$v^2 = (v')^2 + 2ad$$<p>Equating $2ad$ from both equations:</p>$$(v')^2 - u^2 = v^2 - (v')^2 \\implies v' = \\sqrt{\\frac{v^2 + u^2}{2}}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A stone is dropped from the top of a building. When it crosses a point $5\\text{ m}$ below the top, another stone starts to fall from a point $25\\text{ m}$ below the top. Both stones reach the bottom of the building simultaneously. The height of the building is:",
+      "options": [
+        "$35\\text{ m}$",
+        "$45\\text{ m}$",
+        "$50\\text{ m}$",
+        "$25\\text{ m}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>At the instant the first stone is $5\\text{ m}$ below the top (taking $g = 10\\text{ m/s}^2$):</p>$$5 = \\frac{1}{2}(10)t_1^2 \\implies t_1 = 1\\text{ s}, \\quad v_1 = gt_1 = 10\\text{ m/s}$$<p>At this instant, the second stone starts from rest $25 - 5 = 20\\text{ m}$ below the first. Both have the same acceleration $g$, so the relative speed remains constant at $10\\text{ m/s}$:</p>$$t_{\\text{meet}} = \\frac{s_{\\text{rel}}}{v_{\\text{rel}}} = \\frac{20}{10} = 2\\text{ s}$$<p>Total time taken by the first stone to reach the ground is $T = 1 + 2 = 3\\text{ s}$:</p>$$H = \\frac{1}{2}gT^2 = \\frac{1}{2}(10)(3)^2 = 45\\text{ m}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The trajectory of a projectile in a vertical plane is $y = \\alpha x - \\beta x^2$, where $\\alpha$ and $\\beta$ are constants and $x$ &amp; $y$ are respectively the horizontal and vertical distances of the projectile from the point of projection. The angle of projection $\\theta$ and the maximum height attained $H$ are respectively given by:",
+      "options": [
+        "$\\tan^{-1}\\alpha,\\ \\frac{\\alpha^2}{4\\beta}$",
+        "$\\tan^{-1}\\beta,\\ \\frac{\\alpha^2}{2\\beta}$",
+        "$\\tan^{-1}\\alpha,\\ \\frac{4\\alpha^2}{\\beta}$",
+        "$\\tan^{-1}\\!\\left(\\frac{\\beta}{\\alpha}\\right),\\ \\frac{\\alpha^2}{\\beta}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Comparing $y = \\alpha x - \\beta x^2$ with the standard trajectory equation:</p>$$y = x\\tan\\theta - \\frac{gx^2}{2u^2\\cos^2\\theta}$$<p>We obtain:</p>$$\\tan\\theta = \\alpha \\implies \\theta = \\tan^{-1}\\alpha$$$$\\beta = \\frac{g}{2u^2\\cos^2\\theta} \\implies u^2 = \\frac{g}{2\\beta\\cos^2\\theta}$$<p>Substituting into the maximum height formula:</p>$$H = \\frac{u^2\\sin^2\\theta}{2g} = \\frac{g}{2\\beta\\cos^2\\theta}\\cdot\\frac{\\sin^2\\theta}{2g} = \\frac{\\tan^2\\theta}{4\\beta} = \\frac{\\alpha^2}{4\\beta}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A scooter accelerates from rest for time $t_1$ at constant rate $a_1$ and then retards at constant rate $a_2$ for time $t_2$ and comes to rest. The correct value of $\\frac{t_1}{t_2}$ will be _______.",
+      "options": [
+        "$\\frac{a_1 + a_2}{a_2}$",
+        "$\\frac{a_2}{a_1}$",
+        "$\\frac{a_1}{a_2}$",
+        "$\\frac{a_1 + a_2}{a_1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The maximum velocity $v_{\\max}$ reached at the end of the acceleration phase equals the velocity lost during retardation:</p>$$v_{\\max} = a_1 t_1 = a_2 t_2$$<p>Rearranging gives:</p>$$\\frac{t_1}{t_2} = \\frac{a_2}{a_1}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A mosquito is moving with a velocity $\\vec{v} = (0.5t^2\\hat{i} + 3t\\hat{j} + 9\\hat{k})\\text{ m/s}$ and accelerating in uniform conditions. What will be the direction of the mosquito after $2\\text{ s}$?",
+      "options": [
+        "$\\tan^{-1}\\!\\left(\\frac{2}{3}\\right)$ from $x$-axis",
+        "$\\tan^{-1}\\!\\left(\\frac{2}{3}\\right)$ from $y$-axis",
+        "$\\tan^{-1}\\!\\left(\\frac{5}{2}\\right)$ from $y$-axis",
+        "None of the above"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Evaluating the velocity vector at $t = 2\\text{ s}$:</p>$$\\vec{v}(2) = 0.5(4)\\hat{i} + 3(2)\\hat{j} + 9\\hat{k} = 2\\hat{i} + 6\\hat{j} + 9\\hat{k}\\text{ m/s}$$<p>Its magnitude is:</p>$$|\\vec{v}| = \\sqrt{2^2 + 6^2 + 9^2} = \\sqrt{121} = 11\\text{ m/s}$$<p>The angles made with the coordinate axes are:</p>$$\\theta_x = \\cos^{-1}\\!\\left(\\frac{2}{11}\\right) = \\tan^{-1}\\!\\left(\\frac{\\sqrt{117}}{2}\\right), \\quad \\theta_y = \\cos^{-1}\\!\\left(\\frac{6}{11}\\right) = \\tan^{-1}\\!\\left(\\frac{\\sqrt{85}}{6}\\right)$$<p>None of the first three options match these values.</p>"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A swimmer wants to cross a river from point $A$ to point $B$. Line $AB$ makes an angle of $30^\\circ$ with the flow of river. Magnitude of velocity of the swimmer is same as that of the river. The angle $\\theta$ with the line $AB$ should be _______$^\\circ$, so that the swimmer reaches point $B$.<svg viewBox='0 0 260 140' style='max-width:250px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='20' y1='25' x2='240' y2='25' stroke='#111' stroke-width='1.8'/><line x1='20' y1='115' x2='240' y2='115' stroke='#111' stroke-width='1.8'/><line x1='70' y1='115' x2='175' y2='25' stroke='#111' stroke-width='1.8'/><line x1='70' y1='115' x2='106' y2='36' stroke='#1d4ed8' stroke-width='2'/><polygon points='108,32 101,37 108,40' fill='#1d4ed8'/><path d='M 98 115 A 28 28 0 0 0 92 96' fill='none' stroke='#111' stroke-width='1.2'/><text x='98' y='108' font-size='12' font-family='serif'>30°</text><path d='M 81 91 A 26 26 0 0 1 90 97' fill='none' stroke='#1d4ed8' stroke-width='1.2'/><text x='83' y='88' font-size='12' font-style='italic' font-family='serif'>θ</text><text x='62' y='131' font-size='13' font-style='italic' font-family='serif'>A</text><text x='172' y='18' font-size='13' font-style='italic' font-family='serif'>B</text><g stroke='#0284c7' stroke-width='1.5' fill='#0284c7'><line x1='185' y1='42' x2='226' y2='42'/><polygon points='230,42 222,38 222,46'/><line x1='185' y1='57' x2='226' y2='57'/><polygon points='230,57 222,53 222,61'/><line x1='185' y1='72' x2='226' y2='72'/><polygon points='230,72 222,68 222,76'/><line x1='185' y1='87' x2='226' y2='87'/><polygon points='230,87 222,83 222,91'/><line x1='185' y1='102' x2='226' y2='102'/><polygon points='230,102 222,98 222,106'/></g></svg>",
+      "correctAnswer": 30,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let the swimmer's velocity relative to water be $\\vec{v}_{s/r}$ and the river velocity be $\\vec{v}_r$, with $|\\vec{v}_{s/r}| = |\\vec{v}_r| = v$.</p><p>Because both vectors have equal magnitude, their resultant $\\vec{v}_s = \\vec{v}_{s/r} + \\vec{v}_r$ bisects the angle between them:</p>$$\\theta = 30^\\circ$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A bomb is dropped by a fighter plane flying horizontally. To an observer sitting in the plane, the trajectory of the bomb is a:",
+      "options": [
+        "hyperbola",
+        "parabola in the direction of motion of plane",
+        "straight line vertically down the plane",
+        "parabola in a direction opposite to the motion of plane"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let the plane move horizontally with constant velocity $\\vec{v}_P = u_0\\hat{i}$. At time $t$ after release, the bomb's velocity is:</p>$$\\vec{v}_B = u_0\\hat{i} - gt\\hat{j}$$<p>The velocity of the bomb relative to the plane is:</p>$$\\vec{v}_{B/P} = \\vec{v}_B - \\vec{v}_P = -gt\\hat{j}$$<p>Thus the bomb moves in a straight line vertically downward relative to the observer in the plane.</p>"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "If the velocity of a body related to displacement $x$ is given by $v = \\sqrt{5000 + 24x}\\text{ m/s}$, then the acceleration of the body is _______ $\\text{m/s}^2$.",
+      "correctAnswer": 12,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Squaring both sides of the given relation:</p>$$v^2 = 5000 + 24x$$<p>Differentiating with respect to $x$:</p>$$2v\\frac{dv}{dx} = 24 \\implies a = v\\frac{dv}{dx} = 12\\text{ m/s}^2$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A helicopter is flying horizontally with a speed $v$ at an altitude $h$ and has to drop a food packet for a man on the ground. What is the distance of the helicopter from the man when the food packet is dropped?",
+      "options": [
+        "$\\sqrt{\\frac{2ghv^2 + 1}{h^2}}$",
+        "$\\sqrt{2ghv^2 + h^2}$",
+        "$\\sqrt{\\frac{2v^2 h}{g} + h^2}$",
+        "$\\sqrt{\\frac{2gh}{v^2} + h^2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The time taken by the packet to fall vertically through height $h$ is:</p>$$t = \\sqrt{\\frac{2h}{g}}$$<p>The horizontal distance covered by the packet in this time is:</p>$$R = vt = v\\sqrt{\\frac{2h}{g}}$$<p>The straight-line distance from the helicopter to the man at the instant of release is:</p>$$D = \\sqrt{R^2 + h^2} = \\sqrt{\\frac{2v^2 h}{g} + h^2}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "From the top of a tower, a ball is thrown vertically upward which reaches the ground in $6\\text{ s}$. A second ball thrown vertically downward from the same position with the same speed reaches the ground in $1.5\\text{ s}$. A third ball released from rest from the same location will reach the ground in _______ s.",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the first and second balls (projected upward and downward with speed $u$ from height $h$):</p>$$h = -ut_1 + \\frac{1}{2}gt_1^2, \\qquad h = ut_2 + \\frac{1}{2}gt_2^2$$<p>Eliminating $u$ gives the standard relation for free-fall time $t_0$ from rest:</p>$$t_0 = \\sqrt{t_1 t_2} = \\sqrt{6 \\times 1.5} = \\sqrt{9} = 3\\text{ s}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "An object of mass $5\\text{ kg}$ is thrown vertically upwards from the ground. The air resistance produces a constant retarding force of $10\\text{ N}$ throughout the motion. The ratio of time of ascent to the time of descent will be equal to (take $g = 10\\text{ m/s}^2$):",
+      "options": [
+        "$1 : 1$",
+        "$\\sqrt{2} : \\sqrt{3}$",
+        "$\\sqrt{3} : \\sqrt{2}$",
+        "$2 : 3$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The retardation produced by air resistance is:</p>$$a = \\frac{F_{\\text{air}}}{m} = \\frac{10}{5} = 2\\text{ m/s}^2$$<p>Equating the maximum height $h$ for ascent and descent:</p>$$h = \\frac{1}{2}(g + a)t_a^2 = \\frac{1}{2}(g - a)t_d^2$$<p>Therefore the ratio of times is:</p>$$\\frac{t_a}{t_d} = \\sqrt{\\frac{g - a}{g + a}} = \\sqrt{\\frac{10 - 2}{10 + 2}} = \\sqrt{\\frac{8}{12}} = \\sqrt{\\frac{2}{3}}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A car covers distance $AB$ with first one-third at velocity $v_1\\text{ m s}^{-1}$, second one-third at $v_2\\text{ m s}^{-1}$ and last one-third at $v_3\\text{ m s}^{-1}$. If $v_3 = 3v_1$, $v_2 = 2v_1$ and $v_1 = 11\\text{ m s}^{-1}$, then the average velocity of the car is _______ $\\text{m s}^{-1}$.<svg viewBox='0 0 320 64' style='max-width:300px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='35' y1='26' x2='285' y2='26' stroke='#111' stroke-width='2'/><circle cx='35' cy='26' r='10' fill='none' stroke='#111' stroke-width='1.6'/><circle cx='35' cy='26' r='3' fill='#111'/><circle cx='285' cy='26' r='10' fill='none' stroke='#111' stroke-width='1.6'/><circle cx='285' cy='26' r='3' fill='#111'/><line x1='118' y1='18' x2='118' y2='34' stroke='#111' stroke-width='1.6'/><line x1='202' y1='18' x2='202' y2='34' stroke='#111' stroke-width='1.6'/><text x='26' y='52' font-size='13' font-style='italic' font-family='serif'>A</text><text x='71' y='48' font-size='13' font-style='italic' font-family='serif'>v₁</text><text x='155' y='48' font-size='13' font-style='italic' font-family='serif'>v₂</text><text x='238' y='48' font-size='13' font-style='italic' font-family='serif'>v₃</text><text x='280' y='52' font-size='13' font-style='italic' font-family='serif'>B</text></svg>",
+      "correctAnswer": 18,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>With $v_1 = 11\\text{ m/s}$, $v_2 = 22\\text{ m/s}$, and $v_3 = 33\\text{ m/s}$, for three equal segments of length $\\ell/3$:</p>$$\\langle v \\rangle = \\frac{\\ell}{\\frac{\\ell}{3v_1} + \\frac{\\ell}{3v_2} + \\frac{\\ell}{3v_3}} = \\frac{3}{\\frac{1}{v_1} + \\frac{1}{v_2} + \\frac{1}{v_3}}$$<p>Substituting the given speeds:</p>$$\\langle v \\rangle = \\frac{3}{\\frac{1}{11} + \\frac{1}{22} + \\frac{1}{33}} = \\frac{3}{\\frac{6 + 3 + 2}{66}} = \\frac{3 \\times 66}{11} = 18\\text{ m/s}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Motion of a particle in the $x\\text{--}y$ plane is described by the set of equations $x = 4\\sin\\!\\left(\\frac{\\pi}{2} - \\omega t\\right)\\text{ m}$ and $y = 4\\sin(\\omega t)\\text{ m}$. The path of the particle will be _______.",
+      "options": [
+        "Circular",
+        "Helical",
+        "Parabolic",
+        "Elliptical"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Using $\\sin\\!\\left(\\frac{\\pi}{2} - \\omega t\\right) = \\cos(\\omega t)$:</p>$$x = 4\\cos(\\omega t), \\qquad y = 4\\sin(\\omega t)$$<p>Squaring and adding both equations to eliminate $t$:</p>$$x^2 + y^2 = 16\\left(\\cos^2\\omega t + \\sin^2\\omega t\\right) = 4^2$$<p>This is the equation of a circle of radius $4\\text{ m}$.</p>"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A ball spun with angular acceleration $\\alpha = 6t^2 - 2t$ (where $t$ is in seconds and $\\alpha$ is in $\\text{rad s}^{-2}$) has initial angular velocity $10\\text{ rad/s}$ and initial angular position $4\\text{ rad}$. The most appropriate expression for the angular position of the ball is:",
+      "options": [
+        "$\\frac{3}{2}t^4 - t^2 + 10t$",
+        "$\\frac{t^4}{2} - \\frac{t^3}{3} + 10t + 4$",
+        "$\\frac{2t^4}{36} - \\frac{t^3}{6} + 10t + 12$",
+        "$2t^4 - \\frac{t^3}{2} + 5t + 4$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Integrating $\\alpha = \\frac{d\\omega}{dt} = 6t^2 - 2t$ with $\\omega(0) = 10\\text{ rad/s}$:</p>$$\\int_{10}^{\\omega} d\\omega = \\int_{0}^{t} (6t^2 - 2t)\\,dt \\implies \\omega = 2t^3 - t^2 + 10$$<p>Integrating $\\omega = \\frac{d\\theta}{dt}$ with $\\theta(0) = 4\\text{ rad}$:</p>$$\\int_{4}^{\\theta} d\\theta = \\int_{0}^{t} (2t^3 - t^2 + 10)\\,dt \\implies \\theta = \\frac{t^4}{2} - \\frac{t^3}{3} + 10t + 4$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A person moved from $A$ to $B$ on a circular path as shown in figure. If the distance travelled by him is $60\\text{ m}$, then the magnitude of displacement would be (given $\\cos 135^\\circ = -0.7$):<svg viewBox='0 0 180 160' style='max-width:170px;height:auto;background:#fff;display:block;margin:8px auto;'><circle cx='90' cy='82' r='50' fill='none' stroke='#111' stroke-width='1.8'/><line x1='90' y1='82' x2='140' y2='82' stroke='#111' stroke-width='1.5'/><line x1='90' y1='82' x2='54.6' y2='46.6' stroke='#111' stroke-width='1.5'/><path d='M 108 82 A 18 18 0 0 0 77.3 69.3' fill='none' stroke='#1d4ed8' stroke-width='1.4'/><path d='M 148 76 A 58 58 0 0 0 60 32' fill='none' stroke='#1d4ed8' stroke-width='1.5'/><polygon points='56,35 64,34 61,28' fill='#1d4ed8'/><text x='86' y='98' font-size='12' font-style='italic' font-family='serif'>O</text><text x='145' y='86' font-size='12' font-style='italic' font-family='serif'>A</text><text x='42' y='43' font-size='12' font-style='italic' font-family='serif'>B</text><text x='86' y='58' font-size='11' font-family='serif'>135°</text></svg>",
+      "options": [
+        "$42\\text{ m}$",
+        "$47\\text{ m}$",
+        "$17\\text{ m}$",
+        "$40\\text{ m}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Using arc length $d = R\\theta$ with $\\theta = 135^\\circ = \\frac{3\\pi}{4}\\text{ rad}$:</p>$$60 = R\\left(\\frac{3\\pi}{4}\\right) \\implies R = \\frac{80}{\\pi}\\text{ m}$$<p>The chord length (displacement) is:</p>$$s = \\sqrt{R^2 + R^2 - 2R^2\\cos 135^\\circ} = \\sqrt{2R^2 - 2R^2(-0.7)} = \\sqrt{3.4}\\,R$$$$s = \\sqrt{3.4}\\times\\frac{80}{\\pi} \\approx 47\\text{ m}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two projectiles are thrown with the same initial velocity making angles of $45^\\circ$ and $30^\\circ$ with the horizontal, respectively. The ratio of their ranges will be _______.",
+      "options": [
+        "$1 : \\sqrt{2}$",
+        "$\\sqrt{2} : 1$",
+        "$2 : \\sqrt{3}$",
+        "$\\sqrt{3} : 2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For the same projection speed $u$, horizontal range is $R = \\frac{u^2\\sin 2\\theta}{g}$:</p>$$\\frac{R_1}{R_2} = \\frac{\\sin(2\\times 45^\\circ)}{\\sin(2\\times 30^\\circ)} = \\frac{\\sin 90^\\circ}{\\sin 60^\\circ} = \\frac{1}{\\sqrt{3}/2} = \\frac{2}{\\sqrt{3}}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A ball is thrown up vertically with a certain velocity so that it reaches a maximum height $h$. Find the ratio of the times in which it is at height $\\frac{h}{3}$ while going up and coming down, respectively.",
+      "options": [
+        "$\\frac{\\sqrt{2} - 1}{\\sqrt{2} + 1}$",
+        "$\\frac{\\sqrt{3} - \\sqrt{2}}{\\sqrt{3} + \\sqrt{2}}$",
+        "$\\frac{\\sqrt{3} - 1}{\\sqrt{3} + 1}$",
+        "$\\frac{1}{3}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>From maximum height $h = \\frac{u^2}{2g}$, the initial velocity is $u = \\sqrt{2gh}$. Setting $y = \\frac{h}{3}$:</p>$$\\frac{h}{3} = \\sqrt{2gh}\\,t - \\frac{1}{2}gt^2 \\implies \\frac{gt^2}{2} - \\sqrt{2gh}\\,t + \\frac{h}{3} = 0$$<p>By the quadratic formula, the two roots $t_1$ (going up) and $t_2$ (coming down) satisfy:</p>$$\\frac{t_1}{t_2} = \\frac{\\sqrt{2gh} - \\sqrt{2gh - \\frac{2gh}{3}}}{\\sqrt{2gh} + \\sqrt{2gh - \\frac{2gh}{3}}} = \\frac{\\sqrt{2gh} - \\sqrt{\\frac{4gh}{3}}}{\\sqrt{2gh} + \\sqrt{\\frac{4gh}{3}}} = \\frac{\\sqrt{3} - \\sqrt{2}}{\\sqrt{3} + \\sqrt{2}}$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A juggler throws balls vertically upwards with the same initial velocity in air. When the first ball reaches its highest position, he throws the next ball. Assuming the juggler throws $n$ balls per second, the maximum height the balls can reach is:",
+      "options": [
+        "$\\frac{g}{2n}$",
+        "$\\frac{g}{n}$",
+        "$2gn$",
+        "$\\frac{g}{2n^2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since the next ball is thrown when the previous one reaches its highest point, the time of ascent equals the interval between throws:</p>$$t_{\\text{ascent}} = \\frac{u}{g} = \\frac{1}{n} \\implies u = \\frac{g}{n}$$<p>The maximum height reached is:</p>$$H_{\\max} = \\frac{u^2}{2g} = \\frac{(g/n)^2}{2g} = \\frac{g}{2n^2}$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A ball is projected from the ground with a speed $15\\text{ m s}^{-1}$ at an angle $\\theta$ with the horizontal so that its range and maximum height are equal. Then $\\tan\\theta$ will be equal to _______.",
+      "options": [
+        "$\\frac{1}{4}$",
+        "$\\frac{1}{2}$",
+        "$2$",
+        "$4$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Equating horizontal range $R$ and maximum height $H$:</p>$$\\frac{2v_x v_y}{g} = \\frac{v_y^2}{2g} \\implies \\frac{v_y}{v_x} = 4 \\implies \\tan\\theta = 4$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two projectiles thrown at $30^\\circ$ and $45^\\circ$ with the horizontal, respectively, reach the maximum height in the same time. The ratio of their initial velocities is _______.",
+      "options": [
+        "$1 : \\sqrt{2}$",
+        "$2 : 1$",
+        "$\\sqrt{2} : 1$",
+        "$1 : 2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The time to reach maximum height is $t = \\frac{u\\sin\\theta}{g}$. Equating for both projectiles:</p>$$\\frac{u_1\\sin 30^\\circ}{g} = \\frac{u_2\\sin 45^\\circ}{g} \\implies \\frac{u_1}{u_2} = \\frac{\\sin 45^\\circ}{\\sin 30^\\circ} = \\frac{1/\\sqrt{2}}{1/2} = \\sqrt{2} : 1$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "If the initial velocity in the horizontal direction of a projectile is unit vector $\\hat{i}$ and the equation of trajectory is $y = 5x(1 - x)$, then the magnitude of the $y$-component of the initial velocity (along $\\hat{j}$) is _______ (take $g = 10\\text{ m/s}^2$).",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Differentiating $y = 5x - 5x^2$ with respect to time $t$:</p>$$\\frac{dy}{dt} = (5 - 10x)\\frac{dx}{dt}$$<p>At projection ($x = 0$), with $u_x = \\frac{dx}{dt} = 1\\text{ m/s}$:</p>$$u_y = 5(1) = 5\\text{ m/s} \\implies \\vec{u}_y = 5\\hat{j}$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The velocity-time graph of a body moving in a straight line is shown in the figure. The ratio of displacement to distance travelled by the body in time $0$ to $10\\text{ s}$ is _______.<svg viewBox='0 0 320 205' style='max-width:310px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='80' y1='185' x2='80' y2='14' stroke='#111' stroke-width='1.5'/><line x1='66' y1='102' x2='285' y2='102' stroke='#111' stroke-width='1.5'/><text x='10' y='105' font-size='11' font-style='italic' font-family='serif'>v(ms⁻¹)</text><text x='220' y='175' font-size='11' font-style='italic' font-family='serif'>time(s) →</text><text x='64' y='26' font-size='11' font-family='serif'>8</text><text x='64' y='46' font-size='11' font-family='serif'>6</text><text x='64' y='66' font-size='11' font-family='serif'>4</text><text x='64' y='86' font-size='11' font-family='serif'>2</text><text x='64' y='106' font-size='11' font-family='serif'>0</text><text x='57' y='126' font-size='11' font-family='serif'>-2</text><text x='57' y='146' font-size='11' font-family='serif'>-4</text><text x='57' y='166' font-size='11' font-family='serif'>-6</text><polyline points='80,102 80,22 118,22 118,142 156,142 156,62 232,62 232,142 270,142 270,102' fill='none' stroke='#1d4ed8' stroke-width='2.1'/><text x='110' y='117' font-size='11' font-family='serif'>2</text><text x='148' y='117' font-size='11' font-family='serif'>4</text><text x='190' y='117' font-size='11' font-family='serif'>6</text><text x='228' y='117' font-size='11' font-family='serif'>8</text><text x='263' y='117' font-size='11' font-family='serif'>10</text></svg>",
+      "options": [
+        "$1 : 1$",
+        "$1 : 4$",
+        "$1 : 2$",
+        "$1 : 3$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Computing the signed area under the $v\\text{--}t$ curve across the four intervals ($[0,2]$, $[2,4]$, $[4,8]$, $[8,10]$):</p>$$\\text{Displacement} = (2\\times 8) + (2\\times(-4)) + (4\\times 4) + (2\\times(-4)) = 16 - 8 + 16 - 8 = 16\\text{ m}$$<p>Summing the magnitudes gives the total distance:</p>$$\\text{Distance} = 16 + 8 + 16 + 8 = 48\\text{ m}$$$$\\frac{\\text{Displacement}}{\\text{Distance}} = \\frac{16}{48} = \\frac{1}{3}$$"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A car travels a distance $x$ with speed $v_1$ and then the same distance $x$ with speed $v_2$ in the same direction. The average speed of the car is:<svg viewBox='0 0 320 50' style='max-width:300px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='24' y1='20' x2='156' y2='20' stroke='#111' stroke-width='1.5'/><polygon points='20,20 28,16 28,24' fill='#111'/><polygon points='160,20 152,16 152,24' fill='#111'/><line x1='164' y1='20' x2='296' y2='20' stroke='#111' stroke-width='1.5'/><polygon points='160,20 168,16 168,24' fill='#111'/><polygon points='300,20 292,16 292,24' fill='#111'/><text x='86' y='38' font-size='13' font-style='italic' font-family='serif'>x</text><text x='226' y='38' font-size='13' font-style='italic' font-family='serif'>x</text></svg>",
+      "options": [
+        "$\\frac{v_1 v_2}{2(v_1 + v_2)}$",
+        "$\\frac{v_1 + v_2}{2}$",
+        "$\\frac{2x}{v_1 + v_2}$",
+        "$\\frac{2v_1 v_2}{v_1 + v_2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Dividing total distance by total time:</p>$$v_{\\text{avg}} = \\frac{x + x}{\\frac{x}{v_1} + \\frac{x}{v_2}} = \\frac{2v_1 v_2}{v_1 + v_2}$$"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "An object moves with speeds $v_1$, $v_2$, and $v_3$ along line segments $AB$, $BC$, and $CD$, respectively, as shown in figure. Where $AB = BC$ and $AD = 3AB$, the average speed of the object will be:<svg viewBox='0 0 280 54' style='max-width:260px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='30' y1='22' x2='250' y2='22' stroke='#111' stroke-width='1.8'/><circle cx='30' cy='22' r='4.5' fill='#111'/><circle cx='103' cy='22' r='4.5' fill='#111'/><circle cx='177' cy='22' r='4.5' fill='#111'/><circle cx='250' cy='22' r='4.5' fill='#111'/><text x='24' y='44' font-size='13' font-style='italic' font-family='serif'>A</text><text x='97' y='44' font-size='13' font-style='italic' font-family='serif'>B</text><text x='171' y='44' font-size='13' font-style='italic' font-family='serif'>C</text><text x='244' y='44' font-size='13' font-style='italic' font-family='serif'>D</text></svg>",
+      "options": [
+        "$\\frac{v_1 + v_2 + v_3}{3}$",
+        "$\\frac{v_1 v_2 v_3}{3(v_1 v_2 + v_2 v_3 + v_3 v_1)}$",
+        "$\\frac{3v_1 v_2 v_3}{v_1 v_2 + v_2 v_3 + v_3 v_1}$",
+        "$\\frac{v_1 + v_2 + v_3}{3v_1 v_2 v_3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Since $AB = BC = x$ and $AD = 3x$, we also have $CD = x$.</p>$$\\langle v \\rangle = \\frac{3x}{\\frac{x}{v_1} + \\frac{x}{v_2} + \\frac{x}{v_3}} = \\frac{3v_1 v_2 v_3}{v_1 v_2 + v_2 v_3 + v_3 v_1}$$"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "As shown in the figure, a particle is moving with constant speed $\\pi\\text{ m s}^{-1}$. Considering its motion from $A$ to $B$, the magnitude of the average velocity is:<svg viewBox='0 0 180 160' style='max-width:170px;height:auto;background:#fff;display:block;margin:8px auto;'><circle cx='90' cy='86' r='50' fill='none' stroke='#111' stroke-width='1.8'/><line x1='90' y1='86' x2='140' y2='86' stroke='#111' stroke-width='1.5'/><line x1='90' y1='86' x2='65' y2='42.7' stroke='#111' stroke-width='1.5'/><line x1='140' y1='86' x2='140' y2='36' stroke='#1d4ed8' stroke-width='1.8'/><polygon points='140,32 136,40 144,40' fill='#1d4ed8'/><line x1='65' y1='42.7' x2='34' y2='60.6' stroke='#1d4ed8' stroke-width='1.8'/><polygon points='30,62.9 35,55 39,62' fill='#1d4ed8'/><text x='145' y='40' font-size='12' font-style='italic' font-family='serif'>V</text><text x='22' y='60' font-size='12' font-style='italic' font-family='serif'>V</text><text x='145' y='90' font-size='12' font-style='italic' font-family='serif'>A</text><text x='56' y='36' font-size='12' font-style='italic' font-family='serif'>B</text><text x='85' y='74' font-size='11' font-family='serif'>120°</text></svg>",
+      "options": [
+        "$\\sqrt{3}\\text{ m s}^{-1}$",
+        "$\\pi\\text{ m s}^{-1}$",
+        "$1.5\\sqrt{3}\\text{ m s}^{-1}$",
+        "$2\\sqrt{3}\\text{ m s}^{-1}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Displacement between $A$ and $B$ for central angle $\\theta = 120^\\circ$:</p>$$|\\Delta\\vec{r}| = 2R\\sin\\!\\left(\\frac{120^\\circ}{2}\\right) = 2R\\sin 60^\\circ = R\\sqrt{3}$$<p>Time taken to cover the arc length $\\frac{2\\pi R}{3}$ at speed $v = \\pi\\text{ m/s}$:</p>$$\\Delta t = \\frac{2\\pi R}{3\\pi} = \\frac{2R}{3}$$<p>Thus the magnitude of average velocity is:</p>$$|\\langle\\vec{v}\\rangle| = \\frac{R\\sqrt{3}}{2R/3} = \\frac{3\\sqrt{3}}{2} = 1.5\\sqrt{3}\\text{ m/s}$$"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A ball is thrown vertically upward with an initial velocity of $150\\text{ m s}^{-1}$. The ratio of velocity after $3\\text{ s}$ and $5\\text{ s}$ is $\\frac{x + 1}{x}$. The value of $x$ is _______ (take $g = 10\\text{ m s}^{-2}$).",
+      "options": [
+        "$10$",
+        "$-5$",
+        "$6$",
+        "$5$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using $v = u - gt$ with $u = 150\\text{ m/s}$ and $g = 10\\text{ m/s}^2$:</p>$$v(3) = 150 - 30 = 120\\text{ m/s}, \\qquad v(5) = 150 - 50 = 100\\text{ m/s}$$<p>Taking the ratio:</p>$$\\frac{v(3)}{v(5)} = \\frac{120}{100} = \\frac{6}{5} = \\frac{x + 1}{x} \\implies x = 5$$"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The position-time graphs for two students $A$ and $B$ returning from the school to their homes are shown in figure.<svg viewBox='0 0 210 155' style='max-width:200px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='45' y1='132' x2='45' y2='14' stroke='#111' stroke-width='1.6'/><line x1='24' y1='124' x2='188' y2='124' stroke='#111' stroke-width='1.6'/><line x1='45' y1='124' x2='158' y2='52' stroke='#111' stroke-width='1.8'/><line x1='74' y1='124' x2='124' y2='20' stroke='#1d4ed8' stroke-width='1.8'/><text x='28' y='78' font-size='12' font-style='italic' font-family='serif'>X</text><text x='29' y='138' font-size='12' font-style='italic' font-family='serif'>O</text><text x='118' y='142' font-size='12' font-style='italic' font-family='serif'>t</text><text x='128' y='24' font-size='12' font-style='italic' font-family='serif'>B</text><text x='161' y='55' font-size='12' font-style='italic' font-family='serif'>A</text></svg><p>(A) $A$ lives closer to the school<br/>(B) $B$ lives closer to the school<br/>(C) $A$ takes lesser time to reach home<br/>(D) $A$ travels faster than $B$<br/>(E) $B$ travels faster than $A$</p><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "Statements (A), (C) and (D) only",
+        "Statements (A), (C) and (E) only",
+        "Statements (B) and (E) only",
+        "Statements (A) and (E) only"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>From the position-time graph, the slope of $B$ is steeper than the slope of $A$, so $B$ travels faster than $A$ ($v_B > v_A$).</p><p>Also, the final position coordinate reached by $A$ is lower than that of $B$ (so $A$ lives closer to the school), while $B$ takes lesser time than $A$ ($t_B < t_A$). Hence statements (A) and (E) are correct.</p>"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "From the $v\\text{--}t$ graph shown, the ratio of distance to displacement in $25\\text{ s}$ of motion is:<svg viewBox='0 0 300 205' style='max-width:290px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='66' y1='190' x2='66' y2='16' stroke='#111' stroke-width='1.6'/><polygon points='66,12 62,20 70,20' fill='#111'/><line x1='54' y1='110' x2='274' y2='110' stroke='#111' stroke-width='1.6'/><text x='32' y='64' font-size='11' font-family='serif'>m/s</text><text x='46' y='34' font-size='11' font-family='serif'>20</text><text x='46' y='72' font-size='11' font-family='serif'>10</text><text x='53' y='113' font-size='11' font-family='serif'>0</text><text x='39' y='182' font-size='11' font-family='serif'>-20</text><polyline points='66,110 104,70 142,70 180,30 218,110 256,180 256,110' fill='none' stroke='#1d4ed8' stroke-width='2.1'/><line x1='104' y1='70' x2='104' y2='110' stroke='#666' stroke-dasharray='3,3' stroke-width='1'/><line x1='142' y1='70' x2='142' y2='110' stroke='#666' stroke-dasharray='3,3' stroke-width='1'/><line x1='180' y1='30' x2='180' y2='110' stroke='#666' stroke-dasharray='3,3' stroke-width='1'/><line x1='66' y1='30' x2='180' y2='30' stroke='#666' stroke-dasharray='3,3' stroke-width='1'/><line x1='66' y1='70' x2='104' y2='70' stroke='#666' stroke-dasharray='3,3' stroke-width='1'/><line x1='66' y1='180' x2='256' y2='180' stroke='#666' stroke-dasharray='3,3' stroke-width='1'/><text x='100' y='125' font-size='11' font-family='serif'>5</text><text x='134' y='125' font-size='11' font-family='serif'>10</text><text x='172' y='125' font-size='11' font-family='serif'>15</text><text x='210' y='103' font-size='11' font-family='serif'>20</text><text x='249' y='103' font-size='11' font-family='serif'>25</text><text x='150' y='146' font-size='11' font-style='italic' font-family='serif'>t(s) →</text></svg>",
+      "options": [
+        "$1$",
+        "$1/2$",
+        "$5/3$",
+        "$3/5$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Computing the positive area from $t = 0$ to $t = 20\\text{ s}$:</p>$$A_+ = \\frac{1}{2}(5)(10) + (5)(10) + \\frac{1}{2}(10 + 20)(5) + \\frac{1}{2}(5)(20) = 25 + 50 + 75 + 50 = 200\\text{ m}$$<p>Computing the negative area from $t = 20$ to $t = 25\\text{ s}$:</p>$$|A_-| = \\frac{1}{2}(5)(20) = 50\\text{ m}$$<p>Therefore:</p>$$\\frac{\\text{Distance}}{\\text{Displacement}} = \\frac{200 + 50}{200 - 50} = \\frac{250}{150} = \\frac{5}{3}$$"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A particle is moving in one dimension (along $x$-axis) under the action of a variable force. The variation of its position ($x$) with time ($t$) is given as $x = -3t^3 + 18t^2 + 16t$, where $x$ is in m and $t$ is in s. The velocity of the particle when its acceleration becomes zero is _______ m/s.",
+      "correctAnswer": 52,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Differentiating position twice with respect to time:</p>$$v = \\frac{dx}{dt} = -9t^2 + 36t + 16$$$$a = \\frac{dv}{dt} = -18t + 36$$<p>Setting acceleration to zero gives $t = 2\\text{ s}$. Substituting $t = 2$ into $v$:</p>$$v(2) = -9(4) + 36(2) + 16 = -36 + 72 + 16 = 52\\text{ m/s}$$"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The relation between time $t$ and distance $x$ is $t = \\alpha x^2 + \\beta x$, where $\\alpha$ and $\\beta$ are constants. The relation between acceleration ($a$) and velocity ($v$) is:",
+      "options": [
+        "$a = -2\\alpha v^3$",
+        "$a = -5\\alpha v^5$",
+        "$a = -3\\alpha v^2$",
+        "$a = -4\\alpha v^4$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Differentiating $t = \\alpha x^2 + \\beta x$ with respect to $t$:</p>$$1 = (2\\alpha x + \\beta)\\frac{dx}{dt} \\implies v = \\frac{1}{2\\alpha x + \\beta}$$<p>Differentiating again with respect to $t$:</p>$$a = \\frac{dv}{dt} = -\\frac{2\\alpha}{(2\\alpha x + \\beta)^2}\\frac{dx}{dt} = -2\\alpha v^2 \\cdot v = -2\\alpha v^3$$"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The velocity-time graph of an object moving along a straight line is shown in figure. What is the distance covered by the object between $t = 0$ to $t = 4\\text{ s}$?<svg viewBox='0 0 310 155' style='max-width:295px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='52' y1='132' x2='52' y2='16' stroke='#111' stroke-width='1.5'/><polygon points='52,12 48,20 56,20' fill='#111'/><line x1='40' y1='116' x2='274' y2='116' stroke='#111' stroke-width='1.5'/><polygon points='278,116 270,112 270,120' fill='#111'/><text x='32' y='34' font-size='11' font-family='serif'>10</text><text x='14' y='66' font-size='11' font-style='italic' font-family='serif'>v (ms⁻¹)</text><text x='39' y='118' font-size='11' font-style='italic' font-family='serif'>O</text><text x='282' y='120' font-size='11' font-style='italic' font-family='serif'>t(s)</text><polyline points='52,116 118,32 184,32 250,116' fill='none' stroke='#1d4ed8' stroke-width='2.1'/><line x1='52' y1='32' x2='118' y2='32' stroke='#666' stroke-dasharray='3,3' stroke-width='1'/><line x1='118' y1='32' x2='118' y2='116' stroke='#666' stroke-dasharray='3,3' stroke-width='1'/><line x1='184' y1='32' x2='184' y2='116' stroke='#666' stroke-dasharray='3,3' stroke-width='1'/><text x='114' y='24' font-size='12' font-style='italic' font-family='serif'>A</text><text x='180' y='24' font-size='12' font-style='italic' font-family='serif'>B</text><text x='48' y='132' font-size='11' font-family='serif'>0</text><text x='114' y='132' font-size='11' font-family='serif'>2</text><text x='180' y='132' font-size='11' font-family='serif'>4</text></svg>",
+      "options": [
+        "$30\\text{ m}$",
+        "$11\\text{ m}$",
+        "$10\\text{ m}$",
+        "$13\\text{ m}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Distance covered equals the area under the $v\\text{--}t$ curve from $t = 0$ to $t = 4\\text{ s}$ (a triangle plus a rectangle):</p>$$\\text{Distance} = \\frac{1}{2}(2)(10) + (2)(10) = 10 + 20 = 30\\text{ m}$$"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The maximum vertical height to which a man can throw a ball is $136\\text{ m}$. The maximum horizontal distance up to which he can throw the same ball is:",
+      "options": [
+        "$192\\text{ m}$",
+        "$136\\text{ m}$",
+        "$272\\text{ m}$",
+        "$68\\text{ m}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Maximum vertical height is $H_{\\max} = \\frac{u^2}{2g} = 136\\text{ m}$, while maximum horizontal range (at $\\theta = 45^\\circ$) is:</p>$$R_{\\max} = \\frac{u^2}{g} = 2H_{\\max} = 2 \\times 136 = 272\\text{ m}$$"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two objects are projected with the same velocity $u$, however at different angles $\\alpha$ and $\\beta$ with the horizontal. If $\\alpha + \\beta = 90^\\circ$, the ratio of the horizontal range of the first object to the second object will be:",
+      "options": [
+        "$4 : 1$",
+        "$2 : 1$",
+        "$1 : 2$",
+        "$1 : 1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The horizontal range is $R = \\frac{u^2\\sin 2\\theta}{g}$. Since $\\beta = 90^\\circ - \\alpha$:</p>$$R_2 = \\frac{u^2\\sin 2(90^\\circ - \\alpha)}{g} = \\frac{u^2\\sin(180^\\circ - 2\\alpha)}{g} = \\frac{u^2\\sin 2\\alpha}{g} = R_1$$<p>Hence $R_1 : R_2 = 1 : 1$.</p>"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The initial speed of a projectile fired from the ground is $u$. At the highest point during its motion, the speed of the projectile is $\\frac{\\sqrt{3}}{2}u$. The time of flight of the projectile is:",
+      "options": [
+        "$\\frac{u}{2g}$",
+        "$\\frac{u}{g}$",
+        "$\\frac{2u}{g}$",
+        "$\\frac{\\sqrt{3}u}{g}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>At the highest point, only the horizontal component of velocity remains:</p>$$u\\cos\\theta = \\frac{\\sqrt{3}}{2}u \\implies \\cos\\theta = \\frac{\\sqrt{3}}{2} \\implies \\theta = 30^\\circ$$<p>The time of flight is:</p>$$T = \\frac{2u\\sin 30^\\circ}{g} = \\frac{2u(1/2)}{g} = \\frac{u}{g}$$"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "Two bodies are projected from the ground with the same speed $40\\text{ m s}^{-1}$ at two different angles with respect to the horizontal. The bodies were found to have the same range. If one of the bodies was projected at an angle of $60^\\circ$ with the horizontal, then the sum of the maximum heights attained by the two projectiles is _______ m (given $g = 10\\text{ m s}^{-2}$).",
+      "correctAnswer": 80,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the same range with equal speed $u = 40\\text{ m/s}$, the projection angles are complementary: $\\theta_1 = 60^\\circ$ and $\\theta_2 = 90^\\circ - 60^\\circ = 30^\\circ$.</p><p>The sum of the maximum heights is:</p>$$H_1 + H_2 = \\frac{u^2}{2g}\\left(\\sin^2 60^\\circ + \\sin^2 30^\\circ\\right) = \\frac{40^2}{2 \\times 10}\\left(\\frac{3}{4} + \\frac{1}{4}\\right) = 80\\text{ m}$$"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The trajectory of a projectile projected from the ground is given by $y = x - \\frac{x^2}{20}$, where $x$ and $y$ are measured in metres. The maximum height attained by the projectile will be:",
+      "options": [
+        "$200\\text{ m}$",
+        "$10\\text{ m}$",
+        "$5\\text{ m}$",
+        "$10\\sqrt{2}\\text{ m}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Setting $\\frac{dy}{dx} = 0$ for maximum height:</p>$$\\frac{dy}{dx} = 1 - \\frac{2x}{20} = 0 \\implies x = 10\\text{ m}$$<p>Substituting $x = 10\\text{ m}$ back into the trajectory equation:</p>$$y_{\\max} = 10 - \\frac{10^2}{20} = 10 - 5 = 5\\text{ m}$$"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two projectiles are projected at $30^\\circ$ and $60^\\circ$ with the horizontal with the same speed. The ratio of the maximum heights attained by the two projectiles, respectively, is:",
+      "options": [
+        "$\\sqrt{3} : 1$",
+        "$1 : \\sqrt{3}$",
+        "$2 : \\sqrt{3}$",
+        "$1 : 3$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since $H_{\\max} = \\frac{u^2\\sin^2\\theta}{2g}$, for equal projection speed $u$:</p>$$\\frac{H_1}{H_2} = \\frac{\\sin^2 30^\\circ}{\\sin^2 60^\\circ} = \\frac{(1/2)^2}{(\\sqrt{3}/2)^2} = \\frac{1}{3}$$"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A disc is rolling without slipping on a surface. The radius of the disc is $R$. At $t = 0$, the topmost point on the disc is $A$ as shown in figure. When the disc completes half of its rotation, the displacement of point $A$ from its initial position is:<svg viewBox='0 0 220 120' style='max-width:210px;height:auto;background:#fff;display:block;margin:8px auto;'><line x1='24' y1='98' x2='196' y2='98' stroke='#111' stroke-width='2.2'/><circle cx='110' cy='58' r='40' fill='none' stroke='#111' stroke-width='1.9'/><circle cx='110' cy='18' r='3' fill='#1d4ed8'/><line x1='110' y1='58' x2='70' y2='58' stroke='#111' stroke-width='1.5'/><polygon points='70,58 78,54 78,62' fill='#111'/><text x='106' y='12' font-size='13' font-style='italic' font-family='serif'>A</text><text x='86' y='74' font-size='13' font-style='italic' font-family='serif'>R</text></svg>",
+      "options": [
+        "$2R$",
+        "$R\\sqrt{\\pi^2 + 4}$",
+        "$R\\sqrt{\\pi^2 + 1}$",
+        "$2R\\sqrt{1 + 4\\pi^2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>In half a rotation without slipping, the centre of the disc advances horizontally by $\\pi R$ while point $A$ drops vertically from top to bottom by $2R$.</p><p>The net displacement magnitude is:</p>$$s = \\sqrt{(\\pi R)^2 + (2R)^2} = R\\sqrt{\\pi^2 + 4}$$"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The maximum height reached by a projectile is $64\\text{ m}$. If the initial velocity is halved, the new maximum height of the projectile is _______ m.",
+      "correctAnswer": 16,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since $H_{\\max} = \\frac{u^2\\sin^2\\theta}{2g} \\propto u^2$:</p>$$\\frac{H_1}{H_2} = \\left(\\frac{u_1}{u_2}\\right)^2 \\implies \\frac{64}{H_2} = \\left(\\frac{u}{u/2}\\right)^2 = 4 \\implies H_2 = 16\\text{ m}$$"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The position vector of a moving body at any instant of time is given as $\\vec{r} = (5t^2\\hat{i} - 5t\\hat{j})\\text{ m}$. The magnitude and direction of velocity at $t = 2\\text{ s}$ is:",
+      "options": [
+        "$5\\sqrt{15}\\text{ m/s}$, making an angle of $\\tan^{-1} 4$ with $-\\text{ve}$ $Y$-axis.",
+        "$5\\sqrt{15}\\text{ m/s}$, making an angle of $\\tan^{-1} 4$ with $+\\text{ve}$ $X$-axis.",
+        "$5\\sqrt{17}\\text{ m/s}$, making an angle of $\\tan^{-1} 4$ with $-\\text{ve}$ $Y$-axis.",
+        "$5\\sqrt{17}\\text{ m/s}$, making an angle of $\\tan^{-1} 4$ with $+\\text{ve}$ $X$-axis."
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Differentiating $\\vec{r}(t)$ with respect to time gives:</p>$$\\vec{v}(t) = \\frac{d\\vec{r}}{dt} = 10t\\hat{i} - 5\\hat{j}\\text{ m/s}$$<p>Evaluating at $t = 2\\text{ s}$:</p>$$\\vec{v}(2) = 20\\hat{i} - 5\\hat{j}\\text{ m/s}$$$$|\\vec{v}| = \\sqrt{20^2 + (-5)^2} = \\sqrt{425} = 5\\sqrt{17}\\text{ m/s}$$<p>Since $\\vec{v}$ lies in the fourth quadrant, the angle $\\theta$ it makes with the negative $Y$-axis satisfies:</p>$$\\tan\\theta = \\frac{|v_x|}{|v_y|} = \\frac{20}{5} = 4 \\implies \\theta = \\tan^{-1} 4$$"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two projectiles are fired with the same initial speed from the same point on the ground at angles of $(45^\\circ - \\alpha)$ and $(45^\\circ + \\alpha)$, respectively, with the horizontal direction. The ratio of their maximum heights attained is:",
+      "options": [
+        "$\\frac{1 - \\tan\\alpha}{1 + \\tan\\alpha}$",
+        "$\\frac{1 + \\sin\\alpha}{1 - \\sin\\alpha}$",
+        "$\\frac{1 - \\sin 2\\alpha}{1 + \\sin 2\\alpha}$",
+        "$\\frac{1 + \\sin 2\\alpha}{1 - \\sin 2\\alpha}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Taking the ratio of maximum heights $H_{\\max} = \\frac{u^2\\sin^2\\theta}{2g}$:</p>$$\\frac{H_1}{H_2} = \\frac{\\sin^2(45^\\circ - \\alpha)}{\\sin^2(45^\\circ + \\alpha)}$$<p>Expanding using $\\sin(45^\\circ \\mp \\alpha) = \\frac{1}{\\sqrt{2}}(\\cos\\alpha \\mp \\sin\\alpha)$:</p>$$\\frac{H_1}{H_2} = \\frac{(\\cos\\alpha - \\sin\\alpha)^2}{(\\cos\\alpha + \\sin\\alpha)^2} = \\frac{1 - 2\\sin\\alpha\\cos\\alpha}{1 + 2\\sin\\alpha\\cos\\alpha} = \\frac{1 - \\sin 2\\alpha}{1 + \\sin 2\\alpha}$$"
+    }
+  ]
+}
