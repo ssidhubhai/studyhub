@@ -1,0 +1,465 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "test-paper-06-physics-saleem-sir",
+  "title": "Test Paper 06 — Physics (Lakshya JEE 2027)",
+  "subtitle": "30 Physics Questions (25 MCQ + 5 Numerical) | By Saleem Sir",
+  "subject": "Physics",
+  "tags": [
+    "Test Paper 06",
+    "Lakshya JEE 2027",
+    "Full Physics"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-mcq",
+      "name": "Section A: Single Choice (Q1–Q25)"
+    },
+    {
+      "id": "sec-num",
+      "name": "Section B: Numerical Value (Q26–Q30)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A uniform metallic wire carries a current $2\\text{ A}$ when a $3.4\\text{ V}$ battery is connected across it. The mass of the uniform metallic wire is $8.92 \\times 10^{-3}\\text{ kg}$, density is $8.92 \\times 10^{3}\\text{ kg/m}^3$, and resistivity is $1.7 \\times 10^{-8}\\ \\Omega\\text{-m}$. The length of the wire is:",
+      "options": [
+        "$l = 6.8\\text{ m}$",
+        "$l = 10\\text{ m}$",
+        "$l = 5\\text{ m}$",
+        "$l = 100\\text{ m}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Using Ohm's law, the resistance of the wire is:</p>$$R = \\frac{V}{I} = \\frac{3.4}{2} = 1.7\\ \\Omega$$<p>The volume of the wire from its mass and density is:</p>$$V_{\\text{vol}} = \\frac{m}{d} = \\frac{8.92 \\times 10^{-3}}{8.92 \\times 10^{3}} = 10^{-6}\\text{ m}^3$$<p>Since $V_{\\text{vol}} = A l$, substituting $A = V_{\\text{vol}}/l$ into $R = \\rho l / A$:</p>$$R = \\frac{\\rho l^2}{V_{\\text{vol}}} \\implies l^2 = \\frac{R V_{\\text{vol}}}{\\rho} = \\frac{1.7 \\times 10^{-6}}{1.7 \\times 10^{-8}} = 100$$$$l = 10\\text{ m}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Two positive charges of magnitude $q$ are placed at the ends of a side (side 1) of a square of side $2a$. Two negative charges of the same magnitude are kept at the other corners. Starting from rest, if a charge $Q$ moves from the middle of side 1 to the centre of the square, its kinetic energy at the centre of the square is:",
+      "options": [
+        "zero",
+        "$\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2qQ}{a}\\left(1 + \\dfrac{1}{\\sqrt{5}}\\right)$",
+        "$\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2qQ}{a}\\left(1 - \\dfrac{2}{\\sqrt{5}}\\right)$",
+        "$\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2qQ}{a}\\left(1 - \\dfrac{1}{\\sqrt{5}}\\right)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>At the midpoint $A$ of side 1, each $+q$ charge is at distance $a$, while each $-q$ charge is at distance $\\sqrt{a^2 + (2a)^2} = a\\sqrt{5}$. Thus, the electric potential at $A$ is:</p>$$V_A = 2\\left(\\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{a}\\right) + 2\\left(\\frac{1}{4\\pi\\varepsilon_0}\\frac{-q}{a\\sqrt{5}}\\right) = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2q}{a}\\left(1 - \\frac{1}{\\sqrt{5}}\\right)$$<p>At the centre $B$ of the square, all four charges are equidistant, so $V_B = 0$. By the work-energy theorem:</p>$$K_B = Q(V_A - V_B) = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2qQ}{a}\\left(1 - \\frac{1}{\\sqrt{5}}\\right)$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Consider a rectangular sheet of solid material of length $l = 9\\text{ cm}$ and width $d = 4\\text{ cm}$. The coefficient of linear expansion is $\\alpha = 3.1 \\times 10^{-5}\\text{ K}^{-1}$ at room temperature and one atmospheric pressure. The mass of the sheet is $m = 0.1\\text{ kg}$ and the specific heat capacity is $C_v = 900\\text{ J kg}^{-1}\\text{K}^{-1}$. If the amount of heat supplied to the material is $8.1 \\times 10^{2}\\text{ J}$, then the change in area of the rectangular sheet is:",
+      "options": [
+        "$2.0 \\times 10^{-6}\\text{ m}^2$",
+        "$3.0 \\times 10^{-7}\\text{ m}^2$",
+        "$6.0 \\times 10^{-7}\\text{ m}^2$",
+        "$4.0 \\times 10^{-7}\\text{ m}^2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The rise in temperature $\\Delta T$ of the sheet is found from $\\Delta Q = m C_v \\Delta T$:</p>$$\\Delta T = \\frac{8.1 \\times 10^2}{0.1 \\times 900} = 9\\text{ K}$$<p>The initial area is $A_0 = l \\times d = (9 \\times 10^{-2})(4 \\times 10^{-2}) = 36 \\times 10^{-4}\\text{ m}^2$, and the areal expansion coefficient is $\\beta = 2\\alpha$:</p>$$\\Delta A = A_0 (2\\alpha) \\Delta T = (36 \\times 10^{-4}) \\times 2(3.1 \\times 10^{-5}) \\times 9 \\approx 2.0 \\times 10^{-6}\\text{ m}^2$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A conducting wire of length $l$, area of cross-section $A$, and electric resistivity $\\rho$ is connected between the terminals of a battery. A potential difference $V$ is developed between its ends, causing an electric current. If the length of the wire of the same material is doubled and the area of cross-section is halved, the resultant current would be:",
+      "options": [
+        "$4\\dfrac{VA}{\\rho l}$",
+        "$\\dfrac{3}{4}\\dfrac{VA}{\\rho l}$",
+        "$\\dfrac{1}{4}\\dfrac{\\rho l}{VA}$",
+        "$\\dfrac{1}{4}\\dfrac{VA}{\\rho l}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>With $l' = 2l$ and $A' = A/2$, the new resistance becomes:</p>$$R_2 = \\frac{\\rho l'}{A'} = \\frac{\\rho (2l)}{A/2} = 4\\frac{\\rho l}{A}$$<p>Using Ohm's law, the resultant current is:</p>$$I = \\frac{V}{R_2} = \\frac{1}{4}\\frac{VA}{\\rho l}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Three infinitely long wires with linear charge density $\\lambda$ are placed along the $x$-axis, $y$-axis, and $z$-axis respectively. Which of the following denotes an equipotential surface?",
+      "options": [
+        "$xy + yz + zx = \\text{constant}$",
+        "$(x + y)(y + z)(z + x) = \\text{constant}$",
+        "$(x^2 + y^2)(y^2 + z^2)(z^2 + x^2) = \\text{constant}$",
+        "$xyz = \\text{constant}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The potential at perpendicular distance $r$ from an infinite line charge of density $\\lambda$ is $V(r) = -2k\\lambda \\ln r + C$. Summing the scalar potentials from the wires along the $z$-, $x$-, and $y$-axes:</p>$$V = -2k\\lambda \\ln\\sqrt{x^2 + y^2} - 2k\\lambda \\ln\\sqrt{y^2 + z^2} - 2k\\lambda \\ln\\sqrt{z^2 + x^2} + C$$$$V = -k\\lambda \\ln\\left[(x^2 + y^2)(y^2 + z^2)(z^2 + x^2)\\right] + C$$<p>For an equipotential surface, $V = \\text{constant}$, which gives:</p>$$(x^2 + y^2)(y^2 + z^2)(z^2 + x^2) = \\text{constant}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Substance $A$ has atomic mass number $16$ and half-life of $1\\text{ day}$. Another substance $B$ has atomic mass number $32$ and half-life of $1/2\\text{ day}$. If both $A$ and $B$ simultaneously start undergoing radioactivity at the same time with initial mass $320\\text{ g}$ each, how many total atoms of $A$ and $B$ combined would be left after $2\\text{ days}$?",
+      "options": [
+        "$3.38 \\times 10^{24}$",
+        "$6.76 \\times 10^{24}$",
+        "$6.76 \\times 10^{23}$",
+        "$1.69 \\times 10^{24}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Initial moles of $A$ and $B$ are:</p>$$n_{0A} = \\frac{320}{16} = 20\\text{ mol}, \\qquad n_{0B} = \\frac{320}{32} = 10\\text{ mol}$$<p>After $t = 2\\text{ days}$, $A$ undergoes $2/1 = 2$ half-lives and $B$ undergoes $2/0.5 = 4$ half-lives:</p>$$n_A = \\frac{20}{2^2} = 5\\text{ mol}, \\qquad n_B = \\frac{10}{2^4} = 0.625\\text{ mol}$$<p>Total remaining atoms of $A$ and $B$ combined:</p>$$N = (5 + 0.625) \\times 6.023 \\times 10^{23} = 5.625 \\times 6.023 \\times 10^{23} \\approx 3.38 \\times 10^{24}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "At $300\\text{ K}$, the rms speed of oxygen molecules is $\\sqrt{\\dfrac{\\alpha + 5}{\\alpha}}$ times that of its average speed in the gas. Then the value of $\\alpha$ will be (use $\\pi = \\dfrac{22}{7}$):",
+      "options": [
+        "$32$",
+        "$28$",
+        "$24$",
+        "$27$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Equating $v_{\\text{rms}} = \\sqrt{\\dfrac{3RT}{M}}$ and $v_{\\text{avg}} = \\sqrt{\\dfrac{8RT}{\\pi M}}$ using the stated ratio:</p>$$\\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{\\alpha + 5}{\\alpha}}\\sqrt{\\frac{8RT}{\\pi M}}$$<p>Squaring both sides and substituting $\\pi = 22/7$:</p>$$3 = \\frac{\\alpha + 5}{\\alpha} \\cdot \\frac{8}{22/7} = \\frac{\\alpha + 5}{\\alpha} \\cdot \\frac{28}{11}$$$$33\\alpha = 28\\alpha + 140 \\implies 5\\alpha = 140 \\implies \\alpha = 28$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The ratio of de-Broglie wavelength of an $\\alpha$-particle and a proton accelerated from rest by the same potential is $\\dfrac{1}{\\sqrt{m}}$. The value of $m$ is ________.",
+      "options": [
+        "$4$",
+        "$16$",
+        "$8$",
+        "$2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For a particle of mass $m$ and charge $q$ accelerated through potential $V$, $\\lambda = \\dfrac{h}{\\sqrt{2mqV}}$. Since $m_\\alpha = 4m_p$ and $q_\\alpha = 2q_p$:</p>$$\\frac{\\lambda_\\alpha}{\\lambda_p} = \\sqrt{\\frac{m_p q_p}{m_\\alpha q_\\alpha}} = \\sqrt{\\frac{1}{4 \\times 2}} = \\frac{1}{\\sqrt{8}}$$<p>Comparing with $\\dfrac{1}{\\sqrt{m}}$, we get $m = 8$.</p>"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "For the given logic gates combination, the correct truth table will be ______.<div style='margin:10px 0;text-align:center;'><img src='data:image/webp;base64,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' alt='Q9 Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /></div>",
+      "options": [
+        "<table style='border-collapse:collapse;font-size:0.9em;margin:2px 0;'><thead><tr><th style='border:1px solid #888;padding:2px 8px;'><i>A</i></th><th style='border:1px solid #888;padding:2px 8px;'><i>B</i></th><th style='border:1px solid #888;padding:2px 8px;'><i>X</i></th></tr></thead><tbody><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td></tr></tbody></table>",
+        "<table style='border-collapse:collapse;font-size:0.9em;margin:2px 0;'><thead><tr><th style='border:1px solid #888;padding:2px 8px;'><i>A</i></th><th style='border:1px solid #888;padding:2px 8px;'><i>B</i></th><th style='border:1px solid #888;padding:2px 8px;'><i>X</i></th></tr></thead><tbody><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td></tr></tbody></table>",
+        "<table style='border-collapse:collapse;font-size:0.9em;margin:2px 0;'><thead><tr><th style='border:1px solid #888;padding:2px 8px;'><i>A</i></th><th style='border:1px solid #888;padding:2px 8px;'><i>B</i></th><th style='border:1px solid #888;padding:2px 8px;'><i>X</i></th></tr></thead><tbody><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td></tr></tbody></table>",
+        "<table style='border-collapse:collapse;font-size:0.9em;margin:2px 0;'><thead><tr><th style='border:1px solid #888;padding:2px 8px;'><i>A</i></th><th style='border:1px solid #888;padding:2px 8px;'><i>B</i></th><th style='border:1px solid #888;padding:2px 8px;'><i>X</i></th></tr></thead><tbody><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>0</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td></tr><tr><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td><td style='border:1px solid #888;padding:2px 8px;text-align:center;'>1</td></tr></tbody></table>"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The top AND gate receives $\\bar{A}$ and $B$, giving $\\bar{A}B$. The bottom AND gate receives $A$ and $\\bar{B}$, giving $A\\bar{B}$.</p><p>Passing both outputs through the OR gate yields the XOR operation:</p>$$X = \\bar{A}B + A\\bar{B} = A \\oplus B$$<p>Thus $X = 1$ when $A \\neq B$ (inputs $0,1$ and $1,0$) and $X = 0$ when $A = B$ (inputs $0,0$ and $1,1$), matching option B.</p>"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The time taken by an object to slide down a $45^\\circ$ rough inclined plane is $n$ times as long as it takes to slide down a perfectly smooth $45^\\circ$ inclined plane. The coefficient of kinetic friction between the object and the inclined plane is _______.",
+      "options": [
+        "$\\sqrt{\\dfrac{1}{1 - n^2}}$",
+        "$\\sqrt{1 - \\dfrac{1}{n^2}}$",
+        "$1 + \\dfrac{1}{n^2}$",
+        "$1 - \\dfrac{1}{n^2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The accelerations on the smooth and rough $45^\\circ$ inclines are:</p>$$a_1 = g\\sin 45^\\circ = \\frac{g}{\\sqrt{2}}, \\qquad a_2 = g(\\sin 45^\\circ - \\mu_k \\cos 45^\\circ) = \\frac{g}{\\sqrt{2}}(1 - \\mu_k)$$<p>Since both cover the same distance from rest ($s = \\frac{1}{2}a_1 t_1^2 = \\frac{1}{2}a_2 t_2^2$) with $t_2 = n t_1$:</p>$$\\frac{g}{\\sqrt{2}} t_1^2 = \\frac{g}{\\sqrt{2}}(1 - \\mu_k) n^2 t_1^2 \\implies 1 - \\mu_k = \\frac{1}{n^2}$$$$\\mu_k = 1 - \\frac{1}{n^2}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A force acts for $20\\text{ s}$ on a body of mass $20\\text{ kg}$, starting from rest, after which the force ceases and the body describes $50\\text{ m}$ in the next $10\\text{ s}$. The value of the force will be:",
+      "options": [
+        "$40\\text{ N}$",
+        "$5\\text{ N}$",
+        "$20\\text{ N}$",
+        "$10\\text{ N}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>After the force ceases, the body moves with constant velocity $v$ covering $50\\text{ m}$ in $10\\text{ s}$:</p>$$v = \\frac{50}{10} = 5\\text{ m/s}$$<p>During the first $20\\text{ s}$ from rest, the uniform acceleration is:</p>$$a = \\frac{v - 0}{t} = \\frac{5}{20} = \\frac{1}{4}\\text{ m/s}^2$$<p>Hence, the applied force is:</p>$$F = ma = 20 \\times \\frac{1}{4} = 5\\text{ N}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A fully loaded Boeing aircraft has a mass of $5.4 \\times 10^{5}\\text{ kg}$. Its total wing area is $500\\text{ m}^2$. It is in level flight with a speed of $1080\\text{ km/h}$. If the density of air $\\rho$ is $1.2\\text{ kg m}^{-3}$, the fractional increase in the speed of the air on the upper surface of the wing relative to the lower surface in percentage will be ($g = 10\\text{ m/s}^2$):",
+      "options": [
+        "$16$",
+        "$6$",
+        "$8$",
+        "$10$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For level flight, the pressure difference across the wings balances the weight of the aircraft:</p>$$P_2 - P_1 = \\frac{mg}{A} = \\frac{5.4 \\times 10^5 \\times 10}{500} = 10.8 \\times 10^3\\text{ N/m}^2$$<p>By Bernoulli's equation, with average air speed $v = 1080\\text{ km/h} = 300\\text{ m/s}$ and $v_1 + v_2 = 2v = 600\\text{ m/s}$:</p>$$P_2 - P_1 = \\frac{1}{2}\\rho(v_1^2 - v_2^2) = \\frac{1}{2}\\rho(v_1 - v_2)(v_1 + v_2)$$$$10.8 \\times 10^3 = \\frac{1}{2}(1.2)(v_1 - v_2)(600) \\implies v_1 - v_2 = 30\\text{ m/s}$$<p>The percentage fractional increase in air speed is:</p>$$\\frac{v_1 - v_2}{v} \\times 100\\% = \\frac{30}{300} \\times 100\\% = 10\\%$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Identify the correct statements from the following:<br>(A) Work done by a man in lifting a bucket out of a well by means of a rope tied to the bucket is negative.<br>(B) Work done by gravitational force in lifting a bucket out of a well by a rope tied to the bucket is negative.<br>(C) Work done by friction on a body sliding down an inclined plane is positive.<br>(D) Work done by an applied force on a body moving on a rough horizontal plane with uniform velocity is zero.<br>(E) Work done by the air resistance on an oscillating pendulum is negative.<br>Choose the correct answer from the options given below:",
+      "options": [
+        "B and E only",
+        "A and C only",
+        "B, D and E only",
+        "B and D only"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Work done $W = \\vec{F}\\cdot\\vec{s}$ is negative when force opposes displacement and positive when along displacement:</p><p>(A) False — the man pulls upward in the direction of displacement (positive work).<br>(B) True — gravity acts downward while the bucket moves upward (negative work).<br>(C) False — kinetic friction acts up the incline opposing downward motion (negative work).<br>(D) False — applied force acts along the motion to balance friction (positive work).<br>(E) True — air resistance always opposes the instantaneous velocity of the pendulum (negative work).</p><p>Therefore, only statements B and E are correct.</p>"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "An object moves at a constant speed along a circular path in a horizontal plane with centre at the origin. When the object is at $x = +2\\text{ m}$, its velocity is $-4\\hat{j}\\text{ m/s}$. The object's velocity ($\\vec{v}$) and acceleration ($\\vec{a}$) at $x = -2\\text{ m}$ will be _______.",
+      "options": [
+        "$\\vec{v} = 4\\hat{i}\\text{ m/s},\\ \\vec{a} = 8\\hat{j}\\text{ m/s}^2$",
+        "$\\vec{v} = 4\\hat{j}\\text{ m/s},\\ \\vec{a} = 8\\hat{i}\\text{ m/s}^2$",
+        "$\\vec{v} = -4\\hat{j}\\text{ m/s},\\ \\vec{a} = 8\\hat{i}\\text{ m/s}^2$",
+        "$\\vec{v} = -4\\hat{i}\\text{ m/s},\\ \\vec{a} = -8\\hat{j}\\text{ m/s}^2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>At $x = +2\\text{ m}$, $\\vec{v} = -4\\hat{j}\\text{ m/s}$, so the object moves clockwise around a circle of radius $r = 2\\text{ m}$ at speed $v = 4\\text{ m/s}$.</p><p>At the diametrically opposite point $x = -2\\text{ m}$, the velocity points along $+\\hat{j}$ and the centripetal acceleration points toward the origin ($+\\hat{i}$):</p>$$\\vec{v} = 4\\hat{j}\\text{ m/s}$$$$\\vec{a}_c = \\frac{v^2}{r}\\hat{i} = \\frac{4^2}{2}\\hat{i} = 8\\hat{i}\\text{ m/s}^2$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A point charge $2 \\times 10^{-2}\\text{ C}$ is moved from $P$ to $S$ in a uniform electric field of $30\\text{ N C}^{-1}$ directed along the positive $X$-axis. If coordinates of $P$ and $S$ are $(1, 2, 0)\\text{ m}$ and $(0, 0, 0)\\text{ m}$ respectively, the work done by the electric field will be:",
+      "options": [
+        "$1200\\text{ mJ}$",
+        "$600\\text{ mJ}$",
+        "$-600\\text{ mJ}$",
+        "$-1200\\text{ mJ}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The displacement vector from $P(1,2,0)$ to $S(0,0,0)$ is $\\vec{s} = -\\hat{i} - 2\\hat{j}\\text{ m}$, and $\\vec{E} = 30\\hat{i}\\text{ N/C}$.</p><p>The work done by the uniform electric field is:</p>$$W_E = q\\vec{E}\\cdot\\vec{s} = (2 \\times 10^{-2}) \\left[30\\hat{i}\\cdot(-\\hat{i} - 2\\hat{j})\\right] = 2 \\times 10^{-2} \\times (-30) = -0.6\\text{ J} = -600\\text{ mJ}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "An electric dipole is placed as shown in the figure. The electric potential (in $10^2\\text{ V}$) at point $P$ due to the dipole is ($\\varepsilon_0$ = permittivity of free space and $\\dfrac{1}{4\\pi\\varepsilon_0} = K$):<div style='margin:10px 0;text-align:center;'><img src='data:image/webp;base64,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' alt='Q16 Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /></div>",
+      "options": [
+        "$\\left(\\dfrac{5}{8}\\right)qK$",
+        "$\\left(\\dfrac{8}{5}\\right)qK$",
+        "$\\left(\\dfrac{8}{3}\\right)qK$",
+        "$\\left(\\dfrac{3}{8}\\right)qK$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The distances of point $P$ from $+q$ and $-q$ are $r_+ = 5 - 3 = 2\\text{ cm} = 2 \\times 10^{-2}\\text{ m}$ and $r_- = 5 + 3 = 8\\text{ cm} = 8 \\times 10^{-2}\\text{ m}$.</p><p>Summing the potentials due to both charges:</p>$$V_{\\text{net}} = \\frac{Kq}{2 \\times 10^{-2}} - \\frac{Kq}{8 \\times 10^{-2}} = \\frac{Kq}{2}\\left(1 - \\frac{1}{4}\\right)\\times 10^2 = \\left(\\frac{3}{8}\\right)qK \\times 10^2\\text{ V}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The electric current in a circular coil of four turns produces a magnetic induction $32\\text{ T}$ at its centre. The coil is unwound and is rewound into a circular coil of single turn. The magnetic induction at the centre of the coil by the same current will be:",
+      "options": [
+        "$8\\text{ T}$",
+        "$4\\text{ T}$",
+        "$2\\text{ T}$",
+        "$16\\text{ T}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For a wire of fixed total length $L = 2\\pi R N$, unwinding $N = 4$ turns into a single turn ($N' = 1$) increases the radius to $R' = 4R$.</p><p>Comparing the magnetic fields at the centre ($B = \\dfrac{\\mu_0 N i}{2R}$):</p>$$\\frac{B'}{B} = \\frac{N'/R'}{N/R} = \\frac{1/(4R)}{4/R} = \\frac{1}{16}$$$$B' = \\frac{32}{16} = 2\\text{ T}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "With the help of a potentiometer, we can determine the value of emf of a given cell. The sensitivity of the potentiometer is:<br>(A) Directly proportional to the length of the potentiometer wire.<br>(B) Directly proportional to the potential gradient of the wire.<br>(C) Inversely proportional to the potential gradient of the wire.<br>(D) Inversely proportional to the length of the potentiometer wire.<br>Choose the correct option for the above statements:",
+      "options": [
+        "Statements (B) and (D) only",
+        "Statements (A) and (C) only",
+        "Statement (A) only",
+        "Statement (C) only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The sensitivity of a potentiometer is inversely proportional to its potential gradient $k = V/L$:</p>$$\\text{Sensitivity} \\propto \\frac{1}{k} = \\frac{L}{V}$$<p>Hence, sensitivity is directly proportional to the wire length $L$ (A) and inversely proportional to the potential gradient $k$ (C).</p>"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A scientist is observing bacteria through a compound microscope. For better analysis and to improve its resolving power, he should (select the best option):",
+      "options": [
+        "Increase the wavelength of the light",
+        "Increase the refractive index of the medium between the object and objective lens",
+        "Decrease the focal length of the eyepiece",
+        "Decrease the diameter of the objective lens"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The resolving power of a compound microscope is given by:</p>$$\\text{RP} = \\frac{2\\mu\\sin\\theta}{1.22\\lambda}$$<p>Increasing the refractive index $\\mu$ of the medium between the object and the objective lens (such as using oil immersion) directly increases the resolving power.</p>"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Given below are two statements:<br><b>Statement-I:</b> Electromagnetic waves are not deflected by electric and magnetic fields.<br><b>Statement-II:</b> The amplitude of electric field and the magnetic field in electromagnetic waves are related to each other as $E_0 = \\sqrt{\\dfrac{\\mu_0}{\\varepsilon_0}}\\,B_0$.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement-I is true but Statement-II is false",
+        "Both Statement-I and Statement-II are true",
+        "Statement-I is false but Statement-II is true",
+        "Both Statement-I and Statement-II are false"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Electromagnetic waves consist of uncharged photons, so they are not deflected by electric or magnetic fields; thus Statement-I is true.</p><p>The electric and magnetic field amplitudes are related by $E_0 = c B_0$, where $c = \\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}}$:</p>$$E_0 = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}\\,B_0$$<p>Hence Statement-II is false.</p>"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "Heat energy of $184\\text{ kJ}$ is given to ice of mass $600\\text{ g}$ at $-12^\\circ\\text{C}$. Specific heat of ice is $2222.3\\text{ J kg}^{-1}\\,{}^\\circ\\text{C}^{-1}$ and latent heat of fusion of ice is $336\\text{ kJ kg}^{-1}$.<br>(A) Final temperature of system will be $0^\\circ\\text{C}$.<br>(B) Final temperature of the system will be greater than $0^\\circ\\text{C}$.<br>(C) The final system will have a mixture of ice and water in the ratio of $5 : 1$.<br>(D) The final system will have a mixture of ice and water in the ratio of $1 : 5$.<br>(E) The final system will have water only.<br>Choose the correct answer from the options given below:",
+      "options": [
+        "A and D only",
+        "B and D only",
+        "A and E only",
+        "A and C only"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Heat required to raise $0.6\\text{ kg}$ of ice from $-12^\\circ\\text{C}$ to $0^\\circ\\text{C}$:</p>$$Q_1 = m s \\Delta T = 0.6 \\times 2222.3 \\times 12 = 16000.56\\text{ J}$$<p>Remaining heat available for melting ice at $0^\\circ\\text{C}$:</p>$$Q_{\\text{rem}} = 184000 - 16000.56 = 167999.44\\text{ J}$$<p>Heat needed to melt all $0.6\\text{ kg}$ of ice is $0.6 \\times 336000 = 201600\\text{ J} > Q_{\\text{rem}}$, so the final temperature stays at $0^\\circ\\text{C}$. Mass of ice melted:</p>$$m_{\\text{water}} = \\frac{167999.44}{336000} \\approx 0.50\\text{ kg}, \\qquad m_{\\text{ice}} = 0.60 - 0.50 = 0.10\\text{ kg}$$$$\\frac{m_{\\text{ice}}}{m_{\\text{water}}} = \\frac{0.10}{0.50} = 1 : 5$$<p>Therefore, statements A and D are correct.</p>"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "For the given figures, choose the correct option:<div style='margin:10px 0;text-align:center;'><img src='data:image/webp;base64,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' alt='Q22 Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /></div>",
+      "options": [
+        "The rms current in circuit (b) can never be larger than that in (a)",
+        "The rms current in figure (a) is always equal to that in figure (b)",
+        "The rms current in circuit (b) can be larger than that in (a)",
+        "At resonance, current in (b) is less than that in (a)"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>In circuit (a), the impedance is $Z_a = R = 40\\ \\Omega$. In circuit (b), the impedance is:</p>$$Z_b = \\sqrt{R^2 + (X_L - X_C)^2} \\ge R = Z_a$$<p>Because $Z_b \\ge Z_a$ for any frequency (with equality only at resonance when $X_L = X_C$), the rms current $I_{\\text{rms}} = V_{\\text{rms}}/Z$ in circuit (b) can never exceed that in circuit (a).</p>"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The time period of a satellite of earth is $24\\text{ hours}$. If the separation between the earth and the satellite is decreased to one fourth of the previous value, then its new time period will become:",
+      "options": [
+        "$4\\text{ hours}$",
+        "$6\\text{ hours}$",
+        "$12\\text{ hours}$",
+        "$3\\text{ hours}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>By Kepler's third law, $T^2 \\propto R^3$. With $R_2 = R_1 / 4$:</p>$$\\left(\\frac{T_2}{T_1}\\right)^2 = \\left(\\frac{R_2}{R_1}\\right)^3 = \\left(\\frac{1}{4}\\right)^3 = \\frac{1}{64}$$$$T_2 = \\frac{T_1}{8} = \\frac{24}{8} = 3\\text{ hours}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "The equation of a circle is given by $x^2 + y^2 = a^2$, where $a$ is the radius. If the equation is modified to change the origin to a point other than $(0, 0)$, find the correct dimensions of $A$ and $B$ in the new equation: $(x - At)^2 + \\left(y - \\dfrac{t}{B}\\right)^2 = a^2$. The dimension of $t$ is given as $[T^{-1}]$.",
+      "options": [
+        "$A = [L^{-1}T],\\ B = [LT^{-1}]$",
+        "$A = [LT],\\ B = [L^{-1}T^{-1}]$",
+        "$A = [L^{-1}T^{-1}],\\ B = [LT^{-1}]$",
+        "$A = [L^{-1}T^{-1}],\\ B = [LT]$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By dimensional homogeneity, both $At$ and $t/B$ must have the dimension of length $[L]$:</p>$$[A][t] = [L] \\implies [A][T^{-1}] = [L] \\implies [A] = [LT]$$$$\\frac{[t]}{[B]} = [L] \\implies [B] = \\frac{[T^{-1}]}{[L]} = [L^{-1}T^{-1}]$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-mcq",
+      "type": "mcq",
+      "questionHtml": "A square loop of area $25\\text{ cm}^2$ has a resistance of $10\\ \\Omega$. The loop is placed in a uniform magnetic field of magnitude $40.0\\text{ T}$. The plane of the loop is perpendicular to the magnetic field. The work done in pulling the loop out of the magnetic field slowly and uniformly in $1.0\\text{ s}$ will be:",
+      "options": [
+        "$2.5 \\times 10^{-3}\\text{ J}$",
+        "$1.0 \\times 10^{-3}\\text{ J}$",
+        "$1.0 \\times 10^{-4}\\text{ J}$",
+        "$5 \\times 10^{-3}\\text{ J}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Side length of the square loop is $l = \\sqrt{25\\text{ cm}^2} = 5\\text{ cm} = 0.05\\text{ m}$, so the uniform pulling speed is $v = l/t = 0.05\\text{ m/s}$.</p><p>The induced current while leaving the field is:</p>$$i = \\frac{Blv}{R} = \\frac{40 \\times 0.05 \\times 0.05}{10} = 0.01\\text{ A}$$<p>Work done against the magnetic retarding force $F = Bil$ over distance $l$:</p>$$W = F \\cdot l = (40 \\times 0.01 \\times 0.05) \\times 0.05 = 1.0 \\times 10^{-3}\\text{ J}$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "When two resistances $R_1$ and $R_2$ are connected in series and introduced into the left gap of a meter bridge and a resistance of $10\\ \\Omega$ is introduced into the right gap, a null point is found at $60\\text{ cm}$ from the left side. When $R_1$ and $R_2$ are connected in parallel and introduced into the left gap, a resistance of $3\\ \\Omega$ is introduced into the right gap to get a null point at $40\\text{ cm}$ from the left end. The product $R_1 R_2$ is ______ $\\Omega^2$.",
+      "correctAnswer": 30,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>In the series configuration, the meter bridge balance condition gives:</p>$$\\frac{R_1 + R_2}{10} = \\frac{60}{100 - 60} = \\frac{3}{2} \\implies R_1 + R_2 = 15\\ \\Omega$$<p>In the parallel configuration, the balance condition gives:</p>$$\\frac{R_1 R_2 / (R_1 + R_2)}{3} = \\frac{40}{100 - 40} = \\frac{2}{3} \\implies \\frac{R_1 R_2}{15 \\times 3} = \\frac{2}{3}$$$$R_1 R_2 = 30\\ \\Omega^2$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "A particle of mass $100\\text{ g}$ is projected at time $t = 0$ with a speed $20\\text{ m s}^{-1}$ at an angle $45^\\circ$ to the horizontal as shown in the figure. The magnitude of the angular momentum of the particle about the starting point at time $t = 2\\text{ s}$ is found to be $\\sqrt{K}\\text{ kg m}^2\\text{/s}$. The value of $K$ is _______. (Take $g = 10\\text{ m s}^{-2}$)<div style='margin:10px 0;text-align:center;'><img src='data:image/webp;base64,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' alt='Q27 Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /></div>",
+      "correctAnswer": 800,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The torque of gravity about the origin at time $t$ has magnitude $\\tau = mg(v_x t)$, where $v_x = 20\\cos 45^\\circ = 10\\sqrt{2}\\text{ m/s}$.</p><p>Integrating $\\tau$ from $t = 0$ to $t = 2\\text{ s}$:</p>$$L = \\int_0^2 mg v_x t\\,dt = \\frac{1}{2} m g v_x t^2 = \\frac{1}{2}(0.1)(10)(10\\sqrt{2})(2^2) = 20\\sqrt{2} = \\sqrt{800}\\text{ kg m}^2\\text{/s}$$<p>Comparing with $\\sqrt{K}$, we get $K = 800$.</p>"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "In an experiment of measuring the refractive index of a glass slab using a travelling microscope in a physics lab, a student measures the real thickness of the glass slab as $5.25\\text{ mm}$ and the apparent thickness of the glass slab as $5.00\\text{ mm}$. The travelling microscope has $20$ divisions in one cm on the main scale and $50$ divisions on the Vernier scale are equal to $49$ divisions on the main scale. The estimated uncertainty in the measurement of the refractive index of the slab is $\\dfrac{x}{10} \\times 10^{-3}$, where $x$ is _______.",
+      "correctAnswer": 41,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The main scale division is $\\text{MSD} = \\frac{1}{20}\\text{ cm} = 0.5\\text{ mm}$, so the least count is:</p>$$\\text{LC} = \\text{MSD}\\left(1 - \\frac{49}{50}\\right) = \\frac{0.5}{50} = 0.01\\text{ mm}$$<p>The refractive index is $\\mu = h / h' = 5.25 / 5.00$. Its maximum estimated uncertainty is:</p>$$\\Delta \\mu = \\mu\\left(\\frac{\\Delta h}{h} + \\frac{\\Delta h'}{h'}\\right) = \\frac{5.25}{5.00}\\left(\\frac{0.01}{5.25} + \\frac{0.01}{5.00}\\right) = \\frac{0.01}{5.00} + \\frac{0.0525}{25.00}$$$$\\Delta \\mu = 0.002 + 0.0021 = 0.0041 = \\frac{41}{10} \\times 10^{-3}$$<p>Thus, $x = 41$.</p>"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "For a charged spherical ball, the electrostatic potential inside the ball varies with $r$ as $V = 2ar^2 + b$. Here, $a$ and $b$ are constants and $r$ is the distance from the center. The volume charge density inside the ball is $-\\lambda a\\varepsilon$. The value of $\\lambda$ is _______. ($\\varepsilon$ = permittivity of medium)",
+      "correctAnswer": 12,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Differentiating $V = 2ar^2 + b$ with respect to $r$ gives the radial electric field inside the sphere (note: the source PDF prints $2a^2 + b$ as a typographical omission of $r^2$):</p>$$E = -\\frac{dV}{dr} = -4ar$$<p>Comparing with the field inside a uniformly charged sphere of charge density $\\rho$, $E = \\dfrac{\\rho r}{3\\varepsilon}$:</p>$$\\frac{\\rho r}{3\\varepsilon} = -4ar \\implies \\rho = -12a\\varepsilon$$<p>Comparing with $-\\lambda a\\varepsilon$, we obtain $\\lambda = 12$.</p>"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-num",
+      "type": "numerical",
+      "questionHtml": "A car is moving on a circular path of radius $600\\text{ m}$ such that the magnitudes of the tangential acceleration and centripetal acceleration are equal. The time taken by the car to complete the first quarter of a revolution, if it is moving with an initial speed of $54\\text{ km/h}$, is $t\\left(1 - e^{-\\pi/2}\\right)\\text{ s}$. The value of $t$ is ________.",
+      "correctAnswer": 40,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Converting the initial speed to SI units: $v_0 = 54 \\times \\frac{5}{18} = 15\\text{ m/s}$. Equating $a_t = v\\frac{dv}{dx}$ and $a_c = \\frac{v^2}{R}$:</p>$$v\\frac{dv}{dx} = \\frac{v^2}{R} \\implies \\int_{15}^{v} \\frac{dv}{v} = \\frac{1}{R}\\int_0^x dx \\implies v = 15\\,e^{x/R}$$<p>Integrating $\\dfrac{dx}{dt} = 15\\,e^{x/R}$ over the first quarter revolution ($x = \\pi R / 2$):</p>$$\\int_0^{\\pi R/2} e^{-x/R}\\,dx = \\int_0^{t_0} 15\\,dt \\implies R\\left(1 - e^{-\\pi/2}\\right) = 15\\,t_0$$$$t_0 = \\frac{600}{15}\\left(1 - e^{-\\pi/2}\\right) = 40\\left(1 - e^{-\\pi/2}\\right)\\text{ s}$$<p>Thus, $t = 40$.</p>"
+    }
+  ]
+}
