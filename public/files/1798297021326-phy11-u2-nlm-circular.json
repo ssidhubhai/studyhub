@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "phy11-u2-nlm-circular",
+  "title": "Class 11 Physics Unit 2: NLM, Friction & Circular Motion",
+  "subject": "Physics",
+  "tags": [
+    "Class 11",
+    "JEE Main",
+    "JEE Adv",
+    "Unit 2"
+  ],
+  "version": 1,
+  "chapters": [
+    {
+      "id": "newtons-laws",
+      "title": "Newton's Laws of Motion",
+      "subtopics": [
+        "FBD & Pulleys",
+        "Constraints & Springs",
+        "Pseudo Force"
+      ]
+    },
+    {
+      "id": "friction-circular",
+      "title": "Friction & Circular Motion",
+      "subtopics": [
+        "Static & Kinetic Friction",
+        "Block-on-Block",
+        "Banking & Vertical Circle"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "nlm-01",
+      "chapterId": "newtons-laws",
+      "topic": "Newton's 3 Laws & Action-Reaction Trap",
+      "type": "trap",
+      "prompt": "Newton's 2nd law ($F=dp/dt$) aur Action-Reaction pair ke 3 mandatory rules kya hain?",
+      "hint": "Action aur reaction KABHI cancel nahi hote!",
+      "answerHtml": "<p style='margin:3px 0;'><strong>1.</strong> Same nature (gravity ↔ gravity, normal ↔ normal).</p><p style='margin:3px 0;'><strong>2.</strong> Equal magnitude, opposite direction, simultaneous.</p><p style='margin:3px 0;'><strong>3.</strong> <strong>Alag-alag bodies</strong> par lagte hain — isliye cancel nahi hote!</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Trap:</strong> Book par lagne wale $N$ aur $mg$ action-reaction pair <strong>NAHI</strong> hain (dono book par hi lag rahe hain!).</p></div>",
+      "yaadRakhna": "$\\vec{F}_{AB} = -\\vec{F}_{BA}$: sirf naam swap karo — wahi true action-reaction pair hai!"
+    },
+    {
+      "id": "nlm-02",
+      "chapterId": "newtons-laws",
+      "topic": "Connected Blocks Shortcut",
+      "type": "formula",
+      "prompt": "Smooth floor par connected blocks ko force $F$ se push/pull karein — contact force ya tension shortcut?",
+      "hint": "Contact force = (Peeche ka mass / Total mass) × F!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$a = \\frac{F_{\\text{net}}}{m_{\\text{total}}}, \\qquad F_{\\text{contact/T}} = \\left(\\frac{m_{\\text{behind}}}{m_{\\text{total}}}\\right) F$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Check:</strong> Jitna mass us interface ko <strong>kheenchna/dhakelna</strong> hai, wahi numerator mein aata hai!</p></div>",
+      "yaadRakhna": "Pehle pure system ko ek single block maan ke $a$ nikalo, phir pichhle mass par $F = ma$!"
+    },
+    {
+      "id": "nlm-03",
+      "chapterId": "newtons-laws",
+      "topic": "Atwood Machine & Pulley Reaction",
+      "type": "formula",
+      "prompt": "Standard Atwood machine ($m_2 > m_1$) mein $a$, $T$ aur pulley hinge reaction force?",
+      "hint": "Pulley massless ho toh hinge force $= 2T$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 310 144\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u2-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u2-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u2-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><line x1=\"80\" y1=\"12\" x2=\"180\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"130\" y1=\"12\" x2=\"130\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"48\" r=\"22\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"108\" y1=\"48\" x2=\"108\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"152\" y1=\"48\" x2=\"152\" y2=\"104\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"94\" y=\"88\" width=\"28\" height=\"24\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><rect x=\"138\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"108\" y=\"104\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">m₁</text><text x=\"152\" y=\"121\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">m₂</text><text x=\"192\" y=\"42\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">Hinge = 2T</text><text x=\"192\" y=\"64\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">a = (m₂−m₁)g / (m₁+m₂)</text><text x=\"192\" y=\"82\" font-size=\"10\" font-weight=\"700\" fill=\"#b45309\">T = 2m₁m₂g / (m₁+m₂)</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$a = \\frac{m_2-m_1}{m_1+m_2}g, \\qquad T = \\frac{2m_1m_2}{m_1+m_2}g, \\qquad R_{\\text{hinge}} = 2T$$</p></div>",
+      "yaadRakhna": "Double-pulley ya variable rope angle mein hinge reaction $R = 2T\\cos(\\theta/2)$!"
+    },
+    {
+      "id": "nlm-04",
+      "chapterId": "newtons-laws",
+      "topic": "Smooth Inclined Plane",
+      "type": "formula",
+      "prompt": "Smooth incline ($\\theta$) par block ka acceleration aur Normal force?",
+      "hint": "Incline ke along $mg\\sin\\theta$, $\\perp$ incline $mg\\cos\\theta$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 138\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u2-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u2-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u2-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><polygon points=\"30,108 260,108 260,26\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><g transform=\"translate(150,65) rotate(-19.5)\"><rect x=\"-20\" y=\"-22\" width=\"40\" height=\"22\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><text x=\"0\" y=\"-7\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">m</text><line x1=\"0\" y1=\"-22\" x2=\"0\" y2=\"-56\" stroke=\"#15803d\" stroke-width=\"2\" marker-end=\"url(#u2-g)\"/><text x=\"8\" y=\"-44\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">N</text><line x1=\"-20\" y1=\"-11\" x2=\"-58\" y2=\"-11\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#u2-r)\"/><text x=\"-60\" y=\"-16\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">mg sinθ</text></g><line x1=\"150\" y1=\"65\" x2=\"150\" y2=\"108\" stroke=\"#b45309\" stroke-width=\"2\" marker-end=\"url(#u2-a)\"/><text x=\"158\" y=\"96\" font-size=\"10\" font-weight=\"700\" fill=\"#b45309\">mg</text><text x=\"68\" y=\"102\" font-size=\"10\" font-weight=\"700\" fill=\"#1e293b\">θ</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$a = g\\sin\\theta, \\qquad N = mg\\cos\\theta$$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Moving Wedge:</strong> Wedge ko horizontal acceleration $a_0$ doge toh block rest par rahega jab $a_0 = g\\tan\\theta$!</p></div>",
+      "yaadRakhna": "Wedge acceleration $a_0 = g\\tan\\theta$ par pseudo force $ma_0\\cos\\theta$ exactly $mg\\sin\\theta$ ko kaat deta hai!"
+    },
+    {
+      "id": "nlm-05",
+      "chapterId": "newtons-laws",
+      "topic": "String Constraint (Virtual Work)",
+      "type": "process",
+      "prompt": "Multiple movable pulleys mein acceleration/velocity relations kaise nikalte hain?",
+      "hint": "Golden rule: $\\sum \\vec{T}\\cdot\\vec{a} = 0$!",
+      "answerHtml": "<p style=\"text-align:center;margin:6px 0;\"><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Har rope mein T mark karo</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Har block par Σ(T·a) likho</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Total sum = 0 solve</span></p><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\sum \\vec{T}\\cdot\\vec{v} = 0, \\qquad \\sum \\vec{T}\\cdot\\vec{a} = 0$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Shortcut:</strong> Agar $T$ aur $a$ same direction mein $\\implies +Ta$. Opposite $\\implies -Ta$. Angle $\\theta \\implies Ta\\cos\\theta$!</p></div>",
+      "yaadRakhna": "Lamba length equation differentiate karne se achha virtual work $\\sum \\vec{T}\\cdot\\vec{a} = 0$ — 10 second mein answer!"
+    },
+    {
+      "id": "nlm-06",
+      "chapterId": "newtons-laws",
+      "topic": "Wedge Constraint",
+      "type": "process",
+      "prompt": "Do moving smooth surfaces (jaise rod on wall/floor ya block on wedge) contact mein rahein toh constraint kya hai?",
+      "hint": "Contact surface ke perpendicular velocity/acceleration equal!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$v_{1\\perp} = v_{2\\perp}, \\qquad a_{1\\perp} = a_{2\\perp}\\quad\\text{(along common normal)}$$</p></div><p style='margin:3px 0;'><strong>•</strong> Slipping sirf tangent ke along hoti hai; normal ke along na ghus sakte hain, na ud sakte hain!</p>",
+      "yaadRakhna": "Common normal banao aur dono ke components us line par barabar kar do!"
+    },
+    {
+      "id": "nlm-07",
+      "chapterId": "newtons-laws",
+      "topic": "Spring Series, Parallel & Cutting",
+      "type": "formula",
+      "prompt": "Springs ke series/parallel formulas aur spring cut karne par naya $k'$?",
+      "hint": "$k \\cdot l = \\text{constant}$ (cutting)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 340 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u2-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u2-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u2-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"150\" height=\"84\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/><text x=\"85\" y=\"26\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Series (same F)</text><polyline points=\"20,52 34,52 40,42 48,62 56,42 64,62 72,52 84,52 90,42 98,62 106,42 114,62 120,52 134,52\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><text x=\"85\" y=\"80\" font-size=\"10\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">1/k_eq = 1/k₁ + 1/k₂</text><rect x=\"176\" y=\"10\" width=\"150\" height=\"84\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"1.3\"/><text x=\"251\" y=\"26\" font-size=\"10.5\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Parallel (same x)</text><polyline points=\"196,42 214,42 220,34 228,50 236,34 244,50 250,42 268,42\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><polyline points=\"196,62 214,62 220,54 228,70 236,54 244,70 250,62 268,62\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><rect x=\"268\" y=\"36\" width=\"18\" height=\"32\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.6\"/><text x=\"251\" y=\"86\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">k_eq = k₁ + k₂</text></svg></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Cutting Rule:</strong> $k \\propto \\frac{1}{l} \\implies$ aadha kaatoge toh $k' = 2k$ (stronger/stiffer!).</p></div>",
+      "yaadRakhna": "Springs capacitors ki tarah judte hain — resistors ke exact ulta!"
+    },
+    {
+      "id": "nlm-08",
+      "chapterId": "newtons-laws",
+      "topic": "String Cut vs Spring Cut Trap",
+      "type": "trap",
+      "prompt": "Equilibrium system mein achanak string ya spring kaatne par JUST AFTER instantaneous acceleration kaise nikalte hain?",
+      "hint": "String tension turant ZERO; spring force turant SAME!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Cut Item</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Just After Cut ($t = 0^+$)</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Trick</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>String</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Tension $T \\to 0$ instantly</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Delete rope force</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>Spring</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Force $kx$ stays <strong>SAME</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Keep old $F_s$!</td></tr></tbody></table><p style=\"text-align:center;margin:6px 0;\"><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Pehle old T & kx nikalo</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Cut wali string=0, springs unchanged</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Ab F_net / m = a</span></p>",
+      "yaadRakhna": "Spring mein length badalne mein time lagta hai, isliye $t=0^+$ par spring ka force change nahi hota!"
+    },
+    {
+      "id": "nlm-09",
+      "chapterId": "newtons-laws",
+      "topic": "Pseudo Force & Lift Apparent Weight",
+      "type": "formula",
+      "prompt": "Non-inertial frame (acceleration $\\vec{a}_{\\text{frame}}$) mein pseudo force aur lift mein apparent weight?",
+      "hint": "Pseudo force $= -m\\vec{a}_{\\text{frame}}$ (frame ke ulta)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 310 124\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u2-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u2-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u2-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><rect x=\"50\" y=\"24\" width=\"120\" height=\"72\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"110\" y1=\"24\" x2=\"82\" y2=\"76\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><circle cx=\"82\" cy=\"76\" r=\"8\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><line x1=\"82\" y1=\"76\" x2=\"40\" y2=\"76\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#u2-r)\"/><text x=\"36\" y=\"70\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">ma (pseudo)</text><line x1=\"82\" y1=\"76\" x2=\"82\" y2=\"108\" stroke=\"#b45309\" stroke-width=\"2\" marker-end=\"url(#u2-a)\"/><text x=\"90\" y=\"106\" font-size=\"10\" font-weight=\"700\" fill=\"#b45309\">mg</text><line x1=\"176\" y1=\"58\" x2=\"232\" y2=\"58\" stroke=\"#15803d\" stroke-width=\"2.2\" marker-end=\"url(#u2-g)\"/><text x=\"238\" y=\"62\" font-size=\"10.5\" font-weight=\"700\" fill=\"#15803d\">a (cart)</text><text x=\"108\" y=\"42\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d4ed8\">θ</text></svg></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Lift Motion</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Apparent Weight ($N$)</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Accelerating UP ($a$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$m(g + a)$ (heavy)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Accelerating DOWN ($a$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$m(g - a)$ (light)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Free fall ($a = g$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$0$ (weightlessness)</td></tr></tbody></table><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Pendulum in car:</strong> $\\tan\\theta = \\frac{a}{g}$, tension $T = m\\sqrt{g^2 + a^2}$.</p></div>",
+      "yaadRakhna": "Pseudo force sirf observer ke frame acceleration par lagta hai — object ke apne acceleration par nahi!"
+    },
+    {
+      "id": "nlm-10",
+      "chapterId": "newtons-laws",
+      "topic": "Variable Mass / Conveyor Belt",
+      "type": "formula",
+      "prompt": "Conveyor belt par rate $\\frac{dm}{dt}$ se sand gir raha hai (belt speed $v$) — extra force required?",
+      "hint": "$F = v\\frac{dm}{dt}$ (aur friction power $\\frac{1}{2}v^2\\frac{dm}{dt}$ heat mein jata hai!)",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$F_{\\text{ext}} = v\\frac{dm}{dt}, \\qquad P_{\\text{ext}} = Fv = v^2\\frac{dm}{dt}$$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>50% Loss Trap:</strong> KE gain rate $= \\frac{1}{2}v^2\\frac{dm}{dt}$, baaki <strong>aadhi power</strong> friction heat mein waste!</p></div>",
+      "yaadRakhna": "Belt ko constant speed par rakhne ke liye di gayi power ka exact 50% heat mein udta hai!"
+    },
+    {
+      "id": "nlm-11",
+      "chapterId": "newtons-laws",
+      "topic": "Equilibrium FBD Protocol",
+      "type": "process",
+      "prompt": "Static equilibrium ke kisi bhi tricky pulley/rod/block question ko solve karne ka 3-step method?",
+      "hint": "Isolate → FBD → Resolve x, y = 0!",
+      "answerHtml": "<p style=\"text-align:center;margin:6px 0;\"><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">System isolate karo</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Real forces mark (mg,N,T)</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">ΣF_x=0, ΣF_y=0</span></p><p style='margin:3px 0;'><strong>•</strong> Agar sirf 3 concurrent forces hon toh direct <strong>Lami's theorem</strong> lagao — components se fast!</p>",
+      "yaadRakhna": "Tension hamesha body se <strong>away (pull)</strong> aur Normal hamesha body ke <strong>towards (push)</strong>!"
+    },
+    {
+      "id": "nlm-12",
+      "chapterId": "newtons-laws",
+      "topic": "Weighing Scale & Spring Balance Trap",
+      "type": "trap",
+      "prompt": "Spring balance aur Weighing machine actually kya read karte hain?",
+      "hint": "Spring balance = Tension $T$; Weighing machine = Normal $N$!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Device</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Measures</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Common Trap</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Spring balance</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Tension $T$ (kgf = $T/g$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Same $T$ on both sides (not $2T$!)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Weighing machine</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Normal reaction $N$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Reads $0$ in free fall</td></tr></tbody></table>",
+      "yaadRakhna": "Spring balance ke dono side $10\\text{ kg}$ latka doge toh reading $10\\text{ kg}$ hogi, $20\\text{ kg}$ nahi!"
+    },
+    {
+      "id": "frc-01",
+      "chapterId": "friction-circular",
+      "topic": "Static vs Kinetic Friction Graph",
+      "type": "trap",
+      "prompt": "Static ($f_s$) aur Kinetic ($f_k$) friction graph aur sabse common trap?",
+      "hint": "Static friction SELF-ADJUSTING hai — $f_s = \\mu_s N$ sirf limiting case hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 124\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u2-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u2-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u2-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><line x1=\"28\" y1=\"92\" x2=\"278\" y2=\"92\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#u2-k)\"/><line x1=\"28\" y1=\"92\" x2=\"28\" y2=\"14\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#u2-k)\"/><polyline points=\"28,92 126,28 134,46 260,46\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><line x1=\"126\" y1=\"28\" x2=\"126\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/><text x=\"72\" y=\"80\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Static (f=F)</text><text x=\"200\" y=\"38\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Kinetic (f_k=μ_k N)</text><text x=\"126\" y=\"20\" font-size=\"10\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">f_max = μ_s N</text><text x=\"274\" y=\"106\" font-size=\"10\" fill=\"#1e293b\">F_ext</text><text x=\"16\" y=\"20\" font-size=\"10\" fill=\"#1e293b\">f</text></svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Trap:</strong> Block rest par ho aur $F_{\\text{ext}} < \\mu_s N$, toh friction $f_s = F_{\\text{ext}}$ hoga, $\\mu_s N$ nahi!</p></div>",
+      "yaadRakhna": "Static friction aalasi hai — utna hi lagta hai jitna rokne ke liye zaroori ho (max $\\mu_s N$)!"
+    },
+    {
+      "id": "frc-02",
+      "chapterId": "friction-circular",
+      "topic": "Angle of Friction & Repose",
+      "type": "formula",
+      "prompt": "Angle of friction ($\\lambda$) aur Angle of repose ($\\theta_r$) mein kya relation hai?",
+      "hint": "Dono ka tangent $\\mu_s$ hota hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\tan\\lambda = \\mu_s, \\qquad \\tan\\theta_r = \\mu_s \\implies \\lambda = \\theta_r$$</p></div><p style='margin:3px 0;'><strong>•</strong> Total contact force $R_{\\text{contact}} = \\sqrt{N^2 + f^2} \\implies mg \\le R \\le mg\\sqrt{1+\\mu_s^2}$.</p>",
+      "yaadRakhna": "Incline angle $\\theta \\le \\theta_r$ par block apni jagah rukega; $\\theta > \\theta_r$ par slide karega!"
+    },
+    {
+      "id": "frc-03",
+      "chapterId": "friction-circular",
+      "topic": "Rough Inclined Plane",
+      "type": "formula",
+      "prompt": "Rough incline ($\\theta, \\mu$) par sliding down vs thrown up acceleration?",
+      "hint": "Neeche aate friction upar ($-\\mu g\\cos\\theta$), upar jaate friction neeche ($+\\mu g\\cos\\theta$)!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Motion</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Acceleration</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Sliding DOWN</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$a_{\\text{dn}} = g(\\sin\\theta - \\mu\\cos\\theta)$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Moving UP</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$a_{\\text{up}} = -g(\\sin\\theta + \\mu\\cos\\theta)$</td></tr></tbody></table><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Min force to hold up:</strong> $mg(\\sin\\theta - \\mu\\cos\\theta)$ | <strong>Just move up:</strong> $mg(\\sin\\theta + \\mu\\cos\\theta)$.</p></div>",
+      "yaadRakhna": "Rough incline par upar jaane ka time < neeche aane ka time ($t_{\\text{down}} > t_{\\text{up}}$)!"
+    },
+    {
+      "id": "frc-04",
+      "chapterId": "friction-circular",
+      "topic": "Minimum Force to Pull Block",
+      "type": "formula",
+      "prompt": "Horizontal rough floor par block move karne ke liye minimum pulling force $F_{\\min}$ aur angle?",
+      "hint": "Pull karne se Normal $N$ kam hota hai, isliye friction ghatta hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$F_{\\min} = \\frac{\\mu mg}{\\sqrt{1 + \\mu^2}} \\quad\\text{at}\\quad \\tan\\theta = \\mu$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Rule:</strong> Pulling hamesha pushing se easy hai kyunki pull $N$ ghatata hai aur push $N$ badhata hai!</p></div>",
+      "yaadRakhna": "Angle $\\theta = \\tan^{-1}(\\mu)$ = angle of friction par sabse kam force lagta hai!"
+    },
+    {
+      "id": "frc-05",
+      "chapterId": "friction-circular",
+      "topic": "Two-Block Friction Method",
+      "type": "process",
+      "prompt": "Block-on-block friction question (upper ya lower par force $F$) kaise solve karte hain?",
+      "hint": "Move together assume karo → required $f$ check karo → compare with $f_{\\max}$!",
+      "answerHtml": "<p style=\"text-align:center;margin:6px 0;\"><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Assume move together: a = F/(m₁+m₂)</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Find required f = m_other · a</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">If f ≤ μN → sath, else slip (f_k)</span></p><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Slipping case:</strong> Dono blocks par separate $f_k = \\mu_k N$ lagake alag-alag $a_1, a_2$ nikalo!</p></div>",
+      "yaadRakhna": "Pehle hamesha 'sath chalenge' maan ke check karo — requirement $\\le$ capacity toh sath, warna slip!"
+    },
+    {
+      "id": "frc-06",
+      "chapterId": "friction-circular",
+      "topic": "Circular Kinematics & Acceleration",
+      "type": "formula",
+      "prompt": "Circular motion mein centripetal ($a_c$), tangential ($a_t$) aur net acceleration?",
+      "hint": "$a_c$ direction badalta hai, $a_t$ speed badalta hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$a_c = \\frac{v^2}{r} = \\omega^2 r, \\qquad a_t = \\frac{dv}{dt} = \\alpha r, \\qquad a_{\\text{net}} = \\sqrt{a_c^2 + a_t^2}$$</p></div><p style='margin:3px 0;'><strong>•</strong> Uniform circular motion: $a_t = 0$, $|a_{\\text{net}}| = a_c = \\text{const}$ (but vector $\\vec{a}_c$ variable!).</p>",
+      "yaadRakhna": "Radius of curvature shortcut: $R_c = \\frac{v^2}{a_\\perp}$ (projectile top par $R_c = \\frac{u^2\\cos^2\\theta}{g}$!)."
+    },
+    {
+      "id": "frc-07",
+      "chapterId": "friction-circular",
+      "topic": "Flat Turn & Conical Pendulum",
+      "type": "formula",
+      "prompt": "Flat rough road safe turn ($v_{\\max}$), death well ($v_{\\min}$), aur conical pendulum period $T$?",
+      "hint": "Centripetal force provide kaun kar raha hai? Bas wahi equate karo!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Setup</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Formula</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Flat road turn</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$v_{\\max} = \\sqrt{\\mu Rg}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Death well (vertical wall)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$v_{\\min} = \\sqrt{Rg/\\mu}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Conical pendulum</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$T = 2\\pi\\sqrt{\\frac{L\\cos\\theta}{g}}, \\quad \\tan\\theta = \\frac{v^2}{Rg}$</td></tr></tbody></table>",
+      "yaadRakhna": "Conical pendulum ka time period height $h = L\\cos\\theta$ par depend karta hai, length $L$ par nahi!"
+    },
+    {
+      "id": "frc-08",
+      "chapterId": "friction-circular",
+      "topic": "Banking of Roads (Smooth & Rough)",
+      "type": "formula",
+      "prompt": "Smooth banking angle $\\theta$ aur rough banking par $v_{\\min}, v_{\\max}$ formulas?",
+      "hint": "$\\tan(\\theta \\pm \\lambda) = \\frac{\\tan\\theta \\pm \\mu}{1 \\mp \\mu\\tan\\theta}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 310 130\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u2-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u2-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u2-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><polygon points=\"30,100 250,100 250,36\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><g transform=\"translate(150,65) rotate(-16)\"><rect x=\"-22\" y=\"-18\" width=\"44\" height=\"18\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><line x1=\"0\" y1=\"-18\" x2=\"0\" y2=\"-52\" stroke=\"#15803d\" stroke-width=\"2\" marker-end=\"url(#u2-g)\"/><text x=\"8\" y=\"-42\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">N</text></g><line x1=\"150\" y1=\"65\" x2=\"150\" y2=\"104\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#u2-r)\"/><text x=\"158\" y=\"92\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">mg</text><text x=\"68\" y=\"94\" font-size=\"10\" font-weight=\"700\" fill=\"#1e293b\">θ</text><text x=\"220\" y=\"30\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"end\">tanθ = v² / Rg</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:2px 0;'>$$\\text{Optimum (no friction): } \\tan\\theta = \\frac{v^2}{Rg}$$</p><p style='margin:2px 0;'>$$v_{\\max} = \\sqrt{Rg\\frac{\\tan\\theta+\\mu}{1-\\mu\\tan\\theta}}, \\qquad v_{\\min} = \\sqrt{Rg\\frac{\\tan\\theta-\\mu}{1+\\mu\\tan\\theta}}$$</p></div>",
+      "yaadRakhna": "High speed ($v > v_{\\text{opt}}$) par friction neeche lagta hai; slow speed par friction upar lagta hai!"
+    },
+    {
+      "id": "frc-09",
+      "chapterId": "friction-circular",
+      "topic": "Vertical Circular Motion (String vs Rod)",
+      "type": "formula",
+      "prompt": "Vertical circle complete karne ke liye **String** vs **Massless Rod** ke critical speeds?",
+      "hint": "String mein top par $T \\ge 0 \\implies v_T \\ge \\sqrt{gR}$; Rod mein $v_T \\ge 0$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 340 144\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u2-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u2-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u2-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><circle cx=\"96\" cy=\"64\" r=\"48\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"64\" r=\"3\" fill=\"#1e293b\"/><circle cx=\"96\" cy=\"16\" r=\"5\" fill=\"#dc2626\"/><text x=\"96\" y=\"6\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Top: √gR (string)</text><circle cx=\"144\" cy=\"64\" r=\"5\" fill=\"#b45309\"/><text x=\"154\" y=\"68\" font-size=\"10\" font-weight=\"700\" fill=\"#b45309\">Mid: √3gR</text><circle cx=\"96\" cy=\"112\" r=\"5\" fill=\"#15803d\"/><text x=\"96\" y=\"128\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Bottom: √5gR</text><rect x=\"206\" y=\"22\" width=\"110\" height=\"80\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/><text x=\"261\" y=\"42\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Massless Rod</text><text x=\"261\" y=\"60\" font-size=\"10\" fill=\"#1e293b\" text-anchor=\"middle\">Top: 0</text><text x=\"261\" y=\"75\" font-size=\"10\" fill=\"#1e293b\" text-anchor=\"middle\">Mid: √2gR</text><text x=\"261\" y=\"90\" font-size=\"10\" fill=\"#1e293b\" text-anchor=\"middle\">Bottom: √4gR</text></svg></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Universal Trap Check:</strong> Complete loop (string) ke liye $T_{\\text{bottom}} - T_{\\text{top}} = 6mg$ (speed kuch bhi ho, as long as circle complete ho!).</p></div>",
+      "yaadRakhna": "String: $\\sqrt{5gR}, \\sqrt{3gR}, \\sqrt{gR}$. Rod: $\\sqrt{4gR}, \\sqrt{2gR}, 0$!"
+    },
+    {
+      "id": "frc-10",
+      "chapterId": "friction-circular",
+      "topic": "String Slack vs Oscillation Trap",
+      "type": "trap",
+      "prompt": "Bottom speed $u$ ke hisaab se vertical circle mein pendulum string kab oscillate, slack ya complete loop karegi?",
+      "hint": "$\\sqrt{2gR}$ aur $\\sqrt{5gR}$ ke beech check karo!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Bottom Speed $u$</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Outcome</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$u \\le \\sqrt{2gR}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Oscillates ($\\theta \\le 90^\\circ$, $v=0$ first)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$\\sqrt{2gR} < u < \\sqrt{5gR}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">String SLACKS in upper half ($T=0$ before $v=0$!)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$u \\ge \\sqrt{5gR}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Complete circular loop</td></tr></tbody></table>",
+      "yaadRakhna": "Lower half mein string kabhi slack nahi hoti — upper half mein slack hoke parabolic projectile ban jata hai!"
+    },
+    {
+      "id": "frc-11",
+      "chapterId": "friction-circular",
+      "topic": "Leaving Contact on Smooth Sphere",
+      "type": "formula",
+      "prompt": "Smooth sphere (radius $R$) ke top se block release karein toh contact kahan chhodta hai?",
+      "hint": "$N = 0 \\implies mg\\cos\\theta = mv^2/R$ aur energy conservation!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 300 130\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u2-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u2-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u2-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><path d=\"M 40 108 A 80 80 0 0 1 200 108\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"108\" r=\"2.5\" fill=\"#1e293b\"/><line x1=\"120\" y1=\"108\" x2=\"120\" y2=\"28\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/><line x1=\"120\" y1=\"108\" x2=\"168\" y2=\"44\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><circle cx=\"168\" cy=\"44\" r=\"5\" fill=\"#dc2626\"/><text x=\"132\" y=\"64\" font-size=\"10\" font-weight=\"700\" fill=\"#b45309\">θ</text><text x=\"215\" y=\"44\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">N = 0</text><text x=\"215\" y=\"60\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">cosθ = 2/3</text><text x=\"215\" y=\"76\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">h = R/3 drop</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\cos\\theta = \\frac{2}{3}, \\qquad h_{\\text{drop from top}} = \\frac{R}{3}, \\qquad v = \\sqrt{\\frac{2gR}{3}}$$</p></div>",
+      "yaadRakhna": "Top se $R/3$ neeche (ya ground se $2R/3$ upar) contact chhoot-ta hai!"
+    },
+    {
+      "id": "frc-12",
+      "chapterId": "friction-circular",
+      "topic": "Friction Direction on Rotating/Turning Car",
+      "type": "trap",
+      "prompt": "Turning car aur accelerating bicycle par static friction ki direction?",
+      "hint": "Friction hamesha impending slipping ke opposite lagta hai!",
+      "answerHtml": "<p style='margin:3px 0;'><strong>• Turning car:</strong> Centre ki taraf (centripetal force).</p><p style='margin:3px 0;'><strong>• Rear-wheel bicycle (pedaling):</strong> Rear tyre par <strong>forward</strong>, front tyre par <strong>backward</strong>.</p><p style='margin:3px 0;'><strong>• Brakes:</strong> Dono tyres par <strong>backward</strong>.</p>",
+      "yaadRakhna": "Pedaling mein rear tyre zameen ko peeche dhakelta hai, toh zameen rear tyre ko aage dhakelti hai!"
+    }
+  ]
+}
