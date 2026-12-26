@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "phy11-u6-shm-waves",
+  "title": "Class 11 Physics Unit 6: SHM, Waves & Sound",
+  "subject": "Physics",
+  "tags": [
+    "Class 11",
+    "JEE Main",
+    "JEE Adv",
+    "Unit 6"
+  ],
+  "version": 1,
+  "chapters": [
+    {
+      "id": "simple-harmonic-motion",
+      "title": "Simple Harmonic Motion (SHM)",
+      "subtopics": [
+        "Equations, Phasor & Energy",
+        "Springs & Pendulums",
+        "Superposition & Damping"
+      ]
+    },
+    {
+      "id": "waves-sound",
+      "title": "Waves & Sound",
+      "subtopics": [
+        "Progressive & String Waves",
+        "Standing Waves & Organ Pipes",
+        "Beats & Doppler Effect"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "shm-01",
+      "chapterId": "simple-harmonic-motion",
+      "topic": "SHM Equations & Phase Links",
+      "type": "formula",
+      "prompt": "SHM ki standard equations ($x, v, a$) aur phase differences?",
+      "hint": "$v$ leads $x$ by $\\pi/2$; $a$ leads $x$ by $\\pi$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$a = -\\omega^2 x, \\qquad v = \\omega\\sqrt{A^2 - x^2}, \\qquad v_{\\max} = \\omega A, \\quad a_{\\max} = \\omega^2 A$$</p></div><p style='margin:3px 0;'><strong>•</strong> $v$-$x$ graph = <strong>Ellipse</strong> &nbsp;|&nbsp; $a$-$x$ graph = <strong>Straight line (slope $-\\omega^2$)</strong>.</p>",
+      "yaadRakhna": "Mean position par $v$ max & $a=0$; Extreme par $v=0$ & $a$ max!"
+    },
+    {
+      "id": "shm-02",
+      "chapterId": "simple-harmonic-motion",
+      "topic": "Phasor Circle Time Shortcut",
+      "type": "process",
+      "prompt": "SHM mein $0\\to A/2$, $A/2\\to A$ aur $0\\to A/\\sqrt{2}$ jaane ka minimum time?",
+      "hint": "Uniform circular motion projection ($\\Delta t = \\frac{\\Delta\\theta}{2\\pi}T$)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 310 132\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u6-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u6-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u6-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u6-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><circle cx=\"96\" cy=\"58\" r=\"46\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"36\" y1=\"58\" x2=\"156\" y2=\"58\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"96\" y1=\"58\" x2=\"136\" y2=\"35\" stroke=\"#dc2626\" stroke-width=\"2.2\" marker-end=\"url(#u6-r)\"/><line x1=\"136\" y1=\"35\" x2=\"136\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/><text x=\"116\" y=\"54\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\">30°</text><text x=\"172\" y=\"34\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">0 → A/2 : T/12</text><text x=\"172\" y=\"54\" font-size=\"10\" font-weight=\"700\" fill=\"#b45309\">A/2 → A : T/6</text><text x=\"172\" y=\"74\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">0 → A/√2 : T/8</text><text x=\"96\" y=\"118\" font-size=\"9.8\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Phasor Circle Shortcut</text></svg></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Speed Trick:</strong> Particle mean position ke paas fast hota hai, isliye $0\\to A/2$ ($T/12$) mein half time lagta hai compared to $A/2\\to A$ ($T/6$)!</p></div>",
+      "yaadRakhna": "Mean se extreme tak: $0 \\to A/2 = T/12$ aur $A/2 \\to A = T/6$ (sum $= T/4$)!"
+    },
+    {
+      "id": "shm-03",
+      "chapterId": "simple-harmonic-motion",
+      "topic": "Energy in SHM & Frequency Trap",
+      "type": "trap",
+      "prompt": "SHM mein KE, PE aur Total Energy formulas — aur KE/PE ki frequency kya hoti hai?",
+      "hint": "Ek cycle mein KE do baar max hoti hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 310 124\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u6-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u6-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u6-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u6-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><line x1=\"20\" y1=\"90\" x2=\"270\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#u6-k)\"/><line x1=\"145\" y1=\"96\" x2=\"145\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#u6-k)\"/><line x1=\"45\" y1=\"26\" x2=\"245\" y2=\"26\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/><path d=\"M 45 26 Q 145 154 245 26\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><path d=\"M 45 90 Q 145 -38 245 90\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"45\" y=\"106\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">−A</text><text x=\"245\" y=\"106\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">+A</text><text x=\"145\" y=\"19\" font-size=\"9.8\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">E = ½kA² (const)</text><text x=\"90\" y=\"64\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d4ed8\">U</text><text x=\"195\" y=\"42\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\">K</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$U = \\frac{1}{2}kx^2, \\qquad K = \\frac{1}{2}k(A^2-x^2), \\qquad E = \\frac{1}{2}kA^2$$</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Trap:</strong> Displacement ki frequency $f$ ho toh $K$ aur $U$ ki frequency <strong>$2f$</strong> hoti hai! ($K = U$ at $x = \\pm A/\\sqrt{2}$).</p></div>",
+      "yaadRakhna": "Average KE = Average PE = $\\frac{1}{2}E = \\frac{1}{4}kA^2$!"
+    },
+    {
+      "id": "shm-04",
+      "chapterId": "simple-harmonic-motion",
+      "topic": "Finding Time Period (3-Step Method)",
+      "type": "process",
+      "prompt": "Kisi bhi naye system ka SHM time period $T$ kaise nikalte hain?",
+      "hint": "Force method ($F = -k_{\\text{eff}} x$) ya Energy method ($dE/dt = 0$)!",
+      "answerHtml": "<p style=\"text-align:center;margin:6px 0;\"><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Equilibrium find</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Small displace x</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">F_net = −k_eff·x ⇒ T = 2π√(m/k_eff)</span></p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Shortcut:</strong> Vertical spring mein gravity sirf mean position ($mg/k$) shift karti hai — <strong>$T$ unchanged</strong>!</p></div>",
+      "yaadRakhna": "Two-block spring (reduced mass $\\mu$): $T = 2\\pi\\sqrt{\\frac{\\mu}{k}}$!"
+    },
+    {
+      "id": "shm-05",
+      "chapterId": "simple-harmonic-motion",
+      "topic": "Simple, Physical & Torsional Pendulums",
+      "type": "formula",
+      "prompt": "Simple pendulum (short & infinite $L$), Physical pendulum aur Torsional pendulum ke time periods?",
+      "hint": "Long pendulum ($L\\to\\infty$): $T \\to 84.6$ min!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 124\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u6-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u6-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u6-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u6-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><line x1=\"40\" y1=\"14\" x2=\"120\" y2=\"14\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"80\" y1=\"14\" x2=\"108\" y2=\"82\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><circle cx=\"108\" cy=\"82\" r=\"9\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"80\" y=\"108\" font-size=\"9.8\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Simple: 2π√(L/g)</text><path d=\"M 218 14 C 194 42, 198 92, 232 92 C 266 92, 260 40, 218 14 Z\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><circle cx=\"218\" cy=\"20\" r=\"3.5\" fill=\"#dc2626\"/><circle cx=\"226\" cy=\"58\" r=\"3.5\" fill=\"#15803d\"/><text x=\"234\" y=\"42\" font-size=\"9.5\" font-weight=\"700\" fill=\"#15803d\">d</text><text x=\"228\" y=\"108\" font-size=\"9.8\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">Physical: 2π√(I/mgd)</text></svg></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Pendulum</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Time Period $T$</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Simple ($L \\ll R$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$2\\pi\\sqrt{L/g_{\\text{eff}}}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Long ($L \\sim R$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$2\\pi\\sqrt{\\frac{1}{g(1/L + 1/R)}}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Physical / Compound</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$2\\pi\\sqrt{I / mgd}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Torsional</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$2\\pi\\sqrt{I / C}$</td></tr></tbody></table>",
+      "yaadRakhna": "Second's pendulum ($T = 2$ s) ki length Earth par $\\approx 1$ m hoti hai!"
+    },
+    {
+      "id": "shm-06",
+      "chapterId": "simple-harmonic-motion",
+      "topic": "U-Tube & Floating Block SHM",
+      "type": "formula",
+      "prompt": "Liquid column (total length $L$) in U-tube aur floating cylinder (draft $h$) ke SHM periods?",
+      "hint": "Restoring force $= -2\\rho A g x$ in U-tube!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$T_{\\text{U-tube}} = 2\\pi\\sqrt{\\frac{L}{2g}} = 2\\pi\\sqrt{\\frac{h_{\\text{col}}}{g}}, \\qquad T_{\\text{float}} = 2\\pi\\sqrt{\\frac{h_{\\text{sub}}}{g}}$$</p></div>",
+      "yaadRakhna": "U-tube mein mass aur density kat jaate hain — sirf liquid column length $L$ matter karti hai!"
+    },
+    {
+      "id": "shm-07",
+      "chapterId": "simple-harmonic-motion",
+      "topic": "Superposition of SHMs & Lissajous",
+      "type": "formula",
+      "prompt": "Same direction vs perpendicular ($\\hat{i}, \\hat{j}$) SHMs superpose hon toh resultant?",
+      "hint": "Same direction = vector addition! Perp with $\\phi = \\pi/2, A_1=A_2$ = circle!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$A_{\\text{res}} = \\sqrt{A_1^2 + A_2^2 + 2A_1A_2\\cos\\phi}$$</p></div><p style='margin:3px 0;'><strong>• Perpendicular ($\\omega$ same):</strong> $\\phi = 0, \\pi \\implies$ Straight line &nbsp;|&nbsp; $\\phi = \\pi/2, A_1=A_2 \\implies$ Circle &nbsp;|&nbsp; Else Ellipse.</p>",
+      "yaadRakhna": "SHM addition bilkul vectors ki tarah add hota hai — phasor banao aur Pythagoras/parallelogram lagao!"
+    },
+    {
+      "id": "shm-08",
+      "chapterId": "simple-harmonic-motion",
+      "topic": "Damped & Forced Resonance Basics",
+      "type": "formula",
+      "prompt": "Damped oscillation amplitude decay aur Resonance kab hota hai?",
+      "hint": "Driving frequency $\\omega_d = \\omega_0$ (natural frequency)!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$A(t) = A_0 e^{-bt/2m}, \\qquad \\omega_{\\text{res}} \\approx \\omega_0$$</div>",
+      "yaadRakhna": "Damping jitni kam hogi, resonance peak utni sharp aur tall hogi!"
+    },
+    {
+      "id": "wav-01",
+      "chapterId": "waves-sound",
+      "topic": "Progressive Wave & Particle Velocity",
+      "type": "formula",
+      "prompt": "Wave equation $y = A\\sin(\\omega t \\mp kx + \\phi)$ se direction aur particle velocity $v_p$?",
+      "hint": "Opposite signs ($\\omega t - kx$) = $+x$ direction!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$v_w = \\frac{\\omega}{k} = f\\lambda, \\qquad v_p = -v_w\\left(\\frac{\\partial y}{\\partial x}\\right)$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Sign Rule:</strong> $\\omega t - kx \\implies$ moves $+x$. &nbsp; $\\omega t + kx \\implies$ moves $-x$. Phase diff: $\\Delta\\phi = \\frac{2\\pi}{\\lambda}\\Delta x = \\frac{2\\pi}{T}\\Delta t$.</p></div>",
+      "yaadRakhna": "Wave speed $v_w$ medium ki property hai; particle speed $v_p$ SHM se badalti rehti hai!"
+    },
+    {
+      "id": "wav-02",
+      "chapterId": "waves-sound",
+      "topic": "Wave Speed on String & Hanging Rope",
+      "type": "formula",
+      "prompt": "Taut string ($T, \\mu$) aur vertically hanging rope ($L$) mein transverse wave speed?",
+      "hint": "Hanging rope mein bottom se height $x$ par $T = \\mu g x$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$v = \\sqrt{\\frac{T}{\\mu}}, \\qquad v_{\\text{hanging}}(x) = \\sqrt{gx}, \\qquad t_{\\text{bottom}\\to\\text{top}} = 2\\sqrt{\\frac{L}{g}}$$</p></div>",
+      "yaadRakhna": "Hanging rope mein pulse upar jaate hue accelerate ($a = g/2$) hoti hai!"
+    },
+    {
+      "id": "wav-03",
+      "chapterId": "waves-sound",
+      "topic": "Reflection Phase Flip Trap",
+      "type": "trap",
+      "prompt": "Fixed/denser vs free/rarer boundary se reflect aur transmit hone par phase change $\\Delta\\phi$?",
+      "hint": "Rigid wall wave ko ulta (flip) kar deti hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 340 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u6-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u6-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u6-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u6-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"148\" height=\"74\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.3\"/><text x=\"84\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Fixed / Denser (Δφ = π)</text><path d=\"M 24 58 Q 48 26 72 58\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><path d=\"M 86 58 Q 110 82 134 58\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"176\" y=\"10\" width=\"148\" height=\"74\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"1.3\"/><text x=\"250\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Free / Rarer (Δφ = 0)</text><path d=\"M 190 58 Q 214 26 238 58\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><path d=\"M 252 58 Q 276 26 300 58\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2\"/></svg></div><p style='margin:3px 0;'><strong>•</strong> Transmitted wave mein <strong>KABHI phase flip nahi</strong> hota ($\\Delta\\phi = 0$ hamesha)!</p>",
+      "yaadRakhna": "Heavy → light (rarer) boundary: NO flip. Light → heavy (denser): $\\pi$ flip!"
+    },
+    {
+      "id": "wav-04",
+      "chapterId": "waves-sound",
+      "topic": "Standing Waves on String",
+      "type": "formula",
+      "prompt": "Dono ends fixed string ($L$) par harmonics $f_n$ aur node-antinode spacing?",
+      "hint": "$f_n = n\\frac{v}{2L}$ (saare harmonics milte hain!).",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u6-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u6-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u6-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u6-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><line x1=\"26\" y1=\"14\" x2=\"26\" y2=\"86\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><line x1=\"286\" y1=\"14\" x2=\"286\" y2=\"86\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M 26 50 Q 91 -2 156 50 Q 221 102 286 50\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><path d=\"M 26 50 Q 91 102 156 50 Q 221 -2 286 50\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/><circle cx=\"26\" cy=\"50\" r=\"3.5\" fill=\"#dc2626\"/><circle cx=\"156\" cy=\"50\" r=\"3.5\" fill=\"#dc2626\"/><circle cx=\"286\" cy=\"50\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"156\" y=\"70\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">N</text><text x=\"91\" y=\"20\" font-size=\"9.5\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">A</text><text x=\"156\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">N–N = λ/2  |  N–A = λ/4  |  2nd Harmonic</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$y = 2A\\sin(kx)\\cos(\\omega t), \\qquad f_n = \\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}\\;(n=1,2,3\\dots)$$</p></div>",
+      "yaadRakhna": "Standing wave mein energy propagate nahi hoti — har loop ke andar trap rehti hai!"
+    },
+    {
+      "id": "wav-05",
+      "chapterId": "waves-sound",
+      "topic": "Speed of Sound in Gas (Laplace)",
+      "type": "trap",
+      "prompt": "Laplace formula for speed of sound in gas aur pressure/temp/humidity effects?",
+      "hint": "Adiabatic process hai, isliye $\\gamma$ aata hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$v = \\sqrt{\\frac{\\gamma P}{\\rho}} = \\sqrt{\\frac{\\gamma RT}{M}}$$</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Trap:</strong> Constant $T$ par <strong>pressure badalne se speed change NAHI</strong> hoti! Humidity badhne se $v$ <strong>badhti</strong> hai (density ghatti hai).</p></div>",
+      "yaadRakhna": "Displacement wave aur Pressure wave mein hamesha $\\mathbf{\\pi/2}$ ka phase difference hota hai!"
+    },
+    {
+      "id": "wav-06",
+      "chapterId": "waves-sound",
+      "topic": "Sound Intensity & Decibel Level",
+      "type": "formula",
+      "prompt": "Sound intensity level $\\beta$ (dB) aur 2 identical sources se kitne dB badhta hai?",
+      "hint": "$\\beta = 10\\log_{10}(I/I_0)$, $I_0 = 10^{-12}$ W/m²!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\beta = 10\\log_{10}\\left(\\frac{I}{I_0}\\right), \\qquad \\Delta\\beta = 10\\log_{10}\\left(\\frac{I_2}{I_1}\\right)$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Rule of Thumb:</strong> Intensity $2\\times \\implies +3$ dB. &nbsp; Intensity $10\\times \\implies +10$ dB. &nbsp; $100\\times \\implies +20$ dB!</p></div>",
+      "yaadRakhna": "Decibel logarithmic scale hai — 2 identical 60 dB sources milke 120 dB nahi, <strong>63 dB</strong> banate hain!"
+    },
+    {
+      "id": "wav-07",
+      "chapterId": "waves-sound",
+      "topic": "Organ Pipes (Open vs Closed)",
+      "type": "formula",
+      "prompt": "Open vs Closed organ pipe ke fundamental frequency, allowed harmonics aur end correction?",
+      "hint": "Closed pipe mein sirf ODD harmonics ($1, 3, 5\\dots$)! End correction $e = 0.6r$.",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 350 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u6-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u6-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u6-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u6-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><rect x=\"20\" y=\"20\" width=\"130\" height=\"50\" fill=\"#eff6ff\" stroke=\"none\"/><line x1=\"20\" y1=\"20\" x2=\"150\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"20\" y1=\"70\" x2=\"150\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M 20 26 Q 85 64 150 26\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><path d=\"M 20 64 Q 85 26 150 64\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\" stroke-dasharray=\"4,2\"/><text x=\"85\" y=\"92\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Open: f₀ = v/2L (all n)</text><rect x=\"190\" y=\"20\" width=\"130\" height=\"50\" fill=\"#fef2f2\" stroke=\"none\"/><line x1=\"190\" y1=\"20\" x2=\"320\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"190\" y1=\"70\" x2=\"320\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"190\" y1=\"20\" x2=\"190\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M 190 45 Q 255 45 320 24\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M 190 45 Q 255 45 320 66\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.6\" stroke-dasharray=\"4,2\"/><text x=\"255\" y=\"92\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Closed: f₀ = v/4L (odd n)</text></svg></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Pipe</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Fundamental $f_0$</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Harmonics</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Eff. Length</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Open</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$v / 2L$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$1, 2, 3\\dots$ (all)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$L + 2e$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Closed</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$v / 4L$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$1, 3, 5\\dots$ (odd)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$L + e$</td></tr></tbody></table>",
+      "yaadRakhna": "Open pipe ka fundamental closed pipe (same $L$) ka exact double hota hai!"
+    },
+    {
+      "id": "wav-08",
+      "chapterId": "waves-sound",
+      "topic": "Resonance Column Tube",
+      "type": "formula",
+      "prompt": "Resonance tube mein pehle 2 lengths $l_1, l_2$ se $\\lambda$, speed $v$, aur end correction $e$?",
+      "hint": "$l_2 - l_1 = \\lambda/2$ (end correction cancel ho jata hai!).",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u6-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u6-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u6-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u6-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u6-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><rect x=\"60\" y=\"14\" width=\"26\" height=\"84\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><rect x=\"61\" y=\"54\" width=\"24\" height=\"44\" fill=\"#93c5fd\"/><path d=\"M 73 54 Q 83 34 83 14\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><path d=\"M 73 54 Q 63 34 63 14\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/><text x=\"116\" y=\"34\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">l₁ + e = λ/4</text><text x=\"116\" y=\"54\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">l₂ + e = 3λ/4</text><text x=\"116\" y=\"76\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">⇒ λ = 2(l₂ − l₁)</text><text x=\"116\" y=\"92\" font-size=\"9.5\" fill=\"#b45309\">e = (l₂ − 3l₁)/2</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$v = 2f(l_2 - l_1), \\qquad e = \\frac{l_2 - 3l_1}{2}$$</p></div>",
+      "yaadRakhna": "Approx check: $l_2$ hamesha $3l_1$ se thoda bada hota hai (kyunki $l_2 - 3l_1 = 2e > 0$)!"
+    },
+    {
+      "id": "wav-09",
+      "chapterId": "waves-sound",
+      "topic": "Beats & Doppler Effect",
+      "type": "formula",
+      "prompt": "Beats frequency (wax/filing trap!) aur Doppler effect master formula?",
+      "hint": "Wax lagane se bhaari → $f$ ghatti hai! Filing karne se halka → $f$ badhti hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$f_{\\text{beat}} = |f_1 - f_2|, \\qquad f' = f\\left(\\frac{v \\pm v_o}{v \\mp v_s}\\right)$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Sign Trick:</strong> Approach = frequency BADHE (numerator $+$, denominator $-$). Recede = GHATE! Wind ho toh $v \\to v \\pm v_w$.</p></div>",
+      "yaadRakhna": "Tuning fork par wax lagaoge = $f\\downarrow$. File/ghisoge = $f\\uparrow$."
+    }
+  ]
+}
