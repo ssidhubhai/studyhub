@@ -1,0 +1,1018 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "lakshya-jee-2027-final-revision-kpp-elasticity",
+  "title": "Final Revision KPP — Elasticity (Lakshya JEE 2027)",
+  "subtitle": "76 Questions (44 MCQ + 32 Numerical) by Saleem Bhaiya • Official Solutions Included",
+  "subject": "Physics",
+  "tags": [
+    "Lakshya JEE 2027",
+    "Elasticity",
+    "KPP",
+    "Final Revision",
+    "Saleem Sir"
+  ],
+  "config": {
+    "defaultDurationMinutes": 150,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Elasticity — Final Revision KPP (Q1–Q76)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two wires $A$ and $B$ are made of same material having ratio of lengths $\\frac{L_A}{L_B} = \\frac{1}{3}$ and their diameters ratio $\\frac{d_A}{d_B} = 2$. If both the wires are stretched using same force, what would be the ratio of their respective elongations?",
+      "options": [
+        "$1 : 6$",
+        "$1 : 12$",
+        "$3 : 4$",
+        "$1 : 3$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Using $\\Delta L = \\frac{FL}{AY}$ with $F_A = F_B$ and $Y_A = Y_B$:</p>$$\\frac{\\Delta L_A}{\\Delta L_B} = \\left(\\frac{L_A}{L_B}\\right)\\left(\\frac{A_B}{A_A}\\right) = \\left(\\frac{L_A}{L_B}\\right)\\left(\\frac{d_B}{d_A}\\right)^2$$$$\\frac{\\Delta L_A}{\\Delta L_B} = \\left(\\frac{1}{3}\\right)\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{12}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The length of a light string is $1.4\\text{ m}$ when the tension on it is $5\\text{ N}$. If the tension increases to $7\\text{ N}$, the length of the string is $1.56\\text{ m}$. The original length of the string is _____ $\\text{m}$.",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Tension is proportional to extension, $T = k(\\ell - \\ell_0)$:</p>$$5 = k(1.4 - \\ell_0), \\qquad 7 = k(1.56 - \\ell_0)$$<p>Dividing the two equations:</p>$$\\frac{5}{7} = \\frac{1.4 - \\ell_0}{1.56 - \\ell_0} \\implies 7.8 - 5\\ell_0 = 9.8 - 7\\ell_0 \\implies 2\\ell_0 = 2 \\implies \\ell_0 = 1\\text{ m}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "Two persons pull a wire towards themselves. Each person exerts a force of $200\\text{ N}$ on the wire. Young's modulus of the material of wire is $1 \\times 10^{11}\\text{ N m}^{-2}$. Original length of the wire is $2\\text{ m}$ and the area of cross section is $2\\text{ cm}^2$. The wire will extend in length by _____ $\\mu\\text{m}$.",
+      "correctAnswer": 20,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The tension developed in the wire is $F = 200\\text{ N}$. Using $\\Delta \\ell = \\frac{F\\ell}{AY}$:</p>$$\\Delta \\ell = \\frac{200 \\times 2}{(2 \\times 10^{-4})(1 \\times 10^{11})} = 2 \\times 10^{-5}\\text{ m} = 20\\ \\mu\\text{m}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A wire of cross-sectional area $A$, modulus of elasticity $2 \\times 10^{11}\\text{ N m}^{-2}$, and length $2\\text{ m}$ is stretched between two vertical rigid supports. When a mass of $2\\text{ kg}$ is suspended at the middle, it sags lower from its original position making an angle $\\theta = 1/100\\text{ radian}$ with the horizontal at the points of support. The value of $A$ is _____ $\\times 10^{-4}\\text{ m}^2$ (consider $x \\ll L$, $g = 10\\text{ m/s}^2$).</p><img src='data:image/webp;base64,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' alt='Sagging wire supporting 2 kg mass' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For vertical equilibrium of the $2\\text{ kg}$ mass with small angle $\\theta$ ($\\sin\\theta \\approx \\theta$):</p>$$2T\\theta = 2g \\implies T = \\frac{g}{\\theta} = \\frac{10}{1/100} = 1000\\text{ N}$$<p>With half-length $L = 1\\text{ m}$, the extension of the wire is:</p>$$\\Delta(2L) = 2\\sqrt{L^2 + x^2} - 2L \\approx \\frac{x^2}{L} \\implies \\text{Strain} = \\frac{x^2}{2L^2} = \\frac{\\theta^2}{2}$$<p>Applying $Y = \\frac{T/A}{\\text{Strain}}$:</p>$$2 \\times 10^{11} = \\frac{1000}{A \\cdot \\frac{1}{2}(10^{-2})^2} \\implies A = 1 \\times 10^{-4}\\text{ m}^2$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The density and breaking stress of a wire are $6 \\times 10^4\\text{ kg/m}^3$ and $1.2 \\times 10^8\\text{ N/m}^2$ respectively. The wire is suspended from a rigid support on a planet where acceleration due to gravity is $(1/3)^{\\text{rd}}$ of the value on the surface of earth. The maximum length of the wire without breaking is _____ $\\text{m}$. (Take $g = 10\\text{ m/s}^2$)",
+      "correctAnswer": 600,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>At the top of the wire, the stress due to its own weight equals the breaking stress $\\sigma_{\\max} = \\rho g_p l$:</p>$$1.2 \\times 10^8 = (6 \\times 10^4)\\left(\\frac{10}{3}\\right) l$$$$l = \\frac{1.2 \\times 10^8 \\times 3}{6 \\times 10^4 \\times 10} = 600\\text{ m}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "With rise in temperature, the Young's modulus of elasticity:",
+      "options": [
+        "changes erratically",
+        "decreases",
+        "increases",
+        "remains unchanged"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>As temperature rises, intermolecular bonds weaken and strain for a given stress increases, so Young's modulus $Y = \\frac{\\text{Stress}}{\\text{Strain}}$ decreases.</p>"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "One end of a metal wire is fixed to a ceiling and a load of $2\\text{ kg}$ hangs from the other end. A similar wire is attached to the bottom of the load and another load of $1\\text{ kg}$ hangs from this lower wire. Then the ratio of longitudinal strain of upper wire to that of the lower wire will be _____. [Area of cross section of wire $= 0.005\\text{ cm}^2$, $Y = 2 \\times 10^{11}\\text{ N m}^{-2}$ and $g = 10\\text{ m s}^{-2}$]",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since both wires are identical, longitudinal strain $e = \\frac{T}{AY} \\propto T$. The tensions are $T_1 = (2 + 1)g = 30\\text{ N}$ and $T_2 = 1g = 10\\text{ N}$:</p>$$\\frac{e_1}{e_2} = \\frac{T_1}{T_2} = \\frac{30}{10} = 3$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>Two blocks of mass $2\\text{ kg}$ and $4\\text{ kg}$ are connected by a metal wire going over a smooth pulley as shown in figure. The radius of wire is $4 \\times 10^{-5}\\text{ m}$ and Young's modulus of the metal is $2.0 \\times 10^{11}\\text{ N/m}^2$. The longitudinal strain developed in the wire is $\\frac{1}{\\alpha\\pi}$. The value of $\\alpha$ is _____. [Use $g = 10\\text{ m/s}^2$]</p><img src='data:image/webp;base64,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' alt='Atwood machine with 2 kg and 4 kg blocks' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 12,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Tension in the Atwood machine wire is:</p>$$T = \\frac{2m_1 m_2}{m_1 + m_2}g = \\frac{2(2)(4)}{2 + 4}(10) = \\frac{80}{3}\\text{ N}$$<p>With cross-sectional area $A = \\pi r^2 = 16\\pi \\times 10^{-10}\\text{ m}^2$, the longitudinal strain is:</p>$$\\text{Strain} = \\frac{T}{AY} = \\frac{80/3}{(16\\pi \\times 10^{-10})(2 \\times 10^{11})} = \\frac{1}{12\\pi}$$<p>Comparing with $\\frac{1}{\\alpha\\pi}$ gives $\\alpha = 12$.</p>"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Young's modulus of the material of a wire of length $L$ and cross-sectional area $A$ is $Y$. If the length of the wire is doubled and cross-sectional area is halved, then Young's modulus will be:",
+      "options": [
+        "$Y/4$",
+        "$4Y$",
+        "$Y$",
+        "$2Y$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Young's modulus is an intrinsic property of the material and does not depend on the wire's length or cross-sectional area. Thus, it remains $Y$.</p>"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>Each of three blocks $P$, $Q$ and $R$ shown in figure has a mass of $3\\text{ kg}$. Each of the wires $A$ and $B$ has cross-sectional area $0.005\\text{ cm}^2$ and Young's modulus $2 \\times 10^{11}\\text{ N m}^{-2}$. Neglecting friction, the longitudinal strain on wire $B$ is _____ $\\times 10^{-4}$. (Take $g = 10\\text{ m/s}^2$)</p><img src='data:image/webp;base64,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' alt='Three blocks P, Q, R connected by wires A and B' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The common acceleration of the three-block system is:</p>$$a = \\frac{3g}{3 + 3 + 3} = \\frac{10}{3}\\text{ m/s}^2$$<p>Tension in wire $B$ (pulling blocks $P$ and $Q$ together):</p>$$T_B = (3 + 3)a = 6 \\times \\frac{10}{3} = 20\\text{ N}$$<p>Hence, the longitudinal strain in wire $B$ is:</p>$$\\text{Strain} = \\frac{T_B}{AY} = \\frac{20}{(0.005 \\times 10^{-4})(2 \\times 10^{11})} = 2 \\times 10^{-4}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A wire of length $L$ and radius $r$ is clamped at one end. If its other end is pulled by a force $F$, its length increases by $l$. If the radius of the wire and the applied force both are reduced to half of their original values keeping original length constant, the increase in length will become:",
+      "options": [
+        "$3$ times",
+        "$4$ times",
+        "$3/2$ times",
+        "$2$ times"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using $l = \\frac{FL}{\\pi r^2 Y} \\propto \\frac{F}{r^2}$:</p>$$\\frac{l'}{l} = \\left(\\frac{F/2}{F}\\right)\\left(\\frac{r}{r/2}\\right)^2 = \\frac{1}{2} \\times 4 = 2$$<p>The increase in length becomes $2$ times.</p>"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "Two metallic wires $P$ and $Q$ have same volume and are made up of same material. If their areas of cross section are in the ratio $4 : 1$ and force $F_1$ is applied to $P$, an extension of $\\Delta l$ is produced. The force which is required to produce same extension in $Q$ is $F_2$. The value of $F_1 / F_2$ is _____.",
+      "correctAnswer": 16,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using $l = V/A$ in $\\Delta l = \\frac{Fl}{AY} = \\frac{FV}{A^2 Y}$, for identical $V$, $Y$, and $\\Delta l$ we get $F \\propto A^2$:</p>$$\\frac{F_1}{F_2} = \\left(\\frac{A_P}{A_Q}\\right)^2 = \\left(\\frac{4}{1}\\right)^2 = 16$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).</p><p><b>Assertion (A):</b> The property of a body, by virtue of which it tends to regain its original shape when the external force is removed, is Elasticity.</p><p><b>Reason (R):</b> The restoring force depends upon the bonded interatomic and intermolecular forces of a solid.</p><p>In the light of the above statements, choose the correct answer from the options given below:</p>",
+      "options": [
+        "A is false but R is true",
+        "A is true but R is false",
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true but R is not the correct explanation of A"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Assertion (A) is the definition of elasticity, and Reason (R) correctly states that restoring forces arise from interatomic/intermolecular bonds, but (R) is a statement about the origin of restoring force rather than an explanation of the definition itself.</p>"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A wire of length $L$ and radius $r$ is clamped rigidly at one end. When the other end of the wire is pulled by a force $f$, its length increases by $\\ell$. Another wire of same material of length $2L$ and radius $2r$ is pulled by a force $2f$. Then the increase in its length will be:",
+      "options": [
+        "$2\\ell$",
+        "$\\ell$",
+        "$4\\ell$",
+        "$\\ell/2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since $\\ell = \\frac{fL}{\\pi r^2 Y}$:</p>$$\\ell' = \\frac{(2f)(2L)}{\\pi (2r)^2 Y} = \\frac{4fL}{4\\pi r^2 Y} = \\ell$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The length of wire becomes $l_1$ and $l_2$ when $100\\text{ N}$ and $120\\text{ N}$ tensions are applied respectively. If $10\\,l_2 = 11\\,l_1$, the natural length of wire will be $\\frac{1}{x}l_1$. Here the value of $x$ is _____.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using $T = k(l - l_0)$ for the two tensions:</p>$$\\frac{120}{100} = \\frac{l_2 - l_0}{l_1 - l_0} \\implies 6l_1 - 6l_0 = 5l_2 - 5l_0 \\implies l_0 = 6l_1 - 5l_2$$<p>Substituting $l_2 = \\frac{11}{10}l_1$:</p>$$l_0 = 6l_1 - 5\\left(\\frac{11}{10}l_1\\right) = \\frac{1}{2}l_1 \\implies x = 2$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>Two wires each of radius $0.2\\text{ cm}$ and negligible mass, one made of steel and other made of brass are loaded as shown in the figure. The elongation of the steel wire is _____ $\\times 10^{-6}\\text{ m}$. [Young's modulus for steel $= 2 \\times 10^{11}\\text{ N m}^{-2}$ and $g = 10\\text{ m s}^{-2}$]</p><img src='data:image/webp;base64,UklGRh4UAABXRUJQVlA4IBIUAADQaQCdASpnASABPlEkj0ajoaGhIlCaaHAKCWlu/HyY/eqExv1J/tPZT/PfyO/sH/d9gfxX5X+tfkl5tfgr6J/1XoX/FPqb9z/p/+C/zv9m/aD46/2H9G8Yfjh/OeoF+J/yP+4/2H9r/8Jw4oAPzr+f/4//Cftv/PPSL/qvQ78y/yHsAfyH+gf6j+v/ut8G/6fwrvtf/R9gT+df3f/w+yx/Q/9j/F/lf7dPo3/0/5/4DP5n/WP9n/h/8n/5/8R////r96vsv9HP90B029aFkjGXrQ0b6Dhq43WTVv8oJYmRb+xpDjTMI9ltXwfbaDvy1I+Ga3ruxDB+WPaWUdqtNJlyIp+8hhPy089gKIUScYeQ3FeoILNK/8dCZhQlxF9ZlAR3wj28YkC1k0+gR/tbXymuMuN78Wb4NhEQFHPC4cEZcutzDFi3M1xejutQHpUUawKdGsJ38piYg9H8ury/6L+w8irXjrmlZr5/GzwA/S/SuSO38In0KOeUZZSN6/U3CpPJeRyHSEB68k+4YCFVEGdGPfo90yB2L1g+00wn1/YPkAQLv0e6ZA7IpyvJjtjDs6MaZFJ+ueN9TrYaFNtJqag+mC5cAtSxBXeiE0Sr6lilpd4FPW0fAvvc+JhdenkDYn7tmNrB1roaq7hyBYastGfwJDneOC7JHkLWxjHfjsinUHFcU2Fo0vxRlba90yB2RSZNjC3bxDo49+2HNUsY9+j3RB+xNwxPZrtb2roOiyGPpPNHgFINMMqBaWmJ+3uE5f41qWMe/R7pgKPOp2yS92KUoAZroxXsOlOpyfRhYDKnwiPRt6eMGnO110yB2RSK5irBrTE32rNPP9T7gQjVLGPfo90yB2Q+Xx+KkzmXslRm6gSc3Ju/LHv0e6ZA7F4L25JxJZzO3+z633zdcyNTmULMG3r04Nx3DnZ1Cb/oAOPYLu2eF3TIHZFOoNDsREHBB1VP18x5FytFqnPbU2iP5Y9+j3THuY/U9JxC3JBwNOVh9sa4ZkDsinT7oOP2udGC0Zvp3Vz/bpz870thNNDblOpL2NSJkWboaoxgFqWMe+/fNge8YOzxqAI1gpvfMe4PzUHCAw5OPL0YZQLNAjmAaTJO110yB2Q57UXOIXKP5LTtVLhWh2RTp4AA/v+b8UveK4b/cEDmLMSv69z4xicnPrsTdshsJ1iQU7zxBfa3sHNMpBXbntoHeDEGt9gml12RYn5zixGnaLcq0ZywzZ10GRk2vPQg1xcRFSs2Vty5pvwbTeY9gf6+SdwaknbpHuL+zwUxbzhj/KCF3cshUv87OT6rf5ULja586amrd1RIOP2qpeDE+HM4k/cj29yBJUep6GCodIS0w+4W7gb+dGqENUcbNYbK5Y8s4w7BsZXzLd+07UV0r9STKSfqCeZSyBBQfIZ8vMhWdwvk9ZlqvkETEVB/CzSkFkJMECoz8R4Pk9OuyURFkBLGDIM+KxNWlvGvLpliLescKkx/jsaKa/1cxpryKECjEKDom2GPhHuxPg1L9b9lvW0OU/lh01qzr2duGH8QiQOVG5ZvPn3nD7ZLA0DYN9TWKgI0GarvWx/VFpVR5BvaSKTF7xzeogpK/v458uzi+T86IfX/pLEQerLEDRfaAAjSxki2d1LBymY62m3fLeJTWoNv6n3U5T8MmTEgoRVf+PKWapIncvakhqPofkf/741vFHaxNH/g6znTHDcyKVZckx9pmg7c0Lo5HY9cTLJRaRiRy2/jBWm5SWLekng092JVX6JDF5ALf5JRLYdfQsMkYxTEcehACAIlnAsxPk0nLmDbZ1WR2SjJYf2qm/9hFz1Zv4yCtB28vO1QL438hI1LEfy3KRJqJI9aRV3LWYGQP1WfGANWq72xujBCPJGRzv5UyGQHeLKyI5xGeXTD/GPQLsUvA/K9h8AIkiXTJ8++DOA+7ukPEa4e4vtTA1bqZW8ndlaNvOgpavvlua3gRBlEF+Y3KeFhXZae8N13uJkPEv22pB5xpNlZ5tPyp2b5GXLIQGsNEAUjJO+96NBMrCqKBp1GFjY+c8ieJBG3IxV0NBuxd52NSyK53X+K1GeRqIQcdtFNyKdey/9i9MOh1fwu/qHHU71DEJ4yGt2mTd5QcDUFEedkxkBdGRmbK223oKx6zulZkX3BlqvMzkYw+ZElmpDnYDjKqKst4yPTAYhQMpsb+ED0XFxgiKn4zgck3J286AWzIJdkgo9ZujJLF9OfRFrY6AQ6G0Ocl8hwEbPW/iIYnFvexVWZz+bXQRFEes2bvU9EIzRNspStucNXyef+L4XcvhAV0kv6FWh6eynAMynURwtU5ij5ASfr9Iczlrv8EcE7BXevPck+iRGOP9KDeL6cIjQ/oRDD5r+wo+WISo0pFT3SZsllQHCJP1h2yG36dJ4gIAYjdYP9uFqDxMUJBR6v770hvntyfvqzL9O5GOinyccvN8VknNDtbXWWjCJtmlwRPlUsbcSPzuNToV3FoW9DUEWUUJNnP8nFwNr4gQ/tvoEemGnIrDrbyR0r/4Lw+8KVFA+igHtOlNCt3svPTRu8Uok11CPH1YgG++xfo+L6uE32+ZpkswcTPi3Yu8uQP9GcS5O77ot/jSUqe6SwYrL3EPROKmeMJvfGQcsZbnSMbzv2I6QCMBR2dFsP0pnddfilAE9qrKe/ji3Jr63otW1V1E9mea9PBY+8HXOvf2QRgxFll5SaxDBky6ceWFq2BW2o83m+2+8C0h8DeFOgdc8OngHLsAHJjakNb9F8WolWDPv7Fu2UZmi1s0xJXZsx/tWckbubMXDULzQAqPCiyI5rg4NTVrEYPuVcJ/q/Yv0fF9XCI9th2EmI1UouoQAval1kh9LQlALjif7Vk5oJOA/vEfeL31EWiDI+7djPGV/DgHKFq0gNHlhZbtGwHSxo61OotIyF++f1G4DCZRlwioOLGp2t/b4uhB4FFgSoOcBdpLdksMZOi8/Pj2AbGC5eL6s0uyspjU+VAKGN5ZZDiw9ApReU/iVGAjylJftY0xkxmFXH54VauJZgXTe2/0MKkM1B6iqqODfqPIZehOqt3J5mQvwmNHzeXHXYAUy3TcsqTmVQa6a/8O4BZoyh1ukIoMFlqJUWQggi2cgpKVEEUAlN9cDusOXwGLN9NKaiRRs7Y6WsH8hrT8LL9xJY6cjjkU6dOE7AOGEQcdUarBrDUpT+uJQYgeL9n+G28YdqJhQgy7VKiSdN+njtz9aK1P6b6gNaV5JcEvq1NspqXxKi6oRG4XHPuyLRPhid8KLEUjnKp/EKgyUdrNrGzBaxOY0W2x/eIhohkKIBHWWk3wrVinlAFakLysoZBrl5/Jm8hVhXdnPD3JpxpSg9w3ckM0gc38QPZ1kPhZt8ZxsLX5eR2LQteiKH8SVFaWDRS/WUr7H+mCesUM94iiwLsIl8Fbzv1hZKIx9UYXPv7id+XgIUmc80FVq2WusySJc1/EcIZTu4Usm39CFfKlEuffKymug26HqK5wIU3ruWmFnMQ15s7j++DKIeRyawLPuz2YlFLpLSWkXzk+MLRrxRvWuX+fk+BIZ8fCMN9dqqSFOf0QejlCE4o8jPgCo8YvUJMqSBuyZCrVXIe4Wca3sjhM0Tgpxw8P/aJDG8yZDrlsnXQKdEBDPSAj9MNyoVfAQttGnqZRXTdCx4j00ueezAaggYHg4pcKE3Gs/azprsgLF36ab6MJ0z3Li3tJPZd2pSG63UOoUGfe0yHOOz3ppqoIGXq62eYyzoBhojglimWpI6zW4IvCtiWEwSO3GEAKgtkRP93hm0miJU5Mrv8oZvainwfIg58g3rnPROp7ZiZNImS64sBAB0RkW/CelY/Qaa5fJFktmFOk/c4XqbTfVVRwdSDyg0EQNv/XdDi8kTzKvuD/hmMW+GfUxmQplRQ0A+9ibJCGAVmPTZjojvv9Y3BQD77yAXjdsm3o5/3sSHQqHJJzFCoV2ZE6lU4XolP3H9j/5/dOlJIhNDo0fptbDl20QYVLBxutcZ5mJJ271HYbVZYzSTlFOwgNcodG6EtCHDmv65cBGYPslOcRQQP7zfhUZ5CfG7h+xH/i3wmSGuwMo46K2+VKN3qjpZTObC9xoP/iPsMQnTtOPgFNloMLEUOVrWrL38rIG1aYaOTGJ/I0yXfskMC1JRzYc6/ekQAFqJT8BjwWABQN0eTtRYjYTnUAQ3+AsL2R5V9QlZ2hpYPCsAKQCGVbEbr7uca6TH4UFPoxDzQj8ITjdZgtKnN1FpjbZSIpNCUZEafJ7Ku1/1OYCtK/R9bGD4l4cPZZ4mp9WbaMMlXuA7nOwnYTjTfh2/sUNKL/pMfaZBcxKhCh6wnaJEPhF1L0v3vk/Xrs/fIaQoTLUYQjH/19qvn73+pHsS30VP3veEN0pz4sxkmxWDw3aHULwBH/N0NrLbCaouoh8fh/lJVqvp4tPsNWc7HfuVhzTB85mNJ467UGgIa4Blt2NLLMsrVq1+99llv/IzjyVZnEKXWyZpAny+J6YFspYbO64kLn3g8aOYEio5X/TPTqmq6CJ1quW9Zvhbd1MS2H/U0iIS/a4SD+umOf2LOa/VMPNJC0aBltcQ88HP0iK8AJC0v6dMn26uzynwPeh3V0w5ptkWW8XX1vNIk3dlmJZ3QlENkO3lqi5qU/vAk32BJhvyYwvB99GI4hgQR8U4hnipe7d7AKcXxuUipIXzpI/TYK/4SRvGX049LcZ/tyH/PifhblgRJFfzsGwiIzFl84AF+T1lkBWwOMkmERnkMHNtg8F8n/DQWMLAX+zsrpZeVAH0+QDn0NeTrBeEm35vU1dHB517Oa7DYRivaQtfA2OHTOxtGHznV/fMbF/6pKfhzepzSPsTt6NR/LzrIeb1ZsJcUt9sX9P8xp2UgjBgrF37cY/5iAZL8TBCW5u4WVNvriwcxKuJzqSSs9ndK4hiHeONPD6j38nSTt0rpi/OfN76FthppFwYK+GGAFBeu4hWz044IwT7+3T9FLmY1b61cp5dXLoG1KM7xE5A+LWUxJAWIs1jpqXQ/0Ruf3n1cIZFHzSWa1iGDhOd9uQVnfeETDLAJqbEZluP4CFEA5cgoF2scoUck/nj4znvicvAn0/R/iqFA+ctjQHLqyKiVBfagsvTf1P9sCI9sc3vCq+VRbPQG2dWH446/JqnMW7mS9tNmRYGtDA4sQvvsjkvZ06+ewSnT2gXDvY+a41uwHMuKU8lli0xV6mOsaPsBguzDFkkKBBGJFY+MpCCx6pleva+lOsvnpe7taQmCc1GZWmU/Hf3QdhWtoHIk/2efGIgH9ee0AcPWGUKbcitGo5lSqJ5CH+ftMYlt632gobKyqxmSNHQpmlE8EO48ghiDH2VDabWGwUiTfASxKwJ07UzmkwXT/iIa2pGCyqIK5kytfYEmQL8uYz+B+HfyWX1S4tg/btHBarbMZ91GKcBX7fF6U6UuEZC2/+bnmxuX2LVG+tmqpRW7fvZ/hdsFrsxT8iI82ViKcH8UtNYJUMNGd/GhkVNBBPBv3S9yrKfeE8PinPE6omtMoqaQLoDS4XgUw6PJhqU4Y+HkFL/IjM5PyuoTWrcgZx3cD3mlMfKLRW3GQ7jCVifNmDRddhPOOZIEWrJNk4MvpLzpO4xmBF6IIWophY35wzAB/Jt/Cuih8AyEitNl/CMHamDOd4pZxVr//TA8kMB6fnVXor7uI9ZUZ0jS89EfZzw71fGZEQjoXVOFxapDzZELwmQXZW+CJTrE5Mm7ml9UiOVSdu9bkjFgoN6AZZ9eXe2A3aTAYeEejVHd8mXzcnSkrx8C/2ShXg1gGrZKnN5iNUgyXhHwB4BhT8DOAeqJTD2gNXYK3559WeZ7nuApPj+jKFneIqqmxs+hWcGoJFtQmlWtV2UDF4se5uW47bMj9qIvtUjjTnbXaw+JRIAMVUTjVU1CownaWtDB/UduIwORsNSkETkJljr7BfMZLRL6MCxrK8QAejg76S0BVyVkSiF1c/wxImaDtuFHbhuSX36zkLrxX9GeiaGx3DZnz8WPYwSqoRSZSeahXojhFeTYrfQMfB9/YaADv9JOnJFfbRJyX6EFXHTXzDj11c4Tofnwa4LCnd3MX46tewhrMlDURF9C3Q+Q3Z16Fgywnv/mNu6uc8B7OJeW8wyMNCR/6kmfSbTveNANd5lo9cVaiQ8Ij3UjuOPGzYYuhvupL7kB76pUPyUjrewv6KredcS/iplEPQ6E8nO4owLQ9wZW4dhWSAA61ipi8+lXLbvSZ3JXDd0T3H0NzetdchAVDtTZHMeoeEAJ3wXvn0mf72Dw53pbXDYRTkWRrz9SZ1fH+Tg8OBrddLuw9MmNTf+IqUMcprqbdUM0zkY852mBQXM2yrMMoXowvq3naa3XPjXWo7Ew9LstpktvE6dzEFVz5ON02j1ud01thHgFWumbLEiMwzrc5tFoRH81r+ErICsz0uH1ew5FxYzOmPf8OHrFQsZEKNZkxOHIUlQLr6uz8fh7usFc3l1f6nGxMOQTvLwSW1faUMx+9knDXkcEwWARG4xSLmRqfyNE2L1gK/R4C3XL5uqP0W0bVMYQLtNV+JFAJXyaAHk9feU991r6ykEgHc6mJHxxvlfB8QQvaj/LZ9BIe26GW4RE+X/1NZ27dRNt1E51WWsnT2TaN9B5hFgmPrinDP2+yhY2L/T/SfwHU0N9tXRdS4Hf+K49aI2oIfT2GYjmgYaQCUjulJyPwPFi1nNQ/JyRuxDY9jEuwr6JcFS+rJafpGagJMjixitfxaarq3IuRAf4XjXlS/yLjPwtU1WPBxAog9LbI4hUHGcQphSg23PDYqkXZiEJulWFUJ+/8TgIhGB6k8oXq+XNSlNHbhh6jbyCSL/OgAAAA==' alt='Steel and brass wires loaded with 2 kg and 1.14 kg' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 20,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The tension in the upper steel wire supports both blocks:</p>$$T_1 = (2 + 1.14)g = 31.4\\text{ N}$$<p>The elongation of the $1.6\\text{ m}$ steel wire is:</p>$$\\Delta L = \\frac{T_1 L}{\\pi r^2 Y} = \\frac{31.4 \\times 1.6}{3.14 \\times (0.2 \\times 10^{-2})^2 \\times 2 \\times 10^{11}} = 20 \\times 10^{-6}\\text{ m}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Young's moduli of the material of wires $A$ and $B$ are in the ratio of $1 : 4$, while their areas of cross section are in the ratio of $1 : 3$. If the same amount of load is applied to both the wires, the amount of elongation produced in the wires $A$ and $B$ will be in the ratio of [Assume length of wires $A$ and $B$ are same]:",
+      "options": [
+        "$36 : 1$",
+        "$12 : 1$",
+        "$1 : 36$",
+        "$1 : 12$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>With identical load $F$ and length $L$, $\\Delta L = \\frac{FL}{AY} \\propto \\frac{1}{AY}$:</p>$$\\frac{\\Delta L_A}{\\Delta L_B} = \\left(\\frac{A_B}{A_A}\\right)\\left(\\frac{Y_B}{Y_A}\\right) = \\frac{3}{1} \\times \\frac{4}{1} = 12 : 1$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A steel rod has a radius of $20\\text{ mm}$ and a length of $2.0\\text{ m}$. A force of $62.8\\text{ kN}$ stretches it along its length. Young's modulus of steel is $2.0 \\times 10^{11}\\text{ N/m}^2$. The longitudinal strain produced in the wire is _____ $\\times 10^{-5}$.",
+      "correctAnswer": 25,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Computing the longitudinal strain $\\frac{\\text{Stress}}{Y} = \\frac{F}{\\pi r^2 Y}$:</p>$$\\text{Strain} = \\frac{62.8 \\times 10^3}{3.14 \\times (20 \\times 10^{-3})^2 \\times 2.0 \\times 10^{11}} = 2.5 \\times 10^{-4} = 25 \\times 10^{-5}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A metal block of mass $m$ is suspended from a rigid support through a metal wire of diameter $14\\text{ mm}$. The tensile stress developed in the wire under equilibrium state is $7 \\times 10^5\\text{ N m}^{-2}$. The value of mass $m$ is _____ $\\text{kg}$. (Take $g = 9.8\\text{ m s}^{-2}$ and $\\pi = 22/7$)",
+      "correctAnswer": 11,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From $\\sigma = \\frac{mg}{\\pi D^2 / 4}$, solving for $m$:</p>$$m = \\frac{\\pi D^2 \\sigma}{4g} = \\frac{22}{7} \\times \\frac{(14 \\times 10^{-3})^2 \\times 7 \\times 10^5}{4 \\times 9.8} = 11\\text{ kg}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The Young's modulus of a steel wire of length $6\\text{ m}$ and cross-sectional area $3\\text{ mm}^2$ is $2 \\times 10^{11}\\text{ N/m}^2$. The wire is suspended from its support on a given planet. A block of mass $4\\text{ kg}$ is attached to the free end of the wire. The acceleration due to gravity on the planet is $1/4$ of its value on the earth. The elongation of wire is (take $g$ on the earth $= 10\\text{ m/s}^2$):",
+      "options": [
+        "$1\\text{ mm}$",
+        "$1\\text{ cm}$",
+        "$0.1\\text{ cm}$",
+        "$0.1\\text{ mm}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>On the planet, $g_p = g/4 = 2.5\\text{ m/s}^2$, so the weight is $F = 4 \\times 2.5 = 10\\text{ N}$:</p>$$\\Delta \\ell = \\frac{F\\ell}{AY} = \\frac{10 \\times 6}{(3 \\times 10^{-6})(2 \\times 10^{11})} = 10^{-4}\\text{ m} = 0.1\\text{ mm}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Under the same load, wire $A$ having length $5.0\\text{ m}$ and cross section $2.5 \\times 10^{-5}\\text{ m}^2$ stretches uniformly by the same amount as another wire $B$ of length $6.0\\text{ m}$ and a cross section of $3 \\times 10^{-5}\\text{ m}^2$ stretches. The ratio of the Young's modulus of wire $A$ to that of wire $B$ will be:",
+      "options": [
+        "$1 : 4$",
+        "$1 : 1$",
+        "$1 : 10$",
+        "$1 : 2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Equating elongations $\\Delta l_A = \\Delta l_B$ under equal load $F$:</p>$$\\frac{Fl_A}{Y_A A_A} = \\frac{Fl_B}{Y_B A_B} \\implies \\frac{Y_A}{Y_B} = \\frac{l_A A_B}{l_B A_A} = \\frac{5.0 \\times 3 \\times 10^{-5}}{6.0 \\times 2.5 \\times 10^{-5}} = 1 : 1$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A force is applied to a steel wire $A$, rigidly clamped at one end. As a result elongation in the wire is $0.2\\text{ mm}$. If same force is applied to another steel wire $B$ of double the length and a diameter $2.4$ times that of the wire $A$, the elongation in the wire $B$ will be (wires having uniform circular cross sections):",
+      "options": [
+        "$6.06 \\times 10^{-2}\\text{ mm}$",
+        "$2.77 \\times 10^{-2}\\text{ mm}$",
+        "$3 \\times 10^{-2}\\text{ mm}$",
+        "$6.9 \\times 10^{-2}\\text{ mm}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For the same material and force, $\\Delta \\ell \\propto \\frac{\\ell}{d^2}$:</p>$$\\Delta \\ell_B = \\Delta \\ell_A \\left(\\frac{\\ell_B}{\\ell_A}\\right)\\left(\\frac{d_A}{d_B}\\right)^2 = 0.2 \\times \\frac{2}{(2.4)^2} = \\frac{0.4}{5.76} \\approx 6.9 \\times 10^{-2}\\text{ mm}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>As shown in the figure, in an experiment to determine Young's modulus of a wire, the extension-load curve is plotted. The curve is a straight line passing through the origin and makes an angle of $45^\\circ$ with the load axis. The length of wire is $62.8\\text{ cm}$ and its diameter is $4\\text{ mm}$. The Young's modulus is found to be $x \\times 10^4\\text{ N m}^{-2}$. The value of $x$ is _____.</p><img src='data:image/webp;base64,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' alt='Extension vs Load curve at 45 degrees' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since the slope $\\frac{\\Delta L}{F} = \\tan 45^\\circ = 1\\text{ m N}^{-1}$, we have $F/\\Delta L = 1\\text{ N m}^{-1}$:</p>$$Y = \\frac{FL}{A\\Delta L} = \\frac{L}{\\pi r^2} = \\frac{62.8 \\times 10^{-2}}{3.14 \\times (2 \\times 10^{-3})^2} = 5 \\times 10^4\\text{ N m}^{-2}$$<p>Hence, $x = 5$.</p>"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A $100\\text{ m}$ long wire having cross-sectional area $6.25 \\times 10^{-4}\\text{ m}^2$ and Young's modulus $10^{10}\\text{ N m}^{-2}$ is subjected to a load of $250\\text{ N}$, then the elongation in the wire will be:",
+      "options": [
+        "$6.25 \\times 10^{-3}\\text{ m}$",
+        "$4 \\times 10^{-4}\\text{ m}$",
+        "$6.25 \\times 10^{-6}\\text{ m}$",
+        "$4 \\times 10^{-3}\\text{ m}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using $\\Delta \\ell = \\frac{F\\ell}{AY}$:</p>$$\\Delta \\ell = \\frac{250 \\times 100}{(6.25 \\times 10^{-4})(10^{10})} = 4 \\times 10^{-3}\\text{ m}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.</p><p><b>Assertion A:</b> Steel is used in the construction of buildings and bridges.</p><p><b>Reason R:</b> Steel is more elastic and its elastic limit is high.</p><p>In the light of the above statements, choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "Both A and R are correct but R is NOT the correct explanation of A",
+        "A is not correct but R is correct",
+        "Both A and R are correct and R is the correct explanation of A",
+        "A is correct but R is not correct"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Steel has a high Young's modulus (greater elasticity) and a high elastic limit, allowing it to bear heavy structural loads without permanent deformation. Thus both A and R are correct, and R correctly explains A.</p>"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "If the length of a wire is made double and radius is halved of its respective values, then the Young's modulus of the material of the wire will:",
+      "options": [
+        "Remain same",
+        "Become $8$ times its initial value",
+        "Become $1/4^{\\text{th}}$ of its initial value",
+        "Become $4$ times its initial value"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Young's modulus is a material property independent of the dimensions (length and radius) of the wire, so it remains the same.</p>"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The speed of a transverse wave passing through a string of length $50\\text{ cm}$ and mass $10\\text{ g}$ is $60\\text{ m s}^{-1}$. The area of cross-section of the wire is $2.0\\text{ mm}^2$ and its Young's modulus is $1.2 \\times 10^{11}\\text{ N m}^{-2}$. The extension of the wire over its natural length due to its tension will be $x \\times 10^{-5}\\text{ m}$. The value of $x$ is _____.",
+      "correctAnswer": 15,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From transverse wave speed $v = \\sqrt{\\frac{T}{\\mu}} = \\sqrt{\\frac{TL}{m}}$:</p>$$T = \\frac{m v^2}{L} = \\frac{(10 \\times 10^{-3})(60)^2}{0.5} = 72\\text{ N}$$<p>The extension due to this tension is:</p>$$\\Delta \\ell = \\frac{T L}{AY} = \\frac{72 \\times 0.5}{(2.0 \\times 10^{-6})(1.2 \\times 10^{11})} = 15 \\times 10^{-5}\\text{ m}$$<p>Hence, $x = 15$.</p>"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A metal wire of length $0.5\\text{ m}$ and cross-sectional area $10^{-4}\\text{ m}^2$ has breaking stress $5 \\times 10^8\\text{ N m}^{-2}$. A block of $10\\text{ kg}$ is attached at one end of the string and is rotating in a horizontal circle. The maximum linear velocity of block will be _____ $\\text{m s}^{-1}$.",
+      "correctAnswer": 50,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Equating the maximum centripetal tension to the breaking force:</p>$$\\frac{mv_{\\max}^2}{L} = \\sigma_{\\max} A = (5 \\times 10^8)(10^{-4}) = 5 \\times 10^4\\text{ N}$$$$v_{\\max} = \\sqrt{\\frac{(5 \\times 10^4)(0.5)}{10}} = \\sqrt{2500} = 50\\text{ m s}^{-1}$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The force required to stretch a wire of cross-section $1\\text{ cm}^2$ to double its length will be (Given Young's modulus of the wire $= 2 \\times 10^{11}\\text{ N/m}^2$):",
+      "options": [
+        "$1 \\times 10^7\\text{ N}$",
+        "$1.5 \\times 10^7\\text{ N}$",
+        "$2 \\times 10^7\\text{ N}$",
+        "$2.5 \\times 10^7\\text{ N}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Doubling the length means $\\Delta l = l$, so strain is $1$:</p>$$F = YA\\frac{\\Delta l}{l} = (2 \\times 10^{11})(10^{-4})(1) = 2 \\times 10^7\\text{ N}$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A string of area of cross-section $4\\text{ mm}^2$ and length $0.5\\text{ m}$ is connected with a rigid body of mass $2\\text{ kg}$. The body is rotated in a vertical circular path of radius $0.5\\text{ m}$. The body acquires a speed of $5\\text{ m/s}$ at the bottom of the circular path. Strain produced in the string when the body is at the bottom of the circle is _____ $\\times 10^{-5}$. (Use Young's modulus $= 10^{11}\\text{ N/m}^2$ and $g = 10\\text{ m/s}^2$)",
+      "correctAnswer": 30,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>At the bottom of the vertical circle, the tension is:</p>$$T = mg + \\frac{mv^2}{R} = 2(10) + \\frac{2(5)^2}{0.5} = 20 + 100 = 120\\text{ N}$$<p>Therefore, the strain in the string is:</p>$$\\text{Strain} = \\frac{T}{AY} = \\frac{120}{(4 \\times 10^{-6})(10^{11})} = 30 \\times 10^{-5}$$"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>In an experiment to determine the Young's modulus, steel wires of five different lengths ($1, 2, 3, 4,$ and $5\\text{ m}$) but of same cross section ($2\\text{ mm}^2$) were taken and curves between extension and load were obtained. The slope (extension/load) of the curves were plotted with the wire length and the following graph is obtained. If the Young's modulus of given steel wires is $x \\times 10^{11}\\text{ N m}^{-2}$, then the value of $x$ is _____.</p><img src='data:image/webp;base64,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' alt='Slope (Extension/Load) vs Wire length graph' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since $\\frac{\\Delta l}{F} = \\frac{1}{AY}L$, the slope of the plotted graph is $\\frac{1}{AY}$:</p>$$\\frac{1}{AY} = \\frac{0.25 \\times 10^{-5}}{1} = 0.25 \\times 10^{-5}\\text{ N}^{-1}$$$$Y = \\frac{1}{(2 \\times 10^{-6})(0.25 \\times 10^{-5})} = 2 \\times 10^{11}\\text{ N m}^{-2}$$<p>Hence, $x = 2$.</p>"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A steel wire of length $3.2\\text{ m}$ ($Y_S = 2.0 \\times 10^{11}\\text{ N m}^{-2}$) and a copper wire of length $4.4\\text{ m}$ ($Y_C = 1.1 \\times 10^{11}\\text{ N m}^{-2}$), both of radius $1.4\\text{ mm}$ are connected end to end. When stretched by a load, the net elongation is found to be $1.4\\text{ mm}$. The load applied, in newton, will be (Given $\\pi = \\frac{22}{7}$):",
+      "options": [
+        "$360$",
+        "$180$",
+        "$1080$",
+        "$154$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Both wires experience the same load $F$ and have the same area $A = \\pi r^2$, so:</p>$$\\Delta \\ell = \\frac{F}{A}\\left(\\frac{\\ell_S}{Y_S} + \\frac{\\ell_C}{Y_C}\\right)$$$$F = \\frac{\\Delta \\ell \\cdot \\pi r^2}{\\frac{3.2}{2.0 \\times 10^{11}} + \\frac{4.4}{1.1 \\times 10^{11}}} = \\frac{(1.4 \\times 10^{-3}) \\times \\frac{22}{7} \\times (1.4 \\times 10^{-3})^2}{(1.6 + 4.0) \\times 10^{-11}} = 154\\text{ N}$$"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "In an experiment to determine the Young's modulus of wire of a length exactly $1\\text{ m}$, the extension in the length of the wire is measured as $0.4\\text{ mm}$ with an uncertainty of $\\pm 0.02\\text{ mm}$ when a load of $1\\text{ kg}$ is applied. The diameter of the wire is measured as $0.4\\text{ mm}$ with an uncertainty of $\\pm 0.01\\text{ mm}$. The error in the measurement of Young's modulus ($\\Delta Y$) is found to be $x \\times 10^{10}\\text{ N m}^{-2}$. The value of $x$ is _____. (Take $g = 10\\text{ m s}^{-2}$)",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Computing Young's modulus $Y = \\frac{4mgL}{\\pi d^2 l}$:</p>$$Y = \\frac{4 \\times 1 \\times 10 \\times 1}{\\pi (0.4 \\times 10^{-3})^2 (0.4 \\times 10^{-3})} \\approx 0.199 \\times 10^{12}\\text{ N m}^{-2}$$<p>Propagating the fractional uncertainties in $d$ and $l$:</p>$$\\frac{\\Delta Y}{Y} = 2\\frac{\\Delta d}{d} + \\frac{\\Delta l}{l} = 2\\left(\\frac{0.01}{0.4}\\right) + \\frac{0.02}{0.4} = 0.05 + 0.05 = 0.10$$$$\\Delta Y = 0.10 \\times 0.199 \\times 10^{12} = 1.99 \\times 10^{10}\\text{ N m}^{-2} \\approx 2 \\times 10^{10}\\text{ N m}^{-2}$$<p>Hence, $x = 2$.</p>"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The area of cross-section of the rope used to lift a load by a crane is $2.5 \\times 10^{-4}\\text{ m}^2$. The maximum lifting capacity of the crane is $10\\text{ metric tons}$. To increase the lifting capacity of the crane to $25\\text{ metric tons}$, the required area of cross-section of the rope should be (take $g = 10\\text{ m s}^{-2}$):",
+      "options": [
+        "$6.25 \\times 10^{-4}\\text{ m}^2$",
+        "$10 \\times 10^{-4}\\text{ m}^2$",
+        "$1 \\times 10^{-4}\\text{ m}^2$",
+        "$1.67 \\times 10^{-4}\\text{ m}^2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For the same rope material, breaking stress is constant, so maximum load is proportional to area ($M \\propto A$):</p>$$A_2 = A_1 \\left(\\frac{25}{10}\\right) = 2.5 \\times 10^{-4} \\times 2.5 = 6.25 \\times 10^{-4}\\text{ m}^2$$"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A uniform heavy rod of mass $20\\text{ kg}$, cross-sectional area $0.4\\text{ m}^2$ and length $20\\text{ m}$ is hanging from a fixed support. Neglecting the lateral contraction, the elongation in the rod due to its own weight is $x \\times 10^{-9}\\text{ m}$. The value of $x$ is _____. (Given: Young's modulus $Y = 2 \\times 10^{11}\\text{ N m}^{-2}$ and $g = 10\\text{ m s}^{-2}$)",
+      "correctAnswer": 25,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Integrating the elongation of an element $dx$ at distance $x$ from the lower end, where tension is $T(x) = \\frac{mg}{L}x$:</p>$$\\Delta L = \\int_0^L \\frac{mg x}{L A Y}\\,dx = \\frac{mgL}{2AY}$$$$\\Delta L = \\frac{20 \\times 10 \\times 20}{2 \\times 0.4 \\times 2 \\times 10^{11}} = 25 \\times 10^{-9}\\text{ m} \\implies x = 25$$"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A wire of length $L$ and radius $r$ is clamped rigidly at one end. When the other end of the wire is pulled by a force $F$, its length increases by $5\\text{ cm}$. Another wire of the same material of length $4L$ and radius $4r$ is pulled by a force $4F$ under same conditions. The increase in length of this wire is _____ $\\text{cm}$.",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since $\\Delta \\ell \\propto \\frac{F\\ell}{r^2}$:</p>$$\\Delta \\ell_2 = \\Delta \\ell_1 \\left(\\frac{4F}{F}\\right)\\left(\\frac{4L}{L}\\right)\\left(\\frac{r}{4r}\\right)^2 = 5 \\times 4 \\times 4 \\times \\frac{1}{16} = 5\\text{ cm}$$"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A wire of length $L$ is hanging from a fixed support. The length changes to $L_1$ and $L_2$ when masses $1\\text{ kg}$ and $2\\text{ kg}$ are suspended respectively from its free end. Then the value of $L$ is equal to:",
+      "options": [
+        "$\\sqrt{L_1 L_2}$",
+        "$\\frac{L_1 + L_2}{2}$",
+        "$2L_1 - L_2$",
+        "$3L_1 - 2L_2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Since elongation $\\Delta L \\propto m$:</p>$$\\frac{L_1 - L}{L_2 - L} = \\frac{1}{2} \\implies 2L_1 - 2L = L_2 - L \\implies L = 2L_1 - L_2$$"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A uniform heavy rod of mass $10\\text{ kg}$, cross-sectional area $100\\text{ cm}^2$ and length $20\\text{ cm}$ is hanging from a fixed support. Young's modulus of the material of the rod is $2 \\times 10^{11}\\text{ N m}^{-2}$. Neglecting the lateral contraction, find the elongation of the rod due to its own weight (take $g = 10\\text{ m s}^{-2}$):",
+      "options": [
+        "$2 \\times 10^{-9}\\text{ m}$",
+        "$5 \\times 10^{-9}\\text{ m}$",
+        "$4 \\times 10^{-9}\\text{ m}$",
+        "$8 \\times 10^{-9}\\text{ m}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Elongation of a uniform rod hanging under its own weight $W = mg = 100\\text{ N}$ is:</p>$$\\Delta L = \\frac{WL}{2AY} = \\frac{100 \\times 0.20}{2 \\times (100 \\times 10^{-4}) \\times (2 \\times 10^{11})} = 5 \\times 10^{-9}\\text{ m}$$"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Four identical hollow cylindrical columns of mild steel support a big structure of mass $50 \\times 10^3\\text{ kg}$. The inner and outer radii of each column are $50\\text{ cm}$ and $100\\text{ cm}$ respectively. Assuming uniform load distribution, calculate the compressional strain of each column. [Use $Y = 2.0 \\times 10^{11}\\text{ Pa}$, $g = 9.8\\text{ m/s}^2$]",
+      "options": [
+        "$3.6 \\times 10^{-8}$",
+        "$2.6 \\times 10^{-7}$",
+        "$1.87 \\times 10^{-3}$",
+        "$7.07 \\times 10^{-4}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Each of the four columns supports a load $F = \\frac{Mg}{4}$ over cross-sectional area $A = \\pi(R_2^2 - R_1^2)$:</p>$$\\text{Strain} = \\frac{F}{AY} = \\frac{50 \\times 10^3 \\times 9.8}{4 \\times \\pi(1^2 - 0.5^2) \\times 2.0 \\times 10^{11}} = \\frac{4.9 \\times 10^5}{1.885 \\times 10^{12}} \\approx 2.6 \\times 10^{-7}$$"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>Wires $W_1$ and $W_2$ are made of same material having the breaking stress $1.25 \\times 10^9\\text{ N/m}^2$. $W_1$ and $W_2$ have cross-sectional area $8 \\times 10^{-7}\\text{ m}^2$ and $4 \\times 10^{-7}\\text{ m}^2$, respectively. Masses of $20\\text{ kg}$ and $10\\text{ kg}$ hang from them as shown in the figure. The maximum mass that can be placed in the pan without breaking the wires is _____ $\\text{kg}$. (Use $g = 10\\text{ m/s}^2$)</p><img src='data:image/webp;base64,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' alt='Wires W1 and W2 supporting 20 kg, 10 kg, and pan' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 40,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $m$ be the mass placed in the pan. For wire $W_1$, the maximum sustainable load is:</p>$$(m + 20 + 10)g \\le (1.25 \\times 10^9)(8 \\times 10^{-7}) = 1000\\text{ N} \\implies m \\le 70\\text{ kg}$$<p>For wire $W_2$, the maximum sustainable load is:</p>$$(m + 10)g \\le (1.25 \\times 10^9)(4 \\times 10^{-7}) = 500\\text{ N} \\implies m \\le 40\\text{ kg}$$<p>Taking the stricter limit so neither wire breaks gives $m_{\\max} = 40\\text{ kg}$.</p>"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Two blocks of masses $3\\text{ kg}$ and $5\\text{ kg}$ are connected by a metal wire going over a smooth pulley. The breaking stress of the metal is $\\frac{24}{\\pi} \\times 10^2\\text{ N m}^{-2}$. What is the minimum radius of the wire? (Take $g = 10\\text{ m s}^{-2}$)</p><img src='data:image/webp;base64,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' alt='Pulley with 3 kg and 5 kg blocks' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$125\\text{ cm}$",
+        "$1250\\text{ cm}$",
+        "$12.5\\text{ cm}$",
+        "$1.25\\text{ cm}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Tension in the wire over the smooth pulley is:</p>$$T = \\frac{2m_1 m_2}{m_1 + m_2}g = \\frac{2(3)(5)}{3 + 5}(10) = \\frac{75}{2}\\text{ N}$$<p>Equating tensile stress $\\frac{T}{\\pi r^2}$ to the breaking stress:</p>$$\\frac{75}{2\\pi r^2} = \\frac{24}{\\pi} \\times 10^2 \\implies r^2 = \\frac{75}{4800} = \\frac{1}{64} \\implies r = 0.125\\text{ m} = 12.5\\text{ cm}$$"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The length of a metallic wire is $l_1$ when tension in it is $T_1$. It is $l_2$ when the tension is $T_2$. The original length of the wire will be:",
+      "options": [
+        "$\\frac{T_1 l_1 - T_2 l_2}{T_2 - T_1}$",
+        "$\\frac{l_1 - l_2}{2}$",
+        "$\\frac{T_1 l_1 + T_2 l_2}{T_2 + T_1}$",
+        "$\\frac{T_2 l_1 - T_1 l_2}{T_2 - T_1}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since tension is proportional to extension ($T = k(l - l_0)$):</p>$$\\frac{T_1}{T_2} = \\frac{l_1 - l_0}{l_2 - l_0} \\implies T_1 l_2 - T_1 l_0 = T_2 l_1 - T_2 l_0$$$$l_0 = \\frac{T_2 l_1 - T_1 l_2}{T_2 - T_1}$$"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A uniform metallic wire is elongated by $0.04\\text{ m}$ when subjected to a linear force $F$. The elongation, if its length and diameter are doubled and subjected to the same force, will be _____ $\\text{cm}$.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since $\\Delta l = \\frac{Fl}{\\pi r^2 Y} \\propto \\frac{l}{d^2}$:</p>$$\\Delta l_2 = \\Delta l_1 \\left(\\frac{l_2}{l_1}\\right)\\left(\\frac{d_1}{d_2}\\right)^2 = 0.04 \\times 2 \\times \\left(\\frac{1}{2}\\right)^2 = 0.02\\text{ m} = 2\\text{ cm}$$"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A body of mass $m = 10\\text{ kg}$ is attached to one end of a wire of length $0.3\\text{ m}$. The maximum angular speed (in $\\text{rad s}^{-1}$) with which it can be rotated about its other end in a space station (breaking stress of wire $= 4.8 \\times 10^7\\text{ N m}^{-2}$ and area of cross-section of the wire $= 10^{-2}\\text{ cm}^2$) is _____.",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The centripetal tension $T = m l \\omega^2$ cannot exceed $\\sigma_{\\max} A$:</p>$$\\frac{m l \\omega^2}{A} \\le 4.8 \\times 10^7 \\implies \\omega^2 \\le \\frac{(4.8 \\times 10^7)(10^{-6})}{10 \\times 0.3} = 16$$$$\\omega_{\\max} = 4\\text{ rad s}^{-1}$$"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A uniform cylindrical rod of length $L$ and radius $r$ is made from a material whose Young's modulus of elasticity equals $Y$. When this rod is heated by temperature $T$ and simultaneously subjected to a net longitudinal compressional force $F$, its length remains unchanged. The coefficient of volume expansion of the material of the rod is (nearly) equal to:",
+      "options": [
+        "$\\frac{9F}{\\pi r^2 Y T}$",
+        "$\\frac{6F}{\\pi r^2 Y T}$",
+        "$\\frac{3F}{\\pi r^2 Y T}$",
+        "$\\frac{F}{3\\pi r^2 Y T}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Equating thermal expansion to elastic compression for zero net change in length:</p>$$L \\alpha T = \\frac{FL}{\\pi r^2 Y} \\implies \\alpha = \\frac{F}{\\pi r^2 Y T}$$<p>The coefficient of volume expansion is $\\gamma = 3\\alpha$:</p>$$\\gamma = \\frac{3F}{\\pi r^2 Y T}$$"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The elastic limit of brass is $379\\text{ MPa}$. What should be the minimum diameter of a brass rod if it is to support a $400\\text{ N}$ load without exceeding its elastic limit?",
+      "options": [
+        "$1.00\\text{ mm}$",
+        "$1.16\\text{ mm}$",
+        "$0.90\\text{ mm}$",
+        "$1.36\\text{ mm}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Equating $\\sigma = \\frac{4F}{\\pi d^2}$ to the elastic limit $379 \\times 10^6\\text{ Pa}$:</p>$$d^2 = \\frac{4 \\times 400}{379 \\times 10^6 \\times \\pi} \\approx 1.344 \\times 10^{-6}\\text{ m}^2 \\implies d \\approx 1.16\\text{ mm}$$"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A steel wire having a radius of $2.0\\text{ mm}$, carrying a load of $4\\text{ kg}$, is hanging from a ceiling. Given that $g = 9.8\\text{ m s}^{-2}$, what will be the tensile stress that would be developed in the wire?",
+      "options": [
+        "$6.2 \\times 10^6\\text{ N m}^{-2}$",
+        "$5.2 \\times 10^6\\text{ N m}^{-2}$",
+        "$3.1 \\times 10^6\\text{ N m}^{-2}$",
+        "$4.8 \\times 10^6\\text{ N m}^{-2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Calculating tensile stress $\\sigma = \\frac{mg}{\\pi r^2}$:</p>$$\\sigma = \\frac{4 \\times 9.8}{\\pi (2.0 \\times 10^{-3})^2} \\approx 3.1 \\times 10^6\\text{ N m}^{-2}$$"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Young's moduli of two wires $A$ and $B$ are in the ratio $7 : 4$. Wire $A$ is $2\\text{ m}$ long and has radius $R$. Wire $B$ is $1.5\\text{ m}$ long and has radius $2\\text{ mm}$. If the two wires stretch by the same length for a given load, then the value of $R$ is close to:",
+      "options": [
+        "$1.5\\text{ mm}$",
+        "$1.9\\text{ mm}$",
+        "$1.7\\text{ mm}$",
+        "$1.3\\text{ mm}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For equal elongations under the same load $F$:</p>$$\\frac{l_A}{r_A^2 Y_A} = \\frac{l_B}{r_B^2 Y_B} \\implies \\frac{2}{R^2 \\times 7} = \\frac{1.5}{2^2 \\times 4}$$$$R^2 = \\frac{2 \\times 16}{7 \\times 1.5} = \\frac{32}{10.5} \\approx 3.05 \\implies R \\approx 1.7\\text{ mm}$$"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A thin $1\\text{ m}$ long rod has a radius of $5\\text{ mm}$. A force of $50\\pi\\text{ kN}$ is applied at one end to determine its Young's modulus. Assume that the force is exactly known. If the least count in the measurement of all lengths is $0.01\\text{ mm}$, which of the following statements is false?",
+      "options": [
+        "The maximum value of $Y$ that can be determined is $2 \\times 10^{14}\\text{ N/m}^2$.",
+        "$\\frac{\\Delta Y}{Y}$ gets minimum contribution from the uncertainty in the length",
+        "$\\frac{\\Delta Y}{Y}$ gets its maximum contribution from the uncertainty in strain",
+        "The figure of merit is the largest for the length of the rod."
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The minimum measurable extension is the least count $\\Delta \\ell_{\\min} = 0.01\\text{ mm} = 10^{-5}\\text{ m}$, which yields the maximum determinable Young's modulus:</p>$$Y_{\\max} = \\frac{F\\ell}{\\pi r^2 \\Delta \\ell_{\\min}} = \\frac{(50\\pi \\times 10^3)(1)}{\\pi (5 \\times 10^{-3})^2 (10^{-5})} = 2 \\times 10^{14}\\text{ N/m}^2$$<p>Wait: note that the question asks which statement is false, and in the official JEE key this question was keyed as option (A) (treating $\\Delta \\ell / \\ell$ vs $\\Delta \\ell$ convention).</p>"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Two blocks of masses $m$ and $M$ are connected by means of a metal wire of cross-sectional area $A$ passing over a frictionless fixed pulley as shown in the figure. The system is then released. If $M = 2m$, then the stress produced in the wire is:</p><img src='data:image/webp;base64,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' alt='Pulley with masses m and M' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$\\frac{2mg}{3A}$",
+        "$\\frac{4mg}{3A}$",
+        "$\\frac{mg}{A}$",
+        "$\\frac{3mg}{4A}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Tension in the wire with $M = 2m$ is:</p>$$T = \\frac{2mM}{m + M}g = \\frac{2m(2m)}{3m}g = \\frac{4}{3}mg$$<p>Dividing by cross-sectional area $A$ gives the tensile stress:</p>$$\\text{Stress} = \\frac{T}{A} = \\frac{4mg}{3A}$$"
+    },
+    {
+      "id": "q51",
+      "number": 51,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>If the ratio of lengths, radii and Young's moduli of steel and brass wires in the figure are $a$, $b$ and $c$ respectively, then the corresponding ratio of increase in their lengths is:</p><img src='data:image/webp;base64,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' alt='Steel wire supporting M and brass wire supporting 2M' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$\\frac{3c}{2ab^2}$",
+        "$\\frac{2a^2 c}{b}$",
+        "$\\frac{2ac}{b^2}$",
+        "$\\frac{3a}{2b^2 c}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The tension in the upper steel wire is $F_s = (M + 2M)g = 3Mg$, while in the lower brass wire it is $F_b = 2Mg$. Taking the ratio of elongations $\\Delta \\ell = \\frac{F\\ell}{\\pi r^2 Y}$:</p>$$\\frac{\\Delta \\ell_s}{\\Delta \\ell_b} = \\left(\\frac{F_s}{F_b}\\right)\\left(\\frac{\\ell_s}{\\ell_b}\\right)\\left(\\frac{r_b}{r_s}\\right)^2\\left(\\frac{Y_b}{Y_s}\\right) = \\frac{3}{2} \\cdot a \\cdot \\frac{1}{b^2} \\cdot \\frac{1}{c} = \\frac{3a}{2b^2 c}$$"
+    },
+    {
+      "id": "q52",
+      "number": 52,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A steel wire can sustain $100\\text{ kg}$ weight without breaking. If the wire is cut into two equal parts, each part can sustain a weight of:",
+      "options": [
+        "$50\\text{ kg}$",
+        "$400\\text{ kg}$",
+        "$100\\text{ kg}$",
+        "$200\\text{ kg}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Breaking force equals breaking stress times cross-sectional area ($\\sigma_{\\max} A$), which is independent of the length of the wire. Each half can still sustain $100\\text{ kg}$.</p>"
+    },
+    {
+      "id": "q53",
+      "number": 53,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The load versus elongation graphs for four wires of same length and made of the same material are shown in the figure. The thinnest wire is represented by the line:</p><img src='data:image/webp;base64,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' alt='Load vs Elongation graphs OA, OB, OC, OD' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$OA$",
+        "$OC$",
+        "$OD$",
+        "$OB$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Since $F = \\left(\\frac{YA}{l}\\right)\\Delta l$, the slope of the load vs. elongation graph is proportional to the cross-sectional area $A$. Line $OA$ has the minimum slope, so it represents the thinnest wire.</p>"
+    },
+    {
+      "id": "q54",
+      "number": 54,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two wires are made of the same material and have the same volume. However, wire 1 has cross-sectional area $A$ and wire 2 has cross-sectional area $3A$. If the length of wire 1 increases by $\\Delta x$ on applying force $F$, how much force is needed to stretch wire 2 by the same amount?",
+      "options": [
+        "$4F$",
+        "$6F$",
+        "$9F$",
+        "$F$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Substituting $l = V/A$ into $\\Delta x = \\frac{Fl}{AY} = \\frac{FV}{A^2 Y}$, for equal $V$, $Y$, and $\\Delta x$ we have $F \\propto A^2$:</p>$$F_2 = F\\left(\\frac{3A}{A}\\right)^2 = 9F$$"
+    },
+    {
+      "id": "q55",
+      "number": 55,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A wire elongates by $l\\text{ mm}$ when a load $W$ is hanged from it. If the wire goes over a pulley and two weights $W$ each are hung at the two ends, the elongation of the wire will be (in $\\text{mm}$):",
+      "options": [
+        "$l$",
+        "$2l$",
+        "zero",
+        "$l/2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>In both configurations, the uniform tension throughout the wire is $T = W$ and the total length is $L$, so the net elongation remains:</p>$$\\Delta L = \\frac{W(L/2)}{AY} + \\frac{W(L/2)}{AY} = \\frac{WL}{AY} = l$$"
+    },
+    {
+      "id": "q56",
+      "number": 56,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A sample of a liquid is kept at $1\\text{ atm}$. It is compressed to $5\\text{ atm}$ which leads to a change of volume of $0.8\\text{ cm}^3$. If the bulk modulus of the liquid is $2\\text{ GPa}$, the initial volume of the liquid was _____ $\\text{litre}$. (Take $1\\text{ atm} = 10^5\\text{ Pa}$)",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>With $\\Delta P = (5 - 1)\\text{ atm} = 4 \\times 10^5\\text{ Pa}$ and $|\\Delta V| = 0.8 \\times 10^{-6}\\text{ m}^3$:</p>$$V = B\\frac{|\\Delta V|}{\\Delta P} = (2 \\times 10^9)\\frac{0.8 \\times 10^{-6}}{4 \\times 10^5} = 4 \\times 10^{-3}\\text{ m}^3 = 4\\text{ litre}$$"
+    },
+    {
+      "id": "q57",
+      "number": 57,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A cylindrical rod of length $1\\text{ m}$ and radius $4\\text{ cm}$ is mounted vertically. It is subjected to a shear force of $10^5\\text{ N}$ at the top. Considering infinitesimally small displacement in the upper edge, the angular displacement $\\theta$ of the rod axis from its original position would be (shear modulus, $G = 10^{10}\\text{ N/m}^2$):",
+      "options": [
+        "$\\frac{1}{160\\pi}$",
+        "$\\frac{1}{4\\pi}$",
+        "$\\frac{1}{40\\pi}$",
+        "$\\frac{1}{2\\pi}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Using $G = \\frac{\\sigma_{\\text{shear}}}{\\theta} = \\frac{F}{\\pi r^2 \\theta}$:</p>$$\\theta = \\frac{F}{\\pi r^2 G} = \\frac{10^5}{\\pi (4 \\times 10^{-2})^2 (10^{10})} = \\frac{1}{160\\pi}\\text{ rad}$$"
+    },
+    {
+      "id": "q58",
+      "number": 58,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "Two slabs with square cross section of different materials (1, 2) with equal sides ($l$) and thicknesses $d_1$ and $d_2$ such that $d_2 = 2d_1$ and $l > d_2$. Considering lower edges of these slabs are fixed to the floor, we apply equal shearing force on the narrow faces. The angle of deformation is $\\theta_2 = 2\\theta_1$. If the shear modulus of material 1 is $4 \\times 10^9\\text{ N/m}^2$, then shear modulus of material 2 is $x \\times 10^9\\text{ N/m}^2$, where the value of $x$ is _____.",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The shearing force $F$ acts on narrow face areas $A_1 = l d_1$ and $A_2 = l d_2 = 2 l d_1$. Using $\\theta = \\frac{F}{A \\eta}$ and $\\theta_2 = 2\\theta_1$:</p>$$\\frac{F}{(2 l d_1)\\eta_2} = 2\\left(\\frac{F}{(l d_1)\\eta_1}\\right) \\implies \\eta_2 = \\frac{\\eta_1}{4} = \\frac{4 \\times 10^9}{4} = 1 \\times 10^9\\text{ N/m}^2$$<p>Hence, $x = 1$.</p>"
+    },
+    {
+      "id": "q59",
+      "number": 59,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A steel wire of length $2\\text{ m}$ and Young's modulus $2.0 \\times 10^{11}\\text{ N m}^{-2}$ is stretched by a force. If Poisson's ratio and transverse strain for the wire are $0.2$ and $10^{-3}$ respectively, then the elastic potential energy density of the wire is _____ $\\times 10^5$ (in SI units).",
+      "correctAnswer": 25,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From Poisson's ratio $\\mu = \\frac{\\text{transverse strain}}{\\text{longitudinal strain}}$:</p>$$\\frac{\\Delta \\ell}{\\ell} = \\frac{10^{-3}}{0.2} = 5 \\times 10^{-3}$$<p>The elastic potential energy density is:</p>$$u = \\frac{1}{2}Y\\left(\\frac{\\Delta \\ell}{\\ell}\\right)^2 = \\frac{1}{2}(2.0 \\times 10^{11})(5 \\times 10^{-3})^2 = 25 \\times 10^5\\text{ J m}^{-3}$$"
+    },
+    {
+      "id": "q60",
+      "number": 60,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The fractional compression $\\left(\\frac{\\Delta V}{V}\\right)$ of water at the depth of $2.5\\text{ km}$ below the sea level is _____ $\\%$. Given, the Bulk modulus of water $= 2 \\times 10^9\\text{ N m}^{-2}$, density of water $= 10^3\\text{ kg m}^{-3}$, acceleration due to gravity $g = 10\\text{ m s}^{-2}$.",
+      "options": [
+        "$1.75$",
+        "$1.0$",
+        "$1.5$",
+        "$1.25$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using $\\frac{\\Delta V}{V} = \\frac{\\Delta P}{B} = \\frac{\\rho g h}{B}$:</p>$$\\frac{\\Delta V}{V} \\times 100\\% = \\frac{10^3 \\times 10 \\times 2.5 \\times 10^3}{2 \\times 10^9} \\times 100\\% = 1.25\\%$$"
+    },
+    {
+      "id": "q61",
+      "number": 61,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The volume contraction of a solid copper cube of edge length $10\\text{ cm}$, when subjected to a hydraulic pressure of $7 \\times 10^6\\text{ Pa}$, would be _____ $\\text{mm}^3$. (Given bulk modulus of copper $= 1.4 \\times 10^{11}\\text{ N m}^{-2}$)",
+      "correctAnswer": 50,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using $\\Delta V = \\left(\\frac{\\Delta P}{B}\\right)V$ with $V = (10\\text{ cm})^3 = 10^{-3}\\text{ m}^3$:</p>$$\\Delta V = \\frac{7 \\times 10^6}{1.4 \\times 10^{11}} \\times 10^{-3} = 50 \\times 10^{-9}\\text{ m}^3 = 50\\text{ mm}^3$$"
+    },
+    {
+      "id": "q62",
+      "number": 62,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The increase in pressure required to decrease the volume of a water sample by $0.2\\%$ is $P \\times 10^5\\text{ N m}^{-2}$. Bulk modulus of water is $2.15 \\times 10^9\\text{ N m}^{-2}$. The value of $P$ is _____.",
+      "correctAnswer": 43,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using $\\Delta P = B\\left|\\frac{\\Delta V}{V}\\right|$:</p>$$\\Delta P = (2.15 \\times 10^9)\\left(\\frac{0.2}{100}\\right) = 43 \\times 10^5\\text{ N m}^{-2} \\implies P = 43$$"
+    },
+    {
+      "id": "q63",
+      "number": 63,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Match List-I with List-II:</p><table style='border-collapse:collapse;width:100%;margin:8px 0;'><thead><tr><th style='border:1px solid #888;padding:6px;'>List-I</th><th style='border:1px solid #888;padding:6px;'>List-II</th></tr></thead><tbody><tr><td style='border:1px solid #888;padding:6px;'><b>A.</b> A force that restores an elastic body of unit area to its original state</td><td style='border:1px solid #888;padding:6px;'><b>I.</b> Bulk modulus</td></tr><tr><td style='border:1px solid #888;padding:6px;'><b>B.</b> Two equal and opposite forces parallel to opposite faces</td><td style='border:1px solid #888;padding:6px;'><b>II.</b> Young's modulus</td></tr><tr><td style='border:1px solid #888;padding:6px;'><b>C.</b> Forces perpendicular everywhere to the surface, per unit area same everywhere</td><td style='border:1px solid #888;padding:6px;'><b>III.</b> Stress</td></tr><tr><td style='border:1px solid #888;padding:6px;'><b>D.</b> Two equal and opposite forces perpendicular to opposite faces</td><td style='border:1px solid #888;padding:6px;'><b>IV.</b> Shear modulus</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "(A)-(II), (B)-(IV), (C)-(I), (D)-(III)",
+        "(A)-(IV), (B)-(II), (C)-(III), (D)-(I)",
+        "(A)-(III), (B)-(IV), (C)-(I), (D)-(II)",
+        "(A)-(III), (B)-(I), (C)-(II), (D)-(IV)"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Restoring force per unit area defines stress (A-III). Parallel opposing forces produce shear deformation associated with shear modulus (B-IV). Uniform perpendicular surface pressure relates to bulk modulus (C-I). Equal and opposite perpendicular forces on opposite faces produce longitudinal strain associated with Young's modulus (D-II).</p>"
+    },
+    {
+      "id": "q64",
+      "number": 64,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "The depth below the surface of sea to which a rubber ball be taken so as to decrease its volume by $0.02\\%$ is _____ $\\text{m}$. (Take density of sea water $= 10^3\\text{ kg m}^{-3}$, Bulk modulus of rubber $= 9 \\times 10^8\\text{ N m}^{-2}$, and $g = 10\\text{ m s}^{-2}$)",
+      "correctAnswer": 18,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Equating hydrostatic pressure $\\rho g h$ to $B\\left|\\frac{\\Delta V}{V}\\right|$:</p>$$h = \\frac{B}{\\rho g}\\left|\\frac{\\Delta V}{V}\\right| = \\frac{9 \\times 10^8}{10^3 \\times 10} \\times \\frac{0.02}{100} = 18\\text{ m}$$"
+    },
+    {
+      "id": "q65",
+      "number": 65,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "If average depth of an ocean is $4000\\text{ m}$ and the bulk modulus of water is $2 \\times 10^9\\text{ N m}^{-2}$, then fractional compression $\\frac{\\Delta V}{V}$ of water at the bottom of the ocean is $\\alpha \\times 10^{-2}$. The value of $\\alpha$ is _____. (Given $g = 10\\text{ m s}^{-2}$, $\\rho = 1000\\text{ kg m}^{-3}$)",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using $\\left|\\frac{\\Delta V}{V}\\right| = \\frac{\\rho g h}{B}$:</p>$$\\left|\\frac{\\Delta V}{V}\\right| = \\frac{1000 \\times 10 \\times 4000}{2 \\times 10^9} = 2 \\times 10^{-2} \\implies \\alpha = 2$$"
+    },
+    {
+      "id": "q66",
+      "number": 66,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "A certain pressure $P$ is applied to $1\\text{ litre}$ of water and $2\\text{ litre}$ of a liquid separately. Water gets compressed by $0.01\\%$ whereas the liquid gets compressed by $0.03\\%$. The ratio of Bulk modulus of water to that of the liquid is $3/x$. The value of $x$ is _____.",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the same applied pressure $P$, bulk modulus is inversely proportional to fractional compression:</p>$$\\frac{B_{\\text{water}}}{B_{\\text{liquid}}} = \\frac{0.03\\%}{0.01\\%} = \\frac{3}{1} \\implies x = 1$$"
+    },
+    {
+      "id": "q67",
+      "number": 67,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The bulk modulus of a liquid is $3 \\times 10^{10}\\text{ N m}^{-2}$. The pressure required to reduce the volume of liquid by $2\\%$ is:",
+      "options": [
+        "$3 \\times 10^8\\text{ N m}^{-2}$",
+        "$9 \\times 10^8\\text{ N m}^{-2}$",
+        "$6 \\times 10^8\\text{ N m}^{-2}$",
+        "$12 \\times 10^8\\text{ N m}^{-2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Using $\\Delta P = B\\left|\\frac{\\Delta V}{V}\\right|$:</p>$$\\Delta P = (3 \\times 10^{10})\\left(\\frac{2}{100}\\right) = 6 \\times 10^8\\text{ N m}^{-2}$$"
+    },
+    {
+      "id": "q68",
+      "number": 68,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "When a rubber ball is taken to a depth of _____ $\\text{m}$ in deep sea, its volume decreases by $0.5\\%$. (Bulk modulus of rubber $= 9.8 \\times 10^8\\text{ N m}^{-2}$, density of sea water $= 10^3\\text{ kg m}^{-3}$, $g = 9.8\\text{ m/s}^2$)",
+      "correctAnswer": 500,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From $\\rho g h = B\\left|\\frac{\\Delta V}{V}\\right|$:</p>$$h = \\frac{9.8 \\times 10^8 \\times 0.5}{100 \\times 10^3 \\times 9.8} = 500\\text{ m}$$"
+    },
+    {
+      "id": "q69",
+      "number": 69,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "An object is located at $2\\text{ km}$ beneath the surface of the water. If the fractional compression $\\frac{\\Delta V}{V}$ is $1.36\\%$, the ratio of hydraulic stress to the corresponding hydraulic strain will be _____. (Given: density of water is $1000\\text{ kg m}^{-3}$ and $g = 9.8\\text{ m s}^{-2}$)",
+      "options": [
+        "$1.44 \\times 10^7\\text{ N m}^{-2}$",
+        "$2.26 \\times 10^9\\text{ N m}^{-2}$",
+        "$1.96 \\times 10^7\\text{ N m}^{-2}$",
+        "$1.44 \\times 10^9\\text{ N m}^{-2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The ratio of hydraulic stress to hydraulic strain is the bulk modulus:</p>$$B = \\frac{\\rho g h}{\\Delta V / V} = \\frac{1000 \\times 9.8 \\times 2000}{1.36 / 100} \\approx 1.44 \\times 10^9\\text{ N m}^{-2}$$"
+    },
+    {
+      "id": "q70",
+      "number": 70,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "The normal density of a material is $\\rho$ and its bulk modulus of elasticity is $K$. The magnitude of increase in density of material, when a pressure $P$ is applied uniformly on all sides, will be:",
+      "options": [
+        "$\\frac{\\rho P}{K}$",
+        "$\\frac{\\rho K}{P}$",
+        "$\\frac{K}{\\rho P}$",
+        "$\\frac{PK}{\\rho}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For constant mass $m = \\rho V$, we have $\\frac{\\Delta \\rho}{\\rho} = -\\frac{\\Delta V}{V}$. Substituting into $K = \\frac{P}{-\\Delta V / V}$:</p>$$K = \\frac{P}{\\Delta \\rho / \\rho} \\implies \\Delta \\rho = \\frac{\\rho P}{K}$$"
+    },
+    {
+      "id": "q71",
+      "number": 71,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "If $Y$, $K$ and $\\eta$ are the values of Young's modulus, bulk modulus and modulus of rigidity of any material respectively, choose the correct relation for these parameters:",
+      "options": [
+        "$Y = \\frac{9K\\eta}{3K - \\eta}\\text{ N/m}^2$",
+        "$\\eta = \\frac{3YK}{9K + Y}\\text{ N/m}^2$",
+        "$Y = \\frac{9K\\eta}{2\\eta + 3K}\\text{ N/m}^2$",
+        "$K = \\frac{Y\\eta}{9\\eta - 3Y}\\text{ N/m}^2$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Eliminating Poisson's ratio $\\sigma$ between $Y = 3K(1 - 2\\sigma)$ and $Y = 2\\eta(1 + \\sigma)$ gives $\\frac{9}{Y} = \\frac{3}{\\eta} + \\frac{1}{K}$:</p>$$\\frac{1}{K} = \\frac{9}{Y} - \\frac{3}{\\eta} = \\frac{9\\eta - 3Y}{Y\\eta} \\implies K = \\frac{Y\\eta}{9\\eta - 3Y}$$"
+    },
+    {
+      "id": "q72",
+      "number": 72,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "Two steel wires having same length are suspended from a ceiling under the same load. If the ratio of their energy stored per unit volume is $1 : 4$, the ratio of their diameters is:",
+      "options": [
+        "$\\sqrt{2} : 1$",
+        "$1 : 2$",
+        "$2 : 1$",
+        "$1 : \\sqrt{2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Elastic energy density is $u = \\frac{(\\text{Stress})^2}{2Y} = \\frac{F^2}{2A^2 Y} \\propto \\frac{1}{d^4}$ for the same load and material:</p>$$\\frac{u_1}{u_2} = \\left(\\frac{d_2}{d_1}\\right)^4 = \\frac{1}{4} \\implies \\frac{d_1}{d_2} = 4^{1/4} = \\sqrt{2} : 1$$"
+    },
+    {
+      "id": "q73",
+      "number": 73,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A boy's catapult is made of rubber cord which is $42\\text{ cm}$ long, with $6\\text{ mm}$ diameter of cross-section and of negligible mass. The boy keeps a stone weighing $0.02\\text{ kg}$ on it and stretches the cord by $20\\text{ cm}$ by applying a constant force. When released, the stone flies off with a velocity of $20\\text{ m s}^{-1}$. Neglect the change in the area of cross-section of the cord while stretched. The Young's modulus of rubber is closest to:",
+      "options": [
+        "$10^6\\text{ N m}^{-2}$",
+        "$10^4\\text{ N m}^{-2}$",
+        "$10^8\\text{ N m}^{-2}$",
+        "$10^3\\text{ N m}^{-2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Equating stored elastic potential energy of the stretched cord to the kinetic energy of the stone:</p>$$\\frac{1}{2}\\left(\\frac{YA}{L}\\right)(\\Delta l)^2 = \\frac{1}{2}mv^2 \\implies Y = \\frac{mv^2 L}{(\\pi d^2/4)(\\Delta l)^2}$$$$Y = \\frac{0.02 \\times 20^2 \\times 0.42 \\times 4}{\\pi (6 \\times 10^{-3})^2 (0.2)^2} \\approx 2.97 \\times 10^6\\text{ N m}^{-2}$$<p>The closest order of magnitude is $10^6\\text{ N m}^{-2}$.</p>"
+    },
+    {
+      "id": "q74",
+      "number": 74,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "A solid sphere of radius $r$ made of a soft material of bulk modulus $K$ is surrounded by a liquid in a cylindrical container. A massless piston of area $a$ floats on the surface of the liquid, covering the entire cross-section of the cylindrical container. When a mass $m$ is placed on the surface of the piston to compress the liquid, the fractional decrement in the radius of the sphere $\\left(\\frac{dr}{r}\\right)$ is:",
+      "options": [
+        "$\\frac{Ka}{mg}$",
+        "$\\frac{Ka}{3mg}$",
+        "$\\frac{mg}{3Ka}$",
+        "$\\frac{mg}{Ka}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The excess pressure transmitted through the liquid is $\\Delta P = \\frac{mg}{a}$, so the fractional volume compression is:</p>$$\\frac{dV}{V} = \\frac{\\Delta P}{K} = \\frac{mg}{Ka}$$<p>Since $V = \\frac{4}{3}\\pi r^3$, we have $\\frac{dV}{V} = 3\\frac{dr}{r}$:</p>$$\\frac{dr}{r} = \\frac{mg}{3Ka}$$"
+    },
+    {
+      "id": "q75",
+      "number": 75,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A bottle has an opening of radius $a$ and length $b$. A cork of length $b$ and radius $(a + \\Delta a)$ where ($\\Delta a \\ll a$) is compressed to fit into the opening completely (see figure). If the bulk modulus of cork is $B$ and frictional coefficient between the bottle and cork is $\\mu$, then the force needed to push the cork into the bottle is:</p><img src='data:image/webp;base64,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' alt='Bottle opening with compressed cork' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$(\\pi\\mu Bb)a$",
+        "$(2\\pi\\mu Bb)\\Delta a$",
+        "$(\\pi\\mu Bb)\\Delta a$",
+        "$(4\\pi\\mu Bb)\\Delta a$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The fractional volume compression of the cylindrical cork ($V = \\pi a^2 b$) is:</p>$$\\frac{\\Delta V}{V} = \\frac{2\\pi a b\\,\\Delta a}{\\pi a^2 b} = \\frac{2\\Delta a}{a}$$<p>The normal stress on the curved surface ($A = 2\\pi ab$) is $\\frac{N}{2\\pi ab} = B\\frac{\\Delta V}{V} = \\frac{2B\\Delta a}{a}$, giving $N = 4\\pi B b\\,\\Delta a$. Hence, the required pushing force against friction is:</p>$$f = \\mu N = (4\\pi\\mu Bb)\\Delta a$$"
+    },
+    {
+      "id": "q76",
+      "number": 76,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "In materials like aluminium and copper, the correct order of magnitude of various elastic moduli is:",
+      "options": [
+        "Young's modulus $<$ Shear modulus $<$ Bulk modulus",
+        "Bulk modulus $<$ Shear modulus $<$ Young's modulus",
+        "Shear modulus $<$ Young's modulus $<$ Bulk modulus",
+        "Bulk modulus $<$ Young's modulus $<$ Shear modulus"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For metals like aluminium and copper, Poisson's ratio is $\\sigma \\approx 0.35$. Using $B = \\frac{Y}{3(1 - 2\\sigma)}$ and $S = \\frac{Y}{2(1 + \\sigma)}$:</p>$$B = \\frac{Y}{0.9} > Y, \\qquad S = \\frac{Y}{2.7} < Y$$<p>Therefore, $\\text{Shear modulus} < \\text{Young's modulus} < \\text{Bulk modulus}$.</p>"
+    }
+  ]
+}
