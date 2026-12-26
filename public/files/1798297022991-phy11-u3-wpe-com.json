@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "phy11-u3-wpe-com",
+  "title": "Class 11 Physics Unit 3: WPE, COM & Collisions",
+  "subject": "Physics",
+  "tags": [
+    "Class 11",
+    "JEE Main",
+    "JEE Adv",
+    "Unit 3"
+  ],
+  "version": 1,
+  "chapters": [
+    {
+      "id": "work-power-energy",
+      "title": "Work, Power & Energy",
+      "subtopics": [
+        "Work & WET",
+        "Conservative Forces & U(x)",
+        "Power & Chains"
+      ]
+    },
+    {
+      "id": "com-collisions",
+      "title": "Centre of Mass, Momentum & Collisions",
+      "subtopics": [
+        "COM Bodies & Cavity",
+        "Impulse & Momentum",
+        "1D/2D Collisions & Rocket"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "wpe-01",
+      "chapterId": "work-power-energy",
+      "topic": "Work by Constant & Variable Force",
+      "type": "formula",
+      "prompt": "Constant vs variable force se work done formula aur $F$-$x$ graph ka rule?",
+      "hint": "Signed area under $F$-$x$ curve!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 124\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u3-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u3-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u3-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u3-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><line x1=\"26\" y1=\"62\" x2=\"278\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#u3-k)\"/><line x1=\"26\" y1=\"100\" x2=\"26\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#u3-k)\"/><polygon points=\"46,62 90,22 140,22 166,62\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><polygon points=\"166,62 204,96 244,62\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"108\" y=\"46\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">+A₁</text><text x=\"204\" y=\"83\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">−A₂</text><text x=\"282\" y=\"66\" font-size=\"10\" fill=\"#1e293b\">x</text><text x=\"14\" y=\"18\" font-size=\"10\" fill=\"#1e293b\">F</text><text x=\"150\" y=\"110\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">W = A₁ − A₂ (signed area)</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$W = \\vec{F}\\cdot\\vec{s} = Fs\\cos\\theta, \\qquad W = \\int_{\\vec{r}_i}^{\\vec{r}_f} \\vec{F}\\cdot d\\vec{r}$$</p></div>",
+      "yaadRakhna": "Displacement $x$-axis ke ulta ho ($x_f < x_i$) toh upar wala area bhi negative count hota hai!"
+    },
+    {
+      "id": "wpe-02",
+      "chapterId": "work-power-energy",
+      "topic": "Work by Gravity & Spring",
+      "type": "formula",
+      "prompt": "Gravity aur Spring force ka work done ($x_i \\to x_f$)?",
+      "hint": "Dono conservative hain: $W_c = -\\Delta U$!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Force</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Work Done $W$</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Trap</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Gravity</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$-mg(y_f - y_i)$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Path independent</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Spring ($k$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$-\\frac{1}{2}k(x_f^2 - x_i^2)$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">NOT $(x_f-x_i)^2$!</td></tr></tbody></table><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Trap:</strong> First $x$ stretch mein $W$ lage toh next $x$ ($x\\to 2x$) mein <strong>$3W$</strong> lagta hai!</p></div>",
+      "yaadRakhna": "Work BY spring = $-\\Delta U_s$. Work done IN stretching (slowly) = $+\\Delta U_s$!"
+    },
+    {
+      "id": "wpe-03",
+      "chapterId": "work-power-energy",
+      "topic": "Work by Friction Trap",
+      "type": "trap",
+      "prompt": "Static aur kinetic friction ka work single body vs pure system par kya sign rakhta hai?",
+      "hint": "Ground frame vs moving block frame!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Friction</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Single Body</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">System Total</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Static ($f_s$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$+, -,$ or $0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>Always $0$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Kinetic ($f_k$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$+, -,$ or $0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>Always $< 0$</strong> ($-f_k s_{\\text{rel}}$)</td></tr></tbody></table>",
+      "yaadRakhna": "Block-on-block mein upar wale block par friction $+W$ karta hai — friction hamesha negative nahi hota!"
+    },
+    {
+      "id": "wpe-04",
+      "chapterId": "work-power-energy",
+      "topic": "Conservative Force Tests",
+      "type": "process",
+      "prompt": "Given 2D force $\\vec{F}(x,y)$ conservative hai ya nahi — instant test kaise karein?",
+      "hint": "Cross partial derivative equality check!",
+      "answerHtml": "<p style=\"text-align:center;margin:6px 0;\"><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">F_x, F_y nikalo</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Check ∂F_x/∂y = ∂F_y/∂x</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Equal ⇒ Conservative!</span></p><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\oint \\vec{F}\\cdot d\\vec{r} = 0, \\qquad \\vec{F} = -\\nabla U, \\qquad \\nabla\\times\\vec{F} = \\vec{0}$$</p></div>",
+      "yaadRakhna": "Central forces ($\\vec{F} = f(r)\\hat{r}$) hamesha conservative hote hain!"
+    },
+    {
+      "id": "wpe-05",
+      "chapterId": "work-power-energy",
+      "topic": "Work-Energy Theorem (WET)",
+      "type": "formula",
+      "prompt": "Work-Energy Theorem ki exact form aur kab Mechanical Energy Conservation valid hai?",
+      "hint": "WET hamesha valid hai (saare forces including pseudo force daalo!).",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$W_{\\text{all}} = W_c + W_{nc} + W_{\\text{ext}} = \\Delta K = K_f - K_i$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>MEC ($K_i+U_i = K_f+U_f$):</strong> Sirf tab lagta hai jab $W_{nc} = 0$ aur $W_{\\text{ext}} = 0$!</p></div>",
+      "yaadRakhna": "Friction ya external force dikhe toh seedha WET lagao: $W_c + W_{nc} + W_{\\text{ext}} = \\Delta K$!"
+    },
+    {
+      "id": "wpe-06",
+      "chapterId": "work-power-energy",
+      "topic": "KE & Momentum Relation Traps",
+      "type": "trap",
+      "prompt": "$K = \\frac{p^2}{2m}$ mein small % change vs large % change ke traps?",
+      "hint": "Small %: $\\%K \\approx 2\\,\\%p$. Large %: exact ratio!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$K = \\frac{p^2}{2m} \\implies p = \\sqrt{2mK}$$</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Trap:</strong> Momentum $100\\%$ badhe ($p\\to 2p$) toh $K \\to 4K \\implies \\mathbf{+300\\%}$ (not $200\\%$!). Small $2\\%$ badhe toh $K \\approx +4\\%$.</p></div>",
+      "yaadRakhna": "Same $p$ par halka mass ($m$ chhota) zyada KE rakhta hai; same $K$ par bhaari mass zyada $p$!"
+    },
+    {
+      "id": "wpe-07",
+      "chapterId": "work-power-energy",
+      "topic": "Potential Energy Curve U(x) & Equilibrium",
+      "type": "formula",
+      "prompt": "$U(x)$ vs $x$ graph se force aur Stable / Unstable / Neutral equilibrium kaise pehchante hain?",
+      "hint": "$F = -\\frac{dU}{dx}$ (negative slope)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 340 132\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u3-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u3-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u3-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u3-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><line x1=\"22\" y1=\"102\" x2=\"294\" y2=\"102\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#u3-k)\"/><line x1=\"26\" y1=\"112\" x2=\"26\" y2=\"10\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#u3-k)\"/><path d=\"M 38 82 C 72 8, 122 8, 152 54 C 180 96, 224 96, 250 48 L 284 48\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.3\"/><circle cx=\"96\" cy=\"26\" r=\"4\" fill=\"#dc2626\"/><text x=\"96\" y=\"14\" font-size=\"9.8\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Unstable (Max)</text><circle cx=\"204\" cy=\"84\" r=\"4\" fill=\"#15803d\"/><text x=\"204\" y=\"114\" font-size=\"9.8\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Stable (Min)</text><text x=\"270\" y=\"38\" font-size=\"9.5\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">Neutral</text><text x=\"298\" y=\"106\" font-size=\"10\" fill=\"#1e293b\">x</text><text x=\"16\" y=\"16\" font-size=\"10\" fill=\"#1e293b\">U</text></svg></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Equilibrium</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">$dU/dx$</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">$d^2U/dx^2$</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>Stable</strong> (valley)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$> 0$ (min $U$)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>Unstable</strong> (peak)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$< 0$ (max $U$)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>Neutral</strong> (flat)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$0$</td></tr></tbody></table>",
+      "yaadRakhna": "Stable equilibrium ke aas-paas small displacement karne par SHM hota hai: $\\omega = \\sqrt{\\frac{1}{m}\\frac{d^2U}{dx^2}}$!"
+    },
+    {
+      "id": "wpe-08",
+      "chapterId": "work-power-energy",
+      "topic": "Spring-Block Drop & Max Compression",
+      "type": "formula",
+      "prompt": "Mass $m$ ko height $h$ se vertical spring ($k$) par giraayein toh max compression $x_{\\max}$?",
+      "hint": "Top aur bottom dono par $K = 0 \\implies$ gravity loss = spring gain!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 300 136\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u3-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u3-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u3-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u3-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><rect x=\"74\" y=\"14\" width=\"32\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><text x=\"90\" y=\"29\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">m</text><line x1=\"90\" y1=\"36\" x2=\"90\" y2=\"56\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\" marker-end=\"url(#u3-r)\"/><text x=\"118\" y=\"48\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">drop h</text><polyline points=\"90,62 90,68 78,74 102,82 78,90 102,98 90,104 90,114\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"60\" y1=\"114\" x2=\"120\" y2=\"114\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"150\" y=\"80\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">mg(h + x_max) = ½ k x_max²</text><text x=\"150\" y=\"98\" font-size=\"9.5\" fill=\"#15803d\">h = 0 ⇒ x_max = 2mg/k</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$mg(h + x_{\\max}) = \\frac{1}{2}kx_{\\max}^2$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Classic case ($h = 0$):</strong> Just touch karke chhodo $\\implies x_{\\max} = \\frac{2mg}{k}$ (mean eqm $mg/k$ ka <strong>double</strong>!).</p></div>",
+      "yaadRakhna": "Slowly rakho = $mg/k$. Suddenly chhodo = $2mg/k$!"
+    },
+    {
+      "id": "wpe-09",
+      "chapterId": "work-power-energy",
+      "topic": "Power & Constant-Power Motion",
+      "type": "formula",
+      "prompt": "Instantaneous power aur constant power $P$ par rest se chalne wale mass ka $v(t)$ aur $x(t)$ scaling?",
+      "hint": "$P = Fv = mv\\frac{dv}{dt} = \\text{const}$ integrate karo!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$P_{\\text{inst}} = \\vec{F}\\cdot\\vec{v}, \\qquad P_{\\text{avg}} = \\frac{W}{t}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Constant $P$:</strong> $v \\propto t^{1/2}, \\qquad x \\propto t^{3/2}, \\qquad a \\propto t^{-1/2}, \\qquad v \\propto x^{1/3}$.</p></div>",
+      "yaadRakhna": "Constant power par $v = \\sqrt{\\frac{2Pt}{m}}$ aur $x = \\frac{2}{3}\\sqrt{\\frac{2P}{m}}\\,t^{3/2}$!"
+    },
+    {
+      "id": "wpe-10",
+      "chapterId": "work-power-energy",
+      "topic": "Chain Lifting Work Shortcut",
+      "type": "formula",
+      "prompt": "Table par rakhi chain ($M, L$) ka $1/n$ part neeche latak raha hai — upar kheenchne ka minimum work?",
+      "hint": "Hanging mass = $M/n$, COM lift height = $L/2n$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 300 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u3-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u3-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u3-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u3-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><rect x=\"20\" y=\"34\" width=\"140\" height=\"58\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"66\" y1=\"32\" x2=\"160\" y2=\"32\" stroke=\"#1d4ed8\" stroke-width=\"5\"/><line x1=\"160\" y1=\"32\" x2=\"160\" y2=\"86\" stroke=\"#dc2626\" stroke-width=\"5\"/><circle cx=\"160\" cy=\"59\" r=\"3.5\" fill=\"#f8fafc\"/><text x=\"180\" y=\"56\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">Mass = M/n</text><text x=\"180\" y=\"72\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">COM at L/2n below</text><text x=\"100\" y=\"22\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Chain length L</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$W = \\left(\\frac{M}{n}\\right)g\\left(\\frac{L}{2n}\\right) = \\frac{MgL}{2n^2}$$</p></div>",
+      "yaadRakhna": "Puri chain ($n=1$) ko vertical se horizontal laane mein work = $\\frac{MgL}{2}$!"
+    },
+    {
+      "id": "com-01",
+      "chapterId": "com-collisions",
+      "topic": "2-Particle COM Shortcut",
+      "type": "formula",
+      "prompt": "Do masses $m_1, m_2$ separation $d$ par hain — har mass se COM ka distance?",
+      "hint": "COM bhaari mass ke kareeb hota hai (inverse ratio)!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$r_1 = \\frac{m_2 d}{m_1 + m_2}, \\qquad r_2 = \\frac{m_1 d}{m_1 + m_2}, \\qquad m_1 r_1 = m_2 r_2$$</p></div>",
+      "yaadRakhna": "$r_1$ mein $m_2$ upar aata hai, $r_2$ mein $m_1$!"
+    },
+    {
+      "id": "com-02",
+      "chapterId": "com-collisions",
+      "topic": "Standard Bodies COM Master Table",
+      "type": "formula",
+      "prompt": "Semicircular ring/disc, hollow/solid hemisphere aur hollow/solid cone ke COM heights (base se)?",
+      "hint": "Hollow > Solid hamesha (mass door hota hai)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 360 124\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u3-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u3-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u3-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u3-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><path d=\"M 22 72 A 30 30 0 0 1 82 72\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><circle cx=\"52\" cy=\"52\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"52\" y=\"90\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Semi Ring</text><text x=\"52\" y=\"103\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">2R / π</text><path d=\"M 106 72 A 30 30 0 0 1 166 72 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"59\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"136\" y=\"90\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Semi Disc</text><text x=\"136\" y=\"103\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">4R / 3π</text><path d=\"M 192 72 A 30 30 0 0 1 252 72 Z\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"222\" cy=\"60\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"222\" y=\"90\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Solid Hemi</text><text x=\"222\" y=\"103\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">3R / 8</text><polygon points=\"274,72 326,72 300,24\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"300\" cy=\"60\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"300\" y=\"90\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Solid Cone</text><text x=\"300\" y=\"103\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">h / 4</text></svg></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Body</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">COM from base/center</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Semi Ring / Arc ($\\theta$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$2R/\\pi$ &nbsp; ($\\frac{R\\sin(\\theta/2)}{\\theta/2}$)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Semi Disc</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$4R/3\\pi$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Hollow / Solid Hemisphere</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$R/2$ &nbsp; / &nbsp; $3R/8$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Hollow / Solid Cone</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$h/3$ &nbsp; / &nbsp; $h/4$</td></tr></tbody></table>",
+      "yaadRakhna": "Hollow hemisphere ($R/2$) vs Solid ($3R/8$). Hollow cone ($h/3$) vs Solid ($h/4$) — triangular plate bhi $h/3$!"
+    },
+    {
+      "id": "com-03",
+      "chapterId": "com-collisions",
+      "topic": "Cavity / Removed Mass COM Trick",
+      "type": "process",
+      "prompt": "Disc ya sphere mein se circular/spherical cavity kaat dein toh naya COM kaise nikalte hain?",
+      "hint": "Cavity ko negative mass ($-m_2$) maan lo!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 310 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u3-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u3-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u3-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u3-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><circle cx=\"96\" cy=\"54\" r=\"44\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"54\" r=\"22\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><circle cx=\"96\" cy=\"54\" r=\"2.5\" fill=\"#1e293b\"/><circle cx=\"118\" cy=\"54\" r=\"2.5\" fill=\"#dc2626\"/><circle cx=\"76\" cy=\"54\" r=\"3.5\" fill=\"#15803d\"/><text x=\"158\" y=\"38\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">New COM shifts LEFT</text><text x=\"158\" y=\"56\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">r_cm = −m₂r₂ / (m₁−m₂)</text><text x=\"158\" y=\"74\" font-size=\"9.5\" fill=\"#64748b\">Treat cavity as −ve mass!</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\vec{r}_{\\text{cm}} = \\frac{m_1\\vec{r}_1 - m_2\\vec{r}_2}{m_1 - m_2}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>2D/3D Mass Trick:</strong> 2D sheet $\\implies m \\propto \\text{Area}$ ($R^2$). 3D solid $\\implies m \\propto \\text{Volume}$ ($R^3$)!</p></div>",
+      "yaadRakhna": "Naya COM hamesha cavity ke exact OPPOSITE side shift hota hai!"
+    },
+    {
+      "id": "com-04",
+      "chapterId": "com-collisions",
+      "topic": "Motion of COM & Man-Boat Shift",
+      "type": "formula",
+      "prompt": "External force zero ($F_{\\text{ext}}=0$) ho aur aadmi boat par $L$ distance chale toh boat kitni shift hogi?",
+      "hint": "$\\Delta x_{\\text{cm}} = 0 \\implies m_1 \\Delta x_1 + m_2 \\Delta x_2 = 0$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$x_{\\text{boat}} = \\frac{m_{\\text{man}} L}{m_{\\text{man}} + m_{\\text{boat}}}\\quad\\text{(opposite to man)}$$</p></div><p style='margin:3px 0;'><strong>•</strong> Projectile beech hawa mein phat jaye toh saare tukdon ka <strong>COM same parabola</strong> follow karega!</p>",
+      "yaadRakhna": "Internal forces (friction, explosion, spring) COM ki velocity ya acceleration kabhi nahi badal sakte!"
+    },
+    {
+      "id": "com-05",
+      "chapterId": "com-collisions",
+      "topic": "Impulse-Momentum Theorem",
+      "type": "formula",
+      "prompt": "Impulse $\\vec{J}$ ka formula aur ball wall se oblique angle $\\theta$ par elastic takraye toh $|\\Delta \\vec{p}|$?",
+      "hint": "Area under $F$-$t$ graph = Impulse = $\\Delta \\vec{p}$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\vec{J} = \\int \\vec{F}\\,dt = \\Delta\\vec{p} = m(\\vec{v}_f - \\vec{v}_i)$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Wall Rebound ($\\theta$ with normal):</strong> Normal component flip hota hai $\\implies |\\Delta p| = 2mv\\cos\\theta$ (parallel same rehta hai!).</p></div>",
+      "yaadRakhna": "Angle agar wall ke saath diya ho toh $\\cos$ ki jagah $\\sin$ aayega — normal check zaroor karo!"
+    },
+    {
+      "id": "com-06",
+      "chapterId": "com-collisions",
+      "topic": "Spring-Block System in COM Frame",
+      "type": "process",
+      "prompt": "Do blocks spring se jude hon ($m_1, m_2$, speeds $v_1, v_2$) — max compression kaise nikalte hain?",
+      "hint": "Max compression par dono ki velocity SAME ($v_{\\text{cm}}$) hoti hai!",
+      "answerHtml": "<p style=\"text-align:center;margin:6px 0;\"><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">v_rel = v₁ − v₂</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">μ = m₁m₂/(m₁+m₂)</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">½ μ v_rel² = ½ k x_max²</span></p><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\frac{1}{2}kx_{\\max}^2 = \\frac{1}{2}\\mu v_{\\text{rel}}^2, \\qquad \\mu = \\frac{m_1 m_2}{m_1 + m_2}$$</p></div>",
+      "yaadRakhna": "Reduced mass $\\mu$ se 2-body spring problem 1 line mein solve ho jata hai!"
+    },
+    {
+      "id": "com-07",
+      "chapterId": "com-collisions",
+      "topic": "Coefficient of Restitution (e)",
+      "type": "formula",
+      "prompt": "Coefficient of restitution $e$ ki definition aur 3 collision types?",
+      "hint": "$e = \\frac{\\text{separation speed}}{\\text{approach speed}}$ along Line of Impact!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$e = \\frac{v_2 - v_1}{u_1 - u_2}\\quad(\\text{along LOI})$$</p></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Collision Type</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">$e$</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">KE Conserved?</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Elastic</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$1$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Yes</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Inelastic</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$0 < e < 1$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">No (loss)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Perfectly Inelastic (stick)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Max loss!</td></tr></tbody></table>",
+      "yaadRakhna": "Linear momentum hamesha conserved hota hai — chahe collision elastic ho ya inelastic!"
+    },
+    {
+      "id": "com-08",
+      "chapterId": "com-collisions",
+      "topic": "1D Elastic Collision Special Cases",
+      "type": "formula",
+      "prompt": "Head-on 1D elastic collision ($e=1$) ke 3 instant shortcuts?",
+      "hint": "Equal mass → exchange! Light hits heavy → bounce back!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Case</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Outcome</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Equal mass ($m_1 = m_2$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Velocities <strong>swap</strong> ($v_1=u_2, v_2=u_1$)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Light hits heavy at rest ($m_1 \\ll m_2$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$v_1 \\approx -u_1, \\; v_2 \\approx 0$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Heavy hits light at rest ($m_1 \\gg m_2$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$v_1 \\approx u_1, \\; v_2 \\approx 2u_1$</td></tr></tbody></table>",
+      "yaadRakhna": "Bhaari truck ($m_1 \\gg m_2$) ruki hui bicycle ko $u$ se maare toh bicycle $2u$ se ud jaati hai!"
+    },
+    {
+      "id": "com-09",
+      "chapterId": "com-collisions",
+      "topic": "KE Loss in Inelastic Collision",
+      "type": "formula",
+      "prompt": "1D collision (restitution $e$) mein total kinetic energy loss $\\Delta K$ ka direct formula?",
+      "hint": "Reduced mass $\\mu$ aur $(1 - e^2)$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\Delta K_{\\text{loss}} = \\frac{1}{2}\\mu(1 - e^2)(u_1 - u_2)^2 = \\frac{1}{2}\\frac{m_1 m_2}{m_1 + m_2}(1 - e^2)(u_1 - u_2)^2$$</p></div>",
+      "yaadRakhna": "Ballistic pendulum / sticking ($e=0$): seedha $\\Delta K = \\frac{1}{2}\\mu(u_1-u_2)^2$!"
+    },
+    {
+      "id": "com-10",
+      "chapterId": "com-collisions",
+      "topic": "Oblique 2D Collision Rules",
+      "type": "process",
+      "prompt": "Smooth spheres ka 2D oblique collision kaise solve karte hain?",
+      "hint": "Tangent par velocity change NAHI hoti; saara game Line of Impact par!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 128\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u3-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u3-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u3-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u3-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><circle cx=\"96\" cy=\"60\" r=\"24\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"144\" cy=\"60\" r=\"24\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"20\" y1=\"60\" x2=\"290\" y2=\"60\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-dasharray=\"5,3\"/><line x1=\"120\" y1=\"14\" x2=\"120\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/><text x=\"220\" y=\"52\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">Line of Impact (LOI)</text><text x=\"128\" y=\"24\" font-size=\"9.5\" font-weight=\"700\" fill=\"#64748b\">Common Tangent (no J!)</text><text x=\"160\" y=\"106\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">e sirf LOI ke along lagao!</text></svg></div><p style='margin:3px 0;'><strong>1. Common Tangent:</strong> No impulse $\\implies v_{1\\parallel} = u_{1\\parallel}$ aur $v_{2\\parallel} = u_{2\\parallel}$ unchanged.</p><p style='margin:3px 0;'><strong>2. Line of Impact (LOI):</strong> Momentum conserve + $e = \\frac{v_{2\\perp}-v_{1\\perp}}{u_{1\\perp}-u_{2\\perp}}$ lagao.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Famous Result:</strong> Equal mass elastic oblique collision (one at rest) $\\implies$ dono $90^\\circ$ par jaate hain!</p></div>",
+      "yaadRakhna": "Stationary sphere ke against oblique takkar mein tangent velocity untouched rehti hai!"
+    },
+    {
+      "id": "com-11",
+      "chapterId": "com-collisions",
+      "topic": "Bouncing Ball (Height, Distance, Time)",
+      "type": "formula",
+      "prompt": "Height $h$ se drop ball ($e$) ke $n$-th bounce ki height, total distance aur total time?",
+      "hint": "Har bounce par speed $e$ times aur height $e^2$ times!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 340 124\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u3-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u3-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u3-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u3-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><line x1=\"16\" y1=\"100\" x2=\"310\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"56\" y1=\"18\" x2=\"56\" y2=\"100\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"56\" cy=\"18\" r=\"5\" fill=\"#1d4ed8\"/><path d=\"M 56 100 Q 94 -4 132 100\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2\"/><path d=\"M 132 100 Q 162 28 192 100\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"2\"/><path d=\"M 192 100 Q 214 58 236 100\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"44\" y=\"58\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"end\">h</text><text x=\"94\" y=\"42\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">e²h</text><text x=\"162\" y=\"58\" font-size=\"10\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">e⁴h</text><text x=\"275\" y=\"72\" font-size=\"9.8\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">hₙ = e²ⁿ h</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$h_n = e^{2n}h, \\qquad D_{\\text{total}} = h\\left(\\frac{1+e^2}{1-e^2}\\right), \\qquad T_{\\text{total}} = \\sqrt{\\frac{2h}{g}}\\left(\\frac{1+e}{1-e}\\right)$$</p></div>",
+      "yaadRakhna": "Distance mein $e^2$ aata hai; Time mein sirf $e$! Dono $\\frac{1+x}{1-x}$ pattern follow karte hain."
+    },
+    {
+      "id": "com-12",
+      "chapterId": "com-collisions",
+      "topic": "Rocket Propulsion (Variable Mass)",
+      "type": "formula",
+      "prompt": "Rocket thrust force aur gravity-free space mein velocity equation?",
+      "hint": "Thrust = $v_{\\text{rel}} \\left|\\frac{dm}{dt}\\right|$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$F_{\\text{thrust}} = v_{\\text{rel}}\\left(-\\frac{dm}{dt}\\right), \\qquad v = v_0 + v_{\\text{rel}}\\ln\\left(\\frac{m_0}{m}\\right)$$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Gravity ON:</strong> $v = v_0 + v_{\\text{rel}}\\ln\\left(\\frac{m_0}{m}\\right) - gt$ (aur lift-off ke liye $F_{\\text{thrust}} \\ge m_0 g$).</p></div>",
+      "yaadRakhna": "Rocket ka $v_{\\text{rel}}$ hamesha rocket ke respect mein exhaust gas ki speed hoti hai!"
+    }
+  ]
+}
