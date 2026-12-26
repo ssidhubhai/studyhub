@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "phy11-u4-rotation-gravitation",
+  "title": "Class 11 Physics Unit 4: Rotational Motion & Gravitation",
+  "subject": "Physics",
+  "tags": [
+    "Class 11",
+    "JEE Main",
+    "JEE Adv",
+    "Unit 4"
+  ],
+  "version": 1,
+  "chapters": [
+    {
+      "id": "rotational-motion",
+      "title": "Rotational Motion",
+      "subtopics": [
+        "MOI & Theorems",
+        "Torque, Toppling & Angular Momentum",
+        "Rolling Motion"
+      ]
+    },
+    {
+      "id": "gravitation",
+      "title": "Gravitation",
+      "subtopics": [
+        "Field, Potential & Graphs",
+        "Variation of g & Satellites",
+        "Kepler's Laws & Tunnel"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "rot-01",
+      "chapterId": "rotational-motion",
+      "topic": "Moment of Inertia Master Table",
+      "type": "formula",
+      "prompt": "Rod, Ring, Disc, Cylinder, Hollow & Solid Sphere ke standard MOI aur $k^2/R^2$ values?",
+      "hint": "Sabse bada $k^2/R^2$ = Ring ($1$), sabse chhota = Solid sphere ($2/5$)!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Body (through COM)</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">MOI $I$</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">$k^2/R^2$</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Rod (center / end)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$ML^2/12$ &nbsp;/&nbsp; $ML^2/3$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">—</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Ring / Hollow cyl</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$MR^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$1$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Disc / Solid cyl</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$\\frac{1}{2}MR^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$1/2$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Hollow sphere</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$\\frac{2}{3}MR^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$2/3$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Solid sphere</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$\\frac{2}{5}MR^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$2/5$</td></tr></tbody></table><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Ring/Disc diameter:</strong> $MR^2/2$ (ring), $MR^2/4$ (disc). Cone ($3MR^2/10$ solid).</p></div>",
+      "yaadRakhna": "Solid sphere ($0.4$) < Disc ($0.5$) < Hollow sphere ($0.67$) < Ring ($1.0$)!"
+    },
+    {
+      "id": "rot-02",
+      "chapterId": "rotational-motion",
+      "topic": "Parallel & Perpendicular Axis Theorems",
+      "type": "trap",
+      "prompt": "Parallel axis aur Perpendicular axis theorem lagane ki critical shart (condition) kya hai?",
+      "hint": "Perpendicular axis sirf 2D flat lamina ke liye hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 350 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u4-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u4-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u4-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u4-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><rect x=\"10\" y=\"10\" width=\"150\" height=\"86\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/><text x=\"85\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Parallel Axis (Any Body)</text><line x1=\"65\" y1=\"36\" x2=\"65\" y2=\"82\" stroke=\"#1e293b\" stroke-width=\"1.8\" stroke-dasharray=\"3,2\"/><line x1=\"115\" y1=\"36\" x2=\"115\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"65\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"#15803d\" stroke-width=\"1.6\"/><text x=\"90\" y=\"54\" font-size=\"9.5\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">d</text><text x=\"85\" y=\"92\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">I = I_cm + Md²</text><rect x=\"176\" y=\"10\" width=\"156\" height=\"86\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.3\"/><text x=\"254\" y=\"26\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">⊥ Axis (2D Lamina ONLY!)</text><ellipse cx=\"254\" cy=\"60\" rx=\"44\" ry=\"18\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><line x1=\"254\" y1=\"30\" x2=\"254\" y2=\"78\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"264\" y=\"39\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d4ed8\">z</text><text x=\"254\" y=\"92\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I_z = I_x + I_y</text></svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Double Trap:</strong> (1) Parallel axis mein ek axis <strong>COM se guzarna</strong> zaroori hai! (2) ⊥ axis theorem sphere/cylinder (3D) par lagana ILLEGAL hai!</p></div>",
+      "yaadRakhna": "$I_{\\text{other}} = I_{\\text{cm}} + Md^2$: kisi random axis se seedha dusre random axis par jump mat marna — pehle COM par aao!"
+    },
+    {
+      "id": "rot-03",
+      "chapterId": "rotational-motion",
+      "topic": "Cavity MOI Subtraction",
+      "type": "process",
+      "prompt": "Disc/plate mein hole ya cavity kaat dein toh bache hue hisse ka MOI kaise nikalte hain?",
+      "hint": "Same axis ke about $I_{\\text{rem}} = I_{\\text{full}} - I_{\\text{cavity}}$!",
+      "answerHtml": "<p style=\"text-align:center;margin:6px 0;\"><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">Same axis choose karo</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">I_cavity (parallel axis se)</span><span style=\"color:#1d4ed8;font-weight:700;margin:0 4px;\">→</span><span style=\"display:inline-block;background:#eff6ff;border:1px solid #93c5fd;color:#1e293b;padding:3px 7px;border-radius:5px;font-size:0.86em;font-weight:600;\">I_rem = I_full − I_cavity</span></p><p style='margin:3px 0;'><strong>•</strong> Mass ratio 2D lamina mein area ($\\propto R^2$) aur 3D mein volume ($\\propto R^3$) se lo!</p>",
+      "yaadRakhna": "MOI scalar additive hai — cavity ka MOI hamesha usi final axis ke about nikaal ke minus karo!"
+    },
+    {
+      "id": "rot-04",
+      "chapterId": "rotational-motion",
+      "topic": "Torque & Fixed-Axis Rotation",
+      "type": "formula",
+      "prompt": "Torque $\\vec{\\tau}$, lever arm $r_\\perp$, aur fixed-axis rotation equation?",
+      "hint": "Force line ko aage/peeche extend karke $\\perp$ distance nikalo!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\vec{\\tau} = \\vec{r}\\times\\vec{F} = F r_\\perp, \\qquad \\tau_{\\text{net}} = I\\alpha, \\qquad P_{\\text{rot}} = \\tau\\omega$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Hinge shortcut:</strong> Hinge point ke about torque lo — unknown hinge reaction force ($R_x, R_y$) ka torque $0$ ho jata hai!</p></div>",
+      "yaadRakhna": "Angular impulse $J_{\\text{ang}} = \\int \\tau\\,dt = \\Delta L$ (work $W = \\int \\tau\\,d\\theta$)."
+    },
+    {
+      "id": "rot-05",
+      "chapterId": "rotational-motion",
+      "topic": "Toppling vs Sliding Condition",
+      "type": "process",
+      "prompt": "Block (width $b$, height $h$, force $F$ at top) pehle topple karega ya slide?",
+      "hint": "Normal $N$ edge par shift ho jaye tab toppling shuru!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$F_{\\text{slide}} = \\mu mg, \\qquad F_{\\text{topple}} = mg\\left(\\frac{b}{2h}\\right)$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Check:</strong> $\\mu < \\frac{b}{2h} \\implies$ <strong>slides first</strong>. &nbsp; $\\mu > \\frac{b}{2h} \\implies$ <strong>topples first</strong>!</p></div>",
+      "yaadRakhna": "Patla aur ooncha block ($b/2h$ chhota) easily topple kar jata hai!"
+    },
+    {
+      "id": "rot-06",
+      "chapterId": "rotational-motion",
+      "topic": "Rod Release & Hinge Reaction",
+      "type": "formula",
+      "prompt": "Horizontal hinged rod ($M, L$) ko chhodne par JUST AFTER $\\alpha$ aur hinge force?",
+      "hint": "$\\tau = Mg(L/2) = (ML^2/3)\\alpha$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\alpha = \\frac{3g}{2L}, \\qquad a_{\\text{cm}} = \\frac{3g}{4}, \\qquad N_{\\text{hinge}} = \\frac{Mg}{4}\\text{ (up)}$$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Tip trap:</strong> Free end ka acceleration $a_{\\text{tip}} = \\alpha L = \\mathbf{\\frac{3g}{2} > g}$ (g se bhi tezz girta hai!).</p></div>",
+      "yaadRakhna": "Hinge ke just after rod ke tip par rakha coin hawa mein chhoot jata hai kyunki $a_{\\text{tip}} = 1.5g > g$!"
+    },
+    {
+      "id": "rot-07",
+      "chapterId": "rotational-motion",
+      "topic": "Angular Momentum & Conservation",
+      "type": "formula",
+      "prompt": "Moving rigid body ka total angular momentum $\\vec{L}$ aur kab conserved rehta hai?",
+      "hint": "Orbital + Spin part!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\vec{L} = m(\\vec{r}_{\\text{cm}}\\times\\vec{v}_{\\text{cm}}) + I_{\\text{cm}}\\vec{\\omega}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Conservation:</strong> $\\tau_{\\text{ext}} = 0 \\implies I_1\\omega_1 = I_2\\omega_2$ (ice skater arms close $\\implies I$ down, $\\omega$ up, KE badhti hai!).</p></div>",
+      "yaadRakhna": "Collision (bullet hits rod) mein hinge ke about $\\tau_{\\text{hinge}} = 0 \\implies L$ hinge ke about conserved (linear $p$ nahi!)."
+    },
+    {
+      "id": "rot-08",
+      "chapterId": "rotational-motion",
+      "topic": "Pure Rolling Kinematics & ICOR",
+      "type": "formula",
+      "prompt": "Pure rolling (no slipping) conditions aur sphere ke top, center, side, bottom point speeds?",
+      "hint": "Bottom point instant rest ($v = 0$) par hota hai = ICOR!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 310 144\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u4-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u4-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u4-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u4-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><circle cx=\"110\" cy=\"66\" r=\"46\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"14\" y1=\"112\" x2=\"240\" y2=\"112\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"110\" y1=\"20\" x2=\"180\" y2=\"20\" stroke=\"#15803d\" stroke-width=\"2.2\" marker-end=\"url(#u4-g)\"/><text x=\"188\" y=\"24\" font-size=\"10.5\" font-weight=\"700\" fill=\"#15803d\">Top: 2v</text><line x1=\"110\" y1=\"66\" x2=\"152\" y2=\"66\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#u4-b)\"/><text x=\"160\" y=\"70\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">COM: v</text><circle cx=\"110\" cy=\"112\" r=\"4\" fill=\"#dc2626\"/><text x=\"110\" y=\"128\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">ICOR: v = 0 (pure roll)</text><text x=\"58\" y=\"70\" font-size=\"9.5\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"end\">Side: √2 v</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$v_{\\text{cm}} = \\omega R, \\qquad a_{\\text{cm}} = \\alpha R, \\qquad v_P = \\omega \\cdot (\\text{dist from ICOR})$$</p></div>",
+      "yaadRakhna": "ICOR (bottom contact point) se kisi bhi point ki doori $r_P$ naapo — speed seedha $v_P = \\omega r_P$!"
+    },
+    {
+      "id": "rot-09",
+      "chapterId": "rotational-motion",
+      "topic": "Rolling Kinetic Energy Fractions",
+      "type": "formula",
+      "prompt": "Pure rolling body ki total KE aur Rotational/Translational fraction?",
+      "hint": "Factor $(1 + \\beta)$ jahan $\\beta = k^2/R^2$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$K_{\\text{total}} = \\frac{1}{2}mv^2(1 + \\beta), \\qquad \\frac{K_{\\text{rot}}}{K_{\\text{total}}} = \\frac{\\beta}{1 + \\beta}$$</p></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Body</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">$\\beta = k^2/R^2$</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">$K_{\\text{rot}} / K_{\\text{tot}}$</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Ring</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">1</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$1/2$ (50%)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Disc</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$1/2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$1/3$ (33%)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Solid sphere</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$2/5$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$2/7$ (28.6%)</td></tr></tbody></table>",
+      "yaadRakhna": "Ring ki aadhi energy rotation mein aur aadhi translation mein hoti hai!"
+    },
+    {
+      "id": "rot-10",
+      "chapterId": "rotational-motion",
+      "topic": "Rolling Down Rough Incline",
+      "type": "formula",
+      "prompt": "Rough incline ($\\theta$) par pure rolling body ka acceleration, min $\\mu$, aur racing order?",
+      "hint": "Friction static hai ($f$ upar lagta hai) — mechanical energy conserved!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 132\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u4-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u4-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u4-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u4-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><polygon points=\"24,104 260,104 260,24\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"144\" cy=\"44\" r=\"18\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"138\" y1=\"60\" x2=\"178\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#u4-r)\"/><text x=\"184\" y=\"46\" font-size=\"9.8\" font-weight=\"700\" fill=\"#dc2626\">f (UP!)</text><text x=\"64\" y=\"98\" font-size=\"10\" font-weight=\"700\" fill=\"#1e293b\">θ</text><text x=\"186\" y=\"88\" font-size=\"9.8\" font-weight=\"700\" fill=\"#15803d\">Sphere beats Disc beats Ring!</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$a = \\frac{g\\sin\\theta}{1 + \\beta}, \\qquad f = \\frac{\\beta}{1+\\beta}mg\\sin\\theta, \\qquad \\mu_{\\min} = \\frac{\\beta}{1+\\beta}\\tan\\theta$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Race Winner (smallest $\\beta$):</strong> Block (smooth) > <strong>Solid Sphere</strong> > Disc > Hollow Sphere > Ring!</p></div>",
+      "yaadRakhna": "Pure rolling mein incline par friction zero work karta hai ($v_{\\text{contact}} = 0$) — energy loss nahi hota!"
+    },
+    {
+      "id": "rot-11",
+      "chapterId": "rotational-motion",
+      "topic": "Friction Direction with Force F at Height h",
+      "type": "trap",
+      "prompt": "Ground par rakhe wheel ko center se height $h$ upar force $F$ lagayein toh friction forward ya backward?",
+      "hint": "Zero friction sweet spot $h = \\frac{k^2}{R}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 130\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u4-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u4-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u4-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u4-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><circle cx=\"100\" cy=\"64\" r=\"42\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"20\" y1=\"106\" x2=\"210\" y2=\"106\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"100\" y1=\"36\" x2=\"162\" y2=\"36\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#u4-b)\"/><text x=\"168\" y=\"40\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">F at h</text><line x1=\"100\" y1=\"64\" x2=\"100\" y2=\"36\" stroke=\"#b45309\" stroke-width=\"1.6\" stroke-dasharray=\"3,2\"/><text x=\"92\" y=\"54\" font-size=\"9.5\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"end\">h</text><text x=\"200\" y=\"70\" font-size=\"9.8\" font-weight=\"700\" fill=\"#15803d\">h = k²/R ⇒ f = 0</text><text x=\"200\" y=\"86\" font-size=\"9.5\" fill=\"#dc2626\">h &gt; k²/R ⇒ f fwd</text><text x=\"200\" y=\"100\" font-size=\"9.5\" fill=\"#1d4ed8\">h &lt; k²/R ⇒ f bwd</text></svg></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Height $h$</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Static Friction Direction</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$h > k^2/R$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>Forward</strong> (aage)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$h = k^2/R$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>ZERO</strong> ($f = 0$!)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$h < k^2/R$ (e.g. at center)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\"><strong>Backward</strong> (peeche)</td></tr></tbody></table>",
+      "yaadRakhna": "Solid sphere ke liye $h = 2R/5$ aur disc ke liye $h = R/2$ par friction EXACT zero!"
+    },
+    {
+      "id": "rot-12",
+      "chapterId": "rotational-motion",
+      "topic": "Rotation vs Translation Analogy",
+      "type": "formula",
+      "prompt": "Translational aur Rotational mechanics ke quick dictionary mapping?",
+      "hint": "$m\\to I, \\; v\\to\\omega, \\; a\\to\\alpha, \\; F\\to\\tau$!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Translation</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Rotation</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$p = mv, \\; F = ma$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$L = I\\omega, \\; \\tau = I\\alpha$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$K = \\frac{1}{2}mv^2 = \\frac{p^2}{2m}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$K = \\frac{1}{2}I\\omega^2 = \\frac{L^2}{2I}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$W = \\int F\\,dx, \\; P = Fv$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$W = \\int \\tau\\,d\\theta, \\; P = \\tau\\omega$</td></tr></tbody></table>",
+      "yaadRakhna": "Har linear formula mein sirf symbol swap karo — ek bhi rotational formula alag se rattna nahi padega!"
+    },
+    {
+      "id": "grv-01",
+      "chapterId": "gravitation",
+      "topic": "Gravitation vs Electrostatics Analogy",
+      "type": "formula",
+      "prompt": "Electrostatics se Gravitation ke direct formula mapping?",
+      "hint": "Replace $k \\to G$, $q \\to m$ (only attraction $\\implies$ extra minus sign in $U, V$!).",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Quantity</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Electrostatics</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Gravitation</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Constant</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$k = 1/4\\pi\\varepsilon_0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$G = 6.67\\times 10^{-11}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Potential $V$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$+kQ/r$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$-GM/r$ (always −ve!)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Energy $U$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$+kq_1q_2/r$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$-Gm_1m_2/r$</td></tr></tbody></table>",
+      "yaadRakhna": "Gravity hamesha attractive hai, isliye $V$ aur $U$ infinity ke respect mein hamesha NEGATIVE hote hain!"
+    },
+    {
+      "id": "grv-02",
+      "chapterId": "gravitation",
+      "topic": "Field E(r) & Potential V(r) of Solid Sphere",
+      "type": "formula",
+      "prompt": "Uniform solid sphere ($M, R$) ke inside ($r<R$) aur outside ($r\\ge R$) field $E$ aur potential $V$?",
+      "hint": "Center par $E = 0$, par $V = -\\frac{3GM}{2R}$ (max magnitude!).",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 350 124\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u4-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u4-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u4-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u4-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><line x1=\"20\" y1=\"90\" x2=\"150\" y2=\"90\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#u4-k)\"/><line x1=\"20\" y1=\"90\" x2=\"20\" y2=\"14\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#u4-k)\"/><line x1=\"20\" y1=\"90\" x2=\"68\" y2=\"24\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><path d=\"M 68 24 Q 90 74 144 82\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><text x=\"68\" y=\"104\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">R</text><text x=\"86\" y=\"114\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">E(r) Solid Sphere</text><line x1=\"190\" y1=\"22\" x2=\"320\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#u4-k)\"/><line x1=\"190\" y1=\"100\" x2=\"190\" y2=\"14\" stroke=\"#1e293b\" stroke-width=\"1.6\" marker-end=\"url(#u4-k)\"/><path d=\"M 190 88 Q 214 86 238 64 Q 262 34 316 26\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"238\" y=\"15\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">R</text><text x=\"256\" y=\"112\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">V(r) (−1.5 GM/R at 0)</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$E_{\\text{in}} = \\frac{GMr}{R^3}, \\quad E_{\\text{out}} = \\frac{GM}{r^2}, \\quad V_{\\text{in}} = -\\frac{GM}{2R^3}(3R^2 - r^2)$$</p></div>",
+      "yaadRakhna": "Hollow shell ke andar: $E = 0$ aur $V = -\\frac{GM}{R} = \\text{constant}$!"
+    },
+    {
+      "id": "grv-03",
+      "chapterId": "gravitation",
+      "topic": "Variation of g (Height, Depth, Latitude)",
+      "type": "formula",
+      "prompt": "Height $h$, depth $d$, aur latitude $\\lambda$ (Earth rotation $\\omega$) ke saath $g$ kaise badalta hai?",
+      "hint": "Small $h$ mein $2h/R$, depth mein $d/R$ — height par $g$ double rate se ghatta hai!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Factor</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Formula</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Height $h$ (exact)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$g' = g\\left(\\frac{R}{R+h}\\right)^2$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Height $h \\ll R$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Depth $d$ (exact)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$g' = g\\left(1 - \\frac{d}{R}\\right)$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Latitude $\\lambda$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">$g' = g - \\omega^2 R\\cos^2\\lambda$</td></tr></tbody></table>",
+      "yaadRakhna": "Poles ($\\lambda = 90^\\circ$) par rotation ka zero effect; Equator ($\\lambda = 0^\\circ$) par max reduction $\\omega^2 R$!"
+    },
+    {
+      "id": "grv-04",
+      "chapterId": "gravitation",
+      "topic": "Gravitational Potential Energy Change",
+      "type": "trap",
+      "prompt": "Surface se height $h$ tak mass $m$ le jaane mein exact $\\Delta U$ formula (kab $mgh$ fail hota hai)?",
+      "hint": "$h$ comparable to $R$ ho toh $\\Delta U = \\frac{mgh}{1 + h/R}$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\Delta U = \\frac{mgh}{1 + h/R}$$</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Trap:</strong> $h = R$ par work $mgR$ nahi, <strong>$\\frac{1}{2}mgR$</strong> hota hai!</p></div>",
+      "yaadRakhna": "Jab $h \\ll R$ tabhi $\\Delta U \\approx mgh$ use karo; $h = R, 2R$ jaise data par exact formula lagao!"
+    },
+    {
+      "id": "grv-05",
+      "chapterId": "gravitation",
+      "topic": "Escape Velocity & Speed at Infinity",
+      "type": "formula",
+      "prompt": "Escape velocity $v_e$ aur agar $v > v_e$ se launch karein toh infinity par speed $v_\\infty$?",
+      "hint": "Energy conserve karo: $\\frac{1}{2}mv^2 - \\frac{1}{2}mv_e^2 = \\frac{1}{2}mv_\\infty^2$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR} \\approx 11.2\\text{ km/s}, \\qquad v_\\infty = \\sqrt{v^2 - v_e^2}$$</p></div>",
+      "yaadRakhna": "Escape velocity launch mass $m$ aur launch angle $\\theta$ dono se independent hoti hai!"
+    },
+    {
+      "id": "grv-06",
+      "chapterId": "gravitation",
+      "topic": "Satellite Motion & Energy Ratios",
+      "type": "formula",
+      "prompt": "Circular orbit ($r$) mein satellite ki $v_o$, $T$, aur $K : U : E$ energy ratios?",
+      "hint": "$v_e = \\sqrt{2}\\,v_o$ (surface ke close)!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$v_o = \\sqrt{\\frac{GM}{r}}, \\qquad T = \\frac{2\\pi r^{3/2}}{\\sqrt{GM}}, \\qquad E = -\\frac{GMm}{2r}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'><strong>Ratio Lock:</strong> $K = +\\frac{GMm}{2r}$, &nbsp; $U = -\\frac{GMm}{r}$, &nbsp; $E = -K = \\frac{U}{2}$. &nbsp; Binding Energy $= -E = +K$.</p></div>",
+      "yaadRakhna": "Air drag se satellite ki radius $r$ ghatti hai $\\implies$ $E$ ghatti hai, par <strong>speed $v_o$ aur KE badhti hai</strong>!"
+    },
+    {
+      "id": "grv-07",
+      "chapterId": "gravitation",
+      "topic": "Geostationary vs Polar Satellite",
+      "type": "formula",
+      "prompt": "Geostationary aur Polar satellites ka key difference?",
+      "hint": "Geostationary: $T = 24$ hr, equatorial plane, $h \\approx 36,000$ km!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><thead><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Feature</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Geostationary</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 7px;text-align:left;font-size:0.88em;color:#1e293b;\">Polar</th></tr></thead><tbody><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Time period</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">24 hours</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">~100 min</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Height $h$</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">~36,000 km</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">500–800 km</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Plane</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Equatorial (W→E)</td><td style=\"border:1px solid #cbd5e1;padding:4px 7px;font-size:0.88em;color:#1e293b;\">Passes over poles</td></tr></tbody></table>",
+      "yaadRakhna": "Geostationary satellite ke andar har cheez weightless hoti hai kyunki $N = 0$ (free fall toward Earth)!"
+    },
+    {
+      "id": "grv-08",
+      "chapterId": "gravitation",
+      "topic": "Kepler's 3 Laws & Perihelion/Aphelion",
+      "type": "formula",
+      "prompt": "Kepler's 3 laws aur elliptical orbit mein perihelion vs aphelion speed relation?",
+      "hint": "Angular momentum conserved: $r_1 v_1 = r_2 v_2$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 320 130\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u4-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u4-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u4-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u4-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><ellipse cx=\"150\" cy=\"60\" rx=\"112\" ry=\"44\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"60\" r=\"8\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"90\" y=\"80\" font-size=\"9.5\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"middle\">Sun</text><circle cx=\"38\" cy=\"60\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"36\" y=\"48\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Peri (v_max)</text><circle cx=\"262\" cy=\"60\" r=\"4.5\" fill=\"#1d4ed8\"/><text x=\"256\" y=\"48\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Aph (v_min)</text><text x=\"150\" y=\"118\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">r₁v₁ = r₂v₂  |  dA/dt = L / 2m</text></svg></div><p style='margin:3px 0;'><strong>1.</strong> Elliptical orbit, Sun at one focus.</p><p style='margin:3px 0;'><strong>2.</strong> $\\frac{dA}{dt} = \\frac{L}{2m} = \\text{const}$ (equal areas in equal time).</p><p style='margin:3px 0;'><strong>3.</strong> $T^2 \\propto a^3$ (semi-major axis $a = \\frac{r_1+r_2}{2}$).</p>",
+      "yaadRakhna": "Sun ke kareeb (perihelion) planet fast chalta hai; door (aphelion) slow!"
+    },
+    {
+      "id": "grv-09",
+      "chapterId": "gravitation",
+      "topic": "Cavity in Solid Sphere",
+      "type": "formula",
+      "prompt": "Uniform solid sphere ($\\rho$) ke andar spherical cavity (center offset $\\vec{c}$) mein gravitational field?",
+      "hint": "Constant uniform field hota hai, har point par exact same!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 300 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\"><defs><marker id=\"u4-k\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1e293b\"/></marker><marker id=\"u4-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#1d4ed8\"/></marker><marker id=\"u4-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#dc2626\"/></marker><marker id=\"u4-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#15803d\"/></marker><marker id=\"u4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,1 L9,5 L0,9 z\" fill=\"#b45309\"/></marker></defs><circle cx=\"90\" cy=\"54\" r=\"42\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"50\" r=\"18\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"90\" y1=\"54\" x2=\"108\" y2=\"50\" stroke=\"#15803d\" stroke-width=\"2\" marker-end=\"url(#u4-g)\"/><text x=\"150\" y=\"46\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">Uniform field inside!</text><text x=\"150\" y=\"64\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">g = (4/3)πGρ c⃗</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$\\vec{g}_{\\text{cavity}} = \\frac{4}{3}\\pi G\\rho\\,\\vec{c}\\quad(\\text{independent of cavity radius!})$$</p></div>",
+      "yaadRakhna": "Cavity kitni bhi chhoti ya badi ho, andar field uniform aur $\\vec{O\\to O'}$ ke parallel hota hai!"
+    },
+    {
+      "id": "grv-10",
+      "chapterId": "gravitation",
+      "topic": "Tunnel Through Earth (SHM)",
+      "type": "formula",
+      "prompt": "Earth ke through smooth straight tunnel (diameter ya chord!) mein ball drop karein toh time period $T$?",
+      "hint": "Restoring force $= -\\frac{mg}{R}x \\implies$ SHM!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:0 6px 6px 0;margin:6px 0;\"><p style='margin:0;'>$$T = 2\\pi\\sqrt{\\frac{R}{g}} \\approx 84.6\\text{ min}\\quad(\\text{same for ANY straight chord!})$$</p></div>",
+      "yaadRakhna": "Tunnel center se jaye ya side chord se, time period hamesha $84.6$ min — close Earth satellite ke exact barabar!"
+    }
+  ]
+}
