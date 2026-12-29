@@ -1,0 +1,363 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-15-matrices-determinants",
+  "title": "15. Matrices & Determinants",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Matrices & Determinants",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Matrices & Determinants"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 27 Jul, 2022 (I)",
+      "questionHtml": "Let $S$ be the set containing all $3 \\times 3$ matrices with entries from $\\{-1, 0, 1\\}$. The total number of matrices $A \\in S$ such that the sum of all the diagonal elements of $A^T A$ is $6$ is ________.",
+      "correctAnswer": 5376,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For any matrix $A = [a_{ij}]_{3 \\times 3}$, the trace of $A^T A$ equals the sum of squares of all $9$ entries:</p>$$\\operatorname{tr}(A^T A) = \\sum_{i=1}^{3}\\sum_{j=1}^{3} a_{ij}^2 = 6$$<p>Since $a_{ij} \\in \\{-1, 0, 1\\}$, we have $a_{ij}^2 \\in \\{0, 1\\}$. Thus exactly $6$ entries must be $\\pm 1$ and the remaining $3$ entries must be $0$.</p>$$\\text{Number of matrices} = \\binom{9}{6} \\times 2^6 = 84 \\times 64 = 5376$$$$5376$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 27 Jan, 2024 (I)",
+      "questionHtml": "Consider the matrix $f(x) = \\begin{bmatrix} \\cos x & -\\sin x & 0 \\\\ \\sin x & \\cos x & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$. Given below are two statements:<br>Statement I: $f(-x)$ is the inverse of the matrix $f(x)$.<br>Statement II: $f(x)\\,f(y) = f(x+y)$.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are true"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Multiply $f(x)$ and $f(y)$ using the angle addition identities:</p>$$f(x)\\,f(y) = \\begin{bmatrix} \\cos(x+y) & -\\sin(x+y) & 0 \\\\ \\sin(x+y) & \\cos(x+y) & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} = f(x+y)$$<p>Hence Statement II is true. Setting $y = -x$ gives:</p>$$f(x)\\,f(-x) = f(0) = I$$<p>Therefore $f(-x) = [f(x)]^{-1}$, so Statement I is also true.</p>$$\\text{Both Statement I and Statement II are true}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2023 (I)",
+      "questionHtml": "If $A$ and $B$ are two non-zero $n \\times n$ matrices such that $A^2 + B = A^2 B$, then",
+      "options": [
+        "$AB = I$",
+        "$A^2 B = I$",
+        "$A^2 = I$ or $B = I$",
+        "$A^2 B = B A^2$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Rearrange the given equation by adding $I$ to both sides:</p>$$A^2 B - A^2 - B + I = I \\implies (A^2 - I)(B - I) = I$$<p>Since $(A^2 - I)$ and $(B - I)$ are square matrices whose product is $I$, they are inverses of each other and therefore commute:</p>$$(B - I)(A^2 - I) = I \\implies B A^2 - A^2 - B + I = I$$$$B A^2 = A^2 + B = A^2 B$$$$A^2 B = B A^2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "Let the matrix $A = \\begin{bmatrix} 1 & 0 & 0 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 0 \\end{bmatrix}$ satisfy $A^n = A^{n-2} + A^2 - I$ for $n \\ge 3$. Then the sum of all the elements of $A^{50}$ is:",
+      "options": [
+        "$53$",
+        "$52$",
+        "$39$",
+        "$44$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Telescope the recurrence $A^k - A^{k-2} = A^2 - I$ over even indices $k = 4, 6, \\dots, 50$ ($24$ steps):</p>$$A^{50} - A^2 = 24(A^2 - I) \\implies A^{50} = 25A^2 - 24I$$<p>Compute $A^2$:</p>$$A^2 = \\begin{bmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}$$<p>Therefore:</p>$$A^{50} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 25 & 1 & 0 \\\\ 25 & 0 & 1 \\end{bmatrix}$$<p>Summing all entries gives $1 + 25 + 1 + 25 + 1$:</p>$$53$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "Let $A = \\begin{bmatrix} \\alpha & -1 \\\\ 6 & \\beta \\end{bmatrix}$, $\\alpha > 0$, such that $\\det(A) = 0$ and $\\alpha + \\beta = 1$. If $I$ denotes the $2 \\times 2$ identity matrix, then the matrix $(I + A)^8$ is:",
+      "options": [
+        "$\\begin{bmatrix} 4 & -1 \\\\ 6 & -1 \\end{bmatrix}$",
+        "$\\begin{bmatrix} 257 & -64 \\\\ 514 & -127 \\end{bmatrix}$",
+        "$\\begin{bmatrix} 1025 & -511 \\\\ 2024 & -1024 \\end{bmatrix}$",
+        "$\\begin{bmatrix} 766 & -255 \\\\ 1530 & -509 \\end{bmatrix}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>From $\\det(A) = \\alpha\\beta + 6 = 0$ and $\\alpha + \\beta = 1$:</p>$$\\alpha(1 - \\alpha) + 6 = 0 \\implies \\alpha^2 - \\alpha - 6 = 0$$<p>Since $\\alpha > 0$, we get $\\alpha = 3$ and $\\beta = -2$. Notice $\\operatorname{tr}(A) = 1$ and $\\det(A) = 0$, so by Cayley–Hamilton $A^2 = A$.</p>$$(I + A)^8 = I + \\left(\\binom{8}{1} + \\binom{8}{2} + \\dots + \\binom{8}{8}\\right)A = I + (2^8 - 1)A = I + 255A$$$$= \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} + 255\\begin{bmatrix} 3 & -1 \\\\ 6 & -2 \\end{bmatrix} = \\begin{bmatrix} 766 & -255 \\\\ 1530 & -509 \\end{bmatrix}$$$$\\begin{bmatrix} 766 & -255 \\\\ 1530 & -509 \\end{bmatrix}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (II)",
+      "questionHtml": "Let $A = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}$ and $B = I + \\operatorname{adj}(A) + (\\operatorname{adj} A)^2 + \\dots + (\\operatorname{adj} A)^{10}$. Then, the sum of all the elements of the matrix $B$ is:",
+      "options": [
+        "$-124$",
+        "$22$",
+        "$-88$",
+        "$-110$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Compute the adjugate of $A$ and its $k^{\\text{th}}$ power:</p>$$\\operatorname{adj}(A) = \\begin{bmatrix} 1 & -2 \\\\ 0 & 1 \\end{bmatrix} \\implies (\\operatorname{adj} A)^k = \\begin{bmatrix} 1 & -2k \\\\ 0 & 1 \\end{bmatrix}$$<p>Sum from $k = 0$ to $10$:</p>$$B = \\sum_{k=0}^{10} \\begin{bmatrix} 1 & -2k \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 11 & -2(55) \\\\ 0 & 11 \\end{bmatrix} = \\begin{bmatrix} 11 & -110 \\\\ 0 & 11 \\end{bmatrix}$$<p>The sum of all elements of $B$ is $11 - 110 + 0 + 11$:</p>$$-88$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Let $A = \\begin{bmatrix} \\dfrac{1}{\\sqrt{2}} & -2 \\\\ 0 & 1 \\end{bmatrix}$ and $P = \\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$, $\\theta > 0$. If $B = P A P^T$, $C = P^T B^{10} P$ and the sum of the diagonal elements of $C$ is $\\dfrac{m}{n}$, where $\\gcd(m, n) = 1$, then $m + n$ is:",
+      "options": [
+        "$127$",
+        "$258$",
+        "$65$",
+        "$2049$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Since $P$ is orthogonal ($P^T P = P P^T = I$):</p>$$B^{10} = P A^{10} P^T \\implies C = P^T B^{10} P = A^{10}$$<p>Because $A$ is upper triangular, its diagonal entries are $\\frac{1}{\\sqrt{2}}$ and $1$, so the diagonal entries of $A^{10}$ are $\\left(\\frac{1}{\\sqrt{2}}\\right)^{10}$ and $1^{10}$.</p>$$\\operatorname{tr}(C) = \\frac{1}{32} + 1 = \\frac{33}{32}$$<p>Here $m = 33$ and $n = 32$ (coprime).</p>$$m + n = 33 + 32 = 65$$$$65$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (I)",
+      "questionHtml": "Let $A$ be a square matrix such that $A A^T = I$. Then $\\dfrac{1}{2} A\\left[(A + A^T)^2 + (A - A^T)^2\\right]$ is equal to",
+      "options": [
+        "$A^2 + I$",
+        "$A^3 + I$",
+        "$A^2 + A^T$",
+        "$A^3 + A^T$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Expand the two squares inside the bracket; the cross terms cancel:</p>$$(A + A^T)^2 + (A - A^T)^2 = 2\\left[A^2 + (A^T)^2\\right]$$<p>Substitute back and use $A A^T = I$:</p>$$\\frac{1}{2} A \\cdot 2\\left[A^2 + (A^T)^2\\right] = A^3 + (A A^T) A^T = A^3 + I A^T$$$$A^3 + A^T$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 Apr, 2024 (I)",
+      "questionHtml": "Let $A = \\begin{bmatrix} 2 & -1 \\\\ 1 & 1 \\end{bmatrix}$. If the sum of the diagonal elements of $A^{13}$ is $3^n$, then $n$ is equal to ________.",
+      "correctAnswer": 7,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Find the characteristic equation of $A$:</p>$$\\lambda^2 - 3\\lambda + 3 = 0 \\implies \\lambda = \\frac{3 \\pm i\\sqrt{3}}{2} = \\sqrt{3}\\,e^{\\pm i\\pi/6}$$<p>The trace of $A^{13}$ is the sum of the $13^{\\text{th}}$ powers of its eigenvalues:</p>$$\\operatorname{tr}(A^{13}) = (\\sqrt{3})^{13}\\left(e^{13i\\pi/6} + e^{-13i\\pi/6}\\right) = 3^{13/2} \\cdot 2\\cos\\!\\left(\\frac{13\\pi}{6}\\right)$$$$= 3^{13/2} \\cdot 2\\left(\\frac{\\sqrt{3}}{2}\\right) = 3^{13/2} \\cdot 3^{1/2} = 3^7$$$$n = 7$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Let $A = \\begin{bmatrix} 2 & 2 + p & 2 + p + q \\\\ 4 & 6 + 2p & 8 + 3p + 2q \\\\ 6 & 12 + 3p & 20 + 6p + 3q \\end{bmatrix}$. If $\\det(\\operatorname{adj}(\\operatorname{adj}(3A))) = 2^m \\cdot 3^n$, $m, n \\in \\mathbb{N}$, then $m + n$ is equal to",
+      "options": [
+        "$22$",
+        "$24$",
+        "$26$",
+        "$20$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Apply $R_2 \\to R_2 - 2R_1$ and $R_3 \\to R_3 - 3R_1$:</p>$$|A| = \\begin{vmatrix} 2 & 2 + p & 2 + p + q \\\\ 0 & 2 & 4 + p \\\\ 0 & 6 & 14 + 3p \\end{vmatrix} = 2\\left[2(14 + 3p) - 6(4 + p)\\right] = 8 = 2^3$$<p>For a $3 \\times 3$ matrix $M$, $\\det(\\operatorname{adj}(\\operatorname{adj}(M))) = (\\det M)^{(3-1)^2} = (\\det M)^4$.</p>$$|3A| = 3^3 |A| = 3^3 \\cdot 2^3$$$$\\det(\\operatorname{adj}(\\operatorname{adj}(3A))) = (2^3 \\cdot 3^3)^4 = 2^{12} \\cdot 3^{12}$$$$m + n = 12 + 12 = 24$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "Let $I$ be the identity matrix of order $3 \\times 3$ and for the matrix $A = \\begin{bmatrix} \\lambda & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & -1 & 2 \\end{bmatrix}$, $|A| = -1$. Let $B$ be the inverse of the matrix $\\operatorname{adj}(A\\operatorname{adj}(A^2))$. Then $\\left|\\,|(\\lambda B + I)|\\,\\right|$ is equal to ________.",
+      "correctAnswer": 38,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Expand $|A| = -1$ along the first row to find $\\lambda$:</p>$$\\lambda(10 + 6) - 2(8 - 42) + 3(-4 - 35) = -1 \\implies 16\\lambda + 68 - 117 = -1 \\implies \\lambda = 3$$<p>Simplify $A\\operatorname{adj}(A^2)$ using $|A| = -1$:</p>$$A\\operatorname{adj}(A^2) = A \\cdot |A^2|(A^2)^{-1} = |A|^2 A^{-1} = A^{-1}$$$$\\operatorname{adj}(A^{-1}) = |A^{-1}|(A^{-1})^{-1} = -A \\implies B = (-A)^{-1} = -A^{-1}$$<p>Evaluate the determinant of $\\lambda B + I = -3A^{-1} + I = A^{-1}(A - 3I)$:</p>$$|\\lambda B + I| = |A^{-1}|\\,|A - 3I| = (-1)\\begin{vmatrix} 0 & 2 & 3 \\\\ 4 & 2 & 6 \\\\ 7 & -1 & -1 \\end{vmatrix} = (-1)(92 - 54) = -38$$<p>Taking the magnitude as required by the official answer key:</p>$$38$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 Apr, 2024 (II)",
+      "questionHtml": "Let $\\alpha\\beta \\ne 0$ and $A = \\begin{bmatrix} \\beta & \\alpha & 3 \\\\ \\alpha & \\alpha & \\beta \\\\ -\\beta & \\alpha & 2\\alpha \\end{bmatrix}$. If $B = \\begin{bmatrix} 3\\alpha & -9 & 3\\alpha \\\\ -\\alpha & 7 & -2\\alpha \\\\ -2\\alpha & 5 & -2\\beta \\end{bmatrix}$ is the matrix of cofactors of the elements of $A$, then $\\det(AB)$ is equal to:",
+      "options": [
+        "$64$",
+        "$216$",
+        "$343$",
+        "$125$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since $B$ is the cofactor matrix of $A$, we have $B^T = \\operatorname{adj}(A)$ and hence $A B^T = |A|I$.</p><p>Taking the dot product of Row $1$ of $A$ with Row $2$ of $B$ (must be $0$):</p>$$\\beta(-\\alpha) + \\alpha(7) + 3(-2\\alpha) = 0 \\implies \\alpha(1 - \\beta) = 0 \\implies \\beta = 1$$<p>From the $(2, 2)$ cofactor of $A$ equal to $B_{22} = 7$:</p>$$2\\alpha\\beta + 3\\beta = 7 \\implies 2\\alpha + 3 = 7 \\implies \\alpha = 2$$<p>Compute $\\det(A)$ along the first row (using $B_{1j}$):</p>$$|A| = \\beta(3\\alpha) + \\alpha(-9) + 3(3\\alpha) = 3\\alpha\\beta = 6$$$$\\det(AB) = |A|\\,|B| = |A|\\,|A|^2 = |A|^3 = 6^3 = 216$$$$216$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "Let $A = [a_{ij}]$ be a $3 \\times 3$ matrix such that $A\\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix}$, $A\\begin{bmatrix} 4 \\\\ 1 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}$ and $A\\begin{bmatrix} 2 \\\\ 1 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}$, then $a_{23}$ equals:",
+      "options": [
+        "$-1$",
+        "$2$",
+        "$1$",
+        "$0$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let the second row of $A$ be $\\begin{bmatrix} a_{21} & a_{22} & a_{23} \\end{bmatrix}$. Reading the second component of each matrix equation:</p>$$a_{22} = 0$$$$4a_{21} + a_{22} + 3a_{23} = 1 \\implies 4a_{21} + 3a_{23} = 1$$$$2a_{21} + a_{22} + 2a_{23} = 0 \\implies a_{21} + a_{23} = 0 \\implies a_{21} = -a_{23}$$<p>Substitute $a_{21} = -a_{23}$ into the second equation:</p>$$-4a_{23} + 3a_{23} = 1 \\implies a_{23} = -1$$$$-1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 27 Jan, 2024 (II)",
+      "questionHtml": "The values of $\\alpha$, for which $\\begin{vmatrix} 1 & \\dfrac{3}{2} & \\alpha + \\dfrac{3}{2} \\\\ 1 & \\dfrac{1}{3} & \\alpha + \\dfrac{1}{3} \\\\ 2\\alpha + 3 & 3\\alpha + 1 & 0 \\end{vmatrix} = 0$, lie in the interval",
+      "options": [
+        "$(-2, 1)$",
+        "$(-3, 0)$",
+        "$\\left(-\\dfrac{3}{2}, \\dfrac{3}{2}\\right)$",
+        "$(0, 3)$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Apply $C_3 \\to C_3 - C_2$ to simplify the third column:</p>$$\\begin{vmatrix} 1 & \\frac{3}{2} & \\alpha \\\\ 1 & \\frac{1}{3} & \\alpha \\\\ 2\\alpha + 3 & 3\\alpha + 1 & -(3\\alpha + 1) \\end{vmatrix} = 0$$<p>Now apply $R_1 \\to R_1 - R_2$:</p>$$\\begin{vmatrix} 0 & \\frac{7}{6} & 0 \\\\ 1 & \\frac{1}{3} & \\alpha \\\\ 2\\alpha + 3 & 3\\alpha + 1 & -(3\\alpha + 1) \\end{vmatrix} = 0$$<p>Expand along the first row:</p>$$-\\frac{7}{6}\\left[-(3\\alpha + 1) - \\alpha(2\\alpha + 3)\\right] = 0 \\implies 2\\alpha^2 + 6\\alpha + 1 = 0$$$$\\alpha = \\frac{-3 \\pm \\sqrt{7}}{2} \\approx -2.82,\\ -0.18 \\in (-3, 0)$$$$(-3, 0)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (I)",
+      "questionHtml": "If $y(x) = \\begin{vmatrix} \\sin x & \\cos x & \\sin x + \\cos x + 1 \\\\ 27 & 28 & 27 \\\\ 1 & 1 & 1 \\end{vmatrix}$, $x \\in \\mathbb{R}$, then $\\dfrac{d^2 y}{dx^2} + y$ is equal to",
+      "options": [
+        "$-1$",
+        "$28$",
+        "$27$",
+        "$1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Apply $C_3 \\to C_3 - C_1$ and $C_2 \\to C_2 - C_1$:</p>$$y(x) = \\begin{vmatrix} \\sin x & \\cos x - \\sin x & \\cos x + 1 \\\\ 27 & 1 & 0 \\\\ 1 & 0 & 0 \\end{vmatrix}$$<p>Expand along the third row:</p>$$y(x) = 1 \\cdot \\left[0 - (\\cos x + 1)\\right] = -\\cos x - 1$$<p>Differentiating twice gives $y''(x) = \\cos x$.</p>$$\\frac{d^2 y}{dx^2} + y = \\cos x + (-\\cos x - 1) = -1$$$$-1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "Let $M$ and $m$ respectively be the maximum and minimum values of $f(x) = \\begin{vmatrix} 1 + \\sin^2 x & \\cos^2 x & 4\\sin 4x \\\\ \\sin^2 x & 1 + \\cos^2 x & 4\\sin 4x \\\\ \\sin^2 x & \\cos^2 x & 1 + 4\\sin 4x \\end{vmatrix}$, $x \\in \\mathbb{R}$. Then $M^4 - m^4$ is equal to:",
+      "options": [
+        "$1280$",
+        "$1295$",
+        "$1215$",
+        "$1040$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Apply $C_1 \\to C_1 + C_2 + C_3$ and use $\\sin^2 x + \\cos^2 x = 1$:</p>$$f(x) = (2 + 4\\sin 4x)\\begin{vmatrix} 1 & \\cos^2 x & 4\\sin 4x \\\\ 1 & 1 + \\cos^2 x & 4\\sin 4x \\\\ 1 & \\cos^2 x & 1 + 4\\sin 4x \\end{vmatrix}$$<p>Apply $R_2 \\to R_2 - R_1$ and $R_3 \\to R_3 - R_1$:</p>$$f(x) = (2 + 4\\sin 4x)\\begin{vmatrix} 1 & \\cos^2 x & 4\\sin 4x \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{vmatrix} = 2 + 4\\sin 4x$$<p>Since $-1 \\le \\sin 4x \\le 1$, we get $M = 6$ and $m = -2$.</p>$$M^4 - m^4 = 6^4 - (-2)^4 = 1296 - 16 = 1280$$$$1280$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (I)",
+      "questionHtml": "For $\\alpha, \\beta \\in \\mathbb{R}$ and a natural number $n$, let $A_r = \\begin{vmatrix} r & 1 & \\dfrac{n^2}{2} + \\alpha \\\\ 2r & 2 & n^2 - \\beta \\\\ 3r - 2 & 3 & \\dfrac{n(3n - 1)}{2} \\end{vmatrix}$. Then $\\dfrac{1}{n}\\displaystyle\\sum_{r=1}^{n} A_r$ is equal to:",
+      "options": [
+        "$0$",
+        "$4\\alpha + 2\\beta$",
+        "$2\\alpha + 4\\beta$",
+        "$2n$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since only the first column depends on $r$, summing from $r = 1$ to $n$ gives:</p>$$\\sum_{r=1}^{n} A_r = \\begin{vmatrix} \\frac{n(n+1)}{2} & 1 & \\frac{n^2}{2} + \\alpha \\\\ n(n+1) & 2 & n^2 - \\beta \\\\ \\frac{n(3n-1)}{2} & 3 & \\frac{n(3n-1)}{2} \\end{vmatrix}$$<p>Apply $R_2 \\to R_2 - 2R_1$:</p>$$\\sum_{r=1}^{n} A_r = \\begin{vmatrix} \\frac{n(n+1)}{2} & 1 & \\frac{n^2}{2} + \\alpha \\\\ 0 & 0 & -2\\alpha - \\beta \\\\ \\frac{n(3n-1)}{2} & 3 & \\frac{n(3n-1)}{2} \\end{vmatrix}$$<p>Expand along the second row:</p>$$\\sum_{r=1}^{n} A_r = (2\\alpha + \\beta)\\left[\\frac{3n(n+1)}{2} - \\frac{n(3n-1)}{2}\\right] = 2n(2\\alpha + \\beta)$$$$\\frac{1}{n}\\sum_{r=1}^{n} A_r = 4\\alpha + 2\\beta$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "Let the system of equations<br>$x + 5y - z = 1$<br>$4x + 3y - 3z = 7$<br>$24x + y + \\lambda z = \\mu$<br>($\\lambda, \\mu \\in \\mathbb{R}$) have infinitely many solutions. Then the number of solutions of this system, if $x, y, z$ are integers and satisfy $7 \\le x + y + z \\le 77$, is:",
+      "options": [
+        "$3$",
+        "$6$",
+        "$5$",
+        "$4$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Solve the first two equations for $x$ and $y$ in terms of $z$:</p>$$x = \\frac{12z + 32}{17}, \\qquad y = \\frac{z - 3}{17}$$<p>For $x, y, z$ to be integers, we need $z \\equiv 3 \\pmod{17}$, so let $z = 17k + 3$ ($k \\in \\mathbb{Z}$).</p>$$x = 12k + 4, \\qquad y = k, \\qquad z = 17k + 3$$<p>Then $x + y + z = 30k + 7$. Applying the bound $7 \\le 30k + 7 \\le 77$:</p>$$0 \\le 30k \\le 70 \\implies k \\in \\{0, 1, 2\\}$$<p>This gives $3$ integer solutions (with $\\lambda = -17$, $\\mu = 45$ ensuring infinite solutions for the third equation).</p>$$3$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (I)",
+      "questionHtml": "If the system of equations<br>$x + (\\sqrt{2}\\sin\\alpha)y + (\\sqrt{2}\\cos\\alpha)z = 0$<br>$x + (\\cos\\alpha)y + (\\sin\\alpha)z = 0$<br>$x + (\\sin\\alpha)y - (\\cos\\alpha)z = 0$<br>has a non-trivial solution, then $\\alpha \\in \\left(0, \\dfrac{\\pi}{2}\\right)$ is equal to:",
+      "options": [
+        "$\\dfrac{11\\pi}{24}$",
+        "$\\dfrac{5\\pi}{24}$",
+        "$\\dfrac{7\\pi}{24}$",
+        "$\\dfrac{3\\pi}{4}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For a non-trivial solution, the determinant of the coefficient matrix must be zero:</p>$$\\begin{vmatrix} 1 & \\sqrt{2}\\sin\\alpha & \\sqrt{2}\\cos\\alpha \\\\ 1 & \\cos\\alpha & \\sin\\alpha \\\\ 1 & \\sin\\alpha & -\\cos\\alpha \\end{vmatrix} = 0$$<p>Expanding along the first column yields:</p>$$-1 - \\sqrt{2}(\\cos 2\\alpha - \\sin 2\\alpha) = 0 \\implies \\cos\\!\\left(2\\alpha + \\frac{\\pi}{4}\\right) = -\\frac{1}{2}$$<p>Since $\\alpha \\in \\left(0, \\frac{\\pi}{2}\\right)$, we have $2\\alpha + \\frac{\\pi}{4} \\in \\left(\\frac{\\pi}{4}, \\frac{5\\pi}{4}\\right)$.</p>$$2\\alpha + \\frac{\\pi}{4} = \\frac{2\\pi}{3} \\implies 2\\alpha = \\frac{5\\pi}{12} \\implies \\alpha = \\frac{5\\pi}{24}$$$$\\frac{5\\pi}{24}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2023 (I)",
+      "questionHtml": "Let $N$ denote the number that turns up when a fair die is rolled. If the probability that the system of equations<br>$x + y + z = 1$<br>$2x + Ny + 2z = 2$<br>$3x + 3y + Nz = 3$<br>has a unique solution is $\\dfrac{k}{6}$, then the sum of the value of $k$ and all possible values of $N$ is:",
+      "options": [
+        "$18$",
+        "$19$",
+        "$20$",
+        "$21$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Compute the determinant of the coefficient matrix:</p>$$\\Delta = \\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & N & 2 \\\\ 3 & 3 & N \\end{vmatrix} = (N - 2)(N - 3)$$<p>For a unique solution, we need $\\Delta \\ne 0$, so $N \\ne 2$ and $N \\ne 3$.</p><p>Out of $\\{1, 2, 3, 4, 5, 6\\}$, the valid values are $N \\in \\{1, 4, 5, 6\\}$, giving probability $\\frac{4}{6}$ and hence $k = 4$.</p>$$k + 1 + 4 + 5 + 6 = 4 + 16 = 20$$$$20$$",
+      "videoUrl": "https://www.youtube.com/watch?v=R76dz-1I1Fw"
+    }
+  ]
+}
