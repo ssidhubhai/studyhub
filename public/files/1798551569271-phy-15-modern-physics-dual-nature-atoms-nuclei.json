@@ -1,0 +1,525 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "phy-15-modern-physics-dual-nature-atoms-nuclei",
+  "title": "15. Modern Physics (Dual Nature, Atoms, Nuclei)",
+  "subtitle": "30 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physics",
+  "folder": "Physics/Top Selective PYQs",
+  "tags": [
+    "Modern Physics",
+    "Dual Nature",
+    "Atoms & Nuclei",
+    "Physics",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Modern Physics (Dual Nature, Atoms, Nuclei)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.<br/>Assertion A: In photoelectric effect, on increasing the intensity of incident light the stopping potential increases.<br/>Reason R: Increase in intensity of light increases the rate of photoelectrons emitted, provided the frequency of incident light is greater than threshold frequency.<br/>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both A and R are true but R is NOT the correct explanation of A",
+        "A is false but R is true",
+        "A is true but R is false",
+        "Both A and R are true and R is the correct explanation of A"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Stopping potential depends only on incident frequency and work function ($eV_0 = h\\nu - \\phi_0$), not on intensity (Assertion A is false).</p><p>Higher intensity delivers more photons per second, increasing the emission rate (photocurrent) when $\\nu > \\nu_0$ (Reason R is true):</p>$$\\text{A is false but R is true}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (3 Apr Shift 1)",
+      "questionHtml": "The work function of a metal is $3\\text{ eV}$. The color of the visible light that is required to cause emission of photoelectrons is",
+      "options": [
+        "Green",
+        "Blue",
+        "Red",
+        "Yellow"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Calculating the threshold wavelength corresponding to $\\phi_0 = 3\\text{ eV}$:</p>$$\\lambda_0 = \\frac{hc}{\\phi_0} = \\frac{1240\\text{ eV nm}}{3\\text{ eV}} \\approx 413\\text{ nm}$$<p>Photoelectric emission requires $\\lambda \\le \\lambda_0$; among the given colours, only blue ($\\sim 400\\text{--}450\\text{ nm}$) is near/below the threshold:</p>$$\\text{Blue}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 2)",
+      "questionHtml": "In photoelectric effect, the stopping potential ($V_0$) v/s frequency ($\\nu$) curve is plotted. ($h$ is the Planck's constant and $\\phi_0$ is work function of metal)<br/>(A) $V_0$ v/s $\\nu$ is linear.<br/>(B) The slope of $V_0$ v/s $\\nu$ curve $= \\frac{\\phi_0}{h}$.<br/>(C) $h$ constant is related to the slope of $V_0$ v/s $\\nu$ line.<br/>(D) The value of electric charge of electron is not required to determine $h$ using the $V_0$ v/s $\\nu$ curve.<br/>(E) The work function can be estimated without knowing the value of $h$.<br/>Choose the correct answer from the options given below:",
+      "options": [
+        "C and D only",
+        "A, C and E only",
+        "A, B and C only",
+        "D and E only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>From Einstein's photoelectric equation:</p>$$V_0 = \\frac{h}{e}\\nu - \\frac{\\phi_0}{e}$$<p>The graph is linear (A), its slope is $\\frac{h}{e}$ (so C is true, B is false, and $e$ is needed so D is false), and $\\phi_0$ is given directly by the $V_0$-intercept magnitude times $e$ without knowing $h$ (E is true):</p>$$\\text{A, C and E only}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 2)",
+      "questionHtml": "In photoelectric effect an em-wave is incident on a metal surface and electrons are ejected from the surface. If the work function of the metal is $2.14\\text{ eV}$ and stopping potential is $2\\text{ V}$, what is the wavelength of the em-wave? (Given $hc = 1242\\text{ eV nm}$ where $h$ is the Planck's constant and $c$ is the speed of light in vacuum.)",
+      "options": [
+        "$300\\text{ nm}$",
+        "$400\\text{ nm}$",
+        "$600\\text{ nm}$",
+        "$200\\text{ nm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Applying Einstein's photoelectric equation:</p>$$\\frac{hc}{\\lambda} = \\phi_0 + eV_0 = 2.14 + 2 = 4.14\\text{ eV}$$$$\\lambda = \\frac{1242}{4.14} = 300\\text{ nm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (22 Jan Shift 2)",
+      "questionHtml": "A light source of wavelength $\\lambda$ illuminates a metal surface and electrons are ejected with maximum kinetic energy of $2\\text{ eV}$. If the same surface is illuminated by a light source of wavelength $\\frac{\\lambda}{2}$, then the maximum kinetic energy of ejected electrons will be (The work function of metal is $1\\text{ eV}$)",
+      "options": [
+        "$3\\text{ eV}$",
+        "$2\\text{ eV}$",
+        "$6\\text{ eV}$",
+        "$5\\text{ eV}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Finding the photon energy at wavelength $\\lambda$:</p>$$\\frac{hc}{\\lambda} = K_1 + \\phi_0 = 2 + 1 = 3\\text{ eV}$$<p>Halving the wavelength doubles the photon energy to $6\\text{ eV}$:</p>$$K_2 = \\frac{hc}{\\lambda/2} - \\phi_0 = 6 - 1 = 5\\text{ eV}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "A small mirror of mass $m$ is suspended by a massless thread of length $l$. Then the small angle through which the thread will be deflected when a short pulse of laser of energy $E$ falls normal on the mirror ($c =$ speed of light in vacuum and $g =$ acceleration due to gravity)",
+      "options": [
+        "$\\theta = \\frac{3E}{4mc\\sqrt{gl}}$",
+        "$\\theta = \\frac{E}{mc\\sqrt{gl}}$",
+        "$\\theta = \\frac{E}{2mc\\sqrt{gl}}$",
+        "$\\theta = \\frac{2E}{mc\\sqrt{gl}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Normal reflection transfers momentum $p = \\frac{2E}{c}$ to the mirror, giving initial speed $v = \\frac{2E}{mc}$.</p><p>By conservation of energy for small deflection $\\theta$, where $h = l(1 - \\cos\\theta) \\approx \\frac{l\\theta^2}{2}$:</p>$$\\frac{1}{2}mv^2 = mg\\left(\\frac{l\\theta^2}{2}\\right) \\implies \\theta = \\frac{v}{\\sqrt{gl}} = \\frac{2E}{mc\\sqrt{gl}}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 2)",
+      "questionHtml": "The ratio of the power of a light source $S_1$ to that the light source $S_2$ is $2$. $S_1$ is emitting $2 \\times 10^{15}$ photons per second at $600\\text{ nm}$. If the wavelength of the source $S_2$ is $300\\text{ nm}$, then the number of photons per second emitted by $S_2$ is ________ $\\times 10^{14}$.",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since power is $P = n\\frac{hc}{\\lambda}$, taking the ratio for $S_1$ and $S_2$:</p>$$\\frac{P_1}{P_2} = \\frac{n_1 \\lambda_2}{n_2 \\lambda_1} \\implies 2 = \\frac{(2 \\times 10^{15})(300)}{n_2(600)}$$<p>Solving for $n_2$:</p>$$n_2 = 5 \\times 10^{14}\\text{ photons/s} \\implies 5$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (8 Apr Shift 2)",
+      "questionHtml": "An electron is released from rest near an infinite non-conducting sheet of uniform charge density '$-\\sigma$'. The rate of change of de-Broglie wave length associated with the electron varies inversely as $n^{\\text{th}}$ power of time. The numerical value of $n$ is ________.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The uniform electric field exerts a constant acceleration $a = \\frac{e\\sigma}{2m\\varepsilon_0}$, giving $v = at$:</p>$$\\lambda = \\frac{h}{mv} = \\frac{h}{mat}$$<p>Differentiating with respect to time $t$:</p>$$\\left|\\frac{d\\lambda}{dt}\\right| = \\frac{h}{ma\\,t^2} \\propto \\frac{1}{t^2} \\implies n = 2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (29 Jan Shift 1)",
+      "questionHtml": "If $\\lambda$ and $K$ are de Broglie wavelength and kinetic energy, respectively, of a particle with constant mass, the correct graphical representation for the particle will be:",
+      "options": [
+        "<img src='data:image/webp;base64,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' alt='q9_o1' style='max-height:160px;max-width:100%;height:auto;vertical-align:middle;margin:4px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='q9_o2' style='max-height:160px;max-width:100%;height:auto;vertical-align:middle;margin:4px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='q9_o3' style='max-height:160px;max-width:100%;height:auto;vertical-align:middle;margin:4px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='q9_o4' style='max-height:160px;max-width:100%;height:auto;vertical-align:middle;margin:4px auto;' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Squaring the de Broglie relation $\\lambda = \\frac{h}{\\sqrt{2mK}}$:</p>$$\\frac{1}{K} = \\frac{2m}{h^2}\\,\\lambda^2 \\implies \\frac{1}{K} \\propto \\lambda^2$$<p>This is an upward-opening parabola through the origin (option B).</p>$$\\text{Option B}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (28 Jan Shift 1)",
+      "questionHtml": "A proton of mass '$m_p$' has same energy as that of a photon of wavelength '$\\lambda$'. If the proton is moving at non-relativistic speed, then ratio of its de Broglie wavelength to the wavelength of photon is:",
+      "options": [
+        "$\\frac{1}{c}\\sqrt{\\frac{E}{m_p}}$",
+        "$\\frac{1}{c}\\sqrt{\\frac{2E}{m_p}}$",
+        "$\\frac{1}{2c}\\sqrt{\\frac{E}{m_p}}$",
+        "$\\frac{1}{c}\\sqrt{\\frac{E}{2m_p}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Writing both wavelengths in terms of their common energy $E$:</p>$$\\lambda_{\\text{proton}} = \\frac{h}{\\sqrt{2m_p E}},\\qquad \\lambda_{\\text{photon}} = \\frac{hc}{E}$$<p>Taking the ratio:</p>$$\\frac{\\lambda_{\\text{proton}}}{\\lambda_{\\text{photon}}} = \\frac{E}{c\\sqrt{2m_p E}} = \\frac{1}{c}\\sqrt{\\frac{E}{2m_p}}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 1)",
+      "questionHtml": "A sub-atomic particle of mass $10^{-30}\\text{ kg}$ is moving with a velocity $2.21 \\times 10^6\\text{ m/s}$. Under the matter wave consideration, the particle will behave closely like ________ ($h = 6.63 \\times 10^{-34}\\text{ J s}$)",
+      "options": [
+        "Visible radiation",
+        "Gamma rays",
+        "Infra-red radiation",
+        "X-rays"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Computing the de Broglie wavelength:</p>$$\\lambda = \\frac{h}{mv} = \\frac{6.63 \\times 10^{-34}}{10^{-30} \\times 2.21 \\times 10^6} = 3 \\times 10^{-10}\\text{ m} = 3\\,\\text{\\AA}$$<p>Wavelengths of order $1\\,\\text{\\AA}$ lie in the X-ray region:</p>$$\\text{X-rays}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (12 Apr Shift 1)",
+      "questionHtml": "A proton and an $\\alpha$-particle are accelerated from rest by $2\\text{ V}$ and $4\\text{ V}$ potentials, respectively. The ratio of their de-Broglie wavelength is:",
+      "options": [
+        "$8:1$",
+        "$2:1$",
+        "$4:1$",
+        "$16:1$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Using $\\lambda = \\frac{h}{\\sqrt{2mqV}}$ with $m_\\alpha = 4m_p$ and $q_\\alpha = 2q_p$:</p>$$\\frac{\\lambda_p}{\\lambda_\\alpha} = \\sqrt{\\frac{m_\\alpha q_\\alpha V_\\alpha}{m_p q_p V_p}} = \\sqrt{\\frac{4 \\times 2 \\times 4}{1 \\times 1 \\times 2}} = \\sqrt{16} = 4:1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (08 Apr Shift 1)",
+      "questionHtml": "In an alpha particle scattering experiment distance of closest approach for the $\\alpha$-particle is $4.5 \\times 10^{-14}\\text{ m}$. If target nucleus has atomic number $80$, then maximum velocity of $\\alpha$-particle is ________ $\\times 10^5\\text{ m/s}$ approximately. ($\\frac{1}{4\\pi\\varepsilon_0} = 9 \\times 10^9\\text{ SI unit}$, mass of $\\alpha$-particle $= 6.72 \\times 10^{-27}\\text{ kg}$)",
+      "correctAnswer": 156,
+      "tolerance": 1,
+      "solutionHtml": "<p>Equating kinetic energy to electrostatic potential energy at closest approach $r_0$:</p>$$\\frac{1}{2}mv^2 = \\frac{1}{4\\pi\\varepsilon_0}\\frac{(Ze)(2e)}{r_0} \\implies v^2 = \\frac{4(9\\times 10^9)(80)(1.6\\times 10^{-19})^2}{(6.72\\times 10^{-27})(4.5\\times 10^{-14})}$$<p>Evaluating $v$:</p>$$v \\approx 1.56 \\times 10^7\\text{ m/s} = 156 \\times 10^5\\text{ m/s} \\implies 156$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 1)",
+      "questionHtml": "In a hydrogen like ion, the energy difference between the $2^{\\text{nd}}$ excitation energy state and ground is $108.8\\text{ eV}$. The atomic number of the ion is",
+      "options": [
+        "$4$",
+        "$2$",
+        "$1$",
+        "$3$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The $2^{\\text{nd}}$ excited state corresponds to $n = 3$, and the ground state to $n = 1$:</p>$$\\Delta E = 13.6\\,Z^2\\left(1 - \\frac{1}{3^2}\\right) = 108.8 \\implies 13.6\\,Z^2 \\cdot \\frac{8}{9} = 108.8$$$$Z^2 = 9 \\implies Z = 3$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 2)",
+      "questionHtml": "Given below are two statements:<br/>Statement (I): The dimensions of Planck's constant and angular momentum are same.<br/>Statement (II): In Bohr's model electron revolves around the nucleus only in those orbits for which angular momentum is integral multiple of Planck's constant.<br/>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are correct",
+        "Statement I is incorrect but Statement II is correct",
+        "Statement I is correct but Statement II is incorrect",
+        "Both Statement I and Statement II are incorrect"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Both Planck's constant $h$ and angular momentum $L$ have dimensions $[ML^2T^{-1}]$ (Statement I is correct).</p><p>In Bohr's model, $L = \\frac{nh}{2\\pi}$ — an integral multiple of $\\frac{h}{2\\pi}$, not of $h$ (Statement II is incorrect):</p>$$\\text{Statement I is correct but Statement II is incorrect}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "Considering the Bohr model of hydrogen like atoms, the ratio of the radius of $5^{\\text{th}}$ orbit of the electron in $\\mathrm{Li^{2+}}$ and $\\mathrm{He^{+}}$ is",
+      "options": [
+        "$\\frac{3}{2}$",
+        "$\\frac{4}{9}$",
+        "$\\frac{9}{4}$",
+        "$\\frac{2}{3}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since Bohr radius scales as $r_n \\propto \\frac{n^2}{Z}$, for the same orbit $n = 5$:</p>$$\\frac{r_5(\\mathrm{Li^{2+}})}{r_5(\\mathrm{He^{+}})} = \\frac{Z_{\\mathrm{He}}}{Z_{\\mathrm{Li}}} = \\frac{2}{3}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (28 Jan Shift 2)",
+      "questionHtml": "The frequency of revolution of the electron in Bohr's orbit varies with $n$, the principal quantum number as",
+      "options": [
+        "$\\frac{1}{n^4}$",
+        "$\\frac{1}{n^2}$",
+        "$\\frac{1}{n}$",
+        "$\\frac{1}{n^3}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using $v_n \\propto \\frac{1}{n}$ and $r_n \\propto n^2$ in Bohr's model:</p>$$f_n = \\frac{v_n}{2\\pi r_n} \\propto \\frac{1/n}{n^2} = \\frac{1}{n^3}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 1)",
+      "questionHtml": "During the transition of electron from state $A$ to state $C$ of a Bohr atom, the wavelength of emitted radiation is $2000\\,\\text{\\AA}$ and it becomes $6000\\,\\text{\\AA}$ when the electron jumps from state $B$ to state $C$. Then the wavelength of the radiation emitted during the transition of electrons from state $A$ to state $B$ is",
+      "options": [
+        "$4000\\,\\text{\\AA}$",
+        "$2000\\,\\text{\\AA}$",
+        "$3000\\,\\text{\\AA}$",
+        "$6000\\,\\text{\\AA}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By energy conservation, $E_{AB} = E_{AC} - E_{BC}$:</p>$$\\frac{1}{\\lambda_{AB}} = \\frac{1}{\\lambda_{AC}} - \\frac{1}{\\lambda_{BC}} = \\frac{1}{2000} - \\frac{1}{6000} = \\frac{2}{6000}$$$$\\lambda_{AB} = 3000\\,\\text{\\AA}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 1)",
+      "questionHtml": "For a hydrogen atom, the ratio of the largest wavelength of Lyman series to that of the Balmer series is",
+      "options": [
+        "$5:36$",
+        "$5:27$",
+        "$3:4$",
+        "$27:5$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The longest wavelength corresponds to the lowest-energy transition ($2 \\to 1$ for Lyman, $3 \\to 2$ for Balmer):</p>$$\\frac{1}{\\lambda_L} = R\\left(1 - \\frac{1}{4}\\right) = \\frac{3R}{4},\\qquad \\frac{1}{\\lambda_B} = R\\left(\\frac{1}{4} - \\frac{1}{9}\\right) = \\frac{5R}{36}$$$$\\frac{\\lambda_L}{\\lambda_B} = \\frac{5/36}{3/4} = \\frac{5}{27} = 5:27$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (29 Jan Shift 2)",
+      "questionHtml": "The number of spectral lines emitted by atomic hydrogen that is in the $4^{\\text{th}}$ energy level is",
+      "options": [
+        "$3$",
+        "$1$",
+        "$6$",
+        "$0$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>From level $n = 4$, the maximum number of distinct emission lines is:</p>$$N = \\frac{n(n-1)}{2} = \\frac{4 \\times 3}{2} = 6$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (8 Apr Shift 2)",
+      "questionHtml": "For a nucleus of mass number $A$ and radius $R$, the mass density of nucleus can be represented as",
+      "options": [
+        "$A^3$",
+        "$A^{\\frac{1}{3}}$",
+        "$A^{\\frac{2}{3}}$",
+        "Independent of $A$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since nuclear radius follows $R = R_0 A^{1/3}$, nuclear volume is proportional to $A$:</p>$$\\rho = \\frac{mA}{\\frac{4}{3}\\pi R_0^3 A} = \\frac{m}{\\frac{4}{3}\\pi R_0^3} = \\text{constant}$$$$\\text{Independent of } A$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (01 Feb Shift 1)",
+      "questionHtml": "The radius of a nucleus of mass number $64$ is $4.8\\text{ fermi}$. Then the mass number of another nucleus having radius of $4\\text{ fermi}$ is $\\frac{1000}{x}$, where $x$ is ________.",
+      "correctAnswer": 27,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using $R \\propto A^{1/3}$:</p>$$\\frac{R_1}{R_2} = \\left(\\frac{A_1}{A_2}\\right)^{1/3} \\implies \\left(\\frac{4.8}{4}\\right)^3 = \\frac{64}{A_2} \\implies \\left(\\frac{6}{5}\\right)^3 = \\frac{64}{A_2}$$$$A_2 = 64 \\times \\frac{125}{216} = \\frac{8 \\times 125}{27} = \\frac{1000}{27} \\implies x = 27$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 2)",
+      "questionHtml": "Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R).<br/>Assertion (A): The binding energy per nucleon is found to be practically independent of the atomic number $A$, for nuclei with mass numbers between $30$ and $170$.<br/>Reason (R): Nuclear force is long range.<br/>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Assertion (A) is true but (R) is false",
+        "Assertion (A) is false but (R) is true",
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The binding energy per nucleon stays nearly constant ($\\approx 8\\text{--}8.8\\text{ MeV}$) for $30 < A < 170$ due to saturation of the **short-range** nuclear force (Assertion A is true, Reason R is false):</p>$$\\text{Assertion (A) is true but (R) is false}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 1)",
+      "questionHtml": "The energy equivalent of $1\\text{ g}$ of substance is:",
+      "options": [
+        "$5.6 \\times 10^{12}\\text{ MeV}$",
+        "$5.6 \\times 10^{26}\\text{ MeV}$",
+        "$11.2 \\times 10^{24}\\text{ MeV}$",
+        "$5.6\\text{ eV}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Applying Einstein's mass–energy equivalence for $m = 10^{-3}\\text{ kg}$:</p>$$E = mc^2 = 10^{-3} \\times (3 \\times 10^8)^2 = 9 \\times 10^{13}\\text{ J}$$<p>Converting joules to $\\text{MeV}$ ($1\\text{ MeV} = 1.6 \\times 10^{-13}\\text{ J}$):</p>$$E = \\frac{9 \\times 10^{13}}{1.6 \\times 10^{-13}} \\approx 5.6 \\times 10^{26}\\text{ MeV}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (08 Apr Shift 2)",
+      "questionHtml": "If $M_o$ is the mass of isotope ${}_5^{12}\\mathrm{B}$, $M_p$ and $M_n$ are the masses of proton and neutron, then nuclear binding energy of isotope is:",
+      "options": [
+        "$(M_o - 5M_p)C^2$",
+        "$(5M_p + 7M_n - M_o)C^2$",
+        "$(M_o - 12M_n)C^2$",
+        "$(M_o - 5M_p - 7M_n)C^2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The nucleus ${}_5^{12}\\mathrm{B}$ contains $Z = 5$ protons and $N = 12 - 5 = 7$ neutrons. Its binding energy equals the mass defect times $c^2$:</p>$$\\mathrm{BE} = (5M_p + 7M_n - M_o)C^2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 2)",
+      "questionHtml": "A radioactive material $P$ first decays into $Q$ and then $Q$ decays to non-radioactive material $R$. Which of the following figures represents time dependent mass of $P$, $Q$ and $R$?",
+      "options": [
+        "<img src='data:image/webp;base64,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' alt='q26_o1' style='max-height:160px;max-width:100%;height:auto;vertical-align:middle;margin:4px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='q26_o2' style='max-height:160px;max-width:100%;height:auto;vertical-align:middle;margin:4px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='q26_o3' style='max-height:160px;max-width:100%;height:auto;vertical-align:middle;margin:4px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,UklGRrIgAABXRUJQVlA4IKYgAACQmACdASraAXIBPlEkkEYjoaGhIrFqIHAKCWlu8p/VNlg+T/IXoyUtPIP9w/I7vv/pH5H/1b/0+yP4l8d/VfyP/s//s9/fJn5V/UeZX8T+sX2X+zftF/gv2e+EP8F/XP2h/Jn2b/IPuu/Kr4AvxH+P/3H+y/td+Tf06/H/67tmdW/1voC+3P0v/E/3D9vf8T+2X2K+5/3L0T+u3+R+4D7AP6D/RP8h/dv3Y/yv/////31/rvBh+9f8f2AP5t/XP9h/cP8Z+z30rfvf/A/wX+O/ab2d/mH9w/4X+I/y/7dfYP/Kf6f/rP7l/nP+7/mv////Puo9cP7Pf973Nf1j/8f5/jxmYz+X8QrbCYsru7tLLCBJyu7u0rdzLNEybwO/USEeZvkcybJCKp4eQtfpRVJx1QdxZUPts0wUjm2zMvszMvgbpIiIgYm2soy6gkuZ4spxPULZxvIP+bZm+32YpTTFxtM/n2gmVU/uhBl9i7u8Abe3ww4EWo+UroiE3TKHBO34qbzYYSqqj71g7C9mS3l88LMOpRhoqqScz3DAtzi0xvSWbHcZyLEGCmwaEid6OUHTwr1tELhDanEyxyO7NP9Fmf3obUZmah9neLHwdH7M0yxxzz91ym6IUi71OA7JtZqTKpFD3sZpNQ3eG69QfC+tn+5lVSitZerSthigPN2UuBk5yXSHSkKCqqYLnEzsIBqMFNmvF16eJ5C9ixxlFye0jE/i+SHKqQAR1udBrzuCLbCMzMvLZdYUMM19pp3WCMsQ94muoQn9auY7f/rr3nhMhfMb/zKqqqid2xHunJRaExDHENKjMruQz1WzRqx2zFxTDv+01JIyAzXQpljpO7u4UyeI2FSfeM4MZu+KwDJnyY8L48rU7u5V8pq58vx4u0h6ndaJNYp3dWpyjSWmx9gx6UooEOX9UAC+2TOYv0NZmZlMVE3Ynu9gbGDTdpn/LlVR7DZv8jmSmsH9Wn62uJhrLyyUdFEWSsbqnFVVVQCA1b5ijzjJtItZrSlLm1Z9Nf8twmjN2tBOYfJ75S21UcUCw5jgsyDQfbu7u5s2u4IlVNW4MGbZAWaeya6oWZZS4c5uIQqMLuMoXCeUZYpJP/gLgzMzKODjgIO3tqfS9J4Zk2YWX17AnUj8ZsiIiI1Q9B2LwvPvSMOIJbO6Sk+DMzKos/0Q+pqpOgmT8JVg6L7u7u7uVGF22Tfdus21G9HWWed9RFXpZiv/m8KhlhHNk7eeNY+4N/kszMzMwUuYEPbWaTPDOMno6Tmqt5d+VwlXbNYIFyAEa0LMTMyMVL7T9ZpAH7t3d3TlSTN43MXZq+Ewu68x+H+Wf//XyVtO74OBXGhvD1KoO/FX3tzd3XtTH+T+Z0rYwRC+Hd2MpN1mZL23KST5/wy5OTfcAvFgKICfncXsjhCs0ZtAu2DT8LUPkahTLw7R8YOO8abx5vOshqoxBgbFjH5NbZuJjS9coyTmpY16xwVPW2gPKGmt/LksT0OBNt1s0RWE4g23WzRE+HdfooLMMd3d3d3d3d3d3d3d3d2UAVWrT4iIiIh8PcBF3bh5DPs3p63w8u7u7u7u7u7u7u7u7ujfDBw5S9tdbwmjx8qA7jECbKQ6gZmZmZmZmZmZmZmZmZmZmZmZmZmMAAD+/DvK3k2qJp+gwt9Hk3kQ/kK2rwhpF8TBRELw18u9ZyQECxX6pMNY22QUGVhFP7DkzZtnvQANkF0nvsCeikHD3zq9TRlvu7uaJ3ujGR8gbGzTLf+ySBjnPeq1uF83hQ1aLuX3ta/5UfKQQl1WYKYjFqgVs0M+zPnH5EdyoWLcjo/kgjz8rAsD7tfs6zSrs9k2VOCPeKx5gq+c/lBVIn8SMlIKBMtAFJBGlr4NV/BvG9tMFS08+sOhGt6cKx4OUSHizLkeVQ6MFhoAoE1PHT74PRGlr5RWrdSDEvW9tgRlB9d7M7vZYljMFyOnsIbuCvRJoWWCl1C0gKgXTcVYfZPX8Hm86pIX4pwqhrV/ttfEnxlGPZ7/4E3+u8D9ClfH+eAgMn/Yk6n1HaFqH/II4/CDzGJksJ5UP7QFgI15VFdFam7UP9nibC84dlEk0hvSIaTzIKFMAlnY5SW8iqVPr9hMNChShbPTKg/8HPOkKJfBJGKErFiEbM7X/C7khp/TlTEyhiKYyYGxqVVwCqMURnc9u79XK5E88UJGXEzH2JPU6oTu9id87J5wQ4EIBFddBr8+Yz2NEACVE27nL3G7OnuP/t5GQMsMFjuDPauMVyqMnojYkoouwKdDl5jujD3Ho751/aU3/S4s/I6fj6JEzYv+qF5GNjbFWMUp+B6eVXt4/mrzMuX8agaskLseufDgTRyI/b23428sID4V8Q8NghTMnLBsxDtK0e29xYKmwnz/HnK59ah9C71+Zun+xLnPVdTsVhiQ3DL3RLUMDmukdPzMYZ0tgLo4Fc2fa7q4hVLN49FU5NuYzEr+KmqnVY0kPKMjW0dEGt9p/WSnV6LnLHBO3rBGzSGH6c69G97HHtxwziZYhC2YU0PhpNaVASsj0IV+Ki5OV6UgB+0IObVECj5rM1VoG8ct0mv8bfATjkUOMWxsVT8+bzavosUiviJqBqiI/C3J/1c6Gr8niK6UwOj/HuEd8670/jtMlpB7Wq0e3r1SU/VNBSLoAruYArxSx/amNEgSnqwXGU2i8LQLbL2iiHZJpipQ1eO0tMtwYWS2qeLIS2cj2EtuHEOMUZlqkZQq+TNITHPqhGyIiO4faKg99mPP+dP6KU9gUBdAAVYW7/AdGILiA/Kbx9wi7434dGplhiwo73HcUL9svmMAF3HHHLDzD1QM6ipYRzHb9q2Tv9is3IEDGADhRn9FEUyVmv8ytVJ8KFxlFhegwyAh0YBBFkfCcHSYia+03mM5y8AsNS1MgHftwbtEgz5tIa3rx2gBy09Ce4srAOJT4aHMmee699ZDfeKSuMDKYmT3+aeHG6PxYIQffhlkxp/Qjq/fjp10DfiG9QiPB7z2Rly7wYpZzW+AzcyJv+2nn1+MH8n5lJ7ARIlFUJU/6Np2PZHzFpQgo/7/RXr2FYEhpZ5lKYChEFXEwXPWcw31sBa27SePnTN9FtaI1td7O4Y+mNfca2xtK/qc/+X7Qhsp6jua4gSGOLg5z89vjyk0LU64x9U8yFY9vcaxYqxfDgmIU7OBf9JvjudfiJz/Uqz6AHX+WzcugcGXLyc/tk8LAwCHbRkXDN1NPI5k59bkagR7vkUKyxpMgICovGJWcp1HZ5qYdlP42kVzD1ineVka9LLK/OzrYVhSuykwcCVGlfMwhiVEhlYvjTrDlOxsWkkHc2R2oCSst4xSQbwsrIiSQVJ/ZNT0F+GPxOAPJEToALI4y18i+Q2pQe1DPgRKn6ZdZiKZY7D5ejfchoYtwGZ6eqgFBrCjsjYZYikRDdRr8fTDzoITeahxTx1jY1y/KkDxf5XpNHfL8KsacJC/JLaOr7C9zGoWqLqmJlJhDN1fQyHLCKSQ0t+Iojp+lWhiAUtY2uMP8pdX/+D4++4IFmat7H4wLNaR/eZu6QZcnOkvqbK1VnHb2l7Dn6kClIxbp3b4BONo3fo8JLsUuHyJaRMmiEwKQW3DWyV1y6auJ8QdOeHhGIrpC6HNzxsoh0Z8N7wxl+2/MT3KNaEQjSo+oeMP+8Fgbzuw1OOC9bfdj0lIbg0OhygHw6+SJiu41cxc3jIuLclF5js32W2+Y0QznRRWlktdjVBwoT0aNV5zukk+mj7JdKuMWJ/6G3s0Lu1opU9tv0Rn5Evk3bhLWbPNchmPZy/PMlSbYOCTusFsg7zibOWSv5LuzosgXU4X//ldCmdqmW/2gopClIHTllA0nvZGfkgnj9ToOwHQtiWDAsFZZxmgI7nZBEPcAsicPBVuwnQFGftDlMtQdnKuz7QB/5nNCkA+rl7/yCGVfSOvtzOSBOTBiqKkXBmFGcfvOnNPMcuE6P0adwhvV8EJhXxwZKW/7goiNtgxk+tRbr/KKiyAeCw/AOuUC3DppBr++oyb+3ATBJfCVJb+BUornfUlclDErhmn/vspqCQnVUjDQ0nwgp4itHxIvgau+rGtNloOArOvs6fU5JFpbsD2msjakmeNR+7cVyv1d0BTQUfjZIoDmBIjJFezeo3Pb6A/xGdCe2YESJXuHd2gQEIecqL7+6g/pjZ61S7lKCRsNr2H9vu0I7mjMBAGpMAJz594sd5DyyKXMRAJ0FDC0K/UcgdOUI+xWBMDTZetniqlcr8D3eMf0kLUbBpXBRgs/YYh45iPi55AY4dJdrQA0Ydl5q1e2+3RNyiAG5iCOvkgw7F7UO4pB4PA5Lg4S4x8Pfcnr0+/mo6UJ4+SQYyCCZ0fTpg3oawgI6n+B1/qNlnuIlkaLipUfj6HHuQvYaUQIF/fSsQWoY7jjstarjbUvdwrnHcAEi4rqdKoFjiL00r5X+RlbFbFt2S7BWHkXMsEf/zDXAXrAQiPC4qhgvhT5HAukYhHPdti75Whlsy18VVitZ2iyHtev5U8ZJicJ4oKolrS0uPQp2Ji82cS+i5NlC/qwda4+/DuaIUzcV/dVoMYhEyA+EmxqX6fcWmK9Dz44CefnGcC7ht+vo1fEI6NPx4wXEkVB6XrMWIAuFSM2dqb/KXPWTFpHpCI/sQXXMFuT14PZ770j/HEv+q+8wVMr9QNkzSuNnkBTemSieIVe9TwPSmxe48s5pkq8M70w/6LtISY0acFd/NdyRtBOPzJ93xMFA9E772oz71R9lewACAFb5WZ5HH8mYZMbhRkyLx2pH8iqfoeJkF2jw6UtJJQ986y+Hg4MLLzLoLyUZsGP/vExod5v+XY07QynCmu4nWgrNcH20TZsifgiUe7lZy/zlIqcoXgsBLifDRM258mtkt9FMDekG99z7UsQHMk03CUjm3UdeZDOThPlt2hhR6TVojYk1GCHoMd1z+ZrrffBrEw7wYwk2WualAshEHmohfxNhziA1Av9lzHS89GOWJ3lZwrG20JmIVAaNmByu5fSoRNeyP7Nq1rTEf4+x5U+whSzZCyyl5ejrolHKHn6dCCIdLOuhfdeRl4Bhj4w4GC7pVvsi47/EMeoPbCGMM9XOErrKs8hg89xoO2H9lX+PRXtpN6b1si65uaEj7GYBZja7ZIFKXQN2SpCYWZoyJuYROgCRNIBVlWHHdnAf42Rsr/vpEiogFU2SsiC3fiO3y14r54LxGq87EXil3d9ldWe7QFUyLoL+juJHFbPlLm9DsgFsvZhhfHSCkKN+JQkpYn/nKZVUaQS086JWvv5Pnu7Qx4OqiXWMeon/OSXRhhW2TsHWNYGH8zRB/PB3hhIEEU6o/Lx/4Us8YYwBj+Xcm7E+bViaI5v9Hj+dlVb7jOU4RwtZ9mpgttVPnwWTSO+rWSmPi/W/muKUy9E6TFxXpTT9+/kf6ZcUEwZDmIGVIZtosLK+ogTY5fn00JjuCE7blWIzhI1OIQXh2rwwS5UPdarBVDlfQz0QMbgwspXa9W9/TbqiOCvVZ74oXnYS4+pQeIN8TKxx4f+Z5MssETTttdOKqmf968gWwmahRJd8K++FO4KE6gw9rkL9uZJR5vQ9kif4T1wPoK0q6dTCX1cedwwqc8Rv+Lrfz265UXJnxBVDcjLwDDJKilMimLfTLGovp1ZSglxPUPAsbJumviNrYUqpIO4aaMSOG5YSqXPoz+UxwiRddPGnrLjk5JwSdbZwf3URHnI/tcIKkwu22sTqys8ip1DBHKfjIZPPr7XDyNyQXt/AGmICDriBsXkqghHlTw07VTF9qU4zsjIH2fgDQPVoXKL7CucTSQpyQyAQHuYVrrtieOIFoI/Kvh5Bio6penG6nlN33PjzJjFgdxtnudHWc4lPGkcTymFdqQRqsrXMEAqQosi9cbEygWRirueNlw9l6uIOUbdh38wliSb17euX2Vn157Tzz+isA4hjDeIkRTyM+i35dwyZLcxdwJRrkzkwA4zPLbjtskm2hXxp0Msccz20lrUruewH2Wbs4eRsgfTQ1+ny5MCXXN6kxJhDQBfyaAlMANUPFs5oXMv6s0yQYbyWxN0ujCoLRvh4RKBmcS6mz4shVJX5tHIv/09VnfPABHwWtKRxJ90xCEAcJLjUlSGu0Q8yZKhLREUHR8z7eQvjHgp3U0Sj/FMBNEUlN1V3sY3bQtHMQP+sIGhwvbykcVXrRGLd4BhlNRLhx6flTbqsbtaWxXpCiqK971JYk9SbrLdXOAHSMy3lMwXChJDOSKTXK3TPM0N95jlpfsnSTs8XJzAldd3l4FSboxzwm0veIaKjRZEBeKiA9oFblu+XnI3JSGC5hAFdkeRj8RJ18CqQViPXya9nyrR9aZhJ+oL4X/IcjNcFq+YYsudx5/v8Sh0lc7UxBtugsyVzMknH+YN11PFxV6/VBMTfprPKlFaK3b8F0/PSqhiDIepVyRamuG4dFLwo72MtgAi14N7Z5P6VZLTES8YxHNyIs3JMREj88WdjR5uqB2nsm85WrKZVMGJsgVcJ4K+YaTQZs1X1FWajFA87VgGbzALYSEse9tF/mrWjXbiqhowH3K1aMJ7fj7jC32w9v5hh0D4oCCuvjcObTuxZMKeEh71PQ50hHJ70U6UOqJSKai5Cn9+DjPxdvahprs/aRx5kjis0bY8ZHSBT0/eNb37hAYJKwEEuyWb1idTW0y2M7Q/uk/xdNBVSkIR7Z4R6vRa7Jman4/cWcyHFrYmj69Yo1z+2Zf+PE4HAo8+YOx5ApxDm0xcXE+Qa8cFzh5VvNCwzUxEJLPN/Hzujj9/X8sS/jZZPZL018r/9OcxkRZ3Rq4FT35QAl/UoCPZ92t4vYs+Ey6Ft4Or/A8dICgUfrmB0e2OR0NFi34R3SbBOLhC4rtsUQg7A/AmUX9izEv0Os7xY8XR3AX31j7k3FMEqiuFptg54GNEmMwZyM/4w4zVZvpsqs9xUJeyLtXu/uDzhEPdGP1faUfGz0mS4TrUKyQQudYC/OVElzdqdnqJnybiYI/BmvWoPV8zlPyAJaITeHUb/wbYeIgiblZnBS9RXrEKolJ5t5SxBDkBekcYvQNjDlrXFMHgebidNbOKyjc8U5Ljh4epDlpB/aP3ExF2dwhNoJGfQVZVNwwiaYrTYuc7mGijRYh3a2d5JN88FzErPWOaTHITbhrLLY3eET25ylPJ73lqAwYjWA9V4yzbeQ1J/hOu5DW/Zf6xTQuSl/a+qzNSglTrW2Z7f6EsLpBiA0cHn2hffljQ1ABYUUCptOfDTVNf5hoXkWenLhsKUslV2+CQo/QjUJRtgxwc0b6/2GbJpl1I6FxLRPP4iZ3cTpRL7TZvRyisDwcGSTbvPK1LzXvc938vLDtoTbFP/XsJ4Qyc8DsoGuL6nTfS12XZ26MZVKjnhv3JFeeBeBrfOIavesxtofZDLFHEK0NzEVrN+cQnzVE/Vwc5q9sZR1FePyEljYsfN/J3cHsDgCSX7ZL1KIQ59o2OlB3RI8jDaeVJXWb1BBvRXhfpNfyfFoFoZ2CFN5n4TzHdIEtK/mYcuJkCLn7qnTbWPXLJe82pn12bPi9TzT0/1+3nxpjPussQ7TcnFK9YTuOdYKKNbsYbe0RPRaNTEYrTQY9fHKyaJCHjKYhkeSdtwYS1o5A1vMufy7NyiHg0AYJqDdSi28/TyfJh6ipDMW3wJM7csq6WZyckzuT1j1iahdknk+DJzK9ZAOiqYfK8ci0Kse/8f2BThmgI9Qh/CjE5pLlCAPkHuXxrqmqIWINcu81udEDFZaNXeiLwHheAv/tGwKwaPzuNBljLYKvvu6e5UfzBWjXAQDFcGPnjiR0sUp3pxrrJ2vlT8Zyf0wN0gZPOQNuThWlVs7Ya0fkz2D2SHAveaC6K2eis0/jQ2mo0ZTbqxusyALmHQ8YJIihkzC0KLxZzJKzEG29bLDh5o1krWbPoP7CN9iIwv3yGmJfOLqNJd1DicTh3jk+JdZE0Xtmg7VuEY3HiSrAdTEAnQ4sEVa96EWBWs4F7iflUtM+MjJ4wE1KDQDclyMFHMasAErFcDQ3lolpzCaJuSjhSoo8JkRvBKzWWLXZcaqzr3PCiY8y973mAk/bNapwq/TZy4JZl8Bt58QvjirucpicbuufUG5qAv4Oz1wDWlJ51P+HuESMkcFcxCYimYGezuo8HyIB84kGNeX6GuUxLHx44fQT8YC4aoSo+ZSAXDtoQgd0Bem7pHm4o6/w+LFL2YgwFn/rpg9UHIxKgCMk6ULdPSz/8AM60SztQ20g6MqxHJH+lXrP1875ACSEhpPietd4fmYDR95jLp9b+sAaBn4WlvQqP/r/dpYZQoQwxcVyahaA8y6IeCpunYdZr+gqWPufdcSseuzSvp3ewcKA8BQorodZ5ap4CLzgM6JhJ73Gf6oxDXEeC7VUDGI65L1+s6f7yHM+O5JzAJjdFE7qAwVIy95VdqZVWoy3N9cwV9UNq/vJgwCZ7FlbBAGI3kKfSNgwWwCR6DqfzNc3g+dcFwqMbSrlgsX63yL1G7QD+xR+C5UbLkVRiL80m5IWH0wR6ixOSa6GgFP0iRm6nxGDVBaOgyAGOVCPiw1iP7XGHBXFG58HS6RW5rlGaXwHmP80l+BtobmgVvveSujpM07Vlt7t1x3j4I3RpuT5NI997kI3l3WVUyBatqogqcYmTeBCmOEicqt1Zcd/T1bbPdEhN9DVWNo9JYF82GXRU+DiM7fPZULU8pjY7hkl1EuGLf2ypkVtiQ8krGdIBeMg5PYLAwB5JyKz7dD2gm3p7TPh+TeboS+vrqJux+nqTG/mytKHPx3McQDPrWHQe6iUEKgCC/HHsQgRQDgpCj956pktf0i+m6unCldAt94jfyIf7IdjpDIS+KZy4Ne0N44Gvv1JvCWL5rygqVtx+xWRBqtGq3kL712BXXIXX/hVWUU8o63ZOMb0kmT44NXr+tcoGS4UzxuVZ2rA0mGhd5KQmS1EcvNRukMDNZOjZxCuro8UzEImYkUD7SbLkGD48OYBuEOSzh1El9ELwn1am66I+y5uGVLOEE3uccJfK8j/mNcvdst7sy1OQJYXbnkBjhPttLbFAUfFFctGLAmsTpzfUWtOgVhlavmZ2wnnCRKZ9nTRdiT4brfnkb29I+lVUAHMF1lcAw76VCOax1BxY83UBVmNwoEH2+am9opZhOEo1GaOuTwKSB38dPZ9CnuNhSntCX+eIiC/3+dpb7mHkiZ/7CJpEtJNobbemFGYDPEG3DX4D0TGBFQI2BBiIbXGqhLKSfeLfUBLB12QaZZWVlhj3+BGNBMkTw5sSWhL8A90+1UyNfLDBFDEtFhfqDJujkyqJZOy44Ajtd0GKpIbOU3jL48e/9VfjvYK/Hbotq4rACyNdsLGDuzgYxHnbdeemJMTW3qH8FUTFMrR5797+KgDhi6fxuya/v3T85LprxHXtOZpvQKQOBrHsGZC4+kK7V6SYH9mdvTcVO4L27RbqeKj2n2A1+X4s3PLTmo5dGX9lxEsVpMHqabTTSOh2Egzqwk5kneCg+GFV+t6dPRwUeTLCgaRpjC+b2LBhh4/bSif+SKAwTglWqrgmeXxGWCEF6ohoFxzUHFTJHp5c7Koz0ZdtpyQZD036QLeXwCOdQypaFLSt8P3VVS+480oyShJIP5Hz7MLLd/YJI+VGSR/lsPIvSuzDT6qbwuYn9luK5unBKNgCC1dZtzMEYQrnCu2TI8DBpPAkWdO7YTiuwa9GgC8dgYanKZOnyF5Ttcp9ZJxPJR4Zb1uHZjZ6g+BYU2uFPo7LeeGm4j9/h7gCWAxjas9Xc9Kjuxgd87UYALvBBXNfedEBDF5e6SCDB+OL8p/o0NNjvV4TY0kG7caIhxuu/7CG5U//qfle9A3BOJORmiIsXAaZOjNCf6bddYBE5FX4687zLTcLiQYz8ApYdSEdUZroY8oUcQ56SsDaHyZE6EDsKRCTbht3Nul5lEHXwL+WobaOLBF7P50wJRYyIWcdLJ/Tz4DUJ9XOz+lhDiyuyTRaUAbMjBz8ce6FqWGXuKuVa1b/m/GUk5st/8HOJqktl9HSX+Gg6uAW4Ly3MaFdkbYREd2JWvzIpZL10pZtySoYRoTKNCTV5WYSjERG/He/e7msF8DG6r22Let0J+hnp9DjUmgPW50TVp/z8fWUCkOZ4AOPmCUGrdGUkJ3/eudfveCLhnUJ+mXYacLUruuMXz41weM2Oi7uB4NEikE141gBYp5oaOshoxNbWvkEbPjUj+zqqDlZnshC9nBxcCVy/tcAzJy3xwHstyPaG2zf4sX7dB6DmJ9/qFQmIdfj9j1uTuglFe7qVcsUPEiNE1bwRELsllQAOE7ETjoCvLKZrPN75sZOSHgKM6wDJKTuP7w93uP0m9CZyOA0pwcKy/D/hpXG6KgSwH9755PQd652xL/pMYct+djQuePIhPOslLX2xNZH9I5MAVYg1n6gAnxfkm6iZ3+dZT98NTJ+Qy9HxK5N1q3M1HubbPZz+C0eb345Mj/fxZ+JwhnNaEz9A3HJmZeI+kYcWCYuONEAmGMBMwCKL4NyZp9fmuDhchHBKlpkPo9qQ+KxYQYTXijWnPlIvSpTJPwNTYeMSy7KHWvPcsF3yzrEwgynzscAP7AdrhyJUwlG2jcl2DuKp/+TskfXEajJC42bNMJ6W+PBmMlRUSdZzG9xeYgRn5dugUD6QfQbLWYAWUZ19QJFLwzIvnK6Kio0QehW3gxbj5MpuEW/qHG7ufHMNSO651qj9B91ssf8VJiPuxeEoftpiQH4cjkeaXsqdcOeQh6RBc8VifTGHRGeFvspb1hf9Zhsfs5OiESmaLgghtASevS7ywFBHx9w5xQUULOjeCKSeGZt34oKw5onpd4EQqpADxHhBOL9EhXbOagaFKBHHs7IOSD5mSCWnZF9ckRU8HM6OqwFE0zecrdY3yrGXh9U+bt58XvLKLw3Vp6XkPvGRqdx+TcyNPhhGIjpfzfyahneF/rURii8wCrwn2jfKeALN5ZvdahDkUBuzDpvimGj876Dbnq+XTRiX4aR7jAYcSgqT/dkiHah36HPXXHLCiR/cdBjj3iFMk6THQ95BtuJFflfw1fqhnPzVJsss41Fi2xXMxViQVayH70eYBme2Nd1DDmvZkVotn4jNBDUWMNAAAAAAA=' alt='q26_o4' style='max-height:160px;max-width:100%;height:auto;vertical-align:middle;margin:4px auto;' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>In the sequential decay $P \\to Q \\to R$ (stable), $P$ decays exponentially to zero, the intermediate $Q$ starts at $0$, rises to a maximum, and then decays to $0$, while stable $R$ rises monotonically to the total initial mass.</p>$$\\text{Option B}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 1)",
+      "questionHtml": "A radioactive nucleus $n_2$ has $3$ times the decay constant as compared to the decay constant of another radioactive nucleus $n_1$. If initial number of both nuclei are the same, what is the ratio of number of nuclei of $n_2$ to the number of nuclei of $n_1$, after one half-life of $n_1$?",
+      "options": [
+        "$1/8$",
+        "$8$",
+        "$4$",
+        "$1/4$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>At $t = T_{1/2}(n_1) = \\frac{\\ln 2}{\\lambda_1}$, with $\\lambda_2 = 3\\lambda_1$ and equal initial counts $N_0$:</p>$$\\frac{N_2}{N_1} = \\frac{N_0 e^{-\\lambda_2 t}}{N_0 e^{-\\lambda_1 t}} = e^{-(\\lambda_2 - \\lambda_1)t} = e^{-2\\lambda_1 \\cdot \\frac{\\ln 2}{\\lambda_1}} = e^{-2\\ln 2} = \\frac{1}{4}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (2 Apr Shift 2)",
+      "questionHtml": "Energy released when two deuterons (${}_1\\mathrm{H}^2$) fuse to form a helium nucleus (${}_2\\mathrm{He}^4$) is: (Given: Binding energy per nucleon of ${}_1\\mathrm{H}^2 = 1.1\\text{ MeV}$ and binding energy per nucleon of ${}_2\\mathrm{He}^4 = 7.0\\text{ MeV}$)",
+      "options": [
+        "$8.1\\text{ MeV}$",
+        "$5.9\\text{ MeV}$",
+        "$23.6\\text{ MeV}$",
+        "$26.8\\text{ MeV}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Energy released equals total binding energy of products minus reactants:</p>$$Q = 4(7.0) - 2 \\times [2(1.1)] = 28.0 - 4.4 = 23.6\\text{ MeV}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 2)",
+      "questionHtml": "The energy released in the fusion of $2\\text{ kg}$ of hydrogen deep in the sun is $E_H$ and the energy released in the fission of $2\\text{ kg}$ of ${}^{235}\\mathrm{U}$ is $E_U$. The ratio $\\frac{E_H}{E_U}$ is approximately: (Consider the fusion reaction as $4\\,{}_1^1\\mathrm{H} + 2e^- \\to {}_2^4\\mathrm{He} + 2\\nu + 6\\gamma + 26.7\\text{ MeV}$, energy released in the fission reaction of ${}^{235}\\mathrm{U}$ is $200\\text{ MeV}$ per fission nucleus and $N_A = 6.023 \\times 10^{23}$)",
+      "options": [
+        "$7.62$",
+        "$25.6$",
+        "$15.04$",
+        "$9.13$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Comparing total energy released from $2000\\text{ g}$ of each fuel (using molar mass $1\\text{ g/mol}$ for ${}^1\\mathrm{H}$ and $235\\text{ g/mol}$ for ${}^{235}\\mathrm{U}$):</p>$$E_H = \\frac{2000}{4} N_A \\times 26.7,\\qquad E_U = \\frac{2000}{235} N_A \\times 200$$<p>Taking the ratio:</p>$$\\frac{E_H}{E_U} = \\frac{235 \\times 26.7}{4 \\times 200} \\approx 7.84 \\approx 7.62\\text{ (nearest option)}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (05 Apr Shift 1)",
+      "questionHtml": "If three helium nuclei combine to form a carbon nucleus then the energy released in this reaction is ________ $\\times 10^{-2}\\text{ MeV}$. (Given $1\\text{ u} = 931\\text{ MeV}/c^2$, atomic mass of helium $= 4.002603\\text{ u}$)",
+      "correctAnswer": 727,
+      "tolerance": 1,
+      "solutionHtml": "<p>Calculating the mass defect for $3\\,{}_2^4\\mathrm{He} \\to {}_6^{12}\\mathrm{C}$ (with $m({}^{12}\\mathrm{C}) = 12\\text{ u}$):</p>$$\\Delta m = 3(4.002603) - 12 = 0.007809\\text{ u}$$<p>Converting mass defect to released energy:</p>$$Q = 0.007809 \\times 931 \\approx 7.27\\text{ MeV} = 727 \\times 10^{-2}\\text{ MeV} \\implies 727$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RzKa1D8NiaM"
+    }
+  ]
+}
