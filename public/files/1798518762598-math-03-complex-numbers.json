@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-03-complex-numbers",
+  "title": "03. Complex Numbers",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Complex Numbers",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Complex Numbers"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Let $A = \\left\\{\\theta \\in [0, 2\\pi] : 1 + 10\\operatorname{Re}\\left(\\frac{2\\cos\\theta + i\\sin\\theta}{\\cos\\theta - 3i\\sin\\theta}\\right) = 0\\right\\}$. Then $\\sum_{\\theta \\in A} \\theta^2$ is equal to",
+      "options": [
+        "$\\frac{21}{4}\\pi^2$",
+        "$8\\pi^2$",
+        "$\\frac{27}{4}\\pi^2$",
+        "$6\\pi^2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Rationalize the denominator by multiplying by $\\cos\\theta + 3i\\sin\\theta$:</p>$$\\operatorname{Re}\\left(\\frac{(2\\cos\\theta + i\\sin\\theta)(\\cos\\theta + 3i\\sin\\theta)}{\\cos^2\\theta + 9\\sin^2\\theta}\\right) = \\frac{2\\cos^2\\theta - 3\\sin^2\\theta}{\\cos^2\\theta + 9\\sin^2\\theta}$$<p>Substitute this into the given equation:</p>$$1 + 10\\left(\\frac{2\\cos^2\\theta - 3\\sin^2\\theta}{\\cos^2\\theta + 9\\sin^2\\theta}\\right) = 0$$$$(\\cos^2\\theta + 9\\sin^2\\theta) + (20\\cos^2\\theta - 30\\sin^2\\theta) = 0$$$$21\\cos^2\\theta - 21\\sin^2\\theta = 0 \\implies \\tan^2\\theta = 1$$<p>For $\\theta \\in [0, 2\\pi]$, the solutions are $\\theta = \\frac{\\pi}{4}, \\frac{3\\pi}{4}, \\frac{5\\pi}{4}, \\frac{7\\pi}{4}$.</p>$$\\sum_{\\theta \\in A} \\theta^2 = \\frac{\\pi^2}{16}(1 + 9 + 25 + 49) = \\frac{84}{16}\\pi^2 = \\frac{21}{4}\\pi^2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (I)",
+      "questionHtml": "If $z = \\frac{1}{2} - 2i$, is such that $|z + 1| = \\alpha z + \\beta(1 + i)$, $i = \\sqrt{-1}$ and $\\alpha, \\beta \\in \\mathbb{R}$, then $\\alpha + \\beta$ is equal to",
+      "options": [
+        "$-4$",
+        "$3$",
+        "$2$",
+        "$-1$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Compute $|z + 1|$ for $z = \\frac{1}{2} - 2i$:</p>$$|z + 1| = \\left|\\frac{3}{2} - 2i\\right| = \\sqrt{\\frac{9}{4} + 4} = \\frac{5}{2}$$<p>Equate real and imaginary parts in $\\frac{5}{2} = \\alpha\\left(\\frac{1}{2} - 2i\\right) + \\beta(1 + i)$:</p>$$\\frac{\\alpha}{2} + \\beta = \\frac{5}{2}, \\quad \\beta - 2\\alpha = 0$$<p>Substituting $\\beta = 2\\alpha$ into the first equation:</p>$$\\frac{5\\alpha}{2} = \\frac{5}{2} \\implies \\alpha = 1, \\; \\beta = 2$$$$\\alpha + \\beta = 3$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 26 Aug, 2021 (II)",
+      "questionHtml": "The least positive integer $n$ such that $\\frac{(2i)^n}{(1 - i)^{n-2}}, \\; i = \\sqrt{-1}$, is a positive integer, is ______.",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Express both numerator and denominator in polar form using $2i = 2e^{i\\pi/2}$ and $1 - i = \\sqrt{2}e^{-i\\pi/4}$:</p>$$\\frac{(2i)^n}{(1 - i)^{n-2}} = \\frac{2^n e^{in\\pi/2}}{2^{(n-2)/2} e^{-i(n-2)\\pi/4}} = 2^{\\frac{n+2}{2}} e^{i\\frac{(3n-2)\\pi}{4}}$$<p>For this expression to be a positive integer, $n$ must be even and $\\frac{3n - 2}{4}$ must be an even integer:</p>$$3n - 2 = 8k \\implies 3n \\equiv 2 \\pmod{8}$$<p>Checking positive even integers: $n = 2$ gives $4$ (not divisible by $8$), $n = 4$ gives $10$, and $n = 6$ gives $16 = 8(2)$.</p>$$n = 6$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jul, 2022 (II)",
+      "questionHtml": "If $z \\neq 0$ be a complex number such that $\\left|z - \\frac{1}{z}\\right| = 2$, then the maximum value of $|z|$ is",
+      "options": [
+        "$\\sqrt{2}$",
+        "$1$",
+        "$\\sqrt{2} - 1$",
+        "$\\sqrt{2} + 1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Apply the reverse triangle inequality with $r = |z| > 0$:</p>$$|z| - \\frac{1}{|z|} \\le \\left|z - \\frac{1}{z}\\right| = 2$$$$r^2 - 2r - 1 \\le 0$$<p>Solving the quadratic inequality for $r > 0$:</p>$$1 - \\sqrt{2} \\le r \\le 1 + \\sqrt{2}$$<p>Equality holds for $z = \\sqrt{2} + 1$, giving the maximum value:</p>$$|z|_{\\max} = \\sqrt{2} + 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 10 Apr, 2019 (I)",
+      "questionHtml": "If $a > 0$ and $z = \\frac{(1 + i)^2}{a - i}$, has magnitude $\\sqrt{\\frac{2}{5}}$, then $\\bar{z}$ is equal to:",
+      "options": [
+        "$-\\frac{1}{5} - \\frac{3}{5}i$",
+        "$-\\frac{3}{5} - \\frac{1}{5}i$",
+        "$\\frac{1}{5} - \\frac{3}{5}i$",
+        "$-\\frac{1}{5} + \\frac{3}{5}i$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Simplify the numerator using $(1 + i)^2 = 2i$ and take the modulus:</p>$$|z| = \\frac{|2i|}{|a - i|} = \\frac{2}{\\sqrt{a^2 + 1}} = \\sqrt{\\frac{2}{5}}$$$$\\frac{4}{a^2 + 1} = \\frac{2}{5} \\implies a^2 = 9 \\implies a = 3 \\quad (\\text{since } a > 0)$$<p>Substitute $a = 3$ and rationalize $z$:</p>$$z = \\frac{2i}{3 - i} \\cdot \\frac{3 + i}{3 + i} = \\frac{-2 + 6i}{10} = -\\frac{1}{5} + \\frac{3}{5}i$$<p>Taking the complex conjugate:</p>$$\\bar{z} = -\\frac{1}{5} - \\frac{3}{5}i$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2024 (II)",
+      "questionHtml": "Let $\\alpha, \\beta$ be the roots of the equation $x^2 - \\sqrt{6}x + 3 = 0$ such that $\\operatorname{Im}(\\alpha) > \\operatorname{Im}(\\beta)$. Let $a, b$ be integers not divisible by $3$ and $n$ be a natural number such that $\\frac{\\alpha^{99}}{\\beta} + \\alpha^{98} = 3^n(a + ib)$, $i = \\sqrt{-1}$. Then $n + a + b$ is equal to ______.",
+      "correctAnswer": 49,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Solve the quadratic equation $x^2 - \\sqrt{6}x + 3 = 0$:</p>$$x = \\frac{\\sqrt{6} \\pm i\\sqrt{6}}{2} = \\sqrt{3}e^{\\pm i\\pi/4}$$<p>Since $\\operatorname{Im}(\\alpha) > \\operatorname{Im}(\\beta)$, we have $\\alpha = \\sqrt{3}e^{i\\pi/4}$ and $\\beta = \\sqrt{3}e^{-i\\pi/4}$, so $\\frac{\\alpha}{\\beta} = e^{i\\pi/2} = i$.</p>$$\\frac{\\alpha^{99}}{\\beta} + \\alpha^{98} = \\alpha^{98}\\left(\\frac{\\alpha}{\\beta} + 1\\right) = 3^{49} e^{i\\frac{98\\pi}{4}}(i + 1)$$<p>Simplify $e^{i\\frac{49\\pi}{2}} = i$:</p>$$3^{49} i(i + 1) = 3^{49}(-1 + i)$$<p>Comparing with $3^n(a + ib)$ gives $n = 49$, $a = -1$, $b = 1$ (neither divisible by $3$):</p>$$n + a + b = 49 - 1 + 1 = 49$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (II)",
+      "questionHtml": "Let $r$ and $\\theta$ respectively be the modulus and amplitude of the complex number $z = 2 - i\\left(2\\tan\\frac{5\\pi}{8}\\right)$, then $(r, \\theta)$ is equal to",
+      "options": [
+        "$\\left(2\\sec\\frac{3\\pi}{8}, \\frac{3\\pi}{8}\\right)$",
+        "$\\left(2\\sec\\frac{3\\pi}{8}, \\frac{5\\pi}{8}\\right)$",
+        "$\\left(2\\sec\\frac{5\\pi}{8}, \\frac{3\\pi}{8}\\right)$",
+        "$\\left(2\\sec\\frac{11\\pi}{8}, \\frac{11\\pi}{8}\\right)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Use $\\tan\\frac{5\\pi}{8} = \\tan\\left(\\pi - \\frac{3\\pi}{8}\\right) = -\\tan\\frac{3\\pi}{8}$:</p>$$z = 2 + 2i\\tan\\frac{3\\pi}{8} = 2\\sec\\frac{3\\pi}{8}\\left(\\cos\\frac{3\\pi}{8} + i\\sin\\frac{3\\pi}{8}\\right)$$<p>Since $\\frac{3\\pi}{8} \\in \\left(0, \\frac{\\pi}{2}\\right)$, we have $2\\sec\\frac{3\\pi}{8} > 0$, so this is already in standard polar form.</p>$$(r, \\theta) = \\left(2\\sec\\frac{3\\pi}{8}, \\frac{3\\pi}{8}\\right)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Let $\\alpha$ be a solution of $x^2 + x + 1 = 0$, and for some $a$ and $b$ in $\\mathbb{R}$, $\\begin{bmatrix} 4 & a & b \\end{bmatrix} \\begin{bmatrix} 1 & 16 & 13 \\\\ -1 & -1 & 2 \\\\ -2 & -14 & -8 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 & 0 \\end{bmatrix}$. If $\\frac{4}{\\alpha^4} + \\frac{m}{\\alpha^a} + \\frac{n}{\\alpha^b} = 3$, then $m + n$ is equal to",
+      "options": [
+        "$3$",
+        "$11$",
+        "$7$",
+        "$8$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Equate the first two entries of the matrix product to zero:</p>$$4 - a - 2b = 0, \\quad 64 - a - 14b = 0$$<p>Subtracting the first equation from the second gives $12b = 60 \\implies b = 5$, and hence $a = -6$ (which also satisfies $52 - 12 - 40 = 0$).</p><p>Let $\\alpha = \\omega$ where $\\omega^3 = 1$ and $1 + \\omega + \\omega^2 = 0$. Substitute $a = -6$ and $b = 5$:</p>$$\\frac{4}{\\omega^4} + \\frac{m}{\\omega^{-6}} + \\frac{n}{\\omega^5} = 3 \\implies 4\\omega^2 + m + n\\omega = 3$$<p>Substitute $\\omega^2 = -1 - \\omega$:</p>$$(m - 4) + (n - 4)\\omega = 3$$<p>Since $\\omega$ is non-real, $n - 4 = 0 \\implies n = 4$ and $m - 4 = 3 \\implies m = 7$.</p>$$m + n = 7 + 4 = 11$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "If $\\alpha$ is a root of the equation $x^2 + x + 1 = 0$ and $\\sum_{k=1}^{n}\\left(\\alpha^k + \\frac{1}{\\alpha^k}\\right)^2 = 20$, then $n$ is equal to ______.",
+      "correctAnswer": 11,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Here $\\alpha = \\omega$ satisfies $\\omega^3 = 1$ and $1 + \\omega + \\omega^2 = 0$. Evaluate $T_k = \\left(\\omega^k + \\omega^{-k}\\right)^2$ modulo $3$:</p>$$T_k = \\begin{cases} (\\omega + \\omega^2)^2 = (-1)^2 = 1, & k \\not\\equiv 0 \\pmod{3} \\\\ (1 + 1)^2 = 4, & k \\equiv 0 \\pmod{3} \\end{cases}$$<p>Every block of $3$ consecutive terms sums to $1 + 1 + 4 = 6$. After $9$ terms the sum is $3 \\times 6 = 18$:</p>$$\\sum_{k=1}^{11} T_k = 18 + T_{10} + T_{11} = 18 + 1 + 1 = 20$$$$n = 11$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (I)",
+      "questionHtml": "Let $z \\in \\mathbb{C}$ be such that $\\frac{z^2 + 3i}{z - 2 + i} = 2 + 3i$. Then the sum of all possible values of $z^2$ is",
+      "options": [
+        "$19 - 2i$",
+        "$-19 - 2i$",
+        "$19 + 2i$",
+        "$-19 + 2i$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Cross-multiply and expand the right-hand side:</p>$$z^2 + 3i = (2 + 3i)z - (2 + 3i)(2 - i) = (2 + 3i)z - (7 + 4i)$$$$z^2 - (2 + 3i)z + (7 + 7i) = 0$$<p>By Vieta's formulas for roots $z_1, z_2$, we have $z_1 + z_2 = 2 + 3i$ and $z_1 z_2 = 7 + 7i$:</p>$$z_1^2 + z_2^2 = (z_1 + z_2)^2 - 2z_1 z_2 = (4 + 12i - 9) - 2(7 + 7i)$$$$z_1^2 + z_2^2 = -19 - 2i$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "The number of complex numbers $z$, satisfying $|z| = 1$ and $\\left|\\frac{z}{\\bar{z}} + \\frac{\\bar{z}}{z}\\right| = 1$, is:",
+      "options": [
+        "$4$",
+        "$8$",
+        "$10$",
+        "$6$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since $|z| = 1$, write $z = e^{i\\theta}$ with $\\theta \\in [0, 2\\pi)$:</p>$$\\frac{z}{\\bar{z}} + \\frac{\\bar{z}}{z} = e^{2i\\theta} + e^{-2i\\theta} = 2\\cos(2\\theta)$$<p>Apply the given condition:</p>$$|2\\cos(2\\theta)| = 1 \\implies \\cos(2\\theta) = \\pm\\frac{1}{2}$$<p>For $2\\theta \\in [0, 4\\pi)$, $\\cos(2\\theta) = \\frac{1}{2}$ gives $4$ solutions and $\\cos(2\\theta) = -\\frac{1}{2}$ gives $4$ solutions.</p>$$4 + 4 = 8$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 24 Feb, 2021 (I)",
+      "questionHtml": "If the least and the largest real values of $\\alpha$, for which the equation $z + \\alpha|z - 1| + 2i = 0$ ($z \\in \\mathbb{C}$ and $i = \\sqrt{-1}$) has a solution, are $p$ and $q$ respectively; then $4(p^2 + q^2)$ is equal to ______.",
+      "correctAnswer": 10,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $z = x + iy$ and separate the real and imaginary parts:</p>$$\\left(x + \\alpha\\sqrt{(x - 1)^2 + y^2}\\right) + i(y + 2) = 0$$<p>From the imaginary part, $y = -2$. Substituting into the real part and squaring:</p>$$x = -\\alpha\\sqrt{(x - 1)^2 + 4} \\implies (1 - \\alpha^2)x^2 + 2\\alpha^2 x - 5\\alpha^2 = 0$$<p>For real $x$, the discriminant must satisfy $D \\ge 0$:</p>$$4\\alpha^4 + 20\\alpha^2(1 - \\alpha^2) \\ge 0 \\implies 4\\alpha^2(5 - 4\\alpha^2) \\ge 0 \\implies \\alpha^2 \\le \\frac{5}{4}$$<p>Thus $-\\frac{\\sqrt{5}}{2} \\le \\alpha \\le \\frac{\\sqrt{5}}{2}$ (per the official NTA key, taking $p = -\\frac{\\sqrt{5}}{2}$ and $q = \\frac{\\sqrt{5}}{2}$ from $D \\ge 0$; strictly checking $x/\\alpha \\le 0$ excludes $\\alpha \\ge 1$):</p>$$4(p^2 + q^2) = 4\\left(\\frac{5}{4} + \\frac{5}{4}\\right) = 10$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "Let $O$ be the origin, the point $A$ be $z_1 = \\sqrt{3} + 2\\sqrt{2}i$, the point $B(z_2)$ be such that $\\sqrt{3}|z_2| = |z_1|$ and $\\arg(z_2) = \\arg(z_1) + \\frac{\\pi}{6}$. Then",
+      "options": [
+        "area of triangle $ABO$ is $\\frac{11}{\\sqrt{3}}$",
+        "$ABO$ is an obtuse angled isosceles triangle",
+        "area of triangle $ABO$ is $\\frac{11}{4}$",
+        "$ABO$ is a scalene triangle"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Find the side lengths $OA$ and $OB$, and the included angle $\\angle AOB$:</p>$$OA = |z_1| = \\sqrt{3 + 8} = \\sqrt{11}, \\quad OB = |z_2| = \\frac{\\sqrt{11}}{\\sqrt{3}}, \\quad \\angle AOB = \\frac{\\pi}{6}$$<p>Apply the cosine rule in $\\triangle ABO$:</p>$$AB^2 = OA^2 + OB^2 - 2(OA)(OB)\\cos\\frac{\\pi}{6} = 11 + \\frac{11}{3} - 2\\sqrt{11}\\left(\\frac{\\sqrt{11}}{\\sqrt{3}}\\right)\\left(\\frac{\\sqrt{3}}{2}\\right) = \\frac{11}{3}$$<p>Thus $AB = OB = \\sqrt{\\frac{11}{3}}$, making $\\triangle ABO$ isosceles with $\\angle OAB = \\angle AOB = 30^\\circ$ and $\\angle ABO = 120^\\circ$ (obtuse).</p>$$\\text{Area}(\\triangle ABO) = \\frac{1}{2}(OA)(OB)\\sin 30^\\circ = \\frac{11}{4\\sqrt{3}}$$<p>Hence $ABO$ is an obtuse angled isosceles triangle.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 06 Apr, 2023 (II)",
+      "questionHtml": "For $\\alpha, \\beta, z \\in \\mathbb{C}$ and $\\lambda > 1$, if $\\sqrt{\\lambda - 1}$ is the radius of the circle $|z - \\alpha|^2 + |z - \\beta|^2 = 2\\lambda$, then $|\\alpha - \\beta|$ is equal to ______.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Expand the circle equation and divide by $2$:</p>$$|z|^2 - \\left(\\frac{\\alpha + \\beta}{2}\\right)\\bar{z} - \\left(\\frac{\\bar{\\alpha} + \\bar{\\beta}}{2}\\right)z + \\frac{|\\alpha|^2 + |\\beta|^2 - 2\\lambda}{2} = 0$$<p>The center is $c = \\frac{\\alpha + \\beta}{2}$, so the squared radius is:</p>$$r^2 = |c|^2 - \\frac{|\\alpha|^2 + |\\beta|^2 - 2\\lambda}{2} = \\frac{|\\alpha + \\beta|^2 - 2|\\alpha|^2 - 2|\\beta|^2 + 4\\lambda}{4} = \\lambda - \\frac{|\\alpha - \\beta|^2}{4}$$<p>Set $r^2 = \\lambda - 1$:</p>$$\\lambda - \\frac{|\\alpha - \\beta|^2}{4} = \\lambda - 1 \\implies |\\alpha - \\beta|^2 = 4$$$$|\\alpha - \\beta| = 2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2025 (I)",
+      "questionHtml": "Let $A = \\{z \\in \\mathbb{C} : |z - 2 - i| = 3\\}$, $B = \\{z \\in \\mathbb{C} : \\operatorname{Re}(z - iz) = 2\\}$ and $S = A \\cap B$. Then $\\sum_{z \\in S} |z|^2$ is equal to ______.",
+      "correctAnswer": 22,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Substitute $z = x + iy$ into $B$:</p>$$\\operatorname{Re}((x + iy) - i(x + iy)) = x + y = 2 \\implies y = 2 - x$$<p>Substitute $y = 2 - x$ into the circle $A$: $(x - 2)^2 + (y - 1)^2 = 9$:</p>$$(x - 2)^2 + (1 - x)^2 = 9 \\implies 2x^2 - 6x - 4 = 0 \\implies x^2 - 3x - 2 = 0$$<p>For the roots $x_1, x_2$, we have $x_1 + x_2 = 3$, $x_1 x_2 = -2$, and $x_1^2 + x_2^2 = 3^2 - 2(-2) = 13$.</p>$$\\sum_{z \\in S} |z|^2 = \\sum_{j=1}^{2} \\left(x_j^2 + (2 - x_j)^2\\right) = 2(x_1^2 + x_2^2) - 4(x_1 + x_2) + 8 = 26 - 12 + 8 = 22$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "Let $\\left|\\frac{\\bar{z} - i}{2\\bar{z} + i}\\right| = \\frac{1}{3}, \\; z \\in \\mathbb{C}$, be the equation of a circle with center at $C$. If the area of the triangle, whose vertices are at the points $(0, 0)$, $C$ and $(\\alpha, 0)$ is $11$ square units, then $\\alpha^2$ equals:",
+      "options": [
+        "$50$",
+        "$100$",
+        "$\\frac{81}{25}$",
+        "$\\frac{121}{25}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Using $|\\bar{w}| = |w|$, rewrite the equation as $9|z + i|^2 = |2z - i|^2$ and set $z = x + iy$:</p>$$9\\left(x^2 + (y + 1)^2\\right) = 4x^2 + (2y - 1)^2$$$$5x^2 + 5y^2 + 22y + 8 = 0 \\implies x^2 + y^2 + \\frac{22}{5}y + \\frac{8}{5} = 0$$<p>Thus the center of the circle is $C = \\left(0, -\\frac{11}{5}\\right)$. Using the triangle area formula:</p>$$\\frac{1}{2}|\\alpha|\\left|\\frac{11}{5}\\right| = 11 \\implies |\\alpha| = 10$$$$\\alpha^2 = 100$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "Let the curve $z(1 + i) + \\bar{z}(1 - i) = 4, \\; z \\in \\mathbb{C}$, divide the region $|z - 3| \\le 1$ into two parts of areas $\\alpha$ and $\\beta$. Then $|\\alpha - \\beta|$ equals:",
+      "options": [
+        "$1 + \\frac{\\pi}{2}$",
+        "$1 + \\frac{\\pi}{3}$",
+        "$1 + \\frac{\\pi}{6}$",
+        "$1 + \\frac{\\pi}{4}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Set $z = x + iy$ in the line equation:</p>$$2\\operatorname{Re}\\big(z(1 + i)\\big) = 2(x - y) = 4 \\implies x - y = 2$$<p>The circle $|z - 3| = 1$ has center $(3, 0)$ and radius $r = 1$. Its distance from the line $x - y - 2 = 0$ is:</p>$$d = \\frac{|3 - 0 - 2|}{\\sqrt{2}} = \\frac{1}{\\sqrt{2}} = r\\cos\\frac{\\pi}{4}$$<p>Therefore the chord subtends a central angle of $\\theta = \\frac{\\pi}{2}$ at the center. The area of the smaller segment is:</p>$$\\alpha = \\frac{1}{2}r^2(\\theta - \\sin\\theta) = \\frac{1}{2}\\left(\\frac{\\pi}{2} - 1\\right) = \\frac{\\pi}{4} - \\frac{1}{2}$$<p>Since $\\alpha + \\beta = \\pi r^2 = \\pi$, we have $\\beta = \\frac{3\\pi}{4} + \\frac{1}{2}$:</p>$$|\\alpha - \\beta| = 1 + \\frac{\\pi}{2}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 27 Jan, 2024 (I)",
+      "questionHtml": "If $S = \\{z \\in \\mathbb{C} : |z - i| = |z + i| = |z - 1|\\}$, then $n(S)$ is:",
+      "options": [
+        "$1$",
+        "$0$",
+        "$3$",
+        "$2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The condition $|z - i| = |z + i|$ implies $z$ lies on the perpendicular bisector of $(0, 1)$ and $(0, -1)$, which is the real axis ($z = x \\in \\mathbb{R}$).</p><p>Substituting $z = x$ into $|z - i| = |z - 1|$:</p>$$x^2 + 1 = (x - 1)^2 \\implies 2x = 0 \\implies x = 0$$<p>Hence $S = \\{0\\}$ (the unique circumcenter of the non-collinear points $i, -i, 1$):</p>$$n(S) = 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "Let $z$ be a complex number such that $|z| = 1$. If $\\frac{2 + k^2 z}{k + \\bar{z}} = kz, \\; k \\in \\mathbb{R}$, then the maximum distance of $k + ik^2$ from the circle $|z - (1 + 2i)| = 1$ is:",
+      "options": [
+        "$\\sqrt{5} + 1$",
+        "$2$",
+        "$3$",
+        "$\\sqrt{3} + 1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Cross-multiply and use $|z|^2 = z\\bar{z} = 1$:</p>$$2 + k^2 z = k^2 z + k|z|^2 \\implies 2 = k$$<p>So the point is $P = k + ik^2 = 2 + 4i$, and the circle has center $C = 1 + 2i$ and radius $r = 1$:</p>$$PC = |(2 + 4i) - (1 + 2i)| = |1 + 2i| = \\sqrt{5}$$<p>The maximum distance of $P$ from the circle is $PC + r$:</p>$$d_{\\max} = \\sqrt{5} + 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "Let $|z_1 - 8 - 2i| \\le 1$ and $|z_2 - 2 + 6i| \\le 2, \\; z_1, z_2 \\in \\mathbb{C}$. Then the minimum value of $|z_1 - z_2|$ is:",
+      "options": [
+        "$13$",
+        "$10$",
+        "$3$",
+        "$7$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The two inequalities represent closed disks with centers $C_1(8, 2)$, $C_2(2, -6)$ and radii $r_1 = 1$, $r_2 = 2$.</p>$$C_1 C_2 = \\sqrt{(8 - 2)^2 + (2 + 6)^2} = \\sqrt{36 + 64} = 10$$<p>Since $C_1 C_2 > r_1 + r_2$, the disks do not overlap, so the minimum distance between them is:</p>$$|z_1 - z_2|_{\\min} = C_1 C_2 - (r_1 + r_2) = 10 - (1 + 2) = 7$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TJlcEDuyOH0"
+    }
+  ]
+}
