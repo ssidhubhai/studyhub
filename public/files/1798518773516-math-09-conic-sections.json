@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-09-conic-sections",
+  "title": "09. Conic Sections",
+  "subtitle": "25 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Conic Sections",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 50,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Conic Sections"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (I)",
+      "questionHtml": "Let $P$ be the parabola, whose focus is $(-2, 1)$ and directrix is $2x + y + 2 = 0$. Then the sum of the ordinates of the points on $P$, whose abscissa is $-2$, is",
+      "options": [
+        "$\\frac{3}{2}$",
+        "$\\frac{5}{2}$",
+        "$\\frac{1}{4}$",
+        "$\\frac{3}{4}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>By the focus-directrix definition of a parabola, any point $(x, y)$ on $P$ satisfies:</p>$$\\sqrt{(x + 2)^2 + (y - 1)^2} = \\frac{|2x + y + 2|}{\\sqrt{2^2 + 1^2}}$$<p>Squaring both sides and substituting $x = -2$:</p>$$(y - 1)^2 = \\frac{(y - 2)^2}{5}$$<p>Expanding and simplifying into a quadratic in $y$:</p>$$5(y^2 - 2y + 1) = y^2 - 4y + 4$$$$4y^2 - 6y + 1 = 0$$<p>By Vieta's formulas, the sum of the ordinates $y_1 + y_2$ is:</p>$$y_1 + y_2 = -\\frac{-6}{4} = \\frac{3}{2}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "If the equation of the parabola with vertex $V\\left(\\frac{3}{2}, 3\\right)$ and the directrix $x + 2y = 0$ is $\\alpha x^2 + \\beta y^2 - \\gamma xy - 30x - 60y + 225 = 0$, then $\\alpha + \\beta + \\gamma$ is equal to:",
+      "options": [
+        "7",
+        "9",
+        "8",
+        "6"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Find the foot of the perpendicular $F(h, k)$ from the vertex $V\\left(\\frac{3}{2}, 3\\right)$ to the directrix $x + 2y = 0$:</p>$$\\frac{h - \\frac{3}{2}}{1} = \\frac{k - 3}{2} = -\\frac{\\frac{3}{2} + 2(3)}{1^2 + 2^2} = -\\frac{3}{2}$$$$F = (0, 0)$$<p>Since the vertex $V$ is the midpoint of the focus $S$ and $F$:</p>$$S = 2V - F = (3, 6)$$<p>Applying the focus-directrix definition $PS^2 = PM^2$:</p>$$(x - 3)^2 + (y - 6)^2 = \\frac{(x + 2y)^2}{5}$$$$5(x^2 - 6x + 9 + y^2 - 12y + 36) = x^2 + 4xy + 4y^2$$$$4x^2 + y^2 - 4xy - 30x - 60y + 225 = 0$$<p>Comparing with $\\alpha x^2 + \\beta y^2 - \\gamma xy - 30x - 60y + 225 = 0$ gives $\\alpha = 4$, $\\beta = 1$, $\\gamma = 4$:</p>$$\\alpha + \\beta + \\gamma = 4 + 1 + 4 = 9$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Feb, 2021 (I)",
+      "questionHtml": "The locus of the mid-point of the line segment joining the focus of the parabola $y^2 = 4ax$ to a moving point of the parabola, is another parabola whose directrix is:",
+      "options": [
+        "$x = a$",
+        "$x = 0$",
+        "$x = -\\frac{a}{2}$",
+        "$x = \\frac{a}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "videoUrl": "https://www.youtube.com/watch?v=ieZXuP81aRY",
+      "solutionHtml": "<p>Take a moving point $P(at^2, 2at)$ on $y^2 = 4ax$ and its focus $S(a, 0)$. Let $(h, k)$ be the midpoint of $SP$:</p>$$h = \\frac{at^2 + a}{2}, \\quad k = \\frac{2at}{2} = at$$<p>Eliminating $t = \\frac{k}{a}$ from the relation for $h$:</p>$$2h - a = \\frac{k^2}{a}$$$$y^2 = 2a\\left(x - \\frac{a}{2}\\right)$$<p>This is a standard parabola shifted to vertex $\\left(\\frac{a}{2}, 0\\right)$ with parameter $A = \\frac{a}{2}$. Its directrix is:</p>$$x - \\frac{a}{2} = -\\frac{a}{2} \\implies x = 0$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Sep, 2020 (II)",
+      "questionHtml": "The area (in sq. units) of an equilateral triangle inscribed in the parabola $y^2 = 8x$, with one of its vertices on the vertex of this parabola is",
+      "options": [
+        "$64\\sqrt{3}$",
+        "$256\\sqrt{3}$",
+        "$192\\sqrt{3}$",
+        "$128\\sqrt{3}$"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=ElHitE_THfw",
+      "solutionHtml": "<p>For $y^2 = 8x$, we have $a = 2$. By symmetry about the $x$-axis, the other two vertices are $A(2t^2, 4t)$ and $B(2t^2, -4t)$.</p><p>Since the triangle is equilateral with one vertex at the origin $O(0, 0)$, the line $OA$ makes an angle of $30^\\circ$ with the $x$-axis:</p>$$\\tan 30^\\circ = \\frac{4t}{2t^2} = \\frac{2}{t} = \\frac{1}{\\sqrt{3}} \\implies t = 2\\sqrt{3}$$<p>The base $AB = 8t = 16\\sqrt{3}$ and height $h = 2t^2 = 24$:</p>$$\\text{Area} = \\frac{1}{2}(16\\sqrt{3})(24) = 192\\sqrt{3}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Let $A$ and $B$ be the two points of intersection of the line $y + 5 = 0$ and the mirror image of the parabola $y^2 = 4x$ with respect to the line $x + y + 4 = 0$. If $d$ denotes the distance between $A$ and $B$, and $a$ denotes the area of $\\triangle SAB$, where $S$ is the focus of the parabola $y^2 = 4x$, then the value of $(a + d)$ is ______.",
+      "correctAnswer": 14,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The reflection of any point $(x, y)$ in the line $x + y + 4 = 0$ is $(-y - 4, -x - 4)$.</p><p>Taking a parametric point $(t^2, 2t)$ on $y^2 = 4x$, its image is:</p>$$(X, Y) = (-2t - 4, -t^2 - 4)$$<p>Intersecting with $y + 5 = 0$ gives $Y = -5$:</p>$$-t^2 - 4 = -5 \\implies t = \\pm 1$$<p>Thus the points of intersection are $A(-6, -5)$ and $B(-2, -5)$, so the distance $d$ is:</p>$$d = AB = |-6 - (-2)| = 4$$<p>The focus of $y^2 = 4x$ is $S(1, 0)$. The perpendicular distance from $S$ to $AB$ ($y = -5$) is $5$, giving area $a$:</p>$$a = \\frac{1}{2} \\times 4 \\times 5 = 10$$$$a + d = 10 + 4 = 14$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2024 (II)",
+      "questionHtml": "Let $PQ$ be a chord of the parabola $y^2 = 12x$ and the midpoint of $PQ$ be at $(4, 1)$. Then, which of the following points lies on the line passing through the points $P$ and $Q$?",
+      "options": [
+        "$(3, -3)$",
+        "$(2, -9)$",
+        "$\\left(\\frac{3}{2}, -16\\right)$",
+        "$\\left(\\frac{1}{2}, -20\\right)$"
+      ],
+      "correctOptionIndex": 3,
+      "videoUrl": "https://www.youtube.com/watch?v=HPMuyb_Y0b4",
+      "solutionHtml": "<p>The equation of the chord of $y^2 = 12x$ bisected at $(4, 1)$ is given by $T = S_1$:</p>$$y(1) - 6(x + 4) = 1^2 - 12(4)$$$$y - 6x - 24 = -47$$$$y = 6x - 23$$<p>Checking each option, $\\left(\\frac{1}{2}, -20\\right)$ satisfies the line:</p>$$6\\left(\\frac{1}{2}\\right) - 23 = 3 - 23 = -20$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2023 (I)",
+      "questionHtml": "Let $R$ be the focus of the parabola $y^2 = 20x$ and the line $y = mx + c$ intersect the parabola at two points $P$ and $Q$. Let the point $G(10, 10)$ be the centroid of the triangle $PQR$. If $c - m = 6$, then $PQ^2$ is",
+      "options": [
+        "296",
+        "325",
+        "317",
+        "346"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For $y^2 = 20x$, we have $a = 5$ and focus $R(5, 0)$. Using the centroid $G(10, 10)$ of $\\triangle PQR$:</p>$$x_1 + x_2 + 5 = 30 \\implies x_1 + x_2 = 25$$$$y_1 + y_2 + 0 = 30 \\implies y_1 + y_2 = 30$$<p>So the midpoint of $PQ$ is $\\left(\\frac{25}{2}, 15\\right)$. Using $T = S_1$ for chord $PQ$:</p>$$15y - 10\\left(x + \\frac{25}{2}\\right) = 15^2 - 20\\left(\\frac{25}{2}\\right)$$$$15y - 10x - 125 = -25 \\implies y = \\frac{2}{3}x + \\frac{20}{3}$$<p>Note $c - m = \\frac{20}{3} - \\frac{2}{3} = 6$, which matches. Substituting $x = \\frac{y^2}{20}$ into the line:</p>$$15y - \\frac{y^2}{2} = 100 \\implies y^2 - 30y + 200 = 0$$$$y = 10, 20 \\implies P(5, 10), \\; Q(20, 20)$$$$PQ^2 = (20 - 5)^2 + (20 - 10)^2 = 225 + 100 = 325$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2025 (II)",
+      "questionHtml": "Let the point $P$ of the focal chord $PQ$ of the parabola $y^2 = 16x$ be $(1, -4)$. If the focus of the parabola divides the chord $PQ$ in the ratio $m : n$, $\\gcd(m, n) = 1$, then $m^2 + n^2$ is equal to:",
+      "options": [
+        "17",
+        "10",
+        "37",
+        "26"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For $y^2 = 16x$, we have $a = 4$ and focus $S(4, 0)$. For $P(at^2, 2at) = (1, -4)$:</p>$$2(4)t = -4 \\implies t = -\\frac{1}{2}$$<p>For a focal chord, the parameter of the other endpoint $Q$ satisfies $t_1 t_2 = -1$:</p>$$t_2 = 2 \\implies Q(4 \\cdot 4, 2 \\cdot 4 \\cdot 2) = (16, 16)$$<p>Computing the focal distances using $SP = a + x_1$ and $SQ = a + x_2$:</p>$$SP = 4 + 1 = 5, \\quad SQ = 4 + 16 = 20$$<p>Thus the ratio is $m : n = 5 : 20 = 1 : 4$:</p>$$m^2 + n^2 = 1^2 + 4^2 = 17$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2025 (I)",
+      "questionHtml": "Let the focal chord $PQ$ of the parabola $y^2 = 4x$ make an angle of $60^\\circ$ with the positive $x$-axis, where $P$ lies in the first quadrant. If the circle, whose one diameter is $PS$, $S$ being the focus of the parabola, touches the $y$-axis at the point $(0, \\alpha)$, then $5\\alpha^2$ is equal to:",
+      "options": [
+        "15",
+        "25",
+        "30",
+        "20"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For $y^2 = 4x$, we have $a = 1$ and focus $S(1, 0)$. Since $P$ lies in the first quadrant and $\\angle PSx = 60^\\circ$:</p>$$SP = \\frac{2a}{1 - \\cos 60^\\circ} = \\frac{2}{1 - \\frac{1}{2}} = 4$$<p>Writing the coordinates of $P$ in polar form from $S(1, 0)$:</p>$$P = (1 + 4\\cos 60^\\circ, \\, 4\\sin 60^\\circ) = (3, 2\\sqrt{3})$$<p>The circle with diameter $PS$ has equation:</p>$$(x - 1)(x - 3) + y(y - 2\\sqrt{3}) = 0$$<p>Setting $x = 0$ to find the point of tangency with the $y$-axis:</p>$$y^2 - 2\\sqrt{3}y + 3 = 0 \\implies (y - \\sqrt{3})^2 = 0 \\implies \\alpha = \\sqrt{3}$$$$5\\alpha^2 = 5(3) = 15$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "Let $ABCD$ be a trapezium whose vertices lie on the parabola $y^2 = 4x$. Let the sides $AD$ and $BC$ of the trapezium be parallel to $y$-axis. If the diagonal $AC$ is of length $\\frac{25}{4}$ and it passes through the point $(1, 0)$, then the area of $ABCD$ is",
+      "options": [
+        "$\\frac{75}{4}$",
+        "$\\frac{25}{2}$",
+        "$\\frac{125}{8}$",
+        "$\\frac{75}{8}$"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=6KY8RrbqZao",
+      "solutionHtml": "<p>The point $(1, 0)$ is the focus of $y^2 = 4x$ ($a = 1$), so $AC$ is a focal chord of length $a\\left(t + \\frac{1}{t}\\right)^2$:</p>$$\\left(t + \\frac{1}{t}\\right)^2 = \\frac{25}{4} \\implies \\left|t + \\frac{1}{t}\\right| = \\frac{5}{2} \\implies t = 2, \\frac{1}{2}$$<p>Without loss of generality, $A(4, 4)$ and $C\\left(\\frac{1}{4}, -1\\right)$ (since $t_A t_C = -1$). Because $AD$ and $BC$ are parallel to the $y$-axis, symmetry gives $D(4, -4)$ and $B\\left(\\frac{1}{4}, 1\\right)$.</p><p>The parallel sides have lengths $AD = 8$ and $BC = 2$, and the height between them is $h = 4 - \\frac{1}{4} = \\frac{15}{4}$:</p>$$\\text{Area} = \\frac{1}{2}(8 + 2)\\left(\\frac{15}{4}\\right) = \\frac{75}{4}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "Let the shortest distance from $(a, 0)$, $a > 0$, to the parabola $y^2 = 4x$ be $4$. Then the equation of the circle passing through the point $(a, 0)$ and the focus of the parabola, and having its centre on the axis of the parabola is:",
+      "options": [
+        "$x^2 + y^2 - 10x + 9 = 0$",
+        "$x^2 + y^2 - 6x + 5 = 0$",
+        "$x^2 + y^2 - 4x + 3 = 0$",
+        "$x^2 + y^2 - 8x + 7 = 0$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For a point $(x, y)$ on $y^2 = 4x$ ($x \\ge 0$), the squared distance from $(a, 0)$ is:</p>$$d^2 = (x - a)^2 + 4x = x^2 - 2(a - 2)x + a^2$$<p>Completing the square gives $d^2 = (x - (a - 2))^2 + 4a - 4$. For $a > 2$, the minimum occurs at $x = a - 2$:</p>$$d_{\\min}^2 = 4a - 4 = 16 \\implies a = 5$$<p>(If $0 < a \\le 2$, the minimum occurs at $x = 0$ giving $d_{\\min} = a \\le 2 < 4$, which is impossible.)</p><p>The circle has its centre on the $x$-axis and passes through $(5, 0)$ and the focus $(1, 0)$, so $(1, 0)$ and $(5, 0)$ are endpoints of a diameter:</p>$$(x - 1)(x - 5) + y^2 = 0$$$$x^2 + y^2 - 6x + 5 = 0$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (II)",
+      "questionHtml": "Let $e_1$ and $e_2$ be the eccentricities of the ellipse $\\frac{x^2}{b^2} + \\frac{y^2}{25} = 1$ and the hyperbola $\\frac{x^2}{16} - \\frac{y^2}{b^2} = 1$, respectively. If $b < 5$ and $e_1 e_2 = 1$, then the eccentricity of the ellipse having its axes along the coordinate axes and passing through all four foci (two of the ellipse and two of the hyperbola) is:",
+      "options": [
+        "$\\frac{4}{5}$",
+        "$\\frac{3}{5}$",
+        "$\\frac{\\sqrt{7}}{4}$",
+        "$\\frac{\\sqrt{3}}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since $b < 5$, the major axis of the ellipse is along the $y$-axis:</p>$$e_1 = \\sqrt{1 - \\frac{b^2}{25}}, \\quad e_2 = \\sqrt{1 + \\frac{b^2}{16}}$$<p>Applying the condition $e_1 e_2 = 1$:</p>$$(25 - b^2)(16 + b^2) = 400 \\implies 9b^2 - b^4 = 0 \\implies b^2 = 9$$<p>The foci of the ellipse are $(0, \\pm 4)$ and the foci of the hyperbola are $(\\pm 5, 0)$.</p><p>The required ellipse passing through $(\\pm 5, 0)$ and $(0, \\pm 4)$ has $a = 5$, $b' = 4$, so its eccentricity is:</p>$$e = \\sqrt{1 - \\frac{16}{25}} = \\frac{3}{5}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (II)",
+      "questionHtml": "Let the length of a latus rectum of an ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ be $10$. If its eccentricity is the minimum value of the function $f(t) = t^2 + t + \\frac{11}{12}$, $t \\in \\mathbb{R}$, then $a^2 + b^2$ is equal to:",
+      "options": [
+        "125",
+        "126",
+        "120",
+        "115"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Finding the minimum value of $f(t)$ by completing the square:</p>$$f(t) = \\left(t + \\frac{1}{2}\\right)^2 + \\frac{11}{12} - \\frac{1}{4} = \\left(t + \\frac{1}{2}\\right)^2 + \\frac{2}{3}$$<p>Thus the eccentricity is $e = \\frac{2}{3}$. Using $b^2 = a^2(1 - e^2)$ and the latus rectum $\\frac{2b^2}{a} = 10$:</p>$$b^2 = a^2\\left(1 - \\frac{4}{9}\\right) = \\frac{5a^2}{9}$$$$\\frac{2}{a}\\left(\\frac{5a^2}{9}\\right) = 10 \\implies a = 9, \\quad b^2 = 45$$$$a^2 + b^2 = 81 + 45 = 126$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2025 (I)",
+      "questionHtml": "The length of the latus-rectum of the ellipse, whose foci are $(2, 5)$ and $(2, -3)$ and eccentricity is $\\frac{4}{5}$, is",
+      "options": [
+        "$\\frac{6}{5}$",
+        "$\\frac{50}{3}$",
+        "$\\frac{10}{3}$",
+        "$\\frac{18}{5}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The foci $(2, 5)$ and $(2, -3)$ lie on a vertical line, so the major axis is vertical with distance between foci $2be = 8$:</p>$$be = 4 \\implies b = \\frac{4}{4/5} = 5$$<p>Computing the semi-minor axis squared $a^2$:</p>$$a^2 = b^2(1 - e^2) = 25\\left(1 - \\frac{16}{25}\\right) = 9$$<p>The length of the latus rectum is:</p>$$\\frac{2a^2}{b} = \\frac{18}{5}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2025 (II)",
+      "questionHtml": "If the length of the minor axis of an ellipse is equal to one fourth of the distance between the foci, then the eccentricity of the ellipse is:",
+      "options": [
+        "$\\frac{4}{\\sqrt{17}}$",
+        "$\\frac{\\sqrt{3}}{16}$",
+        "$\\frac{3}{\\sqrt{19}}$",
+        "$\\frac{\\sqrt{5}}{7}$"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=l7Qx57sSNLo",
+      "solutionHtml": "<p>Using $2b = \\frac{1}{4}(2ae)$ and squaring both sides:</p>$$4b = ae \\implies 16b^2 = a^2 e^2$$<p>Substituting $b^2 = a^2(1 - e^2)$:</p>$$16(1 - e^2) = e^2 \\implies 17e^2 = 16$$$$e = \\frac{4}{\\sqrt{17}}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "Let the ellipse $E_1 : \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$, $a > b$ and $E_2 : \\frac{x^2}{A^2} + \\frac{y^2}{B^2} = 1$, $A < B$ have same eccentricity $\\frac{1}{\\sqrt{3}}$. Let the product of their lengths of latus rectums be $\\frac{32}{\\sqrt{3}}$, and the distance between the foci of $E_1$ be $4$. If $E_1$ and $E_2$ meet at $A, B, C$ and $D$, then the area of the quadrilateral $ABCD$ equals:",
+      "options": [
+        "$\\frac{12\\sqrt{6}}{5}$",
+        "$6\\sqrt{6}$",
+        "$\\frac{18\\sqrt{6}}{5}$",
+        "$\\frac{24\\sqrt{6}}{5}$"
+      ],
+      "correctOptionIndex": 3,
+      "videoUrl": "https://www.youtube.com/watch?v=ZlP4PHIlcH4",
+      "solutionHtml": "<p>For $E_1$ ($a > b$) with $e = \\frac{1}{\\sqrt{3}}$ and $2ae = 4$:</p>$$a = 2\\sqrt{3}, \\quad b^2 = a^2\\left(1 - \\frac{1}{3}\\right) = 8$$<p>Its latus rectum is $L_1 = \\frac{2b^2}{a} = \\frac{16}{2\\sqrt{3}} = \\frac{8}{\\sqrt{3}}$. From $L_1 L_2 = \\frac{32}{\\sqrt{3}}$, we get $L_2 = 4$.</p><p>For $E_2$ ($A < B$) with $e = \\frac{1}{\\sqrt{3}}$, we have $A^2 = \\frac{2}{3}B^2$:</p>$$L_2 = \\frac{2A^2}{B} = \\frac{4B}{3} = 4 \\implies B = 3, \\quad B^2 = 9, \\quad A^2 = 6$$<p>Solving $E_1 : \\frac{x^2}{12} + \\frac{y^2}{8} = 1$ and $E_2 : \\frac{x^2}{6} + \\frac{y^2}{9} = 1$ simultaneously:</p>$$2x^2 + 3y^2 = 24, \\quad 3x^2 + 2y^2 = 18$$$$x^2 = \\frac{6}{5}, \\quad y^2 = \\frac{36}{5}$$<p>By symmetry, $ABCD$ is a rectangle of area $4|xy|$:</p>$$\\text{Area} = 4\\sqrt{\\frac{6}{5} \\cdot \\frac{36}{5}} = \\frac{24\\sqrt{6}}{5}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 April, 2025 (I)",
+      "questionHtml": "A line passing through the point $P(\\sqrt{5}, \\sqrt{5})$ intersects the ellipse $\\frac{x^2}{36} + \\frac{y^2}{25} = 1$ at $A$ and $B$ such that $(PA)\\cdot(PB)$ is maximum. Then $5(PA^2 + PB^2)$ is equal to:",
+      "options": [
+        "218",
+        "377",
+        "290",
+        "338"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Write the line through $P(\\sqrt{5}, \\sqrt{5})$ in parametric form $(x, y) = (\\sqrt{5} + r\\cos\\theta, \\, \\sqrt{5} + r\\sin\\theta)$ and substitute into $25x^2 + 36y^2 = 900$:</p>$$(25\\cos^2\\theta + 36\\sin^2\\theta)r^2 + 2\\sqrt{5}(25\\cos\\theta + 36\\sin\\theta)r + (5 \\cdot 61 - 900) = 0$$$$(25 + 11\\sin^2\\theta)r^2 + 2\\sqrt{5}(25\\cos\\theta + 36\\sin\\theta)r - 595 = 0$$<p>The product $PA \\cdot PB = |r_1 r_2| = \\frac{595}{25 + 11\\sin^2\\theta}$ is maximum when $\\sin\\theta = 0$ ($\\cos\\theta = \\pm 1$).</p><p>Setting $\\sin\\theta = 0, \\cos\\theta = 1$ gives $25r^2 + 50\\sqrt{5}r - 595 = 0$, or $5r^2 + 10\\sqrt{5}r - 119 = 0$:</p>$$r_1 + r_2 = -2\\sqrt{5}, \\quad r_1 r_2 = -\\frac{119}{5}$$$$PA^2 + PB^2 = (r_1 + r_2)^2 - 2r_1 r_2 = 20 + \\frac{238}{5} = \\frac{338}{5}$$$$5(PA^2 + PB^2) = 338$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2025 (II)",
+      "questionHtml": "Let the ellipse $3x^2 + py^2 = 4$ pass through the centre $C$ of the circle $x^2 + y^2 - 2x - 4y - 11 = 0$ of radius $r$. Let $f_1, f_2$ be the focal distances of the point $C$ on the ellipse. Then $6f_1 f_2 - r$ is equal to",
+      "options": [
+        "74",
+        "68",
+        "70",
+        "78"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The circle $x^2 + y^2 - 2x - 4y - 11 = 0$ has centre $C(1, 2)$ and radius:</p>$$r = \\sqrt{1^2 + 2^2 + 11} = 4$$<p>Since $C(1, 2)$ lies on $3x^2 + py^2 = 4$:</p>$$3(1)^2 + p(2)^2 = 4 \\implies p = \\frac{1}{4}$$<p>Rewriting the ellipse in standard form $\\frac{x^2}{4/3} + \\frac{y^2}{16} = 1$, we have $b = 4$ and $a^2 = \\frac{4}{3}$, so $e^2 = 1 - \\frac{4/3}{16} = \\frac{11}{12}$.</p><p>The focal distances of $C(1, 2)$ are $b \\pm e y_C = 4 \\pm 2e$:</p>$$f_1 f_2 = 16 - 4e^2 = 16 - 4\\left(\\frac{11}{12}\\right) = \\frac{37}{3}$$$$6f_1 f_2 - r = 6\\left(\\frac{37}{3}\\right) - 4 = 74 - 4 = 70$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 18 Mar, 2021 (II)",
+      "questionHtml": "Let $S_1 : x^2 + y^2 = 9$ and $S_2 : (x - 2)^2 + y^2 = 1$. Then the locus of centre of a variable circle $S$ which touches $S_1$ internally and $S_2$ externally always passes through the points:",
+      "options": [
+        "$(0, \\pm\\sqrt{3})$",
+        "$\\left(\\frac{1}{2}, \\pm\\frac{\\sqrt{5}}{2}\\right)$",
+        "$\\left(2, \\pm\\frac{3}{2}\\right)$",
+        "$(1, \\pm 2)$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>$S_1$ has centre $C_1(0, 0)$, radius $r_1 = 3$; $S_2$ has centre $C_2(2, 0)$, radius $r_2 = 1$. Let $P(x, y)$ and $r$ be the centre and radius of the variable circle $S$.</p><p>From internal tangency with $S_1$ and external tangency with $S_2$:</p>$$PC_1 = 3 - r, \\quad PC_2 = 1 + r \\implies PC_1 + PC_2 = 4$$<p>Thus $P$ traces an ellipse with foci $C_1(0, 0)$ and $C_2(2, 0)$, centre $(1, 0)$, $2a = 4 \\implies a = 2$, and $2ae = 2 \\implies ae = 1$:</p>$$b^2 = a^2 - a^2 e^2 = 4 - 1 = 3$$$$\\frac{(x - 1)^2}{4} + \\frac{y^2}{3} = 1$$<p>Testing the options, $\\left(2, \\pm\\frac{3}{2}\\right)$ satisfies the equation:</p>$$\\frac{(2 - 1)^2}{4} + \\frac{9/4}{3} = \\frac{1}{4} + \\frac{3}{4} = 1$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 April, 2025 (II)",
+      "questionHtml": "Let the lengths of the transverse and conjugate axes of a hyperbola in standard form be $2a$ and $2b$, respectively, and one focus and the corresponding directrix of this hyperbola be $(-5, 0)$ and $5x + 9 = 0$, respectively. If the product of the focal distances of a point $(\\alpha, 2\\sqrt{5})$ on the hyperbola is $p$, then $4p$ is equal to",
+      "correctAnswer": 189,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From the focus $(-5, 0)$ and directrix $x = -\\frac{9}{5}$:</p>$$ae = 5, \\quad \\frac{a}{e} = \\frac{9}{5}$$<p>Multiplying and dividing gives $a^2 = 9$ ($a = 3$), $e = \\frac{5}{3}$, and $b^2 = a^2(e^2 - 1) = 16$.</p><p>Since $(\\alpha, 2\\sqrt{5})$ lies on $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$:</p>$$\\frac{\\alpha^2}{9} = 1 + \\frac{20}{16} = \\frac{9}{4} \\implies \\alpha^2 = \\frac{81}{4}$$<p>The product of the focal distances $|e\\alpha - a|\\cdot|e\\alpha + a|$ is:</p>$$p = e^2 \\alpha^2 - a^2 = \\frac{25}{9}\\left(\\frac{81}{4}\\right) - 9 = \\frac{225}{4} - \\frac{36}{4} = \\frac{189}{4}$$$$4p = 189$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 April, 2025 (I)",
+      "questionHtml": "Consider the hyperbola $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ having one of its focus at $P(-3, 0)$. If the latus rectum through its other focus subtends a right angle at $P$ and $a^2 b^2 = \\alpha\\sqrt{2} - \\beta$, $\\alpha, \\beta \\in \\mathbb{N}$, then $\\alpha + \\beta$ is equal to ______.",
+      "correctAnswer": 1944,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From the focus $P(-3, 0)$, we have $ae = 3$, so $a^2 + b^2 = 9$ and the other focus is $S(3, 0)$.</p><p>The endpoints of the latus rectum through $S(3, 0)$ are $\\left(3, \\pm\\frac{b^2}{a}\\right)$. Since this segment subtends $90^\\circ$ at $P(-3, 0)$, by symmetry $\\frac{b^2/a}{PS} = 1$:</p>$$\\frac{b^2}{a} = 6 \\implies b^2 = 6a$$<p>Substituting into $a^2 + b^2 = 9$:</p>$$a^2 + 6a - 9 = 0 \\implies a = -3 + 3\\sqrt{2} = 3(\\sqrt{2} - 1)$$<p>Computing $a^2 b^2 = 6a^3$:</p>$$a^2 b^2 = 6 \\cdot 27(\\sqrt{2} - 1)^3 = 162(5\\sqrt{2} - 7) = 810\\sqrt{2} - 1134$$<p>Thus $\\alpha = 810$ and $\\beta = 1134$:</p>$$\\alpha + \\beta = 810 + 1134 = 1944$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "Let $H_1 : \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ and $H_2 : -\\frac{x^2}{A^2} + \\frac{y^2}{B^2} = 1$ be two hyperbolas having length of latus rectums $15\\sqrt{2}$ and $12\\sqrt{5}$ respectively. Let their eccentricities be $e_1 = \\sqrt{\\frac{5}{2}}$ and $e_2$ respectively. If the product of the lengths of their transverse axes is $100\\sqrt{10}$, then $25e_2^2$ is equal to ______.",
+      "correctAnswer": 55,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For $H_1$, $e_1^2 = \\frac{5}{2}$ gives $\\frac{b^2}{a^2} = e_1^2 - 1 = \\frac{3}{2}$, so its latus rectum yields:</p>$$\\frac{2b^2}{a} = 2\\left(\\frac{3}{2}\\right)a = 3a = 15\\sqrt{2} \\implies a = 5\\sqrt{2}$$<p>The product of the lengths of the transverse axes is $(2a)(2B) = 100\\sqrt{10}$:</p>$$10\\sqrt{2} \\cdot 2B = 100\\sqrt{10} \\implies B = 5\\sqrt{5}$$<p>For $H_2$, using the latus rectum $\\frac{2A^2}{B} = 12\\sqrt{5}$:</p>$$\\frac{A^2}{B^2} = \\frac{6\\sqrt{5}}{5\\sqrt{5}} = \\frac{6}{5} \\implies e_2^2 = 1 + \\frac{A^2}{B^2} = \\frac{11}{5}$$$$25e_2^2 = 25\\left(\\frac{11}{5}\\right) = 55$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 April, 2024 (II)",
+      "questionHtml": "Let the foci of a hyperbola $H$ coincide with the foci of the ellipse $E : \\frac{(x - 1)^2}{100} + \\frac{(y - 1)^2}{75} = 1$ and the eccentricity of the hyperbola $H$ be the reciprocal of the eccentricity of the ellipse $E$. If the length of the transverse axis of $H$ is $\\alpha$ and the length of its conjugate axis is $\\beta$, then $3\\alpha^2 + 2\\beta^2$ is equal to",
+      "options": [
+        "237",
+        "242",
+        "205",
+        "225"
+      ],
+      "correctOptionIndex": 3,
+      "videoUrl": "https://www.youtube.com/watch?v=khi29ASPPXE",
+      "solutionHtml": "<p>For the ellipse $E$, $A^2 = 100$ and $B^2 = 75$, so:</p>$$e_E = \\sqrt{1 - \\frac{75}{100}} = \\frac{1}{2}, \\quad Ae_E = 5$$<p>Since the hyperbola $H$ has $e_H = \\frac{1}{e_E} = 2$ and the same focal distance $ae_H = 5$:</p>$$a = \\frac{5}{2} \\implies \\alpha = 2a = 5$$$$b^2 = a^2(e_H^2 - 1) = \\frac{25}{4}(3) = \\frac{75}{4} \\implies \\beta^2 = 4b^2 = 75$$$$3\\alpha^2 + 2\\beta^2 = 3(25) + 2(75) = 225$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 03 April, 2025 (II)",
+      "questionHtml": "If the equation of the hyperbola with foci $(4, 2)$ and $(8, 2)$ is $3x^2 - y^2 - \\alpha x + \\beta y + \\gamma = 0$, then $\\alpha + \\beta + \\gamma$ is equal to ______.<br><br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 141,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The midpoint of the foci $S'(4, 2)$ and $S(8, 2)$ is the centre $C(6, 2)$, and the half-distance between the foci is $ae = 2$.</p><p>From the ratio of the quadratic coefficients in $3x^2 - y^2 - \\alpha x + \\beta y + \\gamma = 0$, the hyperbola has the form:</p>$$\\frac{(x - 6)^2}{a^2} - \\frac{(y - 2)^2}{3a^2} = 1$$<p>So $b^2 = 3a^2$. Using $a^2 + b^2 = (ae)^2$:</p>$$4a^2 = 4 \\implies a^2 = 1, \\quad b^2 = 3$$<p>Expanding the equation $3(x - 6)^2 - (y - 2)^2 = 3$:</p>$$3x^2 - y^2 - 36x + 4y + 101 = 0$$<p>Comparing coefficients gives $\\alpha = 36$, $\\beta = 4$, $\\gamma = 101$:</p>$$\\alpha + \\beta + \\gamma = 36 + 4 + 101 = 141$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2025 (II)",
+      "questionHtml": "Let the sum of the focal distances of the point $P(4, 3)$ on the hyperbola $H : \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ be $8\\sqrt{\\frac{5}{3}}$. If for $H$, the length of the latus rectum is $l$ and the product of the focal distances of the point $P$ is $m$, then $9l^2 + 6m$ is equal to:",
+      "options": [
+        "184",
+        "186",
+        "185",
+        "187"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=OrZjhcmwIR0",
+      "solutionHtml": "<p>For a point $P(x, y)$ on the right branch of the hyperbola, the focal distances are $ex - a$ and $ex + a$, so their sum is $2ex$:</p>$$2e(4) = 8\\sqrt{\\frac{5}{3}} \\implies e = \\sqrt{\\frac{5}{3}}$$<p>Using $\\frac{b^2}{a^2} = e^2 - 1 = \\frac{2}{3}$, we substitute $P(4, 3)$ into $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$:</p>$$\\frac{16}{a^2} - \\frac{9}{\\frac{2}{3}a^2} = 1 \\implies \\frac{5}{2a^2} = 1 \\implies a^2 = \\frac{5}{2}, \\quad b^2 = \\frac{5}{3}$$<p>Computing $l^2$ and $m$:</p>$$l^2 = \\frac{4b^4}{a^2} = \\frac{4 \\cdot \\frac{25}{9}}{\\frac{5}{2}} = \\frac{40}{9}$$$$m = e^2 x^2 - a^2 = \\frac{5}{3}(16) - \\frac{5}{2} = \\frac{145}{6}$$$$9l^2 + 6m = 40 + 145 = 185$$"
+    }
+  ]
+}
