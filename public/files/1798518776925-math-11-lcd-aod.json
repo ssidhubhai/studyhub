@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-11-lcd-aod",
+  "title": "11. LCD & AOD",
+  "subtitle": "30 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "LCD & AOD",
+    "Limits Continuity Differentiability",
+    "Application of Derivatives",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "LCD & AOD"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (I)",
+      "questionHtml": "If $\\displaystyle\\lim_{x \\to 1^+} \\frac{(x - 1)(6 + \\lambda \\cos(x - 1)) + \\mu \\sin(1 - x)}{(x - 1)^3} = -1$, where $\\lambda, \\mu \\in \\mathbb{R}$, then $\\lambda + \\mu$ is equal to",
+      "options": [
+        "18",
+        "20",
+        "19",
+        "17"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Substitute $t = x - 1$, so $t \\to 0^+$ and $\\sin(1 - x) = -\\sin t$:</p>$$\\lim_{t \\to 0^+} \\frac{t(6 + \\lambda \\cos t) - \\mu \\sin t}{t^3} = -1$$<p>Using Taylor expansions $\\cos t = 1 - \\frac{t^2}{2} + O(t^4)$ and $\\sin t = t - \\frac{t^3}{6} + O(t^5)$:</p>$$\\lim_{t \\to 0^+} \\frac{(6 + \\lambda - \\mu)t + \\left(\\frac{\\mu}{6} - \\frac{\\lambda}{2}\\right)t^3 + O(t^5)}{t^3} = -1$$<p>For the limit to be finite and equal to $-1$, the coefficient of $t$ must vanish and the coefficient of $t^3$ must be $-1$:</p>$$6 + \\lambda - \\mu = 0, \\qquad \\frac{\\mu}{6} - \\frac{\\lambda}{2} = -1$$<p>Substituting $\\mu = \\lambda + 6$ into the second equation:</p>$$\\frac{\\lambda + 6}{6} - \\frac{\\lambda}{2} = -1 \\implies 1 - \\frac{\\lambda}{3} = -1 \\implies \\lambda = 6, \\; \\mu = 12$$<p>Adding the two parameters:</p>$$\\lambda + \\mu = 6 + 12 = 18$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "Let $[t]$ be the greatest integer less than or equal to $t$. Then the least value of $p \\in \\mathbb{N}$ for which $\\displaystyle\\lim_{x \\to 0^+}\\left(x\\left(\\left[\\frac{1}{x}\\right] + \\left[\\frac{2}{x}\\right] + \\cdots + \\left[\\frac{p}{x}\\right]\\right) - x^2\\left(\\left[\\frac{1}{x^2}\\right] + \\left[\\frac{2^2}{x^2}\\right] + \\cdots + \\left[\\frac{9^2}{x^2}\\right]\\right)\\right) \\ge 1$ is equal to ______.",
+      "correctAnswer": 24,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>By the squeeze theorem, for any positive constant $c$, $\\displaystyle\\lim_{x \\to 0^+} x\\left[\\frac{c}{x}\\right] = c$ and $\\displaystyle\\lim_{x \\to 0^+} x^2\\left[\\frac{c}{x^2}\\right] = c$.</p><p>Evaluating the limit on the left-hand side:</p>$$\\sum_{k=1}^{p} k - \\sum_{k=1}^{9} k^2 = \\frac{p(p+1)}{2} - \\frac{9 \\cdot 10 \\cdot 19}{6} = \\frac{p(p+1)}{2} - 285$$<p>Applying the given inequality:</p>$$\\frac{p(p+1)}{2} - 285 \\ge 1 \\implies p(p+1) \\ge 572$$<p>Checking consecutive natural numbers gives $23 \\times 24 = 552 < 572$ and $24 \\times 25 = 600 \\ge 572$, so the least $p \\in \\mathbb{N}$ is:</p>$$24$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 01 Feb, 2024 (I)",
+      "questionHtml": "Let $\\{x\\}$ denote the fractional part of $x$ and $f(x) = \\dfrac{\\cos^{-1}(1 - \\{x\\}^2)\\sin^{-1}(1 - \\{x\\})}{\\{x\\} - \\{x\\}^3}$, $x \\ne 0$. If $L$ and $R$ respectively denote the left hand limit and the right hand limit of $f(x)$ at $x = 0$, then $\\dfrac{32}{\\pi^2}(L^2 + R^2)$ is equal to ______.",
+      "correctAnswer": 18,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the right-hand limit $R$ ($x \\to 0^+$), put $\\{x\\} = h \\to 0^+$ and write $h = \\sin\\theta$ or use $\\cos^{-1}(1 - h^2) \\sim \\sqrt{2}\\,h$:</p>$$R = \\lim_{h \\to 0^+} \\frac{\\cos^{-1}(1 - h^2)\\sin^{-1}(1 - h)}{h(1 - h^2)} = \\sqrt{2} \\cdot \\frac{\\pi}{2} = \\frac{\\pi}{\\sqrt{2}}$$<p>For the left-hand limit $L$ ($x \\to 0^-$), put $\\{x\\} = 1 - h$ with $h \\to 0^+$. Then $1 - \\{x\\} = h$ and $1 - \\{x\\}^2 = 2h - h^2$:</p>$$L = \\lim_{h \\to 0^+} \\frac{\\cos^{-1}(2h - h^2)\\sin^{-1}(h)}{(1 - h)(2h - h^2)} = \\frac{\\frac{\\pi}{2} \\cdot 1}{1 \\cdot 2} = \\frac{\\pi}{4}$$<p>Evaluating the required expression:</p>$$\\frac{32}{\\pi^2}(L^2 + R^2) = \\frac{32}{\\pi^2}\\left(\\frac{\\pi^2}{16} + \\frac{\\pi^2}{2}\\right) = 2 + 16 = 18$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "$\\displaystyle\\lim_{x \\to 0} \\operatorname{cosec} x \\left(\\sqrt{2\\cos^2 x + 3\\cos x} - \\sqrt{\\cos^2 x + \\sin x + 4}\\right)$ is:",
+      "options": [
+        "0",
+        "$\\dfrac{1}{\\sqrt{15}}$",
+        "$\\dfrac{1}{2\\sqrt{5}}$",
+        "$-\\dfrac{1}{2\\sqrt{5}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Rationalizing the difference of square roots:</p>$$\\lim_{x \\to 0} \\frac{(2\\cos^2 x + 3\\cos x) - (\\cos^2 x + \\sin x + 4)}{\\sin x\\left(\\sqrt{2\\cos^2 x + 3\\cos x} + \\sqrt{\\cos^2 x + \\sin x + 4}\\right)}$$<p>As $x \\to 0$, the square-root sum in the denominator approaches $\\sqrt{5} + \\sqrt{5} = 2\\sqrt{5}$. Simplifying the numerator:</p>$$\\frac{1}{2\\sqrt{5}} \\lim_{x \\to 0} \\frac{\\cos^2 x + 3\\cos x - 4 - \\sin x}{\\sin x}$$<p>Note that $\\cos^2 x + 3\\cos x - 4 = (\\cos x - 1)(\\cos x + 4)$, and $\\lim_{x \\to 0} \\frac{\\cos x - 1}{\\sin x} = 0$:</p>$$\\frac{1}{2\\sqrt{5}}(0 - 1) = -\\frac{1}{2\\sqrt{5}}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "$\\displaystyle\\lim_{x \\to 0^+} \\frac{\\tan\\left(5x^{1/3}\\right)\\log_e(1 + 3x^2)}{\\left(\\tan^{-1}(3\\sqrt{x})\\right)^2\\left(e^{5x^{4/3}} - 1\\right)}$ is equal to",
+      "options": [
+        "$\\dfrac{1}{15}$",
+        "1",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{5}{3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Applying the standard small-angle and logarithmic limits as $x \\to 0^+$:</p>$$\\tan\\left(5x^{1/3}\\right) \\sim 5x^{1/3}, \\qquad \\log_e(1 + 3x^2) \\sim 3x^2$$$$\\left(\\tan^{-1}(3\\sqrt{x})\\right)^2 \\sim 9x, \\qquad e^{5x^{4/3}} - 1 \\sim 5x^{4/3}$$<p>Substituting into the fraction:</p>$$\\lim_{x \\to 0^+} \\frac{\\left(5x^{1/3}\\right)(3x^2)}{(9x)\\left(5x^{4/3}\\right)} = \\lim_{x \\to 0^+} \\frac{15x^{7/3}}{45x^{7/3}}$$<p>Cancelling $x^{7/3}$ gives:</p>$$\\frac{1}{3}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 05 Apr, 2024 (II)",
+      "questionHtml": "Let $a > 0$ be a root of the equation $2x^2 + x - 2 = 0$. If $\\displaystyle\\lim_{x \\to \\frac{1}{a}} \\frac{16(1 - \\cos(2 + x - 2x^2))}{(1 - ax)^2} = \\alpha + \\beta\\sqrt{17}$, where $\\alpha, \\beta \\in \\mathbb{Z}$, then $\\alpha + \\beta$ is equal to ______.",
+      "correctAnswer": 170,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since $2a^2 + a - 2 = 0$ and $a > 0$, we have $2 + \\frac{1}{a} - \\frac{2}{a^2} = 0$, with $a = \\frac{-1 + \\sqrt{17}}{4}$.</p><p>Using $1 - \\cos u \\sim \\frac{u^2}{2}$ as $u \\to 0$:</p>$$L = \\lim_{x \\to 1/a} \\frac{16 \\cdot \\frac{1}{2}(2 + x - 2x^2)^2}{(1 - ax)^2} = 8\\left(\\lim_{x \\to 1/a} \\frac{2 + x - 2x^2}{1 - ax}\\right)^2$$<p>Applying L'Hôpital's rule to the inner limit:</p>$$\\lim_{x \\to 1/a} \\frac{1 - 4x}{-a} = \\frac{4 - a}{a^2}$$<p>Squaring and simplifying with $2a^2 = 2 - a$ and $a = \\frac{-1 + \\sqrt{17}}{4}$ gives:</p>$$L = 8\\left(\\frac{4 - a}{a^2}\\right)^2 = 153 + 17\\sqrt{17}$$<p>Thus $\\alpha = 153$ and $\\beta = 17$, so:</p>$$\\alpha + \\beta = 153 + 17 = 170$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "If $\\displaystyle\\lim_{x \\to 0}\\left(\\frac{\\tan x}{x}\\right)^{1/x^2} = p$, then $96\\log_e p$ is equal to ______.",
+      "correctAnswer": 32,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>This is a $1^\\infty$ indeterminate form, so:</p>$$\\log_e p = \\lim_{x \\to 0} \\frac{1}{x^2}\\left(\\frac{\\tan x}{x} - 1\\right) = \\lim_{x \\to 0} \\frac{\\tan x - x}{x^3}$$<p>Using $\\tan x = x + \\frac{x^3}{3} + O(x^5)$:</p>$$\\log_e p = \\lim_{x \\to 0} \\frac{\\frac{x^3}{3} + O(x^5)}{x^3} = \\frac{1}{3}$$<p>Multiplying by $96$ gives:</p>$$96\\log_e p = 96 \\times \\frac{1}{3} = 32$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (II)",
+      "questionHtml": "Let $f(x) = \\displaystyle\\int_0^x \\left(t + \\sin(1 - e^t)\\right) dt$, $x \\in \\mathbb{R}$. Then $\\displaystyle\\lim_{x \\to 0} \\frac{f(x)}{x^3}$ is equal to",
+      "options": [
+        "$-\\dfrac{1}{6}$",
+        "$\\dfrac{2}{3}$",
+        "$-\\dfrac{2}{3}$",
+        "$\\dfrac{1}{6}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>This is a $\\frac{0}{0}$ form. Applying L'Hôpital's rule using the Fundamental Theorem of Calculus:</p>$$\\lim_{x \\to 0} \\frac{f(x)}{x^3} = \\lim_{x \\to 0} \\frac{x + \\sin(1 - e^x)}{3x^2}$$<p>Expanding $1 - e^x = -x - \\frac{x^2}{2} + O(x^3)$, we get $\\sin(1 - e^x) = -x - \\frac{x^2}{2} + O(x^3)$:</p>$$\\lim_{x \\to 0} \\frac{x + \\left(-x - \\frac{x^2}{2} + O(x^3)\\right)}{3x^2} = \\lim_{x \\to 0} \\frac{-\\frac{1}{2}x^2 + O(x^3)}{3x^2}$$<p>Evaluating the limit yields:</p>$$-\\frac{1}{6}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Given below are two statements:<br>Statement I: $\\displaystyle\\lim_{x \\to 0}\\left(\\frac{\\tan^{-1} x + \\log_e \\sqrt{\\frac{1+x}{1-x}} - 2x}{x^5}\\right) = \\frac{2}{5}$<br>Statement II: $\\displaystyle\\lim_{x \\to 1}\\left(x^{\\frac{2}{1-x}}\\right) = \\frac{1}{e^2}$<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement I is false but Statement II is true",
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are false",
+        "Both Statement I and Statement II are true"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For Statement I, use the Maclaurin series $\\tan^{-1} x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\cdots$ and $\\frac{1}{2}\\log_e\\frac{1+x}{1-x} = x + \\frac{x^3}{3} + \\frac{x^5}{5} + \\cdots$:</p>$$\\tan^{-1} x + \\frac{1}{2}\\log_e\\frac{1+x}{1-x} - 2x = \\frac{2}{5}x^5 + O(x^9)$$<p>Dividing by $x^5$ and taking $x \\to 0$ gives $\\frac{2}{5}$, so Statement I is true.</p><p>For Statement II, which is a $1^\\infty$ form:</p>$$\\lim_{x \\to 1} x^{\\frac{2}{1-x}} = \\exp\\left(\\lim_{x \\to 1} \\frac{2(x - 1)}{1 - x}\\right) = e^{-2} = \\frac{1}{e^2}$$<p>Hence Statement II is also true:</p>$$\\text{Both Statement I and Statement II are true}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "The number of points of discontinuity of the function $f(x) = \\left[\\dfrac{x^2}{2}\\right] - [\\sqrt{x}]$, $x \\in [0, 4]$, where $[\\,\\cdot\\,]$ denotes the greatest integer function, is ______.",
+      "correctAnswer": 8,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>On $[0, 4]$, $\\frac{x^2}{2} \\in [0, 8]$ takes integer values at $x = 0, \\sqrt{2}, 2, \\sqrt{6}, \\sqrt{8}, \\sqrt{10}, \\sqrt{12}, \\sqrt{14}, 4$.</p><p>Similarly, $\\sqrt{x} \\in [0, 2]$ takes integer values at $x = 0, 1, 4$.</p><p>Checking the endpoints: at $x = 0$, $f(0) = f(0^+) = 0$ (continuous). At $x = 4$, $f(4) = 8 - 2 = 6$ and $f(4^-) = 7 - 1 = 6$ (continuous).</p><p>Every interior jump point occurs for only one of the two terms, so $f$ is discontinuous at:</p>$$x \\in \\{1,\\, \\sqrt{2},\\, 2,\\, \\sqrt{6},\\, \\sqrt{8},\\, \\sqrt{10},\\, \\sqrt{12},\\, \\sqrt{14}\\}$$<p>The total number of points of discontinuity is:</p>$$8$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (I)",
+      "questionHtml": "Let $f(x) = \\begin{cases}(1 + ax)^{1/x}, & x < 0 \\\\ 1 + b, & x = 0 \\\\ \\dfrac{(x + 4)^{1/2} - 2}{(x + c)^{1/3} - 2}, & x > 0\\end{cases}$ be continuous at $x = 0$. Then $e^a bc$ is equal to",
+      "options": [
+        "64",
+        "72",
+        "48",
+        "36"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For the left-hand limit at $x = 0$:</p>$$\\lim_{x \\to 0^-} (1 + ax)^{1/x} = e^a$$<p>For the right-hand limit to be finite, the denominator must vanish as $x \\to 0^+$, so $c^{1/3} - 2 = 0 \\implies c = 8$. Applying L'Hôpital's rule:</p>$$\\lim_{x \\to 0^+} \\frac{\\frac{1}{2}(x + 4)^{-1/2}}{\\frac{1}{3}(x + 8)^{-2/3}} = \\frac{\\frac{1}{2} \\cdot \\frac{1}{2}}{\\frac{1}{3} \\cdot \\frac{1}{4}} = 3$$<p>By continuity at $x = 0$, $e^a = 1 + b = 3$, which gives $e^a = 3$ and $b = 2$:</p>$$e^a b c = 3 \\times 2 \\times 8 = 48$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2025 (I)",
+      "questionHtml": "Let $m$ and $n$ be the number of points at which the function $f(x) = \\max\\{x, x^3, x^5, \\ldots, x^{21}\\}$, $x \\in \\mathbb{R}$, is not differentiable and not continuous, respectively. Then $m + n$ is equal to ______.",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Comparing the odd powers $x, x^3, \\ldots, x^{21}$ across intervals of $\\mathbb{R}$:</p>$$f(x) = \\begin{cases} x, & x < -1 \\\\ x^{21}, & -1 \\le x \\le 0 \\\\ x, & 0 \\le x \\le 1 \\\\ x^{21}, & x > 1 \\end{cases}$$<p>Checking boundary values: $f(-1) = -1$, $f(0) = 0$, $f(1) = 1$, so $f$ is continuous everywhere on $\\mathbb{R}$ and $n = 0$.</p><p>At $x = -1, 0, 1$, the left and right derivatives differ ($1$ vs $21$ at $\\pm 1$, and $0$ vs $1$ at $0$), so $m = 3$:</p>$$m + n = 3 + 0 = 3$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "Let the function $f(x) = (x^2 + 1)|x^2 - ax + 2| + \\cos|x|$ be not differentiable at the two points $x = \\alpha = 2$ and $x = \\beta$. Then the distance of the point $(\\alpha, \\beta)$ from the line $12x + 5y + 10 = 0$ is equal to:",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "2"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Note that $\\cos|x| = \\cos x$ is differentiable everywhere and $x^2 + 1 > 0$. Thus, non-differentiability occurs at the simple roots of $x^2 - ax + 2 = 0$.</p><p>Since $x = \\alpha = 2$ is a root:</p>$$2^2 - 2a + 2 = 0 \\implies a = 3$$<p>Factoring the quadratic gives $x^2 - 3x + 2 = (x - 1)(x - 2)$, so the other root is $\\beta = 1$. Computing the perpendicular distance from $(2, 1)$ to $12x + 5y + 10 = 0$:</p>$$d = \\frac{|12(2) + 5(1) + 10|}{\\sqrt{12^2 + 5^2}} = \\frac{39}{13} = 3$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 30 Jan, 2024 (I)",
+      "questionHtml": "If the function $f(x) = \\begin{cases}\\dfrac{1}{|x|}, & |x| \\ge 2 \\\\ ax^2 + 2b, & |x| < 2\\end{cases}$ is differentiable on $\\mathbb{R}$, then $48(a + b)$ is equal to ______.",
+      "correctAnswer": 15,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since $f(x)$ is an even function, differentiability on $\\mathbb{R}$ reduces to continuity and differentiability at $x = 2$.</p><p>From continuity at $x = 2$:</p>$$4a + 2b = \\frac{1}{2}$$<p>From differentiability at $x = 2$ (matching derivatives of $ax^2 + 2b$ and $\\frac{1}{x}$):</p>$$2ax\\Big|_{x=2} = -\\frac{1}{x^2}\\Big|_{x=2} \\implies 4a = -\\frac{1}{4} \\implies a = -\\frac{1}{16}$$<p>Substituting $a = -\\frac{1}{16}$ into $4a + 2b = \\frac{1}{2}$ gives $2b = \\frac{3}{4} \\implies b = \\frac{3}{8}$:</p>$$48(a + b) = 48\\left(-\\frac{1}{16} + \\frac{6}{16}\\right) = 48 \\cdot \\frac{5}{16} = 15$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 11 Apr, 2023 (II)",
+      "questionHtml": "Let $f$ and $g$ be two functions defined by $f(x) = \\begin{cases}x + 1, & x < 0 \\\\ |x - 1|, & x \\ge 0\\end{cases}$ and $g(x) = \\begin{cases}x + 1, & x < 0 \\\\ 1, & x \\ge 0\\end{cases}$. Then $(g \\circ f)(x)$ is",
+      "options": [
+        "Continuous everywhere but not differentiable exactly at one point",
+        "Continuous everywhere but not differentiable at $x = 1$",
+        "Differentiable everywhere",
+        "Not continuous at $x = 1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For $x \\ge 0$, $f(x) = |x - 1| \\ge 0$, so $g(f(x)) = 1$. For $x < 0$, $f(x) = x + 1$, which is negative when $x < -1$ and non-negative when $-1 \\le x < 0$.</p><p>Writing the composite function piecewise:</p>$$(g \\circ f)(x) = \\begin{cases} x + 2, & x < -1 \\\\ 1, & x \\ge -1 \\end{cases}$$<p>At $x = -1$, the left and right limits both equal $1$, so $g \\circ f$ is continuous everywhere. Comparing derivatives at $x = -1$ gives LHD $= 1$ and RHD $= 0$, while it is differentiable for all $x \\ne -1$.</p>$$\\text{Continuous everywhere but not differentiable exactly at one point}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 Apr, 2024 (II)",
+      "questionHtml": "If $y(\\theta) = \\dfrac{2\\cos\\theta + \\cos 2\\theta}{\\cos 3\\theta + 4\\cos 2\\theta + 5\\cos\\theta + 2}$, then at $\\theta = \\dfrac{\\pi}{2}$, $y'' + y' + y$ is equal to:",
+      "options": [
+        "$\\dfrac{1}{2}$",
+        "1",
+        "2",
+        "$\\dfrac{3}{2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Expressing numerator and denominator in terms of $c = \\cos\\theta$:</p>$$y(\\theta) = \\frac{2c^2 + 2c - 1}{4c^3 + 8c^2 + 2c - 2} = \\frac{2c^2 + 2c - 1}{2(c + 1)(2c^2 + 2c - 1)} = \\frac{1}{2(1 + \\cos\\theta)}$$<p>Differentiating with respect to $\\theta$:</p>$$y'(\\theta) = \\frac{\\sin\\theta}{2(1 + \\cos\\theta)^2}$$<p>Differentiating again using the quotient rule:</p>$$y''(\\theta) = \\frac{\\cos\\theta(1 + \\cos\\theta) + 2\\sin^2\\theta}{2(1 + \\cos\\theta)^3}$$<p>Evaluating at $\\theta = \\frac{\\pi}{2}$ gives $y = \\frac{1}{2}$, $y' = \\frac{1}{2}$, and $y'' = \\frac{2}{2} = 1$:</p>$$y'' + y' + y = 1 + \\frac{1}{2} + \\frac{1}{2} = 2$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 Apr, 2024 (I)",
+      "questionHtml": "Let $f(x) = x^5 + 2x^3 + 3x + 1$, $x \\in \\mathbb{R}$, and $g(x)$ be a function such that $g(f(x)) = x$ for all $x \\in \\mathbb{R}$. Then $\\dfrac{g(7)}{g'(7)}$ is equal to:",
+      "options": [
+        "14",
+        "42",
+        "7",
+        "1"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Notice $f(1) = 1 + 2 + 3 + 1 = 7$. Since $f'(x) = 5x^4 + 6x^2 + 3 > 0$, $f$ is strictly increasing and $g(7) = 1$.</p><p>Differentiating $g(f(x)) = x$ gives $g'(f(x)) \\cdot f'(x) = 1$. Evaluating at $x = 1$:</p>$$g'(7) = \\frac{1}{f'(1)} = \\frac{1}{5 + 6 + 3} = \\frac{1}{14}$$<p>Computing the required ratio:</p>$$\\frac{g(7)}{g'(7)} = \\frac{1}{1/14} = 14$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 Apr, 2024 (I)",
+      "questionHtml": "Let $f(x) = ax^3 + bx^2 + cx + 41$ be such that $f(1) = 40$, $f'(1) = 2$ and $f''(1) = 4$. Then $a^2 + b^2 + c^2$ is equal to:",
+      "options": [
+        "73",
+        "62",
+        "51",
+        "54"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Computing the first and second derivatives:</p>$$f'(x) = 3ax^2 + 2bx + c, \\qquad f''(x) = 6ax + 2b$$<p>Substituting the conditions at $x = 1$:</p>$$a + b + c = -1, \\qquad 3a + 2b + c = 2, \\qquad 6a + 2b = 4$$<p>Subtracting the first equation from the second gives $2a + b = 3$. Subtracting from $3a + b = 2$ yields $a = -1$, hence $b = 5$ and $c = -5$:</p>$$a^2 + b^2 + c^2 = (-1)^2 + 5^2 + (-5)^2 = 51$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 27 Jan, 2024 (I)",
+      "questionHtml": "Let for a differentiable function $f : (0, \\infty) \\to \\mathbb{R}$, $f(x) - f(y) \\ge \\log_e\\left(\\dfrac{x}{y}\\right) + x - y$, $\\forall x, y \\in (0, \\infty)$. Then $\\displaystyle\\sum_{n=1}^{20} f'\\left(\\frac{1}{n^2}\\right)$ is equal to",
+      "correctAnswer": 2890,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Define $g(x) = f(x) - \\log_e x - x$. The given inequality states that $g(x) \\ge g(y)$ for all $x, y \\in (0, \\infty)$, which forces $g$ to be constant.</p><p>Differentiating $g(x) = \\text{constant}$ gives:</p>$$f'(x) = \\frac{1}{x} + 1$$<p>Summing $f'\\left(\\frac{1}{n^2}\\right) = n^2 + 1$ from $n = 1$ to $20$:</p>$$\\sum_{n=1}^{20}(n^2 + 1) = \\frac{20 \\cdot 21 \\cdot 41}{6} + 20 = 2870 + 20 = 2890$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "A spherical chocolate ball has a layer of ice-cream of uniform thickness around it. When the thickness of the ice-cream layer is $1\\text{ cm}$, the ice-cream melts at the rate of $81\\text{ cm}^3/\\text{min}$ and the thickness of the ice-cream layer decreases at the rate of $\\dfrac{1}{4\\pi}\\text{ cm/min}$. The surface area (in $\\text{cm}^2$) of the chocolate ball (without the ice-cream layer) is:",
+      "options": [
+        "$196\\pi$",
+        "$256\\pi$",
+        "$225\\pi$",
+        "$128\\pi$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Let $R$ be the constant radius of the chocolate ball and $r$ the thickness of the ice-cream layer. The volume of ice-cream is:</p>$$V = \\frac{4}{3}\\pi\\left((R + r)^3 - R^3\\right)$$<p>Differentiating with respect to time $t$:</p>$$\\frac{dV}{dt} = 4\\pi(R + r)^2 \\frac{dr}{dt}$$<p>Substituting $r = 1$, $\\frac{dV}{dt} = -81$, and $\\frac{dr}{dt} = -\\frac{1}{4\\pi}$:</p>$$-81 = 4\\pi(R + 1)^2\\left(-\\frac{1}{4\\pi}\\right) \\implies (R + 1)^2 = 81 \\implies R = 8\\text{ cm}$$<p>The surface area of the chocolate ball is:</p>$$4\\pi R^2 = 4\\pi(8^2) = 256\\pi$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Let the function $f(x) = \\dfrac{x}{3} + \\dfrac{3}{x} + 3$, $x \\ne 0$ be strictly increasing in $(-\\infty, \\alpha_1) \\cup (\\alpha_2, \\infty)$ and strictly decreasing in $(\\alpha_3, \\alpha_4) \\cup (\\alpha_4, \\alpha_5)$. Then $\\displaystyle\\sum_{i=1}^{5} \\alpha_i^2$ is equal to:",
+      "options": [
+        "48",
+        "28",
+        "40",
+        "36"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Differentiating $f(x)$ with respect to $x$:</p>$$f'(x) = \\frac{1}{3} - \\frac{3}{x^2} = \\frac{x^2 - 9}{3x^2} = \\frac{(x - 3)(x + 3)}{3x^2}$$<p>Since $x^2 > 0$ for $x \\ne 0$, $f'(x) > 0$ on $(-\\infty, -3) \\cup (3, \\infty)$ and $f'(x) < 0$ on $(-3, 0) \\cup (0, 3)$.</p><p>Thus $\\alpha_1 = -3$, $\\alpha_2 = 3$, $\\alpha_3 = -3$, $\\alpha_4 = 0$, and $\\alpha_5 = 3$:</p>$$\\sum_{i=1}^{5} \\alpha_i^2 = (-3)^2 + 3^2 + (-3)^2 + 0^2 + 3^2 = 36$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 27 Jan, 2024 (II)",
+      "questionHtml": "Let $g(x) = 3f\\left(\\dfrac{x}{3}\\right) + f(3 - x)$ and $f''(x) > 0$ for all $x \\in (0, 3)$. If $g$ is decreasing in $(0, \\alpha)$ and increasing in $(\\alpha, 3)$, then $8\\alpha$ is",
+      "options": [
+        "24",
+        "0",
+        "18",
+        "20"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Differentiating $g(x)$ gives:</p>$$g'(x) = f'\\left(\\frac{x}{3}\\right) - f'(3 - x)$$<p>Since $f''(x) > 0$ on $(0, 3)$, $f'$ is strictly increasing on $(0, 3)$. Thus $g'(x) < 0$ when $\\frac{x}{3} < 3 - x$ and $g'(x) > 0$ when $\\frac{x}{3} > 3 - x$:</p>$$\\frac{x}{3} = 3 - x \\implies \\frac{4x}{3} = 3 \\implies \\alpha = \\frac{9}{4}$$<p>Multiplying by $8$ yields:</p>$$8\\alpha = 8 \\times \\frac{9}{4} = 18$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2024 (I)",
+      "questionHtml": "The number of critical points of the function $f(x) = (x - 2)^{2/3}(2x + 1)$ is",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Differentiating $f(x)$ using the product rule:</p>$$f'(x) = \\frac{2}{3}(x - 2)^{-1/3}(2x + 1) + 2(x - 2)^{2/3} = \\frac{2(2x + 1) + 6(x - 2)}{3(x - 2)^{1/3}}$$$$f'(x) = \\frac{10(x - 1)}{3(x - 2)^{1/3}}$$<p>Critical points occur where $f'(x) = 0$ ($x = 1$) or where $f'(x)$ is undefined while $f(x)$ is defined ($x = 2$). Therefore, the number of critical points is:</p>$$2$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "Let $x = -1$ and $x = 2$ be the critical points of the function $f(x) = x^3 + ax^2 + b\\log_e|x| + 1$, $x \\ne 0$. Let $m$ and $M$ respectively be the absolute minimum and the absolute maximum values of $f$ in the interval $\\left[-2, -\\dfrac{1}{2}\\right]$. Then $|M + m|$ is equal to (Take $\\log_e 2 = 0.7$):",
+      "options": [
+        "21.1",
+        "19.8",
+        "22.1",
+        "20.9"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Setting $f'(x) = 3x^2 + 2ax + \\frac{b}{x} = 0$ at $x = -1$ and $x = 2$:</p>$$3 - 2a - b = 0, \\qquad 12 + 4a + \\frac{b}{2} = 0$$<p>Solving gives $a = -\\frac{9}{2}$ and $b = 12$, so $f(x) = x^3 - \\frac{9}{2}x^2 + 12\\log_e|x| + 1$. Evaluating at the endpoints and the interior critical point $x = -1$:</p>$$f(-2) = -8 - 18 + 12(0.7) + 1 = -16.6$$$$f(-1) = -1 - 4.5 + 0 + 1 = -4.5$$$$f\\left(-\\frac{1}{2}\\right) = -\\frac{1}{8} - \\frac{9}{8} - 12(0.7) + 1 = -8.65$$<p>Hence $M = -4.5$ and $m = -16.6$, so:</p>$$|M + m| = |-4.5 - 16.6| = 21.1$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "Let $a > 0$. If the function $f(x) = 6x^3 - 45ax^2 + 108a^2x + 1$ attains its local maximum and minimum values at the points $x_1$ and $x_2$ respectively such that $x_1 x_2 = 54$, then $a + x_1 + x_2$ is equal to:",
+      "options": [
+        "15",
+        "18",
+        "24",
+        "13"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Differentiating $f(x)$ and factoring:</p>$$f'(x) = 18x^2 - 90ax + 108a^2 = 18(x - 2a)(x - 3a)$$<p>By Vieta's formulas, $x_1 x_2 = 6a^2$ and $x_1 + x_2 = 5a$. Using $x_1 x_2 = 54$ with $a > 0$:</p>$$6a^2 = 54 \\implies a^2 = 9 \\implies a = 3$$<p>Hence $x_1 + x_2 = 5(3) = 15$:</p>$$a + x_1 + x_2 = 3 + 15 = 18$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a function defined by $f(x) = \\bigl||x + 2| - 2|x|\\bigr|$. If $m$ is the number of points of local minima and $n$ is the number of points of local maxima of $f$, then $m + n$ is",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "4"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Writing $g(x) = |x + 2| - 2|x|$ piecewise and taking $|g(x)|$:</p>$$f(x) = \\begin{cases} x - 2, & x \\ge 2 \\\\ 2 - x, & 0 \\le x < 2 \\\\ 3x + 2, & -\\frac{2}{3} \\le x < 0 \\\\ -(3x + 2), & -2 \\le x < -\\frac{2}{3} \\\\ -x + 2, & x < -2 \\end{cases}$$<p>Examining the slopes around every corner point: at $x = -2$, slope changes from $-1$ to $-3$ (no extremum). At $x = -\\frac{2}{3}$, slope changes from $-3$ to $+3$ (local minimum). At $x = 0$, slope changes from $+3$ to $-1$ (local maximum). At $x = 2$, slope changes from $-1$ to $+1$ (local minimum).</p><p>Thus $m = 2$ and $n = 1$, giving:</p>$$m + n = 2 + 1 = 3$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "The shortest distance between the curves $y^2 = 8x$ and $x^2 + y^2 + 12y + 35 = 0$ is:",
+      "options": [
+        "$2\\sqrt{3} - 1$",
+        "$\\sqrt{2}$",
+        "$3\\sqrt{2} - 1$",
+        "$2\\sqrt{2} - 1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Rewriting the circle equation in standard form:</p>$$x^2 + (y + 6)^2 = 1$$<p>This circle has centre $C(0, -6)$ and radius $r = 1$. The shortest distance lies along a common normal, which passes through $C(0, -6)$. The normal to $y^2 = 8x$ at $(2t^2, 4t)$ is $y = -tx + 4t + 2t^3$.</p><p>Passing through $(0, -6)$:</p>$$2t^3 + 4t + 6 = 0 \\implies (t + 1)(t^2 - t + 3) = 0 \\implies t = -1$$<p>The closest point on the parabola is $P(2, -4)$. Subtracting the circle's radius from $CP$:</p>$$d_{\\min} = \\sqrt{(2 - 0)^2 + (-4 + 6)^2} - 1 = 2\\sqrt{2} - 1$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 02 Apr, 2025 (II)",
+      "questionHtml": "Let $A(4, -2)$, $B(1, 1)$ and $C(9, -3)$ be the vertices of a triangle $ABC$. Then the maximum area of the parallelogram $AFDE$, formed with vertices $D, E$ and $F$ on the sides $BC, CA$ and $AB$ of the triangle $ABC$ respectively, is ______.",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Computing the area of $\\triangle ABC$ using vectors $\\overrightarrow{AB} = (-3, 3)$ and $\\overrightarrow{AC} = (5, -1)$:</p>$$\\operatorname{Area}(\\triangle ABC) = \\frac{1}{2}\\bigl|(-3)(-1) - (3)(5)\\bigr| = \\frac{12}{2} = 6$$<p>If $F$ divides $AB$ in the ratio $\\lambda : (1 - \\lambda)$, then since $DF \\parallel AC$ and $DE \\parallel AB$, the parallelogram area is:</p>$$\\operatorname{Area}(AFDE) = 2\\lambda(1 - \\lambda)\\operatorname{Area}(\\triangle ABC)$$<p>The maximum value of $\\lambda(1 - \\lambda)$ is $\\frac{1}{4}$ at $\\lambda = \\frac{1}{2}$:</p>$$\\text{Max Area} = \\frac{1}{2}\\operatorname{Area}(\\triangle ABC) = \\frac{6}{2} = 3$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "Let $f(x) = \\displaystyle\\int_0^x t(t^2 - 9t + 20)\\,dt$, $1 \\le x \\le 5$. If the range of $f$ is $[\\alpha, \\beta]$, then $4(\\alpha + \\beta)$ equals:",
+      "options": [
+        "253",
+        "154",
+        "125",
+        "157"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Integrating $t^3 - 9t^2 + 20t$ from $0$ to $x$:</p>$$f(x) = \\frac{x^4}{4} - 3x^3 + 10x^2$$<p>The critical points come from $f'(x) = x(x - 4)(x - 5) = 0$. On $[1, 5]$, evaluating at $x = 1, 4, 5$:</p>$$f(1) = \\frac{1}{4} - 3 + 10 = \\frac{29}{4}, \\quad f(4) = 64 - 192 + 160 = 32, \\quad f(5) = \\frac{625}{4} - 375 + 250 = \\frac{125}{4}$$<p>Hence $\\alpha = \\frac{29}{4}$ and $\\beta = 32$, so:</p>$$4(\\alpha + \\beta) = 4\\left(\\frac{29}{4} + 32\\right) = 29 + 128 = 157$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "If the set of all values of $a$, for which the equation $5x^3 - 15x - a = 0$ has three distinct real roots, is the interval $(\\alpha, \\beta)$, then $\\beta - 2\\alpha$ is equal to ______.",
+      "correctAnswer": 30,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Rewriting the equation as $g(x) = 5x^3 - 15x = a$ and finding the local extrema of $g$:</p>$$g'(x) = 15x^2 - 15 = 15(x - 1)(x + 1) = 0 \\implies x = -1, \\, 1$$<p>Evaluating $g$ at its local maximum and minimum:</p>$$g(-1) = -5 + 15 = 10, \\qquad g(1) = 5 - 15 = -10$$<p>For three distinct real roots, $a$ must lie strictly between the local minimum and maximum, so $a \\in (-10, 10)$, giving $\\alpha = -10$ and $\\beta = 10$:</p>$$\\beta - 2\\alpha = 10 - 2(-10) = 30$$"
+    }
+  ]
+}
