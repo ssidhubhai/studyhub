@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-01-some-basic-concepts-redox-reactions",
+  "title": "01. Some Basic Concepts & Redox Reactions",
+  "subtitle": "30 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "Some Basic Concepts & Redox Reactions",
+    "Physical Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Some Basic Concepts & Redox Reactions"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2023 (II)",
+      "questionHtml": "Which of the following have the same number of significant figures?<br>(A) $0.00253$<br>(B) $1.0003$<br>(C) $15.0$<br>(D) $163$<br>Choose the correct answer from the options given below:",
+      "options": [
+        "A, B and C only",
+        "C and D only",
+        "B and C only",
+        "A, C and D only"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Counting significant figures for each value:</p>$$\\text{(A) } 0.00253 \\rightarrow 3, \\quad \\text{(B) } 1.0003 \\rightarrow 5$$$$\\text{(C) } 15.0 \\rightarrow 3, \\quad \\text{(D) } 163 \\rightarrow 3$$<p>Thus, the values with the same number of significant figures ($3$) are:</p>$$\\text{A, C and D only}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 Apr, 2024 (I)",
+      "questionHtml": "The incorrect postulates of Dalton's atomic theory are:<br>(A) Atoms of different elements differ in mass.<br>(B) Matter consists of divisible atoms.<br>(C) Compounds are formed when atoms of different elements combine in a fixed ratio.<br>(D) All the atoms of a given element have different properties including mass.<br>(E) Chemical reactions involve reorganisation of atoms.<br>Choose the correct answer from the options given below:",
+      "options": [
+        "(C), (D), (E) only",
+        "(B), (D) only",
+        "(A), (B), (D) only",
+        "(B), (D), (E) only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>According to Dalton's atomic theory, matter consists of <em>indivisible</em> atoms (contradicting statement B), and all atoms of a given element have <em>identical</em> properties including identical mass (contradicting statement D).</p><p>Statements (A), (C), and (E) are correct postulates of Dalton's theory. Hence the incorrect postulates are:</p>$$\\text{(B), (D) only}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (I)",
+      "questionHtml": "Among $10^{-9}\\text{ g}$ (each) of the following elements, which one will have the highest number of atoms? Element: $\\mathrm{Pb}, \\mathrm{Po}, \\mathrm{Pr}$ and $\\mathrm{Pt}$",
+      "options": [
+        "$\\mathrm{Po}$",
+        "$\\mathrm{Pr}$",
+        "$\\mathrm{Pb}$",
+        "$\\mathrm{Pt}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For an equal mass $w = 10^{-9}\\text{ g}$, the number of atoms is inversely proportional to the molar mass $M$:</p>$$N = \\frac{w}{M} N_A \\propto \\frac{1}{M}$$<p>Comparing approximate atomic masses: $\\mathrm{Pr} \\approx 141$, $\\mathrm{Pt} \\approx 195$, $\\mathrm{Pb} \\approx 207$, and $\\mathrm{Po} \\approx 209\\text{ g mol}^{-1}$.</p><p>Since $\\mathrm{Pr}$ has the smallest atomic mass, it contains the highest number of atoms:</p>$$\\mathrm{Pr}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 10 Apr, 2023 (I)",
+      "questionHtml": "The number of molecules and moles in $2.8375\\text{ litres}$ of $\\mathrm{O_2}$ at STP are respectively",
+      "options": [
+        "$7.527 \\times 10^{23}$ and $0.125\\text{ mol}$",
+        "$7.527 \\times 10^{22}$ and $0.250\\text{ mol}$",
+        "$1.505 \\times 10^{23}$ and $0.250\\text{ mol}$",
+        "$7.527 \\times 10^{22}$ and $0.125\\text{ mol}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using the molar volume at STP ($1\\text{ bar}, 273.15\\text{ K}$) as $22.7\\text{ L mol}^{-1}$:</p>$$n = \\frac{2.8375}{22.7} = 0.125\\text{ mol}$$<p>Multiplying by Avogadro's number $N_A = 6.022 \\times 10^{23}\\text{ mol}^{-1}$:</p>$$N = 0.125 \\times 6.022 \\times 10^{23} = 7.527 \\times 10^{22}\\text{ molecules}$$<p>Therefore, the number of molecules and moles are:</p>$$7.527 \\times 10^{22} \\text{ and } 0.125\\text{ mol}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "Thyroxine, the hormone, has the structure given below:<br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /><br>The percentage of iodine in thyroxine is ______ %. (nearest integer)<br>(Given molar mass in $\\text{g mol}^{-1}$: $\\mathrm{C}: 12, \\mathrm{H}: 1, \\mathrm{O}: 16, \\mathrm{N}: 14, \\mathrm{I}: 127$)",
+      "correctAnswer": 65,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From the given structure, the molecular formula of thyroxine is $\\mathrm{C_{15}H_{11}I_4NO_4}$.</p><p>Calculating its molar mass:</p>$$M = 15(12) + 11(1) + 4(127) + 14 + 4(16) = 180 + 11 + 508 + 14 + 64 = 777\\text{ g mol}^{-1}$$<p>Computing the mass percentage of iodine:</p>$$\\%\\mathrm{I} = \\frac{508}{777} \\times 100 \\approx 65.38\\%$$<p>Rounding to the nearest integer gives:</p>$$65$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "Quantitative analysis of an organic compound (X) shows the following % composition:<br>$\\mathrm{C}: 14.5\\%$<br>$\\mathrm{Cl}: 64.46\\%$<br>$\\mathrm{H}: 1.8\\%$<br>(Empirical formula mass of the compound (X) is ______ $\\times 10^{-1}$)<br>(Given molar mass in $\\text{g mol}^{-1}$ of $\\mathrm{C}: 12, \\mathrm{H}: 1, \\mathrm{O}: 16, \\mathrm{Cl}: 35.5$)",
+      "correctAnswer": 1655,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The remaining percentage corresponds to oxygen:</p>$$\\%\\mathrm{O} = 100 - (14.5 + 64.46 + 1.8) = 19.24\\%$$<p>Computing relative moles of each element:</p>$$\\mathrm{C} : \\frac{14.5}{12} = 1.208, \\quad \\mathrm{H} : \\frac{1.8}{1} = 1.80, \\quad \\mathrm{Cl} : \\frac{64.46}{35.5} = 1.816, \\quad \\mathrm{O} : \\frac{19.24}{16} = 1.203$$<p>Dividing by the smallest value ($1.203$) gives $\\mathrm{C} : \\mathrm{H} : \\mathrm{Cl} : \\mathrm{O} = 1 : 1.5 : 1.5 : 1 = 2 : 3 : 3 : 2$, so the empirical formula is $\\mathrm{C_2H_3Cl_3O_2}$:</p>$$M_{\\text{EF}} = 2(12) + 3(1) + 3(35.5) + 2(16) = 165.5 = 1655 \\times 10^{-1}$$$$1655$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "Butane reacts with oxygen to produce carbon dioxide and water following the equation given below:<br>$$\\mathrm{C_4H_{10}(g)} + \\frac{13}{2}\\mathrm{O_2(g)} \\rightarrow 4\\mathrm{CO_2(g)} + 5\\mathrm{H_2O(l)}$$<br>If $174.0\\text{ kg}$ of butane is mixed with $320.0\\text{ kg}$ of $\\mathrm{O_2}$, the volume of water formed in litres is ______. (Nearest integer)<br>[Given: (a) Molar mass of $\\mathrm{C, H, O}$ are $12, 1, 16\\text{ g mol}^{-1}$ respectively, (b) Density of water $= 1\\text{ g mL}^{-1}$]",
+      "correctAnswer": 138,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Calculating moles of each reactant:</p>$$n(\\mathrm{C_4H_{10}}) = \\frac{174000}{58} = 3000\\text{ mol}, \\qquad n(\\mathrm{O_2}) = \\frac{320000}{32} = 10000\\text{ mol}$$<p>Complete combustion of $3000\\text{ mol}$ butane requires $3000 \\times \\frac{13}{2} = 19500\\text{ mol}$ of $\\mathrm{O_2}$. Since only $10000\\text{ mol}$ is available, $\\mathrm{O_2}$ is the limiting reagent.</p><p>Moles and mass of water formed:</p>$$n(\\mathrm{H_2O}) = 10000 \\times \\frac{5}{13/2} = \\frac{100000}{13}\\text{ mol} \\approx 7692.3\\text{ mol}$$$$m(\\mathrm{H_2O}) = 7692.3 \\times 18\\text{ g} \\approx 138.46\\text{ kg}$$<p>Since density of water is $1\\text{ g mL}^{-1} = 1\\text{ kg L}^{-1}$, the volume to the nearest integer is:</p>$$138$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "The amount of calcium oxide produced on heating $150\\text{ kg}$ limestone ($75\\%$ pure) is ______ kg. (Nearest integer)<br>Given: Molar mass (in $\\text{g mol}^{-1}$) of $\\mathrm{Ca}\\text{-}40, \\mathrm{O}\\text{-}16, \\mathrm{C}\\text{-}12$",
+      "correctAnswer": 63,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Mass of pure $\\mathrm{CaCO_3}$ in $150\\text{ kg}$ of $75\\%$ pure limestone:</p>$$m(\\mathrm{CaCO_3}) = 150 \\times 0.75 = 112.5\\text{ kg}$$<p>From the decomposition $\\mathrm{CaCO_3} \\xrightarrow{\\Delta} \\mathrm{CaO} + \\mathrm{CO_2}$, $100\\text{ g}$ of $\\mathrm{CaCO_3}$ yields $56\\text{ g}$ of $\\mathrm{CaO}$:</p>$$m(\\mathrm{CaO}) = 112.5 \\times \\frac{56}{100} = 63\\text{ kg}$$$$63$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "Mass of magnesium required to produce $220\\text{ mL}$ of hydrogen gas at STP on reaction with excess of dil. $\\mathrm{HCl}$ is<br>Given: Molar mass of $\\mathrm{Mg}$ is $24\\text{ g mol}^{-1}$.",
+      "options": [
+        "$235.7\\text{ g}$",
+        "$0.24\\text{ mg}$",
+        "$236\\text{ mg}$",
+        "$2.444\\text{ g}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The balanced reaction is $\\mathrm{Mg} + 2\\mathrm{HCl} \\rightarrow \\mathrm{MgCl_2} + \\mathrm{H_2}$, so $n(\\mathrm{Mg}) = n(\\mathrm{H_2})$.</p><p>Using $V_m = 22.4\\text{ L mol}^{-1}$ at STP:</p>$$n(\\mathrm{H_2}) = \\frac{220}{22400}\\text{ mol} = \\frac{11}{1120}\\text{ mol}$$<p>Converting to mass of magnesium:</p>$$m(\\mathrm{Mg}) = \\frac{11}{1120} \\times 24\\text{ g} \\approx 0.2357\\text{ g} \\approx 236\\text{ mg}$$$$236\\text{ mg}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "$X\\text{ g}$ of nitrobenzene on nitration gave $4.2\\text{ g}$ of $m$-dinitrobenzene.<br>$X =$ ______ g. (nearest integer)<br>[Given: molar mass (in $\\text{g mol}^{-1}$) $\\mathrm{C}: 12, \\mathrm{H}: 1, \\mathrm{O}: 16, \\mathrm{N}: 14$]",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Molar masses of nitrobenzene ($\\mathrm{C_6H_5NO_2}$) and $m$-dinitrobenzene ($\\mathrm{C_6H_4N_2O_4}$) are $123\\text{ g mol}^{-1}$ and $168\\text{ g mol}^{-1}$ respectively.</p><p>Since nitration is a $1:1$ stoichiometric conversion:</p>$$n(\\mathrm{C_6H_5NO_2}) = n(\\mathrm{C_6H_4N_2O_4}) = \\frac{4.2}{168} = 0.025\\text{ mol}$$<p>Mass of nitrobenzene required:</p>$$X = 0.025 \\times 123 = 3.075\\text{ g} \\approx 3\\text{ g}$$$$3$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2024 (I)",
+      "questionHtml": "Combustion of glucose ($\\mathrm{C_6H_{12}O_6}$) produces $\\mathrm{CO_2}$ and water. The amount of oxygen (in g) required for the complete combustion of $900\\text{ g}$ of glucose is:<br>[Molar mass of glucose in $\\text{g mol}^{-1} = 180$]",
+      "options": [
+        "480",
+        "800",
+        "960",
+        "32"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Writing the balanced combustion equation:</p>$$\\mathrm{C_6H_{12}O_6} + 6\\mathrm{O_2} \\rightarrow 6\\mathrm{CO_2} + 6\\mathrm{H_2O}$$<p>Moles of glucose in $900\\text{ g}$:</p>$$n(\\mathrm{C_6H_{12}O_6}) = \\frac{900}{180} = 5\\text{ mol}$$<p>Moles and mass of oxygen required:</p>$$m(\\mathrm{O_2}) = 5 \\times 6 \\times 32 = 960\\text{ g}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jul, 2022 (I)",
+      "questionHtml": "In bromination of propyne with bromine, $1,1,2,2$-tetrabromopropane is obtained in $27\\%$ yield. The amount of $1,1,2,2$-tetrabromopropane obtained from $1\\text{ g}$ of bromine in this reaction is ______ $\\times 10^{-1}\\text{ g}$. (Molar mass: Bromine $= 80\\text{ g/mol}$)",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The reaction is $\\mathrm{CH_3C\\equiv CH} + 2\\mathrm{Br_2} \\rightarrow \\mathrm{CH_3CBr_2CHBr_2}$ ($M = 360\\text{ g mol}^{-1}$).</p><p>Moles of $\\mathrm{Br_2}$ taken:</p>$$n(\\mathrm{Br_2}) = \\frac{1}{160}\\text{ mol}$$<p>At $27\\%$ yield, mass of $1,1,2,2$-tetrabromopropane obtained:</p>$$m = \\frac{1}{2} \\times \\frac{1}{160} \\times 360 \\times 0.27 = 0.30375\\text{ g} \\approx 3 \\times 10^{-1}\\text{ g}$$$$3$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 22 Jan, 2025 (I)",
+      "questionHtml": "Some $\\mathrm{CO_2}$ gas was kept in a sealed container at a pressure of $1\\text{ atm}$ and at $273\\text{ K}$. This entire amount of $\\mathrm{CO_2}$ gas was later passed through an aqueous solution of $\\mathrm{Ca(OH)_2}$. The excess unreacted $\\mathrm{Ca(OH)_2}$ was later neutralized with $0.1\\text{ M}$ of $40\\text{ mL}$ $\\mathrm{HCl}$. If the volume of the sealed container of $\\mathrm{CO_2}$ was $x$, then $x$ is ______ $\\text{cm}^3$ (nearest integer).<br>[Given: The entire amount of $\\mathrm{CO_2(g)}$ reacted with exactly half the initial amount of $\\mathrm{Ca(OH)_2}$ present in the aqueous solution.]",
+      "correctAnswer": 45,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Millimoles of $\\mathrm{HCl}$ used to neutralize excess $\\mathrm{Ca(OH)_2}$:</p>$$n(\\mathrm{HCl}) = 0.1 \\times 40 = 4\\text{ mmol}$$<p>Since $\\mathrm{Ca(OH)_2} + 2\\mathrm{HCl} \\rightarrow \\mathrm{CaCl_2} + 2\\mathrm{H_2O}$, excess $\\mathrm{Ca(OH)_2} = \\frac{4}{2} = 2\\text{ mmol}$.</p><p>Since $\\mathrm{CO_2}$ reacted with exactly half of the initial $\\mathrm{Ca(OH)_2}$, moles of $\\mathrm{CO_2}$ equal $2\\text{ mmol}$. At $1\\text{ atm}, 273\\text{ K}$ ($V_m = 22.4\\text{ L mol}^{-1}$):</p>$$V(\\mathrm{CO_2}) = 2 \\times 10^{-3} \\times 22400 = 44.8\\text{ cm}^3 \\approx 45\\text{ cm}^3$$$$45$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 01 Feb, 2024 (II)",
+      "questionHtml": "$10\\text{ mL}$ of gaseous hydrocarbon on combustion gives $40\\text{ mL}$ of $\\mathrm{CO_2(g)}$ and $50\\text{ mL}$ of water vapour. Total number of carbon and hydrogen atoms in the hydrocarbon is ______.",
+      "correctAnswer": 14,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the combustion of gaseous hydrocarbon $\\mathrm{C_xH_y}$:</p>$$\\mathrm{C_xH_y(g)} + \\left(x + \\frac{y}{4}\\right)\\mathrm{O_2(g)} \\rightarrow x\\mathrm{CO_2(g)} + \\frac{y}{2}\\mathrm{H_2O(g)}$$<p>By Gay-Lussac's law of combining volumes, $10x = 40 \\implies x = 4$ and $10 \\cdot \\frac{y}{2} = 50 \\implies y = 10$.</p><p>Total number of carbon and hydrogen atoms in $\\mathrm{C_4H_{10}}$:</p>$$x + y = 4 + 10 = 14$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2024 (II)",
+      "questionHtml": "If $50\\text{ mL}$ of $0.5\\text{ M}$ oxalic acid is required to neutralise $25\\text{ mL}$ of $\\mathrm{NaOH}$ solution, the amount of $\\mathrm{NaOH}$ in $50\\text{ mL}$ of given $\\mathrm{NaOH}$ solution is ______ g.",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Equating milliequivalents at the equivalence point (oxalic acid has $n$-factor $= 2$, $\\mathrm{NaOH}$ has $n$-factor $= 1$):</p>$$50 \\times 0.5 \\times 2 = 25 \\times M_{\\mathrm{NaOH}} \\times 1 \\implies M_{\\mathrm{NaOH}} = 2\\text{ M}$$<p>Moles and mass of $\\mathrm{NaOH}$ in $50\\text{ mL}$ of $2\\text{ M}$ solution:</p>$$n(\\mathrm{NaOH}) = 2 \\times 0.050 = 0.1\\text{ mol} \\implies m = 0.1 \\times 40 = 4\\text{ g}$$$$4$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "The molarity of a $70\\%$ (mass/mass) aqueous solution of a monobasic acid (X) is ______ $\\times 10^{-1}\\text{ M}$ (Nearest integer).<br>[Given: Density of aqueous solution of (X) is $1.25\\text{ g mL}^{-1}$; Molar mass of the acid is $70\\text{ g mol}^{-1}$]",
+      "correctAnswer": 125,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using the relation between molarity, percentage by mass, density, and molar mass:</p>$$M = \\frac{10 \\times (\\%\\,w/w) \\times d}{M_{\\text{solute}}} = \\frac{10 \\times 70 \\times 1.25}{70} = 12.5\\text{ M}$$<p>Expressing in the required form:</p>$$12.5 = 125 \\times 10^{-1}\\text{ M} \\implies 125$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "Density of $3\\text{ M}$ $\\mathrm{NaCl}$ solution is $1.25\\text{ g/mL}$. The molality of the solution is:",
+      "options": [
+        "1.79 m",
+        "2.79 m",
+        "2 m",
+        "3 m"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Using the standard formula relating molality $m$, molarity $M$, density $d$ ($\\text{g mL}^{-1}$), and molar mass $M_B = 58.5\\text{ g mol}^{-1}$:</p>$$m = \\frac{1000 M}{1000 d - M M_B}$$<p>Substituting $M = 3$ and $d = 1.25$:</p>$$m = \\frac{3000}{1250 - 3(58.5)} = \\frac{3000}{1074.5} \\approx 2.79\\text{ m}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 Apr, 2024 (II)",
+      "questionHtml": "A solution is prepared by adding $1\\text{ mole}$ ethyl alcohol in $9\\text{ mole}$ water. The mass percent of solute in the solution is ______ (Integer answer).<br>(Given: Molar mass in $\\text{g mol}^{-1}$: Ethyl alcohol $= 46$, water $= 18$)",
+      "correctAnswer": 22,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Calculating the masses of solute and solvent:</p>$$m_{\\text{solute}} = 1 \\times 46 = 46\\text{ g}, \\qquad m_{\\text{solvent}} = 9 \\times 18 = 162\\text{ g}$$<p>Total mass of solution is $46 + 162 = 208\\text{ g}$. Computing mass percent:</p>$$\\%\\,w/w = \\frac{46}{208} \\times 100 \\approx 22.12\\% \\approx 22$$$$22$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 Apr, 2024 (II)",
+      "questionHtml": "Molality of an aqueous solution of urea is $4.44\\text{ m}$. Mole fraction of urea in solution is $x \\times 10^{-3}$. Value of $x$ is ______. (Integer answer)",
+      "correctAnswer": 74,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>A $4.44\\text{ m}$ aqueous solution contains $4.44\\text{ mol}$ of urea in $1000\\text{ g}$ of water:</p>$$n(\\mathrm{H_2O}) = \\frac{1000}{18} \\approx 55.56\\text{ mol}$$<p>Computing the mole fraction of urea:</p>$$\\chi_{\\text{urea}} = \\frac{4.44}{4.44 + 55.56} = \\frac{4.44}{60} = 0.074 = 74 \\times 10^{-3}$$$$74$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (I)",
+      "questionHtml": "The molarity (M) of an aqueous solution containing $5.85\\text{ g}$ of $\\mathrm{NaCl}$ in $500\\text{ mL}$ water is: (Given: Molar Mass $\\mathrm{Na}: 23$ and $\\mathrm{Cl}: 35.5\\text{ g mol}^{-1}$)",
+      "options": [
+        "2",
+        "20",
+        "4",
+        "0.2"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Molar mass of $\\mathrm{NaCl}$ is $23 + 35.5 = 58.5\\text{ g mol}^{-1}$. Calculating moles:</p>$$n = \\frac{5.85}{58.5} = 0.1\\text{ mol}$$<p>Dividing by volume in litres ($0.5\\text{ L}$):</p>$$M = \\frac{0.1}{0.5} = 0.2\\text{ M}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "Compounds that should not be used as primary standards in titrimetric analysis are:<br>A. $\\mathrm{Na_2Cr_2O_7}$<br>B. Oxalic acid<br>C. $\\mathrm{NaOH}$<br>D. $\\mathrm{FeSO_4 \\cdot 6H_2O}$<br>E. Sodium tetraborate<br>Choose the most appropriate answer from the options given below:",
+      "options": [
+        "B and D Only",
+        "D and E Only",
+        "C, D and E Only",
+        "A, C and D Only"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Oxalic acid ($\\mathrm{H_2C_2O_4 \\cdot 2H_2O}$) and sodium tetraborate ($\\mathrm{Na_2B_4O_7 \\cdot 10H_2O}$) are standard primary standards.</p><p>$\\mathrm{Na_2Cr_2O_7}$ and $\\mathrm{NaOH}$ are hygroscopic/deliquescent (and $\\mathrm{NaOH}$ absorbs $\\mathrm{CO_2}$), while $\\mathrm{FeSO_4 \\cdot 6H_2O}$ undergoes air oxidation. Hence those that should not be used as primary standards are:</p>$$\\text{A, C and D Only}$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "$20\\text{ mL}$ of $2\\text{ M}$ $\\mathrm{NaOH}$ solution is added to $400\\text{ mL}$ of $0.5\\text{ M}$ $\\mathrm{NaOH}$ solution. The final concentration of the solution is ______ $\\times 10^{-2}\\text{ M}$. (Nearest integer)",
+      "correctAnswer": 57,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using the mixing molarity equation:</p>$$M_f = \\frac{M_1 V_1 + M_2 V_2}{V_1 + V_2} = \\frac{2(20) + 0.5(400)}{20 + 400} = \\frac{240}{420} = \\frac{4}{7}\\text{ M}$$<p>Converting to the required units:</p>$$M_f \\approx 0.5714\\text{ M} \\approx 57 \\times 10^{-2}\\text{ M} \\implies 57$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (I)",
+      "questionHtml": "In chromyl chloride test for confirmation of $\\mathrm{Cl^-}$ ion, a yellow solution is obtained. Acidification of the solution and addition of amyl alcohol and $10\\%$ $\\mathrm{H_2O_2}$ turns the organic layer blue indicating formation of chromium pentoxide. The oxidation state of chromium in that is",
+      "options": [
+        "+6",
+        "+5",
+        "+10",
+        "+3"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Chromium pentoxide ($\\mathrm{CrO_5}$) has a butterfly structure containing two peroxy ($\\mathrm{O-O}$) linkages (four oxygen atoms at oxidation state $-1$) and one oxo ($\\mathrm{=O}$) atom at oxidation state $-2$.</p><p>Setting the sum of oxidation states to zero:</p>$$x + 4(-1) + 1(-2) = 0 \\implies x = +6$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "Match the LIST-I with LIST-II:<br><table style='border-collapse:collapse;margin:8px 0;width:100%;'><tr><th style='border:1px solid #888;padding:6px;' colspan='2'>List-I (Redox Reaction)</th><th style='border:1px solid #888;padding:6px;' colspan='2'>List-II (Type of Redox Reaction)</th></tr><tr><td style='border:1px solid #888;padding:6px;'>A.</td><td style='border:1px solid #888;padding:6px;'>$\\mathrm{CH_4(g) + 2O_2(g) \\xrightarrow{\\Delta} CO_2(g) + 2H_2O(l)}$</td><td style='border:1px solid #888;padding:6px;'>I.</td><td style='border:1px solid #888;padding:6px;'>Disproportionation reaction</td></tr><tr><td style='border:1px solid #888;padding:6px;'>B.</td><td style='border:1px solid #888;padding:6px;'>$\\mathrm{2NaH(s) \\xrightarrow{\\Delta} 2Na(s) + H_2(g)}$</td><td style='border:1px solid #888;padding:6px;'>II.</td><td style='border:1px solid #888;padding:6px;'>Combination reaction</td></tr><tr><td style='border:1px solid #888;padding:6px;'>C.</td><td style='border:1px solid #888;padding:6px;'>$\\mathrm{V_2O_5(s) + 5Ca(s) \\xrightarrow{\\Delta} 2V(s) + 5CaO(s)}$</td><td style='border:1px solid #888;padding:6px;'>III.</td><td style='border:1px solid #888;padding:6px;'>Decomposition reaction</td></tr><tr><td style='border:1px solid #888;padding:6px;'>D.</td><td style='border:1px solid #888;padding:6px;'>$\\mathrm{2H_2O_2(aq) \\xrightarrow{\\Delta} 2H_2O(l) + O_2(g)}$</td><td style='border:1px solid #888;padding:6px;'>IV.</td><td style='border:1px solid #888;padding:6px;'>Displacement reaction</td></tr></table>Choose the correct answer from the options given below:",
+      "options": [
+        "A-II, B-III, C-I, D-IV",
+        "A-III, B-IV, C-I, D-II",
+        "A-IV, B-I, C-II, D-III",
+        "A-II, B-III, C-IV, D-I"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Identifying each unambiguous reaction type:</p>$$\\text{B: Decomposition (III)}, \\quad \\text{C: Displacement (IV)}, \\quad \\text{D: Disproportionation (I)}$$<p>By matching these three, reaction A (combustion, treated as combination in NCERT classification) matches II:</p>$$\\text{A-II, B-III, C-IV, D-I}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "The species which does not undergo disproportionation reaction is:",
+      "options": [
+        "$\\mathrm{ClO_3^-}$",
+        "$\\mathrm{ClO^-}$",
+        "$\\mathrm{ClO_2^-}$",
+        "$\\mathrm{ClO_4^-}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For a species to disproportionate, its central atom must be in an intermediate oxidation state so it can be both oxidized and reduced.</p><p>Checking the oxidation state of chlorine: $\\mathrm{ClO^- (+1)}$, $\\mathrm{ClO_2^- (+3)}$, $\\mathrm{ClO_3^- (+5)}$, and $\\mathrm{ClO_4^- (+7)}$. Since $+7$ is the maximum possible oxidation state of chlorine, $\\mathrm{ClO_4^-}$ cannot be oxidized further.</p>$$\\mathrm{ClO_4^-}$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 30 Jan, 2024 (I)",
+      "questionHtml": "$2\\mathrm{MnO_4^-} + b\\mathrm{I^-} + c\\mathrm{H_2O} \\rightarrow x\\mathrm{I_2} + y\\mathrm{MnO_2} + z\\mathrm{OH^-}$<br>If the above equation is balanced with integer coefficients, the value of $z$ is ______.",
+      "correctAnswer": 8,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Balancing $\\mathrm{Mn}$ gives $y = 2$. In basic medium, each $\\mathrm{MnO_4^- (+7)}$ gains $3$ electrons to form $\\mathrm{MnO_2 (+4)}$, so $2\\mathrm{MnO_4^-}$ gains $6\\text{ e}^-$.</p><p>Each $\\mathrm{I^- (-1)}$ loses $1$ electron to form $\\frac{1}{2}\\mathrm{I_2}$, so $b = 6$ and $x = 3$. Balancing charge with $\\mathrm{OH^-}$:</p>$$2(-1) + 6(-1) = z(-1) \\implies z = 8$$<p>Balancing $\\mathrm{H}$ gives $c = 4$, yielding the complete balanced equation:</p>$$2\\mathrm{MnO_4^-} + 6\\mathrm{I^-} + 4\\mathrm{H_2O} \\rightarrow 3\\mathrm{I_2} + 2\\mathrm{MnO_2} + 8\\mathrm{OH^-} \\implies z = 8$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 15 Apr, 2023 (I)",
+      "questionHtml": "The total change in the oxidation state of manganese involved in the reaction of $\\mathrm{KMnO_4}$ and potassium iodide in the acidic medium is ______.",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>In acidic medium, permanganate ion reduces to $\\mathrm{Mn^{2+}}$:</p>$$\\mathrm{MnO_4^-} + 8\\mathrm{H^+} + 5\\mathrm{e^-} \\rightarrow \\mathrm{Mn^{2+}} + 4\\mathrm{H_2O}$$<p>The oxidation state of manganese changes from $+7$ to $+2$, so the total change is:</p>$$7 - 2 = 5$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2024 (I)",
+      "questionHtml": "Only $2\\text{ mL}$ of $\\mathrm{KMnO_4}$ solution of unknown molarity is required to reach the end point of a titration of $20\\text{ mL}$ of oxalic acid ($2\\text{ M}$) in acidic medium. The molarity of $\\mathrm{KMnO_4}$ solution should be ______ M.",
+      "correctAnswer": 8,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Equating milliequivalents at the end point ($n$-factor of $\\mathrm{KMnO_4}$ is $5$ and of oxalic acid is $2$):</p>$$2 \\times M \\times 5 = 20 \\times 2 \\times 2$$<p>Solving for the molarity $M$:</p>$$10M = 80 \\implies M = 8\\text{ M}$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 26 Jul, 2022 (II)",
+      "questionHtml": "$20\\text{ mL}$ of $0.02\\text{ M}$ hypo solution is used for the titration of $10\\text{ mL}$ of copper sulphate solution, in the presence of excess of $\\mathrm{KI}$ using starch as an indicator. The molarity of $\\mathrm{Cu^{2+}}$ is found to be ______ $\\times 10^{-2}\\text{ M}$ (nearest integer).<br>Given: $2\\mathrm{Cu^{2+}} + 4\\mathrm{I^-} \\rightarrow \\mathrm{Cu_2I_2} + \\mathrm{I_2}$ and $\\mathrm{I_2} + 2\\mathrm{S_2O_3^{2-}} \\rightarrow 2\\mathrm{I^-} + \\mathrm{S_4O_6^{2-}}$",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From the two reactions, $2\\text{ mol}$ of $\\mathrm{Cu^{2+}}$ correspond to $1\\text{ mol}$ of $\\mathrm{I_2}$, which reacts with $2\\text{ mol}$ of $\\mathrm{S_2O_3^{2-}}$ (a $1:1$ mole ratio).</p><p>Equating millimoles:</p>$$M_{\\mathrm{Cu^{2+}}} \\times 10 = 0.02 \\times 20 \\implies M_{\\mathrm{Cu^{2+}}} = 0.04\\text{ M}$$<p>Expressing as $\\times 10^{-2}\\text{ M}$:</p>$$0.04 = 4 \\times 10^{-2}\\text{ M} \\implies 4$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 05 Sep, 2020 (II)",
+      "questionHtml": "The volume, in mL, of $0.02\\text{ M}$ $\\mathrm{K_2Cr_2O_7}$ solution required to react with $0.288\\text{ g}$ of ferrous oxalate in acidic medium is ______. (Molar mass of $\\mathrm{Fe} = 56\\text{ g mol}^{-1}$)",
+      "correctAnswer": 50,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Molar mass of ferrous oxalate ($\\mathrm{FeC_2O_4}$) is $56 + 2(12) + 4(16) = 144\\text{ g mol}^{-1}$. In acidic medium, $\\mathrm{Fe^{2+} \\rightarrow Fe^{3+}}$ ($+1$) and $\\mathrm{C_2O_4^{2-} \\rightarrow 2CO_2}$ ($+2$), so its $n$-factor is $3$.</p><p>For $\\mathrm{K_2Cr_2O_7}$ in acidic medium ($\\mathrm{Cr_2O_7^{2-} \\rightarrow 2Cr^{3+}}$), the $n$-factor is $6$. Equating milliequivalents:</p>$$V \\times 0.02 \\times 6 = \\frac{0.288}{144} \\times 3 \\times 1000$$$$0.12V = 6 \\implies V = 50\\text{ mL}$$<p>(Note: the source PDF key misprints $100$; exact stoichiometry gives $50\\text{ mL}$.) </p>$$50$$"
+    }
+  ]
+}
