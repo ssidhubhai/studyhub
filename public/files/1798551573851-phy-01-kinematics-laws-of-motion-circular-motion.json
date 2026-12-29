@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "phy-01-kinematics-laws-of-motion-circular-motion",
+  "title": "01. Kinematics, Laws of Motion & Circular Motion",
+  "subtitle": "30 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physics",
+  "folder": "Physics/Top Selective PYQs",
+  "tags": [
+    "Kinematics",
+    "Laws of Motion",
+    "Circular Motion",
+    "Physics",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Kinematics, Laws of Motion & Circular Motion"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 09 Apr, 2024 (II)",
+      "questionHtml": "The resultant of two vectors $\\vec{A}$ and $\\vec{B}$ is perpendicular to $\\vec{A}$ and its magnitude is half that of $\\vec{B}$. The angle between vectors $\\vec{A}$ and $\\vec{B}$ is ______ $^\\circ$.",
+      "correctAnswer": 150,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $\\vec{R} = \\vec{A} + \\vec{B}$ be perpendicular to $\\vec{A}$, with $R = \\frac{B}{2}$. Taking the dot product of $\\vec{R}$ with $\\vec{A}$:</p>$$A + B\\cos\\theta = 0 \\implies \\cos\\theta = -\\frac{A}{B}$$<p>From the right triangle formed by $\\vec{A}$, $\\vec{R}$, and $\\vec{B}$:</p>$$R^2 = B^2 - A^2 \\implies \\frac{B^2}{4} = B^2 - A^2 \\implies A = \\frac{\\sqrt{3}}{2}B$$<p>Substituting into the cosine relation:</p>$$\\cos\\theta = -\\frac{\\sqrt{3}}{2} \\implies \\theta = 150^\\circ$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "Two particles are located at equal distance from the origin. The position vectors of those are represented by $\\vec{A} = 2\\hat{i} + 3n\\hat{j} + 2\\hat{k}$ and $\\vec{B} = 2\\hat{i} - 2\\hat{j} + 4p\\hat{k}$, respectively. If both the vectors are at right angle to each other, the value of $n^{-1}$ is ______.",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Equating the squared magnitudes $|\\vec{A}|^2 = |\\vec{B}|^2$:</p>$$4 + 9n^2 + 4 = 4 + 4 + 16p^2 \\implies 9n^2 = 16p^2 \\implies 3n = \\pm 4p$$<p>From orthogonality $\\vec{A} \\cdot \\vec{B} = 0$:</p>$$4 - 6n + 8p = 0 \\implies 3n - 4p = 2$$<p>Since $3n = 4p$ gives $0 = 2$ (impossible), we must have $3n = -4p$. Substituting gives $6n = 2 \\implies n = \\frac{1}{3}$:</p>$$n^{-1} = 3$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "A person travelling on a straight line moves with a uniform velocity $v_1$ for a distance $x$ and with a uniform velocity $v_2$ for the next $\\dfrac{3}{2}x$ distance. The average velocity in this motion is $\\dfrac{50}{7}\\text{ m/s}$. If $v_1$ is $5\\text{ m/s}$, then $v_2 =$ ______ $\\text{m/s}$.",
+      "correctAnswer": 10,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using average velocity equals total displacement divided by total time:</p>$$v_{\\text{avg}} = \\frac{x + \\frac{3}{2}x}{\\frac{x}{v_1} + \\frac{3x}{2v_2}} = \\frac{5/2}{\\frac{1}{5} + \\frac{3}{2v_2}} = \\frac{50}{7}$$<p>Cross-multiplying to solve for $v_2$:</p>$$\\frac{1}{5} + \\frac{3}{2v_2} = \\frac{7}{20} \\implies \\frac{3}{2v_2} = \\frac{3}{20}$$ $$v_2 = 10\\text{ m/s}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 Apr, 2024 (II)",
+      "questionHtml": "Two cars are travelling towards each other at speed of $20\\text{ m s}^{-1}$ each. When the cars are $300\\text{ m}$ apart, both the drivers apply brakes and the cars retard at the rate of $2\\text{ m s}^{-2}$. The distance between them when they come to rest is:",
+      "options": [
+        "200 m",
+        "100 m",
+        "50 m",
+        "25 m"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Stopping distance for each car using $v^2 = u^2 - 2as$:</p>$$s = \\frac{u^2}{2a} = \\frac{20^2}{2(2)} = 100\\text{ m}$$<p>Total distance covered by both cars before stopping is $100 + 100 = 200\\text{ m}$. Subtracting from the initial separation:</p>$$d = 300 - 200 = 100\\text{ m}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 05 Apr, 2024 (I)",
+      "questionHtml": "A body moves on a frictionless plane starting from rest. If $S_n$ is the distance moved between $t = n - 1$ and $t = n$ and $S_{n-1}$ is the distance moved between $t = n - 2$ and $t = n - 1$, then the ratio $\\dfrac{S_{n-1}}{S_n}$ is $\\left(1 - \\dfrac{2}{x}\\right)$ for $n = 10$. The value of $x$ is ______.",
+      "correctAnswer": 19,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Starting from rest with constant acceleration $a$, the distance travelled in the $n$-th second is $S_n = \\frac{a}{2}(2n - 1)$.</p><p>Taking the ratio $\\frac{S_{n-1}}{S_n}$:</p>$$\\frac{S_{n-1}}{S_n} = \\frac{2(n - 1) - 1}{2n - 1} = \\frac{2n - 3}{2n - 1} = 1 - \\frac{2}{2n - 1}$$<p>Comparing with $1 - \\frac{2}{x}$ at $n = 10$:</p>$$x = 2(10) - 1 = 19$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "The velocity-time graph of an object moving along a straight line is shown in figure. What is the distance covered by the object between $t = 0$ to $t = 4\\text{ s}$?<br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "30 m",
+        "11 m",
+        "10 m",
+        "13 m"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Distance covered from $t = 0$ to $t = 4\\text{ s}$ equals the area under the $v\\text{-}t$ graph (triangle from $0$ to $2\\text{ s}$ plus rectangle from $2$ to $4\\text{ s}$):</p>$$d = \\frac{1}{2}(2)(10) + (2)(10) = 10 + 20 = 30\\text{ m}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "An object with mass $500\\text{ g}$ moves along $x$-axis with speed $v = 4\\sqrt{x}\\text{ m/s}$. The force acting on the object is:",
+      "options": [
+        "8 N",
+        "5 N",
+        "6 N",
+        "4 N"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Squaring $v = 4\\sqrt{x}$ gives $v^2 = 16x$. Differentiating with respect to $x$:</p>$$2v\\frac{dv}{dx} = 16 \\implies a = v\\frac{dv}{dx} = 8\\text{ m s}^{-2}$$<p>With mass $m = 500\\text{ g} = 0.5\\text{ kg}$, Newton's second law gives:</p>$$F = ma = 0.5 \\times 8 = 4\\text{ N}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "A particle moves along the $x$-axis and has its displacement $x$ varying with time $t$ according to the equation $x = c_0(t^2 - 2) + c(t - 2)^2$, where $c_0$ and $c$ are constants of appropriate dimensions. Then, which of the following statements is correct?",
+      "options": [
+        "the acceleration of the particle is $2c_0$",
+        "the acceleration of the particle is $2c$",
+        "the initial velocity of the particle is $4c$",
+        "the acceleration of the particle is $2(c + c_0)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Differentiating $x$ once gives velocity:</p>$$v = \\frac{dx}{dt} = 2c_0 t + 2c(t - 2)$$<p>At $t = 0$, the initial velocity is $-4c$ (ruling out option 3). Differentiating again gives acceleration:</p>$$a = \\frac{dv}{dt} = 2c_0 + 2c = 2(c + c_0)$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jul, 2022 (II)",
+      "questionHtml": "A juggler throws balls vertically upwards with the same initial velocity in air. When the first ball reaches its highest position, he throws the next ball. Assuming the juggler throws $n$ balls per second, the maximum height the balls can reach is",
+      "options": [
+        "$\\dfrac{g}{2n}$",
+        "$\\dfrac{g}{n}$",
+        "$2gn$",
+        "$\\dfrac{g}{2n^2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Throwing $n$ balls per second means the time interval between consecutive throws—which equals the time taken for a ball to reach maximum height—is $t = \\frac{1}{n}$.</p><p>Thus the initial speed is $u = gt = \\frac{g}{n}$, and the maximum height is:</p>$$H = \\frac{u^2}{2g} = \\frac{g^2 / n^2}{2g} = \\frac{g}{2n^2}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 01 Feb, 2024 (II)",
+      "questionHtml": "Train $A$ is moving along two parallel rail tracks towards north with $72\\text{ km h}^{-1}$ and train $B$ is moving towards south with speed $108\\text{ km h}^{-1}$. Velocity of train $B$ with respect to $A$ and velocity of ground with respect to $B$ are (in $\\text{m s}^{-1}$):",
+      "options": [
+        "−30 and 50",
+        "−50 and −30",
+        "−50 and 30",
+        "50 and −30"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Taking north as positive, converting speeds to $\\text{m s}^{-1}$:</p>$$v_A = +72 \\times \\frac{5}{18} = +20\\text{ m s}^{-1}, \\qquad v_B = -108 \\times \\frac{5}{18} = -30\\text{ m s}^{-1}$$<p>Computing the required relative velocities:</p>$$v_{B/A} = v_B - v_A = -30 - 20 = -50\\text{ m s}^{-1}$$$$v_{\\text{ground}/B} = 0 - v_B = +30\\text{ m s}^{-1}$$$$-50 \\text{ and } 30$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "A body of mass $2\\text{ kg}$ moving with velocity of $\\vec{v}_{\\text{in}} = 3\\hat{i} + 4\\hat{j}\\text{ m s}^{-1}$ enters into a constant force field of $6\\text{ N}$ directed along positive $z$-axis. If the body remains in the field for a period of $\\dfrac{5}{3}$ seconds, then velocity of the body when it emerges from force field is",
+      "options": [
+        "$4\\hat{i} + 3\\hat{j} + 5\\hat{k}$",
+        "$3\\hat{i} + 4\\hat{j} + 5\\hat{k}$",
+        "$3\\hat{i} + 4\\hat{j} - 5\\hat{k}$",
+        "$3\\hat{i} + 4\\hat{j} + \\sqrt{5}\\hat{k}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Finding the constant acceleration vector:</p>$$\\vec{a} = \\frac{\\vec{F}}{m} = \\frac{6\\hat{k}}{2} = 3\\hat{k}\\text{ m s}^{-2}$$<p>Applying $\\vec{v} = \\vec{v}_{\\text{in}} + \\vec{a}t$ with $t = \\frac{5}{3}\\text{ s}$:</p>$$\\vec{v} = (3\\hat{i} + 4\\hat{j}) + 3\\hat{k}\\left(\\frac{5}{3}\\right) = 3\\hat{i} + 4\\hat{j} + 5\\hat{k}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "The position vector of a moving body at any instant of time is given as $\\vec{r} = \\left(5t^2\\hat{i} - 5t\\hat{j}\\right)\\text{ m}$. The magnitude and direction of velocity at $t = 2\\text{ s}$ is,",
+      "options": [
+        "$5\\sqrt{15}\\text{ m/s}$, making an angle of $\\tan^{-1} 4$ with $-\\text{ve } Y$ axis",
+        "$5\\sqrt{15}\\text{ m/s}$, making an angle of $\\tan^{-1} 4$ with $+\\text{ve } X$ axis",
+        "$5\\sqrt{17}\\text{ m/s}$, making an angle of $\\tan^{-1} 4$ with $+\\text{ve } X$ axis",
+        "$5\\sqrt{17}\\text{ m/s}$, making an angle of $\\tan^{-1} 4$ with $-\\text{ve } Y$ axis"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Differentiating the position vector with respect to time:</p>$$\\vec{v} = \\frac{d\\vec{r}}{dt} = 10t\\hat{i} - 5\\hat{j}$$<p>At $t = 2\\text{ s}$, $\\vec{v} = 20\\hat{i} - 5\\hat{j}\\text{ m/s}$, whose magnitude is:</p>$$|\\vec{v}| = \\sqrt{20^2 + (-5)^2} = 5\\sqrt{16 + 1} = 5\\sqrt{17}\\text{ m/s}$$<p>The angle $\\theta$ with the negative $Y$-axis satisfies $\\tan\\theta = \\frac{|v_x|}{|v_y|} = \\frac{20}{5} = 4$:</p>$$5\\sqrt{17}\\text{ m/s}, \\; \\theta = \\tan^{-1} 4 \\text{ with } -\\text{ve } Y \\text{ axis}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "A river is flowing from west to east direction with speed of $9\\text{ km h}^{-1}$. If a boat capable of moving at a maximum speed of $27\\text{ km h}^{-1}$ in still water, crosses the river in half a minute, while moving with maximum speed at an angle of $150^\\circ$ to direction of river flow, then the width of the river is:",
+      "options": [
+        "300 m",
+        "112.5 m",
+        "75 m",
+        "$112.5 \\times \\sqrt{3}\\text{ m}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Converting the boat's speed in still water to $\\text{m s}^{-1}$:</p>$$v_b = 27 \\times \\frac{5}{18} = 7.5\\text{ m s}^{-1}$$<p>The component of velocity perpendicular to the river banks is $v_\\perp = v_b \\sin 150^\\circ = 7.5 \\times \\frac{1}{2} = 3.75\\text{ m s}^{-1}$. Multiplying by crossing time $t = 30\\text{ s}$:</p>$$w = v_\\perp t = 3.75 \\times 30 = 112.5\\text{ m}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "Two projectiles are fired from ground with same initial speeds from same point at angles $(45^\\circ + \\alpha)$ and $(45^\\circ - \\alpha)$ with horizontal direction. The ratio of their times of flights is",
+      "options": [
+        "1",
+        "$\\dfrac{1 - \\tan\\alpha}{1 + \\tan\\alpha}$",
+        "$\\dfrac{1 + \\sin 2\\alpha}{1 - \\sin 2\\alpha}$",
+        "$\\dfrac{1 + \\tan\\alpha}{1 - \\tan\\alpha}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since time of flight is $T = \\frac{2u\\sin\\theta}{g}$, for equal initial speeds $u$:</p>$$\\frac{T_1}{T_2} = \\frac{\\sin(45^\\circ + \\alpha)}{\\sin(45^\\circ - \\alpha)} = \\frac{\\frac{1}{\\sqrt{2}}(\\cos\\alpha + \\sin\\alpha)}{\\frac{1}{\\sqrt{2}}(\\cos\\alpha - \\sin\\alpha)}$$<p>Dividing numerator and denominator by $\\cos\\alpha$:</p>$$\\frac{T_1}{T_2} = \\frac{1 + \\tan\\alpha}{1 - \\tan\\alpha}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "A ball having kinetic energy $\\mathrm{KE}$, is projected at an angle of $60^\\circ$ from the horizontal. What will be the kinetic energy of the ball at the highest point of its flight?",
+      "options": [
+        "$\\dfrac{(\\mathrm{KE})}{8}$",
+        "$\\dfrac{(\\mathrm{KE})}{2}$",
+        "$\\dfrac{(\\mathrm{KE})}{16}$",
+        "$\\dfrac{(\\mathrm{KE})}{4}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>At the highest point of projectile motion, only the horizontal velocity component $u\\cos\\theta$ remains:</p>$$\\mathrm{KE}_{\\text{top}} = \\frac{1}{2}m(u\\cos 60^\\circ)^2 = \\mathrm{KE}\\cos^2 60^\\circ$$<p>Since $\\cos 60^\\circ = \\frac{1}{2}$:</p>$$\\mathrm{KE}_{\\text{top}} = \\frac{(\\mathrm{KE})}{4}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 Apr, 2024 (II)",
+      "questionHtml": "A body of mass $M$ thrown horizontally with velocity $v$ from the top of the tower of height $H$ touches the ground at a distance of $100\\text{ m}$ from the foot of the tower. A body of mass $2M$ thrown at a velocity $\\dfrac{v}{2}$ from the top of the tower of height $4H$ will touch the ground at a distance of ______ m.",
+      "correctAnswer": 100,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Horizontal range is independent of mass and given by $R = v\\sqrt{\\frac{2H}{g}}$.</p><p>For the second body with speed $\\frac{v}{2}$ and height $4H$:</p>$$R' = \\left(\\frac{v}{2}\\right)\\sqrt{\\frac{2(4H)}{g}} = \\left(\\frac{v}{2}\\right)\\left(2\\sqrt{\\frac{2H}{g}}\\right) = R$$<p>Hence the horizontal distance remains:</p>$$100$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "A helicopter flying horizontally with a speed of $360\\text{ km/h}$ at an altitude of $2\\text{ km}$, drops an object at an instant. The object hits the ground at a point $O$, $20\\text{ s}$ after it is dropped. Displacement of '$O$' from the position of helicopter where the object was released is: (use acceleration due to gravity $g = 10\\text{ m/s}^2$ and neglect air resistance)",
+      "options": [
+        "$2\\sqrt{5}\\text{ km}$",
+        "4 km",
+        "7.2 km",
+        "$2\\sqrt{2}\\text{ km}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Converting the horizontal speed to $\\text{m/s}$ gives $u_x = 360 \\times \\frac{5}{18} = 100\\text{ m/s}$. In $t = 20\\text{ s}$, horizontal displacement is:</p>$$x = 100 \\times 20 = 2000\\text{ m} = 2\\text{ km}$$<p>Vertical displacement equals the altitude $y = 2\\text{ km}$. The magnitude of net displacement is:</p>$$d = \\sqrt{x^2 + y^2} = \\sqrt{2^2 + 2^2} = 2\\sqrt{2}\\text{ km}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "A balloon and its content having mass $M$ is moving up with an acceleration '$a$'. The mass that must be released from the content so that the balloon starts moving up with an acceleration '$3a$' will be (Take '$g$' as acceleration due to gravity)",
+      "options": [
+        "$\\dfrac{2Ma}{3a + g}$",
+        "$\\dfrac{3Ma}{2a - g}$",
+        "$\\dfrac{3Ma}{2a + g}$",
+        "$\\dfrac{2Ma}{3a - g}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $F_B$ be the constant upward buoyant force. Initially:</p>$$F_B - Mg = Ma \\implies F_B = M(g + a)$$<p>After releasing mass $m$, the upward acceleration is $3a$:</p>$$F_B - (M - m)g = (M - m)(3a) \\implies M(g + a) = (M - m)(g + 3a)$$<p>Solving for $m$:</p>$$m(3a + g) = 2Ma \\implies m = \\frac{2Ma}{3a + g}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (I)",
+      "questionHtml": "A body of mass $m$ is suspended by two strings making angles $\\theta_1$ and $\\theta_2$ with the horizontal ceiling with tensions $T_1$ and $T_2$ simultaneously. $T_1$ and $T_2$ are related by $T_1 = \\sqrt{3}\\,T_2$. The angles $\\theta_1$ and $\\theta_2$ are",
+      "options": [
+        "$\\theta_1 = 30^\\circ, \\theta_2 = 60^\\circ$ with $T_2 = \\dfrac{3mg}{4}$",
+        "$\\theta_1 = 60^\\circ, \\theta_2 = 30^\\circ$ with $T_2 = \\dfrac{mg}{2}$",
+        "$\\theta_1 = 45^\\circ, \\theta_2 = 45^\\circ$ with $T_2 = \\dfrac{3mg}{4}$",
+        "$\\theta_1 = 30^\\circ, \\theta_2 = 60^\\circ$ with $T_2 = \\dfrac{4mg}{5}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Horizontal force balance with $T_1 = \\sqrt{3}\\,T_2$:</p>$$T_1\\cos\\theta_1 = T_2\\cos\\theta_2 \\implies \\sqrt{3}\\cos\\theta_1 = \\cos\\theta_2$$<p>This is satisfied by $\\theta_1 = 60^\\circ$ and $\\theta_2 = 30^\\circ$ ($\\sqrt{3}\\cdot\\frac{1}{2} = \\frac{\\sqrt{3}}{2}$). Vertical force balance gives:</p>$$T_1\\sin 60^\\circ + T_2\\sin 30^\\circ = mg \\implies \\sqrt{3}\\,T_2\\left(\\frac{\\sqrt{3}}{2}\\right) + \\frac{T_2}{2} = mg$$$$2T_2 = mg \\implies T_2 = \\frac{mg}{2}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 Apr, 2024 (I)",
+      "questionHtml": "A light unstretchable string passing over a smooth light pulley connects two blocks of masses $m_1$ and $m_2$. If the acceleration of the system is $\\dfrac{g}{8}$, then the ratio of the masses $\\dfrac{m_2}{m_1}$ is:",
+      "options": [
+        "8 : 1",
+        "5 : 3",
+        "4 : 3",
+        "9 : 7"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For an Atwood machine with $m_2 > m_1$, acceleration is:</p>$$a = \\frac{m_2 - m_1}{m_2 + m_1}g = \\frac{g}{8}$$<p>Cross-multiplying:</p>$$8m_2 - 8m_1 = m_2 + m_1 \\implies 7m_2 = 9m_1$$$$\\frac{m_2}{m_1} = \\frac{9}{7}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 05 Apr, 2024 (I)",
+      "questionHtml": "Three blocks $M_1, M_2, M_3$ having masses $4\\text{ kg}$, $6\\text{ kg}$ and $10\\text{ kg}$ respectively are hanging from a smooth pulley using ropes $1, 2$ and $3$ as shown in figure. The tension in rope $1$, $T_1$, when they are moving upward with acceleration of $2\\text{ m s}^{-2}$ is ______ N (if $g = 10\\text{ m/s}^2$).<br><img src='data:image/webp;base64,UklGRiwoAABXRUJQVlA4ICAoAACQtwCdASoRAaICPlUokUajoiQhIbGqgIAKiWlu8nSXnZX+IHFNpIQAn9pUD4+/rf48eZD8//pH47f2j/yexv4V8c/Svxy/tf/i6Bnln9V/zvQv+IfVz6d/V/2m/t/7o/EP9t/KX+gfq77Y/L7+X/rnsBfin8a/rn9n/a7/Bfs5yd2vfsT6gXsl8+/vn9x/xH+q/xH7levN+6fmL7o/VH/Of2z8b/sA/jP8o/v395/az/Df///ffff+g8FPyX9lPgC/kP9K/1n9x/IX6V/3X/Z/3P/cf+7/Oe0f8q/sn+7/yX+a/+n+f+wr+S/0P/Sf27/If9j/Nf///4feF/9fdH+3/sa/rj/8B4gdg6orANe+LvyZxXmogZnfvYUvkn8qGKG7fom+Mm3bWFfdvKm08xP+e3NfVhTI9S+VDhNBD8OTIjNx583jSay+Jh7f+Ijb5Yk7oOoepRArnRqH+LrTWGESC2GB3i3iycJ3SuewsyD7yNvYzTJSrqFITmm0p24fzvTe5clqNCdJDziWWfgsh85s0kYMY/i3upi/rrpLCDaLt52GubSxWSq3ee3dt5uwuxMYIlJ1OYe1ujMTqN74PV+rBzkwkezCt9RQzSqblqud/Jyj2/8SWwzFe+4U7WJsfmRmvAWmdRRv+g50h744twPcKUHK1tIIcv+CoJBK46yIBAraZ8e3lX7i9kG62MjIfW8yq+NTozsKCDzp045dwrTtydheCR752W8dDzSDdEd1u8HdeLuXcVgQsLYl49wdpysrRYuHLLYszmlwOUrb3JPIhpP6PQ72MyxqBEFynq1RmCyKg5Xc5UR7Kk3AS7oLPqnQLfiDsDKEXJLWjnLOn7/DG1HwriKaFBZ4LEu9E8Zfz2adZhwrlG50ldtnBwCSM6Ak/lQRf0qFHut52GTr0Sq6w9IdpbU175KoWM3P3w2C77IYFQg+1ZffoBNLXylQa+qQeWcBtJDw2eNvy/+7h+AnAcu+hMXCxHfBb787dhlhjT271zX9c2vgZ3UrRckpLS+eCJa+W02CkHkq54LcwudqA90Fde5p/p7LIHZDg6Yz8kA5HgqRTptsiwlmObG89qmVmHCxtQXxlpyR4Aif0jegQPkFCvRBsvsDfKymTnW9smxQ/C60bvCBJgOyG2awI/k1UBXVDDpC2jW88wMYqZp122EcG9YMTrjto4Yd2g6812rN99xDhY2oOGXLvgETZh0H4EoWnPRMcZQrmkieT+VDFDcAmrY4YhWB468Cx4BJ/KgmJEe9BqX9B3Z58N+WwrbibGCkICTjbwDK+ZXyAq3OpoKNTGIkyumGydoSjC5FRaqkIcUX5ZQgalq2fyoXrg6n9A8dmT9eCAOmQSzyv4L4MHnYN2whzXhbvkYqCDehoAOCG15AnUYgB/KXYGJP43FaXJ06xyhab5SCrdEJzu1DhY2prz2771e7S2/o8OKQgJP5R7W71i7fFZsKZYWpg4UkJhJ+rjiaJKhmd2tolxegIla87NymNwKv8Xm9evQhrJgbapzK6zX/WsCQBIdlYP5PygIOlDhXYeWfAFVBUU9E8OpfWpuRJeNpaNW0mMi47VLOSGtTMsfoohEKvI9U+KHCxtTXnhRUVPHb2s/GCu4KjPbJT8/ctjBSDs1mvRnnrO5YtqrUf6FpY2psFIPBiSzwVh0tB9kWIYr+OptfLxDXqW7lASxgpAEOcQE15OO9QWirJYIq3fFKFhKPYJ+5qr/CIbliSUCEyOzgyDm3a6Cao+94wUfv0JSuPBjrsS2XxjdW7D35cZHuVHcxEuYJce2Wcsui5vBkkChcXYpo775vqr+QOyElkRMYd8vlt1Dghpk16QDfS/KhihwfZ5qagC7mtciwzGlU6YzNAgK5iT+VDFDax5Qg7fnnoHWF/xLFedHZ+UY4oQaAk/lQxSAK8qdMysgCAslXeX5UMUOFjahSIHeJvF9sFIQEn8qGKHCxtTYKQf+AAP7/FafD1Ot/bO1SUdg6iRc1LR7KX8nFGIhDw/zqMzDvZdfrLynZia6IYGd1HXrGRTfNd5XU7YSCcgheV7oXIXFQBe/w+7A2v9eOfabCXJLo3Tz6Hj/ctj1ZYZ5JASeTdayYVZEeeMNXk6DePJIWqGgGw+/ckXwcBOdLNiZEeNvv8TaimLE51AqNA1JY+f8uECQiwvEveyV85jJvFyH0EJqfgGMnug2VcMrgzEX65BbthDfkIETscQNRJCLOxxmMSHAfwQhPTSSmWiXJjumb7C1H8jH8f4vSLlOBIVqUmNOvIA9o9sUOLzJ0aQlaVuQ2WFdiQAUxAcCmzACSmScwqWLx2x5m7pu1R2YoE7lYAstSYND+WZsx7RMqisJO9HNusaxp9LPs2bX+Ynxp8ag/RHdfUvMVYYV9BNGrC39X+gMaXU5a0rb/0d75J+xgjgmO4Z0qRTEq2f5wQGrN1SPJmndUoi9SXCzX4SL6UnGfOw8iuMuzCtkIOlwkgib1LYFXncwZ+FjrCao+VwJHmktgiOWmHpxGEI2kLxMdGN8MWoXKpHGf8v57rualhE2hNZ81pQtCntqJCL9H1Bi7OWZ/W0jRDJ520NOmaz/Cbt+4gLXqbn9p6jeVvyIDe2x01tR6rNmcHxl0CPPxLI7HkuJMxSzubHp9gluBV7aUKnh2Gg3QtXK10/UkXWddb91PTgFbbFZZnA5T2BeDUs5MAWl1BOfHm6bEsJPK8UyHE7d8uyucdjDCC+2systpn6wqt1prRnZCZ4QZReIaFFY0ZJGU7rVVQBVgJj89sczKfUTso0wIYfBHavgbVvEC2rsvO0+ezA9n97rh/4rcQqbgBcPNjjObQqNMPSYwOD4bogGovFbdo5EzXv44oFfxE/vYoYDXBFOUiCPXKzIZLnxllA/thV+peot0Rtdvk5kKGa7RGLTxxiGot93+uaWFstWP7ljqOaicTiVtQyxoWqFqFHnGkyQJLlkuiJyAlyyyDAihHjFnjgB9l+FGwxgMg2s8qRNGodv/CaOjT2qPuihTpHBhUCNNKR6eG8q8NQpR1hsMMJjyehWNHV7q0MZO2C9wm0lqbJoY6iQFOVfp5iln7yz1ABpNc6uW7B0OeE3nc8TY1vlQ/oPeQmJBLxJGgM34EzkDsMvoL1uBifiRqDL0WKAFOH6u+omakEL82w9D5CheN3udxOwishY+ba2wtiCpkkVo6W6rA6e1Ljn9kHgHIHTUynWYDOIqo4BKd+/UI3ddsQ9O81yBriRr9hP8nadmCylNcJXIqV+Og99gKvPuQW3LFteUatm/mFf4OE156Qux6LOYCegBTyQjX8qNKLBBnOiI0HnLVfR+WcKzfEZiLnacdXFJRnH25c1DL0gY1FX5hNAV1xIU8Cx+8do7YHQC1xMY61tVYk8kN5PTFDnYYEt5nZ9VPq8/ErVTgScUKvsWdiwxsS8BExNddMIdSWhiS3jWbkZyv+/RFyDzzNR13hOA5l+BaDuTcsQP6lecKpfLUp2SALk9NrwkkDTcxXw3SzLcIMPA4NV4YGR2oxzmTvUfwASFpEqgRv/e6mrYyIEhpRyTN1TpypP5OL+xCCvhZ/weAPrCgGb7Sx/h4dx5Lpltsz4/otHW6vIj/zy1bPFqfAhgIRHsh6RK2I5u9rqGex4x/Y0gi/s93VGqnqLvZ0huD+oIBZSW838X5cvJ/q9I787/r6nrQZmr/rW9R++VJZVDGy5gePu4qPI9xtBFoh+RegBnE1MdWwJERDYi8lOJEOBsuvC9gCAIie2ir9BQ2AwUiBeGFydwOZNhAIhBOglFwx2Wg/EFX7WGVAz1MO2MjIhIYZzNex+tgaj3rOzrBi1HUXEX8F0mnDL9B9cWqoOy6OruJ3c/LG6voN5NBzWwWIZnMN6HJdOz0/GpT7FgPcyA4kKI39v3fSE89Y1jr63s+f1eX7VB45LnWt9847IldlCdmeUkapFo7ipvZcrqLfMyudq5WlZ6K5oC5GtK1k2Ej5lTargoj7j9d/aChlB9E6ZB7rTD/bLUxaasxwZrI64OV23JAho6ODsXCmOexzIb0s6j//y6UjROOvm0TOl2uS/phF0AvNOoatX0iR5HEoNueP31f4m3l0jD9r1gACWKsOu1VzeqNJE9jAjx6TBqQRkL4eIu6cOPBvxS0sHKOnz9ghpHJahgKhMddqP2eDmnEjeHTcmHvcl0RakHtl+tV/NP6ph3b07h2q4Y4yqkbTyQ6rwzc0fv0HHbrGb5pFnjOXrNOdCB+IIrdEmamMjkq+t0QaAXW0WwVaVL+4k0Rql7sJdtNQNfJXx2a8tn5ExoqFOjBrusfniKgLsHWUr6Sfh6pnyl+9MXxCZog9T8qvhlS9SWre9m8lCDdoNeLjrf7hGljF3F6RzwbmD2kGIHm1E2/YHt83y8olOBRm4GZ6Jlch4HOrxC8Rme/VL1hSG9iM0W7rSJGtYfSLM+7l6AD+xd8cq1Q6gtBKZbs60RaftjjovmgMvG+73J37ULd6ncSn9lGXPl76CElKgHxZa+RTp80jFOYDB0zONKF1jaXX6B3R5QrAuxBBH433pSLa39B+H4jAm/cV9R1XdJE5PHPqzNEPZGuwjqbGKb26HDb/pyIqTl2Br1aEJ0PsCFUH8rbpu4QKgTKE+44SuboijPQldHKrIZ0h+u8JMerkXKjYT2hnn0L+kFV9hTNZSh9y/XDszDUM0gqDySl9FMgjaxzFNvO+I3Iz2Y/acPt5DAMtYo67LuLvaNZpfvzRaOh1cmr1dW7Kn2q0vIHCDbLhopOgNUGNme7zqOJmDoSLWxs98zVNzjEK2AovAHy/oklIVaH2HfwCUdNlINLqOyYYGDO1AqM6jQ/c59X8gC+ZefCO1BSUjUNzIoLo0e56EQmOD9Xe5A4uLXKHuscVFIN0jfeJsgkRup/Edvptre0sP+mCxtGh7pmgAG4CsxQTqBffA2mMuMqziH8iZJRyOwzJnSq5sSOEeheMdVg6D3VAOLUcOvFpmQmmHMSI09cSE7A9Kv4bMZZf3/9V6i8EygXjbrkkO0uH8yz9kTZlUrArHyP+Th1jiaF2U92J3nLZh7a10p/yVZbkVZg0UMtttECJ6L3qinYIZWDLFyKn3DBdkH3iOiV09shu2dnAE3YeyMOT1yl0qoHf9iOQijC3gEURUTurkLnNzuofA7Tx9JP0NZtbIUBSgBVz/56KFWKsRu7+/5iBcnPSz13w+faWMcFxkOKJBkQZn1yIxjpEqIB++X4T1htv9clgWPjypy7mNV/DnGKfobKANdIqlXVK8J/n4ORVgxic0VE1otdwwfTSJAEiocviBwhMc1yi86H12VCRpRD4ZgqNJngHtKhBOhz3fEzxp022jkx/IEGGihJRkSv3K8+wYFssHM+ngNEA9uJpVbkFFh4eAUChtNO6G0Fv2XaH76TK1T1matYqHOeq+c5wYbk4J7QNSA0fNeNv/fRlVagVAUFQxr124wETJT0Bzvsx4eCFO0axSN1ngjLfUTuY0Wsl7Kw+rOPsYv5D9szxd8E6lbLk9VXh4jIuOqczxLvzH4cLcXa+6mTODu0Cx7Uu3O/dKRhb1GuNuZgphcadViMAWVo7m2qnuJjMCrzO4ZNa9SMAMp1CrkE8NFb5f15jfvDuz6oBZXbXbxyAgi51yBNOvF1iMaSoT26JF0Z3fudwtF70BONmBxwK+oIOu+lRhS/E+E8yMWidfgAGdEbs2mmiiWjLtNVRGTfV/ZGBK6xfHQyGyu2n8VYZ3pjhgYcLbNhDYFxNjlWDrCmq/PgDZccJj6KwCUVZ+BsP5cJF6HHydOEK5k3W+jkgOmmUjGEFob2ens9CTcZ8BNRodH1UJiJsA1Y1RHikamyFxhxZHQ9EM/AeHHCogCDNz0lDx8CL/8vycftu8K30zP3MBbVtnq9SdRO0md9Pb658lED4ociXtw3rsceiEh/VSlzDlmORZVJqSQKrsZFCVZBZy8keubEhqc9W5hIDhpea6XRFF85IWFARzT80HY+RCpBtYldlhJd1ks1Hu3/FseamUAolYkLMcv/UkOQg87i9TGEAhzhwhOWkgIrZOt70CORjyv98ZXBODB+JrEHdG4q3OjPoyX0sUXyb6qYQf/wpiAarPXta2lrbix6d+GnsEO6uc03Mm1t7BVQoxhztCPoa2W90PJOeKLX9xCHfIeYyZyv/57c9C/r2UB2TATkjWwkmMrL4jhbMFlSXtaQxRbNJaHAnRIlDb9ZNycjpzRJggM3T9pEgWc7B4y45/1T28yKOJupeBwYtTuTkztljhdp4WUlTRCqQ/T3x7w5CH2/ovrugzRVWguH7LfC+LK1/rrSrKvvhqVKDAQnGFm0T3USBEHl8tuaCgoqXEZaivTkIZY2RRTICtTmJSVqTidceQnXasJbIvWl8wc3PnTIH5h1Usw0Wx/VM8izai4yD+ElYHc6j94l9Y/QWf/1gBTY0OSl/wchZEGeZWWj7s1GAQbEImNefwstz2tUaUm0zrUthSSy1XfFhLpa3pe5r0LQyxu/2AA2BV82lLUH+gEp31hri3AAlT8kG/c1OaO+z6hMv0XFlrcXuagLja7cNrBqhZi0LXcAfRDXf5b1Nw5NssRNYg7ltHnPlx0N6gSV1y/U/QZ/JD3CBEMkWKrizZe3fTAFipG14zN5NIXbPk9l/a+nZlBg0igG/5lHIXtOPlgn0aZpHGoZ/yvXIfwWSGHhwTchjmClMW+8tZOBV03TNhs/cxBC46XxDJrO/PV2ZKMh1xClldrGGY8QKfC7tUUWvnrG4FN4ie7OnSprMV4iIhsoHZWZX9vz6H46ZY9n9EmEgsuwOSrv2c2NxbOB1gaitdSjaJPi7gFeAvUKgqY+a/vmCNda5c+6vkx3758Dn86QkJolIfMnlD4m2JUpMbTTilnaArBF/nGwq3fS1orkAZATHxE6K8JaZ87sA8egFtRTHLUMO20OksmjWDkiXDQpQgIFPt1Ezap6+1UWnAHso2WuXzCat9GtfPN4hOYQ6pjIxZ4bcl7+cPUY083E/BCqfCHO7WuwlGUt0IWIC2yZ5vZ6+l98vVXmWiAaANzRw5sEveSPLIczFBZDri89QvSG1e6EZ/FvkSBIWjLfd/n2myliVJBiy43Q6HArIPe85t5VV/xUuEmzZ48bTz6MfqRFqiJEC4RLTLhnAbxORym4hNal3QdSfyaNEjio8mSMshVAl/hsBTTHIYjy5YQoM8bNSxxRw9hBXcXvzXZq7sI+4IAlELJRkpUTRsmQoPr4Bs+nzgQF/FfodYUpzuFtNIxaQGHrP/LIpD/DsbBH8D4PNM4tw8j5uURkvtZQVISkJHi6iZatcFP/BNZt5484wDQp96l7flhvA5RduslkBaVjIfC/dwMubmjLgiCVb2MxNktmYy1315wqBgRPSA9AOs8Vlcd+edI5JJfHMREAPhj8Gh3r8mUtKTMqhzVQJ/qBGvmLCrVKmjCBKk15jpshVUNLH+9nNsKIzqXB5QoawkfHaJsPNr8thlyOT1WjT2cUgbmpxEEmhUbl7+IsMtNRe8yk4g7ucQRUIKxm7ldLZBVUNOJ27so6tm66z+LmI0b7FmTPR1PUm0FioMP1xRagtQ2xD8+inA0P2MgjLaepF5oVIH/4q0daLfUjSJ7Q8tPINXLz68sUYWD1pO+gU7YopIwqI4YgLPIVbCAuowMStTcVcmyfOQmgLJxdSedSduDb5WJZ5AFllMuUiT20RgnBaKptGfyhztiIjnnsvl+vpDmQyZodhrTS17xTynAZW6pjAvcR3Egd2eHOtQj89Fz8Tp9gkSSCIz94tAtfJHT7gFpvhVP9331OdzaS+xWkrOIhIJLns9Rfn6Udi/aifRDeAYffKg2pxhQxcEvhchWfvDX5GteOzc9ZmKLpcKCFNuBWb+b73vZfw3N7V4cBI4Fa9XUpa7fBveeCYnfPOrfra5j8nEbTOzBHiLj2Qvtx4btqY3YDSHICrvqIOsGdYUJClOJf2wyX0Bhw3nYQ0nZM2IjA4lj4idKT8WXo77iFK00Wm0hNOvFmllUMj4vQr24QsN8bcse/Qjdy0oHTDTQh/o3nma2kmAPIDXrAYj/shmrMsk5YgpyHT6lCB7bxfBv283QhezL8GsYFMT62zcQS0U7nSIJIj5CHNCzlzHueeoFZ+HJ6H+y/fakv9vMgJm4l5W2I8+2qOAvGd+tVsBogqwmWicvldUqCNiz+5HkJ5K1E+Ko7MDA5ivA4lzSvhBgo6ZuqYEUYz7xUpobWReduPi6McR/MzrF+ws5TVgcZ/0rUNt7H0zIQvpF2lMGyeV5mizbi5wq9EIA53srMN1trPgmt/hcTnQ4T69vN3xet7rniAprS8giLhjB2O2eu74CIzyPxLEm/iFv8F3jbaCO7ZFfuSgIto3EkOalWfWmngQX2rypaBKRgKu71QDOUzAhNvW6K3kn9i0OnmL/XyGOvM75oDoQBkXeGjfHIHLK3zbKv/X72jImMV5LHV3dhnc/VQhbqyDfNMUfVFu+CWBLaQwfuR9rO9gUkVvQwqMB3lLRbvOijYqPPgzThJjMSgJgkxidOie9DoSCqGSrw44rzQRBKOKsPJTM/7O1pf+mrwpNzdbDJEP66SS49u1l4sx1Uo1J+oSD9uAi76YGSmShCNRJOaxGkEoK51Kg7sncOuUthws4P1Q3Bf0d+iiajoQQLESBkVJB+tiCURdc7Tx/gUKRYi08JE7sBRnk6BBUu08Ui6RKMhAHo+p0GESM+Z9iL3+ia6gp5zjwVy2qj80fWGNEFHmYll0pZ6Xzj+WHFYw6BQVegTdtBj8/yQukwxd/EQ4db6GcLv/e3FLZJtbYYgjX1naEDvEOn7aUnS/KVgy72Mlx0mjJBbggU0ppAenipUjGowckGMZ4HYAplsZuVl8dq+Q6cdts2rRO3LbkFkwSPjU0bTllF8Ocf7MAbOw5hJfXK6SgtSYv+kmUIb89nR4CgsLakjpJNVk9kNDGworPAa1YYJ9n2WpNVV9XBK4e+ie0XJP6ns7GYXPFQdLSG5CTSZEdwpdvv2WcchilB9Duk7YPGiRe9xIkZfyFwsukKNUXJxgQTSFOP57hqRNaZhHTs30Y5uvET48U3rcxZwRwHd1fGHE+6x+5LHIiH2P8HXpkYJbN4Al/tqVxJO/+KLL7jUehYUtPBMQCgjpmJPC13daaP2k49wbLpGBtUf4f9br2VtuY2mhxsZ3kTs4xIWHm60YXn0GivB2jzlGnteS6KfIwk2YwNO9mAVYV7t9oE7a6OKZjKUSD+QYbnoKYoqMLb8g5VZQTKTAkeILiSeX5aO6ITYwnj7C/zN0m8YNCI/5zyz92FXjs/qDpWSaqDYd9nfaBADY/Lmr9UBcmduR64htJvt8UkBG7tgsHevBCAjKtw7Bmua8p8FzuVeqq6fCAyOm43ZyvSUasuddcr7k+wMH5p73d9E3bVd7Ub/Tg5Ty+lEjR+1hEQg+/FV0tLBDggPapsgAJ6RMG3Ml/ILOcKflu9nU+HarEJLM9jQ+2iriOSF74T305gKIB+AJHnQJVy+QCQYB9Z0Q/x7jjFlyO2DSiFXE4S1EC0I1Mc9oxOqIBiWVwNA8RQ5cVEBC4pASU+hZCS+lgKYjuxWEYp7zv9vb/STWgph6AoNPbsVLxi0hVxzJzSmCxFS7dE8CQDYg1CAeQHD2emBJiQQTCi9utaoyU70bg+tsIjcC++kxo6iQuiF4+gkzz6jzdcG0iYjr9yx9HFUnTE0mK7zOusaRQjeDbE4aMqjr03RPL/mamAuNCwcS9dRX4PtYKoO6bVJO05EAwQSJqNQhA/l9mQVmSdZ411MXFAjc2GZzla1UwsiHjhd8N8oLmu6tY1qK605ytyuJpafCUF+ahPWfY1LiPqta26NruU1I4CoiAKkrRFGDfptvaRpf6wBH7ZP912gv4pYaNSRErBYg9d/lSrrzk0rw2+HRdf5Pc4AwSFZO8HuJ5VTKhiMdUCxg8q29f1pqQu6vok4BTu9rixxgI+p7r7zm7TxVRcLtIgpSsBARHvuvKRNnS11zwlE2lZsrZ8+MS3kiJUA8fumdjBCNZTHVyfn/whQB0ERhjb9nXEZJyku6iCrGQlSkuYXLvFE5ON3ArIkusDZ6LzX49x656TxEOGbIyoeSwEByIHKcoiyALnl93gNbdfQLybzE+Gpkth8el0/lZFZGRqqwumAhWRE5kVyPJSvOKwnc0n17yxFh4W/ZoRZ8FBJ300bxsGx3Ef1bLYFzwwIoMGOC3flbVpKHcyr/uP7FnqQUTDB2VQJSS/CQo3n3l9XXLRVCzWWdic/5lcH3/w2HdPNo36ZrqykP0fZfRgjdBNcQU3VcxmfNSqAPFVAOzRlTafkge11V0Av5ge7xEfJagKJOuwNBZUgcd0c1WdER08Y6aT+/yvgDEppd0HP+iwe2ELpGaJuh/qiPHUqvnV95fz4AhcNazFnsQGecp2mhX9/fdMxIHKfkY6v7mLFI5rum+wfSAcx2u6BLNbGl14UcUYaUU1Yh6TK06IIvG1J8l1Az2PLpjAr2axyRXdDqXCCcm1xUFBEPzuinDk/B/46eqN6KyI+N9QKGHAe8k4p6akSPurtacrGDZ81l2ok/6Jr5BIHuHfi5QSeyZxRu6Y/2L+bsZVA+fovqFlxkTsGnCThVo9UIHX1GSMsu+6OpRWvPbDWbKM3RyVNEIQ0CA9Qnyp61iKT91z0VXyTUtgXQaCRc1Y8gYjITi3vUPulW56qYPylz7+OvgfOv8TXSiJwRAAnNZU/uFIguNgIb1IFGrJoMw9EahtMIUTM5L133VzNnOUheSl8oO/uZEufq69rx7WAdUV6z0XINy+HRMQRzwWMAKKbVl//obEwbqL5b0T+7ekfNuQQ50imxdvwcdDXrK5Z0M8z66+Tod4VJbo6K0TBMZHL5jaFTPEhTfX2tL+9PsVjHqtGuxewsMFMJpN01lQUaJHK46wR6BavoX2tuBVyFntVYIr8uyL9adaZzvJmYatBfeAP67tR4zvj4l7Z9bKHRgZT1T8CFgxXF8pbdYWTwfOJloPgqKUWExT7/XI8eYN/Zjd4CeIdr1W7e42FzTzkr50HHqvurG0BpXTHybRhi5bnNiE3I+qx0WlzHKaVx+YpTwPRRfE2BYU2dbOVhVbajS3IfsaP40YZMJYpeMLKQgp2yJVu5kUJmyihEMw+SeBnuN7dcq7UCfILbNipAn7OSlrPQYFuyz2fcaZsPcOM5A8Fij4ZqL6dECXu/tRBKhdrbxRQWHmoPVv3Hbv/vMDgLb0hkz0kn5e/mTZ6yPZx9s9uSkvnbr/gGXlAoNYfAAXl1I1qgJD8Zk3TS+kxTwY5GQluSebPB73NWSAZtG7lmzziwA++nZlBbRmHYRkhdDwGvc8/6jghytm8r7msQdODfuK+CBsc73b+r3cBBJSGvr3PBoxK3AVyPOmkCFikoe3+/Eep/IpP2URJS2RiqF+SlCA8LHMxDORiTzrqEB241ysCNn61d8Pu2BZa/O7etvm+8Ogo92UJJl+jU3rwT4R5NxAjtIP1mNatqihYtwqSLNd5kiXEjQLoZAPejoAvgGeF/NiKT/ba0o43GrzaeFKu75U9TLM2z7WQGFqM7Cx74gRQO3jv8h4YXa+/8j4tGDdXoWU/KOizdxbu4b/fRuYMTJ930ZiFF4zke1VGdTVhz2LqpcVpgaY6EEIoZ8TpLEKkbV84mUohS2IMjs+cYr2fC6/pw2Bkc9+MnCQbuUq+5/y7G8SZKzRck24+uLNa1SxPS4fUtM28m0Ae0Pw3SKjPkstQrwNJYO5syP2V6kfom/5tGTZkjHKESuXIE9yFBTFXmrLK7JoeYyNPiMx4FrXFt2NL13ybjmsPAFbyxHAhq3U18ZyDEEOng1DlWVU3z4BrThj3GV+Xwdf9ocmrca83heF4lDfR+dJQ9pjzcUnol24ugvCGU5JbN5Y6eSjhBzfA4Zd7tEykEdwUqpn4wFkcE/14Vj3iCIGIpI0bxiym7PacJ6tyIfVDNGDDBsJFVW9ks1x/XLR17wqeezng9z2hyUsqvx9IL7PL0HVHhMWQcVd7tRj8zqyihEpVJWcSwbQkcWOcoyPHRd5ITi96C/DqHc1zpaQ968v0hBPAPPW+BiW0bPEluO7azBoDIr2pOu5AeflidWnMID2f9YWrTQyGksIzvXERVdZ68xnmnWbjcm1ge8XKUynNKMe9oTG2OjaUqOYTqRwxqEBe6Rt54HuVnrdzx2fd2fvxso8vljyKBzmzS71QGSwWBcyM3G71H+DAMfzbZXdia/N/m5sUZeKsjgO9B+Ql5oYVcs56Ee6VrvnbGapYIsAMhpdz8wBCRf1tmrllTVob56jqxmY6sDSmf3J5R7hls4vIrVwXoaPYXy/J7UJe9rbp+y+YB6P4bfodJGADzgkVry85iLnY2VZF8pgywphxnaHDQrHMeHY+6Bsr3EoYySH6j8RE16HIIxpdwauGW1BOtfLeuJKu2HIsoPx1nz7bqjWkOo7UrPVijRI/sfn+h+jzQlaOWISpTapDyUUjecKHgaT58AcBnxoam6pu8eHaGpJINgcDYc15nvZ8U6gEHcCJtL6a7FF15s/Ht3J6+JFpAZMroNRSaBdV6bF6qZQ49LMTaDOPWIYLG624WjxTv2g5x5m7KKTbsLmdK3LDkJ31GHhzn0JpPG0434fx/38ZqlTz92i3s2kbvpvIX96n7f6veuuNWa92FX93YM/IaxoFi5GZKVKPShZz10Cgkf4K+7yiW69nKFr1dR7RaDPd4lJ1WM/in3/BIeqmiR3KRfU34x5OmjNoSzjX5yYuxhzZSqE5cHJQisFKNnF44vWsSw36Gp80F52QKETqDiIB5fJCiDJ/IQTQBcIFjff6zJOstddrHj5sAe4nYpqWGHdL7FTd2kAoP03vbZpWePvpzxxJe6pyqThr2+LFcrIOhSlgw4OJVGh2JqTmVnhazx25F+2NDQNLxPcxdaxCr2yXthQsfCB/En6TJqOACggZHXQxlY/y/L87ZUdXOjam6wHgnGc8YQAbztJCLj4fWODbqtZPqfzD0VQ0r4esXj/TnNdaj1/toO31MbDMI97okwx2z+/obC9BbA5g/rn887XwFbYL8DMgBSIhnSRBIDbUzbDUuILO5kn5PdtlWrSPd3inUATXbbJL4Xy3QYPrfE/3uAigTVsTAx+QGGM5+rsaVN7cNJ226UokqbfTsDC3UbGZZbm9LuDgwRapELzCZxLo+EbIMy+c2VsppvC6iPTxOt4IN+mG2P/ELEO8nJFhIWBlT9rXgzmOJUOAuf+Xu1iU0xyr8hYpd7wltJRQrvCUuFX24Wew6hfioEf/gBaaOCzW65w/fwweklaNmGam6Z6Ux0kg4xWILq4zJGitBKUPy/CbxrZm4sDiLJCFD1HgwMS5fBylIFFHFLgfz0oWPFVsSctFL85jnKQt5NLTHF8dq/PHsZqOBS03Box7U+a9FLPPN4DyohcdbXAYfCUnmk1w1N55rg9x5/yI86brdMCmZVZehipEZj9z/RLpwAPM17rPYfRhpnz8SKx4rJPSEBMykBdhPW3h6BX4+Ky3Xmg+fXm18be/9pr6j52zOiuHoUFP2VF2BuAdVfWo2NYBY6FxCgcBJ8hKqfAk2BZpVCy4RDU+b2oQzuZGxjRGh2Dy0txNOLyZ/2nD+uUtarLugEgHUBwnC0AAAAAAA=' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 240,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Treating all three blocks together as one system of total mass $M = 4 + 6 + 10 = 20\\text{ kg}$ accelerating upward at $a = 2\\text{ m s}^{-2}$:</p>$$T_1 - Mg = Ma \\implies T_1 = M(g + a)$$<p>Substituting the values:</p>$$T_1 = 20(10 + 2) = 240\\text{ N}$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "A cubic block of mass $m$ is sliding down on an inclined plane at $60^\\circ$ with an acceleration of $\\dfrac{g}{2}$, the value of coefficient of kinetic friction is",
+      "options": [
+        "$\\sqrt{3} - 1$",
+        "$\\dfrac{\\sqrt{3}}{2}$",
+        "$\\dfrac{\\sqrt{2}}{3}$",
+        "$1 - \\dfrac{\\sqrt{3}}{2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Downward acceleration of a block sliding on a rough incline of angle $\\theta$:</p>$$a = g(\\sin\\theta - \\mu_k \\cos\\theta)$$<p>Substituting $\\theta = 60^\\circ$ and $a = \\frac{g}{2}$:</p>$$\\frac{1}{2} = \\frac{\\sqrt{3}}{2} - \\mu_k \\cdot \\frac{1}{2} \\implies \\mu_k = \\sqrt{3} - 1$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (II)",
+      "questionHtml": "A block of mass $5\\text{ kg}$ is placed on a rough inclined surface as shown in the figure. If $\\vec{F}_1$ is the force required to just move the block up the inclined plane and $\\vec{F}_2$ is the force required to just prevent the block from sliding down, then the value of $|\\vec{F}_1| - |\\vec{F}_2|$ is: [Use $g = 10\\text{ m s}^{-2}$]<br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$25\\sqrt{3}\\text{ N}$",
+        "$5\\sqrt{3}\\text{ N}$",
+        "$\\dfrac{5\\sqrt{3}}{2}\\text{ N}$",
+        "$10\\text{ N}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Forces parallel to the incline for impending motion up and down:</p>$$F_1 = mg\\sin 30^\\circ + \\mu mg\\cos 30^\\circ, \\qquad F_2 = mg\\sin 30^\\circ - \\mu mg\\cos 30^\\circ$$<p>Subtracting the two equations:</p>$$|\\vec{F}_1| - |\\vec{F}_2| = 2\\mu mg\\cos 30^\\circ = 2(0.1)(5)(10)\\left(\\frac{\\sqrt{3}}{2}\\right) = 5\\sqrt{3}\\text{ N}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "A massless spring gets elongated by amount $x_1$ under a tension of $5\\text{ N}$. Its elongation is $x_2$ under the tension of $7\\text{ N}$. For the elongation of $(5x_1 - 2x_2)$, the tension in the spring will be,",
+      "options": [
+        "39 N",
+        "15 N",
+        "11 N",
+        "20 N"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By Hooke's law, $kx_1 = 5\\text{ N}$ and $kx_2 = 7\\text{ N}$.</p><p>For the elongation $x = 5x_1 - 2x_2$:</p>$$T = k(5x_1 - 2x_2) = 5(5) - 2(7) = 25 - 14 = 11\\text{ N}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (II)",
+      "questionHtml": "A sportsman runs around a circular track of radius $r$ such that he traverses the path $ABAB$. The distance travelled and displacement, respectively, are<br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$2r, \\, 3\\pi r$",
+        "$3\\pi r, \\, \\pi r$",
+        "$\\pi r, \\, 3r$",
+        "$3\\pi r, \\, 2r$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Each step $A \\to B$ or $B \\to A$ is one semicircle of length $\\pi r$. The path $A \\to B \\to A \\to B$ covers three semicircles:</p>$$\\text{Distance} = 3\\pi r$$<p>The net displacement from starting point $A$ to final point $B$ is the diameter of the circle:</p>$$\\text{Displacement} = 2r$$$$3\\pi r, \\, 2r$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (I)",
+      "questionHtml": "A coin is placed on a disc. The coefficient of friction between the coin and the disc is $\\mu$. If the distance of the coin from the center of the disc is $r$, the maximum angular velocity which can be given to the disc, so that the coin does not slip away, is:",
+      "options": [
+        "$\\dfrac{\\mu g}{r}$",
+        "$\\sqrt{\\dfrac{r}{\\mu g}}$",
+        "$\\sqrt{\\dfrac{\\mu g}{r}}$",
+        "$\\dfrac{\\mu}{\\sqrt{rg}}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Static friction provides the required centripetal force for the coin to move without slipping:</p>$$m\\omega^2 r \\le \\mu mg$$<p>Solving for the maximum angular velocity $\\omega_{\\max}$:</p>$$\\omega_{\\max} = \\sqrt{\\frac{\\mu g}{r}}$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "A string of length $L$ is fixed at one end and carries a mass of $M$ at the other end. The mass makes $\\left(\\dfrac{3}{\\pi}\\right)$ rotations per second about the vertical axis passing through the fixed end of the string as shown. The tension in the string is ______ $ML$.<br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 36,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Angular speed for frequency $f = \\frac{3}{\\pi}\\text{ rev/s}$:</p>$$\\omega = 2\\pi f = 2\\pi\\left(\\frac{3}{\\pi}\\right) = 6\\text{ rad s}^{-1}$$<p>In a conical pendulum of length $L$ and radius $R = L\\sin\\theta$, the horizontal component of tension supplies centripetal force:</p>$$T\\sin\\theta = M\\omega^2 R = M\\omega^2 (L\\sin\\theta) \\implies T = M\\omega^2 L$$<p>Substituting $\\omega = 6\\text{ rad s}^{-1}$:</p>$$T = 36ML \\implies 36$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "A car of mass '$m$' moves on a banked road having radius '$r$' and banking angle $\\theta$. To avoid slipping from the banked road, the maximum permissible speed of the car is $v_0$. The coefficient of friction $\\mu$ between the wheels of the car and the banked road is",
+      "options": [
+        "$\\mu = \\dfrac{v_0^2 + rg\\tan\\theta}{rg + v_0^2\\tan\\theta}$",
+        "$\\mu = \\dfrac{v_0^2 - rg\\tan\\theta}{rg - v_0^2\\tan\\theta}$",
+        "$\\mu = \\dfrac{v_0^2 - rg\\tan\\theta}{rg + v_0^2\\tan\\theta}$",
+        "$\\mu = \\dfrac{v_0^2 + rg\\tan\\theta}{rg - v_0^2\\tan\\theta}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>At maximum speed on a banked road with friction, the standard relation is:</p>$$\\frac{v_0^2}{rg} = \\frac{\\tan\\theta + \\mu}{1 - \\mu\\tan\\theta}$$<p>Cross-multiplying and isolating $\\mu$:</p>$$v_0^2 - \\mu v_0^2\\tan\\theta = rg\\tan\\theta + \\mu rg$$$$\\mu = \\frac{v_0^2 - rg\\tan\\theta}{rg + v_0^2\\tan\\theta}$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "A body of mass '$m$' connected to a massless and unstretchable string goes in a vertical circle of radius '$R$' under gravity $g$. The other end of the string is fixed at the center of circle. If velocity at top of circular path is $n\\sqrt{gR}$, where $n \\ge 1$, then ratio of kinetic energy of the body at bottom to that at top of the circle is",
+      "options": [
+        "$\\dfrac{n^2}{n^2 + 4}$",
+        "$\\dfrac{n^2 + 4}{n^2}$",
+        "$\\dfrac{n + 4}{n}$",
+        "$\\dfrac{n}{n + 4}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By conservation of mechanical energy between the top and bottom of the vertical circle (height difference $2R$):</p>$$\\mathrm{KE}_{\\text{bottom}} = \\mathrm{KE}_{\\text{top}} + mg(2R) = \\frac{1}{2}m(n^2 gR) + 2mgR = \\frac{1}{2}mgR(n^2 + 4)$$<p>Taking the ratio to $\\mathrm{KE}_{\\text{top}} = \\frac{1}{2}mgR\\,n^2$:</p>$$\\frac{\\mathrm{KE}_{\\text{bottom}}}{\\mathrm{KE}_{\\text{top}}} = \\frac{n^2 + 4}{n^2}$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (II)",
+      "questionHtml": "A stone of mass $900\\text{ g}$ is tied to a string and moved in a vertical circle of radius $1\\text{ m}$ making $10\\text{ rpm}$. The tension in the string, when the stone is at the lowest point is (if $\\pi^2 = 9.8$ and $g = 9.8\\text{ m s}^{-2}$)",
+      "options": [
+        "97 N",
+        "9.8 N",
+        "8.82 N",
+        "17.8 N"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Converting frequency $10\\text{ rpm} = \\frac{1}{6}\\text{ rev/s}$ to angular speed:</p>$$\\omega = 2\\pi\\left(\\frac{1}{6}\\right) = \\frac{\\pi}{3}\\text{ rad s}^{-1} \\implies \\omega^2 = \\frac{\\pi^2}{9} = \\frac{9.8}{9}\\text{ rad}^2\\text{ s}^{-2}$$<p>At the lowest point of the circle with $m = 0.9\\text{ kg}$ and $r = 1\\text{ m}$:</p>$$T = m(g + \\omega^2 r) = 0.9\\left(9.8 + \\frac{9.8}{9}\\right) = 0.9 \\times 9.8 \\times \\frac{10}{9} = 9.8\\text{ N}$$"
+    }
+  ]
+}
