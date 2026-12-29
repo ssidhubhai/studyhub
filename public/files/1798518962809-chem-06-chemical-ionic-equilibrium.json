@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-06-chemical-ionic-equilibrium",
+  "title": "06. Chemical & Ionic Equilibrium",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "Chemical & Ionic Equilibrium",
+    "Physical Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Chemical & Ionic Equilibrium"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "Consider the following equilibrium,<br/>$\\mathrm{CO(g)} + 2\\mathrm{H_2(g)} \\rightleftharpoons \\mathrm{CH_3OH(g)}$<br/>$0.1\\text{ mol}$ of $\\mathrm{CO}$ along with a catalyst is present in a $2\\text{ dm}^3$ flask maintained at $500\\text{ K}$. Hydrogen is introduced into the flask until the pressure is $5\\text{ bar}$ and $0.04\\text{ mol}$ of $\\mathrm{CH_3OH}$ is formed. The $K_p^\\circ$ is ________ $\\times 10^{-3}$ (nearest integer).<br/>(Use $R = 0.08\\text{ dm}^3\\text{ bar K}^{-1}\\text{ mol}^{-1}$. Assume only methanol is formed as the product and the system follows ideal gas behaviour.)",
+      "correctAnswer": 74,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Finding the total moles at equilibrium using the ideal gas law:</p>$$n_{\\text{total}} = \\frac{PV}{RT} = \\frac{5 \\times 2}{0.08 \\times 500} = 0.25\\text{ mol}$$<p>At equilibrium, $n_{\\mathrm{CH_3OH}} = 0.04\\text{ mol}$ and $n_{\\mathrm{CO}} = 0.10 - 0.04 = 0.06\\text{ mol}$, so:</p>$$n_{\\mathrm{H_2}} = 0.25 - 0.06 - 0.04 = 0.15\\text{ mol}$$<p>Computing the partial pressures using $P_i = \\dfrac{n_i}{n_{\\text{total}}} P$:</p>$$P_{\\mathrm{CO}} = 1.2\\text{ bar}, \\qquad P_{\\mathrm{H_2}} = 3.0\\text{ bar}, \\qquad P_{\\mathrm{CH_3OH}} = 0.8\\text{ bar}$$<p>Evaluating the equilibrium constant $K_p^\\circ$:</p>$$K_p^\\circ = \\frac{P_{\\mathrm{CH_3OH}}}{P_{\\mathrm{CO}} \\cdot P_{\\mathrm{H_2}}^2} = \\frac{0.8}{1.2 \\times 9} = 0.0741 = 74.1 \\times 10^{-3}$$$$74$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (II)",
+      "questionHtml": "The ratio $\\dfrac{K_p}{K_c}$ for the reaction : $\\mathrm{CO(g)} + \\dfrac{1}{2}\\mathrm{O_2(g)} \\rightleftharpoons \\mathrm{CO_2(g)}$ is:",
+      "options": [
+        "$\\dfrac{1}{\\sqrt{RT}}$",
+        "$(RT)^{1/2}$",
+        "$RT$",
+        "1"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Calculating the change in moles of gaseous species:</p>$$\\Delta n_g = 1 - \\left(1 + \\frac{1}{2}\\right) = -\\frac{1}{2}$$<p>Using $K_p = K_c (RT)^{\\Delta n_g}$:</p>$$\\frac{K_p}{K_c} = (RT)^{-1/2} = \\frac{1}{\\sqrt{RT}}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2024 (II)",
+      "questionHtml": "The following concentrations were observed at $500\\text{ K}$ for the formation of $\\mathrm{NH_3}$ from $\\mathrm{N_2}$ and $\\mathrm{H_2}$. At equilibrium: $[\\mathrm{N_2}] = 2 \\times 10^{-2}\\text{ M}$, $[\\mathrm{H_2}] = 3 \\times 10^{-2}\\text{ M}$ and $[\\mathrm{NH_3}] = 1.5 \\times 10^{-2}\\text{ M}$. Equilibrium constant for the reaction is ________.",
+      "correctAnswer": 417,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the balanced equilibrium $\\mathrm{N_2(g)} + 3\\mathrm{H_2(g)} \\rightleftharpoons 2\\mathrm{NH_3(g)}$:</p>$$K_c = \\frac{[\\mathrm{NH_3}]^2}{[\\mathrm{N_2}][\\mathrm{H_2}]^3}$$<p>Substituting the equilibrium concentrations:</p>$$K_c = \\frac{(1.5 \\times 10^{-2})^2}{(2 \\times 10^{-2})(3 \\times 10^{-2})^3} = \\frac{2.25 \\times 10^{-4}}{5.4 \\times 10^{-7}} = 416.67$$<p>Rounding to the nearest integer:</p>$$417$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2024 (I)",
+      "questionHtml": "For the given hypothetical reactions, the equilibrium constants are as follows:<br/>$\\mathrm{X} \\rightleftharpoons \\mathrm{Y};\\; K_1 = 1.0$<br/>$\\mathrm{Y} \\rightleftharpoons \\mathrm{Z};\\; K_2 = 2.0$<br/>$\\mathrm{Z} \\rightleftharpoons \\mathrm{W};\\; K_3 = 4.0$<br/>The equilibrium constant for the reaction $\\mathrm{X} \\rightleftharpoons \\mathrm{W}$ is",
+      "options": [
+        "6.0",
+        "12.0",
+        "7.0",
+        "8.0"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Adding the three sequential equilibria gives $\\mathrm{X} \\rightleftharpoons \\mathrm{W}$, so the net equilibrium constant is the product:</p>$$K = K_1 \\times K_2 \\times K_3 = 1.0 \\times 2.0 \\times 4.0$$$$K = 8.0$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 01 Feb, 2024 (II)",
+      "questionHtml": "For a certain reaction at $300\\text{ K}$, $K = 10$, then $\\Delta G^\\circ$ for the same reaction is $-$________ $\\times 10^{-1}\\text{ kJ mol}^{-1}$.<br/>($R = 8.314\\text{ J K}^{-1}\\text{ mol}^{-1}$)",
+      "correctAnswer": 57,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using the thermodynamic relation $\\Delta G^\\circ = -2.303\\,RT\\log_{10} K$:</p>$$\\Delta G^\\circ = -2.303 \\times 8.314 \\times 300 \\times \\log_{10}(10)\\text{ J mol}^{-1}$$<p>Evaluating in $\\text{kJ mol}^{-1}$:</p>$$\\Delta G^\\circ = -5.743\\text{ kJ mol}^{-1} = -57.4 \\times 10^{-1}\\text{ kJ mol}^{-1}$$$$57$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 27 Jan, 2024 (II)",
+      "questionHtml": "For a certain thermochemical reaction $\\mathrm{M} \\to \\mathrm{N}$ at $T = 400\\text{ K}$, $\\Delta H^\\circ = 77.2\\text{ kJ mol}^{-1}$, $\\Delta S^\\circ = 122\\text{ J K}^{-1}$, $\\log$ equilibrium constant ($\\log K$) is $-$________ $\\times 10^{-1}$.",
+      "correctAnswer": 37,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Computing $\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ$ at $T = 400\\text{ K}$:</p>$$\\Delta G^\\circ = 77200 - (400 \\times 122) = 28400\\text{ J mol}^{-1}$$<p>Relating $\\Delta G^\\circ$ to $\\log_{10} K$:</p>$$\\log_{10} K = -\\frac{\\Delta G^\\circ}{2.303\\,RT} = -\\frac{28400}{2.303 \\times 8.314 \\times 400} \\approx -3.71$$<p>Expressing as $-37 \\times 10^{-1}$:</p>$$37$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "The equilibrium constant for decomposition of $\\mathrm{H_2O(g)}$,<br/>$\\mathrm{H_2O(g)} \\rightleftharpoons \\mathrm{H_2(g)} + \\dfrac{1}{2}\\mathrm{O_2(g)}$ ($\\Delta G^\\circ = 92.34\\text{ kJ mol}^{-1}$)<br/>is $8.0 \\times 10^{-3}$ at $2300\\text{ K}$ and total pressure at equilibrium is $1\\text{ bar}$. Under this condition, the degree of dissociation ($\\alpha$) of water is ________ $\\times 10^{-2}$ (nearest integer value).<br/>[Assume $\\alpha$ is negligible with respect to $1$]",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Starting with $1\\text{ mol}$ of $\\mathrm{H_2O}$, equilibrium moles are $(1 - \\alpha)$, $\\alpha$, and $\\dfrac{\\alpha}{2}$, with total moles $1 + \\dfrac{\\alpha}{2} \\approx 1$.</p><p>At total pressure $P = 1\\text{ bar}$:</p>$$K_p = \\frac{P_{\\mathrm{H_2}} \\cdot P_{\\mathrm{O_2}}^{1/2}}{P_{\\mathrm{H_2O}}} \\approx \\frac{\\alpha (\\alpha/2)^{1/2}}{1} = \\frac{\\alpha^{3/2}}{\\sqrt{2}}$$<p>Solving for $\\alpha$ using $K_p = 8.0 \\times 10^{-3}$:</p>$$\\alpha = \\left(8.0 \\times 10^{-3}\\sqrt{2}\\right)^{2/3} \\approx 0.0504 = 5.04 \\times 10^{-2}$$$$5$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 06 Apr, 2023 (II)",
+      "questionHtml": "The equilibrium composition for the reaction $\\mathrm{PCl_3} + \\mathrm{Cl_2} \\rightleftharpoons \\mathrm{PCl_5}$ at $298\\text{ K}$ is given below:<br/>$[\\mathrm{PCl_3}]_{\\text{eq}} = 0.2\\text{ mol L}^{-1}$, $[\\mathrm{Cl_2}]_{\\text{eq}} = 0.1\\text{ mol L}^{-1}$, $[\\mathrm{PCl_5}]_{\\text{eq}} = 0.40\\text{ mol L}^{-1}$<br/>If $0.2\\text{ mol}$ of $\\mathrm{Cl_2}$ is added at the same temperature (in a $1\\text{ L}$ vessel), the equilibrium concentration of $\\mathrm{PCl_5}$ is ________ $\\times 10^{-2}\\text{ mol L}^{-1}$.<br/>($K_c$ for the reaction at $298\\text{ K}$ is $20$.)",
+      "correctAnswer": 49,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>After adding $0.2\\text{ mol L}^{-1}$ of $\\mathrm{Cl_2}$, if $x\\text{ mol L}^{-1}$ reacts to reach the new equilibrium, the concentrations are $(0.2 - x)$, $(0.3 - x)$, and $(0.4 + x)$.</p>$$K_c = \\frac{0.4 + x}{(0.2 - x)(0.3 - x)} = 20$$<p>Expanding into a quadratic equation:</p>$$20x^2 - 11x + 0.8 = 0 \\implies x = \\frac{11 - \\sqrt{121 - 64}}{40} \\approx 0.0863$$<p>Thus the new equilibrium concentration of $\\mathrm{PCl_5}$ is:</p>$$[\\mathrm{PCl_5}]_{\\text{eq}} = 0.4 + 0.0863 = 0.4863\\text{ mol L}^{-1} \\approx 49 \\times 10^{-2}\\text{ mol L}^{-1}$$$$49$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "Consider the equilibrium<br/>$\\mathrm{CO(g)} + 3\\mathrm{H_2(g)} \\rightleftharpoons \\mathrm{CH_4(g)} + \\mathrm{H_2O(g)}$<br/>If the pressure applied over the system increases by two fold at constant temperature then<br/>(A) Concentration of reactants and products increases.<br/>(B) Equilibrium will shift in forward direction.<br/>(C) Equilibrium constant increases since concentration of products increases.<br/>(D) Equilibrium constant remains unchanged as concentration of reactants and products remain same.<br/>Choose the correct answer from the options given below:",
+      "options": [
+        "Statements (A), (B) and (C) only",
+        "Statements (A) and (B) only",
+        "Statements (A), (B) and (D) only",
+        "Statements (B) and (C) only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Doubling the pressure halves the volume at constant temperature, so the concentrations of all gaseous reactants and products increase — statement (A) is correct.</p><p>Since $\\Delta n_g = (1 + 1) - (1 + 3) = -2 &lt; 0$, by Le Chatelier's principle the equilibrium shifts toward fewer moles of gas (forward direction) — statement (B) is correct.</p><p>At constant temperature, $K$ does not change (so (C) is false), and although $K$ stays constant, the reason in (D) is false because the concentrations do change.</p>$$\\text{(A) and (B) only}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Sep, 2020 (I)",
+      "questionHtml": "The variation of equilibrium constant with temperature is given below:<br/>$T_1 = 25^\\circ\\mathrm{C}$: $K_1 = 10$<br/>$T_2 = 100^\\circ\\mathrm{C}$: $K_2 = 100$<br/>The values of $\\Delta H^\\circ$, $\\Delta G^\\circ$ at $T_1$ and $\\Delta G^\\circ$ at $T_2$ (in $\\text{kJ mol}^{-1}$) respectively, are close to (use $R = 8.314\\text{ J K}^{-1}\\text{ mol}^{-1}$):",
+      "options": [
+        "$28.4,\\ -5.71 \\text{ and } -14.29$",
+        "$0.64,\\ -7.14 \\text{ and } -5.71$",
+        "$28.4,\\ -7.14 \\text{ and } -5.71$",
+        "$0.64,\\ -5.71 \\text{ and } -14.29$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Converting temperatures to kelvin: $T_1 = 298\\text{ K}$ and $T_2 = 373\\text{ K}$. Using the van 't Hoff equation:</p>$$\\log_{10}\\!\\left(\\frac{K_2}{K_1}\\right) = \\frac{\\Delta H^\\circ}{2.303\\,R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)$$<p>Solving for $\\Delta H^\\circ$:</p>$$\\Delta H^\\circ = \\frac{2.303 \\times 8.314 \\times 1 \\times 298 \\times 373}{75 \\times 1000} \\approx 28.4\\text{ kJ mol}^{-1}$$<p>Computing $\\Delta G^\\circ = -2.303\\,RT\\log_{10} K$ at both temperatures:</p>$$\\Delta G^\\circ(T_1) = -5.71\\text{ kJ mol}^{-1}, \\qquad \\Delta G^\\circ(T_2) = -14.29\\text{ kJ mol}^{-1}$$$$28.4,\\ -5.71 \\text{ and } -14.29$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "$x\\text{ mg}$ of $\\mathrm{Mg(OH)_2}$ (molar mass $= 58$) is required to be dissolved in $1.0\\text{ L}$ of water to produce a $\\mathrm{pH}$ of $10.0$ at $298\\text{ K}$. The value of $x$ is ________ $\\text{mg}$ (nearest integer).<br/>($\\mathrm{Mg(OH)_2}$ is assumed to dissociate completely in $\\mathrm{H_2O}$.)",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From $\\mathrm{pH} = 10.0$, we have $\\mathrm{pOH} = 4.0$, so $[\\mathrm{OH}^-] = 10^{-4}\\text{ M}$.</p><p>Because each mole of $\\mathrm{Mg(OH)_2}$ yields $2\\text{ mol}$ of $\\mathrm{OH}^-$:</p>$$[\\mathrm{Mg(OH)_2}] = \\frac{10^{-4}}{2} = 5 \\times 10^{-5}\\text{ mol L}^{-1}$$<p>Calculating the mass in $1.0\\text{ L}$:</p>$$x = 5 \\times 10^{-5} \\times 58\\text{ g} = 2.9\\text{ mg} \\approx 3\\text{ mg}$$$$3$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "If $1\\text{ mM}$ solution of ethylamine produces $\\mathrm{pH} = 9$, then the ionization constant ($K_b$) of ethylamine is $10^{-x}$. The value of $x$ is ________ (nearest integer).<br/>[The degree of ionization of ethylamine can be neglected with respect to unity.]",
+      "correctAnswer": 7,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>At $\\mathrm{pH} = 9$, $\\mathrm{pOH} = 5$, so $[\\mathrm{OH}^-] = 10^{-5}\\text{ M}$. The initial concentration is $C = 1\\text{ mM} = 10^{-3}\\text{ M}$.</p><p>Using $[\\mathrm{OH}^-] = \\sqrt{K_b C}$:</p>$$K_b = \\frac{[\\mathrm{OH}^-]^2}{C} = \\frac{(10^{-5})^2}{10^{-3}} = 10^{-7}$$$$x = 7$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 31 Aug, 2021 (II)",
+      "questionHtml": "The $\\mathrm{pH}$ of a solution obtained by mixing $50\\text{ mL}$ of $1\\text{ M}$ $\\mathrm{HCl}$ and $30\\text{ mL}$ of $1\\text{ M}$ $\\mathrm{NaOH}$ is $x \\times 10^{-4}$. The value of $x$ is ________ (nearest integer).<br/>[$\\log 2.5 = 0.3979$]",
+      "correctAnswer": 6021,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Remaining millimoles of $\\mathrm{H}^+$ after neutralization:</p>$$n_{\\mathrm{H}^+} = (50 \\times 1) - (30 \\times 1) = 20\\text{ mmol}$$<p>Total volume is $50 + 30 = 80\\text{ mL}$, so:</p>$$[\\mathrm{H}^+] = \\frac{20}{80} = 0.25 = 2.5 \\times 10^{-1}\\text{ M}$$<p>Computing the $\\mathrm{pH}$:</p>$$\\mathrm{pH} = -\\log(2.5 \\times 10^{-1}) = 1 - 0.3979 = 0.6021 = 6021 \\times 10^{-4}$$$$6021$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 01 Feb, 2024 (I)",
+      "questionHtml": "$K_a$ for $\\mathrm{CH_3COOH}$ is $1.8 \\times 10^{-5}$ and $K_b$ for $\\mathrm{NH_4OH}$ is $1.8 \\times 10^{-5}$. The $\\mathrm{pH}$ of ammonium acetate solution will be ________.",
+      "correctAnswer": 7,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For a salt of a weak acid and weak base, the $\\mathrm{pH}$ is given by:</p>$$\\mathrm{pH} = 7 + \\frac{1}{2}(\\mathrm{p}K_a - \\mathrm{p}K_b)$$<p>Since $K_a = K_b = 1.8 \\times 10^{-5}$, we have $\\mathrm{p}K_a = \\mathrm{p}K_b$:</p>$$\\mathrm{pH} = 7$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 13 Apr, 2023 (II)",
+      "questionHtml": "$20\\text{ mL}$ of $0.1\\text{ M}$ $\\mathrm{NaOH}$ is added to $50\\text{ mL}$ of $0.1\\text{ M}$ acetic acid solution. The $\\mathrm{pH}$ of the resulting solution is ________ $\\times 10^{-2}$ (nearest integer).<br/>($\\mathrm{p}K_a(\\mathrm{CH_3COOH}) = 4.76$, $\\log 2 = 0.30$, $\\log 3 = 0.48$.)",
+      "correctAnswer": 458,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>After partial neutralization, the mixture is an acidic buffer with $n_{\\text{salt}} = 20 \\times 0.1 = 2\\text{ mmol}$ and $n_{\\text{acid}} = (50 - 20) \\times 0.1 = 3\\text{ mmol}$.</p><p>Applying the Henderson–Hasselbalch equation:</p>$$\\mathrm{pH} = \\mathrm{p}K_a + \\log\\!\\left(\\frac{[\\text{salt}]}{[\\text{acid}]}\\right) = 4.76 + \\log\\!\\left(\\frac{2}{3}\\right)$$<p>Evaluating using $\\log 2 = 0.30$ and $\\log 3 = 0.48$:</p>$$\\mathrm{pH} = 4.76 + (0.30 - 0.48) = 4.58 = 458 \\times 10^{-2}$$$$458$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 30 Jan, 2024 (II)",
+      "questionHtml": "The $\\mathrm{pH}$ of an aqueous solution containing $1\\text{ M}$ benzoic acid ($\\mathrm{p}K_a = 4.20$) and $1\\text{ M}$ sodium benzoate is $4.5$. The volume of benzoic acid solution in $300\\text{ mL}$ of this buffer solution is ________ $\\text{mL}$.",
+      "correctAnswer": 100,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let the volume of benzoic acid be $V_a$ and sodium benzoate be $V_s = 300 - V_a$. Both solutions have equal molarity ($1\\text{ M}$).</p><p>Applying the Henderson–Hasselbalch equation:</p>$$4.50 = 4.20 + \\log\\!\\left(\\frac{V_s}{V_a}\\right) \\implies \\log\\!\\left(\\frac{V_s}{V_a}\\right) = 0.30 \\implies \\frac{V_s}{V_a} = 2$$<p>Solving $V_s = 2V_a$ with $V_a + V_s = 300\\text{ mL}$:</p>$$3V_a = 300 \\implies V_a = 100\\text{ mL}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "If equal volumes of $\\mathrm{AB_2}$ and $\\mathrm{XY}$ (both are salts) aqueous solutions are mixed, which of the following combinations will give a precipitate of $\\mathrm{AY_2}$ at $300\\text{ K}$?<br/>($K_{sp}$ at $300\\text{ K}$ for $\\mathrm{AY_2} = 5.2 \\times 10^{-7}$)",
+      "options": [
+        "$3.6 \\times 10^{-3}\\text{ M }\\mathrm{AB_2},\\; 5.0 \\times 10^{-4}\\text{ M }\\mathrm{XY}$",
+        "$2.0 \\times 10^{-4}\\text{ M }\\mathrm{AB_2},\\; 0.8 \\times 10^{-3}\\text{ M }\\mathrm{XY}$",
+        "$2.0 \\times 10^{-2}\\text{ M }\\mathrm{AB_2},\\; 2.0 \\times 10^{-2}\\text{ M }\\mathrm{XY}$",
+        "$1.5 \\times 10^{-4}\\text{ M }\\mathrm{AB_2},\\; 1.5 \\times 10^{-3}\\text{ M }\\mathrm{XY}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Mixing equal volumes halves both initial concentrations: $[\\mathrm{A}^{2+}] = \\dfrac{C_1}{2}$ and $[\\mathrm{Y}^-] = \\dfrac{C_2}{2}$. Precipitation occurs when $Q_{ip} = [\\mathrm{A}^{2+}][\\mathrm{Y}^-]^2 &gt; K_{sp}$.</p><p>Checking the ionic product for option (C):</p>$$Q_{ip} = (1.0 \\times 10^{-2})(1.0 \\times 10^{-2})^2 = 1.0 \\times 10^{-6}$$<p>Since $1.0 \\times 10^{-6} &gt; 5.2 \\times 10^{-7}$ (while all other options yield $Q_{ip} \\sim 10^{-11}$ to $10^{-10}$), precipitation occurs only for:</p>$$2.0 \\times 10^{-2}\\text{ M }\\mathrm{AB_2},\\; 2.0 \\times 10^{-2}\\text{ M }\\mathrm{XY}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "$K_{sp}$ for $\\mathrm{Cr(OH)_3}$ is $1.6 \\times 10^{-30}$. What is the molar solubility of this salt in water?",
+      "options": [
+        "$\\dfrac{1.8 \\times 10^{-30}}{27}$",
+        "$\\sqrt[5]{1.8 \\times 10^{-30}}$",
+        "$\\sqrt[4]{\\dfrac{1.6 \\times 10^{-30}}{27}}$",
+        "$\\sqrt[2]{1.6 \\times 10^{-30}}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For the dissolution $\\mathrm{Cr(OH)_3(s)} \\rightleftharpoons \\mathrm{Cr^{3+}(aq)} + 3\\mathrm{OH^-(aq)}$, let the molar solubility be $s$:</p>$$K_{sp} = (s)(3s)^3 = 27s^4$$<p>Solving for $s$:</p>$$s = \\sqrt[4]{\\frac{K_{sp}}{27}} = \\sqrt[4]{\\frac{1.6 \\times 10^{-30}}{27}}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "Which of the following happens when $\\mathrm{NH_4OH}$ is added gradually to the solution containing $1\\text{ M }\\mathrm{A}^{2+}$ and $1\\text{ M }\\mathrm{B}^{3+}$ ions?<br/>($K_{sp}[\\mathrm{A(OH)_2}] = 9 \\times 10^{-10}$ and $K_{sp}[\\mathrm{B(OH)_3}] = 27 \\times 10^{-18}$ at $298\\text{ K}$.)",
+      "options": [
+        "Both $\\mathrm{A(OH)_2}$ and $\\mathrm{B(OH)_3}$ do not show precipitation with $\\mathrm{NH_4OH}$",
+        "$\\mathrm{A(OH)_2}$ will precipitate before $\\mathrm{B(OH)_3}$",
+        "$\\mathrm{B(OH)_3}$ will precipitate before $\\mathrm{A(OH)_2}$",
+        "$\\mathrm{A(OH)_2}$ and $\\mathrm{B(OH)_3}$ will precipitate together"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Finding the minimum $[\\mathrm{OH}^-]$ required to begin precipitation of $\\mathrm{A(OH)_2}$:</p>$$[\\mathrm{OH}^-]_A = \\sqrt{\\frac{9 \\times 10^{-10}}{1}} = 3 \\times 10^{-5}\\text{ M}$$<p>Finding the minimum $[\\mathrm{OH}^-]$ required to begin precipitation of $\\mathrm{B(OH)_3}$:</p>$$[\\mathrm{OH}^-]_B = \\sqrt[3]{\\frac{27 \\times 10^{-18}}{1}} = 3 \\times 10^{-6}\\text{ M}$$<p>Since $[\\mathrm{OH}^-]_B &lt; [\\mathrm{OH}^-]_A$, the salt requiring the lower hydroxide concentration precipitates first:</p>$$\\mathrm{B(OH)_3} \\text{ will precipitate before } \\mathrm{A(OH)_2}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2023 (II)",
+      "questionHtml": "Given below are two statements:<br/><strong>Statement-I:</strong> Methyl orange is a weak acid.<br/><strong>Statement-II:</strong> The benzenoid form of methyl orange is more intense/deeply coloured than the quinonoid form.<br/>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Both Statement-I and Statement-II are incorrect",
+        "Statement-I is incorrect but Statement-II is correct",
+        "Both Statement-I and Statement-II are correct",
+        "Statement-I is correct but Statement-II is incorrect"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Methyl orange functions as a weak acid-base indicator (treated as a weak acid in the NTA key for this item), so Statement-I is taken as correct.</p><p>The quinonoid form possesses more extended conjugation than the benzenoid form and is therefore more deeply coloured (red in acidic medium vs. yellow in basic medium), making Statement-II incorrect.</p>$$\\text{Statement-I is correct but Statement-II is incorrect}$$"
+    }
+  ]
+}
