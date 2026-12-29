@@ -4376,6 +4376,27 @@
       <div id="uploadResultAlert" class="alert-box" role="status" hidden></div>
     </section>
 
+    <!-- Owner Mode OS File Manager Bar (Hidden outside Owner Mode) -->
+    <div id="ownerFmBar" class="ws-owner-fm-bar" role="toolbar" aria-label="Owner file manager actions" hidden>
+      <div class="ws-fm-left">
+        <button type="button" id="fmUndoBtn" class="ws-fm-btn" disabled title="Undo (Ctrl/Cmd+Z)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          <span>Undo</span>
+        </button>
+        <button type="button" id="fmRedoBtn" class="ws-fm-btn" disabled title="Redo (Ctrl/Cmd+Shift+Z)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+          <span>Redo</span>
+        </button>
+        <div id="fmClipboardPill" class="ws-fm-clipboard-pill" hidden>
+          <span id="fmClipboardBadge" class="ws-fm-clip-mode">Copied</span>
+          <span id="fmClipboardName" class="ws-fm-clip-name"></span>
+          <button type="button" id="fmPasteHereBtn" class="ws-fm-paste-btn">Paste Here</button>
+          <button type="button" id="fmClearClipboardBtn" class="ws-fm-clear-btn" aria-label="Clear clipboard" title="Clear clipboard (Esc)">×</button>
+        </div>
+      </div>
+      <span class="ws-fm-hint">F2 rename · ⌘X/C/V · ⌘Z/Y</span>
+    </div>
+
     <!-- Folder-First Home Screen (Continue Studying + Subject Folders) -->
     <div id="wsHomeView" class="ws-view-enter">
       <section id="wsContinueSection" class="ws-section" aria-label="Continue studying" hidden>
@@ -5693,14 +5714,15 @@
       function parseManifestDocumentText(text, contentType) {
         const trimmed = String(text || '').trim();
         const ct = String(contentType || '').toLowerCase();
-        if (!trimmed) return { folders: [], items: [] };
-        if (ct.includes('text/html') || trimmed.startsWith('<')) return { folders: [], items: [] };
+        if (!trimmed) return { folders: [], items: [], folderLabels: {} };
+        if (ct.includes('text/html') || trimmed.startsWith('<')) return { folders: [], items: [], folderLabels: {} };
         const parsed = JSON.parse(trimmed);
         const wsH = global.StudyHubHelpers;
         const normalizedDoc = wsH && typeof wsH.normalizeManifestDocument === 'function'
           ? wsH.normalizeManifestDocument(parsed)
           : {
               folders: [],
+              folderLabels: {},
               items: Array.isArray(parsed)
                 ? parsed
                 : (parsed && typeof parsed === 'object' && Array.isArray(parsed.items) ? parsed.items : [])
@@ -5713,7 +5735,8 @@
           }));
         return {
           folders: Array.isArray(normalizedDoc.folders) ? normalizedDoc.folders : [],
-          items
+          items,
+          folderLabels: normalizedDoc.folderLabels && typeof normalizedDoc.folderLabels === 'object' ? normalizedDoc.folderLabels : {}
         };
       }
 
@@ -7144,7 +7167,12 @@
         emptyTest: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
         searchEmpty: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
         star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-        x: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+        x: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+        folder: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+        plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+        cut: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>',
+        copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+        paste: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>'
       };
 
       /* ======================================================================
@@ -7153,6 +7181,12 @@
       const state = {
         items: [],
         folders: [],
+        folderLabels: {},
+        fmClipboard: null, // { kind: 'item'|'folder', mode: 'cut'|'copy', id, label }
+        fmUndoStack: [],
+        fmRedoStack: [],
+        fmSelectedTarget: null, // { kind: 'item'|'folder'|'subject'|'subfolder', id, subjectId?, subFolderId?, label }
+        fmBusy: false,
         loading: true,
         loadError: null,
         activeTab: 'tests', // 'tests' | 'reader' | 'recall' | 'starred' | 'quick-revise'
@@ -7418,6 +7452,14 @@
         moveItemTitle: document.getElementById('moveItemTitle'),
         moveItemList: document.getElementById('moveItemList'),
         moveItemStatus: document.getElementById('moveItemStatus'),
+        ownerFmBar: document.getElementById('ownerFmBar'),
+        fmUndoBtn: document.getElementById('fmUndoBtn'),
+        fmRedoBtn: document.getElementById('fmRedoBtn'),
+        fmClipboardPill: document.getElementById('fmClipboardPill'),
+        fmClipboardBadge: document.getElementById('fmClipboardBadge'),
+        fmClipboardName: document.getElementById('fmClipboardName'),
+        fmPasteHereBtn: document.getElementById('fmPasteHereBtn'),
+        fmClearClipboardBtn: document.getElementById('fmClearClipboardBtn'),
 
         ownerTriggerBtn: document.getElementById('ownerTriggerBtn'),
         ownerTriggerIcon: document.getElementById('ownerTriggerIcon'),
@@ -8029,17 +8071,22 @@
       async function fetchManifestFromGitHub(cfg) {
         const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodePathSegments(MANIFEST_PATH)}?ref=${encodeURIComponent(cfg.branch)}`;
         const res = await fetch(url, { headers: githubHeaders(cfg.token, false), cache: 'no-store' });
-        if (res.status === 404) return { folders: [], items: [], sha: null };
+        if (res.status === 404) return { folders: [], items: [], folderLabels: {}, sha: null };
         if (!res.ok) throw await parseGitHubError(res, 'Failed to fetch public/data/manifest.json from GitHub.');
         const data = await res.json();
         const decoded = data.content ? base64ToUtf8(data.content) : '[]';
-        let parsedDoc = { folders: [], items: [] };
+        let parsedDoc = { folders: [], items: [], folderLabels: {} };
         try {
           parsedDoc = parseManifestDocumentText(decoded, 'application/json');
         } catch (e) {
-          parsedDoc = { folders: [], items: [] };
+          parsedDoc = { folders: [], items: [], folderLabels: {} };
         }
-        return { folders: parsedDoc.folders, items: parsedDoc.items, sha: data.sha || null };
+        return {
+          folders: parsedDoc.folders,
+          items: parsedDoc.items,
+          folderLabels: parsedDoc.folderLabels || {},
+          sha: data.sha || null
+        };
       }
 
       async function putFileToGitHub(cfg, repoPath, base64Content, commitMessage, sha) {
@@ -8076,27 +8123,31 @@
 
       async function updateManifestDocumentWithRetry(cfg, transformDocFn, commitMessage) {
         return retryOnConflict(async () => {
-          const { folders, items, sha } = await fetchManifestFromGitHub(cfg);
+          const { folders, items, folderLabels, sha } = await fetchManifestFromGitHub(cfg);
           const nextDoc = transformDocFn({
             folders: (folders || []).map((f) => ({ ...f })),
-            items: (items || []).slice()
+            items: (items || []).slice(),
+            folderLabels: { ...(folderLabels || {}) }
           });
+          const nextFolders = nextDoc.folders || [];
+          const nextItems = nextDoc.items || [];
+          const nextLabels = nextDoc.folderLabels !== undefined ? nextDoc.folderLabels : (folderLabels || {});
           const wsH = global.StudyHubHelpers;
           const payload = wsH && typeof wsH.serializeManifestDocument === 'function'
-            ? wsH.serializeManifestDocument(nextDoc.folders || [], nextDoc.items || [])
-            : ((nextDoc.folders && nextDoc.folders.length > 0)
-                ? { version: 2, folders: nextDoc.folders, items: nextDoc.items || [] }
-                : (nextDoc.items || []));
+            ? wsH.serializeManifestDocument(nextFolders, nextItems, nextLabels)
+            : ((nextFolders.length > 0 || Object.keys(nextLabels).length > 0)
+                ? { version: 2, folders: nextFolders, items: nextItems, ...(Object.keys(nextLabels).length ? { folderLabels: nextLabels } : {}) }
+                : nextItems);
           const contentBase64 = utf8ToBase64(JSON.stringify(payload, null, 2) + '\n');
           await putFileToGitHub(cfg, MANIFEST_PATH, contentBase64, commitMessage, sha);
-          return { folders: nextDoc.folders || [], items: nextDoc.items || [] };
+          return { folders: nextFolders, items: nextItems, folderLabels: nextLabels };
         }, 3, 350);
       }
 
       async function updateManifestWithRetry(cfg, transformFn, commitMessage) {
         const res = await updateManifestDocumentWithRetry(
           cfg,
-          (doc) => ({ folders: doc.folders, items: transformFn(doc.items.slice()) }),
+          (doc) => ({ folders: doc.folders, items: transformFn(doc.items.slice()), folderLabels: doc.folderLabels }),
           commitMessage
         );
         return res.items;
@@ -10570,6 +10621,7 @@
           const doc = await fetchManifestFromGitHub(state.ownerConfig);
           state.folders = Array.isArray(doc.folders) ? doc.folders : [];
           state.items = Array.isArray(doc.items) ? doc.items : [];
+          state.folderLabels = doc.folderLabels && typeof doc.folderLabels === 'object' ? doc.folderLabels : {};
           state.loadError = null;
           renderAll();
         } catch (e) {}
@@ -10599,6 +10651,7 @@
           if (res.status === 404) {
             state.folders = [];
             state.items = [];
+            state.folderLabels = {};
           } else if (!res.ok) {
             throw new Error(`Could not load test library (HTTP ${res.status}).`);
           } else {
@@ -10607,11 +10660,13 @@
             const doc = parseManifestDocumentText(text, contentType);
             state.folders = doc.folders;
             state.items = doc.items;
+            state.folderLabels = doc.folderLabels || {};
           }
         } catch (err) {
           state.loadError = err && err.message ? err.message : 'Unable to fetch test library.';
           state.folders = [];
           state.items = [];
+          state.folderLabels = {};
         } finally {
           state.loading = false;
           renderAll();
@@ -10692,6 +10747,7 @@
             els.topbarOwnerBtn.setAttribute('title', 'Owner Mode (locked)');
           }
         }
+        renderOwnerFmBar();
       }
 
       function renderSummaryMeta() {
@@ -10980,8 +11036,23 @@
           if (state.ownerConfig) {
             items.push({ separator: true });
             items.push({
+              label: 'Rename',
+              icon: ICONS.edit,
+              onSelect: () => openFolderActionModal({ mode: 'rename-item', itemId: item.id, initialName: itemTitle })
+            });
+            items.push({
+              label: 'Cut',
+              icon: ICONS.cut,
+              onSelect: () => fmSetClipboard('item', 'cut', item.id, itemTitle)
+            });
+            items.push({
+              label: 'Copy',
+              icon: ICONS.copy,
+              onSelect: () => fmSetClipboard('item', 'copy', item.id, itemTitle)
+            });
+            items.push({
               label: 'Move to…',
-              icon: ICONS.folder || ICONS.edit,
+              icon: ICONS.folder,
               onSelect: () => openMoveItemModal(item)
             });
             items.push({
@@ -11000,6 +11071,7 @@
         };
 
         attachCardContextMenu(card, itemTitle, buildTestMenuItems);
+        fmApplyCardState(card, 'item', item.id, itemTitle);
 
         card.appendChild(body);
         card.appendChild(footer);
@@ -11264,7 +11336,7 @@
         'recall-decks': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>'
       };
 
-      function getWorkspaceSubjectLabel(subId) {
+      function getWorkspaceSubjectDefaultLabel(subId) {
         const wsH = global.StudyHubHelpers;
         if (wsH && typeof wsH.getSubjectDisplayLabel === 'function') {
           return wsH.getSubjectDisplayLabel(subId);
@@ -11272,12 +11344,314 @@
         return subId;
       }
 
-      function getWorkspaceSubFolderMeta(subFolderId) {
+      function getWorkspaceSubjectLabel(subId) {
+        const fallback = getWorkspaceSubjectDefaultLabel(subId);
         const wsH = global.StudyHubHelpers;
-        if (wsH && typeof wsH.getSubFolderMeta === 'function') {
-          return wsH.getSubFolderMeta(subFolderId);
+        if (wsH && typeof wsH.getFolderDisplayLabel === 'function') {
+          return wsH.getFolderDisplayLabel(state.folderLabels, `subject:${subId}`, fallback);
         }
-        return { id: subFolderId, label: subFolderId, description: '', accentKey: 'blue' };
+        return fallback;
+      }
+
+      function getWorkspaceSubFolderMeta(subFolderId, subjectId) {
+        const wsH = global.StudyHubHelpers;
+        const base = wsH && typeof wsH.getSubFolderMeta === 'function'
+          ? wsH.getSubFolderMeta(subFolderId)
+          : { id: subFolderId, label: subFolderId, description: '', accentKey: 'blue' };
+        if (subjectId && wsH && typeof wsH.getFolderDisplayLabel === 'function') {
+          const custom = wsH.getFolderDisplayLabel(state.folderLabels, `subfolder:${subjectId}:${subFolderId}`, base.label);
+          if (custom !== base.label) {
+            return { ...base, defaultLabel: base.label, label: custom };
+          }
+        }
+        return { ...base, defaultLabel: base.label };
+      }
+
+      /* --- Owner Mode OS File Manager Core Actions (Undo/Redo, Cut/Copy/Paste) --- */
+      function fmGetCurrentSnapshot(label) {
+        return {
+          label: String(label || 'Change'),
+          folders: (state.folders || []).map((f) => ({ ...f })),
+          items: (state.items || []).map((it) => ({ ...it })),
+          folderLabels: { ...(state.folderLabels || {}) }
+        };
+      }
+
+      function renderOwnerFmBar() {
+        if (!els.ownerFmBar) return;
+        const show = Boolean(state.ownerConfig) && state.activeTab === 'tests' && !state.loadError;
+        els.ownerFmBar.hidden = !show;
+        if (!show) return;
+
+        const undoTop = state.fmUndoStack.length > 0 ? state.fmUndoStack[state.fmUndoStack.length - 1] : null;
+        const redoTop = state.fmRedoStack.length > 0 ? state.fmRedoStack[state.fmRedoStack.length - 1] : null;
+        if (els.fmUndoBtn) {
+          els.fmUndoBtn.disabled = state.fmBusy || !undoTop;
+          els.fmUndoBtn.title = undoTop ? `Undo: ${undoTop.label} (Ctrl/Cmd+Z)` : 'Undo (Ctrl/Cmd+Z)';
+        }
+        if (els.fmRedoBtn) {
+          els.fmRedoBtn.disabled = state.fmBusy || !redoTop;
+          els.fmRedoBtn.title = redoTop ? `Redo: ${redoTop.label} (Ctrl/Cmd+Shift+Z)` : 'Redo (Ctrl/Cmd+Shift+Z)';
+        }
+
+        const clip = state.fmClipboard;
+        if (els.fmClipboardPill) {
+          els.fmClipboardPill.hidden = !clip;
+          if (clip) {
+            els.fmClipboardPill.classList.toggle('is-cut', clip.mode === 'cut');
+            if (els.fmClipboardBadge) els.fmClipboardBadge.textContent = clip.mode === 'cut' ? 'Cut' : 'Copied';
+            if (els.fmClipboardName) els.fmClipboardName.textContent = clip.label || 'Item';
+            if (els.fmPasteHereBtn) {
+              els.fmPasteHereBtn.disabled = state.fmBusy;
+              const dest = fmGetCurrentPasteTarget();
+              els.fmPasteHereBtn.title = `Paste into ${dest.label} (Ctrl/Cmd+V)`;
+            }
+          }
+        }
+      }
+
+      function fmApplyCardState(el, kind, id, label, extra) {
+        if (!el) return;
+        const clip = state.fmClipboard;
+        const isCut = Boolean(state.ownerConfig && clip && clip.mode === 'cut' && clip.kind === kind && clip.id === id);
+        el.classList.toggle('is-fm-cut', isCut);
+        if (isCut) el.dataset.ownerCut = 'true';
+        else delete el.dataset.ownerCut;
+        const sel = state.fmSelectedTarget;
+        const isSel = Boolean(state.ownerConfig && sel && sel.kind === kind && sel.id === id);
+        el.classList.toggle('is-fm-selected', isSel);
+        if (state.ownerConfig) {
+          el.addEventListener('contextmenu', () => {
+            state.fmSelectedTarget = { kind, id, label, ...(extra || {}) };
+          }, { capture: true });
+          el.addEventListener('focusin', () => {
+            state.fmSelectedTarget = { kind, id, label, ...(extra || {}) };
+          });
+        }
+      }
+
+      function fmSetClipboard(kind, mode, id, label) {
+        if (!state.ownerConfig) return;
+        state.fmClipboard = { kind, mode, id, label: label || 'Item' };
+        state.fmSelectedTarget = { kind, id, label: label || 'Item' };
+        renderOwnerFmBar();
+        renderLibrary();
+        showToast(`${mode === 'cut' ? 'Cut' : 'Copied'} "${label || 'Item'}" — open destination & press Paste (⌘V)`);
+      }
+
+      function fmClearClipboard(silent) {
+        if (!state.fmClipboard) return;
+        state.fmClipboard = null;
+        renderOwnerFmBar();
+        renderLibrary();
+        if (!silent) showToast('Clipboard cleared');
+      }
+
+      function fmGetCurrentPasteTarget() {
+        if (state.workspace.virtualFolderId) {
+          const vf = (state.folders || []).find((f) => f.id === state.workspace.virtualFolderId);
+          if (vf) {
+            return {
+              folderId: vf.id,
+              parentId: vf.parentId ? vf.parentId : vf.id,
+              subject: resolveParentSubjectForFolder(vf) || null,
+              parentSubject: resolveParentSubjectForFolder(vf) || null,
+              label: vf.name
+            };
+          }
+        }
+        if (state.workspace.subject) {
+          const subLabel = getWorkspaceSubjectLabel(state.workspace.subject);
+          return {
+            folderId: null,
+            parentId: null,
+            subject: state.workspace.subject,
+            parentSubject: state.workspace.subject,
+            label: state.workspace.subFolder
+              ? `${subLabel} › ${getWorkspaceSubFolderMeta(state.workspace.subFolder, state.workspace.subject).label}`
+              : subLabel
+          };
+        }
+        return { folderId: null, parentId: null, subject: null, parentSubject: null, label: 'Library Root' };
+      }
+
+      async function commitOwnerManifestChange(label, transformDocFn, opts) {
+        if (!state.ownerConfig) return null;
+        const wsH = global.StudyHubHelpers;
+        const beforeSnap = fmGetCurrentSnapshot(label);
+        state.fmBusy = true;
+        renderOwnerFmBar();
+        try {
+          const res = await updateManifestDocumentWithRetry(
+            state.ownerConfig,
+            transformDocFn,
+            label
+          );
+          if (!(opts && opts.skipHistory) && wsH && typeof wsH.pushHistorySnapshot === 'function') {
+            const hist = wsH.pushHistorySnapshot(state.fmUndoStack, state.fmRedoStack, beforeSnap, 25);
+            state.fmUndoStack = hist.undoStack;
+            state.fmRedoStack = hist.redoStack;
+          }
+          state.folders = res.folders;
+          state.items = res.items;
+          state.folderLabels = res.folderLabels || {};
+          return res;
+        } finally {
+          state.fmBusy = false;
+          renderOwnerFmBar();
+        }
+      }
+
+      async function handleFmUndo() {
+        if (!state.ownerConfig || state.fmBusy || state.fmUndoStack.length === 0) return;
+        const wsH = global.StudyHubHelpers;
+        if (!wsH || typeof wsH.popUndoSnapshot !== 'function') return;
+        const current = fmGetCurrentSnapshot('Current');
+        const popped = wsH.popUndoSnapshot(state.fmUndoStack, state.fmRedoStack, current, 25);
+        if (!popped) return;
+        state.fmBusy = true;
+        renderOwnerFmBar();
+        try {
+          const snap = popped.snapshot;
+          const res = await updateManifestDocumentWithRetry(
+            state.ownerConfig,
+            () => ({ folders: snap.folders, items: snap.items, folderLabels: snap.folderLabels }),
+            `Undo: ${snap.label}`
+          );
+          state.fmUndoStack = popped.undoStack;
+          state.fmRedoStack = popped.redoStack;
+          state.folders = res.folders;
+          state.items = res.items;
+          state.folderLabels = res.folderLabels || {};
+          renderAll();
+          showToast(`Undid "${snap.label}"`);
+        } catch (err) {
+          showToast(err && err.message ? err.message : 'Undo failed', 'error');
+        } finally {
+          state.fmBusy = false;
+          renderOwnerFmBar();
+        }
+      }
+
+      async function handleFmRedo() {
+        if (!state.ownerConfig || state.fmBusy || state.fmRedoStack.length === 0) return;
+        const wsH = global.StudyHubHelpers;
+        if (!wsH || typeof wsH.popRedoSnapshot !== 'function') return;
+        const current = fmGetCurrentSnapshot('Current');
+        const popped = wsH.popRedoSnapshot(state.fmUndoStack, state.fmRedoStack, current, 25);
+        if (!popped) return;
+        state.fmBusy = true;
+        renderOwnerFmBar();
+        try {
+          const snap = popped.snapshot;
+          const res = await updateManifestDocumentWithRetry(
+            state.ownerConfig,
+            () => ({ folders: snap.folders, items: snap.items, folderLabels: snap.folderLabels }),
+            `Redo: ${snap.label}`
+          );
+          state.fmUndoStack = popped.undoStack;
+          state.fmRedoStack = popped.redoStack;
+          state.folders = res.folders;
+          state.items = res.items;
+          state.folderLabels = res.folderLabels || {};
+          renderAll();
+          showToast(`Redid "${snap.label}"`);
+        } catch (err) {
+          showToast(err && err.message ? err.message : 'Redo failed', 'error');
+        } finally {
+          state.fmBusy = false;
+          renderOwnerFmBar();
+        }
+      }
+
+      async function fmPasteInto(targetOverride) {
+        const clip = state.fmClipboard;
+        if (!state.ownerConfig || !clip || state.fmBusy) return;
+        const wsH = global.StudyHubHelpers;
+        const dest = targetOverride || fmGetCurrentPasteTarget();
+        const destLabel = dest.label || 'Destination';
+        try {
+          if (clip.kind === 'item') {
+            if (clip.mode === 'cut') {
+              await commitOwnerManifestChange(
+                `Move "${clip.label}" to ${destLabel}`,
+                (doc) => {
+                  const out = wsH.moveManifestItemToTarget(doc.folders, doc.items, clip.id, {
+                    folderId: dest.folderId || null,
+                    subject: dest.subject || null
+                  });
+                  if (!out.ok) throw new Error(out.error || 'Could not move item.');
+                  return { folders: doc.folders, items: out.items, folderLabels: doc.folderLabels };
+                }
+              );
+              state.fmClipboard = null;
+              renderAll();
+              showToast(`Moved "${clip.label}" to ${destLabel}`);
+            } else {
+              let createdTitle = clip.label;
+              await commitOwnerManifestChange(
+                `Copy "${clip.label}" to ${destLabel}`,
+                (doc) => {
+                  const out = wsH.duplicateManifestItem(
+                    doc.folders,
+                    doc.items,
+                    clip.id,
+                    { folderId: dest.folderId || null, subject: dest.subject || null },
+                    generateId('item'),
+                    new Date().toISOString()
+                  );
+                  if (!out.ok) throw new Error(out.error || 'Could not copy item.');
+                  createdTitle = (out.created && out.created.title) || clip.label;
+                  return { folders: doc.folders, items: out.items, folderLabels: doc.folderLabels };
+                }
+              );
+              renderAll();
+              showToast(`Pasted "${createdTitle}" into ${destLabel}`);
+            }
+          } else if (clip.kind === 'folder') {
+            if (clip.mode === 'cut') {
+              await commitOwnerManifestChange(
+                `Move folder "${clip.label}" to ${destLabel}`,
+                (doc) => {
+                  const out = wsH.moveVirtualFolderToTarget(doc.folders, doc.items, clip.id, {
+                    parentId: dest.parentId || null,
+                    parentSubject: dest.parentSubject || dest.subject || null
+                  });
+                  if (!out.ok) throw new Error(out.error || 'Could not move folder.');
+                  return { folders: out.folders, items: out.items, folderLabels: doc.folderLabels };
+                }
+              );
+              state.fmClipboard = null;
+              renderAll();
+              showToast(`Moved folder "${clip.label}" to ${destLabel}`);
+            } else {
+              let createdName = clip.label;
+              await commitOwnerManifestChange(
+                `Copy folder "${clip.label}" to ${destLabel}`,
+                (doc) => {
+                  const out = wsH.duplicateVirtualFolderToTarget(
+                    doc.folders,
+                    doc.items,
+                    clip.id,
+                    {
+                      parentId: dest.parentId || null,
+                      parentSubject: dest.parentSubject || dest.subject || null
+                    },
+                    (prefix) => generateId(prefix || 'item'),
+                    new Date().toISOString()
+                  );
+                  if (!out.ok) throw new Error(out.error || 'Could not copy folder.');
+                  createdName = (out.created && out.created.name) || clip.label;
+                  return { folders: out.folders, items: out.items, folderLabels: doc.folderLabels };
+                }
+              );
+              renderAll();
+              showToast(`Pasted folder "${createdName}" into ${destLabel}`);
+            }
+          }
+        } catch (err) {
+          showToast(err && err.message ? err.message : 'Paste failed', 'error');
+        }
       }
 
       function getWorkspaceSubjectAccent(subId) {
@@ -11366,16 +11740,31 @@
           els.folderActionTitle.textContent = 'Rename Folder';
           els.folderActionHint.textContent = 'Renaming updates folder path labels automatically — all items inside stay intact.';
           els.folderActionNameInput.value = opts.initialName || '';
+          els.folderActionNameInput.required = true;
+          els.folderActionSaveBtn.textContent = 'Save Name';
+        } else if (opts.mode === 'rename-label') {
+          els.folderActionTitle.textContent = 'Rename Display Name';
+          els.folderActionHint.textContent = `Customizes how this folder appears everywhere. Leave blank to restore default ("${opts.defaultLabel || ''}").`;
+          els.folderActionNameInput.value = opts.initialName || '';
+          els.folderActionNameInput.required = false;
+          els.folderActionSaveBtn.textContent = 'Save Name';
+        } else if (opts.mode === 'rename-item') {
+          els.folderActionTitle.textContent = 'Rename Item';
+          els.folderActionHint.textContent = 'Updates the display title in manifest.json — the underlying JSON file link never breaks.';
+          els.folderActionNameInput.value = opts.initialName || '';
+          els.folderActionNameInput.required = true;
           els.folderActionSaveBtn.textContent = 'Save Name';
         } else if (opts.mode === 'subfolder') {
           els.folderActionTitle.textContent = 'New Subfolder';
           els.folderActionHint.textContent = `Creating a subfolder inside "${opts.parentLabel || 'Folder'}". Max depth is 2 levels.`;
           els.folderActionNameInput.value = '';
+          els.folderActionNameInput.required = true;
           els.folderActionSaveBtn.textContent = 'Create Subfolder';
         } else {
           els.folderActionTitle.textContent = 'New Folder';
           els.folderActionHint.textContent = 'Virtual folders live in public/data/manifest.json — files stay flat in public/files/ so direct links never break.';
           els.folderActionNameInput.value = '';
+          els.folderActionNameInput.required = true;
           els.folderActionSaveBtn.textContent = 'Create Folder';
         }
         openModal('folderActionModalBackdrop');
@@ -11388,8 +11777,8 @@
         const wsH = global.StudyHubHelpers;
         const action = state.folderAction;
         const rawName = String(els.folderActionNameInput.value || '').trim();
-        if (!rawName) {
-          setAlertBox(els.folderActionStatus, 'error', 'Folder name cannot be empty.');
+        if (!rawName && action.mode !== 'rename-label') {
+          setAlertBox(els.folderActionStatus, 'error', 'Name cannot be empty.');
           return;
         }
         els.folderActionSaveBtn.disabled = true;
@@ -11398,27 +11787,49 @@
 
         try {
           if (action.mode === 'rename') {
-            const res = await updateManifestDocumentWithRetry(
-              state.ownerConfig,
+            await commitOwnerManifestChange(
+              `Rename folder to ${rawName}`,
               (doc) => {
                 const out = wsH.renameVirtualFolder(doc.folders, doc.items, action.folderId, rawName);
                 if (!out.ok) throw new Error(out.error || 'Could not rename folder.');
-                return { folders: out.folders, items: out.items };
-              },
-              `Rename folder to ${rawName}`
+                return { folders: out.folders, items: out.items, folderLabels: doc.folderLabels };
+              }
             );
-            state.folders = res.folders;
-            state.items = res.items;
             showToast(`Renamed folder to "${rawName}"`);
+          } else if (action.mode === 'rename-label') {
+            const nextDisplay = rawName || action.defaultLabel || 'Folder';
+            await commitOwnerManifestChange(
+              rawName ? `Rename "${action.defaultLabel || action.labelKey}" to "${rawName}"` : `Reset folder name to "${nextDisplay}"`,
+              (doc) => {
+                const nextLabels = wsH.setFolderDisplayLabel(
+                  doc.folderLabels,
+                  action.labelKey,
+                  rawName,
+                  action.defaultLabel
+                );
+                return { folders: doc.folders, items: doc.items, folderLabels: nextLabels };
+              }
+            );
+            showToast(rawName ? `Renamed to "${rawName}"` : `Restored default name "${nextDisplay}"`);
+          } else if (action.mode === 'rename-item') {
+            await commitOwnerManifestChange(
+              `Rename item to ${rawName}`,
+              (doc) => {
+                const out = wsH.renameManifestItem(doc.items, action.itemId, rawName);
+                if (!out.ok) throw new Error(out.error || 'Could not rename item.');
+                return { folders: doc.folders, items: out.items, folderLabels: doc.folderLabels };
+              }
+            );
+            showToast(`Renamed to "${rawName}"`);
           } else {
             let createdFolder = null;
-            const res = await updateManifestDocumentWithRetry(
-              state.ownerConfig,
+            await commitOwnerManifestChange(
+              `Create folder: ${rawName}`,
               (doc) => {
                 let targetParentId = action.parentId || null;
                 let curFolders = doc.folders;
                 if (!targetParentId && action.parentSubjectId) {
-                  const ensured = wsH.ensureVirtualFolderPath(curFolders, getWorkspaceSubjectLabel(action.parentSubjectId));
+                  const ensured = wsH.ensureVirtualFolderPath(curFolders, getWorkspaceSubjectDefaultLabel(action.parentSubjectId));
                   curFolders = ensured.folders;
                   targetParentId = ensured.folderId;
                 }
@@ -11432,12 +11843,9 @@
                   );
                   createdFolder = { ...createdFolder, parentSubject: action.parentSubjectId };
                 }
-                return { folders: finalFolders, items: doc.items };
-              },
-              `Create folder: ${rawName}`
+                return { folders: finalFolders, items: doc.items, folderLabels: doc.folderLabels };
+              }
             );
-            state.folders = res.folders;
-            state.items = res.items;
             showToast(createdFolder ? `Created folder "${createdFolder.name}"` : 'Folder created');
           }
           closeModal('folderActionModalBackdrop');
@@ -11447,7 +11855,7 @@
           setAlertBox(els.folderActionStatus, 'error', err && err.message ? err.message : 'Could not update folders.');
         } finally {
           els.folderActionSaveBtn.disabled = false;
-          els.folderActionSaveBtn.textContent = action.mode === 'rename' ? 'Save Name' : 'Create Folder';
+          els.folderActionSaveBtn.textContent = (action.mode === 'rename' || action.mode === 'rename-label' || action.mode === 'rename-item') ? 'Save Name' : 'Create Folder';
         }
       }
 
@@ -11475,16 +11883,13 @@
         els.confirmFolderDeleteBtn.textContent = 'Removing...';
         setAlertBox(els.folderDeleteStatus, null, '');
         try {
-          const res = await updateManifestDocumentWithRetry(
-            state.ownerConfig,
+          await commitOwnerManifestChange(
+            `Remove virtual folder: ${target.name}`,
             (doc) => {
               const out = wsH.deleteVirtualFolderSafe(doc.folders, doc.items, target.id);
-              return { folders: out.folders, items: out.items };
-            },
-            `Remove virtual folder: ${target.name}`
+              return { folders: out.folders, items: out.items, folderLabels: doc.folderLabels };
+            }
           );
-          state.folders = res.folders;
-          state.items = res.items;
           if (state.workspace.virtualFolderId === target.id) {
             const parentSub = resolveParentSubjectForFolder(target);
             if (parentSub) {
@@ -11557,16 +11962,14 @@
         setAlertBox(els.moveItemStatus, null, '');
         els.moveItemList.querySelectorAll('button').forEach((b) => { b.disabled = true; });
         try {
-          const res = await updateManifestDocumentWithRetry(
-            state.ownerConfig,
+          await commitOwnerManifestChange(
+            `Move "${item.title || item.filename}"`,
             (doc) => ({
               folders: doc.folders,
-              items: wsH.moveItemToFolder(doc.folders, doc.items, item.id, targetFolderId)
-            }),
-            `Move "${item.title || item.filename}"`
+              items: wsH.moveItemToFolder(doc.folders, doc.items, item.id, targetFolderId),
+              folderLabels: doc.folderLabels
+            })
           );
-          state.folders = res.folders;
-          state.items = res.items;
           closeModal('moveItemModalBackdrop');
           renderAll();
           const destLabel = targetFolderId ? wsH.buildFolderPathLabel(state.folders, targetFolderId) : 'Default Subject View';
@@ -11609,7 +12012,7 @@
             if (!folder.parentId) {
               menuItems.push({
                 label: 'New Subfolder',
-                icon: ICONS.plus || ICONS.edit,
+                icon: ICONS.plus,
                 onSelect: () => openFolderActionModal({ mode: 'subfolder', parentId: folder.id, parentLabel: folder.name })
               });
             }
@@ -11619,6 +12022,29 @@
               onSelect: () => openFolderActionModal({ mode: 'rename', folderId: folder.id, initialName: folder.name })
             });
             menuItems.push({
+              label: 'Cut',
+              icon: ICONS.cut,
+              onSelect: () => fmSetClipboard('folder', 'cut', folder.id, folder.name)
+            });
+            menuItems.push({
+              label: 'Copy',
+              icon: ICONS.copy,
+              onSelect: () => fmSetClipboard('folder', 'copy', folder.id, folder.name)
+            });
+            if (state.fmClipboard && !(state.fmClipboard.kind === 'folder' && state.fmClipboard.id === folder.id)) {
+              menuItems.push({
+                label: 'Paste Here',
+                icon: ICONS.paste,
+                onSelect: () => fmPasteInto({
+                  folderId: folder.id,
+                  parentId: folder.parentId ? folder.parentId : folder.id,
+                  subject: resolveParentSubjectForFolder(folder) || null,
+                  parentSubject: resolveParentSubjectForFolder(folder) || null,
+                  label: folder.name
+                })
+              });
+            }
+            menuItems.push({
               label: 'Delete Folder',
               icon: ICONS.trash,
               danger: true,
@@ -11627,6 +12053,7 @@
           }
           return menuItems;
         });
+        fmApplyCardState(card, 'folder', folder.id, folder.name);
         return card;
       }
 
@@ -11719,7 +12146,7 @@
                 : null
             });
             if (state.workspace.subFolder) {
-              const sfMeta = getWorkspaceSubFolderMeta(state.workspace.subFolder);
+              const sfMeta = getWorkspaceSubFolderMeta(state.workspace.subFolder, state.workspace.subject);
               crumbs.push({ label: sfMeta.label, onClick: null });
             }
           }
@@ -11881,8 +12308,23 @@
           if (state.ownerConfig) {
             items.push({ separator: true });
             items.push({
+              label: 'Rename',
+              icon: ICONS.edit,
+              onSelect: () => openFolderActionModal({ mode: 'rename-item', itemId: item.id, initialName: itemTitle })
+            });
+            items.push({
+              label: 'Cut',
+              icon: ICONS.cut,
+              onSelect: () => fmSetClipboard('item', 'cut', item.id, itemTitle)
+            });
+            items.push({
+              label: 'Copy',
+              icon: ICONS.copy,
+              onSelect: () => fmSetClipboard('item', 'copy', item.id, itemTitle)
+            });
+            items.push({
               label: 'Move to…',
-              icon: ICONS.folder || ICONS.edit,
+              icon: ICONS.folder,
               onSelect: () => openMoveItemModal(item)
             });
             items.push({
@@ -11901,6 +12343,7 @@
         };
 
         attachCardContextMenu(card, itemTitle, buildRecallMenuItems);
+        fmApplyCardState(card, 'item', item.id, itemTitle);
         card.append(body, footer);
         return card;
       }
@@ -12138,6 +12581,7 @@
       function renderLibrary() {
         renderBreadcrumbs();
         renderViewToggleChrome();
+        renderOwnerFmBar();
         els.libraryGrid.textContent = '';
 
         const wsH = global.StudyHubHelpers;
@@ -12213,13 +12657,14 @@
             els.wsSubjectFoldersGrid.textContent = '';
             const frag = document.createDocumentFragment();
             summaries.forEach((s, idx) => {
+              const displaySubLabel = getWorkspaceSubjectLabel(s.meta.id);
               const card = document.createElement('button');
               card.type = 'button';
               card.className = 'ws-folder-card ws-folder-card--subject ws-card-stagger' + (s.totalItems === 0 ? ' is-empty' : '');
               card.style.setProperty('--stagger-idx', String(Math.min(idx, 8)));
               card.dataset.subjectFolder = s.meta.id;
               card.dataset.accent = s.meta.accentKey;
-              card.setAttribute('aria-label', `Open ${s.meta.label} folder (${s.totalItems} items)`);
+              card.setAttribute('aria-label', `Open ${displaySubLabel} folder (${s.totalItems} items)`);
               card.addEventListener('click', () => navigateWorkspace(s.meta.id, null, 'folders'));
 
               const iconWrap = document.createElement('span');
@@ -12230,17 +12675,17 @@
               body.className = 'ws-folder-body';
               const h3 = document.createElement('h3');
               h3.className = 'ws-folder-name';
-              h3.textContent = s.meta.label;
+              h3.textContent = displaySubLabel;
               const meta = document.createElement('span');
               meta.className = 'ws-folder-meta';
               meta.textContent = s.subtitle;
               body.append(h3, meta);
 
               card.append(iconWrap, body);
-              attachCardContextMenu(card, s.meta.label, () => {
+              attachCardContextMenu(card, displaySubLabel, () => {
                 const m = [
                   {
-                    label: `Open ${s.meta.label}`,
+                    label: `Open ${displaySubLabel}`,
                     icon: ICONS.play,
                     onSelect: () => navigateWorkspace(s.meta.id, null, 'folders')
                   },
@@ -12251,7 +12696,7 @@
                       try {
                         const url = new URL('./', window.location.href).href + '#folder/' + encodeURIComponent(s.meta.id);
                         await copyTextToClipboard(url);
-                        showToast(`${s.meta.label} folder link copied`);
+                        showToast(`${displaySubLabel} folder link copied`);
                       } catch (e) {
                         showToast('Could not copy link', 'error');
                       }
@@ -12262,12 +12707,36 @@
                   m.push({ separator: true });
                   m.push({
                     label: 'New Subfolder',
-                    icon: ICONS.plus || ICONS.edit,
-                    onSelect: () => openFolderActionModal({ mode: 'subfolder', parentId: null, parentSubjectId: s.meta.id, parentLabel: s.meta.label })
+                    icon: ICONS.plus,
+                    onSelect: () => openFolderActionModal({ mode: 'subfolder', parentId: null, parentSubjectId: s.meta.id, parentLabel: displaySubLabel })
                   });
+                  m.push({
+                    label: 'Rename',
+                    icon: ICONS.edit,
+                    onSelect: () => openFolderActionModal({
+                      mode: 'rename-label',
+                      labelKey: `subject:${s.meta.id}`,
+                      defaultLabel: s.meta.label,
+                      initialName: displaySubLabel
+                    })
+                  });
+                  if (state.fmClipboard) {
+                    m.push({
+                      label: 'Paste Here',
+                      icon: ICONS.paste,
+                      onSelect: () => fmPasteInto({
+                        folderId: null,
+                        parentId: null,
+                        subject: s.meta.id,
+                        parentSubject: s.meta.id,
+                        label: displaySubLabel
+                      })
+                    });
+                  }
                 }
                 return m;
               });
+              fmApplyCardState(card, 'subject', s.meta.id, displaySubLabel, { defaultLabel: s.meta.label });
               frag.appendChild(card);
             });
             els.wsSubjectFoldersGrid.appendChild(frag);
@@ -12335,7 +12804,7 @@
               return true;
             });
 
-        const activeSfMeta = activeSubFolder ? getWorkspaceSubFolderMeta(activeSubFolder) : null;
+        const activeSfMeta = activeSubFolder ? getWorkspaceSubFolderMeta(activeSubFolder, subjectId) : null;
         const parentSubForVf = activeVf ? resolveParentSubjectForFolder(activeVf) : null;
         const folderAccent = activeVf
           ? (activeVf.color || (parentSubForVf ? getWorkspaceSubjectAccent(parentSubForVf) : 'slate'))
@@ -12419,13 +12888,15 @@
                 if (iw) iw.innerHTML = buildColoredFolderSvg(sf.accentKey, 66, sf.label);
                 frag.appendChild(vCard);
               } else {
+                const sfMetaDisp = getWorkspaceSubFolderMeta(sf.subFolderId, subjectId);
+                const sfDispLabel = sfMetaDisp.label || sf.label;
                 const card = document.createElement('button');
                 card.type = 'button';
                 card.className = 'ws-folder-card ws-folder-card--subfolder ws-card-stagger';
                 card.style.setProperty('--stagger-idx', String(Math.min(idx, 8)));
                 card.dataset.subFolder = sf.subFolderId;
                 card.dataset.accent = sf.accentKey;
-                card.setAttribute('aria-label', `Open ${sf.label} (${sf.subtitle})`);
+                card.setAttribute('aria-label', `Open ${sfDispLabel} (${sf.subtitle})`);
                 card.addEventListener('click', () => navigateWorkspace(subjectId, sf.subFolderId, 'folders'));
 
                 const iconWrap = document.createElement('span');
@@ -12436,33 +12907,67 @@
                 body.className = 'ws-folder-body';
                 const h3 = document.createElement('h3');
                 h3.className = 'ws-folder-name';
-                h3.textContent = sf.label;
+                h3.textContent = sfDispLabel;
                 const meta = document.createElement('span');
                 meta.className = 'ws-folder-meta';
                 meta.textContent = sf.subtitle;
                 body.append(h3, meta);
 
                 card.append(iconWrap, body);
-                attachCardContextMenu(card, sf.label, () => [
-                  {
-                    label: `Open ${sf.label}`,
-                    icon: ICONS.play,
-                    onSelect: () => navigateWorkspace(subjectId, sf.subFolderId, 'folders')
-                  },
-                  {
-                    label: 'Copy Folder Link',
-                    icon: ICONS.link,
-                    onSelect: async () => {
-                      try {
-                        const url = new URL('./', window.location.href).href + '#folder/' + encodeURIComponent(subjectId) + '/' + encodeURIComponent(sf.subFolderId);
-                        await copyTextToClipboard(url);
-                        showToast(`${sf.label} link copied`);
-                      } catch (e) {
-                        showToast('Could not copy link', 'error');
+                attachCardContextMenu(card, sfDispLabel, () => {
+                  const m = [
+                    {
+                      label: `Open ${sfDispLabel}`,
+                      icon: ICONS.play,
+                      onSelect: () => navigateWorkspace(subjectId, sf.subFolderId, 'folders')
+                    },
+                    {
+                      label: 'Copy Folder Link',
+                      icon: ICONS.link,
+                      onSelect: async () => {
+                        try {
+                          const url = new URL('./', window.location.href).href + '#folder/' + encodeURIComponent(subjectId) + '/' + encodeURIComponent(sf.subFolderId);
+                          await copyTextToClipboard(url);
+                          showToast(`${sfDispLabel} link copied`);
+                        } catch (e) {
+                          showToast('Could not copy link', 'error');
+                        }
                       }
                     }
+                  ];
+                  if (state.ownerConfig) {
+                    m.push({ separator: true });
+                    m.push({
+                      label: 'Rename',
+                      icon: ICONS.edit,
+                      onSelect: () => openFolderActionModal({
+                        mode: 'rename-label',
+                        labelKey: `subfolder:${subjectId}:${sf.subFolderId}`,
+                        defaultLabel: sfMetaDisp.defaultLabel || sf.label,
+                        initialName: sfDispLabel
+                      })
+                    });
+                    if (state.fmClipboard) {
+                      m.push({
+                        label: 'Paste Here',
+                        icon: ICONS.paste,
+                        onSelect: () => fmPasteInto({
+                          folderId: null,
+                          parentId: null,
+                          subject: subjectId,
+                          parentSubject: subjectId,
+                          label: `${getWorkspaceSubjectLabel(subjectId)} › ${sfDispLabel}`
+                        })
+                      });
+                    }
                   }
-                ]);
+                  return m;
+                });
+                fmApplyCardState(card, 'subfolder', `${subjectId}:${sf.subFolderId}`, sfDispLabel, {
+                  subjectId,
+                  subFolderId: sf.subFolderId,
+                  defaultLabel: sfMetaDisp.defaultLabel || sf.label
+                });
                 frag.appendChild(card);
               }
             });
@@ -12753,8 +13258,23 @@
           if (state.ownerConfig) {
             items.push({ separator: true });
             items.push({
+              label: 'Rename',
+              icon: ICONS.edit,
+              onSelect: () => openFolderActionModal({ mode: 'rename-item', itemId: item.id, initialName: itemTitle })
+            });
+            items.push({
+              label: 'Cut',
+              icon: ICONS.cut,
+              onSelect: () => fmSetClipboard('item', 'cut', item.id, itemTitle)
+            });
+            items.push({
+              label: 'Copy',
+              icon: ICONS.copy,
+              onSelect: () => fmSetClipboard('item', 'copy', item.id, itemTitle)
+            });
+            items.push({
               label: 'Move to…',
-              icon: ICONS.folder || ICONS.edit,
+              icon: ICONS.folder,
               onSelect: () => openMoveItemModal(item)
             });
             items.push({
@@ -12773,6 +13293,7 @@
         };
 
         attachCardContextMenu(card, itemTitle, buildReaderMenuItems);
+        fmApplyCardState(card, 'item', item.id, itemTitle);
         card.append(body, footer);
         return card;
       }
@@ -14858,12 +15379,14 @@
         setAlertBox(els.editModalStatus, null, '');
 
         try {
-          const updatedItems = await updateManifestWithRetry(
-            state.ownerConfig,
-            (items) => items.map((it) => (it.id === id ? { ...it, title, subject, tags } : it)),
-            `Update test metadata: ${title}`
+          await commitOwnerManifestChange(
+            `Update test metadata: ${title}`,
+            (doc) => ({
+              folders: doc.folders,
+              items: doc.items.map((it) => (it.id === id ? { ...it, title, subject, tags } : it)),
+              folderLabels: doc.folderLabels
+            })
           );
-          state.items = updatedItems;
           closeModal('editModalBackdrop');
           renderAll();
           showToast('Test metadata updated');
@@ -14883,17 +15406,28 @@
         setAlertBox(els.deleteModalStatus, null, '');
 
         try {
-          if (target.path) {
+          const wsHDel = global.StudyHubHelpers;
+          let pathShared = false;
+          await commitOwnerManifestChange(
+            `Remove test from library: ${target.title || target.filename}`,
+            (doc) => {
+              pathShared = Boolean(
+                target.path && wsHDel && typeof wsHDel.isFilePathShared === 'function'
+                  ? wsHDel.isFilePathShared(doc.items, target.path, target.id)
+                  : false
+              );
+              return {
+                folders: doc.folders,
+                items: doc.items.filter((it) => it.id !== target.id),
+                folderLabels: doc.folderLabels
+              };
+            }
+          );
+          if (target.path && !pathShared) {
             await deleteFileFromGitHub(state.ownerConfig, toRepoPath(target.path), `Delete test: ${target.title || target.filename}`);
           }
-          const updatedItems = await updateManifestWithRetry(
-            state.ownerConfig,
-            (items) => items.filter((it) => it.id !== target.id),
-            `Remove test from library: ${target.title || target.filename}`
-          );
-          state.items = updatedItems;
           removeSessionFromStorage(target.id);
-          if (global.StudyHubHelpers && typeof global.StudyHubHelpers.evictStudyFileCache === 'function') {
+          if (!pathShared && global.StudyHubHelpers && typeof global.StudyHubHelpers.evictStudyFileCache === 'function') {
             global.StudyHubHelpers.evictStudyFileCache(target).catch(() => {});
           }
           state.deleteTarget = null;
@@ -14901,7 +15435,7 @@
           els.deleteItemPath.textContent = '';
           closeModal('deleteModalBackdrop');
           renderAll();
-          showToast('Deleted from repository and library');
+          showToast(pathShared ? 'Removed copy (original file preserved)' : 'Deleted from repository and library');
         } catch (err) {
           setAlertBox(els.deleteModalStatus, 'error', err && err.message ? err.message : 'Failed to delete test.');
         } finally {
@@ -15236,6 +15770,10 @@
             openFolderActionModal({ mode: 'create', parentId: null });
           });
         }
+        if (els.fmUndoBtn) els.fmUndoBtn.addEventListener('click', handleFmUndo);
+        if (els.fmRedoBtn) els.fmRedoBtn.addEventListener('click', handleFmRedo);
+        if (els.fmPasteHereBtn) els.fmPasteHereBtn.addEventListener('click', () => fmPasteInto());
+        if (els.fmClearClipboardBtn) els.fmClearClipboardBtn.addEventListener('click', () => fmClearClipboard());
         if (els.starredMobileBackBtn) {
           els.starredMobileBackBtn.addEventListener('click', () => {
             state.starredFilter.mobileShowingDetail = false;
@@ -15701,6 +16239,66 @@
           if (e.key === 'Escape' && els.wsContextMenu && !els.wsContextMenu.hidden) {
             closeWorkspaceContextMenu();
             return;
+          }
+
+          // Owner Mode OS File Manager Keyboard Shortcuts (ignored in inputs, modals, exams, reader, recall)
+          if (
+            state.ownerConfig &&
+            state.activeTab === 'tests' &&
+            !state.activeModalId &&
+            !state.legacy.activeTest &&
+            state.cbt.view === 'closed' &&
+            !isTyping
+          ) {
+            const mod = e.metaKey || e.ctrlKey;
+            const keyLow = e.key.toLowerCase();
+            if (e.key === 'Escape' && (state.fmClipboard || state.fmSelectedTarget)) {
+              state.fmSelectedTarget = null;
+              fmClearClipboard();
+              return;
+            }
+            if (mod && keyLow === 'z') {
+              e.preventDefault();
+              if (e.shiftKey) handleFmRedo();
+              else handleFmUndo();
+              return;
+            }
+            if (mod && !e.shiftKey && keyLow === 'y') {
+              e.preventDefault();
+              handleFmRedo();
+              return;
+            }
+            if (mod && !e.shiftKey && keyLow === 'v' && state.fmClipboard) {
+              e.preventDefault();
+              fmPasteInto();
+              return;
+            }
+            const sel = state.fmSelectedTarget;
+            if (sel) {
+              if (e.key === 'F2') {
+                e.preventDefault();
+                if (sel.kind === 'folder') {
+                  openFolderActionModal({ mode: 'rename', folderId: sel.id, initialName: sel.label });
+                } else if (sel.kind === 'item') {
+                  openFolderActionModal({ mode: 'rename-item', itemId: sel.id, initialName: sel.label });
+                } else if (sel.kind === 'subject') {
+                  openFolderActionModal({ mode: 'rename-label', labelKey: `subject:${sel.id}`, defaultLabel: sel.defaultLabel || sel.id, initialName: sel.label });
+                } else if (sel.kind === 'subfolder' && sel.subjectId && sel.subFolderId) {
+                  openFolderActionModal({ mode: 'rename-label', labelKey: `subfolder:${sel.subjectId}:${sel.subFolderId}`, defaultLabel: sel.defaultLabel || sel.label, initialName: sel.label });
+                }
+                return;
+              }
+              if (mod && !e.shiftKey && keyLow === 'x' && (sel.kind === 'item' || sel.kind === 'folder')) {
+                e.preventDefault();
+                fmSetClipboard(sel.kind, 'cut', sel.id, sel.label);
+                return;
+              }
+              if (mod && !e.shiftKey && keyLow === 'c' && (sel.kind === 'item' || sel.kind === 'folder')) {
+                e.preventDefault();
+                fmSetClipboard(sel.kind, 'copy', sel.id, sel.label);
+                return;
+              }
+            }
           }
 
           if (

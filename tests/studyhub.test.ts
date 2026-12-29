@@ -103,6 +103,17 @@ import {
   renameVirtualFolder,
   deleteVirtualFolderSafe,
   moveItemToFolder,
+  getFolderDisplayLabel,
+  setFolderDisplayLabel,
+  renameManifestItem,
+  isFilePathShared,
+  moveManifestItemToTarget,
+  duplicateManifestItem,
+  moveVirtualFolderToTarget,
+  duplicateVirtualFolderToTarget,
+  pushHistorySnapshot,
+  popUndoSnapshot,
+  popRedoSnapshot,
   buildFolderPathLabel,
   getFolderDirectItemCount,
   getFolderSubtreeItemCount,
@@ -2867,3 +2878,134 @@ test('hasQuestionSolution and conditional UI omit empty solution fallbacks', () 
   const reader = fs.readFileSync(path.resolve(process.cwd(), 'src/components/StudyReader.tsx'), 'utf8');
   assert.ok(!reader.includes('No written solution available'), 'Study Reader empty solution placeholder must be removed');
 });
+
+test('folderLabels round-trip cleanly in manifest v2 and preserve flat array when empty', () => {
+  const flatItems = [{ id: 't1', title: 'Test 1', subject: 'Physics', path: './files/t1.json' }];
+  // Empty folders + empty labels => backward-compatible flat array
+  assert.ok(Array.isArray(serializeManifestDocument([], flatItems, {})));
+
+  const labels = setFolderDisplayLabel({}, 'subject:Physics', '  Core   Physics  ', 'Physics');
+  assert.equal(getFolderDisplayLabel(labels, 'subject:Physics', 'Physics'), 'Core Physics');
+  const withSub = setFolderDisplayLabel(labels, 'subfolder:Physics:kpps-drills', 'Daily Drills', 'KPPs & Drills');
+  assert.equal(getFolderDisplayLabel(withSub, 'subfolder:Physics:kpps-drills', 'KPPs & Drills'), 'Daily Drills');
+
+  const serialized = serializeManifestDocument([], flatItems, withSub);
+  assert.ok(!Array.isArray(serialized));
+  const parsed = normalizeManifestDocument(serialized);
+  assert.deepEqual(parsed.folderLabels, {
+    'subject:Physics': 'Core Physics',
+    'subfolder:Physics:kpps-drills': 'Daily Drills',
+  });
+
+  // Clearing or matching default removes the custom override
+  const cleared = setFolderDisplayLabel(withSub, 'subject:Physics', 'Physics', 'Physics');
+  assert.equal(cleared['subject:Physics'], undefined);
+  assert.equal(getFolderDisplayLabel(cleared, 'subject:Physics', 'Physics'), 'Physics');
+});
+
+test('Owner file manager rename, cut/copy/paste, and shared-file delete safety', () => {
+  const baseFolders = ensureVirtualFolderPath([], 'Physics/Top PYQs', 'sky').folders;
+  const pyqId = baseFolders.find((f) => f.name === 'Top PYQs')!.id;
+  const mathRoot = createVirtualFolder(baseFolders, 'Mathematics', null).folders;
+  const mathId = mathRoot.find((f) => f.name === 'Mathematics')!.id;
+
+  const baseItems = [
+    {
+      id: 'i1',
+      title: 'Kinematics Set 1',
+      subject: 'Physics',
+      path: './files/kinematics.json',
+      folderId: pyqId,
+      folderPath: 'Physics/Top PYQs',
+    },
+  ];
+
+  // Rename item rejects blank and trims whitespace
+  assert.equal(renameManifestItem(baseItems, 'i1', '   ').ok, false);
+  const renamed = renameManifestItem(baseItems, 'i1', '  Kinematics   Master  ');
+  assert.equal(renamed.ok, true);
+  assert.equal(renamed.items[0].title, 'Kinematics Master');
+
+  // Copy/Paste item duplicates reference with same path and unique id + (Copy)
+  const dup1 = duplicateManifestItem(mathRoot, renamed.items, 'i1', { folderId: pyqId, subject: 'Physics' }, 'i2', '2026-01-01T00:00:00Z');
+  assert.equal(dup1.ok, true);
+  assert.equal(dup1.created?.title, 'Kinematics Master (Copy)');
+  assert.equal(dup1.created?.path, './files/kinematics.json');
+  assert.equal(isFilePathShared(dup1.items, './files/kinematics.json', 'i2'), true);
+  assert.equal(isFilePathShared(baseItems, './files/kinematics.json', 'i1'), false);
+
+  // Second copy increments cleanly to (Copy 2)
+  const dup2 = duplicateManifestItem(mathRoot, dup1.items, 'i1', { folderId: pyqId, subject: 'Physics' }, 'i3', '2026-01-02T00:00:00Z');
+  assert.equal(dup2.created?.title, 'Kinematics Master (Copy 2)');
+
+  // Cut/Paste item into Mathematics root updates subject and clears folderId
+  const movedItem = moveManifestItemToTarget(mathRoot, dup2.items, 'i2', { folderId: null, subject: 'Maths' });
+  assert.equal(movedItem.ok, true);
+  const i2After = movedItem.items.find((it) => it.id === 'i2')!;
+  assert.equal(i2After.subject, 'Maths');
+  assert.equal(i2After.folderId, undefined);
+
+  // Move virtual folder guards: cannot move into itself or nest > 2 levels
+  assert.equal(moveVirtualFolderToTarget(mathRoot, movedItem.items, pyqId, { parentId: pyqId }).ok, false);
+  const physRootId = mathRoot.find((f) => f.name === 'Physics')!.id;
+  assert.equal(moveVirtualFolderToTarget(mathRoot, movedItem.items, physRootId, { parentId: pyqId }).ok, false);
+  assert.equal(moveVirtualFolderToTarget(mathRoot, movedItem.items, physRootId, { parentId: mathId }).ok, false);
+
+  // Cut/Paste subfolder to Mathematics updates parentSubject and item subject/folderPath
+  const movedFolder = moveVirtualFolderToTarget(mathRoot, movedItem.items, pyqId, { parentId: mathId, parentSubject: 'Maths' });
+  assert.equal(movedFolder.ok, true);
+  const movedPyq = movedFolder.folders.find((f) => f.id === pyqId)!;
+  assert.equal(movedPyq.parentId, mathId);
+  assert.equal(movedPyq.parentSubject, 'Maths');
+  assert.equal(movedFolder.items.find((it) => it.id === 'i1')?.folderPath, 'Mathematics/Top PYQs');
+  assert.equal(movedFolder.items.find((it) => it.id === 'i1')?.subject, 'Maths');
+
+  // Copy/Paste virtual folder clones folder and contained item references with fresh IDs
+  let seq = 0;
+  const dupFolder = duplicateVirtualFolderToTarget(
+    movedFolder.folders,
+    movedFolder.items,
+    pyqId,
+    { parentId: null, parentSubject: 'Physics' },
+    (prefix) => `${prefix}-clone-${++seq}`,
+    '2026-01-03T00:00:00Z',
+  );
+  assert.equal(dupFolder.ok, true);
+  assert.equal(dupFolder.created?.name, 'Top PYQs (Copy)');
+  const clonedInside = dupFolder.items.filter((it) => it.folderId === dupFolder.created?.id);
+  assert.equal(clonedInside.length, 2); // i1 and i3 were inside pyqId
+  assert.ok(clonedInside.every((it) => it.subject === 'Physics' && it.id.includes('clone-')));
+});
+
+test('Owner file manager undo/redo history stack enforces ordering, redo clearing, and max cap', () => {
+  const s0 = { label: 'Init', folders: [], items: [{ id: 'a', title: 'A' }], folderLabels: {} };
+  const s1 = { label: 'Rename', folders: [], items: [{ id: 'a', title: 'B' }], folderLabels: {} };
+  const s2 = { label: 'Rename 2', folders: [], items: [{ id: 'a', title: 'C' }], folderLabels: {} };
+
+  const h1 = pushHistorySnapshot([], [], s0, 2);
+  const h2 = pushHistorySnapshot(h1.undoStack, h1.redoStack, s1, 2);
+  assert.equal(h2.undoStack.length, 2);
+  assert.equal(h2.redoStack.length, 0);
+
+  // Undo s2 -> s1
+  const u1 = popUndoSnapshot(h2.undoStack, h2.redoStack, s2, 2);
+  assert.ok(u1);
+  assert.equal(u1.snapshot.items[0].title, 'B');
+  assert.equal(u1.redoStack.length, 1);
+
+  // Redo s1 -> s2
+  const r1 = popRedoSnapshot(u1.undoStack, u1.redoStack, u1.snapshot, 2);
+  assert.ok(r1);
+  assert.equal(r1.snapshot.items[0].title, 'C');
+  assert.equal(r1.redoStack.length, 0);
+
+  // New mutation clears redo stack and caps undoStack length at maxSize=2
+  const u2 = popUndoSnapshot(r1.undoStack, r1.redoStack, r1.snapshot, 2)!;
+  const h3 = pushHistorySnapshot(u2.undoStack, u2.redoStack, { ...s1, label: 'E3' }, 2);
+  const h4 = pushHistorySnapshot(h3.undoStack, h3.redoStack, { ...s2, label: 'E4' }, 2);
+  assert.equal(h4.redoStack.length, 0);
+  assert.equal(h4.undoStack.length, 2);
+  assert.equal(h4.undoStack[0].label, 'E3');
+  assert.equal(h4.undoStack[1].label, 'E4');
+});
+

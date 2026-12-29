@@ -737,6 +737,7 @@ export interface ManifestDocument {
   version: number;
   folders: VirtualFolder[];
   items: WorkspaceManifestItem[];
+  folderLabels?: Record<string, string>;
 }
 
 export interface FolderResolutionResult {
@@ -744,6 +745,31 @@ export interface FolderResolutionResult {
   folderId: string | null;
   folderPath: string;
   createdCount: number;
+}
+
+export interface FileManagerTarget {
+  parentId?: string | null;
+  folderId?: string | null;
+  subject?: string | null;
+  parentSubject?: string | null;
+}
+
+export interface FileManagerHistorySnapshot {
+  folders: VirtualFolder[];
+  items: WorkspaceManifestItem[];
+  folderLabels: Record<string, string>;
+  label: string;
+}
+
+function normalizeFolderLabelsMap(raw: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const key = String(k || '').trim();
+    const val = String(v ?? '').trim().replace(/\//g, ' ').replace(/\s+/g, ' ').slice(0, 100);
+    if (key && val) out[key] = val;
+  }
+  return out;
 }
 
 function makeFolderSlugId(name: string, existingIds: Set<string>): string {
@@ -836,30 +862,38 @@ export function normalizeManifestDocument(raw: unknown): ManifestDocument {
       };
     });
 
+  const folderLabels = normalizeFolderLabelsMap(obj.folderLabels);
+  const hasLabels = Object.keys(folderLabels).length > 0;
+
   return {
     version: 2,
     folders: normalizedFolders,
     items,
+    ...(hasLabels ? { folderLabels } : {}),
   };
 }
 
 /**
- * Serializes folders + items into manifest.json payload.
- * Uses { version: 2, folders, items } when folders exist (keeping backward compatibility).
+ * Serializes folders + items (+ optional folderLabels) into manifest.json payload.
+ * Uses { version: 2, folders, items, folderLabels? } when folders/labels exist (keeping backward compatibility).
  */
 export function serializeManifestDocument(
   folders: VirtualFolder[],
   items: WorkspaceManifestItem[],
+  folderLabels?: Record<string, string>,
 ): ManifestDocument | WorkspaceManifestItem[] {
   const cleanFolders = Array.isArray(folders) ? folders : [];
   const cleanItems = Array.isArray(items) ? items : [];
-  if (cleanFolders.length === 0 && !cleanItems.some((it) => it && it.folderId)) {
+  const cleanLabels = normalizeFolderLabelsMap(folderLabels);
+  const hasLabels = Object.keys(cleanLabels).length > 0;
+  if (cleanFolders.length === 0 && !hasLabels && !cleanItems.some((it) => it && it.folderId)) {
     return cleanItems;
   }
   return {
     version: 2,
     folders: cleanFolders,
     items: cleanItems,
+    ...(hasLabels ? { folderLabels: cleanLabels } : {}),
   };
 }
 
@@ -1218,6 +1252,426 @@ export function moveItemToFolder(
     }
     return { ...it, folderId: validTarget, folderPath: pathLabel };
   });
+}
+
+/* ==========================================================================
+   Owner Mode OS File Manager Helpers (Rename, Cut, Copy, Paste, Undo, Redo)
+   ========================================================================== */
+
+export function getFolderDisplayLabel(
+  folderLabels: Record<string, string> | null | undefined,
+  key: string,
+  fallback: string,
+): string {
+  if (!folderLabels || typeof folderLabels !== 'object') return fallback;
+  const custom = String(folderLabels[key] ?? '').trim();
+  return custom || fallback;
+}
+
+export function setFolderDisplayLabel(
+  folderLabels: Record<string, string> | null | undefined,
+  key: string,
+  newLabel: string,
+  defaultLabel?: string,
+): Record<string, string> {
+  const next = normalizeFolderLabelsMap(folderLabels);
+  const cleanKey = String(key || '').trim();
+  if (!cleanKey) return next;
+  const cleanVal = String(newLabel || '').trim().replace(/\//g, ' ').replace(/\s+/g, ' ').slice(0, 100);
+  if (!cleanVal || (defaultLabel && cleanVal.toLowerCase() === defaultLabel.trim().toLowerCase())) {
+    delete next[cleanKey];
+  } else {
+    next[cleanKey] = cleanVal;
+  }
+  return next;
+}
+
+export function renameManifestItem(
+  items: WorkspaceManifestItem[],
+  itemId: string,
+  newTitle: string,
+): { ok: boolean; error?: string; items: WorkspaceManifestItem[] } {
+  const cleanTitle = String(newTitle || '').trim().replace(/\s+/g, ' ');
+  if (!cleanTitle) {
+    return { ok: false, error: 'Title cannot be empty.', items: items || [] };
+  }
+  let found = false;
+  const next = (items || []).map((it) => {
+    if (!it || it.id !== itemId) return it;
+    found = true;
+    return { ...it, title: cleanTitle };
+  });
+  if (!found) {
+    return { ok: false, error: 'Item not found.', items: items || [] };
+  }
+  return { ok: true, items: next };
+}
+
+export function isFilePathShared(
+  items: WorkspaceManifestItem[],
+  targetPath: string | null | undefined,
+  excludeItemId?: string | null,
+): boolean {
+  const norm = String(targetPath || '').trim().replace(/^\.?\//, '').toLowerCase();
+  if (!norm) return false;
+  return (items || []).some((it) => {
+    if (!it) return false;
+    if (excludeItemId && it.id === excludeItemId) return false;
+    const p = String(it.path || '').trim().replace(/^\.?\//, '').toLowerCase();
+    return p === norm;
+  });
+}
+
+function makeUniqueCopyName(baseName: string, existingNamesLower: Set<string>): string {
+  const clean = String(baseName || 'Untitled').trim().replace(/\s+\(Copy(?:\s+\d+)?\)$/i, '') || 'Untitled';
+  let candidate = `${clean} (Copy)`;
+  let idx = 2;
+  while (existingNamesLower.has(candidate.toLowerCase())) {
+    candidate = `${clean} (Copy ${idx})`;
+    idx += 1;
+  }
+  return candidate;
+}
+
+export function moveManifestItemToTarget(
+  folders: VirtualFolder[],
+  items: WorkspaceManifestItem[],
+  itemId: string,
+  target: FileManagerTarget,
+): { ok: boolean; error?: string; items: WorkspaceManifestItem[] } {
+  const src = (items || []).find((it) => it && it.id === itemId);
+  if (!src) {
+    return { ok: false, error: 'Item not found.', items: items || [] };
+  }
+  const rawFolderId = target && target.folderId ? String(target.folderId).trim() : null;
+  const validFolder = rawFolderId ? (folders || []).find((f) => f.id === rawFolderId) : undefined;
+  if (rawFolderId && !validFolder) {
+    return { ok: false, error: 'Destination folder not found.', items: items || [] };
+  }
+  const targetSubject =
+    target && target.subject
+      ? normalizeWorkspaceSubject(target.subject)
+      : validFolder && validFolder.parentSubject
+        ? normalizeWorkspaceSubject(validFolder.parentSubject)
+        : null;
+
+  const pathLabel = validFolder ? buildFolderPathLabel(folders, validFolder.id) : '';
+  const next = (items || []).map((it) => {
+    if (!it || it.id !== itemId) return it;
+    const updated: WorkspaceManifestItem = { ...it };
+    if (targetSubject && targetSubject !== 'Other') {
+      updated.subject = targetSubject;
+    }
+    if (validFolder) {
+      updated.folderId = validFolder.id;
+      updated.folderPath = pathLabel;
+    } else {
+      delete updated.folderId;
+      delete updated.folderPath;
+    }
+    return updated;
+  });
+  return { ok: true, items: next };
+}
+
+export function duplicateManifestItem(
+  folders: VirtualFolder[],
+  items: WorkspaceManifestItem[],
+  itemId: string,
+  target: FileManagerTarget,
+  newId: string,
+  nowIso: string = new Date().toISOString(),
+): { ok: boolean; error?: string; items: WorkspaceManifestItem[]; created?: WorkspaceManifestItem } {
+  const src = (items || []).find((it) => it && it.id === itemId);
+  if (!src) {
+    return { ok: false, error: 'Item not found.', items: items || [] };
+  }
+  const rawFolderId = target && target.folderId ? String(target.folderId).trim() : null;
+  const validFolder = rawFolderId ? (folders || []).find((f) => f.id === rawFolderId) : undefined;
+  if (rawFolderId && !validFolder) {
+    return { ok: false, error: 'Destination folder not found.', items: items || [] };
+  }
+  const targetSubject =
+    target && target.subject
+      ? normalizeWorkspaceSubject(target.subject)
+      : validFolder && validFolder.parentSubject
+        ? normalizeWorkspaceSubject(validFolder.parentSubject)
+        : null;
+
+  const sameBucketNames = new Set(
+    (items || [])
+      .filter((it) => {
+        if (!it) return false;
+        if (validFolder) return String(it.folderId || '') === validFolder.id;
+        return !it.folderId && normalizeWorkspaceSubject(it.subject) === (targetSubject || normalizeWorkspaceSubject(src.subject));
+      })
+      .map((it) => String(it.title || '').trim().toLowerCase()),
+  );
+
+  const srcTitle = String(src.title || src.filename || 'Untitled').trim();
+  const nextTitle = makeUniqueCopyName(srcTitle, sameBucketNames);
+  const copy: WorkspaceManifestItem = {
+    ...src,
+    id: newId,
+    title: nextTitle,
+    createdAt: nowIso,
+    updatedAt: nowIso,
+  };
+  if (targetSubject && targetSubject !== 'Other') {
+    copy.subject = targetSubject;
+  }
+  if (validFolder) {
+    copy.folderId = validFolder.id;
+    copy.folderPath = buildFolderPathLabel(folders, validFolder.id);
+  } else {
+    delete copy.folderId;
+    delete copy.folderPath;
+  }
+  return { ok: true, items: [copy, ...(items || [])], created: copy };
+}
+
+export function moveVirtualFolderToTarget(
+  folders: VirtualFolder[],
+  items: WorkspaceManifestItem[],
+  folderId: string,
+  target: FileManagerTarget,
+): { ok: boolean; error?: string; folders: VirtualFolder[]; items: WorkspaceManifestItem[] } {
+  const list = (Array.isArray(folders) ? folders : []).map((f) => ({ ...f }));
+  const src = list.find((f) => f.id === folderId);
+  if (!src) {
+    return { ok: false, error: 'Folder not found.', folders, items };
+  }
+  const rawParentId = target && target.parentId ? String(target.parentId).trim() : null;
+  const targetParent = rawParentId ? list.find((f) => f.id === rawParentId) : undefined;
+  if (rawParentId && !targetParent) {
+    return { ok: false, error: 'Destination folder not found.', folders, items };
+  }
+  if (rawParentId === folderId) {
+    return { ok: false, error: 'Cannot move a folder into itself.', folders, items };
+  }
+  const children = list.filter((f) => f.parentId === folderId);
+  if (targetParent) {
+    if (targetParent.parentId === folderId) {
+      return { ok: false, error: 'Cannot move a folder into its own subfolder.', folders, items };
+    }
+    if (targetParent.parentId) {
+      return { ok: false, error: 'Folders can only be nested up to 2 levels deep.', folders, items };
+    }
+    if (children.length > 0) {
+      return { ok: false, error: 'This folder already has subfolders and cannot be nested deeper.', folders, items };
+    }
+  }
+
+  const nextParentSubject =
+    target && target.parentSubject && normalizeWorkspaceSubject(target.parentSubject) !== 'Other'
+      ? normalizeWorkspaceSubject(target.parentSubject)
+      : targetParent && targetParent.parentSubject
+        ? normalizeWorkspaceSubject(targetParent.parentSubject)
+        : targetParent && normalizeWorkspaceSubject(targetParent.name) !== 'Other'
+          ? normalizeWorkspaceSubject(targetParent.name)
+          : null;
+
+  const dup = list.find((f) => {
+    if (f.id === folderId) return false;
+    const sameParent = (f.parentId || null) === (rawParentId || null);
+    const sameSub = (f.parentSubject || null) === (nextParentSubject || null);
+    return sameParent && sameSub && f.name.trim().toLowerCase() === src.name.trim().toLowerCase();
+  });
+  if (dup) {
+    return { ok: false, error: `A folder named "${dup.name}" already exists there.`, folders, items };
+  }
+
+  const nextFolders = list.map((f) => {
+    if (f.id !== folderId) return f;
+    const updated: VirtualFolder = { ...f, parentId: rawParentId || null };
+    if (nextParentSubject) {
+      updated.parentSubject = nextParentSubject;
+    } else {
+      delete updated.parentSubject;
+    }
+    return updated;
+  });
+
+  const nextItems = (items || []).map((it) => {
+    if (!it || !it.folderId) return it;
+    const updated: WorkspaceManifestItem = {
+      ...it,
+      folderPath: buildFolderPathLabel(nextFolders, String(it.folderId)),
+    };
+    if (String(it.folderId) === folderId && nextParentSubject) {
+      updated.subject = nextParentSubject;
+    }
+    return updated;
+  });
+  return { ok: true, folders: nextFolders, items: nextItems };
+}
+
+export function duplicateVirtualFolderToTarget(
+  folders: VirtualFolder[],
+  items: WorkspaceManifestItem[],
+  folderId: string,
+  target: FileManagerTarget,
+  idGen: (prefix: string) => string,
+  nowIso: string = new Date().toISOString(),
+): {
+  ok: boolean;
+  error?: string;
+  folders: VirtualFolder[];
+  items: WorkspaceManifestItem[];
+  created?: VirtualFolder;
+} {
+  const list = (Array.isArray(folders) ? folders : []).map((f) => ({ ...f }));
+  const src = list.find((f) => f.id === folderId);
+  if (!src) {
+    return { ok: false, error: 'Folder not found.', folders, items };
+  }
+  const rawParentId = target && target.parentId ? String(target.parentId).trim() : null;
+  const targetParent = rawParentId ? list.find((f) => f.id === rawParentId) : undefined;
+  if (rawParentId && !targetParent) {
+    return { ok: false, error: 'Destination folder not found.', folders, items };
+  }
+  if (targetParent && targetParent.parentId) {
+    return { ok: false, error: 'Folders can only be nested up to 2 levels deep.', folders, items };
+  }
+
+  const nextParentSubject =
+    target && target.parentSubject && normalizeWorkspaceSubject(target.parentSubject) !== 'Other'
+      ? normalizeWorkspaceSubject(target.parentSubject)
+      : targetParent && targetParent.parentSubject
+        ? normalizeWorkspaceSubject(targetParent.parentSubject)
+        : targetParent && normalizeWorkspaceSubject(targetParent.name) !== 'Other'
+          ? normalizeWorkspaceSubject(targetParent.name)
+          : null;
+
+  const siblingNames = new Set(
+    list
+      .filter((f) => (f.parentId || null) === (rawParentId || null) && (f.parentSubject || null) === (nextParentSubject || null))
+      .map((f) => f.name.trim().toLowerCase()),
+  );
+  const existingIds = new Set(list.map((f) => f.id));
+  const copyName = makeUniqueCopyName(src.name, siblingNames);
+  const newFolderId = makeFolderSlugId(
+    targetParent ? `${targetParent.name}-${copyName}` : copyName,
+    existingIds,
+  );
+  existingIds.add(newFolderId);
+
+  const createdRoot: VirtualFolder = {
+    id: newFolderId,
+    name: copyName,
+    parentId: rawParentId || null,
+    ...(nextParentSubject ? { parentSubject: nextParentSubject } : {}),
+    ...(src.color ? { color: src.color } : {}),
+  };
+
+  const folderIdMap = new Map<string, string>([[src.id, createdRoot.id]]);
+  const addedFolders: VirtualFolder[] = [createdRoot];
+
+  // Only clone direct child subfolders when pasting at root level (max depth 2)
+  if (!rawParentId) {
+    for (const ch of list.filter((f) => f.parentId === src.id)) {
+      const chId = makeFolderSlugId(`${copyName}-${ch.name}`, existingIds);
+      existingIds.add(chId);
+      const chCopy: VirtualFolder = {
+        id: chId,
+        name: ch.name,
+        parentId: createdRoot.id,
+        ...(nextParentSubject ? { parentSubject: nextParentSubject } : ch.parentSubject ? { parentSubject: ch.parentSubject } : {}),
+        ...(ch.color ? { color: ch.color } : {}),
+      };
+      folderIdMap.set(ch.id, chId);
+      addedFolders.push(chCopy);
+    }
+  }
+
+  const nextFolders = [...list, ...addedFolders];
+  const copiedItems: WorkspaceManifestItem[] = [];
+  for (const it of items || []) {
+    if (!it || !it.folderId) continue;
+    const mappedFolderId = folderIdMap.get(String(it.folderId));
+    if (!mappedFolderId) continue;
+    const clone: WorkspaceManifestItem = {
+      ...it,
+      id: idGen(it.kind === 'recall-deck' ? 'recall' : it.kind === 'study-pack' ? 'pack' : 'test'),
+      folderId: mappedFolderId,
+      folderPath: buildFolderPathLabel(nextFolders, mappedFolderId),
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+    if (nextParentSubject) {
+      clone.subject = nextParentSubject;
+    }
+    copiedItems.push(clone);
+  }
+
+  return {
+    ok: true,
+    folders: nextFolders,
+    items: [...copiedItems, ...(items || [])],
+    created: createdRoot,
+  };
+}
+
+export function cloneHistorySnapshot(snapshot: FileManagerHistorySnapshot): FileManagerHistorySnapshot {
+  return {
+    label: String(snapshot.label || 'Change'),
+    folders: (Array.isArray(snapshot.folders) ? snapshot.folders : []).map((f) => ({ ...f })),
+    items: (Array.isArray(snapshot.items) ? snapshot.items : []).map((it) => ({ ...it })),
+    folderLabels: normalizeFolderLabelsMap(snapshot.folderLabels),
+  };
+}
+
+export function pushHistorySnapshot(
+  undoStack: FileManagerHistorySnapshot[],
+  _redoStack: FileManagerHistorySnapshot[],
+  snapshot: FileManagerHistorySnapshot,
+  maxSize = 25,
+): { undoStack: FileManagerHistorySnapshot[]; redoStack: FileManagerHistorySnapshot[] } {
+  const nextUndo = [...(Array.isArray(undoStack) ? undoStack : []), cloneHistorySnapshot(snapshot)];
+  const trimmed = nextUndo.length > maxSize ? nextUndo.slice(nextUndo.length - maxSize) : nextUndo;
+  return { undoStack: trimmed, redoStack: [] };
+}
+
+export function popUndoSnapshot(
+  undoStack: FileManagerHistorySnapshot[],
+  redoStack: FileManagerHistorySnapshot[],
+  currentSnapshot: FileManagerHistorySnapshot,
+  maxSize = 25,
+): {
+  snapshot: FileManagerHistorySnapshot;
+  undoStack: FileManagerHistorySnapshot[];
+  redoStack: FileManagerHistorySnapshot[];
+} | null {
+  if (!Array.isArray(undoStack) || undoStack.length === 0) return null;
+  const target = cloneHistorySnapshot(undoStack[undoStack.length - 1]);
+  const nextUndo = undoStack.slice(0, -1);
+  const nextRedo = [...(Array.isArray(redoStack) ? redoStack : []), cloneHistorySnapshot({ ...currentSnapshot, label: target.label })];
+  return {
+    snapshot: target,
+    undoStack: nextUndo,
+    redoStack: nextRedo.length > maxSize ? nextRedo.slice(nextRedo.length - maxSize) : nextRedo,
+  };
+}
+
+export function popRedoSnapshot(
+  undoStack: FileManagerHistorySnapshot[],
+  redoStack: FileManagerHistorySnapshot[],
+  currentSnapshot: FileManagerHistorySnapshot,
+  maxSize = 25,
+): {
+  snapshot: FileManagerHistorySnapshot;
+  undoStack: FileManagerHistorySnapshot[];
+  redoStack: FileManagerHistorySnapshot[];
+} | null {
+  if (!Array.isArray(redoStack) || redoStack.length === 0) return null;
+  const target = cloneHistorySnapshot(redoStack[redoStack.length - 1]);
+  const nextRedo = redoStack.slice(0, -1);
+  const nextUndo = [...(Array.isArray(undoStack) ? undoStack : []), cloneHistorySnapshot({ ...currentSnapshot, label: target.label })];
+  return {
+    snapshot: target,
+    undoStack: nextUndo.length > maxSize ? nextUndo.slice(nextUndo.length - maxSize) : nextUndo,
+    redoStack: nextRedo,
+  };
 }
 
 /**

@@ -96,6 +96,18 @@ import {
   renameVirtualFolder,
   deleteVirtualFolderSafe,
   moveItemToFolder,
+  getFolderDisplayLabel,
+  setFolderDisplayLabel,
+  renameManifestItem,
+  isFilePathShared,
+  moveManifestItemToTarget,
+  duplicateManifestItem,
+  moveVirtualFolderToTarget,
+  duplicateVirtualFolderToTarget,
+  cloneHistorySnapshot,
+  pushHistorySnapshot,
+  popUndoSnapshot,
+  popRedoSnapshot,
   sanitizeVideoUrl,
   isValidHttpsVideoUrl,
   hasQuestionSolution,
@@ -530,6 +542,18 @@ declare global {
       renameVirtualFolder: typeof renameVirtualFolder;
       deleteVirtualFolderSafe: typeof deleteVirtualFolderSafe;
       moveItemToFolder: typeof moveItemToFolder;
+      getFolderDisplayLabel: typeof getFolderDisplayLabel;
+      setFolderDisplayLabel: typeof setFolderDisplayLabel;
+      renameManifestItem: typeof renameManifestItem;
+      isFilePathShared: typeof isFilePathShared;
+      moveManifestItemToTarget: typeof moveManifestItemToTarget;
+      duplicateManifestItem: typeof duplicateManifestItem;
+      moveVirtualFolderToTarget: typeof moveVirtualFolderToTarget;
+      duplicateVirtualFolderToTarget: typeof duplicateVirtualFolderToTarget;
+      cloneHistorySnapshot: typeof cloneHistorySnapshot;
+      pushHistorySnapshot: typeof pushHistorySnapshot;
+      popUndoSnapshot: typeof popUndoSnapshot;
+      popRedoSnapshot: typeof popRedoSnapshot;
       sanitizeVideoUrl: typeof sanitizeVideoUrl;
       isValidHttpsVideoUrl: typeof isValidHttpsVideoUrl;
       hasQuestionSolution: typeof hasQuestionSolution;
@@ -610,6 +634,18 @@ window.StudyHubHelpers = {
   renameVirtualFolder,
   deleteVirtualFolderSafe,
   moveItemToFolder,
+  getFolderDisplayLabel,
+  setFolderDisplayLabel,
+  renameManifestItem,
+  isFilePathShared,
+  moveManifestItemToTarget,
+  duplicateManifestItem,
+  moveVirtualFolderToTarget,
+  duplicateVirtualFolderToTarget,
+  cloneHistorySnapshot,
+  pushHistorySnapshot,
+  popUndoSnapshot,
+  popRedoSnapshot,
   sanitizeVideoUrl,
   isValidHttpsVideoUrl,
   hasQuestionSolution,
