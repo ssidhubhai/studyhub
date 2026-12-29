@@ -1697,6 +1697,20 @@ export function isValidHttpsVideoUrl(raw: unknown): boolean {
 }
 
 /**
+ * Resolves a question's video solution URL from `videoUrl` (primary) or
+ * `youtubeUrl` (fallback alias). Returns a sanitized `https://` URL string
+ * or `null` when missing/empty/invalid.
+ */
+export function resolveQuestionVideoUrl(
+  question: { videoUrl?: unknown; youtubeUrl?: unknown } | null | undefined,
+): string | null {
+  if (!question || typeof question !== 'object') return null;
+  const primary = sanitizeVideoUrl(question.videoUrl);
+  if (primary) return primary;
+  return sanitizeVideoUrl(question.youtubeUrl);
+}
+
+/**
  * Strict "If Available, Then Serve" check for question solutions.
  */
 export function hasQuestionSolution(question: {

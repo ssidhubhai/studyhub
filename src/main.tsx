@@ -110,8 +110,32 @@ import {
   popRedoSnapshot,
   sanitizeVideoUrl,
   isValidHttpsVideoUrl,
+  resolveQuestionVideoUrl,
   hasQuestionSolution,
 } from './lib/workspace-helpers';
+import {
+  normalizeTestAnalytics,
+  normalizeDifficulty,
+  resolveQuestionChapter,
+  resolveQuestionIdealTimeSec,
+  interpolateShiftPercentile,
+  computeChapterDifficultyMatrix,
+  computeTimeTrapDiagnostics,
+  computeExtendedReportAnalytics,
+  DEFAULT_CANDIDATE_BASE,
+  DEFAULT_JEE_ADVANCED_CUTOFFS,
+  isFullMockTest,
+  formatDifficultyLabel,
+  normalizeShiftMeta,
+  estimateCrlRankFromPercentile,
+  interpolateShiftMetaPercentile,
+  computeSubjectSectionMatrix,
+  computeFourQuadrantForensics,
+  computeHourlyStaminaSplit,
+  computeAnswerSwitchAudit,
+  computeForensicDifficultyChapter,
+  buildMistakeLogMarkdown,
+} from './lib/analytics-helpers';
 import './index.css';
 
 // Lazy-load heavy workspaces and overlays so initial Dashboard bundle stays lean
@@ -556,7 +580,29 @@ declare global {
       popRedoSnapshot: typeof popRedoSnapshot;
       sanitizeVideoUrl: typeof sanitizeVideoUrl;
       isValidHttpsVideoUrl: typeof isValidHttpsVideoUrl;
+      resolveQuestionVideoUrl: typeof resolveQuestionVideoUrl;
       hasQuestionSolution: typeof hasQuestionSolution;
+      normalizeTestAnalytics: typeof normalizeTestAnalytics;
+      normalizeDifficulty: typeof normalizeDifficulty;
+      resolveQuestionChapter: typeof resolveQuestionChapter;
+      resolveQuestionIdealTimeSec: typeof resolveQuestionIdealTimeSec;
+      interpolateShiftPercentile: typeof interpolateShiftPercentile;
+      computeChapterDifficultyMatrix: typeof computeChapterDifficultyMatrix;
+      computeTimeTrapDiagnostics: typeof computeTimeTrapDiagnostics;
+      computeExtendedReportAnalytics: typeof computeExtendedReportAnalytics;
+      DEFAULT_CANDIDATE_BASE: typeof DEFAULT_CANDIDATE_BASE;
+      DEFAULT_JEE_ADVANCED_CUTOFFS: typeof DEFAULT_JEE_ADVANCED_CUTOFFS;
+      isFullMockTest: typeof isFullMockTest;
+      formatDifficultyLabel: typeof formatDifficultyLabel;
+      normalizeShiftMeta: typeof normalizeShiftMeta;
+      estimateCrlRankFromPercentile: typeof estimateCrlRankFromPercentile;
+      interpolateShiftMetaPercentile: typeof interpolateShiftMetaPercentile;
+      computeSubjectSectionMatrix: typeof computeSubjectSectionMatrix;
+      computeFourQuadrantForensics: typeof computeFourQuadrantForensics;
+      computeHourlyStaminaSplit: typeof computeHourlyStaminaSplit;
+      computeAnswerSwitchAudit: typeof computeAnswerSwitchAudit;
+      computeForensicDifficultyChapter: typeof computeForensicDifficultyChapter;
+      buildMistakeLogMarkdown: typeof buildMistakeLogMarkdown;
       MISTAKE_TAGS: typeof MISTAKE_TAGS;
       buildMistakeTagKey: typeof buildMistakeTagKey;
       toggleMistakeTagInMap: typeof toggleMistakeTagInMap;
@@ -648,7 +694,29 @@ window.StudyHubHelpers = {
   popRedoSnapshot,
   sanitizeVideoUrl,
   isValidHttpsVideoUrl,
+  resolveQuestionVideoUrl,
   hasQuestionSolution,
+  normalizeTestAnalytics,
+  normalizeDifficulty,
+  resolveQuestionChapter,
+  resolveQuestionIdealTimeSec,
+  interpolateShiftPercentile,
+  computeChapterDifficultyMatrix,
+  computeTimeTrapDiagnostics,
+  computeExtendedReportAnalytics,
+  DEFAULT_CANDIDATE_BASE,
+  DEFAULT_JEE_ADVANCED_CUTOFFS,
+  isFullMockTest,
+  formatDifficultyLabel,
+  normalizeShiftMeta,
+  estimateCrlRankFromPercentile,
+  interpolateShiftMetaPercentile,
+  computeSubjectSectionMatrix,
+  computeFourQuadrantForensics,
+  computeHourlyStaminaSplit,
+  computeAnswerSwitchAudit,
+  computeForensicDifficultyChapter,
+  buildMistakeLogMarkdown,
   MISTAKE_TAGS,
   buildMistakeTagKey,
   toggleMistakeTagInMap,

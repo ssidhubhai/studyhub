@@ -22,6 +22,8 @@ export interface ExamTimerControllerProps {
   onExpire: () => void;
   onOvertimeStateChange?: (isOvertime: boolean) => void;
   cardTimingPortalTarget: HTMLElement | null;
+  showPerQuestionTimer?: boolean;
+  strictMode?: boolean;
 }
 
 function playPaceTone(tone: 'warn' | 'danger'): void {
@@ -102,6 +104,8 @@ export const ExamTimer: React.FC<ExamTimerControllerProps> = React.memo(function
   onExpire,
   onOvertimeStateChange,
   cardTimingPortalTarget,
+  showPerQuestionTimer = true,
+  strictMode = false,
 }) {
   const [display, setDisplay] = useState<TimerDisplayState>({
     qTimeSec: 0,
@@ -130,6 +134,8 @@ export const ExamTimer: React.FC<ExamTimerControllerProps> = React.memo(function
     onOvertimeCountChange,
     onExpire,
     onOvertimeStateChange,
+    showPerQuestionTimer,
+    strictMode,
   });
   propsRef.current = {
     activeQuestionId,
@@ -145,6 +151,8 @@ export const ExamTimer: React.FC<ExamTimerControllerProps> = React.memo(function
     onOvertimeCountChange,
     onExpire,
     onOvertimeStateChange,
+    showPerQuestionTimer,
+    strictMode,
   };
 
   // Reset per-session threshold tracking whenever a fresh exam session starts
@@ -190,16 +198,18 @@ export const ExamTimer: React.FC<ExamTimerControllerProps> = React.memo(function
     }
 
     if (!p.paused && !p.submitModalOpen && qId) {
-      const warnThreshold = Math.max(1, Math.floor(limit * 0.75));
-      if (qTimeSec >= warnThreshold && qTimeSec < limit && !warn75FiredRef.current.has(qId)) {
-        warn75FiredRef.current.add(qId);
-        if (p.soundEnabled) playPaceTone('warn');
-        p.onWarn75(qId, p.activeQuestionNum, qTimeSec, limit);
-      }
-      if (qTimeSec >= limit && !overtimeFiredRef.current.has(qId)) {
-        overtimeFiredRef.current.add(qId);
-        if (p.soundEnabled) playPaceTone('danger');
-        p.onOvertime(qId, p.activeQuestionNum, qTimeSec, limit);
+      if (p.showPerQuestionTimer && !p.strictMode) {
+        const warnThreshold = Math.max(1, Math.floor(limit * 0.75));
+        if (qTimeSec >= warnThreshold && qTimeSec < limit && !warn75FiredRef.current.has(qId)) {
+          warn75FiredRef.current.add(qId);
+          if (p.soundEnabled) playPaceTone('warn');
+          p.onWarn75(qId, p.activeQuestionNum, qTimeSec, limit);
+        }
+        if (qTimeSec >= limit && !overtimeFiredRef.current.has(qId)) {
+          overtimeFiredRef.current.add(qId);
+          if (p.soundEnabled) playPaceTone('danger');
+          p.onOvertime(qId, p.activeQuestionNum, qTimeSec, limit);
+        }
       }
       if (snap.isExpired && !expiredFiredRef.current) {
         expiredFiredRef.current = true;
@@ -255,7 +265,7 @@ export const ExamTimer: React.FC<ExamTimerControllerProps> = React.memo(function
 
   const toneClass = isOvertime ? 'is-overtime' : isWarn ? 'is-warn' : 'is-normal';
 
-  const cardTimingNode = cardTimingPortalTarget
+  const cardTimingNode = showPerQuestionTimer && !strictMode && cardTimingPortalTarget
     ? createPortal(
         <div className={`cbt-card-timing-wrap ${toneClass}`} data-testid="question-timing-wrap">
           <div
@@ -284,37 +294,50 @@ export const ExamTimer: React.FC<ExamTimerControllerProps> = React.memo(function
       )
     : null;
 
+  const totalHours = Math.floor(display.remainingSec / 3600);
+  const formattedTotalLeft = strictMode
+    ? `${String(totalHours).padStart(2, '0')}:${String(Math.floor((display.remainingSec % 3600) / 60)).padStart(2, '0')}:${String(display.remainingSec % 60).padStart(2, '0')}`
+    : formatClock(display.remainingSec);
+
   return (
     <>
+      {showPerQuestionTimer && !strictMode ? (
+        <div
+          id="cbtQTimerBox"
+          className={`cbt-timer-box ${toneClass}`}
+          title="Current question time vs per-question limit"
+          data-testid="exam-q-timer"
+        >
+          <span className="cbt-timer-label">Q TIME</span>
+          <span id="cbtQTimeText">{formatClock(display.qTimeSec)}</span>
+          <span style={{ opacity: 0.55 }}>/</span>
+          <span id="cbtQLimitText" style={{ opacity: 0.85 }}>
+            {formatClock(limit)}
+          </span>
+        </div>
+      ) : null}
       <div
-        id="cbtQTimerBox"
-        className={`cbt-timer-box ${toneClass}`}
-        title="Current question time vs per-question limit"
-        data-testid="exam-q-timer"
+        className={`cbt-timer-box${strictMode && display.remainingSec <= 300 ? ' is-overtime' : ''}`}
+        title="Total remaining exam time"
+        data-testid="exam-left-timer"
       >
-        <span className="cbt-timer-label">Q TIME</span>
-        <span id="cbtQTimeText">{formatClock(display.qTimeSec)}</span>
-        <span style={{ opacity: 0.55 }}>/</span>
-        <span id="cbtQLimitText" style={{ opacity: 0.85 }}>
-          {formatClock(limit)}
-        </span>
+        <span className="cbt-timer-label">{strictMode ? 'TIME LEFT' : 'LEFT'}</span>
+        <span id="cbtTotalLeftText">{formattedTotalLeft}</span>
       </div>
-      <div className="cbt-timer-box" title="Total remaining exam time" data-testid="exam-left-timer">
-        <span className="cbt-timer-label">LEFT</span>
-        <span id="cbtTotalLeftText">{formatClock(display.remainingSec)}</span>
-      </div>
-      <button
-        type="button"
-        id="cbtExamSoundBtn"
-        className={`cbt-header-btn cbt-sound-btn ${soundEnabled ? 'is-on' : 'is-off'}`}
-        onClick={onToggleSound}
-        aria-pressed={soundEnabled}
-        aria-label={soundEnabled ? 'Turn pace chime sound off' : 'Turn pace chime sound on'}
-        title={soundEnabled ? 'Pace chime sound: ON' : 'Pace chime sound: OFF'}
-      >
-        {soundEnabled ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
-        <span>{soundEnabled ? 'Sound ON' : 'Sound OFF'}</span>
-      </button>
+      {!strictMode ? (
+        <button
+          type="button"
+          id="cbtExamSoundBtn"
+          className={`cbt-header-btn cbt-sound-btn ${soundEnabled ? 'is-on' : 'is-off'}`}
+          onClick={onToggleSound}
+          aria-pressed={soundEnabled}
+          aria-label={soundEnabled ? 'Turn pace chime sound off' : 'Turn pace chime sound on'}
+          title={soundEnabled ? 'Pace chime sound: ON' : 'Pace chime sound: OFF'}
+        >
+          {soundEnabled ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
+          <span>{soundEnabled ? 'Sound ON' : 'Sound OFF'}</span>
+        </button>
+      ) : null}
       {cardTimingNode}
     </>
   );

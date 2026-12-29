@@ -11,7 +11,7 @@ import {
   resolveSolutionMethods,
   shouldShowMethodSwitcher,
 } from '../lib/reader-helpers';
-import { sanitizeVideoUrl } from '../lib/workspace-helpers';
+import { resolveQuestionVideoUrl } from '../lib/workspace-helpers';
 import {
   renderKaTeXInElement,
   sanitizeHtmlFragment,
@@ -39,6 +39,7 @@ export interface StudyReaderQuestion {
   solutionHtml?: string;
   solutionMethods?: Array<{ label: string; html: string }>;
   videoUrl?: string;
+  youtubeUrl?: string;
 }
 
 export interface StudyReaderProps {
@@ -147,8 +148,8 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
   const activeMethod = methods[safeMethodIndex] || null;
   const showMethodTabs = shouldShowMethodSwitcher(methods);
   const safeVideoUrl = useMemo(
-    () => sanitizeVideoUrl(currentQuestion?.videoUrl),
-    [currentQuestion?.id, currentQuestion?.videoUrl],
+    () => resolveQuestionVideoUrl(currentQuestion),
+    [currentQuestion?.id, currentQuestion?.videoUrl, currentQuestion?.youtubeUrl],
   );
   const hasSolutionOrVideo = methods.length > 0 || Boolean(safeVideoUrl);
 

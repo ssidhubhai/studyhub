@@ -4673,50 +4673,76 @@
               </div>
             </div>
 
-            <!-- Section Filter -->
-            <div>
-              <span class="cbt-setup-label">1. Select Section Scope</span>
-              <div id="cbtSetupSections" class="cbt-choice-grid"></div>
-            </div>
+            <!-- Full-Mock Pre-Exam Briefing Card (shown only for examMode: "full-mock" or strictTimer: true) -->
+            <div id="cbtFullMockBriefing" class="cbt-fm-briefing" hidden>
+              <div>
+                <span class="cbt-setup-label">Shift &amp; Paper Briefing</span>
+                <div id="cbtFmMetaGrid" class="cbt-fm-meta-grid"></div>
+              </div>
 
-            <!-- Per-Question Time Limit -->
-            <div>
-              <span class="cbt-setup-label">2. Per-Question Time Limit (Non-Blocking Pace Warning &amp; Overtime Flag)</span>
-              <div id="cbtSetupLimits" class="cbt-choice-grid">
-                <button type="button" class="cbt-choice-card" data-limit="90">
-                  <span class="cbt-choice-title">1:30 min</span>
-                  <span class="cbt-choice-meta">Speed Drill (90s)</span>
-                </button>
-                <button type="button" class="cbt-choice-card is-selected" data-limit="120">
-                  <span class="cbt-choice-title">2:00 min</span>
-                  <span class="cbt-choice-meta">Physics / Chem (120s)</span>
-                </button>
-                <button type="button" class="cbt-choice-card" data-limit="240">
-                  <span class="cbt-choice-title">4:00 min</span>
-                  <span class="cbt-choice-meta">Maths Pace (240s)</span>
-                </button>
-                <div class="cbt-choice-card" style="cursor:default">
-                  <label for="cbtCustomLimitInput" class="cbt-choice-meta">Custom (sec)</label>
-                  <input id="cbtCustomLimitInput" type="number" min="15" max="900" placeholder="e.g. 150" class="field-input" style="height:32px;margin-top:4px;font-family:var(--font-mono)" />
+              <div>
+                <span class="cbt-setup-label">Choose Starting Subject</span>
+                <div id="cbtFmSubjectGrid" class="cbt-fm-subject-grid"></div>
+              </div>
+
+              <div class="cbt-fm-rules-bar">
+                <div class="cbt-fm-rules-text">
+                  <strong>Strict NTA Full-Mock Rules:</strong> Single countdown timer only, no pause button, solid distraction-free interface, hard auto-submit at 00:00:00. Questions marked <em>Answered &amp; Marked for Review</em> are always graded.
                 </div>
+                <button type="button" id="cbtFullscreenToggleBtn" class="btn btn-sm cbt-fm-fullscreen-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                  <span>Enter Fullscreen</span>
+                </button>
               </div>
             </div>
 
-            <!-- Total Duration & Sound -->
-            <div class="cbt-setup-settings-row">
-              <div class="cbt-setting-box">
-                <div>
-                  <div style="font-size:0.84rem;font-weight:700">Total Exam Duration (min)</div>
-                  <div class="field-hint">Default from test config or editable</div>
-                </div>
-                <input id="cbtDurationInput" type="number" min="1" max="600" value="180" class="field-input" style="width:92px;text-align:center;font-family:var(--font-mono);font-weight:600" />
+            <!-- Standard Chapter-Drill Setup Fields -->
+            <div id="cbtStandardSetupFields" style="display:flex;flex-direction:column;gap:18px">
+              <!-- Section Filter -->
+              <div>
+                <span class="cbt-setup-label">1. Select Section Scope</span>
+                <div id="cbtSetupSections" class="cbt-choice-grid"></div>
               </div>
-              <div class="cbt-setting-box">
-                <div>
-                  <div style="font-size:0.84rem;font-weight:700">Pace Warning Chime</div>
-                  <div class="field-hint">Soft audio cue at 75% &amp; 100%</div>
+
+              <!-- Per-Question Time Limit -->
+              <div>
+                <span class="cbt-setup-label">2. Per-Question Time Limit (Non-Blocking Pace Warning &amp; Overtime Flag)</span>
+                <div id="cbtSetupLimits" class="cbt-choice-grid">
+                  <button type="button" class="cbt-choice-card" data-limit="90">
+                    <span class="cbt-choice-title">1:30 min</span>
+                    <span class="cbt-choice-meta">Speed Drill (90s)</span>
+                  </button>
+                  <button type="button" class="cbt-choice-card is-selected" data-limit="120">
+                    <span class="cbt-choice-title">2:00 min</span>
+                    <span class="cbt-choice-meta">Physics / Chem (120s)</span>
+                  </button>
+                  <button type="button" class="cbt-choice-card" data-limit="240">
+                    <span class="cbt-choice-title">4:00 min</span>
+                    <span class="cbt-choice-meta">Maths Pace (240s)</span>
+                  </button>
+                  <div class="cbt-choice-card" style="cursor:default">
+                    <label for="cbtCustomLimitInput" class="cbt-choice-meta">Custom (sec)</label>
+                    <input id="cbtCustomLimitInput" type="number" min="15" max="900" placeholder="e.g. 150" class="field-input" style="height:32px;margin-top:4px;font-family:var(--font-mono)" />
+                  </div>
                 </div>
-                <button type="button" id="cbtSetupSoundBtn" class="btn btn-sm btn-primary">Sound: ON</button>
+              </div>
+
+              <!-- Total Duration & Sound -->
+              <div class="cbt-setup-settings-row">
+                <div class="cbt-setting-box">
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:700">Total Exam Duration (min)</div>
+                    <div class="field-hint">Default from test config or editable</div>
+                  </div>
+                  <input id="cbtDurationInput" type="number" min="1" max="600" value="180" class="field-input" style="width:92px;text-align:center;font-family:var(--font-mono);font-weight:600" />
+                </div>
+                <div class="cbt-setting-box">
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:700">Pace Warning Chime</div>
+                    <div class="field-hint">Soft audio cue at 75% &amp; 100%</div>
+                  </div>
+                  <button type="button" id="cbtSetupSoundBtn" class="btn btn-sm btn-primary">Sound: ON</button>
+                </div>
               </div>
             </div>
 
@@ -4825,6 +4851,7 @@
               <div class="cbt-legend-item"><span id="cbtCntNotAnswered" class="cbt-legend-swatch st-not-answered">0</span> Not Answered</div>
               <div class="cbt-legend-item"><span id="cbtCntNotVisited" class="cbt-legend-swatch st-not-visited">0</span> Not Visited</div>
               <div class="cbt-legend-item"><span id="cbtCntMarked" class="cbt-legend-swatch st-marked">0</span> Marked</div>
+              <div class="cbt-legend-item"><span id="cbtCntAnsMarked" class="cbt-legend-swatch st-ans-marked">0</span> Answered &amp; Marked (Graded)</div>
             </div>
           </div>
           <div id="cbtPaletteGrid" class="cbt-palette-grid"></div>
@@ -4898,6 +4925,8 @@
 
         <div id="cbtReportKpis" class="cbt-kpi-strip"></div>
 
+        <section id="cbtExtendedAnalytics" class="cbt-ext-analytics" aria-label="Extended Post-Test Analytics" hidden></section>
+
         <div class="cbt-analytics-grid">
           <div class="cbt-panel-card">
             <h3 class="cbt-panel-title">Section-Wise Breakdown</h3>
@@ -4937,8 +4966,16 @@
         <!-- Detailed Solution & Time Review -->
         <div class="cbt-panel-card">
           <div class="cbt-review-head">
-            <h3 class="cbt-panel-title" style="margin:0">Detailed Solution &amp; Time Review</h3>
-            <div id="cbtReviewFilters" class="segmented" role="group" aria-label="Filter solutions"></div>
+            <div class="cbt-review-title-row">
+              <h3 class="cbt-panel-title" style="margin:0">Detailed Solution &amp; Time Review</h3>
+              <button type="button" id="cbtExportMistakeLogBtn" class="btn btn-sm cbt-export-log-btn" hidden>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export Mistake Log</span>
+              </button>
+            </div>
+            <div class="cbt-review-head-actions">
+              <div id="cbtReviewFilters" class="segmented" role="group" aria-label="Filter solutions"></div>
+            </div>
           </div>
           <div id="cbtReviewList" class="cbt-review-list"></div>
           <div id="cbtReviewFooter" class="cbt-review-footer" hidden>
@@ -5998,18 +6035,22 @@
                 smCtrl.push(...detectControlCharacters(mHtml, `solutionMethods[${mIdx}].html`, qLabel));
               });
             }
-            if (q.videoUrl !== undefined && q.videoUrl !== null && String(q.videoUrl).trim() !== '') {
-              const rawVid = String(q.videoUrl).trim();
+            const rawVidCandidate = (q.videoUrl !== undefined && q.videoUrl !== null && String(q.videoUrl).trim() !== '')
+              ? { key: 'videoUrl', val: String(q.videoUrl).trim() }
+              : ((q.youtubeUrl !== undefined && q.youtubeUrl !== null && String(q.youtubeUrl).trim() !== '')
+                ? { key: 'youtubeUrl', val: String(q.youtubeUrl).trim() }
+                : null);
+            if (rawVidCandidate) {
               let validVid = false;
               try {
-                const parsedVid = new URL(rawVid);
+                const parsedVid = new URL(rawVidCandidate.val);
                 validVid = parsedVid.protocol === 'https:' && Boolean(parsedVid.hostname);
               } catch (e) {
                 validVid = false;
               }
               if (!validVid) {
                 schemaOk = false;
-                errors.push(`${qLabel}: "videoUrl" must be a valid https:// URL when provided.`);
+                errors.push(`${qLabel}: "${rawVidCandidate.key}" must be a valid https:// URL when provided.`);
               }
             }
             for (const msg of qCtrl.concat(sCtrl, smCtrl)) {
@@ -6019,9 +6060,20 @@
 
             const rawType = String(q.type || 'mcq').toLowerCase().trim();
             const isNum = rawType === 'numerical' || rawType === 'integer' || rawType === 'numeric';
+            const isDroppedQ = q.isDropped === true;
+
+            if (q.difficulty !== undefined && q.difficulty !== null && String(q.difficulty).trim() !== '') {
+              const dNorm = String(q.difficulty).trim().toLowerCase();
+              if (!['easy', 'medium', 'moderate', 'hard', 'tough'].includes(dNorm)) {
+                warnings.push(`${qLabel}: Unrecognized difficulty "${q.difficulty}" (expected easy/moderate/tough).`);
+              }
+            }
 
             if (isNum) {
-              if (typeof q.correctAnswer !== 'number' || !Number.isFinite(q.correctAnswer)) {
+              const hasMultiNum = Array.isArray(q.acceptedAnswers)
+                && q.acceptedAnswers.length > 0
+                && q.acceptedAnswers.every((v) => typeof v === 'number' && Number.isFinite(v));
+              if (!isDroppedQ && !hasMultiNum && (typeof q.correctAnswer !== 'number' || !Number.isFinite(q.correctAnswer))) {
                 numericalKeysOk = false;
                 const got = q.correctAnswer === undefined ? 'undefined' : JSON.stringify(q.correctAnswer);
                 errors.push(`${qLabel}: Invalid numerical correctAnswer (expected finite number, got ${got})`);
@@ -6032,8 +6084,11 @@
                 const len = Array.isArray(q.options) ? q.options.length : 0;
                 errors.push(`${qLabel}: MCQ must have exactly 4 options (got ${len})`);
               }
+              const hasMultiMcq = Array.isArray(q.acceptedOptionIndices)
+                && q.acceptedOptionIndices.length > 0
+                && q.acceptedOptionIndices.every((v) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 3);
               const idxVal = q.correctOptionIndex;
-              if (typeof idxVal !== 'number' || !Number.isInteger(idxVal) || idxVal < 0 || idxVal > 3) {
+              if (!isDroppedQ && !hasMultiMcq && (typeof idxVal !== 'number' || !Number.isInteger(idxVal) || idxVal < 0 || idxVal > 3)) {
                 mcqKeysOk = false;
                 const got = idxVal === undefined ? 'undefined' : JSON.stringify(idxVal);
                 errors.push(`${qLabel}: Invalid correctOptionIndex (expected 0-3, got ${got})`);
@@ -6179,17 +6234,20 @@
 
         const rawCfg = obj.config && typeof obj.config === 'object' ? obj.config : {};
         const defaultMarking = normalizeMarking(rawCfg.marking, { correct: 4, incorrect: -1, unattempted: 0 });
+        const rawPerQLimit = rawCfg.perQuestionLimitSec !== undefined ? rawCfg.perQuestionLimitSec : rawCfg.defaultPerQuestionTimeSec;
         const config = {
           defaultDurationMinutes: Number.isFinite(Number(rawCfg.defaultDurationMinutes)) && Number(rawCfg.defaultDurationMinutes) > 0
             ? Math.round(Number(rawCfg.defaultDurationMinutes))
             : 180,
-          perQuestionLimitSec: Number.isFinite(Number(rawCfg.perQuestionLimitSec)) && Number(rawCfg.perQuestionLimitSec) > 0
-            ? Math.round(Number(rawCfg.perQuestionLimitSec))
+          perQuestionLimitSec: Number.isFinite(Number(rawPerQLimit)) && Number(rawPerQLimit) > 0
+            ? Math.round(Number(rawPerQLimit))
             : 120,
           marking: defaultMarking,
           numericalTolerance: Number.isFinite(Number(rawCfg.numericalTolerance)) && Number(rawCfg.numericalTolerance) > 0
             ? Number(rawCfg.numericalTolerance)
-            : 1e-4
+            : 1e-4,
+          ...(typeof rawCfg.strictTimer === 'boolean' ? { strictTimer: rawCfg.strictTimer } : {}),
+          ...(typeof rawCfg.showPerQuestionTimer === 'boolean' ? { showPerQuestionTimer: rawCfg.showPerQuestionTimer } : {})
         };
 
         const sectionMap = new Map();
@@ -6243,25 +6301,49 @@
               })
             : [];
 
+          const isDropped = q.isDropped === true;
+          const acceptedOptionIndices = (type === 'mcq' && Array.isArray(q.acceptedOptionIndices))
+            ? Array.from(new Set(q.acceptedOptionIndices.map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 3)))
+            : [];
+          const acceptedAnswers = (type === 'numerical' && Array.isArray(q.acceptedAnswers))
+            ? q.acceptedAnswers.map(Number).filter((n) => Number.isFinite(n))
+            : [];
+
           let correctOptionIndex = null;
           let correctAnswer = '';
           let keyStatus = 'unverified';
 
-          if (type === 'mcq') {
-            const resolved = resolveCorrectOptionIndex({ ...q, options });
-            correctOptionIndex = resolved.index;
-            keyStatus = resolved.status;
-            if (resolved.status === 'verified') {
-              const targetOpt = options[resolved.index];
-              correctAnswer = targetOpt ? String(targetOpt.label || targetOpt.id || resolved.label) : resolved.label;
+          if (isDropped) {
+            keyStatus = 'verified';
+            correctAnswer = 'Dropped (+4 Bonus)';
+          } else if (type === 'mcq') {
+            if (acceptedOptionIndices.length > 0) {
+              correctOptionIndex = acceptedOptionIndices[0];
+              keyStatus = 'verified';
+              correctAnswer = acceptedOptionIndices
+                .map((i) => (options[i] ? String(options[i].label || options[i].id || String.fromCharCode(65 + i)) : String.fromCharCode(65 + i)))
+                .join(' / ');
+            } else {
+              const resolved = resolveCorrectOptionIndex({ ...q, options });
+              correctOptionIndex = resolved.index;
+              keyStatus = resolved.status;
+              if (resolved.status === 'verified') {
+                const targetOpt = options[resolved.index];
+                correctAnswer = targetOpt ? String(targetOpt.label || targetOpt.id || resolved.label) : resolved.label;
+              }
             }
           } else {
-            const rawNumAns = q.correctAnswer;
-            if (rawNumAns !== undefined && rawNumAns !== null && String(rawNumAns).trim() !== '') {
-              const numVal = Number(rawNumAns);
-              if (Number.isFinite(numVal)) {
-                correctAnswer = String(rawNumAns).trim();
-                keyStatus = 'verified';
+            if (acceptedAnswers.length > 0) {
+              correctAnswer = acceptedAnswers.join(' / ');
+              keyStatus = 'verified';
+            } else {
+              const rawNumAns = q.correctAnswer;
+              if (rawNumAns !== undefined && rawNumAns !== null && String(rawNumAns).trim() !== '') {
+                const numVal = Number(rawNumAns);
+                if (Number.isFinite(numVal)) {
+                  correctAnswer = String(rawNumAns).trim();
+                  keyStatus = 'verified';
+                }
               }
             }
           }
@@ -6288,15 +6370,30 @@
           const rawSolutionHtml = String(q.solutionHtml !== undefined ? q.solutionHtml : (q.solution || '')).trim();
           const solutionHtml = rawSolutionHtml || (solutionMethods && solutionMethods[0] ? solutionMethods[0].html : '');
 
+          const rawVideoValue = (q.videoUrl !== undefined && q.videoUrl !== null && String(q.videoUrl).trim() !== '')
+            ? q.videoUrl
+            : q.youtubeUrl;
           let videoUrl;
-          if (q.videoUrl !== undefined && q.videoUrl !== null && String(q.videoUrl).trim() !== '') {
+          if (rawVideoValue !== undefined && rawVideoValue !== null && String(rawVideoValue).trim() !== '') {
             try {
-              const parsedVid = new URL(String(q.videoUrl).trim());
+              const parsedVid = new URL(String(rawVideoValue).trim());
               if (parsedVid.protocol === 'https:' && parsedVid.hostname) {
                 videoUrl = parsedVid.toString();
               }
             } catch (e) {}
           }
+
+          const chapterVal = String(q.chapter || q.chapterName || q.topic || '').trim();
+          const diffHelper = global.StudyHubHelpers && typeof global.StudyHubHelpers.normalizeDifficulty === 'function'
+            ? global.StudyHubHelpers.normalizeDifficulty
+            : (v) => {
+                const s = String(v || '').trim().toLowerCase();
+                if (s === 'easy' || s === 'medium' || s === 'hard') return s;
+                return undefined;
+              };
+          const difficultyVal = diffHelper(q.difficulty);
+          const rawIdeal = Number(q.idealTimeSec !== undefined ? q.idealTimeSec : (q.expectedTimeSec !== undefined ? q.expectedTimeSec : q.avgTimeSec));
+          const idealTimeSecVal = Number.isFinite(rawIdeal) && rawIdeal > 0 ? Math.round(rawIdeal) : undefined;
 
           return {
             id,
@@ -6313,6 +6410,12 @@
             solutionHtml,
             ...(solutionMethods ? { solutionMethods } : {}),
             ...(videoUrl ? { videoUrl } : {}),
+            ...(chapterVal ? { chapter: chapterVal } : {}),
+            ...(difficultyVal ? { difficulty: difficultyVal } : {}),
+            ...(idealTimeSecVal ? { idealTimeSec: idealTimeSecVal } : {}),
+            ...(isDropped ? { isDropped: true } : {}),
+            ...(acceptedOptionIndices.length > 0 ? { acceptedOptionIndices } : {}),
+            ...(acceptedAnswers.length > 0 ? { acceptedAnswers } : {}),
             marking: q.marking ? normalizeMarking(q.marking, defaultMarking) : { ...defaultMarking }
           };
         });
@@ -6323,15 +6426,27 @@
 
         const title = String(obj.title || '').trim() || 'Untitled NTA CBT Test';
         const rawSubject = obj.subject ? String(obj.subject).trim() : '';
+        const normalizedAnalytics = global.StudyHubHelpers && typeof global.StudyHubHelpers.normalizeTestAnalytics === 'function'
+          ? global.StudyHubHelpers.normalizeTestAnalytics(obj.analytics)
+          : (obj.analytics && typeof obj.analytics === 'object' ? obj.analytics : null);
+        const normalizedShiftMeta = global.StudyHubHelpers && typeof global.StudyHubHelpers.normalizeShiftMeta === 'function'
+          ? global.StudyHubHelpers.normalizeShiftMeta(obj.shiftMeta, obj.analytics)
+          : null;
+        const examModeVal = (obj.examMode === 'full-mock' || obj.examMode === 'chapter-drill')
+          ? obj.examMode
+          : (config.strictTimer === true ? 'full-mock' : undefined);
 
         return {
           schemaVersion: 'studyhub-cbt-v1',
           ...(obj.mode ? { mode: String(obj.mode).trim() } : {}),
+          ...(examModeVal ? { examMode: examModeVal } : {}),
           title,
           subtitle: String(obj.subtitle || '').trim(),
           subject: rawSubject ? normalizeSubject(rawSubject) : guessSubject(title),
           tags: parseTags(obj.tags),
           config,
+          ...(normalizedShiftMeta ? { shiftMeta: normalizedShiftMeta } : {}),
+          ...(normalizedAnalytics ? { analytics: normalizedAnalytics } : {}),
           sections,
           questions: normalizedQuestions
         };
@@ -6339,31 +6454,63 @@
 
       function hasVerifiedKey(question) {
         if (!question || typeof question !== 'object') return false;
+        if (question.isDropped === true) return true;
         if (question.keyStatus === 'unverified') return false;
         if (question.type === 'numerical') {
+          if (Array.isArray(question.acceptedAnswers) && question.acceptedAnswers.some((n) => Number.isFinite(Number(n)))) {
+            return true;
+          }
           const raw = question.correctAnswer;
           return raw !== undefined && raw !== null && String(raw).trim() !== '' && Number.isFinite(Number(raw));
+        }
+        if (Array.isArray(question.acceptedOptionIndices) && question.acceptedOptionIndices.some((n) => Number.isInteger(Number(n)) && Number(n) >= 0 && Number(n) <= 3)) {
+          return true;
         }
         return resolveCorrectOptionIndex(question).status === 'verified';
       }
 
+      function resolveUserMcqOptionIndex(question, rawUserAns) {
+        const rawLower = String(rawUserAns || '').trim().toLowerCase();
+        if (!rawLower) return -1;
+        if (/^[0-3]$/.test(rawLower)) return Number(rawLower);
+        if (Array.isArray(question.options)) {
+          const matched = question.options.findIndex(
+            (o) => String(o.id || '').trim().toLowerCase() === rawLower || String(o.label || '').trim().toLowerCase() === rawLower
+          );
+          if (matched >= 0) return matched;
+        }
+        const code = rawLower.charCodeAt(0) - 97;
+        if (rawLower.length === 1 && code >= 0 && code <= 3) return code;
+        return -1;
+      }
+
       function isCbtAnswerCorrect(question, userAns, numericalTolerance) {
         if (!question) return false;
+        if (question.isDropped === true) return true;
         const raw = userAns === null || userAns === undefined ? '' : String(userAns).trim();
         if (!raw) return false;
 
         if (question.type === 'numerical') {
-          const expected = String(question.correctAnswer === undefined || question.correctAnswer === null ? '' : question.correctAnswer).trim();
-          if (!expected) return false;
-          const u = Number(raw);
-          const c = Number(expected);
           const tol = Number.isFinite(Number(numericalTolerance)) && Number(numericalTolerance) > 0
             ? Number(numericalTolerance)
             : 1e-4;
+          const u = Number(raw);
+          if (Array.isArray(question.acceptedAnswers) && question.acceptedAnswers.length > 0) {
+            if (!Number.isFinite(u)) return false;
+            return question.acceptedAnswers.some((val) => Number.isFinite(Number(val)) && Math.abs(u - Number(val)) <= tol);
+          }
+          const expected = String(question.correctAnswer === undefined || question.correctAnswer === null ? '' : question.correctAnswer).trim();
+          if (!expected) return false;
+          const c = Number(expected);
           if (Number.isFinite(u) && Number.isFinite(c)) {
             return Math.abs(u - c) <= tol;
           }
           return raw.toLowerCase() === expected.toLowerCase();
+        }
+
+        if (Array.isArray(question.acceptedOptionIndices) && question.acceptedOptionIndices.length > 0) {
+          const uIdx = resolveUserMcqOptionIndex(question, raw);
+          return uIdx >= 0 && question.acceptedOptionIndices.map(Number).includes(uIdx);
         }
 
         const resolved = resolveCorrectOptionIndex(question);
@@ -6393,7 +6540,11 @@
         }
         const st = examState && typeof examState === 'object' ? examState : {};
         const answers = st.answers && typeof st.answers === 'object' ? st.answers : {};
+        const markedMap = st.markedForReview && typeof st.markedForReview === 'object' ? st.markedForReview : {};
         const timeMap = st.perQuestionTimeSec && typeof st.perQuestionTimeSec === 'object' ? st.perQuestionTimeSec : {};
+        const visitMap = st.visitCount && typeof st.visitCount === 'object' ? st.visitCount : {};
+        const answeredAtMap = st.answeredAtElapsedSec && typeof st.answeredAtElapsedSec === 'object' ? st.answeredAtElapsedSec : {};
+        const historyMap = st.optionHistory && typeof st.optionHistory === 'object' ? st.optionHistory : {};
         const limitSec = Number.isFinite(Number(st.perQuestionLimitSec)) && Number(st.perQuestionLimitSec) > 0
           ? Number(st.perQuestionLimitSec)
           : (testData.config && testData.config.perQuestionLimitSec) || 120;
@@ -6412,6 +6563,8 @@
         let wrong = 0;
         let unattempted = 0;
         let unverified = 0;
+        let droppedCount = 0;
+        let negativeMarksLost = 0;
         let overtimeCount = 0;
         let sumQuestionTimeSec = 0;
 
@@ -6434,6 +6587,7 @@
               wrong: 0,
               unattempted: 0,
               unverified: 0,
+              dropped: 0,
               score: 0,
               maxScore: 0,
               timeSpentSec: 0,
@@ -6450,16 +6604,24 @@
           const m = q.marking || (testData.config && testData.config.marking) || { correct: 4, incorrect: -1, unattempted: 0 };
           const userAnswer = answers[q.id] !== undefined && answers[q.id] !== null ? String(answers[q.id]).trim() : '';
           const timeSpentSec = Math.max(0, Math.round(Number(timeMap[q.id]) || 0));
-          const overtime = timeSpentSec > limitSec;
+          const targetForOvertime = Number.isFinite(Number(q.idealTimeSec)) && Number(q.idealTimeSec) > 0 ? Number(q.idealTimeSec) : limitSec;
+          const overtime = timeSpentSec > targetForOvertime;
           sumQuestionTimeSec += timeSpentSec;
           if (overtime) overtimeCount++;
 
+          const isDropped = q.isDropped === true;
           const keyValid = hasVerifiedKey(q);
           let status = 'unattempted';
           let marks = m.unattempted;
           let displayCorrect = q.correctAnswer;
 
-          if (!keyValid) {
+          if (isDropped) {
+            // NTA rule: dropped questions award full +4 bonus to all and are excluded from accuracy denominator & negative marks
+            status = 'dropped';
+            marks = m.correct;
+            droppedCount++;
+            displayCorrect = 'Dropped (+4 Bonus)';
+          } else if (!keyValid) {
             status = 'unverified';
             marks = 0;
             unverified++;
@@ -6478,23 +6640,32 @@
             status = 'wrong';
             marks = m.incorrect;
             wrong++;
+            if (marks < 0) negativeMarksLost += Math.abs(marks);
             if (overtime) speedQuadrants.slowWrong++;
             else speedQuadrants.fastWrong++;
           }
 
           rawScore += marks;
-          if (keyValid) maxScore += m.correct;
+          if (keyValid || isDropped) maxScore += m.correct;
 
           const sec = ensureSec(q.sectionId, q.section);
           sec.total++;
           sec.score += marks;
-          if (keyValid) sec.maxScore += m.correct;
+          if (keyValid || isDropped) sec.maxScore += m.correct;
           sec.timeSpentSec += timeSpentSec;
           if (overtime) sec.overtimeCount++;
-          if (status === 'correct') sec.correct++;
+          if (status === 'dropped') sec.dropped++;
+          else if (status === 'correct') sec.correct++;
           else if (status === 'wrong') sec.wrong++;
           else if (status === 'unverified') sec.unverified++;
           else sec.unattempted++;
+
+          const qVisits = Number(visitMap[q.id]);
+          const qAnsAt = answeredAtMap[q.id] !== undefined && answeredAtMap[q.id] !== null && Number.isFinite(Number(answeredAtMap[q.id]))
+            ? Math.max(0, Math.round(Number(answeredAtMap[q.id])))
+            : undefined;
+          const qHist = Array.isArray(historyMap[q.id]) ? historyMap[q.id] : undefined;
+          const qMarked = Boolean(markedMap[q.id]);
 
           const itemSummary = {
             id: String(q.id),
@@ -6508,10 +6679,52 @@
             correctAnswer: displayCorrect,
             marks: Math.round(marks * 100) / 100,
             timeSpentSec,
-            overtime
+            overtime,
+            ...(isDropped ? { isDropped: true } : {}),
+            ...(qMarked ? { markedForReview: true } : {}),
+            ...(Number.isFinite(qVisits) && qVisits > 0 ? { visitCount: Math.round(qVisits) } : {}),
+            ...(qAnsAt !== undefined ? { answeredAtElapsedSec: qAnsAt } : {}),
+            ...(qHist && qHist.length > 0 ? { optionHistory: qHist } : {})
           };
           questionBreakdown.push(itemSummary);
           evaluatedQuestions.push({ ...q, ...itemSummary });
+        }
+
+        // Tag answer switches accurately using live multi-key checker (with inline fallback for VM/offline evaluation)
+        if (global.StudyHubHelpers && typeof global.StudyHubHelpers.computeAnswerSwitchAudit === 'function') {
+          const audit = global.StudyHubHelpers.computeAnswerSwitchAudit(
+            evaluatedQuestions,
+            (qItem, ans) => isCbtAnswerCorrect(qItem, ans, tol)
+          );
+          for (let i = 0; i < questionBreakdown.length; i++) {
+            const tag = audit.byQuestionId[questionBreakdown[i].id];
+            if (tag && tag !== 'R→R') {
+              questionBreakdown[i].switchTag = tag;
+              evaluatedQuestions[i].switchTag = tag;
+            }
+          }
+        } else {
+          for (let i = 0; i < evaluatedQuestions.length; i++) {
+            const eq = evaluatedQuestions[i];
+            if (eq.status === 'dropped' || eq.isDropped || eq.status === 'unverified') continue;
+            const hist = Array.isArray(eq.optionHistory)
+              ? eq.optionHistory.filter((h) => h && h.answer !== null && h.answer !== undefined && String(h.answer).trim() !== '')
+              : [];
+            if (hist.length < 2) continue;
+            const firstAns = String(hist[0].answer).trim();
+            const lastAns = String(hist[hist.length - 1].answer).trim();
+            if (firstAns.toLowerCase() === lastAns.toLowerCase()) continue;
+            const firstRight = Boolean(isCbtAnswerCorrect(eq, firstAns, tol));
+            const lastRight = eq.status === 'correct' ? true : (eq.status === 'wrong' ? false : Boolean(isCbtAnswerCorrect(eq, lastAns, tol)));
+            let tag = '';
+            if (firstRight && !lastRight) tag = 'R→W';
+            else if (!firstRight && lastRight) tag = 'W→R';
+            else if (!firstRight && !lastRight) tag = 'W→W';
+            if (tag) {
+              questionBreakdown[i].switchTag = tag;
+              eq.switchTag = tag;
+            }
+          }
         }
 
         const score = Math.round(rawScore * 100) / 100;
@@ -6540,6 +6753,8 @@
           wrong,
           unattempted,
           unverified,
+          droppedCount,
+          negativeMarksLost: Math.round(negativeMarksLost * 100) / 100,
           accuracy,
           perQuestionLimitSec: limitSec,
           totalTimeSpentSec,
@@ -6563,17 +6778,29 @@
             return att;
           }
           const answers = {};
+          const markedForReview = {};
           const perQuestionTimeSec = {};
+          const visitCount = {};
+          const answeredAtElapsedSec = {};
+          const optionHistory = {};
           const questionIds = [];
           att.questionBreakdown.forEach((b) => {
             questionIds.push(String(b.id));
             if (b.userAnswer !== undefined && b.userAnswer !== '') answers[b.id] = b.userAnswer;
+            if (b.markedForReview) markedForReview[b.id] = true;
             if (b.timeSpentSec !== undefined) perQuestionTimeSec[b.id] = b.timeSpentSec;
+            if (b.visitCount !== undefined) visitCount[b.id] = b.visitCount;
+            if (b.answeredAtElapsedSec !== undefined) answeredAtElapsedSec[b.id] = b.answeredAtElapsedSec;
+            if (Array.isArray(b.optionHistory) && b.optionHistory.length > 0) optionHistory[b.id] = b.optionHistory;
           });
           const evalResult = evaluateCbtExam(testData, {
             questionIds: questionIds.length > 0 ? questionIds : undefined,
             answers,
+            markedForReview,
             perQuestionTimeSec,
+            visitCount,
+            answeredAtElapsedSec,
+            optionHistory,
             perQuestionLimitSec: att.perQuestionLimitSec || (testData.config && testData.config.perQuestionLimitSec) || 120,
             elapsedSeconds: att.timeSpentSeconds
           });
@@ -6602,6 +6829,11 @@
             attemptNumber: att.attemptNumber,
             timestamp: att.timestamp,
             engine: att.engine || 'cbt-v1',
+            examMode: att.examMode,
+            isNonStandard: att.isNonStandard,
+            focusLossCount: att.focusLossCount,
+            droppedCount: evalResult.droppedCount,
+            negativeMarksLost: evalResult.negativeMarksLost,
             redoMode: att.redoMode,
             notes: att.notes,
             score: evalResult.score,
@@ -6631,6 +6863,12 @@
           markedForReview: raw.markedForReview && typeof raw.markedForReview === 'object' ? { ...raw.markedForReview } : {},
           visited: raw.visited && typeof raw.visited === 'object' ? { ...raw.visited } : {},
           perQuestionTimeSec: raw.perQuestionTimeSec && typeof raw.perQuestionTimeSec === 'object' ? { ...raw.perQuestionTimeSec } : {},
+          visitCount: raw.visitCount && typeof raw.visitCount === 'object' ? { ...raw.visitCount } : {},
+          answeredAtElapsedSec: raw.answeredAtElapsedSec && typeof raw.answeredAtElapsedSec === 'object' ? { ...raw.answeredAtElapsedSec } : {},
+          optionHistory: raw.optionHistory && typeof raw.optionHistory === 'object' ? { ...raw.optionHistory } : {},
+          focusLossCount: Math.max(0, Math.floor(Number(raw.focusLossCount) || 0)),
+          isFullMock: Boolean(raw.isFullMock),
+          isNonStandard: Boolean(raw.isNonStandard),
           warn75Shown: raw.warn75Shown && typeof raw.warn75Shown === 'object' ? { ...raw.warn75Shown } : {},
           overtimeWarned: raw.overtimeWarned && typeof raw.overtimeWarned === 'object' ? { ...raw.overtimeWarned } : {},
           remainingTimeSec: Math.max(0, Math.floor(Number(raw.remainingTimeSec) || 0)),
@@ -6774,14 +7012,20 @@
               ...(q.sectionId ? { sectionId: String(q.sectionId) } : {}),
               ...(q.section ? { section: String(q.section) } : {}),
               ...(q.type ? { type: String(q.type) } : {}),
-              status: q.status === 'correct' || q.status === 'wrong' || q.status === 'unattempted' || q.status === 'unverified'
+              status: q.status === 'correct' || q.status === 'wrong' || q.status === 'unattempted' || q.status === 'unverified' || q.status === 'dropped'
                 ? q.status
                 : (q.isCorrect === true ? 'correct' : q.isCorrect === false ? 'wrong' : 'unattempted'),
               userAnswer: stripInlineDataImages(q.userAnswer, 500),
               correctAnswer: stripInlineDataImages(q.correctAnswer, 500),
               ...(q.marks !== undefined ? { marks: Number(q.marks) } : {}),
               ...(q.timeSpentSec !== undefined ? { timeSpentSec: Math.max(0, Math.round(Number(q.timeSpentSec) || 0)) } : {}),
-              ...(q.overtime !== undefined ? { overtime: Boolean(q.overtime) } : {})
+              ...(q.overtime !== undefined ? { overtime: Boolean(q.overtime) } : {}),
+              ...(q.isDropped ? { isDropped: true } : {}),
+              ...(q.markedForReview ? { markedForReview: true } : {}),
+              ...(Number.isFinite(Number(q.visitCount)) && Number(q.visitCount) > 0 ? { visitCount: Math.round(Number(q.visitCount)) } : {}),
+              ...(q.answeredAtElapsedSec !== undefined && q.answeredAtElapsedSec !== null && Number.isFinite(Number(q.answeredAtElapsedSec)) ? { answeredAtElapsedSec: Math.max(0, Math.round(Number(q.answeredAtElapsedSec))) } : {}),
+              ...(Array.isArray(q.optionHistory) && q.optionHistory.length > 0 ? { optionHistory: q.optionHistory.slice(0, 30) } : {}),
+              ...(q.switchTag ? { switchTag: String(q.switchTag) } : {})
             }))
           : undefined;
 
@@ -6791,6 +7035,11 @@
           attemptNumber: Number(input.attemptNumber) > 0 ? Number(input.attemptNumber) : (maxNum + 1),
           timestamp: input.timestamp || new Date().toISOString(),
           ...(input.engine ? { engine: String(input.engine) } : {}),
+          ...(input.examMode ? { examMode: String(input.examMode) } : {}),
+          ...(input.isNonStandard ? { isNonStandard: true } : {}),
+          ...(Number.isFinite(Number(input.focusLossCount)) ? { focusLossCount: Math.max(0, Math.round(Number(input.focusLossCount))) } : {}),
+          ...(Number.isFinite(Number(input.droppedCount)) && Number(input.droppedCount) > 0 ? { droppedCount: Math.round(Number(input.droppedCount)) } : {}),
+          ...(Number.isFinite(Number(input.negativeMarksLost)) ? { negativeMarksLost: Math.max(0, Math.round(Number(input.negativeMarksLost) * 100) / 100) } : {}),
           ...(input.redoMode ? { redoMode: true } : {}),
           score,
           maxScore,
@@ -7273,7 +7522,9 @@
             selectedSectionIds: [],
             perQuestionLimitSec: 120,
             durationMinutes: 180,
-            soundEnabled: true
+            soundEnabled: true,
+            startingSubject: 'Physics',
+            isFullMock: false
           },
           exam: {
             sessionKey: 'sess-0',
@@ -7283,6 +7534,13 @@
             markedForReview: {},
             visited: {},
             perQuestionTimeSec: {},
+            visitCount: {},
+            answeredAtElapsedSec: {},
+            optionHistory: {},
+            focusLossCount: 0,
+            lastFocusLossAtMs: 0,
+            isFullMock: false,
+            isNonStandard: false,
             warn75Shown: {},
             overtimeWarned: {},
             remainingTimeSec: 0,
@@ -7304,6 +7562,7 @@
             attempt: null,
             evalResult: null,
             reviewFilter: 'all',
+            selectedCategory: 'UR',
             visibleCount: REVIEW_PAGE_SIZE,
             renderedCount: 0,
             rafId: 0,
@@ -7486,6 +7745,11 @@
         cbtSetupResumeMeta: document.getElementById('cbtSetupResumeMeta'),
         cbtSetupResumeBtn: document.getElementById('cbtSetupResumeBtn'),
         cbtSetupDiscardBtn: document.getElementById('cbtSetupDiscardBtn'),
+        cbtFullMockBriefing: document.getElementById('cbtFullMockBriefing'),
+        cbtFmMetaGrid: document.getElementById('cbtFmMetaGrid'),
+        cbtFmSubjectGrid: document.getElementById('cbtFmSubjectGrid'),
+        cbtFullscreenToggleBtn: document.getElementById('cbtFullscreenToggleBtn'),
+        cbtStandardSetupFields: document.getElementById('cbtStandardSetupFields'),
         cbtSetupSections: document.getElementById('cbtSetupSections'),
         cbtSetupLimits: document.getElementById('cbtSetupLimits'),
         cbtCustomLimitInput: document.getElementById('cbtCustomLimitInput'),
@@ -7529,6 +7793,7 @@
         cbtCntNotAnswered: document.getElementById('cbtCntNotAnswered'),
         cbtCntNotVisited: document.getElementById('cbtCntNotVisited'),
         cbtCntMarked: document.getElementById('cbtCntMarked'),
+        cbtCntAnsMarked: document.getElementById('cbtCntAnsMarked'),
         cbtPaletteGrid: document.getElementById('cbtPaletteGrid'),
         cbtSubmitPaletteBtn: document.getElementById('cbtSubmitPaletteBtn'),
         cbtPauseScrim: document.getElementById('cbtPauseScrim'),
@@ -7556,11 +7821,13 @@
         cbtRedoWrongOnlyBtn: document.getElementById('cbtRedoWrongOnlyBtn'),
         cbtCompareBtn: document.getElementById('cbtCompareBtn'),
         cbtReportKpis: document.getElementById('cbtReportKpis'),
+        cbtExtendedAnalytics: document.getElementById('cbtExtendedAnalytics'),
         cbtReportSectionTbody: document.getElementById('cbtReportSectionTbody'),
         cbtReportQuadrantChart: document.getElementById('cbtReportQuadrantChart'),
         cbtReportNotesInput: document.getElementById('cbtReportNotesInput'),
         cbtSaveNotesBtn: document.getElementById('cbtSaveNotesBtn'),
         cbtReviewFilters: document.getElementById('cbtReviewFilters'),
+        cbtExportMistakeLogBtn: document.getElementById('cbtExportMistakeLogBtn'),
         cbtReviewList: document.getElementById('cbtReviewList'),
         cbtReviewFooter: document.getElementById('cbtReviewFooter'),
         cbtReviewCountHint: document.getElementById('cbtReviewCountHint'),
@@ -8659,6 +8926,9 @@
           global.StudyHubReact.closePdfExportPicker();
         }
         if (els.cbtQuestionPane) els.cbtQuestionPane.classList.remove('is-overtime');
+        if (els.cbtExamView) els.cbtExamView.classList.remove('is-full-mock');
+        if (els.cbtPauseBtn) els.cbtPauseBtn.hidden = false;
+        if (els.cbtOvertimeCounter) els.cbtOvertimeCounter.hidden = false;
         state.cbt.activeTest = null;
         state.cbt.testData = null;
         state.cbt.exam.submitModalOpen = false;
@@ -8752,17 +9022,74 @@
         }
       }
 
+      function detectQuestionSubjectBucket(q) {
+        const s = String((q && q.section) || '').toLowerCase();
+        if (/phys|electro|magnet|optic|kinemat|thermo|gravitat|mechanics|modern/.test(s)) return 'Physics';
+        if (/chem|organic|inorganic|mole|bond|equilibrium|kinetics|acid|periodic/.test(s)) return 'Chemistry';
+        if (/math|calcul|integr|algebra|vector|matrix|trigo|probab|conic|coord/.test(s)) return 'Mathematics';
+        return String((q && q.section) || 'General').trim() || 'General';
+      }
+
+      function renderFullMockSubjectSelector(testData) {
+        if (!els.cbtFmSubjectGrid) return;
+        const counts = new Map();
+        (testData.questions || []).forEach((q) => {
+          const subj = detectQuestionSubjectBucket(q);
+          counts.set(subj, (counts.get(subj) || 0) + 1);
+        });
+        const preferred = ['Physics', 'Chemistry', 'Mathematics'];
+        const subjects = Array.from(counts.keys()).sort((a, b) => {
+          const ia = preferred.indexOf(a);
+          const ib = preferred.indexOf(b);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return a.localeCompare(b);
+        });
+        if (!subjects.includes(state.cbt.setup.startingSubject)) {
+          state.cbt.setup.startingSubject = subjects[0] || 'Physics';
+        }
+
+        els.cbtFmSubjectGrid.textContent = '';
+        subjects.forEach((subj) => {
+          const count = counts.get(subj) || 0;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cbt-fm-subject-btn' + (state.cbt.setup.startingSubject === subj ? ' is-selected' : '');
+          btn.dataset.subject = subj;
+          const nameEl = document.createElement('span');
+          nameEl.className = 'cbt-fm-subject-name';
+          nameEl.textContent = subj;
+          const metaEl = document.createElement('span');
+          metaEl.className = 'cbt-fm-subject-meta';
+          metaEl.textContent = `${count} Qs · ${count * 4} Marks`;
+          btn.append(nameEl, metaEl);
+          btn.addEventListener('click', () => {
+            state.cbt.setup.startingSubject = subj;
+            renderFullMockSubjectSelector(testData);
+          });
+          els.cbtFmSubjectGrid.appendChild(btn);
+        });
+      }
+
       function openCbtSetupView(testItem, testData, savedSession) {
         const allSectionIds = testData.sections.map((s) => s.id);
+        const helpers = global.StudyHubHelpers;
+        const isFullMock = Boolean(helpers && typeof helpers.isFullMockTest === 'function' ? helpers.isFullMockTest(testData) : (testData.examMode === 'full-mock' || (testData.config && testData.config.strictTimer === true)));
+
         state.cbt.setup = {
           selectedSectionIds: allSectionIds.slice(),
           perQuestionLimitSec: testData.config.perQuestionLimitSec || 120,
           durationMinutes: testData.config.defaultDurationMinutes || 180,
-          soundEnabled: true
+          soundEnabled: !isFullMock,
+          startingSubject: 'Physics',
+          isFullMock
         };
 
         els.cbtSetupAttemptTag.textContent = `Attempt #${state.cbt.attemptNumber}`;
-        els.cbtSetupKicker.textContent = `${normalizeSubject(testItem.subject || testData.subject)} · Native NTA CBT Engine`;
+        els.cbtSetupKicker.textContent = isFullMock
+          ? 'Full-Mock NTA CBT Mode · Strict 180-Min Simulation'
+          : `${normalizeSubject(testItem.subject || testData.subject)} · Native NTA CBT Engine`;
         els.cbtSetupTitle.textContent = testData.title || testItem.title || 'NTA CBT Exam';
         els.cbtSetupSub.textContent = testData.subtitle || `${testData.questions.length} Questions · ${testData.sections.length} ${testData.sections.length === 1 ? 'Section' : 'Sections'}`;
         els.cbtSetupMarking.textContent = formatMarkingLabel(testData.config.marking);
@@ -8770,6 +9097,40 @@
         els.cbtCustomLimitInput.value = '';
         els.cbtSetupSoundBtn.textContent = 'Sound: ON';
         els.cbtSetupSoundBtn.classList.add('btn-primary');
+
+        if (els.cbtFullMockBriefing && els.cbtStandardSetupFields) {
+          els.cbtFullMockBriefing.hidden = !isFullMock;
+          els.cbtStandardSetupFields.hidden = isFullMock;
+        }
+        if (els.cbtStartExamBtn) {
+          els.cbtStartExamBtn.textContent = isFullMock ? 'Begin Exam →' : 'Start NTA CBT Exam →';
+        }
+
+        if (isFullMock && els.cbtFmMetaGrid) {
+          const sm = testData.shiftMeta || null;
+          const totalMarks = testData.questions.reduce((sum, q) => sum + ((q.marking && Number.isFinite(Number(q.marking.correct))) ? Number(q.marking.correct) : 4), 0);
+          const metaItems = [];
+          if (sm && sm.date) metaItems.push(['Shift Date', sm.date]);
+          if (sm && sm.shift) metaItems.push(['Shift', sm.shift]);
+          if (sm && sm.difficultyTag) metaItems.push(['Difficulty Tag', sm.difficultyTag]);
+          metaItems.push(['Paper Format', `${testData.questions.length} Qs / ${totalMarks} Marks`]);
+          metaItems.push(['Duration', `${testData.config.defaultDurationMinutes || 180} Min (Strict)`]);
+          metaItems.push(['MCQ & Numerical', formatMarkingLabel(testData.config.marking)]);
+          els.cbtFmMetaGrid.textContent = '';
+          metaItems.forEach(([lbl, val]) => {
+            const card = document.createElement('div');
+            card.className = 'cbt-fm-meta-card';
+            const l = document.createElement('span');
+            l.className = 'cbt-fm-meta-label';
+            l.textContent = lbl;
+            const v = document.createElement('span');
+            v.className = 'cbt-fm-meta-val';
+            v.textContent = val;
+            card.append(l, v);
+            els.cbtFmMetaGrid.appendChild(card);
+          });
+          renderFullMockSubjectSelector(testData);
+        }
 
         if (savedSession && savedSession.cbtState) {
           const st = savedSession.cbtState;
@@ -8781,8 +9142,10 @@
           els.cbtSetupResumeBanner.hidden = true;
         }
 
-        renderCbtSetupSections();
-        renderCbtSetupLimitButtons();
+        if (!isFullMock) {
+          renderCbtSetupSections();
+          renderCbtSetupLimitButtons();
+        }
         setCbtView('setup');
       }
 
@@ -8919,6 +9282,12 @@
             markedForReview: ex.markedForReview,
             visited: ex.visited,
             perQuestionTimeSec: ex.perQuestionTimeSec,
+            visitCount: ex.visitCount || {},
+            answeredAtElapsedSec: ex.answeredAtElapsedSec || {},
+            optionHistory: ex.optionHistory || {},
+            focusLossCount: Number(ex.focusLossCount) || 0,
+            isFullMock: Boolean(ex.isFullMock),
+            isNonStandard: Boolean(ex.isNonStandard),
             warn75Shown: ex.warn75Shown,
             overtimeWarned: ex.overtimeWarned,
             remainingTimeSec: ex.remainingTimeSec,
@@ -8932,12 +9301,48 @@
         });
       }
 
+      function applyFullMockLiveChrome(isFullMock) {
+        if (els.cbtExamView) els.cbtExamView.classList.toggle('is-full-mock', Boolean(isFullMock));
+        if (els.cbtPauseBtn) els.cbtPauseBtn.hidden = Boolean(isFullMock);
+        if (els.cbtOvertimeCounter) els.cbtOvertimeCounter.hidden = Boolean(isFullMock);
+      }
+
+      function recordAnswerTelemetry(ex, q, nextValue) {
+        if (!ex || !q) return;
+        if (!ex.answeredAtElapsedSec || typeof ex.answeredAtElapsedSec !== 'object') ex.answeredAtElapsedSec = {};
+        if (!ex.optionHistory || typeof ex.optionHistory !== 'object') ex.optionHistory = {};
+        syncExamTimersFromClock();
+        const atSec = Math.max(0, Math.round(Number(ex.elapsedSeconds) || 0));
+        const cleanVal = nextValue === null || nextValue === undefined ? '' : String(nextValue).trim();
+        if (!cleanVal) {
+          delete ex.answeredAtElapsedSec[q.id];
+          return;
+        }
+        ex.answeredAtElapsedSec[q.id] = atSec;
+        const arr = Array.isArray(ex.optionHistory[q.id]) ? ex.optionHistory[q.id] : [];
+        const prev = arr.length > 0 ? arr[arr.length - 1] : null;
+        if (!prev || String(prev.answer).trim().toLowerCase() !== cleanVal.toLowerCase()) {
+          arr.push({ answer: cleanVal, atSec });
+          ex.optionHistory[q.id] = arr;
+        }
+      }
+
       function startCbtExam(opts) {
         const testItem = state.cbt.activeTest;
         const testData = state.cbt.testData;
         if (!testItem || !testData) return;
 
-        const sectionIds = opts && opts.sectionIds ? opts.sectionIds : state.cbt.setup.selectedSectionIds;
+        const isDrill = Boolean(opts && opts.redoMode);
+        const helpers = global.StudyHubHelpers;
+        const isFullMock = !isDrill && Boolean(
+          helpers && typeof helpers.isFullMockTest === 'function'
+            ? helpers.isFullMockTest(testData)
+            : (testData.examMode === 'full-mock' || (testData.config && testData.config.strictTimer === true))
+        );
+
+        const sectionIds = isFullMock
+          ? testData.sections.map((s) => s.id)
+          : (opts && opts.sectionIds ? opts.sectionIds : state.cbt.setup.selectedSectionIds);
         const questionIds = opts && opts.questionIds ? opts.questionIds : [];
         const questions = buildExamQuestions(testData, sectionIds, questionIds);
         if (questions.length === 0) {
@@ -8948,12 +9353,20 @@
         const customSec = Number(els.cbtCustomLimitInput.value);
         const perQ = opts && opts.perQuestionLimitSec
           ? opts.perQuestionLimitSec
-          : (Number.isFinite(customSec) && customSec >= 15 ? Math.round(customSec) : state.cbt.setup.perQuestionLimitSec);
-        const durMin = Math.max(1, Number(els.cbtDurationInput.value) || state.cbt.setup.durationMinutes || 180);
+          : (!isFullMock && Number.isFinite(customSec) && customSec >= 15 ? Math.round(customSec) : state.cbt.setup.perQuestionLimitSec);
+        const durMin = isFullMock
+          ? Math.max(1, Number(testData.config.defaultDurationMinutes) || 180)
+          : Math.max(1, Number(els.cbtDurationInput.value) || state.cbt.setup.durationMinutes || 180);
         const totalDurationSec = opts && opts.totalDurationSec ? opts.totalDurationSec : (durMin * 60);
 
+        let startIdx = 0;
+        if (isFullMock && state.cbt.setup.startingSubject) {
+          const idx = questions.findIndex((q) => detectQuestionSubjectBucket(q) === state.cbt.setup.startingSubject);
+          if (idx >= 0) startIdx = idx;
+        }
+
         const activeSectionIds = Array.from(new Set(questions.map((q) => q.sectionId)));
-        const firstQ = questions[0];
+        const firstQ = questions[startIdx];
 
         stopCbtLoops();
         const timerState = global.StudyHubHelpers
@@ -8971,11 +9384,18 @@
         state.cbt.exam = {
           sessionKey: 'sess-' + state.cbt.examSessionKeyCounter,
           questions,
-          currentQuestionIndex: 0,
+          currentQuestionIndex: startIdx,
           answers: {},
           markedForReview: {},
           visited: { [firstQ.id]: true },
           perQuestionTimeSec: {},
+          visitCount: { [firstQ.id]: 1 },
+          answeredAtElapsedSec: {},
+          optionHistory: {},
+          focusLossCount: 0,
+          lastFocusLossAtMs: 0,
+          isFullMock,
+          isNonStandard: false,
           warn75Shown: {},
           overtimeWarned: {},
           remainingTimeSec: totalDurationSec,
@@ -8984,9 +9404,9 @@
           perQuestionLimitSec: perQ,
           activeSectionIds,
           questionIds: questions.map((q) => String(q.id)),
-          redoMode: Boolean(opts && opts.redoMode),
+          redoMode: isDrill,
           redoLabel: (opts && opts.redoLabel) || '',
-          soundEnabled: opts && typeof opts.soundEnabled === 'boolean' ? opts.soundEnabled : state.cbt.setup.soundEnabled,
+          soundEnabled: isFullMock ? false : (opts && typeof opts.soundEnabled === 'boolean' ? opts.soundEnabled : state.cbt.setup.soundEnabled),
           paused: false,
           submitModalOpen: false,
           timerState,
@@ -8994,6 +9414,7 @@
           autoSaveId: null
         };
         if (els.cbtQuestionPane) els.cbtQuestionPane.classList.remove('is-overtime');
+        applyFullMockLiveChrome(isFullMock);
 
         ensureExamExitGuardPushed();
         if (!testItem.isVirtualStarredDrill) {
@@ -9016,10 +9437,16 @@
         const safeIdx = Math.max(0, Math.min(questions.length - 1, Number(st.currentQuestionIndex) || 0));
         const curQ = questions[safeIdx];
         const visited = { ...(st.visited || {}), [curQ.id]: true };
+        const visitCount = { ...(st.visitCount || {}) };
+        visitCount[curQ.id] = (Number(visitCount[curQ.id]) || 0) + 1;
         const totalDurationSec = Math.max(1, Number(st.totalDurationSec) || 10800);
         const remainingTimeSec = Math.max(1, Number(st.remainingTimeSec) || totalDurationSec);
         const initialElapsedSec = Math.max(0, Number(savedSession.elapsedSeconds) || Math.max(0, totalDurationSec - remainingTimeSec));
         const perQuestionTimeSec = { ...(st.perQuestionTimeSec || {}) };
+        const helpers = global.StudyHubHelpers;
+        const isFullMock = !st.redoMode && Boolean(
+          st.isFullMock || (helpers && typeof helpers.isFullMockTest === 'function' ? helpers.isFullMockTest(testData) : (testData.examMode === 'full-mock' || (testData.config && testData.config.strictTimer === true)))
+        );
 
         stopCbtLoops();
         const timerState = global.StudyHubHelpers
@@ -9042,6 +9469,13 @@
           markedForReview: { ...(st.markedForReview || {}) },
           visited,
           perQuestionTimeSec,
+          visitCount,
+          answeredAtElapsedSec: { ...(st.answeredAtElapsedSec || {}) },
+          optionHistory: { ...(st.optionHistory || {}) },
+          focusLossCount: Math.max(0, Number(st.focusLossCount) || 0),
+          lastFocusLossAtMs: 0,
+          isFullMock,
+          isNonStandard: Boolean(st.isNonStandard || isFullMock),
           warn75Shown: { ...(st.warn75Shown || {}) },
           overtimeWarned: { ...(st.overtimeWarned || {}) },
           remainingTimeSec,
@@ -9052,7 +9486,7 @@
           questionIds: questions.map((q) => String(q.id)),
           redoMode: Boolean(st.redoMode),
           redoLabel: st.redoLabel || '',
-          soundEnabled: st.soundEnabled !== false,
+          soundEnabled: isFullMock ? false : (st.soundEnabled !== false),
           paused: false,
           submitModalOpen: false,
           timerState,
@@ -9060,6 +9494,7 @@
           autoSaveId: null
         };
         if (els.cbtQuestionPane) els.cbtQuestionPane.classList.remove('is-overtime');
+        applyFullMockLiveChrome(isFullMock);
 
         ensureExamExitGuardPushed();
         setActiveCbtHash(testItem.id);
@@ -9077,6 +9512,12 @@
           return;
         }
         const q = ex.questions[ex.currentQuestionIndex] || ex.questions[0];
+        const testData = state.cbt.testData;
+        const isFullMock = Boolean(ex.isFullMock);
+        const showPerQ = isFullMock
+          ? Boolean(testData && testData.config && testData.config.showPerQuestionTimer === true)
+          : true;
+
         global.StudyHubReact.renderExamTimer(els.cbtExamTimerMount, {
           active: true,
           sessionKey: ex.sessionKey || 'sess-1',
@@ -9085,16 +9526,20 @@
           perQuestionLimitSec: Math.max(5, Number(ex.perQuestionLimitSec) || 120),
           paused: Boolean(ex.paused),
           submitModalOpen: Boolean(ex.submitModalOpen),
-          soundEnabled: ex.soundEnabled !== false,
+          soundEnabled: isFullMock ? false : (ex.soundEnabled !== false),
+          showPerQuestionTimer: showPerQ,
+          strictMode: isFullMock,
           getTimerState: () => state.cbt.exam.timerState,
           getAllQuestions: () => state.cbt.exam.questions,
           cardTimingPortalTarget: els.cbtCardTimingMount || null,
           onToggleSound: () => {
+            if (state.cbt.exam.isFullMock) return;
             state.cbt.exam.soundEnabled = !state.cbt.exam.soundEnabled;
             syncReactExamTimer();
             persistCbtSession();
           },
           onWarn75: (qId, qNum, qTimeSec, limitSec) => {
+            if (state.cbt.exam.isFullMock) return;
             state.cbt.exam.warn75Shown[qId] = true;
             showCbtToast(
               '75% Question Time',
@@ -9103,6 +9548,7 @@
             );
           },
           onOvertime: (qId, qNum, _qTimeSec, limitSec) => {
+            if (state.cbt.exam.isFullMock) return;
             state.cbt.exam.overtimeWarned[qId] = true;
             syncExamTimersFromClock();
             showCbtToast(
@@ -9113,11 +9559,16 @@
             renderCbtPalette();
           },
           onOvertimeCountChange: (overtimeTotal) => {
-            if (els.cbtOvertimeCounter) {
+            if (els.cbtOvertimeCounter && !state.cbt.exam.isFullMock) {
               els.cbtOvertimeCounter.textContent = `Overtime: ${overtimeTotal}`;
             }
           },
           onOvertimeStateChange: (isOver) => {
+            if (state.cbt.exam.isFullMock) {
+              if (els.cbtQOvertimeFlag) els.cbtQOvertimeFlag.hidden = true;
+              if (els.cbtQuestionPane) els.cbtQuestionPane.classList.remove('is-overtime');
+              return;
+            }
             if (els.cbtQOvertimeFlag) els.cbtQOvertimeFlag.hidden = !isOver;
             if (els.cbtQuestionPane) els.cbtQuestionPane.classList.toggle('is-overtime', Boolean(isOver));
           },
@@ -9143,14 +9594,16 @@
         const q = ex.questions[ex.currentQuestionIndex];
         const qTime = q ? (Number(ex.perQuestionTimeSec[q.id]) || 0) : 0;
         const limit = ex.perQuestionLimitSec;
-        const isOver = qTime >= limit;
+        const isOver = !ex.isFullMock && qTime >= limit;
 
         if (els.cbtQOvertimeFlag) els.cbtQOvertimeFlag.hidden = !isOver;
         if (els.cbtQuestionPane) els.cbtQuestionPane.classList.toggle('is-overtime', isOver);
+        els.cbtPauseBtn.hidden = Boolean(ex.isFullMock);
         els.cbtPauseBtn.textContent = ex.paused ? 'Resume' : 'Pause';
         els.cbtPauseScrim.hidden = !ex.paused;
 
         const overtimeTotal = ex.questions.filter((item) => (Number(ex.perQuestionTimeSec[item.id]) || 0) >= limit).length;
+        els.cbtOvertimeCounter.hidden = Boolean(ex.isFullMock);
         els.cbtOvertimeCounter.textContent = `Overtime: ${overtimeTotal}`;
         syncReactExamTimer();
       }
@@ -9174,6 +9627,8 @@
 
         els.cbtSectionTabs.textContent = '';
         visibleSections.forEach((sec) => {
+          const secQs = ex.questions.filter((q) => q.sectionId === sec.id);
+          const attempted = secQs.filter((q) => ex.answers[q.id] !== undefined && String(ex.answers[q.id]).trim() !== '').length;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'cbt-sec-tab';
@@ -9182,6 +9637,10 @@
           btn.setAttribute('aria-selected', String(active));
           btn.textContent = sec.name;
           renderKaTeX(btn);
+          const countSpan = document.createElement('span');
+          countSpan.className = 'cbt-sec-tab-count';
+          countSpan.textContent = `(${attempted}/${secQs.length})`;
+          btn.appendChild(countSpan);
           btn.addEventListener('click', () => {
             const targetIdx = ex.questions.findIndex((q) => q.sectionId === sec.id);
             if (targetIdx >= 0) navigateToCbtQuestion(targetIdx);
@@ -9193,28 +9652,38 @@
       function renderCbtPalette() {
         const ex = state.cbt.exam;
         const limit = ex.perQuestionLimitSec;
+        const curQ = ex.questions[ex.currentQuestionIndex];
         let cntAns = 0;
         let cntNotAns = 0;
         let cntNotVis = 0;
         let cntMarked = 0;
+        let cntAnsMarked = 0;
 
-        els.cbtPaletteGrid.textContent = '';
-        ex.questions.forEach((q, idx) => {
+        ex.questions.forEach((q) => {
           const cls = getQuestionPaletteClass(ex, q);
           if (cls === 'st-answered') cntAns++;
           else if (cls === 'st-not-answered') cntNotAns++;
           else if (cls === 'st-not-visited') cntNotVis++;
-          else {
-            cntMarked++;
-            if (cls === 'st-ans-marked') cntAns++;
-          }
+          else if (cls === 'st-ans-marked') cntAnsMarked++;
+          else cntMarked++;
+        });
 
+        // In Full Mock, display active subject's palette divided into Section A (MCQ) and Section B (Numerical)
+        const paletteEntries = ex.isFullMock && curQ
+          ? ex.questions.map((q, idx) => ({ q, idx })).filter((entry) => entry.q.sectionId === curQ.sectionId)
+          : ex.questions.map((q, idx) => ({ q, idx }));
+        const hasBothTypes = paletteEntries.some((e) => e.q.type === 'mcq') && paletteEntries.some((e) => e.q.type === 'numerical');
+
+        els.cbtPaletteGrid.textContent = '';
+
+        const appendBtn = ({ q, idx }) => {
+          const cls = getQuestionPaletteClass(ex, q);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `cbt-pal-btn ${cls}` + (idx === ex.currentQuestionIndex ? ' is-current' : '');
           btn.textContent = String(q.num);
           btn.setAttribute('aria-label', `Question ${q.num}`);
-          if ((Number(ex.perQuestionTimeSec[q.id]) || 0) >= limit) {
+          if (!ex.isFullMock && (Number(ex.perQuestionTimeSec[q.id]) || 0) >= limit) {
             const dot = document.createElement('span');
             dot.className = 'cbt-overtime-dot';
             dot.textContent = '!';
@@ -9226,12 +9695,34 @@
             els.cbtPaletteSidebar.classList.remove('is-open');
           });
           els.cbtPaletteGrid.appendChild(btn);
-        });
+        };
+
+        if (hasBothTypes) {
+          const secA = paletteEntries.filter((e) => e.q.type !== 'numerical');
+          const secB = paletteEntries.filter((e) => e.q.type === 'numerical');
+          if (secA.length > 0) {
+            const divA = document.createElement('div');
+            divA.className = 'cbt-pal-section-divider';
+            divA.textContent = `Section A · MCQ (${secA.length})`;
+            els.cbtPaletteGrid.appendChild(divA);
+            secA.forEach(appendBtn);
+          }
+          if (secB.length > 0) {
+            const divB = document.createElement('div');
+            divB.className = 'cbt-pal-section-divider';
+            divB.textContent = `Section B · Numerical (${secB.length})`;
+            els.cbtPaletteGrid.appendChild(divB);
+            secB.forEach(appendBtn);
+          }
+        } else {
+          paletteEntries.forEach(appendBtn);
+        }
 
         els.cbtCntAnswered.textContent = String(cntAns);
         els.cbtCntNotAnswered.textContent = String(cntNotAns);
         els.cbtCntNotVisited.textContent = String(cntNotVis);
         els.cbtCntMarked.textContent = String(cntMarked);
+        if (els.cbtCntAnsMarked) els.cbtCntAnsMarked.textContent = String(cntAnsMarked);
       }
 
       function updateExamStarButtonUI(q) {
@@ -9321,6 +9812,10 @@
         if (idx < 0 || idx >= ex.questions.length) return false;
         ex.currentQuestionIndex = idx;
         const nextQ = ex.questions[idx];
+        if (nextQ) {
+          if (!ex.visitCount || typeof ex.visitCount !== 'object') ex.visitCount = {};
+          ex.visitCount[nextQ.id] = (Number(ex.visitCount[nextQ.id]) || 0) + 1;
+        }
         if (nextQ && ex.timerState && global.StudyHubHelpers) {
           ex.timerState = global.StudyHubHelpers.switchQuestionTimer(
             ex.timerState,
@@ -9344,6 +9839,7 @@
         const q = ex.questions[ex.currentQuestionIndex];
         if (!q || q.type !== 'mcq') return;
         ex.answers[q.id] = String(optId);
+        recordAnswerTelemetry(ex, q, optId);
         els.cbtMcqOptions.querySelectorAll('.cbt-mcq-opt').forEach((btn) => {
           btn.classList.toggle('is-selected', btn.dataset.optId === String(optId));
         });
@@ -9396,6 +9892,7 @@
         if (!q) return;
         delete ex.answers[q.id];
         delete ex.markedForReview[q.id];
+        if (ex.answeredAtElapsedSec) delete ex.answeredAtElapsedSec[q.id];
         renderCbtCurrentQuestion();
         persistCbtSession();
       }
@@ -9488,7 +9985,11 @@
         const evalResult = evaluateCbtExam(testData, {
           questionIds: ex.questionIds,
           answers: ex.answers,
+          markedForReview: ex.markedForReview,
           perQuestionTimeSec: ex.perQuestionTimeSec,
+          visitCount: ex.visitCount,
+          answeredAtElapsedSec: ex.answeredAtElapsedSec,
+          optionHistory: ex.optionHistory,
           perQuestionLimitSec: ex.perQuestionLimitSec,
           elapsedSeconds: ex.elapsedSeconds
         });
@@ -9499,6 +10000,11 @@
           testId: testItem.id,
           attemptNumber: isVirtual ? 1 : (state.cbt.attemptNumber || (existingList.length + 1)),
           engine: 'cbt-v1',
+          examMode: ex.isFullMock ? 'full-mock' : (testData.examMode || undefined),
+          isNonStandard: Boolean(ex.isNonStandard),
+          focusLossCount: Math.max(0, Number(ex.focusLossCount) || 0),
+          droppedCount: evalResult.droppedCount,
+          negativeMarksLost: evalResult.negativeMarksLost,
           redoMode: ex.redoMode,
           redoLabel: ex.redoLabel || undefined,
           score: evalResult.score,
@@ -9535,17 +10041,29 @@
       function reconstructEvalForSavedAttempt(testData, attempt) {
         const breakdown = Array.isArray(attempt.questionBreakdown) ? attempt.questionBreakdown : [];
         const answers = {};
+        const markedForReview = {};
         const perQuestionTimeSec = {};
+        const visitCount = {};
+        const answeredAtElapsedSec = {};
+        const optionHistory = {};
         const questionIds = [];
         breakdown.forEach((b) => {
           questionIds.push(String(b.id));
           if (b.userAnswer !== undefined && b.userAnswer !== '') answers[b.id] = b.userAnswer;
+          if (b.markedForReview) markedForReview[b.id] = true;
           if (b.timeSpentSec !== undefined) perQuestionTimeSec[b.id] = b.timeSpentSec;
+          if (b.visitCount !== undefined) visitCount[b.id] = b.visitCount;
+          if (b.answeredAtElapsedSec !== undefined) answeredAtElapsedSec[b.id] = b.answeredAtElapsedSec;
+          if (Array.isArray(b.optionHistory) && b.optionHistory.length > 0) optionHistory[b.id] = b.optionHistory;
         });
         return evaluateCbtExam(testData, {
           questionIds: questionIds.length > 0 ? questionIds : undefined,
           answers,
+          markedForReview,
           perQuestionTimeSec,
+          visitCount,
+          answeredAtElapsedSec,
+          optionHistory,
           perQuestionLimitSec: attempt.perQuestionLimitSec || testData.config.perQuestionLimitSec,
           elapsedSeconds: attempt.timeSpentSeconds
         });
@@ -9564,42 +10082,68 @@
         return byQ;
       }
 
+      function isForensicOvertime15(q, defaultLimitSec) {
+        const t = Number(q && q.timeSpentSec) || 0;
+        const ideal = (q && Number.isFinite(Number(q.idealTimeSec)) && Number(q.idealTimeSec) > 0)
+          ? Number(q.idealTimeSec)
+          : (defaultLimitSec || 120);
+        return t > ideal * 1.5;
+      }
+
+      function isForensicEasyMissed(q) {
+        if (!q || (q.status !== 'wrong' && q.status !== 'unattempted')) return false;
+        const d = String(q.difficulty || '').toLowerCase().trim();
+        return d === 'easy';
+      }
+
       function renderCbtReviewFilterTabs(list, filter) {
         const activeTest = state.cbt.activeTest;
-        const attemptId = (state.cbt.report.attempt && state.cbt.report.attempt.attemptId) || 'report';
+        const rep = state.cbt.report;
+        const attemptId = (rep.attempt && rep.attempt.attemptId) || 'report';
+        const defaultLimit = (rep.evalResult && rep.evalResult.perQuestionLimitSec) || 120;
         const helpers = global.StudyHubHelpers;
         let wrong = 0;
         let overtime = 0;
+        let overtime15 = 0;
         let unattempted = 0;
         let correct = 0;
         let starred = 0;
         let unverified = 0;
+        let easyMissed = 0;
+        let switched = 0;
+        let marked = 0;
+        let dropped = 0;
         for (let i = 0; i < list.length; i++) {
           const q = list[i];
           if (q.status === 'wrong') wrong++;
           else if (q.status === 'unattempted') unattempted++;
           else if (q.status === 'correct') correct++;
           else if (q.status === 'unverified') unverified++;
+          else if (q.status === 'dropped' || q.isDropped) dropped++;
           if (q.overtime) overtime++;
+          if (isForensicOvertime15(q, defaultLimit)) overtime15++;
+          if (isForensicEasyMissed(q)) easyMissed++;
+          if (q.switchTag) switched++;
+          if (q.markedForReview) marked++;
           if (isQuestionBookmarked(q, activeTest)) starred++;
         }
         const tagCounts = helpers && typeof helpers.countMistakeTagsForAttempt === 'function'
           ? helpers.countMistakeTagsForAttempt(helpers.loadMistakeTagMap(), attemptId, list.map((q) => String(q.id)))
           : { silly: 0, concept: 0, time: 0, total: 0 };
-        const counts = { all: list.length, wrong, unattempted, overtime, correct, starred, unverified };
 
         els.cbtReviewFilters.textContent = '';
-        const tabs = [
-          ['all', `All (${counts.all})`],
-          ['wrong', `Wrong (${counts.wrong})`],
-          ['unattempted', `Unattempted (${counts.unattempted})`],
-          ['overtime', `Overtime (${counts.overtime})`],
-          ['correct', `Correct (${counts.correct})`],
-          ['starred', `Starred (${counts.starred})`]
-        ];
-        if (counts.unverified > 0) {
-          tabs.push(['unverified', `Unverified (${counts.unverified})`]);
-        }
+        const tabs = [['all', `All (${list.length})`]];
+        if (wrong > 0) tabs.push(['wrong', `Wrong (${wrong})`]);
+        if (unattempted > 0) tabs.push(['unattempted', `Unattempted (${unattempted})`]);
+        if (easyMissed > 0) tabs.push(['easy-missed', `Easy Missed (${easyMissed})`]);
+        if (overtime15 > 0) tabs.push(['overtime-15', `Overtime >1.5× (${overtime15})`]);
+        else if (overtime > 0) tabs.push(['overtime', `Overtime (${overtime})`]);
+        if (switched > 0) tabs.push(['switched', `Switched (${switched})`]);
+        if (marked > 0) tabs.push(['marked', `Marked for Review (${marked})`]);
+        if (dropped > 0) tabs.push(['dropped', `Dropped +4 (${dropped})`]);
+        if (correct > 0) tabs.push(['correct', `Correct (${correct})`]);
+        if (starred > 0) tabs.push(['starred', `Starred (${starred})`]);
+        if (unverified > 0) tabs.push(['unverified', `Unverified (${unverified})`]);
         if (tagCounts.silly > 0) tabs.push(['tag-silly', `Silly (${tagCounts.silly})`]);
         if (tagCounts.concept > 0) tabs.push(['tag-concept', `Concept (${tagCounts.concept})`]);
         if (tagCounts.time > 0) tabs.push(['tag-time', `Time (${tagCounts.time})`]);
@@ -9617,6 +10161,10 @@
           });
           els.cbtReviewFilters.appendChild(btn);
         });
+
+        if (els.cbtExportMistakeLogBtn) {
+          els.cbtExportMistakeLogBtn.hidden = (wrong + overtime15) === 0;
+        }
       }
 
       function getTargetedReattemptQuestionIds(breakdown, mode) {
@@ -9698,6 +10246,9 @@
           els.cbtReportKpis.appendChild(card);
         });
 
+        // Extended Post-Test Analytics (strict "If Available, Then Serve")
+        renderExtendedReportAnalytics(testData, attempt, evalResult);
+
         // Section-wise table (painted immediately)
         els.cbtReportSectionTbody.textContent = '';
         evalResult.sectionStats.forEach((sec) => {
@@ -9773,6 +10324,600 @@
         });
       }
 
+      function renderExtendedReportAnalytics(testData, attempt, evalResult) {
+        const container = els.cbtExtendedAnalytics;
+        if (!container) return;
+        container.textContent = '';
+
+        const legacyAnalyticsGrid = container.nextElementSibling && container.nextElementSibling.classList && container.nextElementSibling.classList.contains('cbt-analytics-grid')
+          ? container.nextElementSibling
+          : null;
+        if (legacyAnalyticsGrid) legacyAnalyticsGrid.hidden = false;
+
+        const helpers = global.StudyHubHelpers;
+        if (!helpers) {
+          container.hidden = true;
+          return;
+        }
+
+        const questions = (evalResult && evalResult.evaluatedQuestions) || [];
+        const defaultLimit = (evalResult && evalResult.perQuestionLimitSec) || (testData && testData.config && testData.config.perQuestionLimitSec) || 120;
+        const isFullMock = Boolean(
+          (attempt && attempt.examMode === 'full-mock')
+          || (typeof helpers.isFullMockTest === 'function' && helpers.isFullMockTest(testData))
+        );
+        const tol = (testData && testData.config && testData.config.numericalTolerance) || 1e-4;
+
+        // 1. Shift-Calibrated Scoreboard (only when shiftMeta or analytics.percentileCurve exists)
+        const scoreboard = typeof helpers.interpolateShiftMetaPercentile === 'function'
+          ? helpers.interpolateShiftMetaPercentile(
+              attempt ? attempt.score : 0,
+              attempt ? attempt.maxScore : 300,
+              testData && testData.shiftMeta,
+              testData && testData.analytics
+            )
+          : null;
+
+        // 2. Subject & Section Matrix (shown for Full Mock or whenever Section A + Section B coexist)
+        const subjGroups = typeof helpers.computeSubjectSectionMatrix === 'function'
+          ? helpers.computeSubjectSectionMatrix(questions)
+          : [];
+        const hasSplitSections = isFullMock || subjGroups.some((g) => g.subRows.length > 0);
+
+        // 3. Time & Execution Forensics
+        const quadForensics = typeof helpers.computeFourQuadrantForensics === 'function'
+          ? helpers.computeFourQuadrantForensics(questions, defaultLimit)
+          : null;
+        const hourlyBuckets = typeof helpers.computeHourlyStaminaSplit === 'function'
+          ? helpers.computeHourlyStaminaSplit(questions)
+          : null;
+        const switchAudit = typeof helpers.computeAnswerSwitchAudit === 'function'
+          ? helpers.computeAnswerSwitchAudit(questions, (qItem, ans) => isCbtAnswerCorrect(qItem, ans, tol))
+          : null;
+        const hasTimeForensics = Boolean(isFullMock || hourlyBuckets || (switchAudit && switchAudit.totalSwitched > 0) || (quadForensics && quadForensics.unattemptedTimeBurnSec > 0));
+
+        // 4. Difficulty & Chapter Breakdown
+        const diffChap = typeof helpers.computeForensicDifficultyChapter === 'function'
+          ? helpers.computeForensicDifficultyChapter(questions)
+          : null;
+
+        if (!scoreboard && !hasSplitSections && !hasTimeForensics && !diffChap) {
+          container.hidden = true;
+          return;
+        }
+
+        container.hidden = false;
+        if (legacyAnalyticsGrid && hasSplitSections && hasTimeForensics) {
+          legacyAnalyticsGrid.hidden = true;
+        }
+
+        // --- SECTION 1: 2026 Shift-Calibrated Scoreboard ---
+        if (scoreboard || isFullMock) {
+          const rankCard = document.createElement('div');
+          rankCard.className = 'cbt-rank-card';
+          rankCard.dataset.testid = 'ext-shift-rank-card';
+
+          const head = document.createElement('div');
+          head.className = 'cbt-rank-head';
+          const headLeft = document.createElement('div');
+          const kicker = document.createElement('div');
+          kicker.className = 'cbt-rank-kicker';
+          kicker.textContent = scoreboard
+            ? [scoreboard.date, scoreboard.shift, 'Shift-Calibrated Scoreboard'].filter(Boolean).join(' · ')
+            : 'Full-Mock Integrity Scoreboard';
+          const title = document.createElement('h3');
+          title.className = 'cbt-rank-title';
+          title.textContent = scoreboard ? 'Shift Percentile, CRL Rank & Cutoff Status' : 'Exam Integrity & Score Summary';
+          headLeft.append(kicker, title);
+          head.appendChild(headLeft);
+
+          const badgeRow = document.createElement('div');
+          badgeRow.className = 'cbt-integrity-row';
+          if (scoreboard && scoreboard.difficultyTag) {
+            const dBadge = document.createElement('span');
+            dBadge.className = 'cbt-rank-shift-badge';
+            dBadge.textContent = scoreboard.difficultyTag;
+            badgeRow.appendChild(dBadge);
+          }
+          if (isFullMock || (attempt && (attempt.isNonStandard || (attempt.focusLossCount || 0) > 0))) {
+            const isStd = !(attempt && attempt.isNonStandard);
+            const focusLost = Math.max(0, Number(attempt && attempt.focusLossCount) || 0);
+            const intBadge = document.createElement('span');
+            intBadge.className = 'cbt-integrity-badge ' + (isStd ? 'is-standard' : 'is-nonstandard');
+            intBadge.textContent = `${isStd ? 'Standard Attempt' : 'Non-Standard (Resumed)'} · Focus Loss: ${focusLost}`;
+            badgeRow.appendChild(intBadge);
+          }
+          if (badgeRow.childNodes.length > 0) head.appendChild(badgeRow);
+          rankCard.appendChild(head);
+
+          // Scoreboard KPI Strip (Raw, Accuracy, Attempt Rate, Negatives Lost, Bonus Dropped)
+          const totalGradable = Math.max(1, questions.filter((q) => q.status !== 'unverified').length);
+          const attemptedTotal = (attempt ? attempt.correct : 0) + (attempt ? attempt.wrong : 0);
+          const attemptRate = Math.round((attemptedTotal / totalGradable) * 1000) / 10;
+          const negLost = Number.isFinite(Number(evalResult && evalResult.negativeMarksLost))
+            ? Number(evalResult.negativeMarksLost)
+            : (Number(attempt && attempt.negativeMarksLost) || 0);
+          const droppedCnt = Number.isFinite(Number(evalResult && evalResult.droppedCount))
+            ? Number(evalResult.droppedCount)
+            : (Number(attempt && attempt.droppedCount) || 0);
+
+          const strip = document.createElement('div');
+          strip.className = 'cbt-scoreboard-kpis';
+          [
+            ['Raw Score', `${attempt ? attempt.score : 0} / ${attempt ? attempt.maxScore : 0}`, false],
+            ['Accuracy', `${attempt ? attempt.accuracy : 0}%`, false],
+            ['Attempt Rate', `${attemptRate}%`, false],
+            ['Negative Lost', negLost > 0 ? `-${negLost}` : '0', negLost > 0],
+            ...(droppedCnt > 0 ? [['Dropped Bonus', `+${droppedCnt * 4} (${droppedCnt} Q)`, false]] : [])
+          ].forEach(([lbl, val, isNeg]) => {
+            const chip = document.createElement('div');
+            chip.className = 'cbt-scoreboard-chip';
+            const l = document.createElement('span');
+            l.className = 'cbt-scoreboard-chip-label';
+            l.textContent = lbl;
+            const v = document.createElement('span');
+            v.className = 'cbt-scoreboard-chip-val' + (isNeg ? ' is-neg' : '');
+            v.textContent = val;
+            chip.append(l, v);
+            strip.appendChild(chip);
+          });
+          rankCard.appendChild(strip);
+
+          if (scoreboard) {
+            const metrics = document.createElement('div');
+            metrics.className = 'cbt-rank-metrics';
+            [
+              ['Estimated Shift Percentile', scoreboard.formattedPercentile, true],
+              ['Estimated CRL Rank', scoreboard.formattedRank, false],
+              ['Candidate Base', scoreboard.formattedCandidates, false]
+            ].forEach(([label, val, primary]) => {
+              const box = document.createElement('div');
+              box.className = 'cbt-rank-metric';
+              const lEl = document.createElement('span');
+              lEl.className = 'cbt-rank-metric-label';
+              lEl.textContent = label;
+              const vEl = document.createElement('span');
+              vEl.className = 'cbt-rank-metric-value' + (primary ? ' is-primary' : '');
+              vEl.textContent = val;
+              box.append(lEl, vEl);
+              metrics.appendChild(box);
+            });
+            rankCard.appendChild(metrics);
+
+            const barWrap = document.createElement('div');
+            barWrap.className = 'cbt-rank-bar-wrap';
+            const track = document.createElement('div');
+            track.className = 'cbt-rank-bar-track';
+            const fill = document.createElement('div');
+            fill.className = 'cbt-rank-bar-fill';
+            fill.style.width = `${Math.max(2, Math.min(100, scoreboard.percentile))}%`;
+            track.appendChild(fill);
+            const meta = document.createElement('div');
+            meta.className = 'cbt-rank-bar-meta';
+            const leftMeta = document.createElement('span');
+            leftMeta.textContent = `Score: ${scoreboard.score} / ${scoreboard.maxScore}`;
+            const rightMeta = document.createElement('span');
+            rightMeta.textContent = scoreboard.position === 'above_max'
+              ? 'Above top curve benchmark'
+              : (scoreboard.position === 'below_min' ? 'Below lowest curve benchmark' : 'Linearly interpolated from shift curve');
+            meta.append(leftMeta, rightMeta);
+            barWrap.append(track, meta);
+            rankCard.appendChild(barWrap);
+
+            // Next Milestone Delta
+            if (scoreboard.milestone && scoreboard.milestone.summaryText) {
+              const msBanner = document.createElement('div');
+              msBanner.className = 'cbt-milestone-banner';
+              const msTxt = document.createElement('span');
+              msTxt.textContent = `Next Milestone: ${scoreboard.milestone.summaryText}`;
+              msBanner.appendChild(msTxt);
+              rankCard.appendChild(msBanner);
+            }
+
+            // JEE Advanced Category Cutoff Bar
+            if (Array.isArray(scoreboard.cutoffStatuses) && scoreboard.cutoffStatuses.length > 0) {
+              const cutoffBar = document.createElement('div');
+              cutoffBar.className = 'cbt-cutoff-bar';
+              const pillsWrap = document.createElement('div');
+              pillsWrap.className = 'cbt-cat-pills';
+              const statusEl = document.createElement('span');
+              statusEl.className = 'cbt-cutoff-status';
+
+              const updateCutoffReadout = (catKey) => {
+                state.cbt.report.selectedCategory = catKey;
+                const found = scoreboard.cutoffStatuses.find((c) => c.category === catKey) || scoreboard.cutoffStatuses[0];
+                pillsWrap.querySelectorAll('.cbt-cat-btn').forEach((b) => {
+                  b.classList.toggle('is-active', b.dataset.cat === found.category);
+                });
+                statusEl.className = 'cbt-cutoff-status ' + (found.passed ? 'is-pass' : 'is-fail');
+                const gapAbs = Math.abs(found.gapPercentile).toFixed(2);
+                statusEl.textContent = found.passed
+                  ? `${found.label}: Qualified (+${gapAbs}%ile above ${found.cutoffPercentile})`
+                  : `${found.label}: ${gapAbs}%ile below ${found.cutoffPercentile} cutoff`;
+              };
+
+              scoreboard.cutoffStatuses.forEach((c) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'cbt-cat-btn';
+                btn.dataset.cat = c.category;
+                btn.textContent = c.label;
+                btn.addEventListener('click', () => updateCutoffReadout(c.category));
+                pillsWrap.appendChild(btn);
+              });
+              updateCutoffReadout(state.cbt.report.selectedCategory || 'UR');
+              cutoffBar.append(pillsWrap, statusEl);
+              rankCard.appendChild(cutoffBar);
+            }
+          }
+
+          container.appendChild(rankCard);
+        }
+
+        // --- SECTION 2: Subject & Section Matrix ---
+        if (hasSplitSections && subjGroups.length > 0) {
+          const matCard = document.createElement('div');
+          matCard.className = 'cbt-panel-card';
+          matCard.dataset.testid = 'ext-subject-section-matrix';
+          const mHead = document.createElement('div');
+          mHead.className = 'cbt-ext-card-head';
+          const mTitle = document.createElement('h3');
+          mTitle.className = 'cbt-panel-title';
+          mTitle.textContent = 'Subject & Section Matrix';
+          const mNote = document.createElement('span');
+          mNote.className = 'cbt-ext-card-note';
+          mNote.textContent = 'Section A (MCQ) & Section B (Numerical)';
+          mHead.append(mTitle, mNote);
+          matCard.appendChild(mHead);
+
+          const wrap = document.createElement('div');
+          wrap.className = 'cbt-table-wrap';
+          const table = document.createElement('table');
+          table.className = 'cbt-table';
+          const thead = document.createElement('thead');
+          const hTr = document.createElement('tr');
+          ['Subject / Section', 'Score', 'C / W / U', 'Acc%', 'Total Time', 'Avg / Q'].forEach((h, i) => {
+            const th = document.createElement('th');
+            if (i > 0) th.className = 'num';
+            th.textContent = h;
+            hTr.appendChild(th);
+          });
+          thead.appendChild(hTr);
+          const tbody = document.createElement('tbody');
+          const appendMatrixRow = (label, row, isSub) => {
+            const tr = document.createElement('tr');
+            if (isSub) tr.className = 'cbt-matrix-subrow';
+            const tdName = document.createElement('td');
+            tdName.style.fontWeight = isSub ? '500' : '700';
+            tdName.textContent = label;
+            const tdScore = document.createElement('td');
+            tdScore.className = 'num';
+            tdScore.textContent = `${row.score} / ${row.maxScore}`;
+            const tdCWU = document.createElement('td');
+            tdCWU.className = 'num';
+            tdCWU.textContent = `${row.correct} / ${row.wrong} / ${row.unattempted}` + (row.dropped ? ` (+${row.dropped}D)` : '');
+            const tdAcc = document.createElement('td');
+            tdAcc.className = 'num';
+            tdAcc.textContent = `${row.accuracy}%`;
+            const tdTime = document.createElement('td');
+            tdTime.className = 'num';
+            tdTime.textContent = formatDuration(row.totalTimeSec);
+            const tdAvg = document.createElement('td');
+            tdAvg.className = 'num';
+            tdAvg.textContent = `${row.avgTimeSec}s`;
+            tr.append(tdName, tdScore, tdCWU, tdAcc, tdTime, tdAvg);
+            tbody.appendChild(tr);
+          };
+          subjGroups.forEach((g) => {
+            appendMatrixRow(g.subject, g.totalRow, false);
+            g.subRows.forEach((sub) => appendMatrixRow(sub.sectionLabel, sub, true));
+          });
+          table.append(thead, tbody);
+          wrap.appendChild(table);
+          matCard.appendChild(wrap);
+          container.appendChild(matCard);
+        }
+
+        // --- SECTION 3: Time & Execution Forensics ---
+        if (hasTimeForensics && quadForensics) {
+          const tfGrid = document.createElement('div');
+          tfGrid.className = 'cbt-ext-grid' + ((hourlyBuckets || (switchAudit && switchAudit.totalSwitched > 0)) ? '' : ' is-single');
+
+          const qCard = document.createElement('div');
+          qCard.className = 'cbt-panel-card';
+          qCard.dataset.testid = 'ext-time-forensics-card';
+          const qHead = document.createElement('div');
+          qHead.className = 'cbt-ext-card-head';
+          const qTitle = document.createElement('h3');
+          qTitle.className = 'cbt-panel-title';
+          qTitle.textContent = '4-Quadrant Time Forensics';
+          const qNote = document.createElement('span');
+          qNote.className = 'cbt-ext-card-note';
+          qNote.textContent = 'Benchmarked vs idealTimeSec';
+          qHead.append(qTitle, qNote);
+          qCard.appendChild(qHead);
+
+          const quadBox = document.createElement('div');
+          quadBox.className = 'cbt-quad-grid';
+          [
+            ['Fast & Correct', quadForensics.fastCorrect, 'is-fast-correct'],
+            ['Slow & Correct', quadForensics.slowCorrect, 'is-slow-correct'],
+            ['Fast & Wrong', quadForensics.fastWrong, 'is-fast-wrong'],
+            ['Slow & Wrong', quadForensics.slowWrong, 'is-slow-wrong']
+          ].forEach(([lbl, val, cls]) => {
+            const tile = document.createElement('div');
+            tile.className = `cbt-quad-tile ${cls}`;
+            const l = document.createElement('span');
+            l.className = 'cbt-quad-tile-label';
+            l.textContent = lbl;
+            const v = document.createElement('span');
+            v.className = 'cbt-quad-tile-val';
+            v.textContent = String(val);
+            tile.append(l, v);
+            quadBox.appendChild(tile);
+          });
+          qCard.appendChild(quadBox);
+
+          if (quadForensics.unattemptedTimeBurnSec > 0) {
+            const burn = document.createElement('div');
+            burn.className = 'cbt-unatt-burn';
+            const bL = document.createElement('span');
+            bL.textContent = `Unattempted Time Burn (${quadForensics.unattempted} skipped)`;
+            const bV = document.createElement('strong');
+            bV.style.fontFamily = 'var(--font-mono)';
+            bV.textContent = formatDuration(quadForensics.unattemptedTimeBurnSec);
+            burn.append(bL, bV);
+            qCard.appendChild(burn);
+          }
+          tfGrid.appendChild(qCard);
+
+          if (hourlyBuckets || (switchAudit && switchAudit.totalSwitched > 0)) {
+            const staminaCard = document.createElement('div');
+            staminaCard.className = 'cbt-panel-card';
+            staminaCard.dataset.testid = 'ext-stamina-switch-card';
+
+            if (hourlyBuckets) {
+              const hHead = document.createElement('div');
+              hHead.className = 'cbt-ext-card-head';
+              const hTitle = document.createElement('h3');
+              hTitle.className = 'cbt-panel-title';
+              hTitle.textContent = 'Hour-by-Hour Stamina Split';
+              hHead.appendChild(hTitle);
+              staminaCard.appendChild(hHead);
+
+              const hGrid = document.createElement('div');
+              hGrid.className = 'cbt-hour-grid';
+              hourlyBuckets.forEach((b) => {
+                const hc = document.createElement('div');
+                hc.className = 'cbt-hour-card';
+                const hl = document.createElement('span');
+                hl.className = 'cbt-hour-label';
+                hl.textContent = `${b.label} (${b.rangeLabel})`;
+                const hv = document.createElement('span');
+                hv.className = 'cbt-hour-val';
+                hv.textContent = `${b.accuracy}% acc`;
+                const hs = document.createElement('span');
+                hs.className = 'cbt-hour-sub';
+                hs.textContent = `${b.attempts} att · ${b.netMarks > 0 ? '+' + b.netMarks : b.netMarks} marks`;
+                hc.append(hl, hv, hs);
+                hGrid.appendChild(hc);
+              });
+              staminaCard.appendChild(hGrid);
+            }
+
+            if (switchAudit && switchAudit.totalSwitched > 0) {
+              const sHead = document.createElement('div');
+              sHead.className = 'cbt-ext-card-head';
+              sHead.style.marginTop = hourlyBuckets ? '14px' : '0';
+              const sTitle = document.createElement('h3');
+              sTitle.className = 'cbt-panel-title';
+              sTitle.textContent = 'Answer-Switch Audit';
+              const sNote = document.createElement('span');
+              sNote.className = 'cbt-ext-card-note';
+              const net = switchAudit.netMarkImpact;
+              sNote.textContent = `Net impact: ${net > 0 ? '+' + net : net} marks`;
+              sHead.append(sTitle, sNote);
+              staminaCard.appendChild(sHead);
+
+              const sGrid = document.createElement('div');
+              sGrid.className = 'cbt-switch-grid';
+              [
+                ['R → W (Hurt)', switchAudit.rightToWrong, 'is-rw', `${switchAudit.rightToWrong * -5} marks`],
+                ['W → R (Saved)', switchAudit.wrongToRight, 'is-wr', `+${switchAudit.wrongToRight * 5} marks`],
+                ['W → W (Same)', switchAudit.wrongToWrong, '', '0 delta']
+              ].forEach(([lbl, val, cls, sub]) => {
+                const sc = document.createElement('div');
+                sc.className = `cbt-switch-card ${cls}`;
+                const sl = document.createElement('span');
+                sl.className = 'cbt-switch-label';
+                sl.textContent = lbl;
+                const sv = document.createElement('span');
+                sv.className = 'cbt-switch-val';
+                sv.textContent = String(val);
+                const ss = document.createElement('span');
+                ss.className = 'cbt-switch-sub';
+                ss.textContent = sub;
+                sc.append(sl, sv, ss);
+                sGrid.appendChild(sc);
+              });
+              staminaCard.appendChild(sGrid);
+            }
+
+            tfGrid.appendChild(staminaCard);
+          }
+
+          container.appendChild(tfGrid);
+        }
+
+        // --- SECTION 4: Difficulty & Chapter Breakdown ---
+        if (diffChap) {
+          const timeTraps = typeof helpers.computeTimeTrapDiagnostics === 'function'
+            ? helpers.computeTimeTrapDiagnostics(questions, defaultLimit)
+            : [];
+          const hasTraps = timeTraps.length > 0;
+          const dcGrid = document.createElement('div');
+          dcGrid.className = 'cbt-ext-grid' + (hasTraps ? '' : ' is-single');
+
+          const mCard = document.createElement('div');
+          mCard.className = 'cbt-panel-card';
+          mCard.dataset.testid = 'ext-chapter-difficulty-card';
+
+          const mHead = document.createElement('div');
+          mHead.className = 'cbt-ext-card-head';
+          const mTitle = document.createElement('h3');
+          mTitle.className = 'cbt-panel-title';
+          mTitle.textContent = diffChap.hasChapters && diffChap.hasDifficulty
+            ? 'Difficulty & Chapter Impact'
+            : (diffChap.hasChapters ? 'Chapter Impact Table' : 'Difficulty Breakdown');
+          const mNote = document.createElement('span');
+          mNote.className = 'cbt-ext-card-note';
+          mNote.textContent = diffChap.hasChapters ? 'Sorted by marks lost' : '';
+          mHead.append(mTitle, mNote);
+          mCard.appendChild(mHead);
+
+          if (diffChap.hasDifficulty && (diffChap.unattemptedEasyCount > 0 || diffChap.wrongEasyCount > 0)) {
+            const alertRow = document.createElement('div');
+            alertRow.className = 'cbt-easy-alert-row';
+            if (diffChap.wrongEasyCount > 0) {
+              const p1 = document.createElement('span');
+              p1.className = 'cbt-easy-alert-pill';
+              p1.textContent = `${diffChap.wrongEasyCount} Wrong Easy Q${diffChap.wrongEasyCount === 1 ? '' : 's'}`;
+              alertRow.appendChild(p1);
+            }
+            if (diffChap.unattemptedEasyCount > 0) {
+              const p2 = document.createElement('span');
+              p2.className = 'cbt-easy-alert-pill is-unattempted';
+              p2.textContent = `${diffChap.unattemptedEasyCount} Unattempted Easy Q${diffChap.unattemptedEasyCount === 1 ? '' : 's'}`;
+              alertRow.appendChild(p2);
+            }
+            mCard.appendChild(alertRow);
+          }
+
+          if (diffChap.hasDifficulty && diffChap.difficulties.length > 0) {
+            const strip = document.createElement('div');
+            strip.className = 'cbt-diff-strip';
+            diffChap.difficulties.forEach((d) => {
+              const card = document.createElement('div');
+              const cls = d.tier === 'easy' ? 'is-easy' : (d.tier === 'moderate' ? 'is-medium' : 'is-hard');
+              card.className = `cbt-diff-card ${cls}`;
+              const lbl = document.createElement('div');
+              lbl.className = 'cbt-diff-label';
+              lbl.textContent = `${d.label} (${d.total})`;
+              const stat = document.createElement('div');
+              stat.className = 'cbt-diff-stat';
+              stat.textContent = `${d.accuracy}% acc`;
+              const sub = document.createElement('div');
+              sub.className = 'cbt-diff-sub';
+              sub.textContent = `${d.correct}✓ · ${d.wrong}✗ · ${d.unattempted}U · ${d.avgTimeSec}s avg`;
+              card.append(lbl, stat, sub);
+              strip.appendChild(card);
+            });
+            mCard.appendChild(strip);
+          }
+
+          if (diffChap.hasChapters && diffChap.chapters.length > 0) {
+            const wrap = document.createElement('div');
+            wrap.className = 'cbt-table-wrap';
+            const table = document.createElement('table');
+            table.className = 'cbt-table';
+            const thead = document.createElement('thead');
+            const hRow = document.createElement('tr');
+            ['Chapter', 'Score', 'Lost', 'Acc%', 'Avg Time'].forEach((h, idx) => {
+              const th = document.createElement('th');
+              if (idx > 0) th.className = 'num';
+              th.textContent = h;
+              hRow.appendChild(th);
+            });
+            thead.appendChild(hRow);
+            const tbody = document.createElement('tbody');
+            diffChap.chapters.forEach((row) => {
+              const tr = document.createElement('tr');
+              const tdCh = document.createElement('td');
+              tdCh.style.fontWeight = '600';
+              tdCh.textContent = row.chapter;
+              const tdScore = document.createElement('td');
+              tdScore.className = 'num';
+              tdScore.textContent = `${row.score} / ${row.maxScore}`;
+              const tdLost = document.createElement('td');
+              tdLost.className = 'num';
+              tdLost.style.color = row.marksLost > 0 ? 'var(--danger)' : 'var(--ink-muted)';
+              tdLost.textContent = row.marksLost > 0 ? `-${row.marksLost}` : '0';
+              const tdAcc = document.createElement('td');
+              tdAcc.className = 'num';
+              tdAcc.textContent = `${row.accuracy}%`;
+              const tdAvg = document.createElement('td');
+              tdAvg.className = 'num';
+              tdAvg.textContent = `${row.avgTimeSec}s`;
+              tr.append(tdCh, tdScore, tdLost, tdAcc, tdAvg);
+              tbody.appendChild(tr);
+            });
+            table.append(thead, tbody);
+            wrap.appendChild(table);
+            mCard.appendChild(wrap);
+          }
+
+          dcGrid.appendChild(mCard);
+
+          if (hasTraps) {
+            const totalExcess = timeTraps.reduce((s, item) => s + item.overBySec, 0);
+            const tCard = document.createElement('div');
+            tCard.className = 'cbt-panel-card';
+            tCard.dataset.testid = 'ext-time-traps-card';
+
+            const tHead = document.createElement('div');
+            tHead.className = 'cbt-ext-card-head';
+            const tTitle = document.createElement('h3');
+            tTitle.className = 'cbt-panel-title';
+            tTitle.textContent = 'Time-Trap Diagnostics';
+            const tNote = document.createElement('span');
+            tNote.className = 'cbt-ext-card-note';
+            tNote.textContent = `${timeTraps.length} flagged · ${formatDuration(totalExcess)} excess`;
+            tHead.append(tTitle, tNote);
+            tCard.appendChild(tHead);
+
+            const list = document.createElement('div');
+            list.className = 'cbt-timetrap-list';
+            timeTraps.slice(0, 10).forEach((trap) => {
+              const row = document.createElement('div');
+              row.className = 'cbt-timetrap-row';
+
+              const left = document.createElement('div');
+              left.className = 'cbt-timetrap-left';
+              const qBadge = document.createElement('span');
+              qBadge.className = 'cbt-trap-qnum';
+              qBadge.textContent = trap.label;
+              const kBadge = document.createElement('span');
+              kBadge.className = `cbt-trap-kind is-${trap.kind}`;
+              kBadge.textContent = trap.kindLabel;
+              left.append(qBadge, kBadge);
+              if (trap.chapter) {
+                const ch = document.createElement('span');
+                ch.className = 'cbt-trap-chapter';
+                ch.title = trap.chapter;
+                ch.textContent = trap.chapter;
+                left.appendChild(ch);
+              }
+
+              const right = document.createElement('div');
+              right.className = 'cbt-timetrap-right';
+              right.textContent = `${trap.timeSpentSec}s / ${trap.targetSec}s`;
+              const sub = document.createElement('span');
+              sub.textContent = trap.wastedScore < 0
+                ? `${trap.wastedScore} marks`
+                : (trap.kind === 'sunk_unattempted' ? `${trap.timeSpentSec}s sunk` : `+${trap.overBySec}s over`);
+              right.appendChild(sub);
+
+              row.append(left, right);
+              list.appendChild(row);
+            });
+            tCard.appendChild(list);
+            dcGrid.appendChild(tCard);
+          }
+
+          container.appendChild(dcGrid);
+        }
+      }
+
       function setupReviewIntersectionObserver() {
         disconnectReviewObserver();
         if (typeof global.IntersectionObserver !== 'function' || !els.cbtReviewFooter || els.cbtReviewFooter.hidden) return;
@@ -9811,21 +10956,25 @@
         secSpan.textContent = q._sourceTestTitle ? `· ${q._sourceTestTitle} · ${q.section}` : `· ${q.section}`;
         const stSpan = document.createElement('span');
         stSpan.className = 'cbt-rev-status ' + (
-          q.status === 'correct'
-            ? 'is-correct'
-            : q.status === 'wrong'
-              ? 'is-wrong'
-              : q.status === 'unverified'
-                ? 'is-unverified'
-                : 'is-unattempted'
+          (q.status === 'dropped' || q.isDropped)
+            ? 'dropped'
+            : q.status === 'correct'
+              ? 'is-correct'
+              : q.status === 'wrong'
+                ? 'is-wrong'
+                : q.status === 'unverified'
+                  ? 'is-unverified'
+                  : 'is-unattempted'
         );
-        stSpan.textContent = q.status === 'correct'
-          ? 'Correct'
-          : q.status === 'wrong'
-            ? 'Wrong'
-            : q.status === 'unverified'
-              ? 'Unverified Key'
-              : 'Unattempted';
+        stSpan.textContent = (q.status === 'dropped' || q.isDropped)
+          ? 'Dropped (+4 Bonus)'
+          : q.status === 'correct'
+            ? 'Correct'
+            : q.status === 'wrong'
+              ? 'Wrong'
+              : q.status === 'unverified'
+                ? 'Unverified Key'
+                : 'Unattempted';
         left.append(numSpan, secSpan, stSpan);
         if (q.overtime) {
           const ot = document.createElement('span');
@@ -9942,9 +11091,9 @@
         const repMethods = Array.isArray(q.solutionMethods) && q.solutionMethods.length > 0
           ? q.solutionMethods.filter((m) => m && String(m.html ?? m.solutionHtml ?? m.solution ?? '').trim().length > 0)
           : (String(q.solutionHtml || '').trim() ? [{ label: 'Solution', html: String(q.solutionHtml).trim() }] : []);
-        const repVideoUrl = wsHRep && typeof wsHRep.sanitizeVideoUrl === 'function'
-          ? wsHRep.sanitizeVideoUrl(q.videoUrl)
-          : null;
+        const repVideoUrl = wsHRep && typeof wsHRep.resolveQuestionVideoUrl === 'function'
+          ? wsHRep.resolveQuestionVideoUrl(q)
+          : (wsHRep && typeof wsHRep.sanitizeVideoUrl === 'function' ? wsHRep.sanitizeVideoUrl(q.videoUrl || q.youtubeUrl) : null);
         if (repMethods.length > 0 || repVideoUrl) {
           const solBox = document.createElement('div');
           solBox.className = 'cbt-solution-box';
@@ -9996,9 +11145,15 @@
         const attemptIdKey = (rep.attempt && rep.attempt.attemptId) || 'report';
         const mistakeTagByQ = getAttemptMistakeTagMap(attemptIdKey, list);
 
+        const defaultLimit = evalResult.perQuestionLimitSec || 120;
         const filtered = list.filter((q) => {
           if (filter === 'wrong') return q.status === 'wrong';
           if (filter === 'overtime') return q.overtime;
+          if (filter === 'overtime-15') return isForensicOvertime15(q, defaultLimit);
+          if (filter === 'easy-missed') return isForensicEasyMissed(q);
+          if (filter === 'switched') return Boolean(q.switchTag);
+          if (filter === 'marked') return Boolean(q.markedForReview);
+          if (filter === 'dropped') return q.status === 'dropped' || Boolean(q.isDropped);
           if (filter === 'unattempted') return q.status === 'unattempted';
           if (filter === 'correct') return q.status === 'correct';
           if (filter === 'starred') return isQuestionBookmarked(q, activeTest);
@@ -14156,9 +15311,9 @@
           const accMethods = Array.isArray(origQ.solutionMethods) && origQ.solutionMethods.length > 0
             ? origQ.solutionMethods.filter((m) => m && String(m.html ?? m.solutionHtml ?? m.solution ?? '').trim().length > 0)
             : (String(origQ.solutionHtml || '').trim() ? [{ label: 'Solution', html: String(origQ.solutionHtml).trim() }] : []);
-          const accVideoUrl = wsHStarAcc && typeof wsHStarAcc.sanitizeVideoUrl === 'function'
-            ? wsHStarAcc.sanitizeVideoUrl(origQ.videoUrl)
-            : null;
+          const accVideoUrl = wsHStarAcc && typeof wsHStarAcc.resolveQuestionVideoUrl === 'function'
+            ? wsHStarAcc.resolveQuestionVideoUrl(origQ)
+            : (wsHStarAcc && typeof wsHStarAcc.sanitizeVideoUrl === 'function' ? wsHStarAcc.sanitizeVideoUrl(origQ.videoUrl || origQ.youtubeUrl) : null);
 
           if (accMethods.length > 0 || accVideoUrl) {
             const solToggleRow = document.createElement('div');
@@ -14506,9 +15661,9 @@
           const methods = Array.isArray(origQ.solutionMethods) && origQ.solutionMethods.length > 0
             ? origQ.solutionMethods.filter((m) => m && String(m.html ?? m.solutionHtml ?? m.solution ?? '').trim().length > 0)
             : (String(origQ.solutionHtml || '').trim() ? [{ label: 'Solution', html: String(origQ.solutionHtml).trim() }] : []);
-          const safeVideoUrl = wsHStar && typeof wsHStar.sanitizeVideoUrl === 'function'
-            ? wsHStar.sanitizeVideoUrl(origQ.videoUrl)
-            : null;
+          const safeVideoUrl = wsHStar && typeof wsHStar.resolveQuestionVideoUrl === 'function'
+            ? wsHStar.resolveQuestionVideoUrl(origQ)
+            : (wsHStar && typeof wsHStar.sanitizeVideoUrl === 'function' ? wsHStar.sanitizeVideoUrl(origQ.videoUrl || origQ.youtubeUrl) : null);
           const hasWrittenSolution = methods.length > 0;
 
           const toggleBar = document.createElement('div');
@@ -15537,8 +16692,10 @@
         els.cbtNumInput.value = clean;
         if (clean.trim() === '') {
           delete ex.answers[q.id];
+          recordAnswerTelemetry(ex, q, '');
         } else {
           ex.answers[q.id] = clean;
+          recordAnswerTelemetry(ex, q, clean);
         }
         renderCbtPalette();
         persistCbtSession();
@@ -15834,6 +16991,62 @@
           els.cbtSetupSoundBtn.classList.toggle('btn-primary', state.cbt.setup.soundEnabled);
         });
         els.cbtStartExamBtn.addEventListener('click', () => startCbtExam());
+        if (els.cbtFullscreenToggleBtn) {
+          const updateFsLabel = () => {
+            const lbl = els.cbtFullscreenToggleBtn.querySelector('span');
+            if (lbl) lbl.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Enter Fullscreen';
+          };
+          els.cbtFullscreenToggleBtn.addEventListener('click', async () => {
+            try {
+              if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                await document.documentElement.requestFullscreen();
+              } else if (document.fullscreenElement && document.exitFullscreen) {
+                await document.exitFullscreen();
+              }
+            } catch (err) {
+              showToast('Fullscreen is unavailable in this browser frame.');
+            }
+            updateFsLabel();
+          });
+          document.addEventListener('fullscreenchange', updateFsLabel);
+        }
+        if (els.cbtExportMistakeLogBtn) {
+          els.cbtExportMistakeLogBtn.addEventListener('click', () => {
+            const rep = state.cbt.report;
+            const testData = state.cbt.testData;
+            const testItem = state.cbt.activeTest;
+            const helpers = global.StudyHubHelpers;
+            if (!rep || !rep.evalResult || !helpers || typeof helpers.buildMistakeLogMarkdown !== 'function') return;
+            const scoreboard = typeof helpers.interpolateShiftMetaPercentile === 'function'
+              ? helpers.interpolateShiftMetaPercentile(
+                  rep.attempt ? rep.attempt.score : 0,
+                  rep.attempt ? rep.attempt.maxScore : 300,
+                  testData && testData.shiftMeta,
+                  testData && testData.analytics
+                )
+              : null;
+            const title = (testData && testData.title) || (testItem && testItem.title) || 'Study Hub Mock';
+            const md = helpers.buildMistakeLogMarkdown({
+              title,
+              date: rep.attempt && rep.attempt.timestamp ? String(rep.attempt.timestamp).slice(0, 10) : undefined,
+              score: rep.attempt ? rep.attempt.score : undefined,
+              maxScore: rep.attempt ? rep.attempt.maxScore : undefined,
+              percentile: scoreboard ? scoreboard.formattedPercentile : undefined,
+              crlRank: scoreboard ? scoreboard.formattedRank : undefined
+            }, rep.evalResult.evaluatedQuestions || [], rep.evalResult.perQuestionLimitSec || 120);
+            const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'mock';
+            const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${slug}-mistake-log.md`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Mistake Log downloaded (.md)');
+          });
+        }
 
         // Native NTA CBT Live Exam Controls
         els.cbtExamStarBtn.addEventListener('click', async () => {
@@ -16026,9 +17239,19 @@
             e.returnValue = '';
           }
         });
+        const recordSilentFocusLoss = () => {
+          const ex = state.cbt.exam;
+          if (state.cbt.view !== 'exam' || !ex || !ex.isFullMock || ex.paused || ex.submitModalOpen) return;
+          const now = Date.now();
+          if (now - (Number(ex.lastFocusLossAtMs) || 0) < 500) return;
+          ex.lastFocusLossAtMs = now;
+          ex.focusLossCount = (Number(ex.focusLossCount) || 0) + 1;
+          persistCbtSession();
+        };
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'hidden') {
             if (state.legacy.activeTest) persistLegacySession();
+            recordSilentFocusLoss();
             if (state.cbt.activeTest && state.cbt.view === 'exam') persistCbtSession();
           } else if (document.visibilityState === 'visible') {
             if (state.cbt.view === 'exam' && !state.cbt.exam.paused && !state.cbt.exam.submitModalOpen) {
@@ -16037,6 +17260,7 @@
             if (state.legacy.activeTest) syncLegacyElapsedFromClock();
           }
         });
+        window.addEventListener('blur', recordSilentFocusLoss);
 
         // postMessage bridge from legacy HTML test iframe (STUDYHUB_PROGRESS & STUDYHUB_SUBMIT)
         window.addEventListener('message', (e) => {

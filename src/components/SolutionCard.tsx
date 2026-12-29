@@ -8,7 +8,8 @@ import {
 } from '../lib/vault-helpers';
 import { SaveConceptPopover } from './SaveConceptPopover';
 import { resolveSolutionMethods, shouldShowMethodSwitcher } from '../lib/reader-helpers';
-import { sanitizeVideoUrl } from '../lib/workspace-helpers';
+import { resolveQuestionVideoUrl } from '../lib/workspace-helpers';
+import { formatDifficultyLabel } from '../lib/analytics-helpers';
 import {
   formatClock,
   renderKaTeXInElement,
@@ -33,6 +34,14 @@ export interface SolutionQuestionData {
   solutionHtml?: string;
   solutionMethods?: Array<{ label?: string; html?: string; solutionHtml?: string; solution?: string }>;
   videoUrl?: string;
+  youtubeUrl?: string;
+  chapter?: string;
+  difficulty?: string;
+  idealTimeSec?: number;
+  isDropped?: boolean;
+  markedForReview?: boolean;
+  switchTag?: string | null;
+  visitCount?: number;
   options?: Array<{ id: string; label?: string; html: string }>;
   _sourceTestTitle?: string;
   _sourceTestId?: string;
@@ -79,7 +88,10 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
   const safeMethodIdx = methods.length > 0 ? Math.min(activeMethodIdx, methods.length - 1) : 0;
   const activeMethod = methods[safeMethodIdx] || null;
   const showMethodTabs = shouldShowMethodSwitcher(methods);
-  const safeVideoUrl = useMemo(() => sanitizeVideoUrl(question.videoUrl), [question.id, question.videoUrl]);
+  const safeVideoUrl = useMemo(
+    () => resolveQuestionVideoUrl(question),
+    [question.id, question.videoUrl, question.youtubeUrl],
+  );
 
   const sanitizedQuestionHtml = useMemo(
     () => sanitizeHtmlFragment(question.questionHtml),
@@ -158,8 +170,10 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           ? 'is-unverified'
           : 'is-unattempted';
 
-  const statusLabel =
-    question.status === 'correct'
+  const isDropped = question.status === 'dropped' || Boolean(question.isDropped);
+  const statusLabel = isDropped
+    ? 'Dropped (+4 Bonus)'
+    : question.status === 'correct'
       ? 'Correct'
       : question.status === 'wrong'
         ? 'Wrong'
@@ -169,11 +183,18 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
 
   const userAnsNorm = String(question.userAnswer || '').trim().toLowerCase();
   const corrAnsNorm =
-    question.status === 'unverified'
+    question.status === 'unverified' || isDropped
       ? ''
       : String(question.correctAnswer || '').trim().toLowerCase();
 
-  const marksText = `${question.marks > 0 ? '+' + question.marks : question.marks} marks · ${formatClock(question.timeSpentSec)}`;
+  const idealSec = Number.isFinite(Number(question.idealTimeSec)) && Number(question.idealTimeSec) > 0
+    ? Math.round(Number(question.idealTimeSec))
+    : 0;
+  const timeText = idealSec > 0
+    ? `${formatClock(question.timeSpentSec)} / ${formatClock(idealSec)} ideal`
+    : formatClock(question.timeSpentSec);
+  const marksText = `${question.marks > 0 ? '+' + question.marks : question.marks} marks · ${timeText}`;
+  const diffLabel = formatDifficultyLabel(question.difficulty);
 
   const detectedSubject = useMemo(
     () =>
@@ -215,7 +236,24 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
               ? `· ${question._sourceTestTitle} · ${question.section || ''}`
               : `· ${question.section || ''}`}
           </span>
-          <span className={`cbt-rev-status ${statusClass}`}>{statusLabel}</span>
+          <span className={`cbt-rev-status ${isDropped ? 'dropped' : statusClass}`}>{statusLabel}</span>
+          {diffLabel ? (
+            <span className={`cbt-forensic-chip is-diff-${diffLabel.toLowerCase()}`}>{diffLabel}</span>
+          ) : null}
+          {question.chapter ? (
+            <span className="cbt-forensic-chip is-chapter">{question.chapter}</span>
+          ) : null}
+          {question.switchTag ? (
+            <span
+              className={`cbt-forensic-chip is-switch-${question.switchTag === 'R→W' ? 'rw' : (question.switchTag === 'W→R' ? 'wr' : 'ww')}`}
+              title="Answer switched during exam"
+            >
+              {`Switched ${question.switchTag}`}
+            </span>
+          ) : null}
+          {question.markedForReview ? (
+            <span className="cbt-forensic-chip is-marked">Marked</span>
+          ) : null}
           {question.pyqTag ? <span className="cbt-q-pyq">{question.pyqTag}</span> : null}
           {question.overtime ? <span className="cbt-q-overtime-flag">OVERTIME</span> : null}
         </div>
@@ -425,6 +463,13 @@ export const SolutionCard = React.memo(SolutionCardInner, (prev, next) => {
     prev.question.marks === next.question.marks &&
     prev.question.overtime === next.question.overtime &&
     prev.question.videoUrl === next.question.videoUrl &&
+    prev.question.youtubeUrl === next.question.youtubeUrl &&
+    prev.question.switchTag === next.question.switchTag &&
+    prev.question.markedForReview === next.question.markedForReview &&
+    prev.question.isDropped === next.question.isDropped &&
+    prev.question.idealTimeSec === next.question.idealTimeSec &&
+    prev.question.chapter === next.question.chapter &&
+    prev.question.difficulty === next.question.difficulty &&
     prev.question.solutionMethods === next.question.solutionMethods &&
     prev.onSaveConcept === next.onSaveConcept &&
     prev.testTitle === next.testTitle &&

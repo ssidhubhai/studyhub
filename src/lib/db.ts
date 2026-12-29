@@ -1,3 +1,8 @@
+export interface OptionHistoryEntry {
+  answer: number | string | null;
+  atSec: number;
+}
+
 export interface AttemptBreakdownEntry {
   id: string;
   num: number;
@@ -5,12 +10,18 @@ export interface AttemptBreakdownEntry {
   sectionId?: string;
   section?: string;
   type?: string;
-  status: 'correct' | 'wrong' | 'unattempted' | 'unverified' | string;
+  status: 'correct' | 'wrong' | 'unattempted' | 'unverified' | 'dropped' | string;
   userAnswer?: string;
   correctAnswer?: string;
   marks?: number;
   timeSpentSec?: number;
   overtime?: boolean;
+  visitCount?: number;
+  answeredAtElapsedSec?: number | null;
+  optionHistory?: OptionHistoryEntry[];
+  markedForReview?: boolean;
+  isDropped?: boolean;
+  switchTag?: string | null;
 }
 
 export interface AttemptRecord {
@@ -19,6 +30,11 @@ export interface AttemptRecord {
   attemptNumber: number;
   timestamp: string;
   engine?: string;
+  examMode?: 'full-mock' | 'chapter-drill' | string;
+  isNonStandard?: boolean;
+  focusLossCount?: number;
+  droppedCount?: number;
+  negativeMarksLost?: number;
   redoMode?: boolean;
   redoLabel?: string;
   score: number;
@@ -185,6 +201,24 @@ export function sanitizeAttemptForStorage(raw: AttemptRecord): AttemptRecord {
         if (q.marks !== undefined) entry.marks = Number(q.marks);
         if (q.timeSpentSec !== undefined) entry.timeSpentSec = Math.max(0, Math.round(Number(q.timeSpentSec) || 0));
         if (q.overtime !== undefined) entry.overtime = Boolean(q.overtime);
+        if (q.visitCount !== undefined && Number.isFinite(Number(q.visitCount))) {
+          entry.visitCount = Math.max(0, Math.round(Number(q.visitCount)));
+        }
+        if (q.answeredAtElapsedSec !== undefined && q.answeredAtElapsedSec !== null && Number.isFinite(Number(q.answeredAtElapsedSec))) {
+          entry.answeredAtElapsedSec = Math.max(0, Math.round(Number(q.answeredAtElapsedSec)));
+        }
+        if (Array.isArray(q.optionHistory) && q.optionHistory.length > 0) {
+          entry.optionHistory = q.optionHistory
+            .filter((h) => h && typeof h === 'object' && Number.isFinite(Number(h.atSec)))
+            .slice(-40)
+            .map((h) => ({
+              answer: h.answer === null || h.answer === undefined ? null : (typeof h.answer === 'number' ? h.answer : String(h.answer).slice(0, 64)),
+              atSec: Math.max(0, Math.round(Number(h.atSec))),
+            }));
+        }
+        if (q.markedForReview !== undefined) entry.markedForReview = Boolean(q.markedForReview);
+        if (q.isDropped !== undefined) entry.isDropped = Boolean(q.isDropped);
+        if (q.switchTag) entry.switchTag = String(q.switchTag).slice(0, 16);
         return entry;
       })
     : undefined;
@@ -195,6 +229,11 @@ export function sanitizeAttemptForStorage(raw: AttemptRecord): AttemptRecord {
     attemptNumber: Math.max(1, Number(raw.attemptNumber) || 1),
     timestamp: raw.timestamp || new Date().toISOString(),
     ...(raw.engine ? { engine: String(raw.engine) } : {}),
+    ...(raw.examMode ? { examMode: String(raw.examMode) } : {}),
+    ...(raw.isNonStandard ? { isNonStandard: true } : {}),
+    ...(Number.isFinite(Number(raw.focusLossCount)) ? { focusLossCount: Math.max(0, Math.round(Number(raw.focusLossCount))) } : {}),
+    ...(Number.isFinite(Number(raw.droppedCount)) ? { droppedCount: Math.max(0, Math.round(Number(raw.droppedCount))) } : {}),
+    ...(Number.isFinite(Number(raw.negativeMarksLost)) ? { negativeMarksLost: Math.max(0, Number(raw.negativeMarksLost)) } : {}),
     ...(raw.redoMode ? { redoMode: true } : {}),
     ...(raw.redoLabel ? { redoLabel: String(raw.redoLabel) } : {}),
     score: Number(raw.score) || 0,

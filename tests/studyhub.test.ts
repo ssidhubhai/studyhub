@@ -119,8 +119,25 @@ import {
   getFolderSubtreeItemCount,
   sanitizeVideoUrl,
   isValidHttpsVideoUrl,
+  resolveQuestionVideoUrl,
   hasQuestionSolution,
 } from '../src/lib/workspace-helpers';
+import {
+  normalizeTestAnalytics,
+  interpolateShiftPercentile,
+  computeChapterDifficultyMatrix,
+  computeTimeTrapDiagnostics,
+  computeExtendedReportAnalytics,
+  DEFAULT_CANDIDATE_BASE,
+  isFullMockTest,
+  interpolateShiftMetaPercentile,
+  computeSubjectSectionMatrix,
+  computeFourQuadrantForensics,
+  computeHourlyStaminaSplit,
+  computeAnswerSwitchAudit,
+  computeForensicDifficultyChapter,
+  buildMistakeLogMarkdown,
+} from '../src/lib/analytics-helpers';
 
 function loadStudyHubCore() {
   const htmlPath = path.resolve(process.cwd(), 'index.html');
@@ -3008,4 +3025,373 @@ test('Owner file manager undo/redo history stack enforces ordering, redo clearin
   assert.equal(h4.undoStack[0].label, 'E3');
   assert.equal(h4.undoStack[1].label, 'E4');
 });
+
+test('resolveQuestionVideoUrl resolves videoUrl, falls back to youtubeUrl, and enforces https://', () => {
+  assert.equal(
+    resolveQuestionVideoUrl({ videoUrl: 'https://www.youtube.com/watch?v=abc123&t=42s' }),
+    'https://www.youtube.com/watch?v=abc123&t=42s',
+  );
+  assert.equal(
+    resolveQuestionVideoUrl({ youtubeUrl: 'https://youtu.be/xyz789?t=15' }),
+    'https://youtu.be/xyz789?t=15',
+  );
+  // videoUrl takes precedence when both exist
+  assert.equal(
+    resolveQuestionVideoUrl({
+      videoUrl: 'https://youtube.com/watch?v=primary',
+      youtubeUrl: 'https://youtube.com/watch?v=fallback',
+    }),
+    'https://youtube.com/watch?v=primary',
+  );
+  // Falls back to youtubeUrl when videoUrl is invalid or empty
+  assert.equal(
+    resolveQuestionVideoUrl({
+      videoUrl: '   ',
+      youtubeUrl: 'https://youtube.com/watch?v=fallback',
+    }),
+    'https://youtube.com/watch?v=fallback',
+  );
+  assert.equal(resolveQuestionVideoUrl({ videoUrl: 'http://youtube.com/watch?v=insecure' }), null);
+  assert.equal(resolveQuestionVideoUrl({ youtubeUrl: 'javascript:alert(1)' }), null);
+  assert.equal(resolveQuestionVideoUrl({}), null);
+  assert.equal(resolveQuestionVideoUrl(null), null);
+});
+
+test('validateStudyHubTest and parseCbtTestJson preserve youtubeUrl alias, defaultPerQuestionTimeSec, analytics, and per-question metadata', () => {
+  const core = loadStudyHubCore();
+  const sample = {
+    schemaVersion: 'studyhub-cbt-v1',
+    title: 'JEE Main 2026 Jan 22 Shift 1',
+    subject: 'Maths',
+    config: {
+      defaultDurationMinutes: 60,
+      defaultPerQuestionTimeSec: 150,
+    },
+    analytics: {
+      examType: 'JEE Main',
+      shiftLabel: '2026 Jan 22 Shift 1',
+      totalCandidates: 1250000,
+      percentileCurve: [
+        { score: 100, percentile: 90.0, crlRank: 125000 },
+        { score: 200, percentile: 99.0, crlRank: 12500 },
+      ],
+    },
+    sections: [{ id: 's1', name: 'Mathematics' }],
+    questions: [
+      {
+        id: 'q1',
+        number: 1,
+        sectionId: 's1',
+        type: 'mcq',
+        chapter: 'Integration',
+        difficulty: 'Hard',
+        idealTimeSec: 180,
+        questionHtml: '<p>Integrate x</p>',
+        options: ['A', 'B', 'C', 'D'],
+        correctOptionIndex: 0,
+        solutionHtml: '<p>Half x^2</p>',
+        youtubeUrl: 'https://www.youtube.com/watch?v=KVdep1eSXy8&t=12s',
+      },
+      {
+        id: 'q2',
+        number: 2,
+        sectionId: 's1',
+        type: 'numerical',
+        chapterName: 'Matrices',
+        difficulty: 'easy',
+        questionHtml: '<p>Det of I</p>',
+        correctAnswer: 1,
+        solutionHtml: '<p>1</p>',
+        videoUrl: 'https://youtu.be/def456',
+      },
+    ],
+  };
+
+  const validation = core.validateStudyHubTest(sample);
+  assert.equal(validation.valid, true, `Expected valid test, got errors: ${validation.errors.join('; ')}`);
+
+  const parsed = core.parseCbtTestJson(sample);
+  assert.equal(parsed.config.perQuestionLimitSec, 150);
+  assert.equal(parsed.questions[0].videoUrl, 'https://www.youtube.com/watch?v=KVdep1eSXy8&t=12s');
+  assert.equal(parsed.questions[0].chapter, 'Integration');
+  assert.equal(parsed.questions[0].difficulty, 'hard');
+  assert.equal(parsed.questions[0].idealTimeSec, 180);
+  assert.equal(parsed.questions[1].videoUrl, 'https://youtu.be/def456');
+  assert.equal(parsed.questions[1].chapter, 'Matrices');
+  assert.equal(parsed.questions[1].difficulty, 'easy');
+  assert.equal(parsed.analytics.examType, 'JEE Main');
+  assert.equal(parsed.analytics.percentileCurve.length, 2);
+
+  // Reject invalid http:// youtubeUrl in validation
+  const bad = JSON.parse(JSON.stringify(sample));
+  bad.questions[0].youtubeUrl = 'http://insecure.example.com/v';
+  assert.equal(core.validateStudyHubTest(bad).valid, false);
+});
+
+test('interpolateShiftPercentile linearly interpolates percentile & CRL rank and clamps safely', () => {
+  const analytics = normalizeTestAnalytics({
+    examType: 'JEE Main',
+    shiftLabel: '2026 Jan 22 Shift 1',
+    totalCandidates: 1200000,
+    percentileCurve: [
+      { score: 200, percentile: 99.0, crlRank: 12000 },
+      { score: 100, percentile: 90.0, crlRank: 120000 },
+      { score: 150, percentile: 95.0, crlRank: 60000 },
+      { score: -999, percentile: 140, crlRank: 5 }, // invalid percentile, filtered out
+    ],
+  });
+  assert.ok(analytics);
+  assert.equal(analytics.percentileCurve?.length, 3);
+
+  const mid = interpolateShiftPercentile(175, analytics);
+  assert.ok(mid);
+  assert.equal(mid.position, 'interpolated');
+  assert.equal(mid.percentile, 97);
+  assert.equal(mid.crlRank, 36000);
+  assert.equal(mid.formattedPercentile, '97.00%ile');
+  assert.equal(mid.formattedRank, '~36,000');
+
+  const exact = interpolateShiftPercentile(150, analytics);
+  assert.equal(exact?.position, 'exact');
+  assert.equal(exact?.percentile, 95);
+
+  const low = interpolateShiftPercentile(20, analytics);
+  assert.equal(low?.position, 'below_min');
+  assert.equal(low?.percentile, 90);
+  assert.equal(low?.crlRank, 120000);
+
+  const high = interpolateShiftPercentile(280, analytics);
+  assert.equal(high?.position, 'above_max');
+  assert.equal(high?.percentile, 99);
+  assert.equal(high?.crlRank, 12000);
+
+  assert.equal(interpolateShiftPercentile(150, null), null);
+  assert.equal(interpolateShiftPercentile(150, { examType: 'JEE Main' }), null);
+});
+
+test('computeChapterDifficultyMatrix and computeTimeTrapDiagnostics obey strict conditional serving', () => {
+  // Legacy questions without metadata or time traps return empty / null
+  const legacyQs = [
+    { id: '1', num: 1, status: 'correct', marks: 4, timeSpentSec: 60, marking: { correct: 4, incorrect: -1 } },
+    { id: '2', num: 2, status: 'unattempted', marks: 0, timeSpentSec: 10, marking: { correct: 4, incorrect: -1 } },
+  ];
+  assert.equal(computeChapterDifficultyMatrix(legacyQs), null);
+  assert.equal(computeTimeTrapDiagnostics(legacyQs, 120).length, 0);
+  assert.equal(computeExtendedReportAnalytics(legacyQs, null, 4, 120).hasAny, false);
+
+  // Rich questions with chapter, difficulty, idealTimeSec, and traps
+  const richQs = [
+    { id: '1', num: 1, status: 'wrong', marks: -1, timeSpentSec: 210, overtime: true, chapter: 'Integration', difficulty: 'hard', idealTimeSec: 120, marking: { correct: 4, incorrect: -1 } },
+    { id: '2', num: 2, status: 'unattempted', marks: 0, timeSpentSec: 95, chapter: 'Integration', difficulty: 'medium', idealTimeSec: 120, marking: { correct: 4, incorrect: -1 } },
+    { id: '3', num: 3, status: 'correct', marks: 4, timeSpentSec: 190, chapter: 'Matrices', difficulty: 'easy', idealTimeSec: 100, marking: { correct: 4, incorrect: -1 } },
+    { id: '4', num: 4, status: 'correct', marks: 4, timeSpentSec: 40, chapter: 'Matrices', difficulty: 'easy', idealTimeSec: 100, marking: { correct: 4, incorrect: -1 } },
+  ];
+
+  const matrix = computeChapterDifficultyMatrix(richQs);
+  assert.ok(matrix);
+  assert.equal(matrix.hasChapters, true);
+  assert.equal(matrix.hasDifficulty, true);
+  assert.equal(matrix.chapters.length, 2);
+  // Sorted lowest accuracy first -> Integration (0%) then Matrices (100%)
+  assert.equal(matrix.chapters[0].chapter, 'Integration');
+  assert.equal(matrix.chapters[0].accuracy, 0);
+  assert.equal(matrix.chapters[0].hard, 1);
+  assert.equal(matrix.chapters[0].medium, 1);
+  assert.equal(matrix.chapters[1].chapter, 'Matrices');
+  assert.equal(matrix.chapters[1].accuracy, 100);
+  assert.equal(matrix.difficulties.map((d) => d.difficulty).join(','), 'easy,medium,hard');
+
+  const traps = computeTimeTrapDiagnostics(richQs, 120);
+  assert.equal(traps.length, 3);
+  assert.equal(traps[0].kind, 'slow_wrong');
+  assert.equal(traps[0].label, 'Q1');
+  assert.equal(traps[0].wastedScore, -1);
+  assert.equal(traps[1].kind, 'sunk_unattempted');
+  assert.equal(traps[1].label, 'Q2');
+  assert.equal(traps[2].kind, 'slow_correct');
+  assert.equal(traps[2].label, 'Q3');
+
+  const ext = computeExtendedReportAnalytics(richQs, null, 7, 120);
+  assert.equal(ext.hasAny, true);
+  assert.equal(ext.shiftRank, null);
+});
+
+test('Full-Mock NTA grading: isDropped bonus, multi-key MCQ/Numerical, and Answered & Marked for Review', () => {
+  const rawTest = {
+    schemaVersion: 'studyhub-cbt-v1',
+    examMode: 'full-mock',
+    title: 'JEE Main 2026 Full Mock',
+    config: { defaultDurationMinutes: 180, strictTimer: true, showPerQuestionTimer: false, numericalTolerance: 0.01 },
+    sections: [
+      { id: 'phy', name: 'Physics' },
+      { id: 'chem', name: 'Chemistry' },
+    ],
+    questions: [
+      {
+        id: 'p1', num: 1, sectionId: 'phy', type: 'mcq',
+        questionHtml: 'Dropped Q', options: ['a', 'b', 'c', 'd'],
+        isDropped: true, chapter: 'Kinematics', difficulty: 'easy', idealTimeSec: 90,
+      },
+      {
+        id: 'p2', num: 2, sectionId: 'phy', type: 'mcq',
+        questionHtml: 'Multi-key MCQ', options: ['1', '2', '3', '4'],
+        acceptedOptionIndices: [1, 2], chapter: 'Electrostatics', difficulty: 'moderate', idealTimeSec: 120,
+      },
+      {
+        id: 'p3', num: 3, sectionId: 'phy', type: 'numerical',
+        questionHtml: 'Multi-key Num', acceptedAnswers: [5, 5.5],
+        chapter: 'Optics', difficulty: 'tough', idealTimeSec: 150,
+      },
+      {
+        id: 'c1', num: 4, sectionId: 'chem', type: 'mcq',
+        questionHtml: 'Answered and marked', options: ['w', 'x', 'y', 'z'],
+        correctOptionIndex: 0, chapter: 'Periodic Table', difficulty: 'easy', idealTimeSec: 60,
+      },
+      {
+        id: 'c2', num: 5, sectionId: 'chem', type: 'mcq',
+        questionHtml: 'Wrong switched', options: ['w', 'x', 'y', 'z'],
+        correctOptionIndex: 1, chapter: 'Bonding', difficulty: 'easy', idealTimeSec: 60,
+      },
+    ],
+  };
+
+  const v = core.validateStudyHubTest(rawTest);
+  assert.equal(v.valid, true, JSON.stringify(v.errors));
+
+  const parsed = core.parseCbtTestJson(rawTest);
+  assert.equal(parsed.examMode, 'full-mock');
+  assert.equal(parsed.config.strictTimer, true);
+  assert.equal(parsed.config.showPerQuestionTimer, false);
+  assert.equal(isFullMockTest(parsed), true);
+
+  const ev = core.evaluateCbtExam(parsed, {
+    answers: { p2: 'C', p3: '5.505', c1: 'A', c2: 'A' },
+    markedForReview: { c1: true },
+    perQuestionTimeSec: { p1: 30, p2: 140, p3: 240, c1: 45, c2: 100 },
+    visitCount: { p2: 2, c1: 3 },
+    answeredAtElapsedSec: { p2: 1000, p3: 4200, c1: 7500, c2: 7800 },
+    optionHistory: {
+      c2: [{ answer: 'B', atSec: 7700 }, { answer: 'A', atSec: 7800 }],
+    },
+    elapsedSeconds: 8000,
+    perQuestionLimitSec: 120,
+  });
+
+  // p1 dropped (+4), p2 multi-key C (+4), p3 multi-key 5.505 (+4), c1 marked+answered A (+4), c2 wrong (-1) = 15 / 20
+  assert.equal(ev.score, 15);
+  assert.equal(ev.maxScore, 20);
+  assert.equal(ev.droppedCount, 1);
+  assert.equal(ev.correct, 3);
+  assert.equal(ev.wrong, 1);
+  assert.equal(ev.negativeMarksLost, 1);
+  // Accuracy excludes dropped bonus question: 3 / (3 + 1) = 75%
+  assert.equal(ev.accuracy, 75);
+  const c1Row = ev.questionBreakdown.find((q: any) => q.id === 'c1');
+  assert.equal(c1Row.status, 'correct');
+  assert.equal(c1Row.markedForReview, true);
+  assert.equal(c1Row.visitCount, 3);
+  const p1Row = ev.questionBreakdown.find((q: any) => q.id === 'p1');
+  assert.equal(p1Row.status, 'dropped');
+  assert.equal(p1Row.marks, 4);
+  const c2Row = ev.questionBreakdown.find((q: any) => q.id === 'c2');
+  assert.equal(c2Row.switchTag, 'R→W');
+
+  const stored = sanitizeAttemptForStorage({
+    attemptId: 'att-fm-1',
+    testId: 'fm-1',
+    attemptNumber: 1,
+    timestamp: '2026-12-29T00:00:00.000Z',
+    examMode: 'full-mock',
+    isNonStandard: true,
+    focusLossCount: 2,
+    droppedCount: 1,
+    negativeMarksLost: 1,
+    score: ev.score,
+    maxScore: ev.maxScore,
+    accuracy: ev.accuracy,
+    correct: ev.correct,
+    wrong: ev.wrong,
+    unattempted: ev.unattempted,
+    timeSpentSeconds: 8000,
+    questionBreakdown: ev.questionBreakdown,
+    notes: '',
+  });
+  assert.equal(stored.examMode, 'full-mock');
+  assert.equal(stored.isNonStandard, true);
+  assert.equal(stored.focusLossCount, 2);
+  assert.equal(stored.droppedCount, 1);
+  assert.equal(stored.negativeMarksLost, 1);
+  assert.equal(stored.questionBreakdown?.[0].status, 'dropped');
+  assert.equal(stored.questionBreakdown?.[4].switchTag, 'R→W');
+});
+
+test('5-Section Forensic Analytics helpers compute scoreboard, cutoffs, matrix, stamina, switches, chapters, and markdown log', () => {
+  const shiftMeta = {
+    date: '2026-01-28',
+    shift: 'Shift 1',
+    difficultyTag: 'Tough Shift',
+    percentileCurve: [
+      [250, 99.9],
+      [200, 99.0],
+      [150, 95.0],
+      [100, 88.0],
+    ],
+  };
+
+  const sb = interpolateShiftMetaPercentile(175, 300, shiftMeta);
+  assert.ok(sb);
+  assert.equal(sb.candidateBase, DEFAULT_CANDIDATE_BASE);
+  assert.equal(sb.percentile, 97);
+  assert.equal(sb.crlRank, Math.max(1, Math.round(0.03 * DEFAULT_CANDIDATE_BASE)));
+  assert.equal(sb.milestone.targetPercentile, 98);
+  assert.ok(sb.milestone.marksNeeded > 0);
+  assert.equal(sb.cutoffStatuses.find((c) => c.category === 'UR')?.passed, true);
+  assert.equal(sb.cutoffStatuses.find((c) => c.category === 'UR')?.cutoffPercentile, 93.41);
+
+  const legacySb = interpolateShiftMetaPercentile(150, 300, null, {
+    percentileCurve: [{ score: 200, percentile: 98 }, { score: 100, percentile: 90 }],
+  });
+  assert.ok(legacySb);
+  assert.equal(legacySb.percentile, 94);
+
+  const forensicQs = [
+    { id: '1', num: 1, section: 'Physics', type: 'mcq', status: 'correct', marks: 4, timeSpentSec: 60, idealTimeSec: 90, difficulty: 'easy', chapter: 'Kinematics', answeredAtElapsedSec: 1200, marking: { correct: 4, incorrect: -1 } },
+    { id: '2', num: 2, section: 'Physics', type: 'numerical', status: 'wrong', marks: -1, timeSpentSec: 200, idealTimeSec: 120, difficulty: 'easy', chapter: 'Rotational', answeredAtElapsedSec: 4000, optionHistory: [{ answer: '4', atSec: 3900 }, { answer: '5', atSec: 4000 }], correctAnswer: '4', marking: { correct: 4, incorrect: -1 } },
+    { id: '3', num: 3, section: 'Chemistry', type: 'mcq', status: 'unattempted', marks: 0, timeSpentSec: 95, idealTimeSec: 90, difficulty: 'easy', chapter: 'Rotational', marking: { correct: 4, incorrect: -1 } },
+    { id: '4', num: 4, section: 'Mathematics', type: 'mcq', status: 'correct', marks: 4, timeSpentSec: 220, idealTimeSec: 120, difficulty: 'tough', chapter: 'Matrices', answeredAtElapsedSec: 8000, optionHistory: [{ answer: 'A', atSec: 7800 }, { answer: 'C', atSec: 8000 }], correctAnswer: 'C', marking: { correct: 4, incorrect: -1 } },
+  ];
+
+  const matrix = computeSubjectSectionMatrix(forensicQs);
+  assert.equal(matrix[0].subject, 'Physics');
+  assert.equal(matrix[0].subRows.length, 2);
+
+  const quad = computeFourQuadrantForensics(forensicQs, 120);
+  assert.equal(quad.fastCorrect, 1);
+  assert.equal(quad.slowCorrect, 1);
+  assert.equal(quad.slowWrong, 1);
+  assert.equal(quad.unattemptedTimeBurnSec, 95);
+
+  const stamina = computeHourlyStaminaSplit(forensicQs);
+  assert.ok(stamina);
+  assert.equal(stamina[0].attempts, 1);
+  assert.equal(stamina[1].attempts, 1);
+  assert.equal(stamina[2].attempts, 1);
+
+  const sw = computeAnswerSwitchAudit(forensicQs);
+  assert.equal(sw.rightToWrong, 1);
+  assert.equal(sw.wrongToRight, 1);
+  assert.equal(sw.netMarkImpact, 0);
+
+  const dc = computeForensicDifficultyChapter(forensicQs);
+  assert.ok(dc);
+  assert.equal(dc.wrongEasyCount, 1);
+  assert.equal(dc.unattemptedEasyCount, 1);
+  assert.equal(dc.chapters[0].chapter, 'Rotational');
+
+  const md = buildMistakeLogMarkdown({ title: 'Mock 1', score: 7, maxScore: 16, percentile: '97.00%ile' }, forensicQs, 120);
+  assert.match(md, /Q2/);
+  assert.match(md, /Q4/);
+  assert.equal(md.includes('| Q1 |'), false);
+});
+
 
