@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-16-vector-algebra-3d-geometry",
+  "title": "16. Vector Algebra & 3D Geometry",
+  "subtitle": "30 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Vector Algebra & 3D Geometry",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Vector Algebra & 3D Geometry"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Let $A, B, C$ be three points in $xy$-plane, whose position vectors are given by $\\sqrt{3}\\hat{i} + \\hat{j}$, $\\hat{i} + \\sqrt{3}\\hat{j}$ and $a\\hat{i} + (1 - a)\\hat{j}$ respectively with respect to the origin $O$. If the distance of the point $C$ from the line bisecting the angle between the vectors $\\overrightarrow{OA}$ and $\\overrightarrow{OB}$ is $\\dfrac{9}{\\sqrt{2}}$, then the sum of all the possible values of $a$ is:",
+      "options": [
+        "2",
+        "$\\dfrac{9}{2}$",
+        "1",
+        "0"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Since $|\\overrightarrow{OA}| = |\\overrightarrow{OB}| = 2$, the internal angle bisector lies along $\\overrightarrow{OA} + \\overrightarrow{OB} = (\\sqrt{3}+1)(\\hat{i} + \\hat{j})$, which is the line $x - y = 0$.</p><p>The perpendicular distance from $C(a, 1 - a)$ to $x - y = 0$ is $\\dfrac{9}{\\sqrt{2}}$:</p>$$\\frac{|a - (1 - a)|}{\\sqrt{2}} = \\frac{9}{\\sqrt{2}} \\implies |2a - 1| = 9$$<p>Solving both cases for $a$:</p>$$2a - 1 = \\pm 9 \\implies a = 5 \\text{ or } a = -4$$<p>Adding all possible values of $a$:</p>$$5 + (-4) = 1$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 06 Apr, 2024 (I)",
+      "questionHtml": "Let $\\alpha\\beta\\gamma = 45$; $\\alpha, \\beta, \\gamma \\in \\mathbb{R}$. If $x(\\alpha, 1, 2) + y(1, \\beta, 2) + z(2, 3, \\gamma) = (0, 0, 0)$ for some $x, y, z \\in \\mathbb{R}$, $xyz \\ne 0$, then $6\\alpha + 4\\beta + \\gamma$ is equal to ________.",
+      "correctAnswer": 55,
+      "tolerance": 0.01,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Since there exists a non-trivial solution $(x, y, z)$, the three vectors are coplanar and their determinant vanishes:</p>$$\\begin{vmatrix} \\alpha & 1 & 2 \\\\ 1 & \\beta & 2 \\\\ 2 & 3 & \\gamma \\end{vmatrix} = 0$$<p>Expanding along the first row:</p>$$\\alpha(\\beta\\gamma - 6) - 1(\\gamma - 4) + 2(3 - 2\\beta) = 0$$<p>Rearranging terms:</p>$$\\alpha\\beta\\gamma - 6\\alpha - 4\\beta - \\gamma + 10 = 0$$<p>Substituting $\\alpha\\beta\\gamma = 45$:</p>$$6\\alpha + 4\\beta + \\gamma = 45 + 10 = 55$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (I)",
+      "questionHtml": "Let $\\vec{a}, \\vec{b}$ and $\\vec{c}$ be three non-zero vectors such that $\\vec{b}$ and $\\vec{c}$ are non-collinear. If $\\vec{a} + 5\\vec{b}$ is collinear with $\\vec{c}$, $\\vec{b} + 6\\vec{c}$ is collinear with $\\vec{a}$ and $\\vec{a} + \\alpha\\vec{b} + \\beta\\vec{c} = \\vec{0}$, then $\\alpha + \\beta$ is equal to",
+      "options": [
+        "35",
+        "30",
+        "-30",
+        "-25"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>By collinearity, write $\\vec{a} + 5\\vec{b} = \\lambda\\vec{c}$ and $\\vec{b} + 6\\vec{c} = \\mu\\vec{a}$ for non-zero scalars $\\lambda, \\mu$.</p><p>Eliminating $\\vec{a}$ using $\\vec{a} = \\lambda\\vec{c} - 5\\vec{b}$ in the second relation:</p>$$\\vec{b} + 6\\vec{c} = \\mu(\\lambda\\vec{c} - 5\\vec{b}) \\implies (1 + 5\\mu)\\vec{b} + (6 - \\mu\\lambda)\\vec{c} = \\vec{0}$$<p>Since $\\vec{b}$ and $\\vec{c}$ are non-collinear, both coefficients vanish:</p>$$1 + 5\\mu = 0 \\implies \\mu = -\\frac{1}{5}, \\qquad \\lambda = \\frac{6}{\\mu} = -30$$<p>Substituting $\\lambda = -30$ into $\\vec{a} + 5\\vec{b} = \\lambda\\vec{c}$ gives $\\vec{a} + 5\\vec{b} + 30\\vec{c} = \\vec{0}$, so $\\alpha = 5$ and $\\beta = 30$.</p>$$\\alpha + \\beta = 5 + 30 = 35$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "Let $\\vec{a}$ and $\\vec{b}$ be vectors of the same magnitude such that $\\dfrac{|\\vec{a} + \\vec{b}| + |\\vec{a} - \\vec{b}|}{|\\vec{a} + \\vec{b}| - |\\vec{a} - \\vec{b}|} = \\sqrt{2} + 1$. Then $\\dfrac{|\\vec{a} + \\vec{b}|^2}{|\\vec{a}|^2}$ is:",
+      "options": [
+        "$2 + 4\\sqrt{2}$",
+        "$1 + \\sqrt{2}$",
+        "$2 + \\sqrt{2}$",
+        "$4 + 2\\sqrt{2}$"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Applying componendo and dividendo to the ratio:</p>$$\\frac{|\\vec{a} + \\vec{b}|}{|\\vec{a} - \\vec{b}|} = \\frac{\\sqrt{2} + 2}{\\sqrt{2}} = \\sqrt{2} + 1$$<p>Squaring both sides gives:</p>$$\\frac{|\\vec{a} + \\vec{b}|^2}{|\\vec{a} - \\vec{b}|^2} = 3 + 2\\sqrt{2}$$<p>Using the parallelogram law with $|\\vec{a}| = |\\vec{b}|$, we have $|\\vec{a} + \\vec{b}|^2 + |\\vec{a} - \\vec{b}|^2 = 4|\\vec{a}|^2$:</p>$$\\frac{|\\vec{a} + \\vec{b}|^2}{|\\vec{a}|^2} = \\frac{4(3 + 2\\sqrt{2})}{1 + (3 + 2\\sqrt{2})} = \\frac{2(3 + 2\\sqrt{2})}{2 + \\sqrt{2}}$$<p>Rationalizing the denominator:</p>$$\\frac{2(3 + 2\\sqrt{2})(2 - \\sqrt{2})}{4 - 2} = 2 + \\sqrt{2}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "Let the angle $\\theta$, $0 &lt; \\theta &lt; \\dfrac{\\pi}{2}$ between two unit vectors $\\hat{a}$ and $\\hat{b}$ be $\\sin^{-1}\\!\\left(\\dfrac{\\sqrt{65}}{9}\\right)$. If the vector $\\vec{c} = 3\\hat{a} + 6\\hat{b} + 9(\\hat{a} \\times \\hat{b})$, then the value of $9(\\vec{c} \\cdot \\hat{a}) - 3(\\vec{c} \\cdot \\hat{b})$ is",
+      "options": [
+        "31",
+        "27",
+        "29",
+        "24"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Since $\\theta \\in (0, \\frac{\\pi}{2})$ and $\\sin\\theta = \\dfrac{\\sqrt{65}}{9}$:</p>$$\\hat{a} \\cdot \\hat{b} = \\cos\\theta = \\sqrt{1 - \\frac{65}{81}} = \\frac{4}{9}$$<p>Taking dot products of $\\vec{c} = 3\\hat{a} + 6\\hat{b} + 9(\\hat{a} \\times \\hat{b})$ with $\\hat{a}$ and $\\hat{b}$ (using $(\\hat{a} \\times \\hat{b}) \\cdot \\hat{a} = (\\hat{a} \\times \\hat{b}) \\cdot \\hat{b} = 0$):</p>$$\\vec{c} \\cdot \\hat{a} = 3 + 6\\left(\\frac{4}{9}\\right) = \\frac{17}{3}, \\qquad \\vec{c} \\cdot \\hat{b} = 3\\left(\\frac{4}{9}\\right) + 6 = \\frac{22}{3}$$<p>Evaluating the required expression:</p>$$9(\\vec{c} \\cdot \\hat{a}) - 3(\\vec{c} \\cdot \\hat{b}) = 51 - 22 = 29$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "If $\\vec{a}$ is a non-zero vector such that its projections on the vectors $2\\hat{i} - \\hat{j} + 2\\hat{k}$, $\\hat{i} + 2\\hat{j} - 2\\hat{k}$ and $\\hat{k}$ are equal, then a unit vector along $\\vec{a}$ is:",
+      "options": [
+        "$\\dfrac{1}{\\sqrt{155}}(-7\\hat{i} + 9\\hat{j} + 5\\hat{k})$",
+        "$\\dfrac{1}{\\sqrt{155}}(-7\\hat{i} + 9\\hat{j} - 5\\hat{k})$",
+        "$\\dfrac{1}{\\sqrt{155}}(7\\hat{i} + 9\\hat{j} + 5\\hat{k})$",
+        "$\\dfrac{1}{\\sqrt{155}}(7\\hat{i} + 9\\hat{j} - 5\\hat{k})$"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Let $\\vec{a} = x\\hat{i} + y\\hat{j} + z\\hat{k}$. The magnitudes of the three vectors are $3$, $3$, and $1$ respectively.</p><p>Equating all three projections to a constant $\\lambda$:</p>$$\\frac{2x - y + 2z}{3} = \\frac{x + 2y - 2z}{3} = z = \\lambda$$<p>Substituting $z = \\lambda$ gives the linear system $2x - y = \\lambda$ and $x + 2y = 5\\lambda$, whose solution is:</p>$$x = \\frac{7\\lambda}{5}, \\qquad y = \\frac{9\\lambda}{5}, \\qquad z = \\lambda$$<p>Thus $\\vec{a}$ is parallel to $7\\hat{i} + 9\\hat{j} + 5\\hat{k}$, with magnitude $\\sqrt{49 + 81 + 25} = \\sqrt{155}$:</p>$$\\hat{a} = \\frac{1}{\\sqrt{155}}(7\\hat{i} + 9\\hat{j} + 5\\hat{k})$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "Let $\\vec{a}$ and $\\vec{b}$ be two unit vectors such that the angle between them is $\\dfrac{\\pi}{3}$. If $\\lambda\\vec{a} + 2\\vec{b}$ and $3\\vec{a} - \\lambda\\vec{b}$ are perpendicular to each other, then the number of values of $\\lambda$ in $[-1, 3]$ is:",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>With $|\\vec{a}| = |\\vec{b}| = 1$ and $\\vec{a} \\cdot \\vec{b} = \\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$, orthogonality gives:</p>$$(\\lambda\\vec{a} + 2\\vec{b}) \\cdot (3\\vec{a} - \\lambda\\vec{b}) = 0$$<p>Expanding the dot product:</p>$$3\\lambda - \\frac{\\lambda^2}{2} + 3 - 2\\lambda = 0 \\implies \\lambda^2 - 2\\lambda - 6 = 0$$<p>Solving by the quadratic formula:</p>$$\\lambda = 1 \\pm \\sqrt{7}$$<p>Since $\\sqrt{7} \\approx 2.65$, the roots are $\\lambda \\approx -1.65$ and $\\lambda \\approx 3.65$; neither lies in $[-1, 3]$.</p>$$0$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2024 (I)",
+      "questionHtml": "The set of all $\\alpha$, for which the vectors $\\vec{a} = \\alpha t\\hat{i} + 6\\hat{j} - 3\\hat{k}$ and $\\vec{b} = t\\hat{i} - 2\\hat{j} - 2\\alpha t\\hat{k}$ are inclined at an obtuse angle for all $t \\in \\mathbb{R}$, is",
+      "options": [
+        "$\\left(-\\dfrac{4}{3}, 1\\right)$",
+        "$[0, 1)$",
+        "$\\left(-\\dfrac{4}{3}, 0\\right]$",
+        "$(-2, 0]$"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>For the angle to be obtuse for all $t \\in \\mathbb{R}$, we require $\\vec{a} \\cdot \\vec{b} &lt; 0$ for all $t \\in \\mathbb{R}$:</p>$$\\alpha t^2 + 6\\alpha t - 12 &lt; 0 \\quad \\forall t \\in \\mathbb{R}$$<p>If $\\alpha = 0$, the inequality becomes $-12 &lt; 0$, which holds for all $t \\in \\mathbb{R}$. So $\\alpha = 0$ is included.</p><p>If $\\alpha \\ne 0$, the quadratic is always negative when $\\alpha &lt; 0$ and its discriminant is negative:</p>$$(6\\alpha)^2 - 4(\\alpha)(-12) &lt; 0 \\implies 12\\alpha(3\\alpha + 4) &lt; 0$$<p>This yields $\\alpha \\in \\left(-\\dfrac{4}{3}, 0\\right)$. Combining with $\\alpha = 0$:</p>$$\\alpha \\in \\left(-\\frac{4}{3}, 0\\right]$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "Let $ABCD$ be a tetrahedron such that the edges $AB, AC$ and $AD$ are mutually perpendicular. Let the areas of the triangles $ABC, ACD$ and $ADB$ be $5, 6$ and $7$ square units respectively. Then the area (in square units) of $\\triangle BCD$ is equal to:",
+      "options": [
+        "$\\sqrt{340}$",
+        "12",
+        "$\\sqrt{110}$",
+        "$7\\sqrt{3}$"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Let $A$ be the origin and $B(b,0,0)$, $C(0,c,0)$, $D(0,0,d)$. By de Gua's theorem, the square of the area of $\\triangle BCD$ equals the sum of the squares of the three right-angled faces:</p>$$[\\triangle BCD]^2 = [\\triangle ABC]^2 + [\\triangle ACD]^2 + [\\triangle ADB]^2$$<p>Substituting the given areas $5, 6$, and $7$:</p>$$[\\triangle BCD]^2 = 5^2 + 6^2 + 7^2 = 25 + 36 + 49 = 110$$<p>Taking the positive square root:</p>$$[\\triangle BCD] = \\sqrt{110}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "Let $\\hat{a}$ be a unit vector perpendicular to the vectors $\\vec{b} = \\hat{i} - 2\\hat{j} + 3\\hat{k}$ and $\\vec{c} = 2\\hat{i} + 3\\hat{j} - \\hat{k}$, and making an angle of $\\cos^{-1}\\!\\left(-\\dfrac{1}{3}\\right)$ with the vector $\\hat{i} + \\hat{j} + \\hat{k}$. If $\\hat{a}$ makes an angle of $\\dfrac{\\pi}{3}$ with the vector $\\hat{i} + \\alpha\\hat{j} + \\hat{k}$, then the value of $\\alpha$ is:",
+      "options": [
+        "$\\sqrt{6}$",
+        "$-\\sqrt{6}$",
+        "$-\\sqrt{3}$",
+        "$\\sqrt{3}$"
+      ],
+      "correctOptionIndex": 1,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Computing the cross product $\\vec{b} \\times \\vec{c}$ to find the direction of $\\hat{a}$:</p>$$\\vec{b} \\times \\vec{c} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -2 & 3 \\\\ 2 & 3 & -1 \\end{vmatrix} = -7\\hat{i} + 7\\hat{j} + 7\\hat{k} = 7(-\\hat{i} + \\hat{j} + \\hat{k})$$<p>Thus $\\hat{a} = \\pm\\dfrac{-\\hat{i} + \\hat{j} + \\hat{k}}{\\sqrt{3}}$. Since $\\hat{a} \\cdot \\dfrac{\\hat{i}+\\hat{j}+\\hat{k}}{\\sqrt{3}} = -\\dfrac{1}{3}$, we must take the negative sign:</p>$$\\hat{a} = \\frac{\\hat{i} - \\hat{j} - \\hat{k}}{\\sqrt{3}}$$<p>Using $\\hat{a} \\cdot (\\hat{i} + \\alpha\\hat{j} + \\hat{k}) = \\sqrt{2 + \\alpha^2}\\cos\\dfrac{\\pi}{3}$:</p>$$\\frac{-\\alpha}{\\sqrt{3}} = \\frac{\\sqrt{2 + \\alpha^2}}{2} \\implies 4\\alpha^2 = 3(2 + \\alpha^2) \\implies \\alpha^2 = 6$$<p>Since $-\\alpha &gt; 0$ from the left-hand side, we get:</p>$$\\alpha = -\\sqrt{6}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 30 Jan, 2024 (II)",
+      "questionHtml": "Let $\\vec{a} = \\hat{i} + \\alpha\\hat{j} + \\beta\\hat{k}$, $\\alpha, \\beta \\in \\mathbb{R}$. Let a vector $\\vec{b}$ be such that the angle between $\\vec{a}$ and $\\vec{b}$ is $\\dfrac{\\pi}{4}$ and $|\\vec{b}|^2 = 6$. If $\\vec{a} \\cdot \\vec{b} = 3\\sqrt{2}$, then the value of $(\\alpha^2 + \\beta^2)|\\vec{a} \\times \\vec{b}|^2$ is equal to",
+      "options": [
+        "90",
+        "75",
+        "95",
+        "85"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Using $\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\dfrac{\\pi}{4}$:</p>$$3\\sqrt{2} = |\\vec{a}|\\sqrt{6}\\left(\\frac{1}{\\sqrt{2}}\\right) = |\\vec{a}|\\sqrt{3} \\implies |\\vec{a}|^2 = 6$$<p>From $|\\vec{a}|^2 = 1 + \\alpha^2 + \\beta^2 = 6$, we obtain $\\alpha^2 + \\beta^2 = 5$.</p><p>Computing $|\\vec{a} \\times \\vec{b}|^2 = |\\vec{a}|^2|\\vec{b}|^2\\sin^2\\dfrac{\\pi}{4}$:</p>$$|\\vec{a} \\times \\vec{b}|^2 = 6 \\times 6 \\times \\frac{1}{2} = 18$$<p>Multiplying both results:</p>$$(\\alpha^2 + \\beta^2)|\\vec{a} \\times \\vec{b}|^2 = 5 \\times 18 = 90$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (II)",
+      "questionHtml": "Let $\\vec{a} = 2\\hat{i} - 3\\hat{j} + \\hat{k}$, $\\vec{b} = 3\\hat{i} + 2\\hat{j} + 5\\hat{k}$ and a vector $\\vec{c}$ be such that $(\\vec{a} - \\vec{c}) \\times \\vec{b} = -18\\hat{i} - 3\\hat{j} + 12\\hat{k}$ and $\\vec{a} \\cdot \\vec{c} = 3$. If $\\vec{b} \\times \\vec{c} = \\vec{d}$, then $|\\vec{a} \\cdot \\vec{d}|$ is equal to:",
+      "options": [
+        "18",
+        "12",
+        "9",
+        "15"
+      ],
+      "correctOptionIndex": 3,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Rewriting $(\\vec{a} - \\vec{c}) \\times \\vec{b} = \\vec{a} \\times \\vec{b} - \\vec{c} \\times \\vec{b} = \\vec{a} \\times \\vec{b} + \\vec{b} \\times \\vec{c}$:</p>$$\\vec{d} = (-18\\hat{i} - 3\\hat{j} + 12\\hat{k}) - (\\vec{a} \\times \\vec{b})$$<p>Taking the dot product of both sides with $\\vec{a}$ (using $\\vec{a} \\cdot (\\vec{a} \\times \\vec{b}) = 0$):</p>$$\\vec{a} \\cdot \\vec{d} = (2)(-18) + (-3)(-3) + (1)(12) = -36 + 9 + 12 = -15$$<p>Taking the absolute value:</p>$$|\\vec{a} \\cdot \\vec{d}| = 15$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (II)",
+      "questionHtml": "Let $\\vec{a} = \\hat{i} + \\hat{j} + \\hat{k}$, $\\vec{b} = 2\\hat{i} + 4\\hat{j} - 5\\hat{k}$ and $\\vec{c} = x\\hat{i} + 2\\hat{j} + 3\\hat{k}$, $x \\in \\mathbb{R}$. If $\\hat{d}$ is the unit vector in the direction of $\\vec{b} + \\vec{c}$ such that $\\vec{a} \\cdot \\hat{d} = 1$, then $(\\vec{a} \\times \\vec{b}) \\cdot \\vec{c}$ is equal to",
+      "options": [
+        "11",
+        "3",
+        "9",
+        "6"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Computing $\\vec{b} + \\vec{c} = (x + 2)\\hat{i} + 6\\hat{j} - 2\\hat{k}$, the condition $\\vec{a} \\cdot \\hat{d} = 1$ gives:</p>$$\\frac{(x + 2) + 6 - 2}{\\sqrt{(x + 2)^2 + 36 + 4}} = 1 \\implies x + 6 = \\sqrt{(x + 2)^2 + 40}$$<p>Squaring both sides and solving for $x$:</p>$$x^2 + 12x + 36 = x^2 + 4x + 44 \\implies 8x = 8 \\implies x = 1$$<p>Evaluating the scalar triple product with $\\vec{c} = \\hat{i} + 2\\hat{j} + 3\\hat{k}$:</p>$$(\\vec{a} \\times \\vec{b}) \\cdot \\vec{c} = \\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & 4 & -5 \\\\ 1 & 2 & 3 \\end{vmatrix} = 1(22) - 1(11) + 1(0) = 11$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Let $\\vec{a} = \\hat{i} + 2\\hat{j} + \\hat{k}$ and $\\vec{b} = 2\\hat{i} + \\hat{j} - \\hat{k}$. Let $\\hat{c}$ be a unit vector in the plane of the vectors $\\vec{a}$ and $\\vec{b}$ and be perpendicular to $\\vec{a}$. Then such a vector $\\hat{c}$ is:",
+      "options": [
+        "$\\dfrac{1}{\\sqrt{5}}(\\hat{j} - 2\\hat{k})$",
+        "$\\dfrac{1}{\\sqrt{3}}(-\\hat{i} + \\hat{j} - \\hat{k})$",
+        "$\\dfrac{1}{\\sqrt{3}}(\\hat{i} - \\hat{j} + \\hat{k})$",
+        "$\\dfrac{1}{\\sqrt{2}}(-\\hat{i} + \\hat{k})$"
+      ],
+      "correctOptionIndex": 3,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>A vector in the plane of $\\vec{a}$ and $\\vec{b}$ that is perpendicular to $\\vec{a}$ is parallel to $\\vec{a} \\times (\\vec{a} \\times \\vec{b})$:</p>$$\\vec{a} \\times (\\vec{a} \\times \\vec{b}) = (\\vec{a} \\cdot \\vec{b})\\vec{a} - |\\vec{a}|^2\\vec{b}$$<p>With $\\vec{a} \\cdot \\vec{b} = 2 + 2 - 1 = 3$ and $|\\vec{a}|^2 = 1 + 4 + 1 = 6$:</p>$$3(\\hat{i} + 2\\hat{j} + \\hat{k}) - 6(2\\hat{i} + \\hat{j} - \\hat{k}) = -9\\hat{i} + 9\\hat{k} = 9(-\\hat{i} + \\hat{k})$$<p>Normalizing this direction gives the unit vector:</p>$$\\hat{c} = \\frac{1}{\\sqrt{2}}(-\\hat{i} + \\hat{k})$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (II)",
+      "questionHtml": "Let $\\vec{a} = 2\\hat{i} + \\hat{j} - \\hat{k}$ and $\\vec{b} = ((\\vec{a} \\times (\\hat{i} + \\hat{j})) \\times \\hat{i}) \\times \\hat{i}$. Then the square of the projection of $\\vec{a}$ on $\\vec{b}$ is:",
+      "options": [
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{2}{3}$",
+        "2",
+        "$\\dfrac{1}{5}$"
+      ],
+      "correctOptionIndex": 2,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Computing step by step using $\\vec{a} = 2\\hat{i} + \\hat{j} - \\hat{k}$:</p>$$\\vec{a} \\times (\\hat{i} + \\hat{j}) = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 1 & -1 \\\\ 1 & 1 & 0 \\end{vmatrix} = \\hat{i} - \\hat{j} + \\hat{k}$$<p>Taking the cross product with $\\hat{i}$ twice:</p>$$(\\hat{i} - \\hat{j} + \\hat{k}) \\times \\hat{i} = \\hat{j} + \\hat{k}, \\qquad \\vec{b} = (\\hat{j} + \\hat{k}) \\times \\hat{i} = \\hat{j} - \\hat{k}$$<p>Computing the square of the projection of $\\vec{a}$ on $\\vec{b}$:</p>$$\\left(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}\\right)^2 = \\frac{(1 + 1)^2}{1^2 + (-1)^2} = \\frac{4}{2} = 2$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "Let $\\vec{a} = \\hat{i} + 2\\hat{j} + \\hat{k}$, $\\vec{b} = 3\\hat{i} - 3\\hat{j} + 3\\hat{k}$, $\\vec{c} = 2\\hat{i} - \\hat{j} + 2\\hat{k}$ and $\\vec{d}$ be a vector such that $\\vec{b} \\times \\vec{d} = \\vec{c} \\times \\vec{d}$ and $\\vec{a} \\cdot \\vec{d} = 4$. Then $|\\vec{a} \\times \\vec{d}|^2$ is equal to ________.",
+      "correctAnswer": 128,
+      "tolerance": 0.01,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>From $(\\vec{b} - \\vec{c}) \\times \\vec{d} = \\vec{0}$, $\\vec{d}$ is parallel to $\\vec{b} - \\vec{c} = \\hat{i} - 2\\hat{j} + \\hat{k}$:</p>$$\\vec{d} = \\lambda(\\hat{i} - 2\\hat{j} + \\hat{k})$$<p>Using $\\vec{a} \\cdot \\vec{d} = 4$:</p>$$\\lambda(1 - 4 + 1) = 4 \\implies -2\\lambda = 4 \\implies \\lambda = -2$$<p>Thus $\\vec{d} = -2\\hat{i} + 4\\hat{j} - 2\\hat{k}$. Computing $\\vec{a} \\times \\vec{d}$:</p>$$\\vec{a} \\times \\vec{d} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & 2 & 1 \\\\ -2 & 4 & -2 \\end{vmatrix} = -8\\hat{i} + 0\\hat{j} + 8\\hat{k}$$<p>Squaring the magnitude:</p>$$|\\vec{a} \\times \\vec{d}|^2 = (-8)^2 + 8^2 = 128$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 06 Apr, 2024 (I)",
+      "questionHtml": "Let $\\vec{a} = 2\\hat{i} - 3\\hat{j} + 4\\hat{k}$, $\\vec{b} = 3\\hat{i} + 4\\hat{j} - 5\\hat{k}$ and a vector $\\vec{c}$ be such that $\\vec{a} \\times (\\vec{b} + \\vec{c}) + \\vec{b} \\times \\vec{c} = \\hat{i} + 8\\hat{j} + 13\\hat{k}$. If $\\vec{a} \\cdot \\vec{c} = 13$, then $(24 - \\vec{b} \\cdot \\vec{c})$ is equal to ________.",
+      "correctAnswer": 46,
+      "tolerance": 0.01,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Rewriting the vector equation as $(\\vec{a} + \\vec{b}) \\times \\vec{c} = (\\hat{i} + 8\\hat{j} + 13\\hat{k}) - (\\vec{a} \\times \\vec{b})$:</p>$$\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & -3 & 4 \\\\ 3 & 4 & -5 \\end{vmatrix} = -\\hat{i} + 22\\hat{j} + 17\\hat{k}$$<p>Thus with $\\vec{a} + \\vec{b} = 5\\hat{i} + \\hat{j} - \\hat{k}$:</p>$$(5\\hat{i} + \\hat{j} - \\hat{k}) \\times \\vec{c} = 2\\hat{i} - 14\\hat{j} - 4\\hat{k}$$<p>Letting $\\vec{c} = x\\hat{i} + y\\hat{j} + z\\hat{k}$ and solving together with $2x - 3y + 4z = 13$ gives $\\vec{c} = -\\hat{i} - \\hat{j} + 3\\hat{k}$.</p><p>Evaluating $\\vec{b} \\cdot \\vec{c} = -3 - 4 - 15 = -22$:</p>$$24 - \\vec{b} \\cdot \\vec{c} = 24 - (-22) = 46$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (I)",
+      "questionHtml": "Let a unit vector which makes an angle of $60^\\circ$ with $2\\hat{i} + 2\\hat{j} - \\hat{k}$ and angle $45^\\circ$ with $\\hat{i} - \\hat{k}$ be $\\vec{C}$. Then $\\vec{C} + \\left(-\\dfrac{1}{2}\\hat{i} + \\dfrac{1}{3\\sqrt{2}}\\hat{j} - \\dfrac{\\sqrt{2}}{3}\\hat{k}\\right)$ is:",
+      "options": [
+        "$\\dfrac{\\sqrt{2}}{3}\\hat{i} - \\dfrac{1}{2}\\hat{k}$",
+        "$\\left(\\dfrac{1}{\\sqrt{3}} + \\dfrac{1}{2}\\right)\\hat{i} + \\left(\\dfrac{1}{\\sqrt{3}} - \\dfrac{1}{3\\sqrt{2}}\\right)\\hat{j} + \\left(\\dfrac{1}{\\sqrt{3}} + \\dfrac{\\sqrt{2}}{3}\\right)\\hat{k}$",
+        "$\\dfrac{\\sqrt{2}}{3}\\hat{i} + \\dfrac{1}{3\\sqrt{2}}\\hat{j} - \\dfrac{1}{2}\\hat{k}$",
+        "$-\\dfrac{\\sqrt{2}}{3}\\hat{i} + \\dfrac{\\sqrt{2}}{3}\\hat{j} + \\left(\\dfrac{1}{2} + \\dfrac{2\\sqrt{2}}{3}\\right)\\hat{k}$"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Let $\\vec{C} = x\\hat{i} + y\\hat{j} + z\\hat{k}$ with $x^2 + y^2 + z^2 = 1$. From the two angle conditions:</p>$$\\frac{2x + 2y - z}{3} = \\frac{1}{2}, \\qquad \\frac{x - z}{\\sqrt{2}} = \\frac{1}{\\sqrt{2}}$$<p>Thus $x - z = 1$ and $2x + 2y - z = \\dfrac{3}{2}$. Substituting $z = x - 1$:</p>$$x + 2y + 1 = \\frac{3}{2} \\implies x = \\frac{1}{2} - 2y, \\qquad z = -\\frac{1}{2} - 2y$$<p>Substituting into $x^2 + y^2 + z^2 = 1$:</p>$$\\left(\\frac{1}{2} - 2y\\right)^2 + y^2 + \\left(-\\frac{1}{2} - 2y\\right)^2 = 1 \\implies 9y^2 = \\frac{1}{2} \\implies y = \\pm\\frac{1}{3\\sqrt{2}}$$<p>Taking $y = -\\dfrac{1}{3\\sqrt{2}}$ gives $\\vec{C} = \\left(\\dfrac{1}{2} + \\dfrac{\\sqrt{2}}{3}\\right)\\hat{i} - \\dfrac{1}{3\\sqrt{2}}\\hat{j} + \\left(-\\dfrac{1}{2} + \\dfrac{\\sqrt{2}}{3}\\right)\\hat{k}$.</p><p>Adding $-\\dfrac{1}{2}\\hat{i} + \\dfrac{1}{3\\sqrt{2}}\\hat{j} - \\dfrac{\\sqrt{2}}{3}\\hat{k}$:</p>$$\\frac{\\sqrt{2}}{3}\\hat{i} - \\frac{1}{2}\\hat{k}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 27 Jun, 2022 (I)",
+      "questionHtml": "If two straight lines whose direction cosines are given by the relations $l + m - n = 0$, $3l^2 + m^2 + cnl = 0$ are parallel, then the positive value of $c$ is",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "2"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Substituting $n = l + m$ from the linear relation into the quadratic relation:</p>$$3l^2 + m^2 + cl(l + m) = 0 \\implies (3 + c)l^2 + clm + m^2 = 0$$<p>The two lines are parallel if and only if the quadratic in $l/m$ has equal roots (discriminant $= 0$):</p>$$c^2 - 4(3 + c) = 0 \\implies c^2 - 4c - 12 = 0$$<p>Factoring gives $(c - 6)(c + 2) = 0$, so the positive value is:</p>$$c = 6$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "If the equation of the line passing through the point $\\left(0, -\\dfrac{1}{2}, 0\\right)$ and perpendicular to the lines $\\vec{r} = \\lambda(\\hat{i} + a\\hat{j} + b\\hat{k})$ and $\\vec{r} = (\\hat{i} - \\hat{j} - 6\\hat{k}) + \\mu(-b\\hat{i} + a\\hat{j} + 5\\hat{k})$ is $\\dfrac{x - 1}{-2} = \\dfrac{y + 4}{d} = \\dfrac{z - c}{-4}$, then $a + b + c + d$ is equal to:",
+      "options": [
+        "10",
+        "14",
+        "13",
+        "12"
+      ],
+      "correctOptionIndex": 1,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Since $\\left(0, -\\dfrac{1}{2}, 0\\right)$ lies on $\\dfrac{x - 1}{-2} = \\dfrac{y + 4}{d} = \\dfrac{z - c}{-4}$:</p>$$\\frac{0 - 1}{-2} = \\frac{1}{2} = \\frac{-\\frac{1}{2} + 4}{d} = \\frac{-c}{-4} \\implies d = 7, \\quad c = 2$$<p>The direction vector $(-2, 7, -4)$ is perpendicular to both $(1, a, b)$ and $(-b, a, 5)$:</p>$$-2 + 7a - 4b = 0, \\qquad 2b + 7a - 20 = 0$$<p>Subtracting the first equation from the second gives $6b = 18 \\implies b = 3$, and then $7a = 14 \\implies a = 2$.</p>$$a + b + c + d = 2 + 3 + 2 + 7 = 14$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "Let the line $L$ pass through $(1, 1, 1)$ and intersect the lines $\\dfrac{x - 1}{2} = \\dfrac{y + 1}{3} = \\dfrac{z - 1}{4}$ and $\\dfrac{x - 3}{1} = \\dfrac{y - 4}{2} = \\dfrac{z}{1}$. Then, which of the following points lies on the line $L$?",
+      "options": [
+        "$(4, 22, 7)$",
+        "$(5, 4, 3)$",
+        "$(10, -29, -50)$",
+        "$(7, 15, 13)$"
+      ],
+      "correctOptionIndex": 3,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Take general points $A(1 + 2t, -1 + 3t, 1 + 4t)$ and $B(3 + s, 4 + 2s, s)$ on the two lines, and $P(1, 1, 1)$.</p><p>Collinearity of $P, A, B$ means $\\overrightarrow{PA} = k\\overrightarrow{PB}$:</p>$$(2t, 3t - 2, 4t) = k(2 + s, 3 + 2s, s - 1)$$<p>Solving the ratio yields $t = -\\dfrac{6}{5}$, $s = -5$, and $k = \\dfrac{4}{5}$, so $\\overrightarrow{PB} = (-3, -7, -6)$ is parallel to $(3, 7, 6)$.</p><p>Thus line $L$ is $\\dfrac{x - 1}{3} = \\dfrac{y - 1}{7} = \\dfrac{z - 1}{6}$. Checking $(7, 15, 13)$:</p>$$\\frac{7 - 1}{3} = \\frac{15 - 1}{7} = \\frac{13 - 1}{6} = 2$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "Let a line pass through two distinct points $P(-2, -1, 3)$ and $Q$, and be parallel to the vector $3\\hat{i} + 2\\hat{j} + 2\\hat{k}$. If the distance of the point $Q$ from the point $R(1, 3, 3)$ is $5$, then the square of the area of $\\triangle PQR$ is equal to:",
+      "options": [
+        "148",
+        "136",
+        "144",
+        "140"
+      ],
+      "correctOptionIndex": 1,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Write $Q = (-2 + 3t, -1 + 2t, 3 + 2t)$ with $t \\ne 0$. Using $QR^2 = 25$:</p>$$(3t - 3)^2 + (2t - 4)^2 + (2t)^2 = 25 \\implies 17t^2 - 34t = 0$$<p>Since $Q \\ne P$, we get $t = 2$, so $Q(4, 3, 7)$, $\\overrightarrow{PQ} = (6, 4, 4)$, and $\\overrightarrow{PR} = (3, 4, 0)$.</p><p>Computing the cross product:</p>$$\\overrightarrow{PQ} \\times \\overrightarrow{PR} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 6 & 4 & 4 \\\\ 3 & 4 & 0 \\end{vmatrix} = -16\\hat{i} + 12\\hat{j} + 12\\hat{k}$$<p>Squaring the triangle area:</p>$$[\\triangle PQR]^2 = \\frac{1}{4}\\big((-16)^2 + 12^2 + 12^2\\big) = \\frac{544}{4} = 136$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Let the area of the triangle formed by the lines $x + 2 = y - 1 = z$, $\\dfrac{x - 3}{5} = \\dfrac{y}{-1} = \\dfrac{z - 1}{1}$ and $\\dfrac{x}{-3} = \\dfrac{y - 3}{3} = \\dfrac{z - 2}{1}$ be $A$. Then $A^2$ is equal to ________.",
+      "correctAnswer": 56,
+      "tolerance": 0.01,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Finding the three pairwise intersection points of the lines gives vertices $P(-2, 1, 0)$, $Q(3, 0, 1)$, and $R(0, 3, 2)$.</p><p>Forming two adjacent edge vectors:</p>$$\\overrightarrow{PQ} = (5, -1, 1), \\qquad \\overrightarrow{PR} = (2, 2, 2)$$<p>Computing their cross product:</p>$$\\overrightarrow{PQ} \\times \\overrightarrow{PR} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 5 & -1 & 1 \\\\ 2 & 2 & 2 \\end{vmatrix} = -4\\hat{i} - 8\\hat{j} + 12\\hat{k}$$<p>Evaluating $A^2 = \\dfrac{1}{4}|\\overrightarrow{PQ} \\times \\overrightarrow{PR}|^2$:</p>$$A^2 = \\frac{16 + 64 + 144}{4} = \\frac{224}{4} = 56$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "Let $A$ be the point of intersection of the lines $L_1 : \\dfrac{x - 7}{1} = \\dfrac{y - 5}{0} = \\dfrac{z - 3}{-1}$ and $L_2 : \\dfrac{x - 1}{3} = \\dfrac{y + 3}{4} = \\dfrac{z + 7}{5}$. Let $B$ and $C$ be the points on the lines $L_1$ and $L_2$ respectively such that $AB = AC = \\sqrt{15}$. Then the square of the area of the triangle $ABC$ is:",
+      "options": [
+        "54",
+        "63",
+        "57",
+        "60"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>The direction vectors of $L_1$ and $L_2$ are $\\vec{d}_1 = (1, 0, -1)$ and $\\vec{d}_2 = (3, 4, 5)$, which intersect at $A(7, 5, 3)$.</p><p>Computing $\\sin^2\\theta$ between the lines using their cross product $\\vec{d}_1 \\times \\vec{d}_2 = (4, -8, 4)$:</p>$$\\sin^2\\theta = \\frac{|\\vec{d}_1 \\times \\vec{d}_2|^2}{|\\vec{d}_1|^2|\\vec{d}_2|^2} = \\frac{16 + 64 + 16}{2 \\times 50} = \\frac{96}{100} = \\frac{24}{25}$$<p>Computing the square of the area using $AB = AC = \\sqrt{15}$:</p>$$[\\triangle ABC]^2 = \\frac{1}{4}(AB \\cdot AC)^2\\sin^2\\theta = \\frac{225}{4} \\times \\frac{24}{25} = 54$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "The distance of the point $(7, 10, 11)$ from the line $\\dfrac{x - 4}{1} = \\dfrac{y - 4}{0} = \\dfrac{z - 2}{3}$ along the line $\\dfrac{x - 9}{2} = \\dfrac{y - 13}{3} = \\dfrac{z - 17}{6}$ is",
+      "options": [
+        "18",
+        "14",
+        "12",
+        "16"
+      ],
+      "correctOptionIndex": 1,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>A line through $P(7, 10, 11)$ parallel to $(2, 3, 6)$ has general point $Q(7 + 2s, 10 + 3s, 11 + 6s)$.</p><p>For $Q$ to lie on $(4 + t, 4, 2 + 3t)$, equate the $y$-coordinates first:</p>$$10 + 3s = 4 \\implies s = -2$$<p>Checking consistency: $Q = (3, 4, -1)$, which satisfies the line for $t = -1$. Computing $PQ$:</p>$$PQ = |s|\\sqrt{2^2 + 3^2 + 6^2} = 2 \\times 7 = 14$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 Apr, 2024 (I)",
+      "questionHtml": "If the line $\\dfrac{2 - x}{3} = \\dfrac{3y - 2}{4\\lambda + 1} = 4 - z$ makes a right angle with the line $\\dfrac{x + 3}{3\\mu} = \\dfrac{1 - 2y}{6} = \\dfrac{5 - z}{7}$, then $4\\lambda + 9\\mu$ is equal to:",
+      "options": [
+        "4",
+        "13",
+        "5",
+        "6"
+      ],
+      "correctOptionIndex": 3,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Writing both lines in standard symmetric form gives their direction vectors:</p>$$\\vec{d}_1 = \\left(-3, \\frac{4\\lambda + 1}{3}, -1\\right), \\qquad \\vec{d}_2 = (3\\mu, -3, -7)$$<p>Since the lines are perpendicular, $\\vec{d}_1 \\cdot \\vec{d}_2 = 0$:</p>$$-9\\mu - (4\\lambda + 1) + 7 = 0$$<p>Rearranging terms:</p>$$4\\lambda + 9\\mu = 6$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "Consider the lines $L_1 : x - 1 = y - 2 = z$ and $L_2 : x - 2 = y = z - 1$. Let the feet of the perpendiculars from the point $P(5, 1, -3)$ on the lines $L_1$ and $L_2$ be $Q$ and $R$ respectively. If the area of the triangle $PQR$ is $A$, then $4A^2$ is equal to:",
+      "options": [
+        "139",
+        "147",
+        "151",
+        "143"
+      ],
+      "correctOptionIndex": 1,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Both lines have direction vector $\\vec{d} = (1, 1, 1)$. For $Q(1 + t, 2 + t, t)$ on $L_1$, $\\overrightarrow{PQ} \\cdot \\vec{d} = 0$ gives:</p>$$(t - 4) + (t + 1) + (t + 3) = 0 \\implies t = 0 \\implies Q(1, 2, 0)$$<p>For $R(2 + s, s, 1 + s)$ on $L_2$, $\\overrightarrow{PR} \\cdot \\vec{d} = 0$ gives:</p>$$(s - 3) + (s - 1) + (s + 4) = 0 \\implies s = 0 \\implies R(2, 0, 1)$$<p>With $\\overrightarrow{PQ} = (-4, 1, 3)$ and $\\overrightarrow{PR} = (-3, -1, 4)$, their cross product is $(7, 7, 7)$:</p>$$4A^2 = |\\overrightarrow{PQ} \\times \\overrightarrow{PR}|^2 = 7^2 + 7^2 + 7^2 = 147$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Let the values of $\\lambda$ for which the shortest distance between the lines $\\dfrac{x - 1}{2} = \\dfrac{y - 2}{3} = \\dfrac{z - 3}{4}$ and $\\dfrac{x - \\lambda}{3} = \\dfrac{y - 4}{4} = \\dfrac{z - 5}{5}$ is $\\dfrac{1}{\\sqrt{6}}$ be $\\lambda_1$ and $\\lambda_2$. Then the radius of the circle passing through the points $(0, 0)$, $(\\lambda_1, \\lambda_2)$ and $(\\lambda_2, \\lambda_1)$ is",
+      "options": [
+        "$\\dfrac{5\\sqrt{2}}{3}$",
+        "4",
+        "$\\dfrac{\\sqrt{2}}{3}$",
+        "3"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>With $\\vec{d}_1 = (2, 3, 4)$ and $\\vec{d}_2 = (3, 4, 5)$, their cross product is $\\vec{d}_1 \\times \\vec{d}_2 = (-1, 2, -1)$ of magnitude $\\sqrt{6}$.</p><p>Applying the shortest distance formula with $\\vec{a}_2 - \\vec{a}_1 = (\\lambda - 1, 2, 2)$:</p>$$\\frac{|(\\lambda - 1)(-1) + 2(2) + 2(-1)|}{\\sqrt{6}} = \\frac{1}{\\sqrt{6}} \\implies |3 - \\lambda| = 1$$<p>Thus $\\lambda_1, \\lambda_2 = 2, 4$. A circle through $(0, 0)$, $(2, 4)$, and $(4, 2)$ has equation $x^2 + y^2 - 2gx - 2fy = 0$:</p>$$4g + 8f = 20, \\quad 8g + 4f = 20 \\implies g = f = \\frac{5}{3}$$<p>The radius is $R = \\sqrt{g^2 + f^2}$:</p>$$R = \\frac{5\\sqrt{2}}{3}$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (I)",
+      "questionHtml": "Let $L_1 : \\dfrac{x - 1}{2} = \\dfrac{y - 2}{3} = \\dfrac{z - 3}{4}$ and $L_2 : \\dfrac{x - 2}{3} = \\dfrac{y - 4}{4} = \\dfrac{z - 5}{5}$ be two lines. Then which of the following points lies on the line of the shortest distance between $L_1$ and $L_2$?",
+      "options": [
+        "$\\left(\\dfrac{14}{3}, -3, \\dfrac{22}{3}\\right)$",
+        "$\\left(-\\dfrac{5}{3}, -7, 1\\right)$",
+        "$\\left(2, 3, \\dfrac{1}{3}\\right)$",
+        "$\\left(\\dfrac{8}{3}, -1, \\dfrac{1}{3}\\right)$"
+      ],
+      "correctOptionIndex": 0,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>The common perpendicular direction is $\\vec{n} = (2, 3, 4) \\times (3, 4, 5) = (-1, 2, -1)$.</p><p>Setting $A(1 + 2t, 2 + 3t, 3 + 4t) \\in L_1$ and $B(2 + 3s, 4 + 4s, 5 + 5s) \\in L_2$ such that $\\overrightarrow{AB} = k\\vec{n}$:</p>$$(1 + 3s - 2t, 2 + 4s - 3t, 2 + 5s - 4t) = (-k, 2k, -k)$$<p>Solving gives $t = \\dfrac{1}{3}$, $s = -\\dfrac{1}{6}$, and $k = \\dfrac{1}{6}$, so the foot on $L_1$ is $A\\!\\left(\\dfrac{5}{3}, 3, \\dfrac{13}{3}\\right)$.</p><p>Checking option $\\left(\\dfrac{14}{3}, -3, \\dfrac{22}{3}\\right)$ on $A + \\alpha(-1, 2, -1)$ with $\\alpha = -3$:</p>$$\\left(\\frac{5}{3} + 3,\\ 3 - 6,\\ \\frac{13}{3} + 3\\right) = \\left(\\frac{14}{3}, -3, \\frac{22}{3}\\right)$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2024 (II)",
+      "questionHtml": "If the shortest distance between the lines $\\dfrac{x - \\lambda}{2} = \\dfrac{y - 4}{3} = \\dfrac{z - 3}{4}$ and $\\dfrac{x - 2}{4} = \\dfrac{y - 4}{6} = \\dfrac{z - 7}{8}$ is $\\dfrac{13}{\\sqrt{29}}$, then a value of $\\lambda$ is:",
+      "options": [
+        "-1",
+        "$-\\dfrac{13}{25}$",
+        "$\\dfrac{13}{25}$",
+        "1"
+      ],
+      "correctOptionIndex": 3,
+      "videoUrl": "https://www.youtube.com/watch?v=tMw6sesvU6A",
+      "solutionHtml": "<p>Both lines are parallel with direction vector $\\vec{d} = (2, 3, 4)$ and $|\\vec{d}| = \\sqrt{4 + 9 + 16} = \\sqrt{29}$.</p><p>Using $\\vec{a}_2 - \\vec{a}_1 = (2 - \\lambda, 0, 4)$, compute the cross product:</p>$$(\\vec{a}_2 - \\vec{a}_1) \\times \\vec{d} = (-12,\\ 8 - 4(2 - \\lambda),\\ 3(2 - \\lambda)) = (-12,\\ 4\\lambda,\\ 6 - 3\\lambda)$$<p>Equating the distance squared to $\\dfrac{169}{29}$:</p>$$144 + 16\\lambda^2 + (6 - 3\\lambda)^2 = 169 \\implies 25\\lambda^2 - 36\\lambda + 11 = 0$$<p>Factoring gives $(\\lambda - 1)(25\\lambda - 11) = 0$:</p>$$\\lambda = 1$$"
+    }
+  ]
+}
