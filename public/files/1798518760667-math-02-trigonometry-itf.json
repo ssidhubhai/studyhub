@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-02-trigonometry-itf",
+  "title": "02. Trigonometry & ITF",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Trigonometry & ITF",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Trigonometry & ITF"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2024 (II)",
+      "questionHtml": "If the value of $\\frac{3\\cos 36^\\circ + 5\\sin 18^\\circ}{5\\cos 36^\\circ - 3\\sin 18^\\circ}$ is $\\frac{a\\sqrt{5} - b}{c}$, where $a, b, c$ are natural numbers and $\\gcd(a, c) = 1$, then $a + b + c$ is equal to:",
+      "options": [
+        "40",
+        "52",
+        "50",
+        "54"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Using the standard values of $\\cos 36^\\circ$ and $\\sin 18^\\circ$:</p>$$\\cos 36^\\circ = \\frac{\\sqrt{5} + 1}{4}, \\qquad \\sin 18^\\circ = \\frac{\\sqrt{5} - 1}{4}$$<p>Substituting into the given expression:</p>$$\\frac{3\\cos 36^\\circ + 5\\sin 18^\\circ}{5\\cos 36^\\circ - 3\\sin 18^\\circ} = \\frac{3(\\sqrt{5} + 1) + 5(\\sqrt{5} - 1)}{5(\\sqrt{5} + 1) - 3(\\sqrt{5} - 1)} = \\frac{8\\sqrt{5} - 2}{2\\sqrt{5} + 8} = \\frac{4\\sqrt{5} - 1}{4 + \\sqrt{5}}$$<p>Rationalizing the denominator:</p>$$\\frac{(4\\sqrt{5} - 1)(4 - \\sqrt{5})}{16 - 5} = \\frac{16\\sqrt{5} - 20 - 4 + \\sqrt{5}}{11} = \\frac{17\\sqrt{5} - 24}{11}$$<p>Comparing with $\\frac{a\\sqrt{5} - b}{c}$, we get $a = 17$, $b = 24$, and $c = 11$ (with $\\gcd(17, 11) = 1$):</p>$$a + b + c = 17 + 24 + 11 = 52$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 11 Jan, 2019 (I)",
+      "questionHtml": "Let $f_k(x) = \\frac{1}{k}\\left(\\sin^k x + \\cos^k x\\right)$ for $k = 1, 2, 3, \\ldots$. Then for all $x \\in \\mathbb{R}$, the value of $f_4(x) - f_6(x)$ is equal to:",
+      "options": [
+        "$\\frac{1}{12}$",
+        "$\\frac{1}{4}$",
+        "$\\frac{-1}{12}$",
+        "$\\frac{5}{12}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Expanding $f_4(x)$ and $f_6(x)$ using $\\sin^2 x + \\cos^2 x = 1$:</p>$$f_4(x) = \\frac{1}{4}\\left((\\sin^2 x + \\cos^2 x)^2 - 2\\sin^2 x\\cos^2 x\\right) = \\frac{1}{4} - \\frac{1}{2}\\sin^2 x\\cos^2 x$$$$f_6(x) = \\frac{1}{6}\\left((\\sin^2 x + \\cos^2 x)^3 - 3\\sin^2 x\\cos^2 x(\\sin^2 x + \\cos^2 x)\\right) = \\frac{1}{6} - \\frac{1}{2}\\sin^2 x\\cos^2 x$$<p>Subtracting the two expressions:</p>$$f_4(x) - f_6(x) = \\frac{1}{4} - \\frac{1}{6} = \\frac{1}{12}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (I)",
+      "questionHtml": "If for $\\theta \\in \\left[-\\frac{\\pi}{3}, 0\\right]$, the points $(x, y) = \\left(3\\tan\\left(\\theta + \\frac{\\pi}{3}\\right),\\, 2\\tan\\left(\\theta + \\frac{\\pi}{6}\\right)\\right)$ lie on $xy + \\alpha x + \\beta y + \\gamma = 0$, then $\\alpha^2 + \\beta^2 + \\gamma^2$ is equal to:",
+      "options": [
+        "80",
+        "72",
+        "96",
+        "75"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Let $A = \\theta + \\frac{\\pi}{3}$ and $B = \\theta + \\frac{\\pi}{6}$, so that $\\tan A = \\frac{x}{3}$, $\\tan B = \\frac{y}{2}$, and $A - B = \\frac{\\pi}{6}$:</p>$$\\tan(A - B) = \\frac{\\tan A - \\tan B}{1 + \\tan A\\tan B}$$<p>Substituting the expressions in terms of $x$ and $y$:</p>$$\\frac{1}{\\sqrt{3}} = \\frac{\\frac{x}{3} - \\frac{y}{2}}{1 + \\frac{xy}{6}} = \\frac{2x - 3y}{6 + xy}$$<p>Cross-multiplying and rearranging:</p>$$xy - 2\\sqrt{3}x + 3\\sqrt{3}y + 6 = 0$$<p>Comparing with $xy + \\alpha x + \\beta y + \\gamma = 0$, we obtain $\\alpha = -2\\sqrt{3}$, $\\beta = 3\\sqrt{3}$, and $\\gamma = 6$:</p>$$\\alpha^2 + \\beta^2 + \\gamma^2 = (-2\\sqrt{3})^2 + (3\\sqrt{3})^2 + 6^2 = 12 + 27 + 36 = 75$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "Let the range of the function $f(x) = 6 + 16\\cos x \\cdot \\cos\\left(\\frac{\\pi}{3} - x\\right)\\cos\\left(\\frac{\\pi}{3} + x\\right)\\sin 3x \\cdot \\cos 6x$, $x \\in \\mathbb{R}$ be $[\\alpha, \\beta]$. Then the distance of the point $(\\alpha, \\beta)$ from the line $3x + 4y + 12 = 0$ is:",
+      "options": [
+        "11",
+        "8",
+        "10",
+        "9"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Applying the identity $\\cos x\\cos\\left(\\frac{\\pi}{3} - x\\right)\\cos\\left(\\frac{\\pi}{3} + x\\right) = \\frac{1}{4}\\cos 3x$:</p>$$f(x) = 6 + 16\\left(\\frac{1}{4}\\cos 3x\\right)\\sin 3x\\cos 6x = 6 + 2(2\\sin 3x\\cos 3x)\\cos 6x$$<p>Simplifying using the double-angle formula for sine twice:</p>$$f(x) = 6 + 2\\sin 6x\\cos 6x = 6 + \\sin 12x$$<p>Since $-1 \\le \\sin 12x \\le 1$, the range is $[\\alpha, \\beta] = [5, 7]$. Computing the perpendicular distance of $(5, 7)$ from $3x + 4y + 12 = 0$:</p>$$d = \\frac{|3(5) + 4(7) + 12|}{\\sqrt{3^2 + 4^2}} = \\frac{55}{5} = 11$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Let $f(x) = \\lim_{n \\to \\infty} \\sum_{r=0}^{n} \\left(\\frac{\\tan\\left(x / 2^{r+1}\\right) + \\tan^3\\left(x / 2^{r+1}\\right)}{1 - \\tan^2\\left(x / 2^{r+1}\\right)}\\right)$. Then $\\lim_{x \\to 0} \\frac{e^x - e^{f(x)}}{x - f(x)}$ is equal to",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $\\theta = \\frac{x}{2^{r+1}}$ and simplify the general term:</p>$$\\frac{\\tan\\theta(1 + \\tan^2\\theta)}{1 - \\tan^2\\theta} = \\frac{\\tan\\theta \\sec^2\\theta}{1 - \\tan^2\\theta} = \\frac{\\sin\\theta}{\\cos\\theta(\\cos^2\\theta - \\sin^2\\theta)} = \\frac{\\sin(2\\theta - \\theta)}{\\cos\\theta\\cos 2\\theta} = \\tan 2\\theta - \\tan\\theta$$<p>The series telescopes over $r = 0$ to $n$:</p>$$\\sum_{r=0}^{n} \\left(\\tan\\frac{x}{2^r} - \\tan\\frac{x}{2^{r+1}}\\right) = \\tan x - \\tan\\frac{x}{2^{n+1}}$$<p>Taking the limit as $n \\to \\infty$ gives $f(x) = \\tan x$. Evaluating the required limit:</p>$$\\lim_{x \\to 0} \\frac{e^x - e^{\\tan x}}{x - \\tan x} = \\lim_{x \\to 0} e^{\\tan x} \\left(\\frac{e^{x - \\tan x} - 1}{x - \\tan x}\\right) = e^0 \\cdot 1 = 1$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 10 April, 2023 (I)",
+      "questionHtml": "$96 \\cos\\frac{\\pi}{33} \\cos\\frac{2\\pi}{33} \\cos\\frac{4\\pi}{33} \\cos\\frac{8\\pi}{33} \\cos\\frac{16\\pi}{33}$ is equal to:",
+      "options": [
+        "3",
+        "1",
+        "4",
+        "2"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Applying the product identity $\\cos\\theta\\cos 2\\theta\\cos 4\\theta\\cdots\\cos 2^{n-1}\\theta = \\frac{\\sin(2^n\\theta)}{2^n\\sin\\theta}$ with $\\theta = \\frac{\\pi}{33}$ and $n = 5$:</p>$$96 \\cdot \\frac{\\sin\\left(\\frac{32\\pi}{33}\\right)}{2^5 \\sin\\left(\\frac{\\pi}{33}\\right)} = \\frac{96}{32} \\cdot \\frac{\\sin\\left(\\pi - \\frac{\\pi}{33}\\right)}{\\sin\\left(\\frac{\\pi}{33}\\right)}$$<p>Since $\\sin(\\pi - \\theta) = \\sin\\theta$:</p>$$3 \\cdot \\frac{\\sin\\left(\\frac{\\pi}{33}\\right)}{\\sin\\left(\\frac{\\pi}{33}\\right)} = 3$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (II)",
+      "questionHtml": "The number of solutions of the equation $\\cos 2\\theta\\cos\\frac{\\theta}{2} + \\cos\\frac{5\\theta}{2} = 2\\cos^3\\frac{5\\theta}{2}$ in $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$ is:",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "9"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Rearranging the equation and using $2\\cos^2 A - 1 = \\cos 2A$:</p>$$\\cos 2\\theta\\cos\\frac{\\theta}{2} = \\cos\\frac{5\\theta}{2}\\left(2\\cos^2\\frac{5\\theta}{2} - 1\\right) = \\cos\\frac{5\\theta}{2}\\cos 5\\theta$$<p>Applying the product-to-sum formula $2\\cos A\\cos B = \\cos(A+B) + \\cos(A-B)$ on both sides:</p>$$\\cos\\frac{5\\theta}{2} + \\cos\\frac{3\\theta}{2} = \\cos\\frac{15\\theta}{2} + \\cos\\frac{5\\theta}{2} \\implies \\cos\\frac{15\\theta}{2} = \\cos\\frac{3\\theta}{2}$$<p>Using the general solution $\\frac{15\\theta}{2} = 2k\\pi \\pm \\frac{3\\theta}{2}$ ($k \\in \\mathbb{Z}$):</p>$$\\theta = \\frac{k\\pi}{3} \\quad \\text{or} \\quad \\theta = \\frac{2k\\pi}{9}$$<p>Listing all distinct solutions in $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$ gives $\\left\\{-\\frac{4\\pi}{9}, -\\frac{\\pi}{3}, -\\frac{2\\pi}{9}, 0, \\frac{2\\pi}{9}, \\frac{\\pi}{3}, \\frac{4\\pi}{9}\\right\\}$:</p>$$7$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 April, 2025 (II)",
+      "questionHtml": "The number of solutions of the equation $(4 - \\sqrt{3})\\sin x - 2\\sqrt{3}\\cos^2 x = -\\frac{4}{1 + \\sqrt{3}}$, $x \\in \\left[-2\\pi, \\frac{5\\pi}{2}\\right]$ is:",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "5"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Rationalizing the right-hand side and writing $\\cos^2 x = 1 - \\sin^2 x$:</p>$$(4 - \\sqrt{3})\\sin x - 2\\sqrt{3}(1 - \\sin^2 x) = -\\frac{4(\\sqrt{3} - 1)}{2} = 2 - 2\\sqrt{3}$$<p>Simplifying into a quadratic in $\\sin x$ and factoring:</p>$$2\\sqrt{3}\\sin^2 x + (4 - \\sqrt{3})\\sin x - 2 = 0 \\implies (2\\sin x - 1)(\\sqrt{3}\\sin x + 2) = 0$$<p>Since $\\sin x = -\\frac{2}{\\sqrt{3}} < -1$ is impossible, we only have $\\sin x = \\frac{1}{2}$. The solutions in $\\left[-2\\pi, \\frac{5\\pi}{2}\\right]$ are $-\\frac{11\\pi}{6}, -\\frac{7\\pi}{6}, \\frac{\\pi}{6}, \\frac{5\\pi}{6}, \\frac{13\\pi}{6}$:</p>$$5$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 30 Jan, 2024 (I)",
+      "questionHtml": "If $2\\sin^3 x + \\sin 2x\\cos x + 4\\sin x - 4 = 0$ has exactly $3$ solutions in the interval $\\left[0, \\frac{n\\pi}{2}\\right]$, $n \\in \\mathbb{N}$, then the roots of the equation $x^2 + nx + (n - 3) = 0$ belong to:",
+      "options": [
+        "$(0, \\infty)$",
+        "$(-\\infty, 0)$",
+        "$\\left(-\\frac{\\sqrt{17}}{2}, \\frac{\\sqrt{17}}{2}\\right)$",
+        "$\\mathbb{Z}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Substituting $\\sin 2x\\cos x = 2\\sin x\\cos^2 x = 2\\sin x(1 - \\sin^2 x)$:</p>$$2\\sin^3 x + 2\\sin x - 2\\sin^3 x + 4\\sin x - 4 = 0 \\implies 6\\sin x = 4 \\implies \\sin x = \\frac{2}{3}$$<p>The positive solutions of $\\sin x = \\frac{2}{3}$ occur one each in $\\left(0, \\frac{\\pi}{2}\\right)$, $\\left(\\frac{\\pi}{2}, \\pi\\right)$, $\\left(2\\pi, \\frac{5\\pi}{2}\\right)$, and $\\left(\\frac{5\\pi}{2}, 3\\pi\\right)$. For exactly $3$ solutions in $\\left[0, \\frac{n\\pi}{2}\\right]$, we must have $n = 5$.</p><p>Substituting $n = 5$ into $x^2 + nx + (n - 3) = 0$:</p>$$x^2 + 5x + 2 = 0 \\implies x = \\frac{-5 \\pm \\sqrt{17}}{2}$$<p>Since $\\sqrt{17} < 5$, both roots are strictly negative and hence belong to:</p>$$(-\\infty, 0)$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 27 Jan, 2024 (I)",
+      "questionHtml": "Let the set of all $a \\in \\mathbb{R}$ such that the equation $\\cos 2x + a\\sin x = 2a - 7$ has a solution be $[p, q]$ and $r = \\tan 9^\\circ - \\tan 27^\\circ - \\frac{1}{\\cot 63^\\circ} + \\tan 81^\\circ$, then $pqr$ is equal to ________.",
+      "correctAnswer": 48,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Rewriting $\\cos 2x = 1 - 2\\sin^2 x$ and factoring the quadratic in $\\sin x$:</p>$$2\\sin^2 x - a\\sin x + 2a - 8 = 0 \\implies (\\sin x - 2)(2\\sin x - a + 4) = 0$$<p>Since $\\sin x \\neq 2$, we have $\\sin x = \\frac{a - 4}{2}$. Applying $-1 \\le \\sin x \\le 1$:</p>$$-2 \\le a - 4 \\le 2 \\implies a \\in [2, 6] \\implies p = 2,\\; q = 6$$<p>Grouping complementary angles in $r$ using $\\tan\\theta + \\cot\\theta = \\frac{2}{\\sin 2\\theta}$:</p>$$r = (\\tan 9^\\circ + \\cot 9^\\circ) - (\\tan 27^\\circ + \\cot 27^\\circ) = \\frac{2}{\\sin 18^\\circ} - \\frac{2}{\\sin 54^\\circ} = 2\\left(\\frac{4}{\\sqrt{5}-1} - \\frac{4}{\\sqrt{5}+1}\\right) = 4$$<p>Evaluating the product:</p>$$pqr = 2 \\times 6 \\times 4 = 48$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 April, 2024 (I)",
+      "questionHtml": "Suppose $\\theta \\in \\left[0, \\frac{\\pi}{4}\\right]$ is a solution of $4\\cos\\theta - 3\\sin\\theta = 1$. Then $\\cos\\theta$ is equal to:",
+      "options": [
+        "$\\frac{4}{(3\\sqrt{6} + 2)}$",
+        "$\\frac{6 + \\sqrt{6}}{(3\\sqrt{6} + 2)}$",
+        "$\\frac{4}{(3\\sqrt{6} - 2)}$",
+        "$\\frac{6 - \\sqrt{6}}{(3\\sqrt{6} - 2)}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Isolating $3\\sin\\theta$ and squaring both sides:</p>$$9(1 - \\cos^2\\theta) = (4\\cos\\theta - 1)^2 \\implies 25\\cos^2\\theta - 8\\cos\\theta - 8 = 0$$<p>Solving the quadratic for $\\cos\\theta$ (choosing the positive root since $\\theta \\in \\left[0, \\frac{\\pi}{4}\\right]$):</p>$$\\cos\\theta = \\frac{8 + \\sqrt{64 + 800}}{50} = \\frac{8 + 12\\sqrt{6}}{50} = \\frac{2(3\\sqrt{6} + 2)}{25}$$<p>Multiplying numerator and denominator by $(3\\sqrt{6} - 2)$:</p>$$\\cos\\theta = \\frac{2(54 - 4)}{25(3\\sqrt{6} - 2)} = \\frac{4}{3\\sqrt{6} - 2}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (II)",
+      "questionHtml": "The number of solutions, of the equation $e^{\\sin x} - 2e^{-\\sin x} = 2$ is:",
+      "options": [
+        "2",
+        "more than 2",
+        "1",
+        "0"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Let $t = e^{\\sin x} > 0$. The equation becomes a quadratic in $t$:</p>$$t - \\frac{2}{t} = 2 \\implies t^2 - 2t - 2 = 0$$<p>Taking the positive root:</p>$$t = 1 + \\sqrt{3} \\approx 2.732$$<p>However, since $\\sin x \\le 1$, the maximum possible value of $e^{\\sin x}$ is $e \\approx 2.718 < 1 + \\sqrt{3}$. Hence the number of real solutions is:</p>$$0$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2025 (II)",
+      "questionHtml": "The value of $\\cot^{-1}\\left(\\frac{\\sqrt{1 + \\tan^2(2)} - 1}{\\tan(2)}\\right) - \\cot^{-1}\\left(\\frac{\\sqrt{1 + \\tan^2\\left(\\frac{1}{2}\\right)} + 1}{\\tan\\left(\\frac{1}{2}\\right)}\\right)$ is equal to:",
+      "options": [
+        "$\\pi - \\frac{5}{4}$",
+        "$\\pi - \\frac{3}{2}$",
+        "$\\pi + \\frac{3}{2}$",
+        "$\\pi + \\frac{5}{2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Since $2 \\in \\left(\\frac{\\pi}{2}, \\pi\\right)$, we have $\\cos 2 < 0$, so $\\sqrt{1 + \\tan^2(2)} = |\\sec 2| = -\\sec 2$:</p>$$\\frac{-\\sec 2 - 1}{\\tan 2} = \\frac{-(1 + \\cos 2)}{\\sin 2} = -\\cot 1 \\implies \\cot^{-1}(-\\cot 1) = \\pi - 1$$<p>Since $\\frac{1}{2} \\in \\left(0, \\frac{\\pi}{2}\\right)$, we have $\\cos\\left(\\frac{1}{2}\\right) > 0$, so $\\sqrt{1 + \\tan^2\\left(\\frac{1}{2}\\right)} = \\sec\\left(\\frac{1}{2}\\right)$:</p>$$\\frac{\\sec\\left(\\frac{1}{2}\\right) + 1}{\\tan\\left(\\frac{1}{2}\\right)} = \\frac{1 + \\cos\\left(\\frac{1}{2}\\right)}{\\sin\\left(\\frac{1}{2}\\right)} = \\cot\\left(\\frac{1}{4}\\right) \\implies \\cot^{-1}\\left(\\cot\\frac{1}{4}\\right) = \\frac{1}{4}$$<p>Subtracting the second value from the first:</p>$$(\\pi - 1) - \\frac{1}{4} = \\pi - \\frac{5}{4}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 02 April, 2025 (II)",
+      "questionHtml": "If $y = \\cos\\left(\\frac{\\pi}{3} + \\cos^{-1}\\frac{x}{2}\\right)$, then $(x - y)^2 + 3y^2$ is equal to ________.",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Expanding the cosine of a sum:</p>$$y = \\cos\\frac{\\pi}{3}\\cdot\\frac{x}{2} - \\sin\\frac{\\pi}{3}\\sqrt{1 - \\frac{x^2}{4}} = \\frac{x}{4} - \\frac{\\sqrt{3}}{4}\\sqrt{4 - x^2}$$<p>Isolating the radical and squaring both sides:</p>$$(4y - x)^2 = 3(4 - x^2) \\implies 16y^2 - 8xy + x^2 = 12 - 3x^2$$<p>Rearranging and dividing by $4$:</p>$$x^2 - 2xy + 4y^2 = 3 \\implies (x - y)^2 + 3y^2 = 3$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (II)",
+      "questionHtml": "Let $x = \\frac{m}{n}$ ($m, n$ are co-prime natural numbers) be a solution of the equation $\\cos(2\\sin^{-1} x) = \\frac{1}{9}$ and let $\\alpha, \\beta$ ($\\alpha > \\beta$) be the roots of the equation $mx^2 - nx - m + n = 0$. Then the point $(\\alpha, \\beta)$ lies on the line:",
+      "options": [
+        "$3x + 2y = 2$",
+        "$5x - 8y = -9$",
+        "$3x - 2y = -2$",
+        "$5x + 8y = 9$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using $\\cos(2\\theta) = 1 - 2\\sin^2\\theta$ with $\\theta = \\sin^{-1} x$:</p>$$1 - 2x^2 = \\frac{1}{9} \\implies x^2 = \\frac{4}{9} \\implies x = \\frac{2}{3}$$<p>Since $m, n$ are co-prime natural numbers, $m = 2$ and $n = 3$. Substituting into the quadratic equation:</p>$$2x^2 - 3x + 1 = 0 \\implies (2x - 1)(x - 1) = 0$$<p>As $\\alpha > \\beta$, we have $(\\alpha, \\beta) = \\left(1, \\frac{1}{2}\\right)$. Checking the given lines:</p>$$5(1) + 8\\left(\\frac{1}{2}\\right) = 9$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "$\\cos\\left(\\sin^{-1}\\frac{3}{5} + \\sin^{-1}\\frac{5}{13} + \\sin^{-1}\\frac{33}{65}\\right)$ is equal to:",
+      "options": [
+        "1",
+        "0",
+        "$\\frac{32}{65}$",
+        "$\\frac{33}{65}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Combining the first two inverse sine terms using $\\sin^{-1} x + \\sin^{-1} y = \\sin^{-1}\\left(x\\sqrt{1 - y^2} + y\\sqrt{1 - x^2}\\right)$:</p>$$\\sin^{-1}\\frac{3}{5} + \\sin^{-1}\\frac{5}{13} = \\sin^{-1}\\left(\\frac{3}{5}\\cdot\\frac{12}{13} + \\frac{5}{13}\\cdot\\frac{4}{5}\\right) = \\sin^{-1}\\frac{56}{65}$$<p>Since $56^2 + 33^2 = 3136 + 1089 = 4225 = 65^2$, we have $\\sin^{-1}\\frac{56}{65} = \\cos^{-1}\\frac{33}{65}$:</p>$$\\cos\\left(\\cos^{-1}\\frac{33}{65} + \\sin^{-1}\\frac{33}{65}\\right) = \\cos\\left(\\frac{\\pi}{2}\\right) = 0$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "Let $S = \\left\\{x : \\cos^{-1} x = \\pi + \\sin^{-1} x + \\sin^{-1}(2x + 1)\\right\\}$. Then $\\sum_{x \\in S} (2x - 1)^2$ is equal to ________.",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the domain of $\\sin^{-1} x$ and $\\sin^{-1}(2x + 1)$, we need $x \\in [-1, 0]$. Substituting $\\cos^{-1} x = \\frac{\\pi}{2} - \\sin^{-1} x$:</p>$$2\\sin^{-1} x = -\\frac{\\pi}{2} - \\sin^{-1}(2x + 1)$$<p>Taking the cosine of both sides:</p>$$1 - 2x^2 = -\\sin\\left(\\sin^{-1}(2x + 1)\\right) = -(2x + 1) \\implies x^2 - x - 1 = 0$$<p>The only root in $[-1, 0]$ is $x = \\frac{1 - \\sqrt{5}}{2}$, which satisfies the original equation. Hence $2x - 1 = -\\sqrt{5}$:</p>$$\\sum_{x \\in S} (2x - 1)^2 = (-\\sqrt{5})^2 = 5$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 06 April, 2024 (I)",
+      "questionHtml": "For $n \\in \\mathbb{N}$, if $\\cot^{-1} 3 + \\cot^{-1} 4 + \\cot^{-1} 5 + \\cot^{-1} n = \\frac{\\pi}{4}$, then $n$ is equal to ________.",
+      "correctAnswer": 47,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Converting to inverse tangents and combining the first two terms:</p>$$\\tan^{-1}\\frac{1}{3} + \\tan^{-1}\\frac{1}{4} = \\tan^{-1}\\left(\\frac{\\frac{1}{3} + \\frac{1}{4}}{1 - \\frac{1}{12}}\\right) = \\tan^{-1}\\frac{7}{11}$$<p>Adding $\\tan^{-1}\\frac{1}{5}$:</p>$$\\tan^{-1}\\frac{7}{11} + \\tan^{-1}\\frac{1}{5} = \\tan^{-1}\\left(\\frac{35 + 11}{55 - 7}\\right) = \\tan^{-1}\\frac{46}{48} = \\tan^{-1}\\frac{23}{24}$$<p>Solving for $\\tan^{-1}\\frac{1}{n}$:</p>$$\\tan^{-1}\\frac{1}{n} = \\tan^{-1} 1 - \\tan^{-1}\\frac{23}{24} = \\tan^{-1}\\left(\\frac{24 - 23}{24 + 23}\\right) = \\tan^{-1}\\frac{1}{47} \\implies n = 47$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2025 (II)",
+      "questionHtml": "The sum of the infinite series $\\cot^{-1}\\left(\\frac{7}{4}\\right) + \\cot^{-1}\\left(\\frac{19}{4}\\right) + \\cot^{-1}\\left(\\frac{39}{4}\\right) + \\cot^{-1}\\left(\\frac{67}{4}\\right) + \\cdots$ is:",
+      "options": [
+        "$\\frac{\\pi}{2} + \\tan^{-1}\\left(\\frac{1}{2}\\right)$",
+        "$\\frac{\\pi}{2} - \\cot^{-1}\\left(\\frac{1}{2}\\right)$",
+        "$\\frac{\\pi}{2} + \\cot^{-1}\\left(\\frac{1}{2}\\right)$",
+        "$\\frac{\\pi}{2} - \\tan^{-1}\\left(\\frac{1}{2}\\right)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The numerators $7, 19, 39, 67, \\ldots$ have second difference $8$, so the $r$-th term numerator is $4r^2 + 3$:</p>$$T_r = \\cot^{-1}\\left(\\frac{4r^2 + 3}{4}\\right) = \\tan^{-1}\\left(\\frac{1}{r^2 + \\frac{3}{4}}\\right) = \\tan^{-1}\\left(\\frac{\\left(r + \\frac{1}{2}\\right) - \\left(r - \\frac{1}{2}\\right)}{1 + \\left(r + \\frac{1}{2}\\right)\\left(r - \\frac{1}{2}\\right)}\\right)$$<p>Splitting into a telescoping difference:</p>$$T_r = \\tan^{-1}\\left(r + \\frac{1}{2}\\right) - \\tan^{-1}\\left(r - \\frac{1}{2}\\right)$$<p>Summing from $r = 1$ to $\\infty$:</p>$$S_\\infty = \\lim_{n \\to \\infty} \\left[\\tan^{-1}\\left(n + \\frac{1}{2}\\right) - \\tan^{-1}\\left(\\frac{1}{2}\\right)\\right] = \\frac{\\pi}{2} - \\tan^{-1}\\left(\\frac{1}{2}\\right)$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (I)",
+      "questionHtml": "Using the principal values of the inverse trigonometric functions, the sum of the maximum and the minimum values of $16\\left((\\sec^{-1} x)^2 + (\\operatorname{cosec}^{-1} x)^2\\right)$ is:",
+      "options": [
+        "$24\\pi^2$",
+        "$22\\pi^2$",
+        "$31\\pi^2$",
+        "$18\\pi^2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Let $t = \\sec^{-1} x \\in [0, \\pi] \\setminus \\left\\{\\frac{\\pi}{2}\\right\\}$, so that $\\operatorname{cosec}^{-1} x = \\frac{\\pi}{2} - t$:</p>$$g(t) = t^2 + \\left(\\frac{\\pi}{2} - t\\right)^2 = 2\\left(t - \\frac{\\pi}{4}\\right)^2 + \\frac{\\pi^2}{8}$$<p>The minimum occurs at $t = \\frac{\\pi}{4}$ giving $g_{\\min} = \\frac{\\pi^2}{8}$, and the maximum occurs at $t = \\pi$ giving $g_{\\max} = \\pi^2 + \\left(-\\frac{\\pi}{2}\\right)^2 = \\frac{5\\pi^2}{4}$:</p>$$16(g_{\\max} + g_{\\min}) = 16\\left(\\frac{5\\pi^2}{4} + \\frac{\\pi^2}{8}\\right) = 20\\pi^2 + 2\\pi^2 = 22\\pi^2$$"
+    }
+  ]
+}
