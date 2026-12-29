@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-17-probability",
+  "title": "17. Probability",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Probability",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Probability"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2021 (25 Jul Shift 2)",
+      "questionHtml": "A fair coin is tossed $n$ times such that the probability of getting at least one head is at least $0.9$. Then the minimum value of $n$ is ________.",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using the complement rule for getting at least one head in $n$ fair coin tosses:</p>$$P(\\text{at least one H}) = 1 - P(\\text{all T}) = 1 - \\left(\\frac{1}{2}\\right)^n \\ge 0.9$$<p>Rearranging the inequality:</p>$$\\left(\\frac{1}{2}\\right)^n \\le 0.1 \\implies 2^n \\ge 10$$<p>Since $2^3 = 8 < 10$ and $2^4 = 16 \\ge 10$, the minimum integer value of $n$ is:</p>$$4$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (2 Apr Shift 1)",
+      "questionHtml": "Three distinct numbers are selected randomly from the set $\\{1, 2, 3, \\dots, 40\\}$. If the probability that the selected numbers are in an increasing G.P. with integral common ratio is $\\frac{m}{n}$, $\\gcd(m, n) = 1$, then $m + n$ is equal to ________.",
+      "correctAnswer": 4949,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The total number of ways to select $3$ distinct numbers from $40$ is:</p>$${}^{40}C_3 = \\frac{40 \\times 39 \\times 38}{6} = 9880$$<p>For an increasing G.P. $(a, ar, ar^2)$ with integer common ratio $r \\ge 2$ and $ar^2 \\le 40$:</p>$$r = 2:\\; a \\in \\{1,\\dots,10\\}\\;(10),\\quad r = 3:\\; a \\in \\{1,\\dots,4\\}\\;(4),\\quad r = 4:\\; a \\in \\{1,2\\}\\;(2),\\quad r = 5,6:\\; a = 1\\;(2)$$<p>Summing the favorable triples gives $10 + 4 + 2 + 2 = 18$, so the probability is:</p>$$\\frac{m}{n} = \\frac{18}{9880} = \\frac{9}{4940}$$<p>Since $\\gcd(9, 4940) = 1$, we get:</p>$$m + n = 9 + 4940 = 4949$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 2)",
+      "questionHtml": "Let $A = [a_{ij}]$ be a square matrix of order $2$ with entries either $0$ or $1$. Let $E$ be the event that $A$ is an invertible matrix. Then the probability $P(E)$ is:",
+      "options": [
+        "$\\frac{3}{16}$",
+        "$\\frac{5}{8}$",
+        "$\\frac{3}{8}$",
+        "$\\frac{1}{8}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>There are $2^4 = 16$ possible $2 \\times 2$ matrices with entries in $\\{0, 1\\}$. Writing $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, $A$ is invertible iff $ad - bc \\ne 0$.</p>$$ad = 1,\\; bc = 0 \\implies 1 \\times 3 = 3 \\text{ matrices}$$$$ad = 0,\\; bc = 1 \\implies 3 \\times 1 = 3 \\text{ matrices}$$<p>The total number of invertible matrices is $3 + 3 = 6$, so:</p>$$P(E) = \\frac{6}{16} = \\frac{3}{8}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 2)",
+      "questionHtml": "A board has $16$ squares as shown in the figure:<br/><img src='data:image/webp;base64,UklGRkAHAABXRUJQVlA4IDQHAADwXgCdASqNAY0BPlEmkESjoiGWyIQ0OAUEtLdnrI7xvDH1QA5nwh/DNtKd+ZYxe9afpEPjX7X47eartyfxmyV9LAccP6KX+q4AAaes3QW9Qw0q5eMtAazEC3ry8Uro9re9FMn0HlOFDV/qHoVcq+JOHpGxAdBn8RMZKBEiVEzH6iaSLLDhb8cKDfHIHXH9RmUMm5/1XtuAP1G1IHOVX9oiiQSnWIWwt+McilZM04QyMYo1JEvDpb4VdUirthb7jlV7eyngmokDnKrFEWNm6wt3KqVp1AyVE3adiD8E1Egc5TGnbGk7sQGqpMKQaVQow4b+IpVnTUx5c+P1BndjQU+Jl6GufLcHBMvQ10SjuvkZeCMBoq44m4qX2jhsIxiiyvYoFrJzzBzlR0dlsHGmBMd/x1cvPP8PCSRVsw+RCCc4rhdw1zD5UO5jCBF/CNpy4wpVQ+7q5CMLMwqd8a4sHnl56i0WstjzsHVeosYdjUttRKQOMwk2igc9FO+bbqRC50wsFY06mjupuDTbC1zSWNUDxPDN7is4xAmPbQXnp021nSXZAay6Frnngm5xH8fl90Yll6ycvP60SjuwcqR5XQI4eV+3nCXPDVhdVN2FBD2uai4NEADWDdxK4tdvCcWtG26QaxSxMW+FXg65EInvVobzxvUgkfYNUqMh/RK04P+Bz+F7z0UEmSjLB550cK200k1h9LkE/VVHq5yOYziiQMpA5ypJxTYln/uwxlpXJ1LlpphVKtBw6Vz0ATfyo+vryIRP0QRzPdrstzXVB5dlVKaK+y6G9RrAdS2p4cYnikzBtip2S8G0apDN6INYUUOwbwVPnu8ayrhIFLk9UHojZCmICwel3DVSSPiA7hF4flLsHug+GpHXVLfmhMRysT+0PfVNyy83LxTgjDn6oqw8jd6qwbN2ZFSjsT4d1pNHA/frtSjNWh8y45ypTg1LhPsTP2iR38nLGcX4EkFEiU4njLDRKO7BypHl6IO0d+2p/mCR2og8vQG5eiDwVEHly0uHxgAA/v+2m5iMDj/s/mnu6//OFwSRS3mGyLe56HCSK8gwXWvVXgK0rdGTXvmM6HNCYplpcMBtyXy/9Qj/G+//xqnkw1ELRXrQGB8+p/mda7S/AAL5qu4fumPEw02unypXjGPyfk2yubqPeM+qC3LbUdSLQd7cPLfjeN85f0/cOcR0snr3haXeeE2f68sB5owW7NLKPcXWtyApeHVha/R8imMp0ax3OVD9u/CT2d5oB8wf+I6LEALMTTeZgwCBr59dYrgqRguL5gx1b46hRPaPtbOurXcsJZRijbQI/cpS4f537JAWGS75xCNaDGx5grRQ5Q83YLhBg4sx0IxVmZK7yl8n3vWHgQiVcrZAhr8tJYLvXuM3naYJ5W93gBo9yPpuDM6m/sshlh3tfOUPPI07NBZYTOf/Ac7PKLyfiiXHsOYKz/2q/E7/SPeb9KL/+V6zJfskcT3oGRIt+pTj7QacPBeSxCZ7garcYb7U3Xl57iO90IWLRpDeXAF4unuhX3mwMzS7p/tiX+nD0W/y93um7k1r+iukcVQQwlwL5hU06Lvd/d1o30f/GzdlPFlPMxqHS8crZITVcZk0xfjA4Aj6rptKxBT2avfHL/q3nR4Gp7l5yXkeG6QQMBqmI/51jLeDI7zceMsVbhRzXZQkCIOR72Nt5rAbU2jaVADiCrZw0t5RgouqtJ0yMrDj+Lg+t86OjIzC4V0PKo6ttyxoTeoSKxiErU6gBWUZcgfUhNoQF1WSZxI3LKP/94WPHs77f/qmEAkQd50eL5s0D514t49154PEoBqfs7h2Iefj2b+3k7HCZua/F9RJF2pg2jj2dq0cpo1T59thQLte2P9lzc/rPySP4LnqEVDZB235kKJyeKTWkejnAfzGr7IhNj/8fHVBME58fdiDf4fsnDZ0wfuI9KSiLg+w5klq4oohukP+ffFE6fEaXvxBjQVbglLOfC6saC0o/xRDrIQbV6MvXtH7H2tR01hxcIr0DavRnuOYiDhJmvZj6QGIdeHKsK+GKx3YRspTxTzrmXNw0fRctw3mp+tqdiWFqZcceOnIGwxM0ssNG4FkFlCGQ4Y/2A+yj5vpupJj/aOip/jv62FKC69M8ryC9KlZNt/VePQXyTk7gqqCX2yV2IeDMwzAxvcDmpdYLJq5cI5p+GHT9L+m8hKxINuKSOQjSD7lszFOv/+k2CVmBSN/P0YvhEkYn1AkEtl2XKot6xYuubgXlpZpRs87KSlTAVFJgLV83gI3Ze5RL4vARHq6DxnSEQubR68Kd45EOVZ+C50JlYwjgk2wo+qXNCu4CsMwg7NxW8e7q7B1Fst08aNv/BkG020pU5xxIUrOfW3dVz4Q0sOJ4ixIBkjMgH6PIRYACMEHG5uB+n1vp3yBOq7/BZ5BpbcC+UQDJw15dZIFwllkgXDOuMSOxVHaCEKYJIAAAA==' alt='4x4 board diagram' style='max-width:260px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /><br/>Out of these $16$ squares, two squares are chosen at random. The probability that they have no side in common is:",
+      "options": [
+        "$7/10$",
+        "$4/5$",
+        "$23/30$",
+        "$3/5$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The total number of ways to choose $2$ squares out of $16$ is:</p>$${}^{16}C_2 = \\frac{16 \\times 15}{2} = 120$$<p>Counting pairs of squares that share a common side (horizontal and vertical adjacencies in a $4 \\times 4$ grid):</p>$$\\text{Adjacent pairs} = (4 \\times 3) + (4 \\times 3) = 12 + 12 = 24$$<p>Using the complement rule for no common side:</p>$$P = 1 - \\frac{24}{120} = 1 - \\frac{1}{5} = \\frac{4}{5}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 1)",
+      "questionHtml": "One die has two faces marked $1$, two faces marked $2$, one face marked $3$ and one face marked $4$. Another die has one face marked $1$, two faces marked $2$, two faces marked $3$ and one face marked $4$. The probability of getting the sum of numbers to be $4$ or $5$, when both the dice are thrown together, is",
+      "options": [
+        "$\\frac{2}{3}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{4}{9}$",
+        "$\\frac{3}{5}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Listing the face-count frequencies for Die 1 and Die 2:</p>$$\\text{Die 1}: \\{1:2,\\; 2:2,\\; 3:1,\\; 4:1\\},\\qquad \\text{Die 2}: \\{1:1,\\; 2:2,\\; 3:2,\\; 4:1\\}$$<p>Counting favorable pairs for sum $= 4$:</p>$$(1,3): 2\\times 2 = 4,\\quad (2,2): 2\\times 2 = 4,\\quad (3,1): 1\\times 1 = 1 \\implies 9 \\text{ ways}$$<p>Counting favorable pairs for sum $= 5$:</p>$$(1,4): 2\\times 1 = 2,\\quad (2,3): 2\\times 2 = 4,\\quad (3,2): 1\\times 2 = 2,\\quad (4,1): 1\\times 1 = 1 \\implies 9 \\text{ ways}$$<p>Dividing the total favorable outcomes by $6 \\times 6 = 36$:</p>$$P(\\text{sum} = 4 \\text{ or } 5) = \\frac{9 + 9}{36} = \\frac{1}{2}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 1)",
+      "questionHtml": "Let $a, b$ and $c$ denote the outcome of three independent rolls of a fair tetrahedral die, whose four faces are marked $1, 2, 3, 4$. If the probability that $ax^2 + bx + c = 0$ has all real roots is $\\frac{m}{n}$, $\\gcd(m, n) = 1$, then $m + n$ is equal to ________.",
+      "correctAnswer": 19,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The quadratic has real roots iff its discriminant satisfies $b^2 \\ge 4ac$, with $a, b, c \\in \\{1, 2, 3, 4\\}$ (total $4^3 = 64$ outcomes):</p>$$b = 1:\\; ac \\le \\frac{1}{4}\\;(0),\\quad b = 2:\\; ac \\le 1\\;(1),\\quad b = 3:\\; ac \\le 2\\;(3),\\quad b = 4:\\; ac \\le 4\\;(8)$$<p>The counts of pairs $(a,c)$ are $(1,1)$ for $ac \\le 1$; $(1,1),(1,2),(2,1)$ for $ac \\le 2$; and adding $(1,3),(3,1),(1,4),(4,1),(2,2)$ gives $8$ for $ac \\le 4$.</p>$$\\frac{m}{n} = \\frac{0 + 1 + 3 + 8}{64} = \\frac{12}{64} = \\frac{3}{16}$$<p>Adding numerator and denominator:</p>$$m + n = 3 + 16 = 19$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (06 Apr Shift 2)",
+      "questionHtml": "If three letters can be posted to any one of the $5$ different addresses, then the probability that the three letters are posted to exactly two addresses is:",
+      "options": [
+        "$\\frac{18}{25}$",
+        "$\\frac{12}{25}$",
+        "$\\frac{6}{25}$",
+        "$\\frac{4}{25}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The total number of ways to post $3$ letters to $5$ addresses is $5^3 = 125$.</p><p>Choose $2$ addresses out of $5$, and distribute the $3$ letters onto them so neither is empty:</p>$$\\text{Favorable ways} = {}^5C_2 \\left(2^3 - 2\\right) = 10 \\times 6 = 60$$<p>Dividing by the total outcomes:</p>$$P = \\frac{60}{125} = \\frac{12}{25}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (30 Jan Shift 1)",
+      "questionHtml": "Two integers $x$ and $y$ are chosen with replacement from the set $\\{0, 1, 2, 3, \\dots, 10\\}$. Then the probability that $|x - y| > 5$ is:",
+      "options": [
+        "$\\frac{30}{121}$",
+        "$\\frac{62}{121}$",
+        "$\\frac{60}{121}$",
+        "$\\frac{31}{121}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>There are $11 \\times 11 = 121$ equally likely ordered pairs $(x, y)$. First count pairs with $x - y > 5$, i.e., $x - y \\in \\{6, 7, 8, 9, 10\\}$:</p>$$x - y = 6\\;(5),\\quad 7\\;(4),\\quad 8\\;(3),\\quad 9\\;(2),\\quad 10\\;(1) \\implies 5 + 4 + 3 + 2 + 1 = 15$$<p>By symmetry, there are also $15$ pairs with $y - x > 5$, giving $15 + 15 = 30$ favorable pairs in total.</p>$$P(|x - y| > 5) = \\frac{30}{121}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (8 Apr Shift 2)",
+      "questionHtml": "If $A$ and $B$ are two events such that $P(A) = 0.7$, $P(B) = 0.4$ and $P(A \\cap \\overline{B}) = 0.5$, where $\\overline{B}$ denotes the complement of $B$, then $P(B \\mid (A \\cup \\overline{B}))$ is equal to:",
+      "options": [
+        "$\\frac{1}{4}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{1}{6}$",
+        "$\\frac{1}{3}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Finding $P(A \\cap B)$ from $P(A)$ and $P(A \\cap \\overline{B})$:</p>$$P(A \\cap B) = P(A) - P(A \\cap \\overline{B}) = 0.7 - 0.5 = 0.2$$<p>Computing the numerator and denominator of the conditional probability:</p>$$P(B \\cap (A \\cup \\overline{B})) = P(A \\cap B) = 0.2$$$$P(A \\cup \\overline{B}) = P(A) + P(\\overline{B}) - P(A \\cap \\overline{B}) = 0.7 + 0.6 - 0.5 = 0.8$$<p>Taking the ratio:</p>$$P(B \\mid (A \\cup \\overline{B})) = \\frac{0.2}{0.8} = \\frac{1}{4}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (27 Jan Shift 2)",
+      "questionHtml": "An urn contains $6$ white and $9$ black balls. Two successive draws of $4$ balls are made without replacement. The probability that the first draw gives all white balls and the second draw gives all black balls is:",
+      "options": [
+        "$\\frac{5}{256}$",
+        "$\\frac{5}{715}$",
+        "$\\frac{3}{715}$",
+        "$\\frac{3}{256}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Probability that the first draw of $4$ balls from $15$ gives all white balls:</p>$$P(W_1) = \\frac{{}^6C_4}{{}^{15}C_4} = \\frac{15}{1365} = \\frac{1}{91}$$<p>After removing $4$ white balls, $11$ balls remain ($2$ white, $9$ black). Probability the second draw of $4$ gives all black balls:</p>$$P(B_2 \\mid W_1) = \\frac{{}^9C_4}{{}^{11}C_4} = \\frac{126}{330} = \\frac{21}{55}$$<p>Multiplying the two probabilities:</p>$$P = \\frac{1}{91} \\times \\frac{21}{55} = \\frac{3}{13 \\times 55} = \\frac{3}{715}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2022 (28 Jul Shift 1)",
+      "questionHtml": "Out of $60\\%$ female and $40\\%$ male candidates appearing in an exam, $60\\%$ candidates qualify it. The number of females qualifying the exam is twice the number of males qualifying it. A candidate is randomly chosen from the qualified candidates. The probability that the chosen candidate is a female is",
+      "options": [
+        "$\\frac{2}{3}$",
+        "$\\frac{11}{16}$",
+        "$\\frac{23}{32}$",
+        "$\\frac{13}{16}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $M_Q$ be the number of qualified males. Since the number of qualified females is twice as large:</p>$$F_Q = 2M_Q \\implies \\text{Total qualified} = F_Q + M_Q = 3M_Q$$<p>The conditional probability that a randomly chosen qualified candidate is female is:</p>$$P(\\text{Female} \\mid \\text{Qualified}) = \\frac{2M_Q}{3M_Q} = \\frac{2}{3}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2021 (26 Aug Shift 1)",
+      "questionHtml": "Let $A$ and $B$ be independent events such that $P(A) = p$, $P(B) = 2p$. The largest value of $p$, for which $P(\\text{exactly one of } A, B \\text{ occurs}) = \\frac{5}{9}$, is:",
+      "options": [
+        "$\\frac{4}{9}$",
+        "$\\frac{1}{5}$",
+        "$\\frac{5}{12}$",
+        "$\\frac{2}{9}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Since $A$ and $B$ are independent events:</p>$$P(\\text{exactly one}) = P(A)P(\\overline{B}) + P(\\overline{A})P(B) = p(1 - 2p) + (1 - p)(2p) = \\frac{5}{9}$$<p>Simplifying to a quadratic in $p$:</p>$$3p - 4p^2 = \\frac{5}{9} \\implies 36p^2 - 27p + 5 = 0$$<p>Factoring the quadratic:</p>$$(3p - 1)(12p - 5) = 0 \\implies p = \\frac{1}{3} \\text{ or } p = \\frac{5}{12}$$<p>Both values keep $P(B) = 2p \\le 1$, so the largest value of $p$ is:</p>$$\\frac{5}{12}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 2)",
+      "questionHtml": "A bag contains $19$ unbiased coins and one coin with head on both sides. One coin drawn at random is tossed and head turns up. If the probability that the drawn coin was unbiased is $\\frac{m}{n}$, $\\gcd(m, n) = 1$, then $n^2 - m^2$ is equal to:",
+      "options": [
+        "$80$",
+        "$60$",
+        "$72$",
+        "$64$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $U$ denote drawing an unbiased coin and $D$ the double-headed coin. Applying Bayes' theorem:</p>$$P(U \\mid H) = \\frac{P(U)\\,P(H \\mid U)}{P(U)\\,P(H \\mid U) + P(D)\\,P(H \\mid D)} = \\frac{\\frac{19}{20} \\cdot \\frac{1}{2}}{\\frac{19}{20} \\cdot \\frac{1}{2} + \\frac{1}{20} \\cdot 1}$$<p>Simplifying the fraction:</p>$$\\frac{m}{n} = \\frac{19}{19 + 2} = \\frac{19}{21}$$<p>Since $\\gcd(19, 21) = 1$, we compute $n^2 - m^2$:</p>$$n^2 - m^2 = 21^2 - 19^2 = 441 - 361 = 80$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (15 Apr Shift 1)",
+      "questionHtml": "A bag contains $6$ white and $4$ black balls. A die is rolled once and the number of balls equal to the number obtained on the die are drawn from the bag at random. The probability that all the balls drawn are white is",
+      "options": [
+        "$\\frac{1}{4}$",
+        "$\\frac{11}{50}$",
+        "$\\frac{1}{5}$",
+        "$\\frac{9}{50}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Applying the law of total probability over the die outcomes $k = 1, 2, 3, 4, 5, 6$:</p>$$P(\\text{all W}) = \\frac{1}{6}\\sum_{k=1}^{6} \\frac{{}^6C_k}{{}^{10}C_k}$$<p>Evaluating each term explicitly:</p>$$\\frac{1}{6}\\left(\\frac{6}{10} + \\frac{15}{45} + \\frac{20}{120} + \\frac{15}{210} + \\frac{6}{252} + \\frac{1}{210}\\right) = \\frac{1}{6}\\left(\\frac{3}{5} + \\frac{1}{3} + \\frac{1}{6} + \\frac{1}{14} + \\frac{1}{42} + \\frac{1}{210}\\right)$$<p>Summing over the common denominator $210$:</p>$$\\frac{1}{6}\\left(\\frac{126 + 70 + 35 + 15 + 5 + 1}{210}\\right) = \\frac{252}{6 \\times 210} = \\frac{42}{210} = \\frac{1}{5}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (04 Apr Shift 2)",
+      "questionHtml": "In a tournament, a team plays $10$ matches with probabilities of winning and losing each match as $\\frac{1}{3}$ and $\\frac{2}{3}$ respectively. Let $x$ be the number of matches that the team wins, and $y$ be the number of matches that team loses. If the probability $P(|x - y| \\le 2)$ is $p$, then $3^9 p$ equals ________",
+      "correctAnswer": 8288,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since $x + y = 10$, we have $x - y = 2x - 10$, so $|2x - 10| \\le 2 \\implies 4 \\le x \\le 6$.</p>$$p = P(x=4) + P(x=5) + P(x=6) = {}^{10}C_4\\left(\\frac{1}{3}\\right)^4\\left(\\frac{2}{3}\\right)^6 + {}^{10}C_5\\left(\\frac{1}{3}\\right)^5\\left(\\frac{2}{3}\\right)^5 + {}^{10}C_6\\left(\\frac{1}{3}\\right)^6\\left(\\frac{2}{3}\\right)^4$$<p>Evaluating the numerator over $3^{10}$:</p>$$3^{10}p = 210(64) + 252(32) + 210(16) = 13440 + 8064 + 3360 = 24864$$<p>Dividing by $3$ to find $3^9 p$:</p>$$3^9 p = \\frac{24864}{3} = 8288$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (29 Jan Shift 1)",
+      "questionHtml": "A fair die is thrown until $2$ appears. Then the probability that $2$ appears in even number of throws is",
+      "options": [
+        "$\\frac{5}{6}$",
+        "$\\frac{1}{6}$",
+        "$\\frac{5}{11}$",
+        "$\\frac{6}{11}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For $2$ to appear for the first time on throw $2, 4, 6, \\dots$, we sum an infinite geometric series:</p>$$P = \\left(\\frac{5}{6}\\right)\\left(\\frac{1}{6}\\right) + \\left(\\frac{5}{6}\\right)^3\\left(\\frac{1}{6}\\right) + \\left(\\frac{5}{6}\\right)^5\\left(\\frac{1}{6}\\right) + \\dots$$<p>Applying the infinite G.P. sum formula with first term $\\frac{5}{36}$ and common ratio $\\frac{25}{36}$:</p>$$P = \\frac{\\frac{5}{36}}{1 - \\frac{25}{36}} = \\frac{5}{11}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (13 Apr Shift 2)",
+      "questionHtml": "The random variable $X$ follows binomial distribution $B(n, p)$, for which the difference of the mean and the variance is $1$. If $2P(X = 2) = 3P(X = 1)$, then $n^2 P(X > 1)$ is equal to",
+      "options": [
+        "$15$",
+        "$11$",
+        "$12$",
+        "$16$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>From mean minus variance equals $1$:</p>$$np - np(1 - p) = 1 \\implies np^2 = 1$$<p>Using $2P(X = 2) = 3P(X = 1)$:</p>$$2 \\cdot {}^nC_2 p^2 (1-p)^{n-2} = 3 \\cdot np (1-p)^{n-1} \\implies (n - 1)p = 3(1 - p) \\implies p = \\frac{3}{n + 2}$$<p>Substituting into $np^2 = 1$:</p>$$9n = (n + 2)^2 \\implies n^2 - 5n + 4 = 0 \\implies n = 4 \\text{ (since } n = 1 \\text{ gives } p = 1\\text{)}$$<p>With $n = 4$ and $p = \\frac{1}{2}$, evaluating $n^2 P(X > 1)$:</p>$$16\\left[1 - P(X=0) - P(X=1)\\right] = 16\\left[1 - \\frac{1}{16} - \\frac{4}{16}\\right] = 11$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 2)",
+      "questionHtml": "Let a random variable $X$ take values $0, 1, 2, 3$ with $P(X = 0) = P(X = 1) = p$, $P(X = 2) = P(X = 3)$ and $E(X^2) = 2E(X)$. Then the value of $8p - 1$ is:",
+      "options": [
+        "$0$",
+        "$2$",
+        "$1$",
+        "$3$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Let $P(X = 2) = P(X = 3) = q$. Since total probability equals $1$:</p>$$2p + 2q = 1 \\implies p + q = \\frac{1}{2}$$<p>Computing $E(X)$ and $E(X^2)$:</p>$$E(X) = 0(p) + 1(p) + 2(q) + 3(q) = p + 5q,\\qquad E(X^2) = 0(p) + 1(p) + 4(q) + 9(q) = p + 13q$$<p>Applying $E(X^2) = 2E(X)$:</p>$$p + 13q = 2p + 10q \\implies p = 3q$$<p>Substituting into $p + q = \\frac{1}{2}$ gives $q = \\frac{1}{8}$ and $p = \\frac{3}{8}$:</p>$$8p - 1 = 8\\left(\\frac{3}{8}\\right) - 1 = 2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "A box contains $10$ pens of which $3$ are defective. A sample of $2$ pens is drawn at random and let $X$ denote the number of defective pens. Then the variance of $X$ is",
+      "options": [
+        "$\\frac{11}{15}$",
+        "$\\frac{28}{75}$",
+        "$\\frac{2}{15}$",
+        "$\\frac{3}{5}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Computing the probabilities for $X = 0, 1, 2$ out of ${}^{10}C_2 = 45$ pairs:</p>$$P(X=0) = \\frac{{}^7C_2}{45} = \\frac{21}{45},\\qquad P(X=1) = \\frac{{}^3C_1 \\cdot {}^7C_1}{45} = \\frac{21}{45},\\qquad P(X=2) = \\frac{{}^3C_2}{45} = \\frac{3}{45}$$<p>Computing $E(X)$ and $E(X^2)$:</p>$$E(X) = \\frac{21 + 6}{45} = \\frac{3}{5},\\qquad E(X^2) = \\frac{21 + 12}{45} = \\frac{11}{15}$$<p>Evaluating the variance $\\operatorname{Var}(X) = E(X^2) - [E(X)]^2$:</p>$$\\operatorname{Var}(X) = \\frac{11}{15} - \\frac{9}{25} = \\frac{55 - 27}{75} = \\frac{28}{75}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (3 Apr Shift 2)",
+      "questionHtml": "If the probability that the random variable $X$ takes the value $x$ is given by $P(X = x) = k(x + 1)3^{-x}$, $x = 0, 1, 2, 3, \\dots$, where $k$ is a constant, then $P(X \\ge 3)$ is equal to",
+      "options": [
+        "$\\frac{7}{27}$",
+        "$\\frac{4}{9}$",
+        "$\\frac{8}{27}$",
+        "$\\frac{1}{9}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using $\\sum_{x=0}^{\\infty} (x+1)r^x = \\frac{1}{(1-r)^2}$ with $r = \\frac{1}{3}$ to normalize the distribution:</p>$$k \\cdot \\frac{1}{\\left(1 - \\frac{1}{3}\\right)^2} = 1 \\implies k \\cdot \\frac{9}{4} = 1 \\implies k = \\frac{4}{9}$$<p>Applying the complement rule for $P(X \\ge 3)$:</p>$$P(X \\ge 3) = 1 - \\left[P(X=0) + P(X=1) + P(X=2)\\right] = 1 - \\frac{4}{9}\\left(1 + \\frac{2}{3} + \\frac{3}{9}\\right)$$<p>Simplifying the sum inside the brackets:</p>$$1 - \\frac{4}{9} \\cdot 2 = 1 - \\frac{8}{9} = \\frac{1}{9}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iV6sDHSz0BA"
+    }
+  ]
+}
