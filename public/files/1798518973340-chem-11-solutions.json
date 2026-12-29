@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-11-solutions",
+  "title": "11. Solutions",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "Solutions",
+    "Physical Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Solutions"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jul, 2022 (I)",
+      "questionHtml": "If $\\mathrm{O_2}$ gas is bubbled through water at $303\\text{ K}$, the number of millimoles of $\\mathrm{O_2}$ gas that dissolve in $1\\text{ litre}$ of water is ______. (Nearest integer)<br>(Given: Henry's Law constant for $\\mathrm{O_2}$ at $303\\text{ K}$ is $46.82\\text{ kbar}$ and partial pressure of $\\mathrm{O_2} = 0.920\\text{ bar}$)<br>(Assume solubility of $\\mathrm{O_2}$ in water is too small, nearly negligible)",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>By Henry's law, $p_{\\mathrm{O_2}} = K_H \\chi_{\\mathrm{O_2}}$:</p>$$\\chi_{\\mathrm{O_2}} = \\frac{0.920}{46820} \\approx 1.965 \\times 10^{-5}$$<p>Since $1\\text{ L}$ of water contains $\\frac{1000}{18} \\approx 55.56\\text{ mol}$ and $n_{\\mathrm{O_2}} \\ll n_{\\mathrm{H_2O}}$:</p>$$n_{\\mathrm{O_2}} \\approx 1.965 \\times 10^{-5} \\times 55.56\\text{ mol} \\approx 1.092\\text{ mmol}$$<p>Rounding to the nearest integer gives:</p>$$1$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Sep, 2020 (I)",
+      "questionHtml": "Henry's constant (in $\\text{kbar}$) for four gases $\\alpha, \\beta, \\gamma$ and $\\delta$ in water at $298\\text{ K}$ is given below:<br><table style='border-collapse:collapse;margin:8px 0;text-align:center;'><tr><th style='border:1px solid #888;padding:4px 10px;'>Gas</th><td style='border:1px solid #888;padding:4px 10px;'>$\\alpha$</td><td style='border:1px solid #888;padding:4px 10px;'>$\\beta$</td><td style='border:1px solid #888;padding:4px 10px;'>$\\gamma$</td><td style='border:1px solid #888;padding:4px 10px;'>$\\delta$</td></tr><tr><th style='border:1px solid #888;padding:4px 10px;'>$K_H$</th><td style='border:1px solid #888;padding:4px 10px;'>$50$</td><td style='border:1px solid #888;padding:4px 10px;'>$2$</td><td style='border:1px solid #888;padding:4px 10px;'>$2 \\times 10^{-5}$</td><td style='border:1px solid #888;padding:4px 10px;'>$0.5$</td></tr></table>(density of water $= 10^3\\text{ kg m}^{-3}$ at $298\\text{ K}$) This table implies that:",
+      "options": [
+        "$\\alpha$ has the highest solubility in water at a given pressure",
+        "solubility of $\\gamma$ at $308\\text{ K}$ is lower than at $298\\text{ K}$",
+        "The pressure of a $55.5\\text{ molal}$ solution of $\\delta$ is $250\\text{ bar}$",
+        "The pressure of $55.5\\text{ molal}$ solution of $\\gamma$ is $1\\text{ bar}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For a $55.5\\text{ molal}$ aqueous solution of $\\delta$, moles of $\\delta$ equal $55.5\\text{ mol}$ in $1\\text{ kg}$ of water ($\\frac{1000}{18} \\approx 55.5\\text{ mol}$):</p>$$\\chi_\\delta = \\frac{55.5}{55.5 + 55.5} = 0.5$$<p>Applying Henry's law with $K_H(\\delta) = 0.5\\text{ kbar} = 500\\text{ bar}$:</p>$$p_\\delta = K_H \\chi_\\delta = 500 \\times 0.5 = 250\\text{ bar}$$<p>Hence, the official statement is:</p>$$\\text{The pressure of a } 55.5\\text{ molal solution of } \\delta \\text{ is } 250\\text{ bar}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2019 (II)",
+      "questionHtml": "For the solution of the gases $w, x, y$ and $z$ in water at $298\\text{ K}$, the Henry's law constants ($K_H$) are $0.5, 2, 35$ and $40\\text{ kbar}$, respectively. The correct plot for the given data is:",
+      "options": [
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>By Henry's law, $p = K_H \\chi_{\\text{gas}} = K_H(1 - \\chi_{\\text{water}})$:</p>$$p = K_H - K_H \\chi_{\\text{water}}$$<p>This is a straight line with positive $y$-intercept equal to $K_H$ and negative slope equal to $-K_H$.</p><p>Since $K_H(z) > K_H(y) > K_H(x) > K_H(w)$, gas $z$ has the highest intercept and steepest negative slope, matching the first plot:</p>$$\\text{Plot (1)}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "Liquid $A$ and $B$ form an ideal solution. The vapour pressure of pure liquids $A$ and $B$ are $350$ and $750\\text{ mm Hg}$ respectively at the same temperature. If $x_A$ and $x_B$ are the mole fractions of $A$ and $B$ in solution while $y_A$ and $y_B$ are the mole fractions of $A$ and $B$ in vapour phase, then:",
+      "options": [
+        "$\\dfrac{x_A}{x_B} < \\dfrac{y_A}{y_B}$",
+        "$\\dfrac{x_A}{x_B} = \\dfrac{y_A}{y_B}$",
+        "$\\dfrac{x_A}{x_B} > \\dfrac{y_A}{y_B}$",
+        "$(x_A - y_A) < (x_B - y_B)$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By Raoult's law and Dalton's law of partial pressures:</p>$$\\frac{y_A}{y_B} = \\frac{p_A}{p_B} = \\frac{p_A^\\circ x_A}{p_B^\\circ x_B} = \\frac{350}{750}\\left(\\frac{x_A}{x_B}\\right)$$<p>Since $\\frac{350}{750} < 1$, we obtain:</p>$$\\frac{x_A}{x_B} > \\frac{y_A}{y_B}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "When a non-volatile solute is added to the solvent, the vapour pressure of the solvent decreases by $10\\text{ mm of Hg}$. The mole fraction of the solute in the solution is $0.2$. What would be the mole fraction of the solvent if the decrease in vapour pressure is $20\\text{ mm of Hg}$?",
+      "options": [
+        "0.8",
+        "0.4",
+        "0.2",
+        "0.6"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using Raoult's law for lowering of vapour pressure, $\\Delta p = p^\\circ \\chi_{\\text{solute}}$:</p>$$10 = p^\\circ(0.2) \\implies p^\\circ = 50\\text{ mm Hg}$$<p>For $\\Delta p = 20\\text{ mm Hg}$:</p>$$\\chi_{\\text{solute}} = \\frac{20}{50} = 0.4$$<p>Therefore, the mole fraction of the solvent is:</p>$$\\chi_{\\text{solvent}} = 1 - 0.4 = 0.6$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2024 (I)",
+      "questionHtml": "$2.5\\text{ g}$ of a non-volatile, non-electrolyte is dissolved in $100\\text{ g}$ of water at $25^\\circ\\text{C}$. The solution showed a boiling point elevation by $2^\\circ\\text{C}$. Assuming the solute concentration is negligible with respect to the solvent concentration, the vapour pressure of the resulting aqueous solution is ______ $\\text{mm of Hg}$ (nearest integer).<br>[Given: Molal boiling point elevation constant of water ($K_b$) $= 0.52\\text{ K kg mol}^{-1}$, $1\\text{ atm pressure} = 760\\text{ mm of Hg}$, molar mass of water $= 18\\text{ g mol}^{-1}$]",
+      "correctAnswer": 707,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From $\\Delta T_b = K_b m$, calculating the molality of the solution:</p>$$m = \\frac{2}{0.52} = \\frac{50}{13}\\text{ mol kg}^{-1}$$<p>Thus moles of solute per $100\\text{ g}$ water is $n_B = \\frac{5}{13}\\text{ mol}$, while moles of water is $n_A = \\frac{100}{18} = \\frac{50}{9}\\text{ mol}$. Using $\\frac{p^\\circ - p}{p^\\circ} \\approx \\frac{n_B}{n_A}$:</p>$$p = 760\\left(1 - \\frac{5/13}{50/9}\\right) = 760\\left(1 - \\frac{9}{130}\\right) \\approx 707.38\\text{ mm Hg}$$<p>Rounding to the nearest integer gives:</p>$$707$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 24 Jan, 2023 (II)",
+      "questionHtml": "The total pressure observed by mixing two liquids $A$ and $B$ is $350\\text{ mm Hg}$ when their mole fractions are $0.7$ and $0.3$ respectively. The total pressure becomes $410\\text{ mm Hg}$ if the mole fractions are changed to $0.2$ and $0.8$ respectively for $A$ and $B$. The vapour pressure of pure $A$ is ______ $\\text{mm Hg}$. (Nearest integer)<br>Consider the liquids and solutions behave ideally.",
+      "correctAnswer": 314,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Applying Raoult's law to both compositions:</p>$$0.7\\,p_A^\\circ + 0.3\\,p_B^\\circ = 350$$$$0.2\\,p_A^\\circ + 0.8\\,p_B^\\circ = 410$$<p>Multiplying the first equation by $8$ and the second by $3$, then subtracting:</p>$$5.0\\,p_A^\\circ = 2800 - 1230 = 1570$$<p>Solving for $p_A^\\circ$:</p>$$p_A^\\circ = \\frac{1570}{5} = 314\\text{ mm Hg}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (I)",
+      "questionHtml": "Identify the mixture that shows positive deviations from Raoult's Law:",
+      "options": [
+        "$\\mathrm{(CH_3)_2CO + C_6H_5NH_2}$",
+        "$\\mathrm{CHCl_3 + C_6H_6}$",
+        "$\\mathrm{CHCl_3 + (CH_3)_2CO}$",
+        "$\\mathrm{(CH_3)_2CO + CS_2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>When $\\mathrm{CS_2}$ is added to acetone ($\\mathrm{(CH_3)_2CO}$), the dipolar interactions between acetone molecules are disrupted because $\\mathrm{CS_2}$ is non-polar. The new $A\\text{-}B$ interactions are weaker than the original $A\\text{-}A$ and $B\\text{-}B$ interactions, causing positive deviation from Raoult's law.</p><p>The other mixtures ($\\mathrm{CHCl_3 + (CH_3)_2CO}$, $\\mathrm{(CH_3)_2CO + C_6H_5NH_2}$, $\\mathrm{CHCl_3 + C_6H_6}$) form stronger intermolecular attractions (negative deviation).</p>$$\\mathrm{(CH_3)_2CO + CS_2}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (I)",
+      "questionHtml": "$2\\text{ moles}$ each of ethylene glycol and glucose are dissolved in $500\\text{ g}$ of water. The boiling point of the resulting solution is:<br>(Given: Ebullioscopic constant of water $= 0.52\\text{ K kg mol}^{-1}$)",
+      "options": [
+        "$379.2\\text{ K}$",
+        "$377.3\\text{ K}$",
+        "$375.3\\text{ K}$",
+        "$277.3\\text{ K}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Both ethylene glycol and glucose are non-electrolytes ($i = 1$), so total moles of solute $= 2 + 2 = 4\\text{ mol}$ in $0.5\\text{ kg}$ of water:</p>$$\\Delta T_b = K_b m = 0.52 \\times \\frac{4}{0.5} = 4.16\\text{ K}$$<p>Adding to the normal boiling point of water ($373.15\\text{ K}$):</p>$$T_b = 373.15 + 4.16 \\approx 377.3\\text{ K}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 02 Apr, 2025 (II)",
+      "questionHtml": "When $1\\text{ g}$ each of compounds $\\mathrm{AB}$ and $\\mathrm{AB_2}$ are dissolved in $15\\text{ g}$ of water separately, they increased the boiling point of water by $2.7\\text{ K}$ and $1.5\\text{ K}$ respectively. The atomic mass of $A$ (in $\\text{amu}$) is ______ $\\times 10^{-1}$ (Nearest integer).<br>(Given: Molal boiling point elevation constant is $0.5\\text{ K kg mol}^{-1}$)",
+      "correctAnswer": 25,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using $\\Delta T_b = K_b \\frac{w_B}{M_B w_A} \\times 1000$ for each compound:</p>$$M_{\\mathrm{AB}} = \\frac{0.5 \\times 1 \\times 1000}{2.7 \\times 15} = 12.346\\text{ g mol}^{-1}$$$$M_{\\mathrm{AB_2}} = \\frac{0.5 \\times 1 \\times 1000}{1.5 \\times 15} = 22.222\\text{ g mol}^{-1}$$<p>Subtracting gives the atomic mass of $B$:</p>$$M_B = M_{\\mathrm{AB_2}} - M_{\\mathrm{AB}} = 22.222 - 12.346 = 9.876\\text{ amu}$$<p>Finding the atomic mass of $A$:</p>$$M_A = M_{\\mathrm{AB}} - M_B = 12.346 - 9.876 = 2.47\\text{ amu} \\approx 25 \\times 10^{-1}\\text{ amu}$$$$25$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "Given below are two statements:<br>Statement (I): $\\mathrm{NaCl}$ is added to the ice at $0^\\circ\\text{C}$, present in the ice cream box to prevent the melting of ice cream.<br>Statement (II): On addition of $\\mathrm{NaCl}$ to ice at $0^\\circ\\text{C}$, there is a depression in freezing point.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are false",
+        "Statement I is false but Statement II is true",
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are true"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Adding non-volatile ionic solute $\\mathrm{NaCl}$ to ice at $0^\\circ\\text{C}$ lowers the freezing point of water (Statement II is true).</p><p>Because the ice–salt freezing mixture reaches a much lower temperature than $0^\\circ\\text{C}$, it keeps the ice cream frozen and prevents melting (Statement I is true).</p>$$\\text{Both Statement I and Statement II are true}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (I)",
+      "questionHtml": "Arrange the following solutions in order of their increasing boiling points.<br>(i) $10^{-4}\\text{ M NaCl}$<br>(ii) $10^{-4}\\text{ M Urea}$<br>(iii) $10^{-3}\\text{ M NaCl}$<br>(iv) $10^{-2}\\text{ M NaCl}$",
+      "options": [
+        "(i) < (ii) < (iii) < (iv)",
+        "(iv) < (iii) < (i) < (ii)",
+        "(ii) < (i) $\\equiv$ (iii) < (iv)",
+        "(ii) < (i) < (iii) < (iv)"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Elevation in boiling point is proportional to effective concentration $i \\cdot C$ (with $i = 1$ for urea and $i = 2$ for $\\mathrm{NaCl}$):</p>$$\\text{(ii) } 10^{-4}, \\quad \\text{(i) } 2 \\times 10^{-4}, \\quad \\text{(iii) } 2 \\times 10^{-3}, \\quad \\text{(iv) } 2 \\times 10^{-2}$$<p>Arranging in increasing order of boiling points:</p>$$\\text{(ii)} < \\text{(i)} < \\text{(iii)} < \\text{(iv)}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Assume a living cell with $0.9\\%\\,(w/w)$ of glucose solution (aqueous). This cell is immersed in another solution having equal mole fraction of glucose and water. (Consider the data up to first decimal place only.)<br>The cell will:",
+      "options": [
+        "show no change in volume since solution is $0.9\\%\\,(w/w)$",
+        "shrink since solution is $0.5\\%\\,(w/w)$",
+        "swell up since solution is $1\\%\\,(w/w)$",
+        "None of these"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In the external solution, equal mole fractions ($\\chi_{\\text{glucose}} = \\chi_{\\text{water}} = 0.5$) correspond to $1\\text{ mol}$ glucose ($180\\text{ g}$) per $1\\text{ mol}$ water ($18\\text{ g}$):</p>$$\\%\\,w/w = \\frac{180}{180 + 18} \\times 100 \\approx 90.9\\%\\,(w/w)$$<p>Since the external solution is strongly hypertonic compared to the $0.9\\%\\,(w/w)$ cell, the cell will shrink due to exosmosis—not for the reason stated in option (2). Hence:</p>$$\\text{None of these}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 05 Apr, 2024 (I)",
+      "questionHtml": "An artificial cell is made by encapsulating $0.2\\text{ M}$ glucose solution within a semipermeable membrane. The osmotic pressure developed when the artificial cell is placed within a $0.05\\text{ M}$ solution of $\\mathrm{NaCl}$ at $300\\text{ K}$ is ______ $\\times 10^{-1}\\text{ bar}$ (nearest integer).<br>[Given: $R = 0.083\\text{ L bar mol}^{-1}\\text{ K}^{-1}$; Assume complete dissociation of $\\mathrm{NaCl}$]",
+      "correctAnswer": 25,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Effective molarity inside the cell (glucose, $i = 1$) is $0.2\\text{ M}$. Effective molarity outside ($\\mathrm{NaCl}$, $i = 2$) is $2 \\times 0.05 = 0.1\\text{ M}$.</p><p>Calculating the net osmotic pressure difference:</p>$$\\Pi = (C_1 - C_2)RT = (0.2 - 0.1)(0.083)(300) = 2.49\\text{ bar} \\approx 25 \\times 10^{-1}\\text{ bar}$$$$25$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 13 Apr, 2023 (I)",
+      "questionHtml": "Solution of $12\\text{ g}$ of non-electrolyte $(A)$ prepared by dissolving it in $1000\\text{ mL}$ of water exerts the same osmotic pressure as that of $0.05\\text{ M}$ glucose solution at the same temperature. The empirical formula of $A$ is $\\mathrm{CH_2O}$. The molecular mass of $A$ is ______ g. (Nearest integer)",
+      "correctAnswer": 240,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Since the two non-electrolyte solutions are isotonic at the same temperature, their molarities are equal:</p>$$\\frac{12 / M_A}{1} = 0.05$$<p>Solving for the molar mass $M_A$:</p>$$M_A = \\frac{12}{0.05} = 240\\text{ g mol}^{-1}$$$$240$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 10 Apr, 2023 (II)",
+      "questionHtml": "An aqueous solution of volume $300\\text{ cm}^3$ contains $0.63\\text{ g}$ of protein. The osmotic pressure of the solution at $300\\text{ K}$ is $1.29\\text{ mbar}$. The molar mass of the protein is ______ $\\text{g mol}^{-1}$.<br>Given: $R = 0.083\\text{ L bar K}^{-1}\\text{ mol}^{-1}$",
+      "correctAnswer": 40535,
+      "tolerance": 1,
+      "solutionHtml": "<p>Converting volume and osmotic pressure to matching units: $V = 0.3\\text{ L}$ and $\\Pi = 1.29 \\times 10^{-3}\\text{ bar}$.</p><p>Applying $\\Pi = \\frac{wRT}{MV}$:</p>$$M = \\frac{0.63 \\times 0.083 \\times 300}{1.29 \\times 10^{-3} \\times 0.3} = \\frac{15.687}{3.87 \\times 10^{-4}} \\approx 40534.88\\text{ g mol}^{-1}$$<p>Rounding to the nearest integer gives:</p>$$40535$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "$\\mathrm{HA(aq) \\rightleftharpoons H^+(aq) + A^-(aq)}$<br>The freezing point depression of a $0.1\\text{ m}$ aqueous solution of a monobasic weak acid $\\mathrm{HA}$ is $0.20^\\circ\\text{C}$. The dissociation constant for the acid is:<br>(Given: $K_f(\\mathrm{H_2O}) = 1.8\\text{ K kg mol}^{-1}$, molality $\\equiv$ molarity)",
+      "options": [
+        "$1.38 \\times 10^{-3}$",
+        "$1.1 \\times 10^{-2}$",
+        "$1.90 \\times 10^{-3}$",
+        "$1.89 \\times 10^{-1}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Finding the van't Hoff factor $i$ from $\\Delta T_f = i K_f m$:</p>$$i = \\frac{0.20}{1.8 \\times 0.1} = \\frac{10}{9} = 1.111$$<p>Since $\\mathrm{HA}$ gives $2$ ions on dissociation, $i = 1 + \\alpha \\implies \\alpha = \\frac{1}{9}$. Calculating $K_a$:</p>$$K_a = \\frac{C\\alpha^2}{1 - \\alpha} = \\frac{0.1 \\times (1/9)^2}{8/9} = \\frac{0.1}{72} \\approx 1.38 \\times 10^{-3}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "The percentage dissociation of a salt ($\\mathrm{MX_3}$) solution at a given temperature (van't Hoff factor $i = 2$) is ______ %. (Nearest integer)",
+      "correctAnswer": 33,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Dissociation $\\mathrm{MX_3 \\rightarrow M^{3+} + 3X^-}$ yields $n = 4$ ions per formula unit.</p><p>Using $i = 1 + (n - 1)\\alpha$:</p>$$2 = 1 + 3\\alpha \\implies \\alpha = \\frac{1}{3} \\approx 33.33\\%$$<p>Rounding to the nearest integer gives:</p>$$33$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "$1.24\\text{ g}$ of $\\mathrm{AX_2}$ (molar mass $124\\text{ g mol}^{-1}$) is dissolved in $1\\text{ kg}$ of water to form a solution with boiling point of $100.0156^\\circ\\text{C}$, while $25.4\\text{ g}$ of $\\mathrm{AY_2}$ (molar mass $250\\text{ g mol}^{-1}$) in $2\\text{ kg}$ of water constitutes a solution with a boiling point of $100.0260^\\circ\\text{C}$. $K_b(\\mathrm{H_2O}) = 0.52\\text{ K kg mol}^{-1}$. Which of the following is correct?",
+      "options": [
+        "$\\mathrm{AX_2}$ is fully ionised while $\\mathrm{AY_2}$ is completely unionised.",
+        "$\\mathrm{AX_2}$ is completely unionised while $\\mathrm{AY_2}$ is fully ionised.",
+        "$\\mathrm{AX_2}$ and $\\mathrm{AY_2}$ (both) are completely unionised.",
+        "$\\mathrm{AX_2}$ and $\\mathrm{AY_2}$ (both) are fully ionised."
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Computing the van't Hoff factor for $\\mathrm{AX_2}$ ($m = \\frac{1.24/124}{1} = 0.01\\text{ m}$):</p>$$i(\\mathrm{AX_2}) = \\frac{0.0156}{0.52 \\times 0.01} = 3 \\quad (\\text{fully ionised})$$<p>Computing the van't Hoff factor for $\\mathrm{AY_2}$ ($m = \\frac{25.4/250}{2} = 0.0508\\text{ m}$):</p>$$i(\\mathrm{AY_2}) = \\frac{0.0260}{0.52 \\times 0.0508} \\approx 0.98 \\approx 1 \\quad (\\text{completely unionised})$$$$\\mathrm{AX_2} \\text{ is fully ionised while } \\mathrm{AY_2} \\text{ is completely unionised.}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 13 Apr, 2023 (II)",
+      "questionHtml": "Sea water contains $29.25\\%$ $\\mathrm{NaCl}$ and $19\\%$ $\\mathrm{MgCl_2}$ by weight of solution. The normal boiling point of the sea water is ______ $^\\circ\\text{C}$ (Nearest integer). Assume $100\\%$ ionization for both $\\mathrm{NaCl}$ and $\\mathrm{MgCl_2}$.<br>Given: $K_b(\\mathrm{H_2O}) = 0.52\\text{ K kg mol}^{-1}$; Molar mass of $\\mathrm{NaCl}$ and $\\mathrm{MgCl_2}$ is $58.5$ and $95\\text{ g mol}^{-1}$ respectively.",
+      "correctAnswer": 116,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>In $100\\text{ g}$ of sea water, mass of water is $100 - 29.25 - 19 = 51.75\\text{ g} = 0.05175\\text{ kg}$.</p><p>With $100\\%$ ionization ($i = 2$ for $\\mathrm{NaCl}$, $i = 3$ for $\\mathrm{MgCl_2}$), total effective moles of solute particles:</p>$$n_{\\text{eff}} = 2\\left(\\frac{29.25}{58.5}\\right) + 3\\left(\\frac{19}{95}\\right) = 1.0 + 0.6 = 1.6\\text{ mol}$$<p>Calculating boiling point elevation and normal boiling point:</p>$$\\Delta T_b = 0.52 \\times \\frac{1.6}{0.05175} \\approx 16.08^\\circ\\text{C}$$$$T_b = 100 + 16.08 \\approx 116^\\circ\\text{C} \\implies 116$$"
+    }
+  ]
+}
