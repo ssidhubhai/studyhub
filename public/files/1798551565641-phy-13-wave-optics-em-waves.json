@@ -1,0 +1,439 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "phy-13-wave-optics-em-waves",
+  "title": "13. Wave Optics & EM Waves",
+  "subtitle": "25 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physics",
+  "folder": "Physics/Top Selective PYQs",
+  "tags": [
+    "Wave Optics",
+    "EM Waves",
+    "Physics",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 50,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Wave Optics & EM Waves"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 1)",
+      "questionHtml": "If $\\epsilon_0$ denotes the permittivity of free space and $\\Phi_E$ is the flux of the electric field through the area bounded by the closed surface, then dimension of $\\left(\\epsilon_0\\dfrac{d\\phi_E}{dt}\\right)$ are that of:",
+      "options": [
+        "Electric field",
+        "Electric potential",
+        "Electric charge",
+        "Electric current"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>By Maxwell's definition of displacement current:</p>$$I_d = \\epsilon_0 \\frac{d\\Phi_E}{dt}$$<p>Therefore its dimensions are those of:</p>$$\\text{Electric current}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (30 Jan Shift 2)",
+      "questionHtml": "<p>Match List I with List II</p><table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;margin:8px 0;'><thead><tr><th>List I</th><th>List II</th></tr></thead><tbody><tr><td>A. Gauss's law of magnetostatics</td><td>i. $\\oint \\vec{E}\\cdot d\\vec{a} = \\dfrac{1}{\\varepsilon_0}\\int \\rho\\,dV$</td></tr><tr><td>B. Faraday's law of electromagnetic induction</td><td>ii. $\\oint \\vec{B}\\cdot d\\vec{a} = 0$</td></tr><tr><td>C. Ampere's law</td><td>iii. $\\oint \\vec{E}\\cdot d\\vec{l} = -\\dfrac{d}{dt}\\int \\vec{B}\\cdot d\\vec{a}$</td></tr><tr><td>D. Gauss's law of electrostatics</td><td>iv. $\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I$</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A-I, B-III, C-IV, D-II",
+        "A-III, B-IV, C-I, D-II",
+        "A-IV, B-II, C-III, D-I",
+        "A-II, B-III, C-IV, D-I"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Matching each fundamental law with its integral form:</p>$$\\text{A} \\to \\text{ii}, \\quad \\text{B} \\to \\text{iii}, \\quad \\text{C} \\to \\text{iv}, \\quad \\text{D} \\to \\text{i}$$$$\\text{A-II, B-III, C-IV, D-I}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (29 Jan Shift 2)",
+      "questionHtml": "A plane electromagnetic wave propagates along the $+x$ direction in free space. The components of the electric field, $\\vec{E}$ and magnetic field, $\\vec{B}$ vectors associated with the wave in Cartesian frame are",
+      "options": [
+        "$E_x$, $B_y$",
+        "$E_y$, $B_z$",
+        "$E_z$, $B_y$",
+        "$E_y$, $B_x$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For a plane EM wave propagating along $+\\hat{i}$, $\\vec{E}$, $\\vec{B}$, and $\\hat{k}$ are mutually orthogonal with $\\vec{E} \\times \\vec{B}$ along $+\\hat{i}$. Since $\\hat{j} \\times \\hat{k} = +\\hat{i}$:</p>$$E_y,\\; B_z$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (28 Jan Shift 2)",
+      "questionHtml": "The magnetic field of an E.M. wave is given by $\\vec{B} = \\left(\\dfrac{\\sqrt{3}}{2}\\hat{i} + \\dfrac{1}{2}\\hat{j}\\right)30\\sin\\!\\left[\\omega\\left(t - \\dfrac{z}{c}\\right)\\right]$ (S.I. Units). The corresponding electric field in S.I. units is:",
+      "options": [
+        "$\\vec{E} = \\left(\\dfrac{1}{2}\\hat{i} - \\dfrac{\\sqrt{3}}{2}\\hat{j}\\right)30c\\sin\\!\\left[\\omega\\left(t - \\dfrac{z}{c}\\right)\\right]$",
+        "$\\vec{E} = \\left(\\dfrac{3}{4}\\hat{i} + \\dfrac{1}{4}\\hat{j}\\right)30c\\cos\\!\\left[\\omega\\left(t - \\dfrac{z}{c}\\right)\\right]$",
+        "$\\vec{E} = \\left(\\dfrac{1}{2}\\hat{i} + \\dfrac{\\sqrt{3}}{2}\\hat{j}\\right)30c\\sin\\!\\left[\\omega\\left(t + \\dfrac{z}{c}\\right)\\right]$",
+        "$\\vec{E} = \\left(\\dfrac{\\sqrt{3}}{2}\\hat{i} - \\dfrac{1}{2}\\hat{j}\\right)30c\\sin\\!\\left[\\omega\\left(t + \\dfrac{z}{c}\\right)\\right]$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The wave propagates along $+\\hat{k}$ with amplitude $E_0 = cB_0 = 30c$ and direction $\\hat{E} = \\hat{B} \\times \\hat{k}$:</p>$$\\hat{E} = \\left(\\frac{\\sqrt{3}}{2}\\hat{i} + \\frac{1}{2}\\hat{j}\\right) \\times \\hat{k} = \\frac{1}{2}\\hat{i} - \\frac{\\sqrt{3}}{2}\\hat{j}$$<p>Keeping the same phase $\\omega\\!\\left(t - \\frac{z}{c}\\right)$:</p>$$\\vec{E} = \\left(\\frac{1}{2}\\hat{i} - \\frac{\\sqrt{3}}{2}\\hat{j}\\right)30c\\sin\\!\\left[\\omega\\left(t - \\frac{z}{c}\\right)\\right]$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 2)",
+      "questionHtml": "If an optical medium possesses a relative permeability of $\\dfrac{10}{\\pi}$ and relative permittivity of $\\dfrac{1}{0.0885}$, then the velocity of light is greater in vacuum than that in this medium by _____ times. ($\\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$, $\\epsilon_0 = 8.85 \\times 10^{-12}\\text{ F/m}$, $c = 3 \\times 10^8\\text{ m/s}$)",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The factor by which light travels faster in vacuum than in the medium is the refractive index $n = \\sqrt{\\mu_r \\varepsilon_r}$:</p>$$n = \\sqrt{\\frac{10}{\\pi} \\times \\frac{1}{0.0885}} = \\sqrt{\\frac{1000}{3.1416 \\times 8.85}} \\approx \\sqrt{35.97} \\approx 6$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2022 (27 Jul Shift 1)",
+      "questionHtml": "A beam of light travelling along $X$-axis is described by the electric field $E_y = 900\\sin\\omega\\!\\left(t - \\dfrac{x}{c}\\right)$. The ratio of electric force to magnetic force on a charge $q$ moving along $Y$-axis with a speed of $3 \\times 10^7\\text{ m s}^{-1}$ will be: [Given speed of light $= 3 \\times 10^8\\text{ m s}^{-1}$]",
+      "options": [
+        "$1 : 1$",
+        "$1 : 10$",
+        "$10 : 1$",
+        "$1 : 2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The magnetic field is along $Z$ with magnitude $B = \\frac{E}{c}$. Since the charge moves along $Y$ (perpendicular to $\\vec{B}$):</p>$$\\frac{F_e}{F_m} = \\frac{qE}{qvB} = \\frac{E}{v(E/c)} = \\frac{c}{v} = \\frac{3 \\times 10^8}{3 \\times 10^7} = 10 : 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (29 Jan Shift 1)",
+      "questionHtml": "<p>Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).</p><p>Assertion (A): Electromagnetic waves carry energy but not momentum.<br/>Reason (R): Mass of a photon is zero.</p><p>In the light of the above statements, choose the correct answer from the options given below:</p>",
+      "options": [
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true but (R) is not the correct explanation of (A)",
+        "Assertion (A) is false but Reason (R) is true",
+        "Assertion (A) is true but Reason (R) is false"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Electromagnetic waves carry both energy $E$ and linear momentum $p = \\frac{E}{c}$, so Assertion (A) is false. The rest mass of a photon is zero, so Reason (R) is true:</p>$$\\text{Assertion (A) is false but Reason (R) is true}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (28 Jan Shift 1)",
+      "questionHtml": "Due to presence of an em-wave whose electric component is given by $E = 100\\sin(\\omega t - kx)\\text{ N C}^{-1}$, a cylinder of length $200\\text{ cm}$ holds certain amount of em-energy inside it. If another cylinder of same length but half diameter than previous one holds same amount of em-energy, the magnitude of the electric field of the corresponding em-wave should be modified as",
+      "options": [
+        "$400\\sin(\\omega t - kx)\\text{ N C}^{-1}$",
+        "$200\\sin(\\omega t - kx)\\text{ N C}^{-1}$",
+        "$50\\sin(\\omega t - kx)\\text{ N C}^{-1}$",
+        "$25\\sin(\\omega t - kx)\\text{ N C}^{-1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Total average EM energy inside a cylinder of volume $V = \\frac{\\pi d^2}{4}L$ is $U = \\frac{1}{2}\\varepsilon_0 E_0^2 V \\propto E_0^2 d^2$. Keeping $U$ and $L$ constant:</p>$$E_0' d' = E_0 d \\implies E_0' = E_0\\frac{d}{d/2} = 2E_0 = 200\\text{ N C}^{-1}$$$$200\\sin(\\omega t - kx)\\text{ N C}^{-1}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (08 Apr Shift 1)",
+      "questionHtml": "Average force exerted on a non-reflecting surface at normal incidence is $2.4 \\times 10^{-4}\\text{ N}$. If $360\\text{ W/cm}^2$ is the light energy flux during span of $1\\text{ hour } 30\\text{ minutes}$, then the area of the surface is:",
+      "options": [
+        "$0.2\\text{ m}^2$",
+        "$20\\text{ m}^2$",
+        "$0.1\\text{ m}^2$",
+        "$0.02\\text{ m}^2$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For a non-reflecting (absorbing) surface at normal incidence, $F = \\frac{IA}{c}$. With $I = 360\\text{ W/cm}^2 = 3.6 \\times 10^6\\text{ W/m}^2$:</p>$$A = \\frac{Fc}{I} = \\frac{2.4 \\times 10^{-4} \\times 3 \\times 10^8}{3.6 \\times 10^6} = \\frac{7.2 \\times 10^4}{3.6 \\times 10^6} = 0.02\\text{ m}^2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (06 Apr Shift 2)",
+      "questionHtml": "In the given electromagnetic wave $E_y = 600\\sin(\\omega t - kx)\\text{ V m}^{-1}$, intensity of the associated light beam is (in $\\text{W/m}^2$): (Given $\\epsilon_0 = 9 \\times 10^{-12}\\text{ C}^2\\text{ N}^{-1}\\text{ m}^{-2}$)",
+      "options": [
+        "$243$",
+        "$729$",
+        "$972$",
+        "$486$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Average intensity of a plane electromagnetic wave is:</p>$$I = \\frac{1}{2}\\varepsilon_0 c E_0^2 = \\frac{1}{2}(9 \\times 10^{-12})(3 \\times 10^8)(600)^2 = 486\\text{ W/m}^2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (30 Jan Shift 2)",
+      "questionHtml": "A point source of $100\\text{ W}$ emits light with $5\\%$ efficiency. At a distance of $5\\text{ m}$ from the source, the intensity produced by the electric field component is:",
+      "options": [
+        "$\\dfrac{1}{2\\pi}\\text{ }\\dfrac{\\text{W}}{\\text{m}^2}$",
+        "$\\dfrac{1}{40\\pi}\\text{ }\\dfrac{\\text{W}}{\\text{m}^2}$",
+        "$\\dfrac{1}{10\\pi}\\text{ }\\dfrac{\\text{W}}{\\text{m}^2}$",
+        "$\\dfrac{1}{20}\\text{ }\\dfrac{\\text{W}}{\\text{m}^2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Radiated light power is $P = 0.05 \\times 100 = 5\\text{ W}$. Total intensity at distance $r = 5\\text{ m}$:</p>$$I = \\frac{P}{4\\pi r^2} = \\frac{5}{4\\pi(25)} = \\frac{1}{20\\pi}\\text{ W/m}^2$$<p>Since energy is shared equally between the electric and magnetic field components:</p>$$I_E = \\frac{I}{2} = \\frac{1}{40\\pi}\\text{ W/m}^2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 2)",
+      "questionHtml": "<p>Arrange the following in the ascending order of wavelength ($\\lambda$):</p><p>(A) Microwaves ($\\lambda_1$)<br/>(B) Ultraviolet rays ($\\lambda_2$)<br/>(C) Infrared rays ($\\lambda_3$)<br/>(D) X-rays ($\\lambda_4$)</p><p>Choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "$\\lambda_4 < \\lambda_3 < \\lambda_2 < \\lambda_1$",
+        "$\\lambda_3 < \\lambda_4 < \\lambda_2 < \\lambda_1$",
+        "$\\lambda_4 < \\lambda_3 < \\lambda_1 < \\lambda_2$",
+        "$\\lambda_4 < \\lambda_2 < \\lambda_3 < \\lambda_1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Ordering by increasing wavelength across the electromagnetic spectrum (X-rays $<$ UV $<$ IR $<$ Microwaves):</p>$$\\lambda_4 < \\lambda_2 < \\lambda_3 < \\lambda_1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (08 Apr Shift 2)",
+      "questionHtml": "The waves emitted when a metal target is bombarded with high energy electrons are",
+      "options": [
+        "Microwaves",
+        "Infrared rays",
+        "X-rays",
+        "Radio Waves"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>When high-energy electrons decelerate suddenly upon striking a heavy metal target, the emitted electromagnetic radiation is:</p>$$\\text{X-rays}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (05 Apr Shift 1)",
+      "questionHtml": "Light emerges out of a convex lens when a source of light kept at its focus. The shape of wavefront of the light is:",
+      "options": [
+        "both spherical and cylindrical",
+        "plane",
+        "spherical",
+        "cylindrical"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>A point source at the focus of a convex lens emerges as a parallel beam of rays. The surface perpendicular to parallel rays is a:</p>$$\\text{plane wavefront}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 1)",
+      "questionHtml": "Two plane polarized light waves combine at a certain point whose electric field components are $E_1 = E_0\\sin\\omega t$ and $E_2 = E_0\\sin\\!\\left(\\omega t + \\dfrac{\\pi}{3}\\right)$. Find the amplitude of the resultant wave.",
+      "options": [
+        "$0.9E_0$",
+        "$E_0$",
+        "$1.7E_0$",
+        "$3.4E_0$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Using phasor addition with phase difference $\\phi = \\frac{\\pi}{3}$:</p>$$E_{\\text{net}} = \\sqrt{E_0^2 + E_0^2 + 2E_0^2\\cos\\frac{\\pi}{3}} = \\sqrt{3}\\,E_0 \\approx 1.7E_0$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (3 Apr Shift 2)",
+      "questionHtml": "Two monochromatic light beams have intensities in the ratio $1 : 9$. An interference pattern is obtained by these beams. The ratio of the intensities of maximum to minimum is",
+      "options": [
+        "$8 : 1$",
+        "$9 : 1$",
+        "$3 : 1$",
+        "$4 : 1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since $\\frac{I_1}{I_2} = \\frac{1}{9}$, the amplitude ratio is $\\frac{a_1}{a_2} = \\frac{1}{3}$:</p>$$\\frac{I_{\\max}}{I_{\\min}} = \\left(\\frac{a_1 + a_2}{a_2 - a_1}\\right)^2 = \\left(\\frac{1 + 3}{3 - 1}\\right)^2 = 4 : 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (29 Jan Shift 1)",
+      "questionHtml": "<p>In a double slit experiment shown in figure, when light of wavelength $400\\text{ nm}$ is used, dark fringe is observed at $P$. If $D = 0.2\\text{ m}$, the minimum distance between the slits $S_1$ and $S_2$ is $\\alpha\\text{ mm}$. Write the value of $10\\alpha$ to the nearest integer.</p><p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /></p>",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The path difference between the upper path ($\\text{Source} \\to S_1 \\to P$) and the lower path ($\\text{Source} \\to S_2 \\to P$) is:</p>$$\\Delta x = 2\\left(\\sqrt{D^2 + d^2} - D\\right) \\approx \\frac{d^2}{D}$$<p>For the first dark fringe ($\\Delta x = \\frac{\\lambda}{2}$):</p>$$d = \\sqrt{\\frac{D\\lambda}{2}} = \\sqrt{\\frac{0.2 \\times 400 \\times 10^{-9}}{2}} = 2 \\times 10^{-4}\\text{ m} = 0.2\\text{ mm}$$$$10\\alpha = 10 \\times 0.2 = 2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "In a Young's double slit experiment, the slits are separated by $0.2\\text{ mm}$. If the slits separation is increased to $0.4\\text{ mm}$, the percentage change of the fringe width is:",
+      "options": [
+        "$0\\%$",
+        "$100\\%$",
+        "$50\\%$",
+        "$25\\%$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Fringe width $\\beta = \\frac{\\lambda D}{d}$ is inversely proportional to $d$. Doubling $d$ from $0.2\\text{ mm}$ to $0.4\\text{ mm}$ halves $\\beta$:</p>$$\\frac{\\beta - \\beta'}{\\beta} \\times 100\\% = \\frac{1 - 1/2}{1} \\times 100\\% = 50\\%$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 1)",
+      "questionHtml": "The Young's double slit interference experiment is performed using light consisting of $480\\text{ nm}$ and $600\\text{ nm}$ wavelengths to form interference patterns. The least number of the bright fringes of $480\\text{ nm}$ light that are required for the first coincidence with the bright fringes formed by $600\\text{ nm}$ light is",
+      "options": [
+        "$5$",
+        "$4$",
+        "$6$",
+        "$8$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For coincidence of bright fringes, $n_1\\lambda_1 = n_2\\lambda_2$:</p>$$\\frac{n_1}{n_2} = \\frac{\\lambda_2}{\\lambda_1} = \\frac{600}{480} = \\frac{5}{4} \\implies n_1 = 5$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 2)",
+      "questionHtml": "Monochromatic light of wavelength $500\\text{ nm}$ is used in Young's double slit experiment. An interference pattern is obtained on a screen. When one of the slits is covered with a very thin glass plate (refractive index $= 1.5$), the central maximum is shifted to a position previously occupied by the $4^{\\text{th}}$ bright fringe. The thickness of the glass-plate is _____ $\\mu\\text{m}$.",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Equating the optical path shift introduced by the glass slab to $4\\lambda$:</p>$$(\\mu - 1)t = 4\\lambda \\implies t = \\frac{4 \\times 500\\text{ nm}}{1.5 - 1} = 4000\\text{ nm} = 4\\,\\mu\\text{m}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2020 (03 Sep Shift 1)",
+      "questionHtml": "In a Young's double slit experiment, light of $500\\text{ nm}$ is used to produce an interference pattern. When the distance between the slits is $0.05\\text{ mm}$, the angular width (in degree) of the fringes formed on the distant screen is close to:",
+      "options": [
+        "$0.17^\\circ$",
+        "$0.57^\\circ$",
+        "$1.7^\\circ$",
+        "$0.07^\\circ$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Angular fringe width in radians is $\\theta = \\frac{\\lambda}{d}$:</p>$$\\theta = \\frac{500 \\times 10^{-9}}{0.05 \\times 10^{-3}} = 0.01\\text{ rad} = 0.01 \\times \\frac{180^\\circ}{\\pi} \\approx 0.57^\\circ$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 2)",
+      "questionHtml": "In a Young's double slit experiment, two slits are located $1.5\\text{ mm}$ apart. The distance of screen from slits is $2\\text{ m}$ and the wavelength of the source is $400\\text{ nm}$. If the $20$ maxima of the double slit pattern are contained within the centre maximum of the single slit diffraction pattern, then the width of each slit is $x \\times 10^{-3}\\text{ cm}$, where $x$-value is",
+      "correctAnswer": 15,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Equating the angular width of the central diffraction maximum ($\\frac{2\\lambda}{a}$) to $20$ double-slit fringe angular widths ($20\\frac{\\lambda}{d}$):</p>$$\\frac{2\\lambda}{a} = 20\\frac{\\lambda}{d} \\implies a = \\frac{d}{10} = \\frac{1.5\\text{ mm}}{10} = 0.15\\text{ mm} = 15 \\times 10^{-3}\\text{ cm}$$$$x = 15$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (2 Apr Shift 1)",
+      "questionHtml": "If the measured angular separation between the second minimum to the left of the central maximum and the third minimum to the right of the central maximum is $30^\\circ$ in a single slit diffraction pattern recorded using $628\\text{ nm}$ light, then the width of the slit is _____ $\\mu\\text{m}$.",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using the small-angle approximation $\\theta = \\frac{2\\lambda}{a} + \\frac{3\\lambda}{a} = \\frac{5\\lambda}{a}$ with $\\theta = 30^\\circ = \\frac{\\pi}{6}\\text{ rad}$:</p>$$a = \\frac{5\\lambda}{\\pi/6} = \\frac{30 \\times 628 \\times 10^{-9}}{3.14} = 6 \\times 10^{-6}\\text{ m} = 6\\,\\mu\\text{m}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 2)",
+      "questionHtml": "Two polarisers $P_1$ and $P_2$ are placed in such a way that the intensity of the transmitted light will be zero. A third polariser $P_3$ is inserted in between $P_1$ and $P_2$, at the particular angle between $P_2$ and $P_3$. The transmitted intensity of the light passing through all three polarisers is maximum. The angle between the polarisers $P_2$ and $P_3$ is:",
+      "options": [
+        "$\\dfrac{\\pi}{4}$",
+        "$\\dfrac{\\pi}{6}$",
+        "$\\dfrac{\\pi}{8}$",
+        "$\\dfrac{\\pi}{3}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Since $P_1 \\perp P_2$, if $P_3$ makes angle $\\theta$ with $P_2$ (and $\\frac{\\pi}{2} - \\theta$ with $P_1$), Malus's law gives:</p>$$I = \\frac{I_0}{2}\\sin^2\\theta\\cos^2\\theta = \\frac{I_0}{8}\\sin^2(2\\theta)$$<p>This is maximum when $\\sin(2\\theta) = 1$:</p>$$\\theta = \\frac{\\pi}{4}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (31 Jan Shift 2)",
+      "questionHtml": "When unpolarized light is incident at an angle of $60^\\circ$ on a transparent medium from air. The reflected ray is completely polarized. The angle of refraction in the medium is",
+      "options": [
+        "$30^\\circ$",
+        "$60^\\circ$",
+        "$90^\\circ$",
+        "$45^\\circ$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>At Brewster's angle $i_p = 60^\\circ$, the reflected and refracted rays are perpendicular ($i_p + r = 90^\\circ$):</p>$$r = 90^\\circ - 60^\\circ = 30^\\circ$$",
+      "videoUrl": "https://www.youtube.com/watch?v=euuEdU4b4PM"
+    }
+  ]
+}
