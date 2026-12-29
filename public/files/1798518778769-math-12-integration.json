@@ -1,0 +1,365 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-12-integration",
+  "title": "12. Integration",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Integration",
+    "Indefinite Integration",
+    "Definite Integration",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Integration"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "If $\\int e^x \\left(\\frac{x\\sin^{-1} x}{\\sqrt{1 - x^2}} + \\frac{\\sin^{-1} x}{(1 - x^2)^{3/2}} + \\frac{x}{1 - x^2}\\right) dx = g(x) + C$, where $C$ is the constant of integration, then $g\\left(\\frac{1}{2}\\right)$ equals:",
+      "options": [
+        "$\\frac{\\pi}{4}\\sqrt{\\frac{e}{3}}$",
+        "$\\frac{\\pi}{6}\\sqrt{\\frac{e}{3}}$",
+        "$\\frac{\\pi}{4}\\sqrt{\\frac{e}{2}}$",
+        "$\\frac{\\pi}{6}\\sqrt{\\frac{e}{2}}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Let $h(x) = \\frac{x\\sin^{-1} x}{\\sqrt{1 - x^2}}$ and differentiate it:</p>$$h'(x) = \\frac{\\sin^{-1} x}{\\sqrt{1 - x^2}} + \\frac{x}{1 - x^2} + \\frac{x^2\\sin^{-1} x}{(1 - x^2)^{3/2}} = \\frac{\\sin^{-1} x}{(1 - x^2)^{3/2}} + \\frac{x}{1 - x^2}$$<p>Applying the identity $\\int e^x(h(x) + h'(x))\\,dx = e^x h(x) + C$:</p>$$g(x) = \\frac{x e^x \\sin^{-1} x}{\\sqrt{1 - x^2}}$$<p>Evaluating at $x = \\frac{1}{2}$:</p>$$g\\left(\\frac{1}{2}\\right) = \\frac{\\frac{1}{2}\\cdot e^{1/2}\\cdot \\frac{\\pi}{6}}{\\frac{\\sqrt{3}}{2}} = \\frac{\\pi}{6}\\sqrt{\\frac{e}{3}}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 April, 2025 (II)",
+      "questionHtml": "If $\\int \\left(\\frac{1}{x} + \\frac{1}{x^3}\\right)\\left(\\sqrt[23]{3x^{-24} + x^{-26}}\\right) dx = -\\frac{\\alpha}{3(\\alpha + 1)}\\left(3x^\\beta + x^\\gamma\\right)^{\\frac{\\alpha + 1}{\\alpha}} + C$, $x > 0$, $(\\alpha, \\beta, \\gamma \\in \\mathbb{Z})$, where $C$ is the constant of integration, then $\\alpha + \\beta + \\gamma$ is equal to ________.",
+      "correctAnswer": 19,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Factoring $x^{-23}$ out of the $23$rd root:</p>$$\\int \\left(\\frac{1}{x} + \\frac{1}{x^3}\\right) x^{-1}\\left(3x^{-1} + x^{-3}\\right)^{1/23} dx = \\int \\left(x^{-2} + x^{-4}\\right)\\left(3x^{-1} + x^{-3}\\right)^{1/23} dx$$<p>Substitute $t = 3x^{-1} + x^{-3}$, so that $dt = -3\\left(x^{-2} + x^{-4}\\right) dx$:</p>$$-\\frac{1}{3}\\int t^{1/23}\\,dt = -\\frac{1}{3}\\cdot\\frac{23}{24}\\left(3x^{-1} + x^{-3}\\right)^{24/23} + C$$<p>Comparing coefficients gives $\\alpha = 23$, $\\beta = -1$, and $\\gamma = -3$:</p>$$\\alpha + \\beta + \\gamma = 23 - 1 - 3 = 19$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "If $f(x) = \\int \\frac{1}{x^{1/4}\\left(1 + x^{1/4}\\right)} dx$, $f(0) = -6$, then $f(1)$ is equal to:",
+      "options": [
+        "$4(\\log_e 2 - 2)$",
+        "$2 - \\log_{e^2} 2$",
+        "$\\log_e 2 + 2$",
+        "$4(\\log_e 2 + 2)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Substitute $t = x^{1/4}$, so $x = t^4$ and $dx = 4t^3\\,dt$:</p>$$f(x) = \\int \\frac{4t^3}{t(1 + t)}\\,dt = 4\\int \\frac{t^2}{1 + t}\\,dt = 4\\int \\left(t - 1 + \\frac{1}{1 + t}\\right) dt$$<p>Integrating with respect to $t$ and using $f(0) = -6$ to get $C = -6$:</p>$$f(x) = 4\\left(\\frac{t^2}{2} - t + \\log_e|1 + t|\\right) - 6$$<p>Evaluating at $x = 1$ ($t = 1$):</p>$$f(1) = 4\\left(\\frac{1}{2} - 1 + \\log_e 2\\right) - 6 = 4(\\log_e 2 - 2)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "Let $I(x) = \\int \\frac{dx}{(x - 11)^{\\frac{11}{13}}(x + 15)^{\\frac{15}{13}}}$. If $I(37) - I(24) = \\frac{1}{4}\\left(\\frac{1}{b^{\\frac{1}{13}}} - \\frac{1}{c^{\\frac{1}{13}}}\\right)$, $b, c \\in \\mathbb{N}$, then $3(b + c)$ is equal to:",
+      "options": [
+        "22",
+        "39",
+        "40",
+        "26"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Rewriting the integrand to isolate a substitution variable:</p>$$I(x) = \\int \\left(\\frac{x - 11}{x + 15}\\right)^{-11/13} \\frac{dx}{(x + 15)^2}$$<p>Let $t = \\frac{x - 11}{x + 15}$, so that $dt = \\frac{26}{(x + 15)^2}\\,dx$:</p>$$I(x) = \\frac{1}{26}\\int t^{-11/13}\\,dt = \\frac{1}{26}\\cdot\\frac{13}{2}\\,t^{2/13} = \\frac{1}{4}\\left(\\frac{x - 11}{x + 15}\\right)^{2/13}$$<p>Computing $I(37) - I(24)$:</p>$$I(37) - I(24) = \\frac{1}{4}\\left[\\left(\\frac{26}{52}\\right)^{2/13} - \\left(\\frac{13}{39}\\right)^{2/13}\\right] = \\frac{1}{4}\\left(\\frac{1}{4^{1/13}} - \\frac{1}{9^{1/13}}\\right)$$<p>Thus $b = 4$ and $c = 9$:</p>$$3(b + c) = 3(4 + 9) = 39$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2024 (I)",
+      "questionHtml": "Let $I(x) = \\int \\frac{6}{\\sin^2 x(1 - \\cot x)^2}\\,dx$. If $I(0) = 3$, then $I\\left(\\frac{\\pi}{12}\\right)$ is equal to:",
+      "options": [
+        "$2\\sqrt{3}$",
+        "$\\sqrt{3}$",
+        "$3\\sqrt{3}$",
+        "$6\\sqrt{3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let $t = 1 - \\cot x$, so that $dt = \\operatorname{cosec}^2 x\\,dx = \\frac{dx}{\\sin^2 x}$:</p>$$I(x) = \\int \\frac{6}{t^2}\\,dt = -\\frac{6}{1 - \\cot x} + C = \\frac{6\\sin x}{\\cos x - \\sin x} + C$$<p>Using $I(0) = 3$, we get $C = 3$. Substituting $x = \\frac{\\pi}{12}$ (with $\\cot\\frac{\\pi}{12} = 2 + \\sqrt{3}$):</p>$$I\\left(\\frac{\\pi}{12}\\right) = -\\frac{6}{1 - (2 + \\sqrt{3})} + 3 = \\frac{6}{\\sqrt{3} + 1} + 3 = 3(\\sqrt{3} - 1) + 3 = 3\\sqrt{3}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2025 (II)",
+      "questionHtml": "The integral $\\int_{-1}^{\\frac{3}{2}} \\left(|\\pi^2 x \\sin(\\pi x)|\\right) dx$ is equal to:",
+      "options": [
+        "$3 + 2\\pi$",
+        "$4 + \\pi$",
+        "$1 + 3\\pi$",
+        "$2 + 3\\pi$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Note that $x\\sin(\\pi x) \\ge 0$ on $[-1, 1]$ and $x\\sin(\\pi x) \\le 0$ on $\\left[1, \\frac{3}{2}\\right]$. Let $t = \\pi x$ ($dt = \\pi\\,dx$):</p>$$I = \\int_{-\\pi}^{\\pi} |t\\sin t|\\,dt - \\int_{\\pi}^{3\\pi/2} t\\sin t\\,dt = 2\\int_{0}^{\\pi} t\\sin t\\,dt - \\int_{\\pi}^{3\\pi/2} t\\sin t\\,dt$$<p>Using the antiderivative $\\int t\\sin t\\,dt = -t\\cos t + \\sin t$:</p>$$I = 2\\Big[-t\\cos t + \\sin t\\Big]_{0}^{\\pi} - \\Big[-t\\cos t + \\sin t\\Big]_{\\pi}^{3\\pi/2} = 2(\\pi) - (-1 - \\pi) = 1 + 3\\pi$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2025 (II)",
+      "questionHtml": "$4\\int_{0}^{1} \\left(\\frac{1}{\\sqrt{3 + x^2} + \\sqrt{1 + x^2}}\\right) dx - 3\\log_e(\\sqrt{3})$ is equal to:",
+      "options": [
+        "$2 + \\sqrt{2} + \\log_e(1 + \\sqrt{2})$",
+        "$2 - \\sqrt{2} - \\log_e(1 + \\sqrt{2})$",
+        "$2 + \\sqrt{2} - \\log_e(1 + \\sqrt{2})$",
+        "$2 - \\sqrt{2} + \\log_e(1 + \\sqrt{2})$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Rationalizing the denominator inside the integral:</p>$$4\\int_{0}^{1} \\frac{\\sqrt{3 + x^2} - \\sqrt{1 + x^2}}{2}\\,dx = 2\\int_{0}^{1} \\left(\\sqrt{3 + x^2} - \\sqrt{1 + x^2}\\right) dx$$<p>Applying $\\int \\sqrt{a^2 + x^2}\\,dx = \\frac{x}{2}\\sqrt{a^2 + x^2} + \\frac{a^2}{2}\\log_e\\left(x + \\sqrt{a^2 + x^2}\\right)$:</p>$$\\left[x\\sqrt{3 + x^2} + 3\\log_e\\left(x + \\sqrt{3 + x^2}\\right) - x\\sqrt{1 + x^2} - \\log_e\\left(x + \\sqrt{1 + x^2}\\right)\\right]_{0}^{1}$$<p>Evaluating at the limits and subtracting $3\\log_e(\\sqrt{3})$:</p>$$2 + 3\\log_e 3 - \\sqrt{2} - \\log_e(1 + \\sqrt{2}) - 3\\log_e\\sqrt{3} - 3\\log_e\\sqrt{3} = 2 - \\sqrt{2} - \\log_e(1 + \\sqrt{2})$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (I)",
+      "questionHtml": "Let for $f(x) = 7\\tan^8 x + 7\\tan^6 x - 3\\tan^4 x - 3\\tan^2 x$, $I_1 = \\int_{0}^{\\pi/4} f(x)\\,dx$ and $I_2 = \\int_{0}^{\\pi/4} x f(x)\\,dx$. Then $7I_1 + 12I_2$ is equal to:",
+      "options": [
+        "2",
+        "1",
+        "$2\\pi$",
+        "$\\pi$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Factoring out $\\sec^2 x = 1 + \\tan^2 x$ from $f(x)$:</p>$$f(x) = \\left(7\\tan^6 x - 3\\tan^2 x\\right)(1 + \\tan^2 x) = \\frac{d}{dx}\\left(\\tan^7 x - \\tan^3 x\\right)$$<p>Evaluating $I_1$ directly:</p>$$I_1 = \\Big[\\tan^7 x - \\tan^3 x\\Big]_{0}^{\\pi/4} = (1 - 1) - 0 = 0$$<p>Integrating $I_2$ by parts:</p>$$I_2 = \\Big[x(\\tan^7 x - \\tan^3 x)\\Big]_{0}^{\\pi/4} - \\int_{0}^{\\pi/4} (\\tan^7 x - \\tan^3 x)\\,dx$$<p>Substituting $t = \\tan x$ or using $\\tan^7 x - \\tan^3 x = \\tan^3 x(\\tan^4 x - 1) = \\tan^3 x(\\tan^2 x - 1)\\sec^2 x$:</p>$$I_2 = -\\int_{0}^{1} (t^5 - t^3)\\,dt = -\\left(\\frac{1}{6} - \\frac{1}{4}\\right) = \\frac{1}{12} \\implies 7I_1 + 12I_2 = 0 + 1 = 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 April, 2024 (II)",
+      "questionHtml": "The value of the integral $\\int_{-1}^{2} \\log_e\\left(x + \\sqrt{x^2 + 1}\\right) dx$ is:",
+      "options": [
+        "$\\sqrt{5} - \\sqrt{2} + \\log_e\\left(\\frac{7 + 4\\sqrt{5}}{1 + \\sqrt{2}}\\right)$",
+        "$\\sqrt{5} - \\sqrt{2} + \\log_e\\left(\\frac{9 + 4\\sqrt{5}}{1 + \\sqrt{2}}\\right)$",
+        "$\\sqrt{2} - \\sqrt{5} + \\log_e\\left(\\frac{7 + 4\\sqrt{5}}{1 + \\sqrt{2}}\\right)$",
+        "$\\sqrt{2} - \\sqrt{5} + \\log_e\\left(\\frac{9 + 4\\sqrt{5}}{1 + \\sqrt{2}}\\right)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Integrating by parts with $u = \\log_e\\left(x + \\sqrt{x^2 + 1}\\right)$ and $dv = dx$:</p>$$\\int \\log_e\\left(x + \\sqrt{x^2 + 1}\\right) dx = x\\log_e\\left(x + \\sqrt{x^2 + 1}\\right) - \\int \\frac{x}{\\sqrt{x^2 + 1}}\\,dx = x\\log_e\\left(x + \\sqrt{x^2 + 1}\\right) - \\sqrt{x^2 + 1}$$<p>Evaluating between $x = -1$ and $x = 2$:</p>$$\\left(2\\log_e(2 + \\sqrt{5}) - \\sqrt{5}\\right) - \\left(-\\log_e(\\sqrt{2} - 1) - \\sqrt{2}\\right)$$<p>Using $\\log_e(\\sqrt{2} - 1) = -\\log_e(1 + \\sqrt{2})$ and $(2 + \\sqrt{5})^2 = 9 + 4\\sqrt{5}$:</p>$$\\sqrt{2} - \\sqrt{5} + \\log_e\\left(\\frac{9 + 4\\sqrt{5}}{1 + \\sqrt{2}}\\right)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 April, 2024 (I)",
+      "questionHtml": "$\\int_{0}^{\\pi/4} \\frac{\\cos^2 x\\sin^2 x}{(\\cos^3 x + \\sin^3 x)^2}\\,dx$ is equal to:",
+      "options": [
+        "$1/6$",
+        "$1/3$",
+        "$1/12$",
+        "$1/9$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Dividing numerator and denominator by $\\cos^6 x$:</p>$$I = \\int_{0}^{\\pi/4} \\frac{\\tan^2 x\\sec^2 x}{(1 + \\tan^3 x)^2}\\,dx$$<p>Substituting $t = 1 + \\tan^3 x$, so that $dt = 3\\tan^2 x\\sec^2 x\\,dx$ and $t$ runs from $1$ to $2$:</p>$$I = \\frac{1}{3}\\int_{1}^{2} \\frac{dt}{t^2} = \\frac{1}{3}\\left[-\\frac{1}{t}\\right]_{1}^{2} = \\frac{1}{3}\\left(1 - \\frac{1}{2}\\right) = \\frac{1}{6}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 31 Jan, 2024 (I)",
+      "questionHtml": "If the integral $525\\int_{0}^{\\frac{\\pi}{2}} \\sin 2x\\cos^{\\frac{11}{2}} x\\left(1 + \\cos^{\\frac{5}{2}} x\\right)^{\\frac{1}{2}} dx$ is equal to $\\left(n\\sqrt{2} - 64\\right)$, then $n$ is equal to ________.",
+      "correctAnswer": 176,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Writing $\\sin 2x = 2\\sin x\\cos x$:</p>$$I = 1050\\int_{0}^{\\pi/2} \\sin x\\cos^{13/2} x\\left(1 + \\cos^{5/2} x\\right)^{1/2} dx$$<p>Substitute $t = \\cos^{5/2} x$, so $dt = -\\frac{5}{2}\\cos^{3/2} x\\sin x\\,dx$ and $\\cos^5 x = t^2$:</p>$$I = 420\\int_{0}^{1} t^2\\sqrt{1 + t}\\,dt$$<p>Let $u = 1 + t$ ($du = dt$, $u \\in [1, 2]$):</p>$$I = 420\\int_{1}^{2} (u - 1)^2 u^{1/2}\\,du = 420\\left[\\frac{2}{7}u^{7/2} - \\frac{4}{5}u^{5/2} + \\frac{2}{3}u^{3/2}\\right]_{1}^{2}$$<p>Simplifying the numerical value:</p>$$I = 120(8\\sqrt{2} - 1) - 336(4\\sqrt{2} - 1) + 280(2\\sqrt{2} - 1) = 176\\sqrt{2} - 64 \\implies n = 176$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2025 (II)",
+      "questionHtml": "Let $f(x)$ be a positive function and $I_1 = \\int_{-\\frac{1}{2}}^{1} 2x f(2x(1 - 2x))\\,dx$ and $I_2 = \\int_{-1}^{2} f(x(1 - x))\\,dx$. Then the value of $\\frac{I_2}{I_1}$ is equal to:",
+      "options": [
+        "9",
+        "6",
+        "12",
+        "4"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Substitute $t = 2x$ ($dx = \\frac{dt}{2}$) in $I_1$:</p>$$I_1 = \\frac{1}{2}\\int_{-1}^{2} t f(t(1 - t))\\,dt$$<p>Applying the property $\\int_{a}^{b} g(t)\\,dt = \\int_{a}^{b} g(a + b - t)\\,dt$ with $a + b = 1$:</p>$$I_1 = \\frac{1}{2}\\int_{-1}^{2} (1 - t)f(t(1 - t))\\,dt$$<p>Adding the two expressions for $I_1$:</p>$$2I_1 = \\frac{1}{2}\\int_{-1}^{2} f(t(1 - t))\\,dt = \\frac{1}{2}I_2 \\implies \\frac{I_2}{I_1} = 4$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 01 Feb, 2024 (II)",
+      "questionHtml": "The value of $\\int_{0}^{1} \\left(2x^3 - 3x^2 - x + 1\\right)^{\\frac{1}{3}} dx$ is equal to:",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "$-1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $g(x) = 2x^3 - 3x^2 - x + 1$ and apply King's property $x \\to 1 - x$:</p>$$g(1 - x) = 2(1 - x)^3 - 3(1 - x)^2 - (1 - x) + 1 = -2x^3 + 3x^2 + x - 1 = -g(x)$$<p>Since the cube root is an odd function:</p>$$I = \\int_{0}^{1} \\big(g(1 - x)\\big)^{1/3} dx = -\\int_{0}^{1} \\big(g(x)\\big)^{1/3} dx = -I \\implies 2I = 0 \\implies I = 0$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 26 July, 2022 (II)",
+      "questionHtml": "$\\int_{0}^{20\\pi} \\left(|\\sin x| + |\\cos x|\\right)^2 dx$ is equal to:",
+      "options": [
+        "$10(\\pi + 4)$",
+        "$10(\\pi + 2)$",
+        "$20(\\pi - 2)$",
+        "$20(\\pi + 2)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Expanding the square gives $1 + |\\sin 2x|$, which is periodic with period $\\frac{\\pi}{2}$:</p>$$\\int_{0}^{20\\pi} (1 + |\\sin 2x|)\\,dx = 40\\int_{0}^{\\pi/2} (1 + \\sin 2x)\\,dx$$<p>Evaluating the integral over $\\left[0, \\frac{\\pi}{2}\\right]$:</p>$$40\\left[x - \\frac{\\cos 2x}{2}\\right]_{0}^{\\pi/2} = 40\\left(\\frac{\\pi}{2} + 1\\right) = 20(\\pi + 2)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 April, 2019 (II)",
+      "questionHtml": "The value of the integral $\\int_{0}^{1} x\\cot^{-1}\\left(1 - x^2 + x^4\\right) dx$ is:",
+      "options": [
+        "$\\frac{\\pi}{4} - \\frac{1}{2}\\log_e 2$",
+        "$\\frac{\\pi}{4} - \\log_e 2$",
+        "$\\frac{\\pi}{2} - \\log_e 2$",
+        "$\\frac{\\pi}{2} - \\frac{1}{2}\\log_e 2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Substitute $t = x^2$, so $x\\,dx = \\frac{dt}{2}$ and convert $\\cot^{-1}$ to $\\tan^{-1}$:</p>$$I = \\frac{1}{2}\\int_{0}^{1} \\tan^{-1}\\left(\\frac{t - (t - 1)}{1 + t(t - 1)}\\right) dt = \\frac{1}{2}\\int_{0}^{1} \\left[\\tan^{-1} t - \\tan^{-1}(t - 1)\\right] dt$$<p>Using $\\int_{0}^{1} \\tan^{-1}(t - 1)\\,dt = -\\int_{0}^{1} \\tan^{-1} t\\,dt$ (by substituting $u = 1 - t$):</p>$$I = \\int_{0}^{1} \\tan^{-1} t\\,dt = \\left[t\\tan^{-1} t - \\frac{1}{2}\\log_e(1 + t^2)\\right]_{0}^{1} = \\frac{\\pi}{4} - \\frac{1}{2}\\log_e 2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Let $f$ be a real valued continuous function defined on the positive real axis such that $g(x) = \\int_{0}^{x} t f(t)\\,dt$. If $g(x^3) = x^6 + x^7$, then the value of $\\sum_{r=1}^{15} f(r^3)$ is:",
+      "options": [
+        "270",
+        "340",
+        "320",
+        "310"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Differentiating $g(x^3) = x^6 + x^7$ with respect to $x$:</p>$$3x^2 g'(x^3) = 6x^5 + 7x^6 \\implies g'(x^3) = 2x^3 + \\frac{7}{3}x^4$$<p>From the fundamental theorem of calculus, $g'(u) = u f(u)$, so $g'(x^3) = x^3 f(x^3)$:</p>$$f(x^3) = 2 + \\frac{7}{3}x$$<p>Summing from $r = 1$ to $15$:</p>$$\\sum_{r=1}^{15} \\left(2 + \\frac{7}{3}r\\right) = 30 + \\frac{7}{3}\\cdot\\frac{15 \\times 16}{2} = 30 + 280 = 310$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "Let for some function $y = f(x)$, $\\int_{0}^{x} t f(t)\\,dt = x^2 f(x)$, $x > 0$ and $f(2) = 3$. Then $f(6)$ is equal to:",
+      "options": [
+        "1",
+        "3",
+        "6",
+        "2"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Differentiating both sides with respect to $x$:</p>$$x f(x) = 2x f(x) + x^2 f'(x) \\implies \\frac{f'(x)}{f(x)} = -\\frac{1}{x}$$<p>Integrating both sides gives $x f(x) = K$. Using $f(2) = 3$, we get $K = 6$:</p>$$f(6) = \\frac{6}{6} = 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 April, 2024 (II)",
+      "questionHtml": "$\\lim_{x \\to \\frac{\\pi}{2}} \\left(\\frac{\\int_{x^3}^{(\\pi/2)^3} \\left(\\sin\\left(2t^{1/3}\\right) + \\cos\\left(t^{1/3}\\right)\\right) dt}{\\left(x - \\frac{\\pi}{2}\\right)^2}\\right)$ is equal to:",
+      "options": [
+        "$\\frac{5\\pi^2}{9}$",
+        "$\\frac{9\\pi^2}{8}$",
+        "$\\frac{11\\pi^2}{10}$",
+        "$\\frac{3\\pi^2}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>This is a $\\frac{0}{0}$ indeterminate form. Applying L'Hôpital's rule with Newton–Leibniz differentiation:</p>$$\\lim_{x \\to \\pi/2} \\frac{-3x^2\\left(\\sin 2x + \\cos x\\right)}{2\\left(x - \\frac{\\pi}{2}\\right)}$$<p>Since $\\sin 2x + \\cos x = \\cos x(2\\sin x + 1)$, substitute $x \\to \\frac{\\pi}{2}$ in the non-zero factors:</p>$$\\frac{-3\\left(\\frac{\\pi}{2}\\right)^2 (2 + 1)}{2} \\cdot \\lim_{x \\to \\pi/2} \\frac{\\cos x}{x - \\frac{\\pi}{2}} = -\\frac{9\\pi^2}{8}\\cdot(-1) = \\frac{9\\pi^2}{8}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 13 April, 2023 (I)",
+      "questionHtml": "Let for $x \\in \\mathbb{R}$, $S_0(x) = x$, $S_k(x) = C_k x + k\\int_{0}^{x} S_{k-1}(t)\\,dt$ where $C_0 = 1$, $C_k = 1 - \\int_{0}^{1} S_{k-1}(x)\\,dx$, $k = 1, 2, 3, \\ldots$. Then $S_2(3) + 6C_3$ is equal to ________.",
+      "correctAnswer": 18,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Computing $C_1$ and $S_1(x)$ from $S_0(x) = x$:</p>$$C_1 = 1 - \\int_{0}^{1} x\\,dx = \\frac{1}{2} \\implies S_1(x) = \\frac{x}{2} + \\int_{0}^{x} t\\,dt = \\frac{x}{2} + \\frac{x^2}{2}$$<p>Computing $C_2$ and $S_2(x)$:</p>$$C_2 = 1 - \\int_{0}^{1} \\left(\\frac{x}{2} + \\frac{x^2}{2}\\right) dx = 1 - \\frac{5}{12} = \\frac{7}{12} \\implies S_2(x) = \\frac{7}{12}x + \\frac{x^2}{2} + \\frac{x^3}{3}$$<p>Evaluating $S_2(3)$ and $C_3$:</p>$$S_2(3) = \\frac{7}{4} + \\frac{9}{2} + 9 = \\frac{61}{4}, \\qquad C_3 = 1 - \\int_{0}^{1} S_2(x)\\,dx = 1 - \\frac{13}{24} = \\frac{11}{24}$$<p>Adding $S_2(3)$ and $6C_3$:</p>$$S_2(3) + 6C_3 = \\frac{61}{4} + \\frac{11}{4} = \\frac{72}{4} = 18$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "If $I(m, n) = \\int_{0}^{1} x^{m-1}(1 - x)^{n-1}\\,dx$, $m, n > 0$, then $I(9, 14) + I(10, 13)$ is:",
+      "options": [
+        "$I(19, 27)$",
+        "$I(9, 1)$",
+        "$I(1, 13)$",
+        "$I(9, 13)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Combining the two integrals under a single integral sign:</p>$$I(9, 14) + I(10, 13) = \\int_{0}^{1} \\left[x^8(1 - x)^{13} + x^9(1 - x)^{12}\\right] dx$$<p>Factoring out $x^8(1 - x)^{12}$:</p>$$\\int_{0}^{1} x^8(1 - x)^{12}\\big[(1 - x) + x\\big]\\,dx = \\int_{0}^{1} x^8(1 - x)^{12}\\,dx = I(9, 13)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KVdep1eSXy8"
+    }
+  ]
+}
