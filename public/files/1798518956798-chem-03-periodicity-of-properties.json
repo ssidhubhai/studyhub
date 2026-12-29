@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-03-periodicity-of-properties",
+  "title": "03. Periodicity of Properties",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "Periodicity of Properties",
+    "Inorganic Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Periodicity of Properties"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "Given below are two statements about X-ray spectra of elements:<br>Statement (I): A plot of $\\sqrt{\\nu}$ ($\\nu =$ frequency of X-rays emitted) vs atomic mass is a straight line.<br>Statement (II): A plot of $\\nu$ ($\\nu =$ frequency of X-rays emitted) vs atomic number is a straight line.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>According to Moseley's law for characteristic X-ray spectra:</p>$$\\sqrt{\\nu} = a(Z - b)$$<p>Here $\\sqrt{\\nu}$ varies linearly with atomic number $Z$, not atomic mass (so Statement I is false), and $\\nu$ varies quadratically with $Z$ (so Statement II is also false).</p>$$\\text{Both Statement I and Statement II are false}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "Match the LIST-I with LIST-II.<table style='border-collapse:collapse;width:100%;margin:10px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;background:#f1f5f9;'>List-I (Family)</th><th style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;background:#f1f5f9;'>List-II (Symbol of Element)</th></tr></thead><tbody><tr><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>A. Pnicogen (group 15)</td><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>I. Ts</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>B. Chalcogen</td><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>II. Og</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>C. Halogen</td><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>III. Lv</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>D. Noble gas</td><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>IV. Mc</td></tr></tbody></table>Choose the correct answer from the options given below:",
+      "options": [
+        "A-IV, B-I, C-II, D-III",
+        "A-IV, B-III, C-I, D-II",
+        "A-III, B-I, C-IV, D-II",
+        "A-II, B-III, C-IV, D-I"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Match the 7th-period $p$-block superheavy elements with their respective groups:</p>$$\\mathrm{Mc}\\;(Z=115):\\;\\text{Group 15 (Pnicogen)}, \\quad \\mathrm{Lv}\\;(Z=116):\\;\\text{Group 16 (Chalcogen)}$$$$\\mathrm{Ts}\\;(Z=117):\\;\\text{Group 17 (Halogen)}, \\quad \\mathrm{Og}\\;(Z=118):\\;\\text{Group 18 (Noble gas)}$$<p>Thus A-IV, B-III, C-I, D-II.</p>$$\\text{A-IV, B-III, C-I, D-II}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 30 Jan, 2024 (I)",
+      "questionHtml": "If IUPAC name of an element is \"Unununium\" then the element belongs to $n$th group of periodic table. The value of $n$ is ______.",
+      "correctAnswer": 11,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Decode the IUPAC systematic digits: $\\text{un} = 1$, $\\text{un} = 1$, $\\text{un} = 1$, giving atomic number $Z = 111$ (Roentgenium, $\\mathrm{Rg}$).</p>$$\\mathrm{Rg}\\;(Z = 111): \\; [\\mathrm{Rn}]\\,5f^{14}\\,6d^{10}\\,7s^{1}$$<p>Being the coinage-metal congener below $\\mathrm{Cu}, \\mathrm{Ag}, \\mathrm{Au}$, it lies in group $11$.</p>$$n = 11$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 30 Jan, 2023 (I)",
+      "questionHtml": "Match List - I with List - II<table style='border-collapse:collapse;width:100%;margin:10px 0;font-size:0.95em;'><thead><tr><th style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;background:#f1f5f9;'>List-I (Atomic number)</th><th style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;background:#f1f5f9;'>List-II (Block of periodic table)</th></tr></thead><tbody><tr><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>(A) 37</td><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>I. p-block</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>(B) 78</td><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>II. d-block</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>(C) 52</td><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>III. f-block</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>(D) 65</td><td style='border:1px solid #cbd5e1;padding:6px 10px;text-align:left;'>IV. s-block</td></tr></tbody></table>Choose the correct answer from the options given below:",
+      "options": [
+        "A - II, B - IV, C - I, D - III",
+        "A - I, B - III, C - IV, D - II",
+        "A - IV, B - III, C - II, D - I",
+        "A - IV, B - II, C - I, D - III"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Identify each element and its block from its ground-state electronic configuration:</p>$$Z=37\\;(\\mathrm{Rb}):\\;[\\mathrm{Kr}]5s^1\\;(s\\text{-block}), \\quad Z=78\\;(\\mathrm{Pt}):\\;[\\mathrm{Xe}]4f^{14}5d^9 6s^1\\;(d\\text{-block})$$$$Z=52\\;(\\mathrm{Te}):\\;[\\mathrm{Kr}]4d^{10}5s^2 5p^4\\;(p\\text{-block}), \\quad Z=65\\;(\\mathrm{Tb}):\\;[\\mathrm{Xe}]4f^9 6s^2\\;(f\\text{-block})$$<p>Thus A - IV, B - II, C - I, D - III.</p>$$\\text{A - IV, B - II, C - I, D - III}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "Choose the incorrect trend in the atomic radii ($r$) of the elements:",
+      "options": [
+        "$r_{\\mathrm{Br}} < r_{\\mathrm{K}}$",
+        "$r_{\\mathrm{Mg}} < r_{\\mathrm{Al}}$",
+        "$r_{\\mathrm{Rb}} < r_{\\mathrm{Cs}}$",
+        "$r_{\\mathrm{At}} < r_{\\mathrm{Cs}}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Atomic radius decreases across a period due to increasing effective nuclear charge $Z_{\\text{eff}}$.</p><p>Since $\\mathrm{Mg}$ (Group 2) lies to the left of $\\mathrm{Al}$ (Group 13) in the 3rd period, $r_{\\mathrm{Mg}}$ is larger than $r_{\\mathrm{Al}}$:</p>$$r_{\\mathrm{Mg}} > r_{\\mathrm{Al}}$$<p>Therefore $r_{\\mathrm{Mg}} < r_{\\mathrm{Al}}$ is incorrect.</p>$$r_{\\mathrm{Mg}} < r_{\\mathrm{Al}}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "Given below are two statements:<br>Statement (I): The radii of isoelectronic species increases in the order $\\mathrm{Mg^{2+} < Na^+ < F^- < O^{2-}}$.<br>Statement (II): The magnitude of electron gain enthalpy of halogen decreases in the order $\\mathrm{Cl > F > Br > I}$.<br>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Statement I is incorrect but Statement II is correct",
+        "Statement I is correct but Statement II is incorrect",
+        "Both Statement I and Statement II are incorrect",
+        "Both Statement I and Statement II are correct"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>All four ions in Statement I are $10$-electron isoelectronic species; radius increases as nuclear charge $Z$ decreases:</p>$$r(\\mathrm{Mg^{2+}}) < r(\\mathrm{Na^+}) < r(\\mathrm{F^-}) < r(\\mathrm{O^{2-}})$$<p>In Statement II, the compact $2p$ subshell of $\\mathrm{F}$ causes stronger inter-electronic repulsion than the $3p$ subshell of $\\mathrm{Cl}$, so:</p>$$|\\Delta_{eg}H|:\\; \\mathrm{Cl} > \\mathrm{F} > \\mathrm{Br} > \\mathrm{I}$$$$\\text{Both Statement I and Statement II are correct}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 Apr, 2024 (II)",
+      "questionHtml": "Given below are two statements:<br>Statement I: The metallic radius of $\\mathrm{Na}$ is $1.86\\text{ \\AA}$ and the ionic radius of $\\mathrm{Na^+}$ is lesser than $1.86\\text{ \\AA}$.<br>Statement II: Ions are always smaller in size than the corresponding elements.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are false",
+        "Statement I is incorrect but Statement II is true",
+        "Both Statement I and Statement II are true",
+        "Statement I is correct but Statement II is false"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Cations are smaller than their parent neutral atoms because they lose a valence shell and have higher $Z_{\\text{eff}}$ per electron; thus $r(\\mathrm{Na^+}) \\approx 1.02\\text{ \\AA} < 1.86\\text{ \\AA}$ (Statement I is correct).</p><p>However, anions are always <em>larger</em> than their parent neutral atoms due to added electron-electron repulsion (so Statement II is false).</p>$$r(\\text{cation}) < r(\\text{atom}) < r(\\text{anion})$$$$\\text{Statement I is correct but Statement II is false}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "The atomic number of the element from the following with lowest 1st ionisation enthalpy is:",
+      "options": [
+        "32",
+        "35",
+        "87",
+        "19"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Identify the elements: $Z = 32\\;(\\mathrm{Ge})$, $Z = 35\\;(\\mathrm{Br})$, $Z = 87\\;(\\mathrm{Fr})$, and $Z = 19\\;(\\mathrm{K})$.</p><p>First ionisation enthalpy decreases down a group and increases across a period. Francium ($\\mathrm{Fr}$, Period 7, Group 1) has the largest atomic size and strongest shielding:</p>$$\\mathrm{IE_1}:\\; \\mathrm{Fr}\\,(87) < \\mathrm{K}\\,(19) < \\mathrm{Ge}\\,(32) < \\mathrm{Br}\\,(35)$$$$Z = 87$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 10 Apr, 2023 (II)",
+      "questionHtml": "Given below are two statements: one is labelled as <b>Assertion A</b> and the other is labelled as <b>Reason R</b>.<br><b>Assertion A:</b> The energy required to form $\\mathrm{Mg^{2+}}$ from $\\mathrm{Mg}$ is much higher than that required to produce $\\mathrm{Mg^+}$.<br><b>Reason R:</b> $\\mathrm{Mg^{2+}}$ is small ion and carry more charge than $\\mathrm{Mg^+}$.<br>In the light of the above statements, choose the correct answer from the options given below.",
+      "options": [
+        "Both A and R are true but R is NOT the correct explanation of A",
+        "A is true but R is false",
+        "A is false but R is true",
+        "Both A and R are true and R is the correct explanation of A"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Forming $\\mathrm{Mg^{2+}}$ requires $\\mathrm{IE_1 + IE_2}$, whereas forming $\\mathrm{Mg^+}$ requires only $\\mathrm{IE_1}$. Because removing the second electron from the smaller, positively charged $\\mathrm{Mg^+}$ ion faces much stronger electrostatic attraction, $\\mathrm{IE_2 \\gg IE_1}$:</p>$$\\mathrm{IE_1(Mg)} \\approx 738\\text{ kJ/mol}, \\quad \\mathrm{IE_2(Mg)} \\approx 1451\\text{ kJ/mol}$$<p>Both Assertion A and Reason R are true, and R correctly explains A.</p>$$\\text{Both A and R are true and R is the correct explanation of A}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "The successive 5 ionisation energies of an element are $800, 2427, 3658, 25024$ and $32824\\text{ kJ/mol}$, respectively. By using the above values predict the group in which the above element is present:",
+      "options": [
+        "Group 13",
+        "Group 14",
+        "Group 2",
+        "Group 4"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Inspect the jump between consecutive ionisation enthalpies:</p>$$\\mathrm{IE_3} = 3658\\text{ kJ/mol} \\;\\longrightarrow\\; \\mathrm{IE_4} = 25024\\text{ kJ/mol}$$<p>The sharp increase after $\\mathrm{IE_3}$ indicates the element has $3$ valence electrons (removing the 4th electron disrupts a stable noble-gas core). Thus it belongs to Group 13 (boron).</p>$$\\text{Group 13}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (I)",
+      "questionHtml": "The correct order of first ionization enthalpy values of the following elements is:<br>(A) $\\mathrm{O}$<br>(B) $\\mathrm{N}$<br>(C) $\\mathrm{Be}$<br>(D) $\\mathrm{F}$<br>(E) $\\mathrm{B}$<br>Choose the correct answer from the options given below:",
+      "options": [
+        "E < C < A < B < D",
+        "C < E < A < B < D",
+        "B < D < C < E < A",
+        "A < B < D < C < E"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Across the 2nd period, $\\mathrm{IE_1}$ generally increases, with two standard anomalies: $\\mathrm{Be}\\,(2s^2) > \\mathrm{B}\\,(2s^2 2p^1)$ and half-filled $\\mathrm{N}\\,(2p^3) > \\mathrm{O}\\,(2p^4)$:</p>$$\\mathrm{B\\,(E)} < \\mathrm{Be\\,(C)} < \\mathrm{O\\,(A)} < \\mathrm{N\\,(B)} < \\mathrm{F\\,(D)}$$$$\\text{E < C < A < B < D}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "The property/properties that show irregularity in first four elements of group-17 is/are:<br>(A) Covalent radius<br>(B) Electron affinity<br>(C) Ionic radius<br>(D) First ionization energy<br>Choose the correct answer from the options given below:",
+      "options": [
+        "B and D only",
+        "A and C only",
+        "B only",
+        "A, B, C and D"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Down group 17 ($\\mathrm{F, Cl, Br, I}$), covalent radius and ionic radius increase steadily, and first ionization energy decreases steadily.</p><p>Only electron affinity shows an irregularity because $\\mathrm{F}$ has a lower value than $\\mathrm{Cl}$ due to compact $2p$ inter-electronic repulsion:</p>$$\\mathrm{Cl} > \\mathrm{F} > \\mathrm{Br} > \\mathrm{I}$$$$\\text{B only}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (I)",
+      "questionHtml": "The electron affinity value are negative for:<br>A. $\\mathrm{Be \\to Be^-}$<br>B. $\\mathrm{N \\to N^-}$<br>C. $\\mathrm{O \\to O^{2-}}$<br>D. $\\mathrm{Na \\to Na^-}$<br>E. $\\mathrm{Al \\to Al^-}$<br>Choose the most appropriate answer from the options given below:",
+      "options": [
+        "D and E only",
+        "A, B and C only",
+        "A and D only",
+        "A, B, D and E only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Using the convention where negative electron affinity corresponds to an endothermic electron-gain process ($\\Delta_{eg}H > 0$):</p><p>$\\mathrm{Be}$ (fully filled $2s^2$), $\\mathrm{N}$ (half-filled $2p^3$), and $\\mathrm{O^- \\to O^{2-}}$ (electrostatic repulsion with an anion) all resist accepting an electron, whereas $\\mathrm{Na \\to Na^-}$ and $\\mathrm{Al \\to Al^-}$ are exothermic.</p>$$\\text{A, B and C only}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (II)",
+      "questionHtml": "Given below are two statements:<br>Statement I: The correct order of first ionization enthalpy values of $\\mathrm{Li, Na, F}$ and $\\mathrm{Cl}$ is $\\mathrm{Na < Li < Cl < F}$.<br>Statement II: The correct order of negative electron gain enthalpy values of $\\mathrm{Li, Na, F}$ and $\\mathrm{Cl}$ is $\\mathrm{Na < Li < F < Cl}$.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are false",
+        "Both Statement I and Statement II are true"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Comparing the two orders using standard periodic trends:</p>$$\\mathrm{IE_1}:\\; \\mathrm{Na}\\,(496) < \\mathrm{Li}\\,(520) < \\mathrm{Cl}\\,(1251) < \\mathrm{F}\\,(1681)\\text{ kJ/mol}$$$$-\\Delta_{eg}H:\\; \\mathrm{Na}\\,(53) < \\mathrm{Li}\\,(60) < \\mathrm{F}\\,(328) < \\mathrm{Cl}\\,(349)\\text{ kJ/mol}$$<p>Both statements are true.</p>$$\\text{Both Statement I and Statement II are true}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (II)",
+      "questionHtml": "Electronic configuration of four elements A, B, C and D are given below:<br>(A) $1s^2\\,2s^2\\,2p^3$<br>(B) $1s^2\\,2s^2\\,2p^4$<br>(C) $1s^2\\,2s^2\\,2p^5$<br>(D) $1s^2\\,2s^2\\,2p^2$<br>Which of the following is the correct order of increasing electronegativity (Pauling's scale)?",
+      "options": [
+        "A < D < B < C",
+        "A < C < B < D",
+        "A < B < C < D",
+        "D < A < B < C"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Identify the four 2nd-period elements: (D) $\\mathrm{C}$ ($2.5$), (A) $\\mathrm{N}$ ($3.0$), (B) $\\mathrm{O}$ ($3.5$), and (C) $\\mathrm{F}$ ($4.0$).</p><p>Electronegativity increases monotonically across the 2nd period:</p>$$\\mathrm{C\\,(D)} < \\mathrm{N\\,(A)} < \\mathrm{O\\,(B)} < \\mathrm{F\\,(C)}$$$$\\text{D < A < B < C}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2024 (II)",
+      "questionHtml": "Identify the correct statements about p-block elements and their compounds.<br>(A) Non metals have higher electronegativity than metals.<br>(B) Non metals have lower ionisation enthalpy than metals.<br>(C) Compounds formed between highly reactive nonmetals and highly reactive metals are generally ionic.<br>(D) The non-metal oxides are generally basic in nature.<br>(E) The metal oxides are generally acidic or neutral in nature.<br>Choose the correct answer from the options given below:",
+      "options": [
+        "B and D only",
+        "A and C only",
+        "D and E only",
+        "B and E only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Evaluate each statement:</p><p>(A) True — non-metals have higher electronegativity than metals. (B) False — non-metals have higher ionisation enthalpy than metals. (C) True — large electronegativity differences give ionic bonds. (D) False — non-metal oxides are generally acidic or neutral. (E) False — metal oxides are generally basic.</p>$$\\text{A and C only}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 10 Apr, 2023 (II)",
+      "questionHtml": "The correct order of metallic character is",
+      "options": [
+        "$\\mathrm{K > Be > Ca}$",
+        "$\\mathrm{Be > Ca > K}$",
+        "$\\mathrm{Ca > K > Be}$",
+        "$\\mathrm{K > Ca > Be}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Metallic character decreases left to right across a period ($\\mathrm{K > Ca}$) and increases down a group ($\\mathrm{Ca > Be}$):</p>$$\\mathrm{K} > \\mathrm{Ca} > \\mathrm{Be}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "Given below are two statements:<br>Statement (I): An element in the extreme left of the periodic table forms acidic oxides.<br>Statement (II): Acid is formed during the reaction between water and oxide of a reactive element present in the extreme right of the periodic table.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is false but Statement II is true"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Elements on the extreme left (alkali metals) form basic oxides such as $\\mathrm{Na_2O}$, so Statement I is false.</p><p>Oxides of reactive non-metals on the extreme right (e.g., $\\mathrm{Cl_2O_7}$) react with water to produce acids:</p>$$\\mathrm{Cl_2O_7 + H_2O \\longrightarrow 2HClO_4}$$$$\\text{Statement I is false but Statement II is true}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 01 Feb, 2024 (I)",
+      "questionHtml": "Among the following oxide of $p$-block elements, number of oxides having amphoteric nature is ______.<br>$\\mathrm{Cl_2O_7, \\; CO, \\; PbO_2, \\; N_2O, \\; NO, \\; Al_2O_3, \\; SiO_2, \\; N_2O_5, \\; SnO_2}$",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Classify each $p$-block oxide:</p>$$\\text{Acidic: } \\mathrm{Cl_2O_7, \\; SiO_2, \\; N_2O_5} \\quad \\text{Neutral: } \\mathrm{CO, \\; N_2O, \\; NO}$$$$\\text{Amphoteric: } \\mathrm{PbO_2, \\; Al_2O_3, \\; SnO_2}$$<p>There are $3$ amphoteric oxides.</p>$$3$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 17 Mar, 2021 (II)",
+      "questionHtml": "The set of elements that differ in mutual relationship from those of the other sets is:",
+      "options": [
+        "$\\mathrm{Li - Mg}$",
+        "$\\mathrm{B - Si}$",
+        "$\\mathrm{Be - Al}$",
+        "$\\mathrm{Li - Na}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The pairs $\\mathrm{Li - Mg}$, $\\mathrm{B - Si}$, and $\\mathrm{Be - Al}$ all exhibit diagonal relationships between Period 2 and Period 3 elements.</p><p>In contrast, $\\mathrm{Li - Na}$ are consecutive elements in the same group (Group 1).</p>$$\\mathrm{Li - Na}$$"
+    }
+  ]
+}
