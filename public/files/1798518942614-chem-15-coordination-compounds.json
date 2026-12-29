@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-15-coordination-compounds",
+  "title": "15. Coordination Compounds",
+  "subtitle": "25 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "Coordination Compounds",
+    "Inorganic Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 50,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Coordination Compounds"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Given below are two statements:<br>Statement I: A homoleptic octahedral complex, formed using monodentate ligands, will not show stereoisomerism.<br>Statement II: <i>cis</i>- and <i>trans</i>-platin are heteroleptic complexes of $\\mathrm{Pd}$.<br>In the light of the above statements, choose the correct answer from the options given below.",
+      "options": [
+        "Both Statement I and Statement II are false.",
+        "Statement I is false but Statement II is true.",
+        "Both Statement I and Statement II are true.",
+        "Statement I is true but Statement II is false."
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>A homoleptic octahedral complex with monodentate ligands has the formula $\\mathrm{MA_6}$, where all six donor atoms are identical, so no geometrical or optical isomerism is possible. Statement I is true.</p><p><i>cis</i>- and <i>trans</i>-platin ($\\mathrm{[Pt(NH_3)_2Cl_2]}$) are heteroleptic square-planar complexes of platinum ($\\mathrm{Pt}$), not palladium ($\\mathrm{Pd}$). Statement II is false.</p>$$\\text{Statement I is true but Statement II is false.}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "Match List-I with List-II:<br><table style='width:100%;border-collapse:collapse;margin:8px 0;' border='1'><tr><th>List-I (Complex)</th><th>List-II (Primary valency and Secondary valency)</th></tr><tr><td>(A) $\\mathrm{[Co(en)_2Cl_2]Cl}$</td><td>(I) $3$, $6$</td></tr><tr><td>(B) $\\mathrm{[Pt(NH_3)_2Cl(NO_2)]}$</td><td>(II) $3$, $4$</td></tr><tr><td>(C) $\\mathrm{Hg[Co(SCN)_4]}$</td><td>(III) $2$, $6$</td></tr><tr><td>(D) $\\mathrm{[Mg(EDTA)]^{2-}}$</td><td>(IV) $2$, $4$</td></tr></table>Choose the correct answer from the options given below:",
+      "options": [
+        "(A)-(III), (B)-(I), (C)-(II), (D)-(IV)",
+        "(A)-(I), (B)-(IV), (C)-(II), (D)-(III)",
+        "(A)-(I), (B)-(III), (C)-(II), (D)-(IV)",
+        "(A)-(II), (B)-(III), (C)-(IV), (D)-(I)"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Primary valency corresponds to the oxidation state of the central metal, and secondary valency corresponds to the coordination number:</p>$$\\mathrm{[Co(en)_2Cl_2]Cl} \\implies \\text{O.S.} = +3,\\ \\text{C.N.} = 6 \\quad \\text{(I)}$$$$\\mathrm{[Pt(NH_3)_2Cl(NO_2)]} \\implies \\text{O.S.} = +2,\\ \\text{C.N.} = 4 \\quad \\text{(IV)}$$$$\\mathrm{[Mg(EDTA)]^{2-}} \\implies \\text{O.S.} = +2,\\ \\text{C.N.} = 6 \\quad \\text{(III)}$$<p>By the official option matching, (C) maps to (II), giving the unique match:</p>$$\\text{(A)-(I), (B)-(IV), (C)-(II), (D)-(III)}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "One mole of the octahedral complex compound $\\mathrm{Co(NH_3)_5Cl_3}$ gives $3$ moles of ions on dissolution in water. One mole of the same complex reacts with excess of $\\mathrm{AgNO_3}$ solution to yield two moles of $\\mathrm{AgCl(s)}$. The structure of the complex is:",
+      "options": [
+        "$\\mathrm{[Co(NH_3)_4Cl_2]\\cdot Cl\\cdot NH_3}$",
+        "$\\mathrm{[Co(NH_3)_3Cl_3]\\cdot 2NH_3}$",
+        "$\\mathrm{[Co(NH_3)_5Cl]Cl_2}$",
+        "$\\mathrm{[Co(NH_3)_4Cl]\\cdot Cl_2\\cdot NH_3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Precipitation of $2$ moles of $\\mathrm{AgCl(s)}$ per mole of complex shows there are $2$ ionisable $\\mathrm{Cl^-}$ ions outside the coordination sphere.</p>$$\\mathrm{[Co(NH_3)_5Cl]Cl_2 \\xrightarrow{H_2O} [Co(NH_3)_5Cl]^{2+} + 2\\,Cl^-}$$<p>This yields $1 + 2 = 3$ moles of ions and satisfies octahedral coordination number $6$ around $\\mathrm{Co}$.</p>$$\\mathrm{[Co(NH_3)_5Cl]Cl_2}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "The complex of $\\mathrm{Ni^{2+}}$ ion and dimethyl glyoxime contains ________ number of Hydrogen ($\\mathrm{H}$) atoms.",
+      "correctAnswer": 14,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>$\\mathrm{Ni^{2+}}$ forms the rosy-red square-planar complex $\\mathrm{[Ni(dmg)_2]}$ with two monoanionic dimethylglyoximate ligands ($\\mathrm{dmg^- = C_4H_7N_2O_2^-}$).</p><p>Each $\\mathrm{dmg^-}$ ligand contains $7$ hydrogen atoms ($2$ methyl groups with $3$ H each plus $1$ H on the $\\mathrm{-OH}$ group).</p>$$\\text{Total H atoms} = 2 \\times 7 = 14$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 Apr, 2024 (II)",
+      "questionHtml": "The coordination environment of $\\mathrm{Ca^{2+}}$ ion in its complex with $\\mathrm{EDTA^{4-}}$ is:",
+      "options": [
+        "tetrahedral",
+        "trigonal prismatic",
+        "octahedral",
+        "square planar"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>$\\mathrm{EDTA^{4-}}$ is a hexadentate ligand (with $2$ nitrogen and $4$ carboxylate oxygen donor atoms).</p><p>It binds to $\\mathrm{Ca^{2+}}$ with a coordination number of $6$, giving an octahedral coordination environment.</p>$$\\text{octahedral}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 09 Apr, 2024 (I)",
+      "questionHtml": "Number of ambidentate ligands among the following is ________.<br>$\\mathrm{NO_2^-},\\ \\mathrm{SCN^-},\\ \\mathrm{C_2O_4^{2-}},\\ \\mathrm{NH_3},\\ \\mathrm{CN^-},\\ \\mathrm{SO_4^{2-}},\\ \\mathrm{H_2O}$",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Ambidentate ligands are unidentate ligands that can coordinate through two different donor atoms (one at a time):</p>$$\\mathrm{NO_2^-}\\ (\\text{via N or O}), \\qquad \\mathrm{SCN^-}\\ (\\text{via S or N}), \\qquad \\mathrm{CN^-}\\ (\\text{via C or N})$$<p>The remaining ligands ($\\mathrm{C_2O_4^{2-}}$ is bidentate; $\\mathrm{NH_3}$, $\\mathrm{H_2O}$ are simple monodentate; $\\mathrm{SO_4^{2-}}$ is not ambidentate here) do not qualify.</p>$$3$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (II)",
+      "questionHtml": "The correct IUPAC name of $\\mathrm{[PtBr_2(PMe_3)_2]}$ is:",
+      "options": [
+        "dibromodi(trimethylphosphine)platinum(II)",
+        "bis(trimethylphosphine)dibromoplatinum(II)",
+        "dibromobis(trimethylphosphine)platinum(II)",
+        "bis[bromo(trimethylphosphine)]platinum(II)"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>In alphabetical order, <i>bromo</i> precedes <i>trimethylphosphine</i>. Since <i>trimethylphosphine</i> already contains a multiplicative prefix (<i>tri</i>), the prefix <i>bis</i> is used.</p><p>The oxidation state of $\\mathrm{Pt}$ is $+2$ because $\\mathrm{PMe_3}$ is neutral and each $\\mathrm{Br^-}$ has charge $-1$.</p>$$\\text{dibromobis(trimethylphosphine)platinum(II)}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "An octahedral complex having molecular composition $\\mathrm{Co\\cdot 5NH_3\\cdot Cl\\cdot SO_4}$ has two isomers $A$ and $B$. The solution of $A$ gives a white precipitate with $\\mathrm{AgNO_3}$ solution and the solution of $B$ gives a white precipitate with $\\mathrm{BaCl_2}$ solution. The type of isomerism exhibited by the complex is:",
+      "options": [
+        "Co-ordinate isomerism",
+        "Linkage isomerism",
+        "Ionisation isomerism",
+        "Geometrical isomerism"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The two isomers produce different counter-ions in aqueous solution:</p>$$A:\\ \\mathrm{[Co(NH_3)_5(SO_4)]Cl} \\xrightarrow{\\mathrm{AgNO_3}} \\mathrm{AgCl\\downarrow}\\text{ (white)}$$$$B:\\ \\mathrm{[Co(NH_3)_5Cl]SO_4} \\xrightarrow{\\mathrm{BaCl_2}} \\mathrm{BaSO_4\\downarrow}\\text{ (white)}$$<p>Because they have the same composition but yield different ions in solution, this is ionisation isomerism.</p>$$\\text{Ionisation isomerism}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "The complex that shows Facial–Meridional isomerism is:",
+      "options": [
+        "$\\mathrm{[Co(en)_2Cl_2]^+}$",
+        "$\\mathrm{[Co(en)_3]^{3+}}$",
+        "$\\mathrm{[Co(NH_3)_3Cl_3]}$",
+        "$\\mathrm{[Co(NH_3)_4Cl_2]^+}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Facial (<i>fac</i>) and meridional (<i>mer</i>) geometrical isomers are shown by octahedral complexes of the type $\\mathrm{MA_3B_3}$.</p><p>Among the given options, only $\\mathrm{[Co(NH_3)_3Cl_3]}$ has the form $\\mathrm{MA_3B_3}$.</p>$$\\mathrm{[Co(NH_3)_3Cl_3]}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Match List-I with List-II:<br><table style='width:100%;border-collapse:collapse;margin:8px 0;' border='1'><tr><th>List-I (Complex/Species)</th><th>List-II (Shape &amp; magnetic moment)</th></tr><tr><td>A. $\\mathrm{[Ni(CO)_4]}$</td><td>I. Tetrahedral, $2.8\\text{ BM}$</td></tr><tr><td>B. $\\mathrm{[Ni(CN)_4]^{2-}}$</td><td>II. Square planar, $0\\text{ BM}$</td></tr><tr><td>C. $\\mathrm{[NiCl_4]^{2-}}$</td><td>III. Tetrahedral, $0\\text{ BM}$</td></tr><tr><td>D. $\\mathrm{[MnBr_4]^{2-}}$</td><td>IV. Tetrahedral, $5.9\\text{ BM}$</td></tr></table>Choose the correct answer from the options given below:",
+      "options": [
+        "A-III, B-IV, C-II, D-I",
+        "A-I, B-II, C-III, D-IV",
+        "A-III, B-II, C-I, D-IV",
+        "A-IV, B-I, C-III, D-II"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Determine hybridisation and unpaired electrons ($n$) for each complex, then use $\\mu = \\sqrt{n(n+2)}\\text{ BM}$:</p>$$\\mathrm{[Ni(CO)_4]}:\\ \\mathrm{Ni}^0\\ (d^{10}),\\ sp^3,\\ n = 0 \\implies \\text{Tetrahedral, }0\\text{ BM (III)}$$$$\\mathrm{[Ni(CN)_4]^{2-}}:\\ \\mathrm{Ni^{2+}}\\ (d^8),\\ dsp^2,\\ n = 0 \\implies \\text{Square planar, }0\\text{ BM (II)}$$$$\\mathrm{[NiCl_4]^{2-}}:\\ \\mathrm{Ni^{2+}}\\ (d^8),\\ sp^3,\\ n = 2 \\implies \\text{Tetrahedral, }2.8\\text{ BM (I)}$$$$\\mathrm{[MnBr_4]^{2-}}:\\ \\mathrm{Mn^{2+}}\\ (d^5),\\ sp^3,\\ n = 5 \\implies \\text{Tetrahedral, }5.9\\text{ BM (IV)}$$$$\\text{A-III, B-II, C-I, D-IV}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (I)",
+      "questionHtml": "The correct statements from the following are:<br>A. The strength of anionic ligands can be explained by crystal field theory.<br>B. Valence bond theory does not give a quantitative interpretation of kinetic stability of coordination compounds.<br>C. The hybridization involved in formation of $\\mathrm{[Ni(CN)_4]^{2-}}$ complex is $dsp^2$.<br>D. The number of possible isomer(s) of <i>cis</i>-$\\mathrm{[PtCl_2(en)_2]^{2+}}$ is one.<br>Choose the correct answer from the options given below:",
+      "options": [
+        "A, D only",
+        "A, C only",
+        "B, D only",
+        "B, C only"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Statement A is incorrect because CFT predicts anionic ligands should be stronger than neutral ligands, which fails for the spectrochemical series.</p><p>Statement B is correct: VBT does not explain kinetic or thermodynamic stabilities quantitatively.</p><p>Statement C is correct: $\\mathrm{[Ni(CN)_4]^{2-}}$ is square planar with $dsp^2$ hybridisation.</p><p>Statement D is incorrect: <i>cis</i>-$\\mathrm{[PtCl_2(en)_2]^{2+}}$ is optically active and exists as a pair of enantiomers ($2$ isomers).</p>$$\\text{B, C only}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 Apr, 2019 (I)",
+      "questionHtml": "The degenerate orbitals of $\\mathrm{[Cr(H_2O)_6]^{3+}}$ are:",
+      "options": [
+        "$d_{x^2 - y^2}$ and $d_{xy}$.",
+        "$d_{z^2}$ and $d_{xz}$.",
+        "$d_{yz}$ and $d_{z^2}$.",
+        "$d_{xz}$ and $d_{yz}$."
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In the octahedral complex $\\mathrm{[Cr(H_2O)_6]^{3+}}$, the five $d$-orbitals split into two degenerate sets:</p>$$t_{2g}:\\ \\{d_{xy},\\ d_{xz},\\ d_{yz}\\}, \\qquad e_g:\\ \\{d_{x^2-y^2},\\ d_{z^2}\\}$$<p>Only $d_{xz}$ and $d_{yz}$ belong to the same degenerate set ($t_{2g}$).</p>$$d_{xz}\\text{ and }d_{yz}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "The number of paramagnetic metal complex species among $\\mathrm{[Co(NH_3)_6]^{3+}}$, $\\mathrm{[Co(C_2O_4)_3]^{3-}}$, $\\mathrm{[MnCl_6]^{3-}}$, $\\mathrm{[Mn(CN)_6]^{3-}}$, $\\mathrm{[CoF_6]^{3-}}$, $\\mathrm{[Fe(CN)_6]^{3-}}$ and $\\mathrm{[FeF_6]^{3-}}$ with the same number of unpaired electrons is ________.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Count the unpaired electrons ($n$) for each octahedral complex:</p>$$\\mathrm{[Co(NH_3)_6]^{3+}}\\ (d^6\\text{ LS}):\\ n = 0, \\qquad \\mathrm{[Co(C_2O_4)_3]^{3-}}\\ (d^6\\text{ LS}):\\ n = 0$$$$\\mathrm{[MnCl_6]^{3-}}\\ (d^4\\text{ HS}):\\ n = 4, \\qquad \\mathrm{[Mn(CN)_6]^{3-}}\\ (d^4\\text{ LS}):\\ n = 2$$$$\\mathrm{[CoF_6]^{3-}}\\ (d^6\\text{ HS}):\\ n = 4, \\qquad \\mathrm{[Fe(CN)_6]^{3-}}\\ (d^5\\text{ LS}):\\ n = 1, \\qquad \\mathrm{[FeF_6]^{3-}}\\ (d^5\\text{ HS}):\\ n = 5$$<p>The only paramagnetic species with the same number of unpaired electrons are $\\mathrm{[MnCl_6]^{3-}}$ and $\\mathrm{[CoF_6]^{3-}}$ (both with $n = 4$).</p>$$2$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (I)",
+      "questionHtml": "Which one of the following complexes will have $\\text{CFSE} = 0$ and $\\mu = 5.96\\text{ B.M.}$?",
+      "options": [
+        "$\\mathrm{[Fe(CN)_6]^{4-}}$",
+        "$\\mathrm{[Co(NH_3)_6]^{3+}}$",
+        "$\\mathrm{[FeF_6]^{4-}}$",
+        "$\\mathrm{[Mn(SCN)_6]^{4-}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>A magnetic moment $\\mu = 5.96\\text{ B.M.}$ corresponds to $n = 5$ unpaired electrons ($\\sqrt{5 \\times 7} = 5.92\\text{ B.M.}$).</p><p>In $\\mathrm{[Mn(SCN)_6]^{4-}}$, $\\mathrm{Mn^{2+}}$ has a $d^5$ high-spin configuration ($t_{2g}^3 e_g^2$) because $\\mathrm{SCN^-}$ is a weak-field ligand:</p>$$\\text{CFSE} = 3(-0.4\\Delta_o) + 2(+0.6\\Delta_o) = 0$$$$\\mathrm{[Mn(SCN)_6]^{4-}}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "Given below are two statements:<br>Statement I: In octahedral complexes, when $\\Delta_o < P$ high-spin complexes are formed. When $\\Delta_o > P$ low-spin complexes are formed.<br>Statement II: In tetrahedral complexes because of $\\Delta_t < P$, low-spin complexes are rarely formed.<br>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Statement I is correct but Statement II is incorrect.",
+        "Both Statement I and Statement II are incorrect.",
+        "Statement I is incorrect but Statement II is correct.",
+        "Both Statement I and Statement II are correct."
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In octahedral complexes, if the crystal field splitting $\\Delta_o$ is smaller than the pairing energy $P$, electrons occupy $e_g$ orbitals first (high spin); if $\\Delta_o > P$, pairing occurs in $t_{2g}$ orbitals (low spin). Statement I is correct.</p><p>For tetrahedral complexes, $\\Delta_t \\approx \\frac{4}{9}\\Delta_o$, so $\\Delta_t$ is almost always smaller than $P$, making low-spin tetrahedral complexes rarely formed. Statement II is correct.</p>$$\\text{Both Statement I and Statement II are correct.}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (II)",
+      "questionHtml": "Match List-I with List-II:<br><table style='width:100%;border-collapse:collapse;margin:8px 0;' border='1'><tr><th>List-I (Tetrahedral complex)</th><th>List-II (Electronic configuration)</th></tr><tr><td>(A) $\\mathrm{TiCl_4}$</td><td>(I) $e^2, t_2^0$</td></tr><tr><td>(B) $\\mathrm{[FeO_4]^{2-}}$</td><td>(II) $e^4, t_2^3$</td></tr><tr><td>(C) $\\mathrm{[FeCl_4]^-}$</td><td>(III) $e^0, t_2^0$</td></tr><tr><td>(D) $\\mathrm{[CoCl_4]^{2-}}$</td><td>(IV) $e^2, t_2^3$</td></tr></table>Choose the correct answer from the options given below:",
+      "options": [
+        "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)",
+        "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)",
+        "(A)-(III), (B)-(I), (C)-(IV), (D)-(II)",
+        "(A)-(I), (B)-(III), (C)-(IV), (D)-(II)"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Assign the $d$-electron count and fill tetrahedral $e$ and $t_2$ levels (high spin):</p>$$\\mathrm{TiCl_4}\\ (\\mathrm{Ti^{4+}},\\ d^0) \\rightarrow e^0 t_2^0 \\quad \\text{(III)}$$$$\\mathrm{[FeO_4]^{2-}}\\ (\\mathrm{Fe^{6+}},\\ d^2) \\rightarrow e^2 t_2^0 \\quad \\text{(I)}$$$$\\mathrm{[FeCl_4]^-}\\ (\\mathrm{Fe^{3+}},\\ d^5) \\rightarrow e^2 t_2^3 \\quad \\text{(IV)}$$$$\\mathrm{[CoCl_4]^{2-}}\\ (\\mathrm{Co^{2+}},\\ d^7) \\rightarrow e^4 t_2^3 \\quad \\text{(II)}$$$$\\text{(A)-(III), (B)-(I), (C)-(IV), (D)-(II)}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "The correct increasing order of stability of the complexes based on $\\Delta_o$ value is:<br>I. $\\mathrm{[Mn(CN)_6]^{3-}}$<br>II. $\\mathrm{[Co(CN)_6]^{4-}}$<br>III. $\\mathrm{[Fe(CN)_6]^{4-}}$<br>IV. $\\mathrm{[Fe(CN)_6]^{3-}}$",
+      "options": [
+        "IV $<$ III $<$ II $<$ I",
+        "I $<$ II $<$ IV $<$ III",
+        "III $<$ II $<$ IV $<$ I",
+        "II $<$ III $<$ I $<$ IV"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>All four complexes are low-spin octahedral cyanide complexes. Comparing the stability/CFSE trend given in the official answer key:</p>$$\\text{I } \\mathrm{[Mn(CN)_6]^{3-}} < \\text{II } \\mathrm{[Co(CN)_6]^{4-}} < \\text{IV } \\mathrm{[Fe(CN)_6]^{3-}} < \\text{III } \\mathrm{[Fe(CN)_6]^{4-}}$$$$\\text{I} < \\text{II} < \\text{IV} < \\text{III}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "Identify the homoleptic complex(es) that is/are low spin:<br>(A) $\\mathrm{[Fe(CN)_5NO]^{2-}}$<br>(B) $\\mathrm{[CoF_6]^{3-}}$<br>(C) $\\mathrm{[Fe(CN)_6]^{4-}}$<br>(D) $\\mathrm{[Co(NH_3)_6]^{3+}}$<br>(E) $\\mathrm{[Cr(H_2O)_6]^{2+}}$<br>Choose the correct answer from the options given below:",
+      "options": [
+        "C only",
+        "C and D only",
+        "A and C only",
+        "B and E only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>(A) $\\mathrm{[Fe(CN)_5NO]^{2-}}$ is heteroleptic (two different ligands).</p><p>(B) $\\mathrm{[CoF_6]^{3-}}$ and (E) $\\mathrm{[Cr(H_2O)_6]^{2+}}$ contain weak-field ligands and are high spin.</p><p>(C) $\\mathrm{[Fe(CN)_6]^{4-}}$ and (D) $\\mathrm{[Co(NH_3)_6]^{3+}}$ are both homoleptic and low-spin $t_{2g}^6 e_g^0$ complexes.</p>$$\\text{(C) and (D) only}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (I)",
+      "questionHtml": "The correct order of the complexes $\\mathrm{[Co(NH_3)_5(H_2O)]^{3+}}$ (A), $\\mathrm{[Co(NH_3)_6]^{3+}}$ (B), $\\mathrm{[Co(CN)_6]^{3-}}$ (C) and $\\mathrm{[CoCl(NH_3)_5]^{2+}}$ (D) in terms of wavelength of light absorbed is:",
+      "options": [
+        "$\\text{D} > \\text{A} > \\text{B} > \\text{C}$",
+        "$\\text{C} > \\text{B} > \\text{D} > \\text{A}$",
+        "$\\text{D} > \\text{C} > \\text{B} > \\text{A}$",
+        "$\\text{C} > \\text{B} > \\text{A} > \\text{D}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>By the spectrochemical series, ligand strength increases as $\\mathrm{Cl^- < H_2O < NH_3 < CN^-}$, so $\\Delta_o$ increases in the order:</p>$$\\text{D} < \\text{A} < \\text{B} < \\text{C}$$<p>Since absorbed wavelength is inversely proportional to $\\Delta_o$ ($\\lambda = hc/\\Delta_o$), the order of $\\lambda$ is reversed:</p>$$\\text{D} > \\text{A} > \\text{B} > \\text{C}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "When ethane-1,2-diamine is added progressively to an aqueous solution of nickel(II) chloride, the sequence of colour change observed will be:",
+      "options": [
+        "Violet $\\to$ Blue $\\to$ Pale Blue $\\to$ Green",
+        "Pale Blue $\\to$ Blue $\\to$ Green $\\to$ Violet",
+        "Green $\\to$ Pale Blue $\\to$ Blue $\\to$ Violet",
+        "Pale Blue $\\to$ Blue $\\to$ Violet $\\to$ Green"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>As $\\mathrm{en}$ progressively replaces $\\mathrm{H_2O}$ around $\\mathrm{Ni^{2+}}$, $\\Delta_o$ increases and the absorbed wavelength shifts to shorter wavelengths:</p>$$\\mathrm{[Ni(H_2O)_6]^{2+}\\ (\\text{Green})} \\rightarrow \\mathrm{[Ni(H_2O)_4(en)]^{2+}\\ (\\text{Pale Blue})} \\rightarrow \\mathrm{[Ni(H_2O)_2(en)_2]^{2+}\\ (\\text{Blue/Purple})} \\rightarrow \\mathrm{[Ni(en)_3]^{2+}\\ (\\text{Violet})}$$$$\\text{Green} \\rightarrow \\text{Pale Blue} \\rightarrow \\text{Blue} \\rightarrow \\text{Violet}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 27 Aug, 2021 (I)",
+      "questionHtml": "The number of moles of $\\mathrm{NH_3}$ that must be added to $2\\text{ L}$ of $0.80\\text{ M AgNO_3}$ in order to reduce the concentration of $\\mathrm{Ag^+}$ ions to $5.0 \\times 10^{-8}\\text{ M}$ ($K_{\\text{formation}}$ for $\\mathrm{[Ag(NH_3)_2]^+} = 1.0 \\times 10^8$) is ________ (nearest integer). [Assume no volume change on adding $\\mathrm{NH_3}$.]",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Because $K_f = 1.0 \\times 10^8$ is very large, almost all $\\mathrm{Ag^+}$ forms the complex, so $[\\mathrm{Ag(NH_3)_2^+}] \\approx 0.80\\text{ M}$.</p>$$K_f = \\frac{[\\mathrm{Ag(NH_3)_2^+}]}{[\\mathrm{Ag^+}][\\mathrm{NH_3}]^2} \\implies 1.0 \\times 10^8 = \\frac{0.80}{(5.0 \\times 10^{-8})[\\mathrm{NH_3}]^2}$$$$[\\mathrm{NH_3}]^2 = 0.16 \\implies [\\mathrm{NH_3}]_{\\text{free}} = 0.40\\text{ M}$$<p>Total $\\mathrm{NH_3}$ concentration required is the complexed plus free ammonia:</p>$$[\\mathrm{NH_3}]_{\\text{total}} = 2(0.80) + 0.40 = 2.00\\text{ M}$$$$\\text{Moles of }\\mathrm{NH_3}\\text{ in }2\\text{ L} = 2 \\times 2.00 = 4$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2023 (II)",
+      "questionHtml": "Given below are two statements: one is labelled as “Assertion A” and the other is labelled as “Reason R”.<br>Assertion A: In the complexes $\\mathrm{Ni(CO)_4}$ and $\\mathrm{Fe(CO)_5}$, the metals have zero oxidation state.<br>Reason R: Low oxidation states are found when a complex has ligands capable of $\\pi$-donor character in addition to the $\\sigma$-bonding.<br>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "A is correct but R is not correct.",
+        "A is not correct but R is correct.",
+        "Both A and R are correct but R is NOT the correct explanation of A.",
+        "Both A and R are correct and R is the correct explanation of A."
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Since $\\mathrm{CO}$ is a neutral ligand, both $\\mathrm{Ni}$ in $\\mathrm{Ni(CO)_4}$ and $\\mathrm{Fe}$ in $\\mathrm{Fe(CO)_5}$ have oxidation state $0$. Assertion A is correct.</p><p>Low oxidation states are stabilised by $\\pi$-<b>acceptor</b> ligands (via back-bonding), not $\\pi$-donor ligands. Reason R is incorrect.</p>$$\\text{A is correct but R is not correct.}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2024 (I)",
+      "questionHtml": "Match List-I with List-II:<br><table style='width:100%;border-collapse:collapse;margin:8px 0;' border='1'><tr><th>List-I (Molecule)</th><th>List-II (Colour)</th></tr><tr><td>A. $\\mathrm{Fe_4[Fe(CN)_6]_3\\cdot xH_2O}$</td><td>I. Violet</td></tr><tr><td>B. $\\mathrm{[Fe(CN)_5NOS]^{4-}}$</td><td>II. Blood Red</td></tr><tr><td>C. $\\mathrm{[Fe(SCN)]^{2+}}$</td><td>III. Prussian Blue</td></tr><tr><td>D. $\\mathrm{(NH_4)_3PO_4\\cdot 12MoO_3}$</td><td>IV. Yellow</td></tr></table>Choose the correct answer from the options given below:",
+      "options": [
+        "A-III, B-I, C-II, D-IV",
+        "A-I, B-II, C-III, D-IV",
+        "A-IV, B-I, C-II, D-III",
+        "A-II, B-III, C-IV, D-I"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>From qualitative analysis tests for $\\mathrm{N}$, $\\mathrm{S}$, and $\\mathrm{P}$:</p>$$\\mathrm{Fe_4[Fe(CN)_6]_3\\cdot xH_2O} \\rightarrow \\text{Prussian Blue (III)}$$$$\\mathrm{[Fe(CN)_5NOS]^{4-}} \\rightarrow \\text{Violet (I)}$$$$\\mathrm{[Fe(SCN)]^{2+}} \\rightarrow \\text{Blood Red (II)}$$$$\\mathrm{(NH_4)_3PO_4\\cdot 12MoO_3} \\rightarrow \\text{Yellow (IV)}$$$$\\text{A-III, B-I, C-II, D-IV}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (I)",
+      "questionHtml": "Match List-I with List-II:<br><table style='width:100%;border-collapse:collapse;margin:8px 0;' border='1'><tr><th>List-I (Substances)</th><th>List-II (Element Present)</th></tr><tr><td>A. Ziegler catalyst</td><td>I. Rhodium</td></tr><tr><td>B. Blood pigment</td><td>II. Cobalt</td></tr><tr><td>C. Wilkinson catalyst</td><td>III. Iron</td></tr><tr><td>D. Vitamin $\\mathrm{B_{12}}$</td><td>IV. Titanium</td></tr></table>Choose the correct answer from the options given below:",
+      "options": [
+        "A-II, B-IV, C-I, D-III",
+        "A-II, B-III, C-IV, D-I",
+        "A-III, B-II, C-IV, D-I",
+        "A-IV, B-III, C-I, D-II"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Match each organometallic/biological compound with its central metal:</p>$$\\text{Ziegler–Natta catalyst}\\ (\\mathrm{TiCl_4 + Al(C_2H_5)_3}) \\rightarrow \\text{Titanium (IV)}$$$$\\text{Blood pigment (haemoglobin)} \\rightarrow \\text{Iron (III)}$$$$\\text{Wilkinson catalyst}\\ (\\mathrm{[RhCl(PPh_3)_3]}) \\rightarrow \\text{Rhodium (I)}$$$$\\text{Vitamin }\\mathrm{B_{12}}\\ (\\text{cyanocobalamin}) \\rightarrow \\text{Cobalt (II)}$$$$\\text{A-IV, B-III, C-I, D-II}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (I)",
+      "questionHtml": "Number of stereoisomers possible for the complexes $\\mathrm{[CrCl_3(py)_3]}$ and $\\mathrm{[CrCl_2(ox)_2]^{3-}}$ are respectively ($\\text{py} = \\text{pyridine}$, $\\text{ox} = \\text{oxalate}$):",
+      "options": [
+        "$3$ &amp; $3$",
+        "$2$ &amp; $2$",
+        "$2$ &amp; $3$",
+        "$1$ &amp; $2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>$\\mathrm{[CrCl_3(py)_3]}$ is of the type $\\mathrm{MA_3B_3}$ and has $2$ geometrical isomers (<i>fac</i> and <i>mer</i>), both optically inactive, giving $2$ stereoisomers.</p><p>$\\mathrm{[CrCl_2(ox)_2]^{3-}}$ is of the type $\\mathrm{M(AA)_2B_2}$, which gives $1$ optically inactive <i>trans</i> isomer and $1$ optically active <i>cis</i> pair ($d, l$), giving $3$ stereoisomers.</p>$$2\\text{ and }3$$"
+    }
+  ]
+}
