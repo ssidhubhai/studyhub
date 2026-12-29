@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-06-permutation-combination",
+  "title": "06. Permutation & Combination",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Permutation & Combination",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Permutation & Combination"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 30 Jan, 2023 (II)",
+      "questionHtml": "The number of ways of selecting two numbers $a$ and $b$, $a \\in \\{2, 4, 6, \\ldots, 100\\}$ and $b \\in \\{1, 3, 5, \\ldots, 99\\}$ such that $2$ is the remainder when $a + b$ is divided by $23$ is",
+      "options": [
+        "186",
+        "54",
+        "108",
+        "268"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Each set has $50$ elements, and the first $46$ elements ($2 \\times 23$) cover every residue modulo $23$ exactly twice.</p>$$94, 96, 98, 100 \\equiv 2, 4, 6, 8 \\pmod{23}$$<p>Thus, in $a$'s set, residues $\\{2, 4, 6, 8\\}$ appear $3$ times each and the remaining $19$ residues appear $2$ times each.</p>$$93, 95, 97, 99 \\equiv 1, 3, 5, 7 \\pmod{23}$$<p>Similarly, in $b$'s set, residues $\\{1, 3, 5, 7\\}$ appear $3$ times each and the remaining $19$ residues appear $2$ times each.</p><p>For $a + b \\equiv 2 \\pmod{23}$, each residue $r_a$ pairs with a unique $r_b \\equiv 2 - r_a \\pmod{23}$; no residue in $\\{2, 4, 6, 8\\}$ pairs with one in $\\{1, 3, 5, 7\\}$ since their sum is odd and at most $15$.</p><p>Hence $8$ pairs contribute $3 \\times 2 = 6$ ways each and the remaining $15$ pairs contribute $2 \\times 2 = 4$ ways each.</p>$$8 \\times 6 + 15 \\times 4 = 48 + 60 = 108$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 28 Jul, 2022 (I)",
+      "questionHtml": "Let $S$ be the set of all passwords which are six to eight characters long, where each character is either an alphabet from $\\{A, B, C, D, E\\}$ or a number from $\\{1, 2, 3, 4, 5\\}$ with the repetition of characters allowed. If the number of passwords in $S$ whose at least one character is a number from $\\{1, 2, 3, 4, 5\\}$ is $\\alpha \\times 5^6$, then $\\alpha$ is equal to",
+      "correctAnswer": 7073,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>There are $5 + 5 = 10$ choices per character in total, and $5$ choices if no digit is used.</p><p>Using total minus all-alphabet passwords for lengths $6, 7$, and $8$:</p>$$N = (10^6 - 5^6) + (10^7 - 5^7) + (10^8 - 5^8)$$<p>Factoring out $5^6$ from each term:</p>$$N = 5^6\\big[(2^6 - 1) + 5(2^7 - 1) + 25(2^8 - 1)\\big]$$<p>Evaluating the bracket:</p>$$\\alpha = 63 + 5(127) + 25(255) = 63 + 635 + 6375$$$$\\alpha = 7073$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "If all the words with or without meaning made using all the letters of the word &quot;KANPUR&quot; are arranged as in a dictionary, then the word at $440^{\\text{th}}$ position in this arrangement, is:",
+      "options": [
+        "PRNAUK",
+        "PRKANU",
+        "PRKAUN",
+        "PRNAKU"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Arranging the letters of KANPUR in alphabetical order gives A, K, N, P, R, U.</p><p>Counting words starting with letters before P:</p>$$\\text{A, K, N} \\to 3 \\times 5! = 360$$<p>Fixing P and counting the next letters before R (remaining: A, K, N, R, U):</p>$$\\text{PA, PK, PN} \\to 3 \\times 4! = 72 \\implies \\text{total} = 432$$<p>Fixing PR (remaining: A, K, N, U), words starting with PRA give:</p>$$\\text{PRA} \\to 3! = 6 \\implies \\text{total} = 438$$<p>Listing the next two words starting with PRK in alphabetical order:</p>$$439^{\\text{th}}: \\text{PRKANU}, \\qquad 440^{\\text{th}}: \\text{PRKAUN}$$$$\\text{PRKAUN}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "The number of $6$-letter words, with or without meaning, that can be formed using the letters of the word MATHS such that any letter that appears in the word must appear at least twice, is ________.",
+      "correctAnswer": 1405,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>MATHS has $5$ distinct letters. The possible frequency partitions of $6$ with every part at least $2$ are $(6)$, $(4,2)$, $(3,3)$, and $(2,2,2)$.</p><p>For pattern $(6)$ — one letter repeated $6$ times:</p>$$\\binom{5}{1} \\times \\frac{6!}{6!} = 5$$<p>For pattern $(4,2)$ — one letter $4$ times and another $2$ times:</p>$$\\binom{5}{1}\\binom{4}{1} \\times \\frac{6!}{4!\\,2!} = 20 \\times 15 = 300$$<p>For pattern $(3,3)$ — two letters $3$ times each:</p>$$\\binom{5}{2} \\times \\frac{6!}{3!\\,3!} = 10 \\times 20 = 200$$<p>For pattern $(2,2,2)$ — three letters $2$ times each:</p>$$\\binom{5}{3} \\times \\frac{6!}{2!\\,2!\\,2!} = 10 \\times 90 = 900$$<p>Summing all disjoint cases:</p>$$5 + 300 + 200 + 900 = 1405$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "Let $P$ be the set of seven digit numbers with sum of their digits equal to $11$. If the numbers in $P$ are formed by using the digits $1, 2$ and $3$ only, then the number of elements in the set $P$ is:",
+      "options": [
+        "173",
+        "164",
+        "158",
+        "161"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Let $x, y, z$ be the counts of digits $1, 2, 3$ respectively.</p>$$x + y + z = 7, \\qquad x + 2y + 3z = 11$$<p>Subtracting the first equation from the second gives:</p>$$y + 2z = 4$$<p>The non-negative integer solutions $(x, y, z)$ are $(3, 4, 0)$, $(4, 2, 1)$, and $(5, 0, 2)$.</p><p>Counting the distinct permutations for each case:</p>$$N = \\frac{7!}{3!\\,4!} + \\frac{7!}{4!\\,2!\\,1!} + \\frac{7!}{5!\\,2!} = 35 + 105 + 21$$$$N = 161$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 Apr, 2024 (I)",
+      "questionHtml": "The number of $3$-digit numbers, formed using the digits $2, 3, 4, 5$ and $7$, when the repetition of digits is not allowed, and which are not divisible by $3$, is equal to ________.",
+      "correctAnswer": 36,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Total $3$-digit numbers formed from the $5$ distinct digits without repetition:</p>$$5 \\times 4 \\times 3 = 60$$<p>A number is divisible by $3$ when the sum of its digits is divisible by $3$. The residues modulo $3$ of $\\{2, 3, 4, 5, 7\\}$ are $\\{2, 0, 1, 2, 1\\}$.</p><p>The valid $3$-digit combinations whose sum is a multiple of $3$ must pick one digit from each residue class ($0, 1, 2$):</p>$$\\{2, 3, 4\\},\\ \\{2, 3, 7\\},\\ \\{3, 4, 5\\},\\ \\{3, 5, 7\\}$$<p>Each of these $4$ sets gives $3! = 6$ numbers divisible by $3$:</p>$$4 \\times 6 = 24$$<p>Subtracting from the total gives those not divisible by $3$:</p>$$60 - 24 = 36$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "The number of ways, $5$ boys and $4$ girls can sit in a row so that either all the boys sit together or no two boys sit together, is ________.",
+      "correctAnswer": 17280,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The two events (all $5$ boys together, and no two boys together) are mutually exclusive.</p><p>Treating all $5$ boys as one block along with the $4$ girls gives $5!$ block arrangements and $5!$ internal arrangements:</p>$$N_1 = 5! \\times 5! = 120 \\times 120 = 14400$$<p>For no two boys together, arrange the $4$ girls in $4!$ ways creating $5$ gaps, and place the $5$ boys in those $5$ gaps in $5!$ ways:</p>$$N_2 = 4! \\times 5! = 24 \\times 120 = 2880$$<p>Adding both mutually exclusive counts:</p>$$14400 + 2880 = 17280$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "The number of words, which can be formed using all the letters of the word &quot;DAUGHTER&quot;, so that all the vowels never come together, is",
+      "options": [
+        "36000",
+        "37000",
+        "34000",
+        "35000"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>DAUGHTER has $8$ distinct letters: $3$ vowels (A, E, U) and $5$ consonants.</p><p>Total unrestricted arrangements:</p>$$8! = 40320$$<p>Arrangements where all $3$ vowels come together (treat them as one block with the $5$ consonants):</p>$$6! \\times 3! = 720 \\times 6 = 4320$$<p>Subtracting gives arrangements where all vowels never come together:</p>$$40320 - 4320 = 36000$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "From a group of $7$ batsmen and $6$ bowlers, $10$ players are to be chosen for a team, which should include at least $4$ batsmen and at least $4$ bowlers. One batsman and one bowler who are captain and vice-captain respectively of the team should be included. Then the total number of ways such a selection can be made, is",
+      "options": [
+        "165",
+        "155",
+        "145",
+        "135"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>With the captain (batsman) and vice-captain (bowler) already fixed, we need $8$ more players from $6$ remaining batsmen and $5$ remaining bowlers.</p><p>To ensure at least $4$ batsmen and $4$ bowlers in total, we need at least $3$ of each among the remaining $8$ players.</p><p>The valid splits (batsmen, bowlers) are $(3, 5)$, $(4, 4)$, and $(5, 3)$:</p>$$N = \\binom{6}{3}\\binom{5}{5} + \\binom{6}{4}\\binom{5}{4} + \\binom{6}{5}\\binom{5}{3}$$<p>Evaluating each term:</p>$$N = 20(1) + 15(5) + 6(10) = 20 + 75 + 60$$$$N = 155$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (I)",
+      "questionHtml": "From all the English alphabets, five letters are chosen and are arranged in alphabetical order. The total number of ways, in which the middle letter is &apos;M&apos;, is:",
+      "options": [
+        "5148",
+        "6084",
+        "4356",
+        "14950"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Because the $5$ chosen letters are arranged in strictly alphabetical order, each valid selection corresponds to a unique arrangement.</p><p>For 'M' ($13^{\\text{th}}$ letter) to be the middle letter, we choose $2$ letters from the $12$ letters before 'M' and $2$ letters from the $13$ letters after 'M':</p>$$N = \\binom{12}{2} \\times \\binom{13}{2}$$<p>Evaluating the binomial coefficients:</p>$$N = 66 \\times 78 = 5148$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 10 Apr, 2023 (I)",
+      "questionHtml": "Some couples participated in a mixed doubles badminton tournament. If the number of matches played, so that no couple played in a match, is $840$, then the total number of persons, who participated in the tournament, is ________.",
+      "correctAnswer": 16,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let there be $n$ couples, so there are $2n$ persons in total.</p><p>To form a mixed doubles match with no couple participating, choose $2$ men in $\\binom{n}{2}$ ways, then choose $2$ women from the remaining $n - 2$ couples in $\\binom{n-2}{2}$ ways, and pair them in $2$ ways:</p>$$\\binom{n}{2}\\binom{n-2}{2} \\times 2 = 840$$<p>Simplifying the product of consecutive integers:</p>$$n(n-1)(n-2)(n-3) = 1680 = 8 \\times 7 \\times 6 \\times 5$$<p>Thus $n = 8$, so the total number of persons is:</p>$$2n = 2 \\times 8 = 16$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 Apr, 2024 (II)",
+      "questionHtml": "Let the set $S = \\{2, 4, 8, 16, \\ldots, 512\\}$ be partitioned into $3$ sets $A, B, C$ with equal number of elements such that $A \\cup B \\cup C = S$ and $A \\cap B = B \\cap C = A \\cap C = \\emptyset$. The maximum number of such possible partitions of $S$ is equal to:",
+      "options": [
+        "1680",
+        "1640",
+        "1520",
+        "1710"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The set $S = \\{2^1, 2^2, \\ldots, 2^9\\}$ contains $9$ elements.</p><p>Distributing $9$ distinct elements equally into $3$ labeled sets $A, B$, and $C$ ($3$ elements each):</p>$$N = \\frac{9!}{3!\\,3!\\,3!}$$<p>Computing the value:</p>$$N = \\frac{362880}{6 \\times 6 \\times 6} = 1680$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 06 Apr, 2023 (I)",
+      "questionHtml": "The number of ways of giving $20$ identical oranges to $3$ children such that each child gets at least one orange is ________.",
+      "correctAnswer": 171,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Distributing $n = 20$ identical items among $r = 3$ recipients with each receiving at least $1$:</p>$$\\binom{n - 1}{r - 1} = \\binom{20 - 1}{3 - 1} = \\binom{19}{2}$$<p>Evaluating the combination:</p>$$\\binom{19}{2} = \\frac{19 \\times 18}{2} = 171$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 05 Apr, 2024 (I)",
+      "questionHtml": "The number of ways of getting a sum $16$ on throwing a dice four times is ________.",
+      "correctAnswer": 125,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The required count is the coefficient of $x^{16}$ in $(x + x^2 + \\cdots + x^6)^4$, which equals the coefficient of $x^{12}$ in $(1 - x^6)^4(1 - x)^{-4}$.</p>$$[x^{12}]\\big(1 - 4x^6 + 6x^{12} - \\cdots\\big)(1 - x)^{-4}$$<p>Using $[x^k](1 - x)^{-4} = \\binom{k + 3}{3}$:</p>$$N = \\binom{15}{3} - 4\\binom{9}{3} + 6\\binom{3}{3}$$<p>Evaluating each term:</p>$$N = 455 - 4(84) + 6(1) = 455 - 336 + 6$$$$N = 125$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 01 Feb, 2024 (I)",
+      "questionHtml": "The number of elements in the set $S = \\{(x, y, z) : x, y, z \\in \\mathbb{Z},\\ x + 2y + 3z = 42,\\ x, y, z \\ge 0\\}$ equals ________.",
+      "correctAnswer": 169,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For each fixed integer $z$ with $0 \\le z \\le 14$, we need $2y \\le 42 - 3z$ (with $x = 42 - 3z - 2y \\ge 0$ uniquely determined).</p><p>The number of valid values of $y$ for a given $z$ is $\\left\\lfloor \\frac{42 - 3z}{2} \\right\\rfloor + 1$.</p><p>For even $z = 0, 2, 4, \\ldots, 14$, the counts form an AP:</p>$$22 + 19 + 16 + 13 + 10 + 7 + 4 + 1 = 92$$<p>For odd $z = 1, 3, 5, \\ldots, 13$, the counts form an AP:</p>$$20 + 17 + 14 + 11 + 8 + 5 + 2 = 77$$<p>Adding both sums gives the total number of solutions:</p>$$92 + 77 = 169$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "Let $m$ and $n$, ($m &lt; n$) be two $2$-digit numbers. Then the total number of pairs $(m, n)$, such that $\\gcd(m, n) = 6$, is ________.",
+      "correctAnswer": 64,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Write $m = 6a$ and $n = 6b$ with $\\gcd(a, b) = 1$. Since $10 \\le m &lt; n \\le 99$, we have $2 \\le a &lt; b \\le 16$.</p><p>Counting integers $b \\in \\{a+1, \\ldots, 16\\}$ coprime to each $a$:</p>$$a=2:7,\\ a=3:9,\\ a=4:6,\\ a=5:9,\\ a=6:3$$$$a=7:8,\\ a=8:4,\\ a=9:5,\\ a=10:2,\\ a=11:5$$$$a=12:1,\\ a=13:3,\\ a=14:1,\\ a=15:1$$<p>Summing all counts gives the total number of valid pairs:</p>$$(7+9+6+9+3) + (8+4+5+2+5) + (1+3+1+1) = 34 + 24 + 6$$$$64$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "There are $12$ points in a plane, no three of which are in the same straight line, except $5$ points which are collinear. Then the total number of triangles that can be formed with the vertices at any three of these $12$ points is",
+      "options": [
+        "230",
+        "220",
+        "200",
+        "210"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Subtract the degenerate triples formed by choosing $3$ points from the $5$ collinear points from all $\\binom{12}{3}$ triples:</p>$$N = \\binom{12}{3} - \\binom{5}{3}$$<p>Evaluating both combinations:</p>$$N = 220 - 10 = 210$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "Let $p$ be the number of all triangles that can be formed by joining the vertices of a regular polygon $P$ of $n$ sides and $q$ be the number of all quadrilaterals that can be formed by joining the vertices of $P$. If $p + q = 126$, then the eccentricity of the ellipse $\\dfrac{x^2}{16} + \\dfrac{y^2}{n} = 1$ is:",
+      "options": [
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{\\sqrt{7}}{4}$",
+        "$\\dfrac{1}{\\sqrt{2}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using Pascal's identity on $p + q = \\binom{n}{3} + \\binom{n}{4}$:</p>$$\\binom{n+1}{4} = 126 = \\binom{9}{4}$$<p>Thus $n + 1 = 9$, giving $n = 8$. Substituting into the ellipse $\\dfrac{x^2}{16} + \\dfrac{y^2}{8} = 1$:</p>$$e = \\sqrt{1 - \\frac{b^2}{a^2}} = \\sqrt{1 - \\frac{8}{16}} = \\sqrt{\\frac{1}{2}}$$$$e = \\frac{1}{\\sqrt{2}}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "The largest $n \\in \\mathbb{N}$ such that $3^n$ divides $50!$ is:",
+      "options": [
+        "21",
+        "22",
+        "20",
+        "23"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Applying Legendre's formula for the exponent of prime $3$ in $50!$:</p>$$n = \\left\\lfloor \\frac{50}{3} \\right\\rfloor + \\left\\lfloor \\frac{50}{9} \\right\\rfloor + \\left\\lfloor \\frac{50}{27} \\right\\rfloor$$<p>Evaluating each floor term:</p>$$n = 16 + 5 + 1 = 22$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (II)",
+      "questionHtml": "Let $0 \\le r \\le n$. If ${}^{n+1}C_{r+1} : {}^{n}C_{r} : {}^{n-1}C_{r-1} = 55 : 35 : 21$, then $2n + 5r$ is equal to:",
+      "options": [
+        "50",
+        "62",
+        "55",
+        "60"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Taking the ratio of the first two terms:</p>$$\\frac{{}^{n+1}C_{r+1}}{{}^{n}C_{r}} = \\frac{n+1}{r+1} = \\frac{55}{35} = \\frac{11}{7} \\implies 7n - 11r = 4$$<p>Taking the ratio of the last two terms:</p>$$\\frac{{}^{n}C_{r}}{{}^{n-1}C_{r-1}} = \\frac{n}{r} = \\frac{35}{21} = \\frac{5}{3} \\implies n = \\frac{5r}{3}$$<p>Substituting $n = \\dfrac{5r}{3}$ into $7n - 11r = 4$:</p>$$\\frac{35r - 33r}{3} = 4 \\implies r = 6,\\ n = 10$$<p>Evaluating $2n + 5r$:</p>$$2(10) + 5(6) = 20 + 30 = 50$$",
+      "videoUrl": "https://www.youtube.com/watch?v=WxFCIm4X6uU"
+    }
+  ]
+}
