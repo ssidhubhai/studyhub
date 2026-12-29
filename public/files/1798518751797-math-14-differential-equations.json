@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-14-differential-equations",
+  "title": "14. Differential Equations",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Differential Equations",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Differential Equations"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (06 Apr Shift 1)",
+      "questionHtml": "Let a conic $C$ pass through the point $(4, -2)$ and $P(x, y)$, $x \\ge 3$, be any point on $C$. Let the slope of the line touching the conic $C$ only at a single point $P$ be half the slope of the line joining the points $P$ and $(3, -5)$. If the focal distance of the point $(7, 1)$ on $C$ is $d$, then $12d$ equals",
+      "correctAnswer": 75,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Translating the given geometric condition into a differential equation:</p>$$\\frac{dy}{dx} = \\frac{1}{2} \\cdot \\frac{y + 5}{x - 3}$$<p>Separating variables and integrating:</p>$$\\int \\frac{2}{y + 5}\\,dy = \\int \\frac{1}{x - 3}\\,dx$$$$(y + 5)^2 = k(x - 3)$$<p>Since $C$ passes through $(4, -2)$:</p>$$(-2 + 5)^2 = k(4 - 3) \\implies k = 9$$<p>Thus $C$ is the parabola $(y + 5)^2 = 9(x - 3)$ with vertex $(3, -5)$ and $a = \\frac{9}{4}$. The focal distance of $(7, 1)$ is:</p>$$d = (x - 3) + a = (7 - 3) + \\frac{9}{4} = \\frac{25}{4}$$$$12d = 12 \\times \\frac{25}{4} = 75$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (05 Apr Shift 2)",
+      "questionHtml": "The differential equation of the family of circles passing through the origin and having centre at the line $y = x$ is:",
+      "options": [
+        "$(x^2 - y^2 + 2xy)dx = (x^2 - y^2 - 2xy)dy$",
+        "$(x^2 + y^2 + 2xy)dx = (x^2 + y^2 - 2xy)dy$",
+        "$(x^2 + y^2 - 2xy)dx = (x^2 + y^2 + 2xy)dy$",
+        "$(x^2 - y^2 + 2xy)dx = (x^2 - y^2 + 2xy)dy$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>A circle through $(0, 0)$ with centre $(h, h)$ has radius $\\sqrt{2}\\,|h|$:</p>$$(x - h)^2 + (y - h)^2 = 2h^2 \\implies x^2 + y^2 = 2h(x + y)$$<p>Differentiating with respect to $x$:</p>$$2x + 2y\\frac{dy}{dx} = 2h\\left(1 + \\frac{dy}{dx}\\right)$$<p>Eliminating $2h = \\frac{x^2 + y^2}{x + y}$:</p>$$(x^2 + y^2)(dx + dy) = 2(x + y)(x\\,dx + y\\,dy)$$<p>Collecting the $dx$ and $dy$ terms:</p>$$(x^2 - y^2 + 2xy)dx = (x^2 - y^2 - 2xy)dy$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 1)",
+      "questionHtml": "Let a curve $y = f(x)$ pass through the points $(0, 5)$ and $(\\log_e 2, k)$. If the curve satisfies the differential equation $2(3 + y)e^{2x}dx - (7 + e^{2x})dy = 0$, then $k$ is equal to",
+      "options": [
+        "$4$",
+        "$32$",
+        "$8$",
+        "$16$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Separating variables and integrating:</p>$$\\int \\frac{dy}{3 + y} = \\int \\frac{2e^{2x}}{7 + e^{2x}}\\,dx$$$$\\ln|3 + y| = \\ln(7 + e^{2x}) + \\ln C \\implies 3 + y = C(7 + e^{2x})$$<p>Using $(0, 5)$:</p>$$3 + 5 = C(7 + 1) \\implies C = 1 \\implies y = e^{2x} + 4$$<p>Evaluating at $x = \\log_e 2$:</p>$$k = e^{2\\log_e 2} + 4 = 4 + 4 = 8$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 1)",
+      "questionHtml": "The solution curve, of the differential equation $2y\\dfrac{dy}{dx} + 3 = 5\\dfrac{dy}{dx}$, passing through the point $(0, 1)$ is a conic, whose vertex lies on the line:",
+      "options": [
+        "$2x + 3y = 9$",
+        "$2x + 3y = -9$",
+        "$2x + 3y = -6$",
+        "$2x + 3y = 6$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Rearranging and separating variables:</p>$$(2y - 5)\\,dy = -3\\,dx$$<p>Integrating both sides:</p>$$y^2 - 5y = -3x + C$$<p>Using $(0, 1)$ gives $C = -4$. Completing the square:</p>$$\\left(y - \\frac{5}{2}\\right)^2 = -3\\left(x - \\frac{3}{4}\\right)$$<p>The vertex is $\\left(\\frac{3}{4}, \\frac{5}{2}\\right)$. Checking $2x + 3y$:</p>$$2\\left(\\frac{3}{4}\\right) + 3\\left(\\frac{5}{2}\\right) = \\frac{3}{2} + \\frac{15}{2} = 9$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (04 Apr Shift 2)",
+      "questionHtml": "Let $y = y(x)$ be the solution of the differential equation $(x + y + 2)^2 dx = dy$, $y(0) = -2$. Let the maximum and minimum values of the function $y = y(x)$ in $\\left[0, \\dfrac{\\pi}{3}\\right]$ be $\\alpha$ and $\\beta$, respectively. If $(3\\alpha + \\pi)^2 + \\beta^2 = \\gamma + \\delta\\sqrt{3}$, $\\gamma, \\delta \\in \\mathbb{Z}$, then $\\gamma + \\delta$ equals",
+      "correctAnswer": 31,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Substituting $u = x + y + 2$ gives $\\frac{du}{dx} = 1 + \\frac{dy}{dx} = 1 + u^2$:</p>$$\\int \\frac{du}{1 + u^2} = \\int dx \\implies \\tan^{-1}u = x + C$$<p>Using $y(0) = -2 \\implies u(0) = 0 \\implies C = 0$:</p>$$y(x) = \\tan x - x - 2$$<p>Since $y'(x) = \\sec^2 x - 1 = \\tan^2 x \\ge 0$, $y(x)$ is increasing on $\\left[0, \\frac{\\pi}{3}\\right]$:</p>$$\\beta = y(0) = -2, \\quad \\alpha = y\\!\\left(\\frac{\\pi}{3}\\right) = \\sqrt{3} - \\frac{\\pi}{3} - 2$$<p>Computing $(3\\alpha + \\pi)^2 + \\beta^2$:</p>$$(3\\sqrt{3} - 6)^2 + (-2)^2 = 27 - 36\\sqrt{3} + 36 + 4 = 67 - 36\\sqrt{3}$$$$\\gamma + \\delta = 67 + (-36) = 31$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (27 Jan Shift 1)",
+      "questionHtml": "Let $x = x(t)$ and $y = y(t)$ be solutions of the differential equations $\\dfrac{dx}{dt} + ax = 0$ and $\\dfrac{dy}{dt} + by = 0$ respectively, $a, b \\in \\mathbb{R}$. Given that $x(0) = 2$; $y(0) = 1$ and $3y(1) = 2x(1)$, the value of $t$, for which $x(t) = y(t)$, is:",
+      "options": [
+        "$\\log_{\\frac{2}{3}} 2$",
+        "$\\log_4 3$",
+        "$\\log_3 4$",
+        "$\\log_{\\frac{4}{3}} 2$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Solving both separable equations with the given initial conditions:</p>$$x(t) = 2e^{-at}, \\quad y(t) = e^{-bt}$$<p>From $3y(1) = 2x(1)$:</p>$$3e^{-b} = 4e^{-a} \\implies e^{a - b} = \\frac{4}{3}$$<p>Setting $x(t) = y(t)$:</p>$$2e^{-at} = e^{-bt} \\implies e^{(a - b)t} = 2 \\implies \\left(\\frac{4}{3}\\right)^t = 2$$$$t = \\log_{\\frac{4}{3}} 2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (11 Apr Shift 1)",
+      "questionHtml": "Let $y = y(x)$ be a solution curve of the differential equation $(1 - x^2 y^2)dx = y\\,dx + x\\,dy$. If the line $x = 1$ intersects the curve $y = y(x)$ at $y = 2$ and the line $x = 2$ intersects the curve $y = y(x)$ at $y = \\alpha$, then a value of $\\alpha$ is",
+      "options": [
+        "$\\dfrac{1 - 3e^2}{2(3e^2 + 1)}$",
+        "$\\dfrac{1 + 3e^2}{2(3e^2 - 1)}$",
+        "$\\dfrac{3e^2}{2(3e^2 - 1)}$",
+        "$\\dfrac{3e^2}{2(3e^2 + 1)}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Recognizing $y\\,dx + x\\,dy = d(xy)$ and setting $u = xy$:</p>$$\\int dx = \\int \\frac{du}{1 - u^2} \\implies x = \\frac{1}{2}\\ln\\left|\\frac{1 + u}{1 - u}\\right| + C$$<p>Exponentiating yields $\\frac{1 + xy}{1 - xy} = K e^{2x}$. Using $(1, 2)$:</p>$$\\frac{1 + 2}{1 - 2} = K e^2 \\implies K = -3e^{-2}$$<p>At $x = 2, y = \\alpha$:</p>$$\\frac{1 + 2\\alpha}{1 - 2\\alpha} = -3e^2$$<p>Solving for $\\alpha$:</p>$$1 + 2\\alpha = -3e^2 + 6\\alpha e^2 \\implies \\alpha = \\frac{1 + 3e^2}{2(3e^2 - 1)}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2021 (24 Feb Shift 2)",
+      "questionHtml": "Let $f$ be a twice differentiable function defined on $\\mathbb{R}$ such that $f(0) = 1$, $f'(0) = 2$ and $f'(x) \\ne 0$ for all $x \\in \\mathbb{R}$. If $\\begin{vmatrix} f(x) & f'(x) \\\\ f'(x) & f''(x) \\end{vmatrix} = 0$, for all $x \\in \\mathbb{R}$, then the value of $f(1)$ lies in the interval",
+      "options": [
+        "$(9, 12)$",
+        "$(3, 6)$",
+        "$(0, 3)$",
+        "$(6, 9)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Expanding the determinant:</p>$$f(x)f''(x) - (f'(x))^2 = 0 \\implies \\frac{f''(x)}{f'(x)} = \\frac{f'(x)}{f(x)}$$<p>Integrating twice with $f(0) = 1$ and $f'(0) = 2$:</p>$$\\frac{f'(x)}{f(x)} = C = \\frac{f'(0)}{f(0)} = 2 \\implies f(x) = e^{2x}$$<p>Evaluating $f(1)$:</p>$$f(1) = e^2 \\approx 7.389 \\in (6, 9)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 2)",
+      "questionHtml": "Let $x = x(y)$ be the solution of the differential equation $y = \\left(x - y\\dfrac{dx}{dy}\\right)\\sin\\!\\left(\\dfrac{x}{y}\\right)$, $y > 0$ and $x(1) = \\dfrac{\\pi}{2}$. Then $\\cos(x(2))$ is equal to:",
+      "options": [
+        "$1 - 2(\\log_e 2)^2$",
+        "$1 - 2(\\log_e 2)$",
+        "$2(\\log_e 2) - 1$",
+        "$2(\\log_e 2)^2 - 1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Substituting $v = \\frac{x}{y}$ gives $x - y\\frac{dx}{dy} = -y^2\\frac{dv}{dy}$:</p>$$y = -y^2\\frac{dv}{dy}\\sin v \\implies -\\sin v\\,dv = \\frac{dy}{y}$$<p>Integrating both sides:</p>$$\\cos\\!\\left(\\frac{x}{y}\\right) = \\log_e y + C$$<p>At $y = 1$, $x = \\frac{\\pi}{2}$, giving $\\cos\\!\\left(\\frac{\\pi}{2}\\right) = 0 = C$. So at $y = 2$:</p>$$\\cos\\!\\left(\\frac{x(2)}{2}\\right) = \\log_e 2$$<p>Applying the double-angle identity:</p>$$\\cos(x(2)) = 2\\cos^2\\!\\left(\\frac{x(2)}{2}\\right) - 1 = 2(\\log_e 2)^2 - 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 1)",
+      "questionHtml": "The solution of the differential equation $(x^2 + y^2)dx - 5xy\\,dy = 0$, $y(1) = 0$, is:",
+      "options": [
+        "$|x^2 - 2y^2|^6 = x$",
+        "$|x^2 - 4y^2|^6 = x$",
+        "$|x^2 - 4y^2|^5 = x^2$",
+        "$|x^2 - 2y^2|^5 = x^2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Substituting $y = vx$ and $dy = v\\,dx + x\\,dv$ into the homogeneous equation:</p>$$(1 + v^2)dx - 5v(v\\,dx + x\\,dv) = 0 \\implies (1 - 4v^2)dx = 5vx\\,dv$$<p>Separating variables and integrating:</p>$$\\int \\frac{5v}{1 - 4v^2}\\,dv = \\int \\frac{dx}{x} \\implies -\\frac{5}{8}\\ln|1 - 4v^2| = \\ln|x| + C$$<p>Substituting back $v = \\frac{y}{x}$:</p>$$|1 - 4v^2|^5 x^8 = K \\implies |x^2 - 4y^2|^5 = Kx^2$$<p>Using $y(1) = 0$ gives $K = 1$:</p>$$|x^2 - 4y^2|^5 = x^2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2021 (31 Aug Shift 2)",
+      "questionHtml": "If $y\\dfrac{dy}{dx} = x\\left[\\dfrac{y^2}{x^2} + \\dfrac{\\phi\\!\\left(\\dfrac{y^2}{x^2}\\right)}{\\phi'\\!\\left(\\dfrac{y^2}{x^2}\\right)}\\right]$, $x > 0$, $\\phi > 0$, and $y(1) = -1$, then $\\phi\\!\\left(\\dfrac{y^2}{4}\\right)$ is equal to:",
+      "options": [
+        "$2\\phi(1)$",
+        "$\\phi(1)$",
+        "$4\\phi(2)$",
+        "$4\\phi(1)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Substituting $t = \\frac{y^2}{x^2}$ gives $y^2 = tx^2$ and $2y\\frac{dy}{dx} = 2tx + x^2\\frac{dt}{dx}$:</p>$$tx + \\frac{x^2}{2}\\frac{dt}{dx} = tx + x\\frac{\\phi(t)}{\\phi'(t)} \\implies \\frac{\\phi'(t)}{\\phi(t)}\\,dt = \\frac{2}{x}\\,dx$$<p>Integrating both sides:</p>$$\\ln\\phi(t) = 2\\ln x + \\ln C \\implies \\phi\\!\\left(\\frac{y^2}{x^2}\\right) = Cx^2$$<p>Using $y(1) = -1$ gives $C = \\phi(1)$:</p>$$\\phi\\!\\left(\\frac{y^2}{x^2}\\right) = x^2\\phi(1)$$<p>Setting $x = 2$:</p>$$\\phi\\!\\left(\\frac{y^2}{4}\\right) = 4\\phi(1)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (8 Apr Shift 2)",
+      "questionHtml": "Let $f(x) = x - 1$ and $g(x) = e^x$ for $x \\in \\mathbb{R}$. If $\\dfrac{dy}{dx} = \\left(e^{-2\\sqrt{x}} g(f(f(x))) - \\dfrac{y}{\\sqrt{x}}\\right)$, $y(0) = 0$, then $y(1)$ is:",
+      "options": [
+        "$\\dfrac{1 - e^2}{e^4}$",
+        "$\\dfrac{2e - 1}{e^3}$",
+        "$\\dfrac{e - 1}{e^4}$",
+        "$\\dfrac{1 - e^3}{e^4}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Simplifying the composition $g(f(f(x))) = g(x - 2) = e^{x - 2}$, the equation becomes linear:</p>$$\\frac{dy}{dx} + \\frac{1}{\\sqrt{x}}\\,y = e^{x - 2 - 2\\sqrt{x}}$$<p>The integrating factor is $\\text{IF} = e^{\\int x^{-1/2}\\,dx} = e^{2\\sqrt{x}}$. Multiplying through and integrating:</p>$$y\\,e^{2\\sqrt{x}} = \\int e^{x - 2}\\,dx = e^{x - 2} + C$$<p>Using $y(0) = 0$ gives $C = -e^{-2}$. Evaluating at $x = 1$:</p>$$y(1)\\,e^2 = e^{-1} - e^{-2} = \\frac{e - 1}{e^2} \\implies y(1) = \\frac{e - 1}{e^4}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 2)",
+      "questionHtml": "Let $y = y(x)$ be the solution of the differential equation $(x^2 + 1)y' - 2xy = (x^4 + 2x^2 + 1)\\cos x$, $y(0) = 1$. Then $\\displaystyle\\int_{-3}^{3} y(x)\\,dx$ is:",
+      "options": [
+        "$24$",
+        "$36$",
+        "$30$",
+        "$18$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Dividing by $x^2 + 1$ puts the equation in linear form with $\\text{IF} = e^{-\\ln(x^2+1)} = \\frac{1}{x^2 + 1}$:</p>$$\\frac{d}{dx}\\!\\left(\\frac{y}{x^2 + 1}\\right) = \\cos x$$<p>Integrating and applying $y(0) = 1 \\implies C = 1$:</p>$$y(x) = (x^2 + 1)(\\sin x + 1)$$<p>Since $(x^2 + 1)\\sin x$ is odd on $[-3, 3]$ and $x^2 + 1$ is even:</p>$$\\int_{-3}^{3} y(x)\\,dx = 2\\int_0^3 (x^2 + 1)\\,dx = 2\\left[\\frac{x^3}{3} + x\\right]_0^3 = 2(9 + 3) = 24$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 2)",
+      "questionHtml": "If a curve $y = y(x)$ passes through the point $\\left(1, \\dfrac{\\pi}{2}\\right)$ and satisfies the differential equation $(7x^4 \\cot y - e^x \\operatorname{cosec} y)\\dfrac{dx}{dy} = x^5$, $x \\ge 1$, then at $x = 2$, the value of $\\cos y$ is:",
+      "options": [
+        "$\\dfrac{2e^2 - e}{64}$",
+        "$\\dfrac{2e^2 + e}{64}$",
+        "$\\dfrac{2e^2 - e}{128}$",
+        "$\\dfrac{2e^2 + e}{128}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Rewriting and multiplying by $\\frac{\\sin y}{x^5}$:</p>$$\\sin y\\frac{dy}{dx} - \\frac{7}{x}\\cos y = -\\frac{e^x}{x^5}$$<p>Substituting $u = -\\cos y$ gives the linear ODE $\\frac{du}{dx} + \\frac{7}{x}u = -\\frac{e^x}{x^5}$ with $\\text{IF} = x^7$:</p>$$-x^7\\cos y = -\\int x^2 e^x\\,dx = -(x^2 - 2x + 2)e^x + C$$<p>Using $\\left(1, \\frac{\\pi}{2}\\right)$ gives $0 = -e + C \\implies C = e$. At $x = 2$:</p>$$128\\cos y = (4 - 4 + 2)e^2 - e = 2e^2 - e \\implies \\cos y = \\frac{2e^2 - e}{128}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "Let $f : [0, \\infty) \\to \\mathbb{R}$ be a differentiable function such that $f(x) = 1 - 2x + \\displaystyle\\int_{0}^{x} e^{x-t} f(t)\\,dt$ for all $x \\in [0, \\infty)$. Then the area of the region bounded by $y = f(x)$ and the coordinate axes is",
+      "options": [
+        "$\\sqrt{5}$",
+        "$\\dfrac{1}{2}$",
+        "$\\sqrt{2}$",
+        "$2$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Rewriting $f(x) = 1 - 2x + e^x\\int_0^x e^{-t}f(t)\\,dt$ and differentiating via the Leibniz rule:</p>$$f'(x) = -2 + e^x\\int_0^x e^{-t}f(t)\\,dt + f(x) = -2 + (f(x) - 1 + 2x) + f(x)$$$$f'(x) - 2f(x) = 2x - 3$$<p>With $\\text{IF} = e^{-2x}$, solving with the initial condition $f(0) = 1$ gives:</p>$$f(x) = 1 - x$$<p>This line meets the coordinate axes at $(0, 1)$ and $(1, 0)$, enclosing a triangle of area:</p>$$\\frac{1}{2} \\times 1 \\times 1 = \\frac{1}{2}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (22 Jan Shift 2)",
+      "questionHtml": "If $x = f(y)$ is the solution of the differential equation $(1 + y^2) + \\left(x - 2e^{\\tan^{-1}y}\\right)\\dfrac{dy}{dx} = 0$, $y \\in \\left(-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right)$ with $f(0) = 1$, then $f\\!\\left(\\dfrac{1}{\\sqrt{3}}\\right)$ is equal to:",
+      "options": [
+        "$e^{\\pi/12}$",
+        "$e^{\\pi/4}$",
+        "$e^{\\pi/3}$",
+        "$e^{\\pi/6}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Rearranging as a linear ODE in $x$ as a function of $y$:</p>$$\\frac{dx}{dy} + \\frac{x}{1 + y^2} = \\frac{2e^{\\tan^{-1}y}}{1 + y^2}$$<p>The integrating factor is $\\text{IF} = e^{\\tan^{-1}y}$. Integrating:</p>$$x\\,e^{\\tan^{-1}y} = \\int \\frac{2e^{2\\tan^{-1}y}}{1 + y^2}\\,dy = e^{2\\tan^{-1}y} + C$$<p>Using $f(0) = 1$ gives $1 = 1 + C \\implies C = 0$, so $x = e^{\\tan^{-1}y}$. At $y = \\frac{1}{\\sqrt{3}}$:</p>$$f\\!\\left(\\frac{1}{\\sqrt{3}}\\right) = e^{\\tan^{-1}(1/\\sqrt{3})} = e^{\\pi/6}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 2)",
+      "questionHtml": "For a differentiable function $f : \\mathbb{R} \\to \\mathbb{R}$, suppose $f'(x) = 3f(x) + \\alpha$, where $\\alpha \\in \\mathbb{R}$, $f(0) = 1$ and $\\displaystyle\\lim_{x \\to -\\infty} f(x) = 7$. Then $9f(-\\log_e 3)$ is equal to",
+      "correctAnswer": 61,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Solving the linear ODE $f'(x) - 3f(x) = \\alpha$ gives:</p>$$f(x) = -\\frac{\\alpha}{3} + Ce^{3x}$$<p>Taking $x \\to -\\infty$ gives $-\\frac{\\alpha}{3} = 7$. Using $f(0) = 1$ gives $7 + C = 1 \\implies C = -6$:</p>$$f(x) = 7 - 6e^{3x}$$<p>Evaluating at $x = -\\log_e 3$:</p>$$9f(-\\log_e 3) = 9\\left(7 - 6 \\cdot \\frac{1}{27}\\right) = 63 - 2 = 61$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (05 Apr Shift 1)",
+      "questionHtml": "Let $f$ be a differentiable function in the interval $(0, \\infty)$ such that $f(1) = 1$ and $\\displaystyle\\lim_{t \\to x} \\frac{t^2 f(x) - x^2 f(t)}{t - x} = 1$ for each $x > 0$. Then $2f(2) + 3f(3)$ is equal to",
+      "correctAnswer": 24,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Evaluating the limit by L'Hôpital's rule with respect to $t$:</p>$$2xf(x) - x^2 f'(x) = 1 \\implies f'(x) - \\frac{2}{x}f(x) = -\\frac{1}{x^2}$$<p>With integrating factor $\\text{IF} = \\frac{1}{x^2}$:</p>$$\\frac{d}{dx}\\!\\left(\\frac{f(x)}{x^2}\\right) = -\\frac{1}{x^4} \\implies \\frac{f(x)}{x^2} = \\frac{1}{3x^3} + C$$<p>Using $f(1) = 1$ gives $C = \\frac{2}{3}$, so $f(x) = \\frac{1}{3x} + \\frac{2}{3}x^2$. Evaluating the target sum:</p>$$2f(2) + 3f(3) = 2\\left(\\frac{17}{6}\\right) + 3\\left(\\frac{55}{9}\\right) = \\frac{17 + 55}{3} = 24$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2022 (26 Jul Shift 1)",
+      "questionHtml": "If $\\dfrac{dy}{dx} + 2y\\tan x = \\sin x$, $0 < x < \\dfrac{\\pi}{2}$ and $y\\!\\left(\\dfrac{\\pi}{3}\\right) = 0$, then the maximum value of $y(x)$ is",
+      "options": [
+        "$\\dfrac{1}{8}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{3}{8}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The integrating factor is $\\text{IF} = e^{\\int 2\\tan x\\,dx} = \\sec^2 x$. Integrating:</p>$$y\\sec^2 x = \\int \\sec x\\tan x\\,dx = \\sec x + C \\implies y = \\cos x + C\\cos^2 x$$<p>Using $y\\!\\left(\\frac{\\pi}{3}\\right) = 0$ gives $\\frac{1}{2} + \\frac{C}{4} = 0 \\implies C = -2$:</p>$$y = \\cos x - 2\\cos^2 x = \\frac{1}{8} - 2\\left(\\cos x - \\frac{1}{4}\\right)^2$$<p>Since $\\cos x = \\frac{1}{4}$ lies in $(0, 1)$, the maximum value of $y(x)$ is:</p>$$\\frac{1}{8}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (31 Jan Shift 2)",
+      "questionHtml": "The temperature $T(t)$ of a body at time $t = 0$ is $160^\\circ\\text{F}$ and it decreases continuously as per the differential equation $\\dfrac{dT}{dt} = -K(T - 80)$, where $K$ is a positive constant. If $T(15) = 120^\\circ\\text{F}$, then $T(45)$ is equal to",
+      "options": [
+        "$85^\\circ\\text{F}$",
+        "$95^\\circ\\text{F}$",
+        "$90^\\circ\\text{F}$",
+        "$80^\\circ\\text{F}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Integrating $\\frac{dT}{T - 80} = -K\\,dt$ with $T(0) = 160$:</p>$$T(t) - 80 = 80e^{-Kt}$$<p>Using $T(15) = 120$:</p>$$120 - 80 = 80e^{-15K} \\implies e^{-15K} = \\frac{1}{2}$$<p>Evaluating at $t = 45 = 3 \\times 15$:</p>$$T(45) - 80 = 80\\left(e^{-15K}\\right)^3 = 80 \\cdot \\frac{1}{8} = 10 \\implies T(45) = 90^\\circ\\text{F}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NB7a-rtGWD8"
+    }
+  ]
+}
