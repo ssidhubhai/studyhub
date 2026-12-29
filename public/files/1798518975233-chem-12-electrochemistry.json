@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-12-electrochemistry",
+  "title": "12. Electrochemistry",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "Electrochemistry",
+    "Physical Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Electrochemistry"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2024 (II)",
+      "questionHtml": "The reaction $\\frac{1}{2}\\mathrm{H}_{2(\\mathrm{g})} + \\mathrm{AgCl}_{(\\mathrm{s})} \\rightarrow \\mathrm{H}^+_{(\\mathrm{aq})} + \\mathrm{Cl}^-_{(\\mathrm{aq})} + \\mathrm{Ag}_{(\\mathrm{s})}$ occurs in which of the following galvanic cells?",
+      "options": [
+        "$\\mathrm{Ag} \\mid \\mathrm{AgCl}_{(\\mathrm{s})} \\mid \\mathrm{KCl}_{(\\mathrm{soln.})} \\mid \\mathrm{AgNO}_{3(\\mathrm{aq})} \\mid \\mathrm{Ag}$",
+        "$\\mathrm{Pt} \\mid \\mathrm{H}_{2(\\mathrm{g})} \\mid \\mathrm{KCl}_{(\\mathrm{soln.})} \\mid \\mathrm{AgCl}_{(\\mathrm{s})} \\mid \\mathrm{Ag}$",
+        "$\\mathrm{Pt} \\mid \\mathrm{H}_{2(\\mathrm{g})} \\mid \\mathrm{HCl}_{(\\mathrm{soln.})} \\mid \\mathrm{AgCl}_{(\\mathrm{s})} \\mid \\mathrm{Ag}$",
+        "$\\mathrm{Pt} \\mid \\mathrm{H}_{2(\\mathrm{g})} \\mid \\mathrm{HCl}_{(\\mathrm{soln.})} \\mid \\mathrm{AgNO}_{3(\\mathrm{aq})} \\mid \\mathrm{Ag}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Splitting the cell reaction into oxidation (anode) and reduction (cathode) half-reactions:</p>$$\\text{Anode: }\\frac{1}{2}\\mathrm{H}_{2(\\mathrm{g})} \\rightarrow \\mathrm{H}^+_{(\\mathrm{aq})} + e^-, \\qquad \\text{Cathode: }\\mathrm{AgCl}_{(\\mathrm{s})} + e^- \\rightarrow \\mathrm{Ag}_{(\\mathrm{s})} + \\mathrm{Cl}^-_{(\\mathrm{aq})}$$<p>Since the electrolyte must supply both $\\mathrm{H}^+$ and $\\mathrm{Cl}^-$ ions, $\\mathrm{HCl}$ is used, giving the cell representation:</p>$$\\mathrm{Pt} \\mid \\mathrm{H}_{2(\\mathrm{g})} \\mid \\mathrm{HCl}_{(\\mathrm{soln.})} \\mid \\mathrm{AgCl}_{(\\mathrm{s})} \\mid \\mathrm{Ag}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "The standard reduction potential values of some of the $p$-block ions are given below. Predict the one with the strongest oxidising capacity.",
+      "options": [
+        "$E^\\ominus_{\\mathrm{Pb}^{4+}/\\mathrm{Pb}^{2+}} = +1.67\\text{ V}$",
+        "$E^\\ominus_{\\mathrm{Sn}^{4+}/\\mathrm{Sn}^{2+}} = +1.15\\text{ V}$",
+        "$E^\\ominus_{\\mathrm{Al}^{3+}/\\mathrm{Al}} = -1.66\\text{ V}$",
+        "$E^\\ominus_{\\mathrm{Tl}^{3+}/\\mathrm{Tl}} = +1.26\\text{ V}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>A species with a more positive standard reduction potential ($E^\\ominus_{\\text{red}}$) is reduced most easily and therefore has the strongest oxidising capacity:</p>$$E^\\ominus_{\\mathrm{Pb}^{4+}/\\mathrm{Pb}^{2+}} = +1.67\\text{ V} > +1.26\\text{ V} > +1.15\\text{ V} > -1.66\\text{ V}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 April, 2024 (II)",
+      "questionHtml": "For the electrochemical cell, if $E^\\circ_{(\\mathrm{M}^{2+}/\\mathrm{M})} = 0.46\\text{ V}$ and $E^\\circ_{(\\mathrm{X}/\\mathrm{X}^{2-})} = 0.34\\text{ V}$, which of the following is correct?",
+      "options": [
+        "$\\mathrm{M} + \\mathrm{X} \\rightarrow \\mathrm{M}^{2+} + \\mathrm{X}^{2-}$ is a spontaneous reaction",
+        "$E_{\\text{cell}} = 0.80\\text{ V}$",
+        "$E_{\\text{cell}} = -0.80\\text{ V}$",
+        "$\\mathrm{M}^{2+} + \\mathrm{X}^{2-} \\rightarrow \\mathrm{M} + \\mathrm{X}$ is a spontaneous reaction"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since $E^\\circ_{(\\mathrm{M}^{2+}/\\mathrm{M})} = 0.46\\text{ V} > E^\\circ_{(\\mathrm{X}/\\mathrm{X}^{2-})} = 0.34\\text{ V}$, $\\mathrm{M}^{2+}/\\mathrm{M}$ acts as the cathode (reduction) and $\\mathrm{X}/\\mathrm{X}^{2-}$ acts as the anode (oxidation):</p>$$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = 0.46 - 0.34 = +0.12\\text{ V} > 0$$<p>Thus the spontaneous cell reaction is:</p>$$\\mathrm{M}^{2+} + \\mathrm{X}^{2-} \\rightarrow \\mathrm{M} + \\mathrm{X}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 April, 2025 (II)",
+      "questionHtml": "Consider the following half-cell reaction: $\\mathrm{Cr}_2\\mathrm{O}_7^{2-}(\\mathrm{aq}) + 6e^- + 14\\mathrm{H}^+(\\mathrm{aq}) \\rightarrow 2\\mathrm{Cr}^{3+}(\\mathrm{aq}) + 7\\mathrm{H}_2\\mathrm{O}(\\mathrm{l})$. The reaction was conducted with the ratio of $\\frac{[\\mathrm{Cr}^{3+}]^2}{[\\mathrm{Cr}_2\\mathrm{O}_7^{2-}]} = 10^{-6}$. The $\\mathrm{pH}$ value at which the EMF of the half-cell will become zero is ________. (nearest integer value)<br/>[Use: $E^\\circ_{\\mathrm{Cr}_2\\mathrm{O}_7^{2-}, \\mathrm{H}^+/\\mathrm{Cr}^{3+}} = 1.33\\text{ V}$, $\\frac{2.303RT}{F} = 0.059\\text{ V}$]",
+      "correctAnswer": 10,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>Applying the Nernst equation with $n = 6$ and setting $E = 0$:</p>$$0 = 1.33 - \\frac{0.059}{6}\\log_{10}\\left(\\frac{[\\mathrm{Cr}^{3+}]^2}{[\\mathrm{Cr}_2\\mathrm{O}_7^{2-}][\\mathrm{H}^+]^{14}}\\right) = 1.33 - \\frac{0.059}{6}(-6 + 14\\,\\mathrm{pH})$$<p>Solving for $\\mathrm{pH}$ and rounding to the nearest integer:</p>$$14\\,\\mathrm{pH} = \\frac{1.33 \\times 6}{0.059} + 6 \\approx 141.25 \\implies \\mathrm{pH} \\approx 10.09 \\approx 10$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 April, 2025 (I)",
+      "questionHtml": "1 Faraday electricity was passed through $\\mathrm{Cu}^{2+}(1.5\\text{ M}, 1\\text{ L})/\\mathrm{Cu}$ and $0.1$ Faraday was passed through $\\mathrm{Ag}^+(0.2\\text{ M}, 1\\text{ L})/\\mathrm{Ag}$ electrolytic cells. After this, the two cells were connected as shown below to make an electrochemical cell. The emf of the cell thus formed at $298\\text{ K}$ is ________ $\\text{mV}$.<br/><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /><br/>(Use: $E^\\circ_{\\mathrm{Cu}^{2+}/\\mathrm{Cu}} = 0.34\\text{ V}$, $E^\\circ_{\\mathrm{Ag}^+/\\mathrm{Ag}} = 0.8\\text{ V}$, $\\frac{2.303RT}{F} = 0.06\\text{ V}$)",
+      "correctAnswer": 400,
+      "tolerance": 1,
+      "solutionHtml": "<p>After electrolysis, $1\\text{ F}$ reduces $0.5\\text{ mol}$ of $\\mathrm{Cu}^{2+}$ and $0.1\\text{ F}$ reduces $0.1\\text{ mol}$ of $\\mathrm{Ag}^+$:</p>$$[\\mathrm{Cu}^{2+}] = 1.5 - 0.5 = 1.0\\text{ M}, \\qquad [\\mathrm{Ag}^+] = 0.2 - 0.1 = 0.1\\text{ M}$$<p>Applying the Nernst equation for $\\mathrm{Cu} + 2\\mathrm{Ag}^+ \\rightarrow \\mathrm{Cu}^{2+} + 2\\mathrm{Ag}$ ($n = 2$):</p>$$E_{\\text{cell}} = (0.80 - 0.34) - \\frac{0.06}{2}\\log_{10}\\left(\\frac{1.0}{(0.1)^2}\\right) = 0.46 - 0.06 = 0.40\\text{ V} = 400\\text{ mV}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2024 (II)",
+      "questionHtml": "The emf of the cell $\\mathrm{Tl} \\mid \\mathrm{Tl}^+(0.001\\text{ M}) \\parallel \\mathrm{Cu}^{2+}(0.01\\text{ M}) \\mid \\mathrm{Cu}$ is $0.83\\text{ V}$ at $298\\text{ K}$. It could be increased by:",
+      "options": [
+        "decreasing concentration of both $\\mathrm{Tl}^+$ and $\\mathrm{Cu}^{2+}$ ions",
+        "increasing concentration of $\\mathrm{Cu}^{2+}$ ions",
+        "increasing concentration of $\\mathrm{Tl}^+$ ions",
+        "increasing concentration of both $\\mathrm{Tl}^+$ and $\\mathrm{Cu}^{2+}$ ions"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The cell reaction is $2\\mathrm{Tl} + \\mathrm{Cu}^{2+} \\rightarrow 2\\mathrm{Tl}^+ + \\mathrm{Cu}$, so the Nernst equation gives:</p>$$E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.059}{2}\\log_{10}\\left(\\frac{[\\mathrm{Tl}^+]^2}{[\\mathrm{Cu}^{2+}]}\\right)$$<p>To increase $E_{\\text{cell}}$, the reaction quotient must decrease, which is achieved by:</p>$$\\text{increasing concentration of }\\mathrm{Cu}^{2+}\\text{ ions}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Sep, 2020 (II)",
+      "questionHtml": "For the given cell $\\mathrm{Cu}(\\mathrm{s}) \\mid \\mathrm{Cu}^{2+}(C_1\\text{ M}) \\parallel \\mathrm{Cu}^{2+}(C_2\\text{ M}) \\mid \\mathrm{Cu}(\\mathrm{s})$, change in Gibbs energy ($\\Delta G$) is negative if:",
+      "options": [
+        "$C_1 = C_2$",
+        "$C_2 = \\frac{C_1}{\\sqrt{2}}$",
+        "$C_1 = 2C_2$",
+        "$C_2 = \\sqrt{2}\\,C_1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For a concentration cell, $E^\\circ_{\\text{cell}} = 0$ and the Nernst equation is:</p>$$E_{\\text{cell}} = \\frac{0.059}{2}\\log_{10}\\left(\\frac{C_2}{C_1}\\right)$$<p>For $\\Delta G = -nFE_{\\text{cell}} < 0$, we need $E_{\\text{cell}} > 0$, i.e. $C_2 > C_1$:</p>$$C_2 = \\sqrt{2}\\,C_1$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "For the given cell $\\mathrm{Fe}^{2+}_{(\\mathrm{aq})} + \\mathrm{Ag}^+_{(\\mathrm{aq})} \\rightarrow \\mathrm{Fe}^{3+}_{(\\mathrm{aq})} + \\mathrm{Ag}_{(\\mathrm{s})}$, the standard cell potential of the above reaction is:<br/>(Given: $\\mathrm{Ag}^+ + e^- \\rightarrow \\mathrm{Ag}$, $E^\\circ = x\\text{ V}$; $\\mathrm{Fe}^{2+} + 2e^- \\rightarrow \\mathrm{Fe}$, $E^\\circ = y\\text{ V}$; $\\mathrm{Fe}^{3+} + 3e^- \\rightarrow \\mathrm{Fe}$, $E^\\circ = z\\text{ V}$)",
+      "options": [
+        "$x + y - z$",
+        "$x + 2y$",
+        "$x + 2y - 3z$",
+        "$y - 2x$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Adding the reduction half-reactions $\\text{(i)} + \\text{(ii)} - \\text{(iii)}$ yields the target equation $\\mathrm{Fe}^{2+} + \\mathrm{Ag}^+ \\rightarrow \\mathrm{Fe}^{3+} + \\mathrm{Ag}$ ($n = 1$). Using additivity of $\\Delta G^\\circ = -nFE^\\circ$:</p>$$-1\\cdot F E^\\circ = (-1\\cdot F x) + (-2\\cdot F y) - (-3\\cdot F z) \\implies E^\\circ = x + 2y - 3z$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "Standard electrode potentials for a few half-cells are mentioned below:<br/>$E^\\circ_{\\mathrm{Cu}^{2+}/\\mathrm{Cu}} = 0.34\\text{ V}$, $E^\\circ_{\\mathrm{Zn}^{2+}/\\mathrm{Zn}} = -0.76\\text{ V}$, $E^\\circ_{\\mathrm{Ag}^+/\\mathrm{Ag}} = 0.80\\text{ V}$, $E^\\circ_{\\mathrm{Mg}^{2+}/\\mathrm{Mg}} = -2.37\\text{ V}$.<br/>Which one of the following cells gives the most negative value of $\\Delta G^\\circ$?",
+      "options": [
+        "$\\mathrm{Zn} \\mid \\mathrm{Zn}^{2+}(1\\text{ M}) \\parallel \\mathrm{Ag}^+(1\\text{ M}) \\mid \\mathrm{Ag}$",
+        "$\\mathrm{Zn} \\mid \\mathrm{Zn}^{2+}(1\\text{ M}) \\parallel \\mathrm{Mg}^{2+}(1\\text{ M}) \\mid \\mathrm{Mg}$",
+        "$\\mathrm{Ag} \\mid \\mathrm{Ag}^+(1\\text{ M}) \\parallel \\mathrm{Mg}^{2+}(1\\text{ M}) \\mid \\mathrm{Mg}$",
+        "$\\mathrm{Cu} \\mid \\mathrm{Cu}^{2+}(1\\text{ M}) \\parallel \\mathrm{Ag}^+(1\\text{ M}) \\mid \\mathrm{Ag}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Computing $\\Delta G^\\circ = -nFE^\\circ_{\\text{cell}}$ for the two cells with positive $E^\\circ_{\\text{cell}}$ (each with $n = 2$):</p>$$\\mathrm{Zn} \\mid \\mathrm{Zn}^{2+} \\parallel \\mathrm{Ag}^+ \\mid \\mathrm{Ag}:\\; E^\\circ = 0.80 - (-0.76) = 1.56\\text{ V} \\implies \\Delta G^\\circ = -3.12F$$$$\\mathrm{Cu} \\mid \\mathrm{Cu}^{2+} \\parallel \\mathrm{Ag}^+ \\mid \\mathrm{Ag}:\\; E^\\circ = 0.80 - 0.34 = 0.46\\text{ V} \\implies \\Delta G^\\circ = -0.92F$$<p>The other two cells have negative $E^\\circ_{\\text{cell}}$ ($\\Delta G^\\circ > 0$). Thus the most negative $\\Delta G^\\circ$ corresponds to:</p>$$\\mathrm{Zn} \\mid \\mathrm{Zn}^{2+}(1\\text{ M}) \\parallel \\mathrm{Ag}^+(1\\text{ M}) \\mid \\mathrm{Ag}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Electrolysis of $600\\text{ mL}$ aqueous solution of $\\mathrm{NaCl}$ for $5\\text{ min}$ changes the $\\mathrm{pH}$ of the solution to $12$. The current in Amperes used for the given electrolysis is ________. (Nearest integer)",
+      "correctAnswer": 2,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>At $\\mathrm{pH} = 12$, we have $[\\mathrm{OH}^-] = 10^{-2}\\text{ M}$, so the moles of $\\mathrm{OH}^-$ produced (and Faradays passed) are:</p>$$n_{\\mathrm{OH}^-} = 10^{-2} \\times 0.6 = 6 \\times 10^{-3}\\text{ mol} = 6 \\times 10^{-3}\\text{ F}$$<p>Using $Q = I t = n F$ with $t = 5 \\times 60 = 300\\text{ s}$:</p>$$I = \\frac{6 \\times 10^{-3} \\times 96500}{300} = 1.93\\text{ A} \\approx 2\\text{ A}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 01 Feb, 2024 (II)",
+      "questionHtml": "The amount of electricity in Coulomb required for the oxidation of $1\\text{ mol}$ of $\\mathrm{H}_2\\mathrm{O}$ to $\\mathrm{O}_2$ is ________ $\\times 10^5\\text{ C}$. (Nearest integer)",
+      "correctAnswer": 2,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>From the oxidation half-reaction $\\mathrm{H}_2\\mathrm{O} \\rightarrow \\frac{1}{2}\\mathrm{O}_2 + 2\\mathrm{H}^+ + 2e^-$, oxidizing $1\\text{ mol}$ of $\\mathrm{H}_2\\mathrm{O}$ requires $2\\text{ F}$ of charge:</p>$$Q = 2 \\times 96500 = 1.93 \\times 10^5\\text{ C} \\approx 2 \\times 10^5\\text{ C}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (II)",
+      "questionHtml": "Given below are two statements:<br/>$1\\text{ M}$ aqueous solution of each of $\\mathrm{Cu(NO}_3)_2$, $\\mathrm{AgNO}_3$, $\\mathrm{Hg}_2(\\mathrm{NO}_3)_2$, and $\\mathrm{Mg(NO}_3)_2$ are electrolysed using inert electrodes. (Use: $E^\\circ_{\\mathrm{Ag}^+/\\mathrm{Ag}} = 0.80\\text{ V}$, $E^\\circ_{\\mathrm{Hg}_2^{2+}/\\mathrm{Hg}} = 0.79\\text{ V}$, $E^\\circ_{\\mathrm{Cu}^{2+}/\\mathrm{Cu}} = 0.24\\text{ V}$, $E^\\circ_{\\mathrm{Mg}^{2+}/\\mathrm{Mg}} = -2.37\\text{ V}$)<br/>Statement (I): With increasing voltage, the sequence of deposition of metals on the cathode will be $\\mathrm{Ag}$, $\\mathrm{Hg}$ and $\\mathrm{Cu}$.<br/>Statement (II): Magnesium will not be deposited at cathode instead oxygen gas will be evolved at the cathode.<br/>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Both statement I and statement II are incorrect",
+        "Statement I is correct but statement II is incorrect",
+        "Both statement I and statement II are correct",
+        "Statement I is incorrect but statement II is correct"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>With increasing applied voltage, metals with higher reduction potentials deposit first at the cathode: $\\mathrm{Ag}$ ($+0.80\\text{ V}$), then $\\mathrm{Hg}$ ($+0.79\\text{ V}$), then $\\mathrm{Cu}$ ($+0.24\\text{ V}$), so Statement I is correct. $\\mathrm{Mg}^{2+}$ is not reduced in aqueous solution; instead $\\mathrm{H}_2$ gas (not $\\mathrm{O}_2$ gas) is evolved at the cathode, so Statement II is incorrect:</p>$$\\text{Statement I is correct but statement II is incorrect}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (I)",
+      "questionHtml": "Given below are two statements:<br/>Statement I: Mohr's salt is composed of only three types of ions—ferrous, ammonium and sulphate.<br/>Statement II: If the molar conductance at infinite dilution of ferrous, ammonium and sulphate ions are $x_1, x_2$ and $x_3\\text{ S cm}^2\\text{ mol}^{-1}$, respectively then the molar conductance for Mohr's salt solution at infinite dilution would be given by $x_1 + x_2 + 2x_3$.<br/>In the light of the given statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both statements I and Statement II are false",
+        "Statement I is false but Statement II is true",
+        "Statement I is true but Statement II is false",
+        "Both statements I and Statement II are true"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Mohr's salt is $\\mathrm{FeSO}_4\\cdot(\\mathrm{NH}_4)_2\\mathrm{SO}_4\\cdot 6\\mathrm{H}_2\\mathrm{O}$, which dissociates into three types of ions: $1\\,\\mathrm{Fe}^{2+}$, $2\\,\\mathrm{NH}_4^+$, and $2\\,\\mathrm{SO}_4^{2-}$ (Statement I is true). By Kohlrausch's law:</p>$$\\Lambda^\\circ_m = x_1 + 2x_2 + 2x_3 \\neq x_1 + x_2 + 2x_3$$<p>Hence Statement II is false:</p>$$\\text{Statement I is true but Statement II is false}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 02 April, 2025 (II)",
+      "questionHtml": "$0.2\\%(\\mathrm{w/v})$ solution of $\\mathrm{NaOH}$ is measured to have resistivity $870.0\\text{ m}\\Omega\\text{ m}$. The molar conductivity of the solution will be ________ $\\times 10^2\\text{ mS dm}^2\\text{ mol}^{-1}$. (Nearest integer)",
+      "correctAnswer": 23,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>Converting the concentration of $\\mathrm{NaOH}$ ($M = 40\\text{ g mol}^{-1}$) to $\\text{mol m}^{-3}$:</p>$$c = \\frac{0.2\\text{ g}}{0.1\\text{ L}} = 2\\text{ g L}^{-1} = \\frac{2}{40}\\text{ mol L}^{-1} = 0.05\\text{ M} = 50\\text{ mol m}^{-3}$$<p>Computing conductivity $\\kappa = \\frac{1}{\\rho}$ with $\\rho = 0.87\\;\\Omega\\text{ m}$ and molar conductivity (using $1\\text{ S m}^2 = 10^5\\text{ mS dm}^2$):</p>$$\\Lambda_m = \\frac{\\kappa}{c} = \\frac{1}{0.87 \\times 50} \\times 10^5 \\approx 2298.85\\text{ mS dm}^2\\text{ mol}^{-1} \\approx 23 \\times 10^2\\text{ mS dm}^2\\text{ mol}^{-1}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "When the molar conductivity of a weak electrolyte is plotted against the square root of its concentration, which of the following is expected to be observed?",
+      "options": [
+        "A small decrease in molar conductivity is observed at infinite dilution.",
+        "Molar conductivity decreases sharply with increase in concentration.",
+        "A small increase in molar conductivity is observed at infinite dilution.",
+        "Molar conductivity increases sharply with increase in concentration."
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For a weak electrolyte, the degree of dissociation $\\alpha$ drops rapidly as concentration increases (Ostwald's dilution law), causing a sharp decrease in molar conductivity with increasing concentration:</p>$$\\text{Molar conductivity decreases sharply with increase in concentration.}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2024 (II)",
+      "questionHtml": "For a strong electrolyte, a plot of molar conductivity against $(\\text{concentration})^{1/2}$ is a straight line with a negative slope. The correct unit for the slope is:",
+      "options": [
+        "$\\text{S cm}^2\\text{ mol}^{-3/2}\\text{ L}^{-1/2}$",
+        "$\\text{S cm}^2\\text{ mol}^{-3/2}\\text{ L}^{1/2}$",
+        "$\\text{S cm}^2\\text{ mol}^{-3/2}\\text{ L}$",
+        "$\\text{S cm}^2\\text{ mol}^{-1}\\text{ L}^{1/2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>From the Debye–Hückel–Onsager equation $\\Lambda_m = \\Lambda^\\circ_m - A c^{1/2}$:</p>$$[A] = \\frac{[\\Lambda_m]}{[c]^{1/2}} = \\frac{\\text{S cm}^2\\text{ mol}^{-1}}{(\\text{mol L}^{-1})^{1/2}} = \\text{S cm}^2\\text{ mol}^{-3/2}\\text{ L}^{1/2}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 01 Feb, 2023 (II)",
+      "questionHtml": "$1 \\times 10^{-5}\\text{ M }\\mathrm{AgNO}_3$ is added to $1\\text{ L}$ of saturated solution of $\\mathrm{AgBr}$. The conductivity of this solution at $298\\text{ K}$ is ________ $\\times 10^{-8}\\text{ S m}^{-1}$.<br/>[Use: $K_{\\mathrm{sp}}(\\mathrm{AgBr}) = 4.9 \\times 10^{-13}$ at $298\\text{ K}$; $\\lambda^\\circ_{\\mathrm{Ag}^+} = 6 \\times 10^{-3}\\text{ S m}^2\\text{ mol}^{-1}$, $\\lambda^\\circ_{\\mathrm{Br}^-} = 8 \\times 10^{-3}\\text{ S m}^2\\text{ mol}^{-1}$, $\\lambda^\\circ_{\\mathrm{NO}_3^-} = 7 \\times 10^{-3}\\text{ S m}^2\\text{ mol}^{-1}$]",
+      "correctAnswer": 13039,
+      "tolerance": 2,
+      "solutionHtml": "<p>Due to the common-ion effect, $[\\mathrm{Ag}^+] \\approx [\\mathrm{NO}_3^-] = 10^{-5}\\text{ M} = 10^{-2}\\text{ mol m}^{-3}$, and:</p>$$[\\mathrm{Br}^-] = \\frac{K_{\\mathrm{sp}}}{[\\mathrm{Ag}^+]} = \\frac{4.9 \\times 10^{-13}}{10^{-5}} = 4.9 \\times 10^{-8}\\text{ M} = 4.9 \\times 10^{-5}\\text{ mol m}^{-3}$$<p>Summing the ionic contributions to conductivity $\\kappa = \\sum c_i \\lambda^\\circ_i$:</p>$$\\kappa = (10^{-2})(6 \\times 10^{-3}) + (10^{-2})(7 \\times 10^{-3}) + (4.9 \\times 10^{-5})(8 \\times 10^{-3}) = 1.30392 \\times 10^{-4}\\text{ S m}^{-1}$$<p>Expressing in units of $10^{-8}\\text{ S m}^{-1}$:</p>$$\\kappa \\approx 13039 \\times 10^{-8}\\text{ S m}^{-1}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 April, 2025 (II)",
+      "questionHtml": "The molar conductance of an infinitely dilute solution of ammonium chloride was found to be $185\\text{ S cm}^2\\text{ mol}^{-1}$ and the ionic conductance of hydroxyl and chloride ions are $170$ and $70\\text{ S cm}^2\\text{ mol}^{-1}$, respectively. If molar conductance of $0.02\\text{ M}$ solution of ammonium hydroxide is $85.5\\text{ S cm}^2\\text{ mol}^{-1}$, its degree of dissociation is given by $x \\times 10^{-1}$. The value of $x$ is ________. (Nearest integer)",
+      "correctAnswer": 3,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Using Kohlrausch's law to find $\\Lambda^\\circ_m(\\mathrm{NH}_4\\mathrm{OH})$:</p>$$\\Lambda^\\circ_m(\\mathrm{NH}_4\\mathrm{OH}) = \\Lambda^\\circ_m(\\mathrm{NH}_4\\mathrm{Cl}) + \\lambda^\\circ(\\mathrm{OH}^-) - \\lambda^\\circ(\\mathrm{Cl}^-) = 185 + 170 - 70 = 285\\text{ S cm}^2\\text{ mol}^{-1}$$<p>Computing the degree of dissociation $\\alpha$:</p>$$\\alpha = \\frac{\\Lambda_m}{\\Lambda^\\circ_m} = \\frac{85.5}{285} = 0.3 = 3 \\times 10^{-1} \\implies x = 3$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2025 (I)",
+      "questionHtml": "On charging the lead storage battery, the oxidation state of lead changes from $x_1$ to $y_1$ at the anode and from $x_2$ to $y_2$ at the cathode. The values of $x_1, y_1, x_2, y_2$ are respectively:",
+      "options": [
+        "$+4, +2, 0, +2$",
+        "$+2, 0, +2, +4$",
+        "$0, +2, +4, +2$",
+        "$+2, 0, 0, +4$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>During charging, the discharge reactions reverse:</p>$$\\text{Anode: }\\mathrm{PbSO}_4\\;(+2) + 2e^- \\rightarrow \\mathrm{Pb}\\;(0) + \\mathrm{SO}_4^{2-}$$$$\\text{Cathode: }\\mathrm{PbSO}_4\\;(+2) + 2\\mathrm{H}_2\\mathrm{O} \\rightarrow \\mathrm{PbO}_2\\;(+4) + \\mathrm{SO}_4^{2-} + 4\\mathrm{H}^+ + 2e^-$$<p>Hence the oxidation states $(x_1, y_1, x_2, y_2)$ are:</p>$$+2,\\; 0,\\; +2,\\; +4$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "Given below are two statements:<br/>Statement (I): Corrosion is an electrochemical phenomenon in which pure metal acts as an anode and impure metal as a cathode.<br/>Statement (II): The rate of corrosion is more in alkaline medium than in acidic medium.<br/>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Statement I is false but Statement II is true",
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are false"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>During corrosion, the pure metal surface is oxidized and acts as the anode while the less reactive impurity acts as the cathode (Statement I is true). However, corrosion occurs faster in acidic medium than in alkaline medium because higher $[\\mathrm{H}^+]$ facilitates reduction of $\\mathrm{O}_2$ to $\\mathrm{H}_2\\mathrm{O}$ (Statement II is false):</p>$$\\text{Statement I is true but Statement II is false}$$"
+    }
+  ]
+}
