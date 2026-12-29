@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-01-basic-maths-relations-statistics",
+  "title": "01. Basic Maths, Relations & Statistics",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Basic Maths, Relations & Statistics",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Basic Maths, Relations & Statistics"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "The sum of the squares of the roots of $|x - 2|^2 + |x - 2| - 2 = 0$ and the squares of the roots of $x^2 - 2|x - 3| - 5 = 0$, is",
+      "options": [
+        "26",
+        "36",
+        "30",
+        "24"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For the first equation, put $t = |x - 2| \\ge 0$:</p>$$t^2 + t - 2 = 0 \\implies (t + 2)(t - 1) = 0$$<p>Since $t \\ge 0$, we get $t = 1$, which gives the roots:</p>$$|x - 2| = 1 \\implies x = 1, \\, 3$$<p>Sum of squares of the roots of the first equation:</p>$$1^2 + 3^2 = 10$$<p>For the second equation $x^2 - 2|x - 3| - 5 = 0$, when $x \\ge 3$:</p>$$x^2 - 2(x - 3) - 5 = 0 \\implies (x - 1)^2 = 0 \\implies x = 1$$<p>This violates $x \\ge 3$, so it is rejected. When $x < 3$:</p>$$x^2 + 2(x - 3) - 5 = 0 \\implies x^2 + 2x - 11 = 0$$<p>Solving using the quadratic formula gives both roots less than $3$:</p>$$x = -1 \\pm 2\\sqrt{3}$$ $$x_1 + x_2 = -2, \\quad x_1 x_2 = -11$$<p>Sum of squares of the roots of the second equation:</p>$$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = (-2)^2 - 2(-11) = 26$$<p>Adding both sums gives the required total:</p>$$10 + 26 = 36$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "Let $A = \\left\\{x \\in (0, \\pi) - \\left\\{\\frac{\\pi}{2}\\right\\} : \\log_{(2/\\pi)}|\\sin x| + \\log_{(2/\\pi)}|\\cos x| = 2\\right\\}$ and $B = \\left\\{x \\ge 0 : \\sqrt{x}(\\sqrt{x} - 4) - 3|\\sqrt{x} - 2| + 6 = 0\\right\\}$. Then $n(A \\cup B)$ is equal to:",
+      "options": [
+        "4",
+        "8",
+        "6",
+        "2"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Simplifying the logarithmic equation defining set $A$:</p>$$\\log_{(2/\\pi)}|\\sin x \\cos x| = 2 \\implies |\\sin x \\cos x| = \\frac{4}{\\pi^2}$$$$|\\sin 2x| = \\frac{8}{\\pi^2}$$ <p>Since $0 < \\frac{8}{\\pi^2} < 1$, for $2x \\in (0, 2\\pi) - \\{\\pi\\}$ the equation $|\\sin 2x| = \\frac{8}{\\pi^2}$ has $4$ distinct solutions, so $n(A) = 4$.</p><p>For set $B$, let $t = \\sqrt{x} \\ge 0$:</p>$$t^2 - 4t - 3|t - 2| + 6 = 0$$<p>For $t \\ge 2$:</p>$$t^2 - 7t + 12 = 0 \\implies (t - 3)(t - 4) = 0 \\implies t = 3, \\, 4$$<p>For $0 \\le t < 2$:</p>$$t^2 - t = 0 \\implies t(t - 1) = 0 \\implies t = 0, \\, 1$$<p>Hence $B = \\{0, 1, 9, 16\\}$, giving $n(B) = 4$. Since $\\sin 2 \\ne \\pm\\frac{8}{\\pi^2}$, sets $A$ and $B$ are disjoint:</p>$$n(A \\cup B) = n(A) + n(B) = 4 + 4 = 8$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jul, 2021 (I)",
+      "questionHtml": "Let $[x]$ denote the greatest integer less than or equal to $x$. Then, the values of $x \\in \\mathbb{R}$ satisfying the equation $[e^x]^2 + [e^x + 1] - 3 = 0$ lie in the interval:",
+      "options": [
+        "$\\left[0, \\dfrac{1}{e}\\right)$",
+        "$[\\log_e 2, \\, \\log_e 3)$",
+        "$[1, \\, e)$",
+        "$[0, \\, \\log_e 2)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using the greatest integer property $[e^x + 1] = [e^x] + 1$:</p>$$[e^x]^2 + [e^x] + 1 - 3 = 0$$$$[e^x]^2 + [e^x] - 2 = 0$$$$([e^x] + 2)([e^x] - 1) = 0$$<p>Since $e^x > 0$, we have $[e^x] \\ge 0$, so $[e^x] = 1$:</p>$$1 \\le e^x < 2$$<p>Taking the natural logarithm throughout gives:</p>$$x \\in [0, \\, \\log_e 2)$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 20 Jul, 2021 (II)",
+      "questionHtml": "The number of solutions of the equation $\\log_{(x+1)}(2x^2 + 7x + 5) + \\log_{(2x+5)}(x + 1)^2 - 4 = 0$, $x > 0$, is",
+      "correctAnswer": 1,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Factoring the quadratic inside the first logarithm:</p>$$2x^2 + 7x + 5 = (2x + 5)(x + 1)$$<p>Since $x > 0$, both bases $x + 1 > 1$ and $2x + 5 > 5$ are valid. Substituting $t = \\log_{(x+1)}(2x + 5)$:</p>$$(1 + t) + \\frac{2}{t} - 4 = 0$$$$t^2 - 3t + 2 = 0 \\implies (t - 1)(t - 2) = 0$$<p>If $t = 1$, then $2x + 5 = x + 1 \\implies x = -4$, which violates $x > 0$. If $t = 2$:</p>$$2x + 5 = (x + 1)^2 \\implies x^2 = 4 \\implies x = 2 \\quad (x > 0)$$<p>Therefore, the total number of valid solutions is:</p>$$1$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 25 Jun, 2022 (II)",
+      "questionHtml": "Let $A = \\{x \\in \\mathbb{R} : |x + 1| < 2\\}$ and $B = \\{x \\in \\mathbb{R} : |x - 1| \\ge 2\\}$. Then which one of the following statements is NOT true?",
+      "options": [
+        "$A - B = (-1, 1)$",
+        "$B - A = \\mathbb{R} - (-3, 1)$",
+        "$A \\cap B = (-3, -1]$",
+        "$A \\cup B = \\mathbb{R} - [1, 3)$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Expressing both sets as intervals:</p>$$|x + 1| < 2 \\implies -3 < x < 1 \\implies A = (-3, 1)$$$$|x - 1| \\ge 2 \\implies B = (-\\infty, -1] \\cup [3, \\infty)$$<p>Computing the required set operations:</p>$$A - B = (-1, 1), \\quad A \\cap B = (-3, -1]$$$$A \\cup B = (-\\infty, 1) \\cup [3, \\infty) = \\mathbb{R} - [1, 3)$$$$B - A = (-\\infty, -3] \\cup [3, \\infty) = \\mathbb{R} - (-3, 3)$$<p>Thus, the false statement is:</p>$$B - A = \\mathbb{R} - (-3, 1)$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (I)",
+      "questionHtml": "Let $A = \\{n \\in [100, 700] \\cap \\mathbb{N} : n \\text{ is neither a multiple of } 3 \\text{ nor a multiple of } 4\\}$. Then the number of elements in $A$ is",
+      "options": [
+        "290",
+        "280",
+        "300",
+        "310"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Total natural numbers in $[100, 700]$:</p>$$N = 700 - 100 + 1 = 601$$<p>Counting multiples of $3$, multiples of $4$, and multiples of $\\operatorname{lcm}(3,4) = 12$ in $[100, 700]$:</p>$$n(M_3) = \\left\\lfloor\\frac{700}{3}\\right\\rfloor - \\left\\lfloor\\frac{99}{3}\\right\\rfloor = 233 - 33 = 200$$$$n(M_4) = \\left\\lfloor\\frac{700}{4}\\right\\rfloor - \\left\\lfloor\\frac{99}{4}\\right\\rfloor = 175 - 24 = 151$$$$n(M_{12}) = \\left\\lfloor\\frac{700}{12}\\right\\rfloor - \\left\\lfloor\\frac{99}{12}\\right\\rfloor = 58 - 8 = 50$$<p>By inclusion–exclusion, multiples of $3$ or $4$:</p>$$n(M_3 \\cup M_4) = 200 + 151 - 50 = 301$$<p>Subtracting from the total count yields $n(A)$:</p>$$n(A) = 601 - 301 = 300$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2024 (I)",
+      "questionHtml": "In a survey of $220$ students of a higher secondary school, it was found that at least $125$ and at most $130$ students studied Mathematics; at least $85$ and at most $95$ studied Physics; at least $75$ and at most $90$ studied Chemistry; $30$ studied both Physics and Chemistry; $50$ studied both Chemistry and Mathematics; $40$ studied both Mathematics and Physics and $10$ studied none of these subjects. Let $m$ and $n$ respectively be the least and the most number of students who studied all the three subjects. Then $m + n$ is equal to ______.",
+      "correctAnswer": 45,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $x = n(M \\cap P \\cap C)$. Since $10$ students studied none of the three subjects:</p>$$n(M \\cup P \\cup C) = 220 - 10 = 210$$<p>Applying the inclusion–exclusion principle:</p>$$210 = n(M) + n(P) + n(C) - (40 + 30 + 50) + x$$$$x = 330 - \\bigl(n(M) + n(P) + n(C)\\bigr)$$<p>From the upper bounds $n(M) \\le 130$, $n(P) \\le 95$, $n(C) \\le 90$:</p>$$n(M) + n(P) + n(C) \\le 315 \\implies x \\ge 330 - 315 = 15$$<p>At $x = 15$ with $(n(M), n(P), n(C)) = (130, 95, 90)$, all individual regions are non-negative, so $m = 15$. For the maximum, since $P \\cap C$ has $30$ students:</p>$$x \\le n(P \\cap C) = 30$$<p>At $x = 30$, choosing $(n(M), n(P), n(C)) = (130, 90, 80)$ satisfies all constraints and makes every Venn region non-negative, so $n = 30$:</p>$$m + n = 15 + 30 = 45$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 09 Apr, 2024 (I)",
+      "questionHtml": "Let $A = \\{2, 3, 6, 7\\}$ and $B = \\{4, 5, 6, 8\\}$. Let $R$ be a relation defined on $A \\times B$ by $(a_1, b_1) R (a_2, b_2)$ if and only if $a_1 + a_2 = b_1 + b_2$. Then the number of elements in $R$ is ______.",
+      "correctAnswer": 25,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>We need the number of ordered quadruples $(a_1, a_2, b_1, b_2) \\in A^2 \\times B^2$ such that $a_1 + a_2 = b_1 + b_2$.</p><p>Listing the frequency of every sum $s = a_1 + a_2$ from $A = \\{2, 3, 6, 7\\}$:</p>$$s = 4:(1),\\; 5:(2),\\; 6:(1),\\; 8:(2),\\; 9:(4),\\; 10:(2),\\; 12:(1),\\; 13:(2),\\; 14:(1)$$<p>Listing the frequency of every sum $s = b_1 + b_2$ from $B = \\{4, 5, 6, 8\\}$:</p>$$s = 8:(1),\\; 9:(2),\\; 10:(3),\\; 11:(2),\\; 12:(3),\\; 13:(2),\\; 14:(2),\\; 16:(1)$$<p>Summing the products of frequencies over common values $s \\in \\{8, 9, 10, 12, 13, 14\\}$:</p>$$n(R) = (2)(1) + (4)(2) + (2)(3) + (1)(3) + (2)(2) + (1)(2) = 2 + 8 + 6 + 3 + 4 + 2 = 25$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 27 Aug, 2021 (II)",
+      "questionHtml": "Let $\\mathbb{Z}$ be the set of all integers,<br>$A = \\{(x, y) \\in \\mathbb{Z} \\times \\mathbb{Z} : (x - 2)^2 + y^2 \\le 4\\}$,<br>$B = \\{(x, y) \\in \\mathbb{Z} \\times \\mathbb{Z} : x^2 + y^2 \\le 4\\}$ and<br>$C = \\{(x, y) \\in \\mathbb{Z} \\times \\mathbb{Z} : (x - 2)^2 + (y - 2)^2 \\le 4\\}$.<br>If the total number of relations from $A \\cap B$ to $A \\cap C$ is $2^p$, then the value of $p$ is:",
+      "options": [
+        "25",
+        "9",
+        "16",
+        "49"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Finding the lattice points in $A \\cap B$, where both $(x - 2)^2 + y^2 \\le 4$ and $x^2 + y^2 \\le 4$ hold:</p>$$A \\cap B = \\{(0, 0),\\, (1, 0),\\, (1, 1),\\, (1, -1),\\, (2, 0)\\}$$<p>Hence $n(A \\cap B) = 5$. Similarly, finding the lattice points in $A \\cap C$, where $(x - 2)^2 + y^2 \\le 4$ and $(x - 2)^2 + (y - 2)^2 \\le 4$:</p>$$A \\cap C = \\{(2, 0),\\, (2, 1),\\, (1, 1),\\, (3, 1),\\, (2, 2)\\}$$<p>Hence $n(A \\cap C) = 5$. The number of relations from $A \\cap B$ to $A \\cap C$ is $2^{n(A \\cap B) \\cdot n(A \\cap C)}$, so:</p>$$p = 5 \\times 5 = 25$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "Let $A = \\{0, 1, 2, 3, 4, 5\\}$. Let $R$ be a relation on $A$ defined by $(x, y) \\in R$ if and only if $\\max\\{x, y\\} \\in \\{3, 4\\}$. Then among the statements:<br>$(S_1)$: The number of elements in $R$ is $18$, and<br>$(S_2)$: The relation $R$ is symmetric but neither reflexive nor transitive",
+      "options": [
+        "both are true",
+        "both are false",
+        "only $(S_2)$ is true",
+        "only $(S_1)$ is true"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For $\\max\\{x, y\\} = 3$, pairs are formed from $\\{0,1,2,3\\}^2$ excluding $\\{0,1,2\\}^2$:</p>$$4^2 - 3^2 = 7 \\text{ pairs}$$<p>For $\\max\\{x, y\\} = 4$, pairs are formed from $\\{0,1,2,3,4\\}^2$ excluding $\\{0,1,2,3\\}^2$:</p>$$5^2 - 4^2 = 9 \\text{ pairs}$$<p>Total number of elements in $R$:</p>$$n(R) = 7 + 9 = 16 \\ne 18$$<p>So $(S_1)$ is false. Since $\\max\\{x, y\\} = \\max\\{y, x\\}$, $R$ is symmetric. Since $(0,0) \\notin R$, $R$ is not reflexive. Since $(0,3) \\in R$ and $(3,0) \\in R$ while $(0,0) \\notin R$, $R$ is not transitive. Hence:</p>$$\\text{Only } (S_2) \\text{ is true}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "Let $A = \\{-3, -2, -1, 0, 1, 2, 3\\}$ and $R$ be a relation on $A$ defined by $xRy$ if and only if $2x - y \\in \\{0, 1\\}$. Let $l$ be the number of elements in $R$. Let $m$ and $n$ be the minimum number of elements required to be added in $R$ to make it reflexive and symmetric relations, respectively. Then $l + m + n$ is equal to:",
+      "options": [
+        "18",
+        "17",
+        "15",
+        "16"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The condition $2x - y \\in \\{0, 1\\}$ is equivalent to $y = 2x$ or $y = 2x - 1$. Listing all valid pairs in $A \\times A$:</p>$$R = \\{(-1,-2),\\, (-1,-3),\\, (0,0),\\, (0,-1),\\, (1,2),\\, (1,1),\\, (2,3)\\}$$<p>Thus $l = n(R) = 7$. Only $(0,0)$ and $(1,1)$ are diagonal elements out of the $7$ elements of $A$, so to make $R$ reflexive we need:</p>$$m = 7 - 2 = 5$$<p>All $5$ non-diagonal pairs in $R$ lack their reverse pairs in $R$, so to make $R$ symmetric we need:</p>$$n = 5$$<p>Adding the three values:</p>$$l + m + n = 7 + 5 + 5 = 17$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 16 Mar, 2021 (II)",
+      "questionHtml": "Let $A = \\{2, 3, 4, 5, \\ldots, 30\\}$ and $\\simeq$ be an equivalence relation on $A \\times A$, defined by $(a, b) \\simeq (c, d)$, if and only if $ad = bc$. Then the number of ordered pairs which satisfy this equivalence relation with ordered pair $(4, 3)$ is equal to:",
+      "options": [
+        "5",
+        "6",
+        "8",
+        "7"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For an ordered pair $(a, b) \\in A \\times A$ to satisfy $(a, b) \\simeq (4, 3)$:</p>$$3a = 4b \\implies \\frac{a}{b} = \\frac{4}{3}$$<p>Since $\\gcd(4, 3) = 1$, we can write $(a, b) = (4k, 3k)$ for a positive integer $k$. Requiring $4k, 3k \\in \\{2, 3, \\ldots, 30\\}$:</p>$$3k \\ge 2 \\implies k \\ge 1, \\quad 4k \\le 30 \\implies k \\le 7$$<p>The valid pairs correspond to $k \\in \\{1, 2, 3, 4, 5, 6, 7\\}$, namely $(4,3), (8,6), (12,9), (16,12), (20,15), (24,18), (28,21)$, so the count is:</p>$$7$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "The number of relations on the set $A = \\{1, 2, 3\\}$ containing at most $6$ elements including $(1, 2)$, which are reflexive and transitive but not symmetric, is ______.",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Let $\\Delta = \\{(1,1), (2,2), (3,3)\\}$. Since $R$ is reflexive and contains $(1, 2)$, we must have $\\Delta \\cup \\{(1,2)\\} \\subseteq R$ (already $4$ elements). The remaining available pairs are $\\{(2,1), (1,3), (3,1), (2,3), (3,2)\\}$, and we may add at most $2$ of them.</p><p>Adding $0$ elements: $R_1 = \\Delta \\cup \\{(1,2)\\}$ is transitive and not symmetric ($1$ relation).</p><p>Adding $1$ element: $(2,1)$ makes $R$ symmetric; $(3,1)$ requires $(3,2)$ for transitivity; $(2,3)$ requires $(1,3)$ for transitivity. Only $(1,3)$ and $(3,2)$ work:</p>$$R_2 = \\Delta \\cup \\{(1,2), (1,3)\\}, \\quad R_3 = \\Delta \\cup \\{(1,2), (3,2)\\} \\quad (2 \\text{ relations})$$<p>Adding $2$ elements: excluding $(2,1)$ (which forces symmetry or size $> 6$ if another pair is added without violating transitivity), checking all remaining $\\binom{4}{2} = 6$ pairs yields $3$ transitive relations:</p>$$R_4 = \\Delta \\cup \\{(1,2), (1,3), (2,3)\\}, \\quad R_5 = \\Delta \\cup \\{(1,2), (1,3), (3,2)\\}, \\quad R_6 = \\Delta \\cup \\{(1,2), (3,1), (3,2)\\}$$<p>Counting all valid relations gives (note: the source PDF answer key misprints $5$, whereas exhaustive verification confirms $6$):</p>$$1 + 2 + 3 = 6$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "Marks obtained by all the students of class 12 are presented in a frequency distribution with classes of equal width. Let the median of this grouped data be $14$ with median class interval $12\\text{--}18$ and median class frequency $12$. If the number of students whose marks are less than $12$ is $18$, then the total number of students is",
+      "options": [
+        "52",
+        "48",
+        "44",
+        "40"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Using the grouped-data median formula with $l = 12$, $h = 6$, $f = 12$, and cumulative frequency $cf = 18$:</p>$$\\text{Median} = l + \\left(\\frac{\\frac{N}{2} - cf}{f}\\right)h$$$$14 = 12 + \\left(\\frac{\\frac{N}{2} - 18}{12}\\right) \\cdot 6$$$$2 = \\frac{\\frac{N}{2} - 18}{2} \\implies \\frac{N}{2} - 18 = 4$$<p>Solving for the total number of students $N$:</p>$$\\frac{N}{2} = 22 \\implies N = 44$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "The mean and standard deviation of $100$ observations are $40$ and $5.1$, respectively. By mistake one observation is taken as $50$ instead of $40$. If the correct mean and the correct standard deviation are $\\mu$ and $\\sigma$ respectively, then $10(\\mu + \\sigma)$ is equal to",
+      "options": [
+        "445",
+        "451",
+        "447",
+        "449"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Finding the incorrect sum of observations and correcting it:</p>$$\\sum x_{\\text{wrong}} = 100 \\times 40 = 4000$$$$\\sum x_{\\text{correct}} = 4000 - 50 + 40 = 3990 \\implies \\mu = \\frac{3990}{100} = 39.9$$<p>Finding the incorrect sum of squares and correcting it:</p>$$\\sum x_{\\text{wrong}}^2 = 100\\bigl((5.1)^2 + 40^2\\bigr) = 100(26.01 + 1600) = 162601$$$$\\sum x_{\\text{correct}}^2 = 162601 - 50^2 + 40^2 = 162601 - 900 = 161701$$<p>Calculating the correct variance and standard deviation:</p>$$\\sigma^2 = \\frac{161701}{100} - (39.9)^2 = 1617.01 - 1592.01 = 25 \\implies \\sigma = 5$$<p>Evaluating the required expression:</p>$$10(\\mu + \\sigma) = 10(39.9 + 5) = 449$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "Let the mean and the standard deviation of the observations $2, 3, 3, 4, 5, 7, a, b$ be $4$ and $\\sqrt{2}$ respectively. Then the mean deviation about the mode of these observations is:",
+      "options": [
+        "1",
+        "$\\dfrac{3}{4}$",
+        "2",
+        "$\\dfrac{1}{2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Using the mean $\\bar{x} = 4$ for the $8$ observations:</p>$$2 + 3 + 3 + 4 + 5 + 7 + a + b = 32 \\implies a + b = 8$$<p>Using the variance $\\sigma^2 = 2$:</p>$$\\frac{2^2 + 3^2 + 3^2 + 4^2 + 5^2 + 7^2 + a^2 + b^2}{8} - 4^2 = 2$$$$112 + a^2 + b^2 = 144 \\implies a^2 + b^2 = 32$$<p>Checking $(a - b)^2 = 2(a^2 + b^2) - (a + b)^2 = 64 - 64 = 0$, so $a = b = 4$. The observations become $2, 3, 3, 4, 4, 4, 5, 7$, whose mode is $M = 4$.</p><p>Computing the mean deviation about the mode:</p>$$\\text{MD}(M) = \\frac{|2-4| + 2|3-4| + 3|4-4| + |5-4| + |7-4|}{8} = \\frac{2 + 2 + 0 + 1 + 3}{8} = 1$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "The variance of the numbers $8, 21, 34, 47, \\ldots, 320$ is",
+      "correctAnswer": 8788,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The sequence is an arithmetic progression with first term $a = 8$, common difference $d = 13$, and last term $320$:</p>$$8 + (n - 1)(13) = 320 \\implies n - 1 = \\frac{312}{13} = 24 \\implies n = 25$$<p>The variance of an arithmetic progression of $n$ terms with common difference $d$ is:</p>$$\\sigma^2 = \\frac{n^2 - 1}{12} d^2$$<p>Substituting $n = 25$ and $d = 13$:</p>$$\\sigma^2 = \\frac{625 - 1}{12} \\times 13^2 = \\frac{624}{12} \\times 169 = 52 \\times 169 = 8788$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 Apr, 2024 (II)",
+      "questionHtml": "If the variance of the frequency distribution<br><table style='border-collapse:collapse;margin:8px 0;text-align:center;'><tr><th style='border:1px solid #888;padding:4px 10px;'>$x$</th><td style='border:1px solid #888;padding:4px 10px;'>$c$</td><td style='border:1px solid #888;padding:4px 10px;'>$2c$</td><td style='border:1px solid #888;padding:4px 10px;'>$3c$</td><td style='border:1px solid #888;padding:4px 10px;'>$4c$</td><td style='border:1px solid #888;padding:4px 10px;'>$5c$</td><td style='border:1px solid #888;padding:4px 10px;'>$6c$</td></tr><tr><th style='border:1px solid #888;padding:4px 10px;'>$f$</th><td style='border:1px solid #888;padding:4px 10px;'>$2$</td><td style='border:1px solid #888;padding:4px 10px;'>$1$</td><td style='border:1px solid #888;padding:4px 10px;'>$1$</td><td style='border:1px solid #888;padding:4px 10px;'>$1$</td><td style='border:1px solid #888;padding:4px 10px;'>$1$</td><td style='border:1px solid #888;padding:4px 10px;'>$1$</td></tr></table>is $160$, then the value of $c \\in \\mathbb{N}$ is",
+      "options": [
+        "7",
+        "8",
+        "5",
+        "6"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Factoring out $c$ by setting $x_i = c u_i$ with $u \\in \\{1, 2, 3, 4, 5, 6\\}$ and total frequency $N = 7$:</p>$$\\sum f_i u_i = 2(1) + 2 + 3 + 4 + 5 + 6 = 22 \\implies \\bar{u} = \\frac{22}{7}$$$$\\sum f_i u_i^2 = 2(1) + 4 + 9 + 16 + 25 + 36 = 92$$<p>Computing $\\operatorname{Var}(u)$:</p>$$\\operatorname{Var}(u) = \\frac{92}{7} - \\left(\\frac{22}{7}\\right)^2 = \\frac{644 - 484}{49} = \\frac{160}{49}$$<p>Since $\\operatorname{Var}(x) = c^2 \\operatorname{Var}(u) = 160$ and $c \\in \\mathbb{N}$:</p>$$c^2 \\cdot \\frac{160}{49} = 160 \\implies c^2 = 49 \\implies c = 7$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "Let $x_1, x_2, \\ldots, x_{10}$ be ten observations such that $\\sum_{i=1}^{10}(x_i - 2) = 30$, $\\sum_{i=1}^{10}(x_i - \\beta)^2 = 98$, $\\beta > 2$, and their variance is $\\dfrac{4}{5}$. If $\\mu$ and $\\sigma^2$ are respectively the mean and the variance of $2(x_1 - 1) + 4\\beta, \\, 2(x_2 - 1) + 4\\beta, \\ldots, 2(x_{10} - 1) + 4\\beta$, then $\\dfrac{\\beta\\mu}{\\sigma^2}$ is equal to:",
+      "options": [
+        "100",
+        "120",
+        "110",
+        "90"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Finding the mean $\\bar{x}$ of $x_1, \\ldots, x_{10}$:</p>$$\\sum_{i=1}^{10}(x_i - 2) = 30 \\implies \\sum_{i=1}^{10} x_i = 50 \\implies \\bar{x} = 5$$<p>Using the variance $\\operatorname{Var}(x) = \\frac{4}{5}$, we have $\\sum_{i=1}^{10}(x_i - 5)^2 = 10 \\cdot \\frac{4}{5} = 8$. Expanding the second sum about the mean $\\bar{x} = 5$:</p>$$\\sum_{i=1}^{10}(x_i - \\beta)^2 = \\sum_{i=1}^{10}(x_i - 5)^2 + 10(5 - \\beta)^2 = 98$$$$8 + 10(5 - \\beta)^2 = 98 \\implies (5 - \\beta)^2 = 9$$<p>Since $\\beta > 2$, we take $\\beta = 8$. Each transformed observation is $y_i = 2(x_i - 1) + 4(8) = 2x_i + 30$, giving:</p>$$\\mu = 2\\bar{x} + 30 = 2(5) + 30 = 40, \\quad \\sigma^2 = 2^2 \\operatorname{Var}(x) = \\frac{16}{5}$$<p>Therefore:</p>$$\\frac{\\beta\\mu}{\\sigma^2} = \\frac{8 \\times 40}{16/5} = 100$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 11 Apr, 2023 (I)",
+      "questionHtml": "Let sets $A$ and $B$ have $5$ elements each. Let the mean of the elements in sets $A$ and $B$ be $5$ and $8$ respectively and the variance of the elements in sets $A$ and $B$ be $12$ and $20$ respectively. A new set $C$ of $10$ elements is formed by subtracting $3$ from each element of $A$ and adding $2$ to each element of $B$. Then the sum of the mean and variance of the elements of $C$ is",
+      "options": [
+        "40",
+        "32",
+        "38",
+        "36"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Shifting every element leaves variance unchanged and shifts the mean by the same constant. For $A' = A - 3$ and $B' = B + 2$:</p>$$\\bar{x}_1 = 5 - 3 = 2, \\quad \\sigma_1^2 = 12, \\quad n_1 = 5$$$$\\bar{x}_2 = 8 + 2 = 10, \\quad \\sigma_2^2 = 20, \\quad n_2 = 5$$<p>The combined mean of set $C = A' \\cup B'$ is:</p>$$\\bar{x}_C = \\frac{5(2) + 5(10)}{10} = 6$$<p>Using the combined variance formula with $d_1 = 2 - 6 = -4$ and $d_2 = 10 - 6 = 4$:</p>$$\\sigma_C^2 = \\frac{n_1(\\sigma_1^2 + d_1^2) + n_2(\\sigma_2^2 + d_2^2)}{n_1 + n_2} = \\frac{5(12 + 16) + 5(20 + 16)}{10} = 32$$<p>Adding the mean and variance of $C$:</p>$$\\bar{x}_C + \\sigma_C^2 = 6 + 32 = 38$$"
+    }
+  ]
+}
