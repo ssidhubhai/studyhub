@@ -1,0 +1,489 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-09-practical-chemistry",
+  "title": "09. Practical Chemistry",
+  "subtitle": "30 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "Practical Chemistry",
+    "Salt Analysis",
+    "Purification & Estimation",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Practical Chemistry"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2025 (II)",
+      "questionHtml": "Match List-I with List-II:<table><thead><tr><th>List-I (Separation of)</th><th>List-II (Separation Technique)</th></tr></thead><tbody><tr><td>(A) Aniline from aniline-water mixture</td><td>(I) Simple distillation</td></tr><tr><td>(B) Glycerol from spent-lye in soap industry</td><td>(II) Fractional distillation</td></tr><tr><td>(C) Different fractions of crude oil in petroleum industry</td><td>(III) Distillation at reduced pressure</td></tr><tr><td>(D) Chloroform-Aniline mixture</td><td>(IV) Steam distillation</td></tr></tbody></table>Choose the correct answer from the options given below:",
+      "options": [
+        "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)",
+        "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
+        "(A)-(III), (B)-(IV), (C)-(I), (D)-(II)",
+        "(A)-(II), (B)-(I), (C)-(IV), (D)-(III)"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Matching each mixture with its standard purification technique:</p>$$\\text{(A) Aniline–water} \\rightarrow \\text{(IV) Steam distillation (steam volatile, immiscible with water)}$$$$\\text{(B) Glycerol from spent-lye} \\rightarrow \\text{(III) Distillation at reduced pressure}$$$$\\text{(C) Crude oil fractions} \\rightarrow \\text{(II) Fractional distillation}$$$$\\text{(D) Chloroform–Aniline} \\rightarrow \\text{(I) Simple distillation (large boiling point difference)}$$$$\\text{(A)-(IV), (B)-(III), (C)-(II), (D)-(I)}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "Given below are two statements:<br>Statement (I): In partition chromatography, stationary phase is thin film of liquid present in the inert support.<br>Statement (II): In paper chromatography, the material of paper acts as a stationary phase.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are false",
+        "Both Statement I and Statement II are true"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>In partition chromatography, separation occurs by continuous differential partitioning between a mobile phase and a stationary liquid film held on an inert solid support, so Statement (I) is true.</p><p>In paper chromatography, the cellulose paper only acts as the inert support; the water trapped inside the paper fibres is the actual stationary phase, so Statement (II) is false.</p>$$\\text{Statement I is true, Statement II is false}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "The purification method based on the following physical transformation is:<br><br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "Distillation",
+        "Extraction",
+        "Sublimation",
+        "Crystallization"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Direct conversion of a solid into vapour on heating, followed by condensation of the vapour back into the pure solid on cooling without passing through the liquid phase, defines sublimation:</p>$$\\text{Solid } (X) \\xrightarrow{\\text{Heat}} \\text{Vapour } (X) \\xrightarrow{\\text{Cool}} \\text{Solid } (X)$$$$\\text{Sublimation}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 09 April, 2024 (II)",
+      "questionHtml": "In the given TLC, the distance of spot $A$ and $B$ are $5\\text{ cm}$ and $7\\text{ cm}$, from the bottom of TLC plate, respectively. $R_f$ value of $B$ is $x \\times 10^{-1}$ times more than $A$. The value of $x$ is ______.<br><br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 15,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From the TLC plate, the baseline is $1\\text{ cm}$ above the bottom and the solvent front is $1\\text{ cm}$ below the top of the $10\\text{ cm}$ plate:</p>$$d_{\\text{solvent}} = 10 - 1 - 1 = 8\\text{ cm}$$<p>Distances of spots $A$ and $B$ measured from the baseline:</p>$$d_A = 5 - 1 = 4\\text{ cm}, \\quad d_B = 7 - 1 = 6\\text{ cm}$$<p>Calculating the retention factors $R_f$:</p>$$(R_f)_A = \\frac{4}{8} = 0.5, \\quad (R_f)_B = \\frac{6}{8} = 0.75$$<p>Taking the ratio of $(R_f)_B$ to $(R_f)_A$:</p>$$\\frac{(R_f)_B}{(R_f)_A} = \\frac{0.75}{0.5} = 1.5 = 15 \\times 10^{-1}$$$$x = 15$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 April, 2024 (II)",
+      "questionHtml": "The correct statement among the following, for a \"chromatography\" purification method is:",
+      "options": [
+        "Organic compounds run faster than solvent in the thin layer chromatographic plate.",
+        "$R_f$ is an integral value.",
+        "$R_f$ of a polar compound is smaller than that of a non-polar compound.",
+        "Non-polar compounds are retained at top and polar compounds come down in column chromatography."
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>In normal-phase adsorption chromatography (silica gel/alumina stationary phase), polar compounds adsorb more strongly onto the polar adsorbent and travel a shorter distance than non-polar compounds:</p>$$(R_f)_{\\text{polar}} < (R_f)_{\\text{non-polar}}$$<p>Since $0 \\le R_f \\le 1$, compounds cannot outrun the solvent front and $R_f$ is a fraction, not an integer.</p>$$R_f \\text{ of a polar compound is smaller than that of a non-polar compound}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (II)",
+      "questionHtml": "The fragrance of flowers is due to the presence of some steam volatile organic compounds called essential oils. These are generally insoluble in water at room temperature but are miscible with water vapour in the vapour phase. A suitable method for the extraction of these oils from the flowers is:",
+      "options": [
+        "crystallisation",
+        "distillation under reduced pressure",
+        "distillation",
+        "steam distillation"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Steam distillation is specifically used to purify substances that are steam volatile and immiscible with water at room temperature, such as essential oils from flowers and aniline from aniline–water mixtures.</p>$$\\text{steam distillation}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 30 Jan, 2024 (II)",
+      "questionHtml": "Which among the following purification methods is based on the principle of “Solubility” in two different solvents?",
+      "options": [
+        "Column Chromatography",
+        "Sublimation",
+        "Distillation",
+        "Differential Extraction"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Differential extraction separates an organic compound from an aqueous solution by shaking it with an immiscible organic solvent in which the compound has much greater solubility.</p>$$\\text{Differential Extraction}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Aug, 2021 (I)",
+      "questionHtml": "Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).<br>Assertion (A): A simple distillation can be used to separate a mixture of propanol and propanone.<br>Reason (R): Two liquids with a difference of more than $20^\\circ\\text{C}$ in their boiling points can be separated by simple distillations.<br>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Both (A) and (R) are correct but (R) is not the correct explanation of (A).",
+        "Both (A) and (R) are correct and (R) is the correct explanation of (A).",
+        "Assertion (A) is true but (R) is false.",
+        "Assertion (A) is false but (R) is true."
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Propanone boils at $56^\\circ\\text{C}$ and propan-1-ol boils at $97^\\circ\\text{C}$, a difference of $41^\\circ\\text{C}$ (well over $20^\\circ\\text{C}$):</p>$$\\Delta T_b = 97^\\circ\\text{C} - 56^\\circ\\text{C} = 41^\\circ\\text{C} > 20^\\circ\\text{C}$$<p>Hence both (A) and (R) are correct, and (R) correctly explains (A).</p>$$\\text{Both (A) and (R) are correct and (R) is the correct explanation of (A)}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jul, 2021 (I)",
+      "questionHtml": "Which purification technique is used for high boiling organic liquid compound (decomposes near its boiling point)?",
+      "options": [
+        "Simple distillation",
+        "Steam distillation",
+        "Fractional distillation",
+        "Reduced pressure distillation"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Lowering the external pressure reduces the boiling point of a liquid, allowing high-boiling liquids that decompose near their normal boiling point (such as glycerol) to be distilled safely without decomposition.</p>$$\\text{Reduced pressure distillation}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "Given below are two statements:<br>Statement I: In Lassaigne's test, the covalent organic molecules are transformed into ionic compounds.<br>Statement II: The sodium fusion extract of an organic compound having N and S gives prussian blue colour with $\\mathrm{FeSO_4}$ and $\\mathrm{Na_4[Fe(CN)_6]}$.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are false",
+        "Both Statement I and Statement II are true",
+        "Statement I is false but Statement II is true"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Fusing an organic compound with sodium converts covalently bonded N, S, and halogens into water-soluble ionic salts ($\\mathrm{NaCN}$, $\\mathrm{Na_2S}$, $\\mathrm{NaX}$), so Statement I is true.</p><p>When both N and S are present, sodium thiocyanate ($\\mathrm{NaSCN}$) forms, giving a blood-red colour with $\\mathrm{Fe^{3+}}$ (not Prussian blue):</p>$$\\mathrm{Fe^{3+} + SCN^- \\rightarrow [Fe(SCN)]^{2+}\\text{ (blood red)}}$$$$\\text{Statement I is true, Statement II is false}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2024 (II)",
+      "questionHtml": "In qualitative test for identification of presence of phosphorus, the compound is heated with an oxidising agent, which is further treated with nitric acid and ammonium molybdate respectively. The yellow coloured precipitate obtained is:",
+      "options": [
+        "$\\mathrm{Na_3PO_4 \\cdot 12MoO_3}$",
+        "$\\mathrm{(NH_4)_3PO_4 \\cdot 12MoO_3}$",
+        "$\\mathrm{MoPO_4 \\cdot 21NH_4NO_3}$",
+        "$\\mathrm{(NH_4)_3PO_4 \\cdot 12(NH_4)_2MoO_4}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Phosphorus is oxidised to phosphate ($\\mathrm{Na_3PO_4}$), which on boiling with $\\mathrm{HNO_3}$ and adding ammonium molybdate precipitates yellow ammonium phosphomolybdate:</p>$$\\mathrm{H_3PO_4 + 12(NH_4)_2MoO_4 + 21HNO_3 \\rightarrow (NH_4)_3PO_4 \\cdot 12MoO_3 \\downarrow + 21NH_4NO_3 + 12H_2O}$$$$\\mathrm{(NH_4)_3PO_4 \\cdot 12MoO_3}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 30 Jan, 2024 (I)",
+      "questionHtml": "The Lassaigne's extract is boiled with dil $\\mathrm{HNO_3}$ before testing for halogens because,",
+      "options": [
+        "$\\mathrm{AgCN}$ is soluble in $\\mathrm{HNO_3}$",
+        "Silver halides are soluble in $\\mathrm{HNO_3}$",
+        "$\\mathrm{Ag_2S}$ is soluble in $\\mathrm{HNO_3}$",
+        "$\\mathrm{Na_2S}$ and $\\mathrm{NaCN}$ are decomposed by $\\mathrm{HNO_3}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>If nitrogen or sulphur is present, $\\mathrm{NaCN}$ and $\\mathrm{Na_2S}$ react with $\\mathrm{AgNO_3}$ to form interfering precipitates ($\\mathrm{AgCN}$, $\\mathrm{Ag_2S}$). Boiling with concentrated/dilute $\\mathrm{HNO_3}$ decomposes them into volatile $\\mathrm{HCN}$ and $\\mathrm{H_2S}$:</p>$$\\mathrm{NaCN + HNO_3 \\rightarrow NaNO_3 + HCN \\uparrow}$$$$\\mathrm{Na_2S + 2HNO_3 \\rightarrow 2NaNO_3 + H_2S \\uparrow}$$$$\\mathrm{Na_2S \\text{ and } NaCN \\text{ are decomposed by } HNO_3}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2025 (II)",
+      "questionHtml": "On combustion $0.210\\text{ g}$ of an organic compound containing $\\mathrm{C}$, $\\mathrm{H}$ and $\\mathrm{O}$ gave $0.127\\text{ g }\\mathrm{H_2O}$ and $0.307\\text{ g }\\mathrm{CO_2}$. The percentages of hydrogen and oxygen in the given organic compound respectively are:",
+      "options": [
+        "53.41, 39.6",
+        "6.72, 53.41",
+        "7.55, 43.85",
+        "6.72, 39.87"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Calculating the percentages of hydrogen and carbon from the combustion products:</p>$$\\%\\mathrm{H} = \\frac{2}{18} \\times \\frac{0.127}{0.210} \\times 100 = 6.72\\%$$$$\\%\\mathrm{C} = \\frac{12}{44} \\times \\frac{0.307}{0.210} \\times 100 = 39.87\\%$$<p>Obtaining the percentage of oxygen by difference:</p>$$\\%\\mathrm{O} = 100 - (6.72 + 39.87) = 53.41\\%$$$$6.72\\%, \\; 53.41\\%$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 07 April, 2025 (II)",
+      "questionHtml": "In Dumas' method $292\\text{ mg}$ of an organic compound released $50\\text{ mL}$ of nitrogen gas ($\\mathrm{N_2}$) at $300\\text{ K}$ temperature and $715\\text{ mm Hg}$ pressure. The percentage composition of '$\\mathrm{N}$' in the organic compound is ______ $\\%$ (Nearest integer)<br>(Aqueous tension at $300\\text{ K} = 15\\text{ mmHg}$)",
+      "correctAnswer": 18,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Correcting the pressure of dry $\\mathrm{N_2}$ gas by subtracting aqueous tension:</p>$$P_{\\mathrm{N_2}} = 715 - 15 = 700\\text{ mmHg}$$<p>Converting the volume of $\\mathrm{N_2}$ to STP:</p>$$V_{\\text{STP}} = \\frac{700 \\times 50 \\times 273}{760 \\times 300} = 41.91\\text{ mL}$$<p>Finding the mass of nitrogen and its percentage in $292\\text{ mg}$ of the compound:</p>$$m_{\\mathrm{N}} = \\frac{28 \\times 41.91}{22.4} = 52.38\\text{ mg}$$$$\\%\\mathrm{N} = \\frac{52.38}{292} \\times 100 = 17.94\\% \\approx 18\\%$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "In the sulphur estimation, $0.20\\text{ g}$ of a pure organic compound gave $0.40\\text{ g}$ of barium sulphate. The percentage of sulphur in the compound is ______ $\\times 10^{-1}\\%$.<br>(Molar mass: $\\mathrm{O} = 16$, $\\mathrm{S} = 32$, $\\mathrm{Ba} = 137\\text{ in g mol}^{-1}$)",
+      "correctAnswer": 275,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The molar mass of $\\mathrm{BaSO_4}$ is $137 + 32 + 4(16) = 233\\text{ g mol}^{-1}$. Using the Carius formula:</p>$$\\%\\mathrm{S} = \\frac{32}{233} \\times \\frac{0.40}{0.20} \\times 100 = \\frac{6400}{233} = 27.47\\%$$<p>Expressing in the required form $\\times 10^{-1}\\%$ and rounding to the nearest integer:</p>$$27.47\\% = 274.7 \\times 10^{-1}\\% \\approx 275 \\times 10^{-1}\\%$$$$275$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "Given below are two statements I and II.<br>Statement I: Dumas method is used for estimation of \"Nitrogen\" in an organic compound.<br>Statement II: Dumas method involves the formation of ammonium sulphate by heating the organic compound with conc $\\mathrm{H_2SO_4}$.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are false",
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are true"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Dumas method estimates nitrogen by heating the organic compound with $\\mathrm{CuO}$ in an atmosphere of $\\mathrm{CO_2}$ to evolve free $\\mathrm{N_2}$ gas, so Statement I is true.</p><p>Conversion of nitrogen to $(\\mathrm{NH_4})_2\\mathrm{SO_4}$ by heating with conc. $\\mathrm{H_2SO_4}$ is the Kjeldahl method, not the Dumas method, so Statement II is false.</p>$$\\text{Statement I is true, Statement II is false}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 April, 2024 (II)",
+      "questionHtml": "Given below are two statements:<br>Statement (I): Kjeldahl method is applicable to estimate nitrogen in pyridine.<br>Statement (II): The nitrogen present in pyridine can easily be converted into ammonium sulphate in Kjeldahl method.<br>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is false but Statement II is true",
+        "Statement I is true but Statement II is false"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The Kjeldahl method is not applicable to compounds containing nitrogen in a ring (like pyridine), nor to nitro or azo groups, because their nitrogen cannot be converted into ammonium sulphate under Kjeldahl digestion conditions.</p>$$\\text{Both Statement I and Statement II are false}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 01 Feb, 2024 (II)",
+      "questionHtml": "Following Kjeldahl's method, $1\\text{ g}$ of organic compound released ammonia, that neutralised $10\\text{ mL}$ of $2\\text{ M }\\mathrm{H_2SO_4}$. The percentage of nitrogen in the compound is ______ $\\%$.",
+      "correctAnswer": 56,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Calculating the millimoles of $\\mathrm{H^+}$ furnished by $10\\text{ mL}$ of $2\\text{ M }\\mathrm{H_2SO_4}$:</p>$$n_{\\mathrm{NH_3}} = n_{\\mathrm{H^+}} = 2 \\times (2\\text{ M} \\times 0.010\\text{ L}) = 0.04\\text{ mol}$$<p>Converting moles of nitrogen atoms to mass and percentage in $1\\text{ g}$ of the compound:</p>$$m_{\\mathrm{N}} = 0.04 \\times 14 = 0.56\\text{ g}$$$$\\%\\mathrm{N} = \\frac{0.56}{1} \\times 100 = 56\\%$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "The metal ion whose electronic configuration is not affected by the nature of the ligand and which gives a violet colour in non-luminous flame under hot condition in borax bead test is",
+      "options": [
+        "$\\mathrm{Mn^{2+}}$",
+        "$\\mathrm{Cr^{3+}}$",
+        "$\\mathrm{Ni^{2+}}$",
+        "$\\mathrm{Ti^{3+}}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>$\\mathrm{Ni^{2+}}$ has a $d^8$ configuration ($t_{2g}^6 e_g^2$ in an octahedral field), which remains the same regardless of whether the ligand is weak-field or strong-field.</p><p>In the borax bead test under an oxidising (non-luminous) flame, $\\mathrm{Ni^{2+}}$ gives a violet bead when hot (turning brown on cooling).</p>$$\\mathrm{Ni^{2+}}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 30 Jan, 2024 (II)",
+      "questionHtml": "Number of metal ions characterized by flame test among the following is ______.<br>$\\mathrm{Sr^{2+}}, \\; \\mathrm{Ba^{2+}}, \\; \\mathrm{Ca^{2+}}, \\; \\mathrm{Cu^{2+}}, \\; \\mathrm{Zn^{2+}}, \\; \\mathrm{Co^{2+}}, \\; \\mathrm{Fe^{2+}}$",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Checking each ion for a characteristic flame test colour:</p>$$\\mathrm{Sr^{2+}}\\text{ (crimson red)}, \\quad \\mathrm{Ba^{2+}}\\text{ (apple green)}, \\quad \\mathrm{Ca^{2+}}\\text{ (brick red)}, \\quad \\mathrm{Cu^{2+}}\\text{ (bluish green)}$$<p>$\\mathrm{Zn^{2+}}$, $\\mathrm{Co^{2+}}$, and $\\mathrm{Fe^{2+}}$ do not give characteristic flame colours.</p>$$4$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 April, 2024 (II)",
+      "questionHtml": "During the detection of acidic radical present in a salt, a student gets a pale yellow precipitate soluble with difficulty in $\\mathrm{NH_4OH}$ solution when sodium carbonate extract was first acidified with dil. $\\mathrm{HNO_3}$ and then $\\mathrm{AgNO_3}$ solution was added. This indicates presence of:",
+      "options": [
+        "$\\mathrm{Br^-}$",
+        "$\\mathrm{I^-}$",
+        "$\\mathrm{Cl^-}$",
+        "$\\mathrm{CO_3^{2-}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>With $\\mathrm{AgNO_3}$ in dilute $\\mathrm{HNO_3}$, halide ions give characteristic precipitates distinguished by their solubility in $\\mathrm{NH_4OH}$:</p>$$\\mathrm{Cl^- \\rightarrow AgCl\\text{ (white, soluble in }NH_4OH)}$$$$\\mathrm{Br^- \\rightarrow AgBr\\text{ (pale yellow, sparingly soluble in }NH_4OH)}$$$$\\mathrm{I^- \\rightarrow AgI\\text{ (yellow, insoluble in }NH_4OH)}$$$$\\mathrm{Br^-}$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2024 (II)",
+      "questionHtml": "When $\\mathrm{MnO_2}$ and $\\mathrm{H_2SO_4}$ is added to a salt (A), the greenish yellow gas liberated as salt (A) is:",
+      "options": [
+        "$\\mathrm{CaI_2}$",
+        "$\\mathrm{NaBr}$",
+        "$\\mathrm{KNO_3}$",
+        "$\\mathrm{NH_4Cl}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Heating a chloride salt with $\\mathrm{MnO_2}$ and concentrated $\\mathrm{H_2SO_4}$ oxidises $\\mathrm{Cl^-}$ to greenish-yellow $\\mathrm{Cl_2}$ gas:</p>$$2\\mathrm{NH_4Cl} + \\mathrm{MnO_2} + 2\\mathrm{H_2SO_4} \\rightarrow \\mathrm{MnSO_4} + (\\mathrm{NH_4})_2\\mathrm{SO_4} + 2\\mathrm{H_2O} + \\mathrm{Cl_2} \\uparrow$$$$\\mathrm{NH_4Cl}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 31 Jan, 2024 (II)",
+      "questionHtml": "In the reaction of potassium dichromate, potassium chloride and sulfuric acid (conc.), the oxidation state of the chromium in the product is (+) ______.",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>This is the chromyl chloride test, producing deep red vapours of $\\mathrm{CrO_2Cl_2}$:</p>$$\\mathrm{K_2Cr_2O_7 + 4KCl + 6H_2SO_4 \\rightarrow 2CrO_2Cl_2 \\uparrow + 6KHSO_4 + 3H_2O}$$<p>Let the oxidation state of $\\mathrm{Cr}$ in $\\mathrm{CrO_2Cl_2}$ be $x$:</p>$$x + 2(-2) + 2(-1) = 0 \\implies x = +6$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (I)",
+      "questionHtml": "When a salt is treated with sodium hydroxide solution it gives gas X. On passing gas X through reagent Y a brown coloured precipitate is formed. X and Y respectively, are",
+      "options": [
+        "$\\mathrm{X = NH_3}$ and $\\mathrm{Y = HgO}$",
+        "$\\mathrm{X = NH_3}$ and $\\mathrm{Y = K_2HgI_4 + KOH}$",
+        "$\\mathrm{X = NH_4Cl}$ and $\\mathrm{Y = KOH}$",
+        "$\\mathrm{X = HCl}$ and $\\mathrm{Y = NH_4Cl}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Ammonium salts heated with $\\mathrm{NaOH}$ liberate ammonia gas ($\\mathrm{NH_3}$), which gives a brown precipitate (iodide of Millon's base) with alkaline Nessler's reagent ($\\mathrm{K_2HgI_4 + KOH}$):</p>$$\\mathrm{NH_3 + 2K_2HgI_4 + 3KOH \\rightarrow [HgO \\cdot Hg(NH_2)I] \\downarrow + 7KI + 2H_2O}$$$$\\mathrm{X = NH_3 \\text{ and } Y = K_2HgI_4 + KOH}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2025 (I)",
+      "questionHtml": "Choose the correct tests with respective observations.<br>(A) $\\mathrm{CuSO_4}$ (acidified with acetic acid) $+ \\mathrm{K_4[Fe(CN)_6]} \\rightarrow$ Chocolate brown precipitate.<br>(B) $\\mathrm{FeCl_3 + K_4[Fe(CN)_6]} \\rightarrow$ Prussian blue precipitate.<br>(C) $\\mathrm{ZnCl_2 + K_4[Fe(CN)_6]}$, neutralised with $\\mathrm{NH_4OH} \\rightarrow$ White or bluish white precipitate.<br>(D) $\\mathrm{MgCl_2 + K_4[Fe(CN)_6]} \\rightarrow$ Blue precipitate.<br>(E) $\\mathrm{BaCl_2 + K_4[Fe(CN)_6]}$, neutralised with $\\mathrm{NaOH} \\rightarrow$ White precipitate.<br>Choose the correct answer from the options given below:",
+      "options": [
+        "A, D and E only",
+        "B, D and E only",
+        "A, B and C only",
+        "C, D and E only"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Checking the standard potassium ferrocyanide tests:</p>$$\\text{(A) } 2\\mathrm{Cu^{2+} + [Fe(CN)_6]^{4-} \\rightarrow Cu_2[Fe(CN)_6] \\downarrow \\text{ (chocolate brown)}}$$$$\\text{(B) } 4\\mathrm{Fe^{3+} + 3[Fe(CN)_6]^{4-} \\rightarrow Fe_4[Fe(CN)_6]_3 \\downarrow \\text{ (Prussian blue)}}$$$$\\text{(C) } 2\\mathrm{Zn^{2+} + [Fe(CN)_6]^{4-} \\rightarrow Zn_2[Fe(CN)_6] \\downarrow \\text{ (white/bluish white)}}$$<p>$\\mathrm{Mg^{2+}}$ and $\\mathrm{Ba^{2+}}$ do not give the stated blue or white precipitates with $\\mathrm{K_4[Fe(CN)_6]}$.</p>$$\\text{A, B and C only}$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Identify the inorganic sulphides that are yellow in colour:<br>(A) $\\mathrm{(NH_4)_2S}$<br>(B) $\\mathrm{PbS}$<br>(C) $\\mathrm{CuS}$<br>(D) $\\mathrm{As_2S_3}$<br>(E) $\\mathrm{As_2S_5}$<br>Choose the correct answer from the options given below:",
+      "options": [
+        "A, D and E only",
+        "D and E only",
+        "A and B only",
+        "A and C only"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Checking the characteristic colours of the given sulphides:</p>$$\\mathrm{(NH_4)_2S}\\text{ (yellow)}, \\quad \\mathrm{PbS}\\text{ (black)}, \\quad \\mathrm{CuS}\\text{ (black)}, \\quad \\mathrm{As_2S_3}\\text{ (yellow)}, \\quad \\mathrm{As_2S_5}\\text{ (yellow)}$$$$\\text{(A), (D) and (E) only}$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "Find the compound 'A' from the following reaction sequence:<br><br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$\\mathrm{CoS}$",
+        "$\\mathrm{ZnS}$",
+        "$\\mathrm{NiS}$",
+        "$\\mathrm{MnS}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>$\\mathrm{CoS}$ dissolves in aqua-regia to form cobalt(II) chloride ($\\mathrm{CoCl_2}$), which reacts with $\\mathrm{KNO_2}$ in acetic acid medium to give a yellow precipitate of potassium cobaltinitrite:</p>$$\\mathrm{CoCl_2 + 7KNO_2 + 2CH_3COOH \\rightarrow K_3[Co(NO_2)_6] \\downarrow + 2KCl + 2CH_3COOK + NO + H_2O}$$$$\\mathrm{CoS}$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "Identify A, B and C in the given below reaction sequence:<br><br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$\\mathrm{PbCl_2, PbSO_4, PbCrO_4}$",
+        "$\\mathrm{PbS, PbSO_4, Pb(CH_3COO)_2}$",
+        "$\\mathrm{PbCl_2, Pb(SO_4)_2, PbCrO_4}$",
+        "$\\mathrm{PbS, PbSO_4, PbCrO_4}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Tracing the Group II confirmatory sequence for lead:</p>$$\\mathrm{PbS \\xrightarrow{HNO_3} Pb(NO_3)_2 \\xrightarrow{H_2SO_4} PbSO_4 \\downarrow\\text{ (white)}}$$<p>Dissolving $\\mathrm{PbSO_4}$ in ammonium acetate and treating with acetic acid and $\\mathrm{K_2CrO_4}$ precipitates yellow lead chromate:</p>$$\\mathrm{PbSO_4 \\xrightarrow{\\text{(1) }CH_3COONH_4\\text{, (2) }CH_3COOH\\text{, (3) }K_2CrO_4} PbCrO_4 \\downarrow\\text{ (yellow)}}$$$$\\mathrm{PbS, \\; PbSO_4, \\; PbCrO_4}$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (II)",
+      "questionHtml": "A reagent which gives brilliant red precipitate with Nickel ions in basic medium is",
+      "options": [
+        "sodium nitroprusside",
+        "neutral $\\mathrm{FeCl_3}$",
+        "meta-dinitrobenzene",
+        "dimethyl glyoxime"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In ammoniacal (basic) medium, $\\mathrm{Ni^{2+}}$ reacts with dimethyl glyoxime ($\\mathrm{DMG}$) to form a rosy/brilliant red precipitate of bis(dimethylglyoximato)nickel(II):</p>$$\\mathrm{Ni^{2+} + 2DMG + 2NH_4OH \\rightarrow [Ni(DMG)_2] \\downarrow\\text{ (rosy red)} + 2NH_4^+ + 2H_2O}$$$$\\text{dimethyl glyoxime}$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 April, 2024 (I)",
+      "questionHtml": "Match List-I with List-II:<table><thead><tr><th>List-I (Precipitating reagent and conditions)</th><th>List-II (Cation)</th></tr></thead><tbody><tr><td>A. $\\mathrm{NH_4Cl + NH_4OH}$</td><td>I. $\\mathrm{Mn^{2+}}$</td></tr><tr><td>B. $\\mathrm{NH_4OH + Na_2CO_3}$</td><td>II. $\\mathrm{Pb^{2+}}$</td></tr><tr><td>C. $\\mathrm{NH_4OH + NH_4Cl + H_2S}$ gas</td><td>III. $\\mathrm{Al^{3+}}$</td></tr><tr><td>D. dilute $\\mathrm{HCl}$</td><td>IV. $\\mathrm{Sr^{2+}}$</td></tr></tbody></table>Choose the correct answer from the options given below:",
+      "options": [
+        "A-III, B-IV, C-I, D-II",
+        "A-III, B-IV, C-II, D-I",
+        "A-IV, B-III, C-II, D-I",
+        "A-IV, B-III, C-I, D-II"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Matching each group reagent with its qualitative analysis cation:</p>$$\\text{A. } \\mathrm{NH_4Cl + NH_4OH}\\text{ (Group III)} \\rightarrow \\text{III. } \\mathrm{Al^{3+}}$$$$\\text{B. } \\mathrm{NH_4OH + Na_2CO_3}\\text{ (Group V)} \\rightarrow \\text{IV. } \\mathrm{Sr^{2+}}$$$$\\text{C. } \\mathrm{NH_4OH + NH_4Cl + H_2S}\\text{ (Group IV)} \\rightarrow \\text{I. } \\mathrm{Mn^{2+}}$$$$\\text{D. dilute } \\mathrm{HCl}\\text{ (Group I)} \\rightarrow \\text{II. } \\mathrm{Pb^{2+}}$$$$\\text{A-III, B-IV, C-I, D-II}$$"
+    }
+  ]
+}
