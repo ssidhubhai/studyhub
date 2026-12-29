@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-07-p-block-elements",
+  "title": "07. p-Block Elements",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "p-Block Elements",
+    "Inorganic Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "p-Block Elements"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 2)",
+      "questionHtml": "The elements of Group 13 with highest and lowest first ionisation enthalpies are respectively:",
+      "options": [
+        "$\\mathrm{B\\ \\&\\ Ga}$",
+        "$\\mathrm{B\\ \\&\\ Tl}$",
+        "$\\mathrm{Tl\\ \\&\\ B}$",
+        "$\\mathrm{B\\ \\&\\ In}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Due to poor shielding by $d$- and $f$-electrons in $\\mathrm{Ga}$ and $\\mathrm{Tl}$, the first ionisation enthalpy order in Group 13 is:</p>$$\\mathrm{B} > \\mathrm{Tl} > \\mathrm{Ga} > \\mathrm{Al} > \\mathrm{In}$$<p>Therefore, the elements with the highest and lowest first ionisation enthalpies are:</p>$$\\mathrm{B\\ \\&\\ In}$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "Given below are the pairs of group 13 elements showing their relation in terms of atomic radius:<br/>$(\\mathrm{B} < \\mathrm{Al}),\\; (\\mathrm{Al} < \\mathrm{Ga}),\\; (\\mathrm{Ga} < \\mathrm{In})$ and $(\\mathrm{In} < \\mathrm{Tl})$.<br/>Identify the elements present in the incorrect pair and in that pair find out the element $(X)$ that has higher ionic radius $(\\mathrm{M^{3+}})$ than the other one. The atomic number of the element $(X)$ is",
+      "options": [
+        "$31$",
+        "$49$",
+        "$13$",
+        "$81$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Due to poor shielding by the completely filled $3d^{10}$ subshell in $\\mathrm{Ga}$, its atomic radius ($135\\text{ pm}$) is smaller than that of $\\mathrm{Al}$ ($143\\text{ pm}$):</p>$$\\mathrm{B} < \\mathrm{Ga} < \\mathrm{Al} < \\mathrm{In} < \\mathrm{Tl} \\implies \\text{incorrect pair is } (\\mathrm{Al} < \\mathrm{Ga})$$<p>Comparing trivalent ionic radii of $\\mathrm{Al^{3+}}$ ($53.5\\text{ pm}$) and $\\mathrm{Ga^{3+}}$ ($62\\text{ pm}$), the element with higher $\\mathrm{M^{3+}}$ radius is $\\mathrm{Ga}$:</p>$$Z(\\mathrm{Ga}) = 31$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (3 Apr Shift 2)",
+      "questionHtml": "The correct orders among the following are:<br/>A. Atomic radius : $\\mathrm{B} < \\mathrm{Al} < \\mathrm{Ga} < \\mathrm{In} < \\mathrm{Tl}$<br/>B. Electronegativity : $\\mathrm{Al} < \\mathrm{Ga} < \\mathrm{In} < \\mathrm{Tl} < \\mathrm{B}$<br/>C. Density : $\\mathrm{Tl} < \\mathrm{In} < \\mathrm{Ga} < \\mathrm{Al} < \\mathrm{B}$<br/>D. 1st Ionisation Energy : $\\mathrm{In} < \\mathrm{Al} < \\mathrm{Ga} < \\mathrm{Tl} < \\mathrm{B}$<br/>Choose the correct answer from the options given below:",
+      "options": [
+        "B and D Only",
+        "A and C Only",
+        "C and D Only",
+        "A and B Only"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Checking each periodic trend for Group 13 elements:</p>$$\\text{A (False): } r_{\\mathrm{Ga}} < r_{\\mathrm{Al}},\\qquad \\text{C (False): density increases down the group } (\\mathrm{B} < \\mathrm{Al} < \\mathrm{Ga} < \\mathrm{In} < \\mathrm{Tl})$$<p>Electronegativity first drops from $\\mathrm{B}$ to $\\mathrm{Al}$ and then rises slightly down to $\\mathrm{Tl}$, while first ionisation energy follows $\\mathrm{In} < \\mathrm{Al} < \\mathrm{Ga} < \\mathrm{Tl} < \\mathrm{B}$:</p>$$\\text{B and D Only}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (06 Apr Shift 1)",
+      "questionHtml": "Given below are two statements:<br/>Statement I : Gallium is used in the manufacturing of thermometers.<br/>Statement II : A thermometer containing gallium is useful for measuring the freezing point ($256\\text{ K}$) of brine solution.<br/>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Gallium remains liquid over a very wide high-temperature range ($303\\text{ K}$ to $2676\\text{ K}$), so it is used in high-temperature thermometers (Statement I is true).</p>$$\\text{Melting point of } \\mathrm{Ga} = 303\\text{ K} > 256\\text{ K}$$<p>Because gallium is solid at $256\\text{ K}$, it cannot measure the freezing point of brine (Statement II is false):</p>$$\\text{Statement I is true but Statement II is false}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 2)",
+      "questionHtml": "The correct statements from the following are:<br/>(A) $\\mathrm{Tl^{3+}}$ is a powerful oxidising agent<br/>(B) $\\mathrm{Al^{3+}}$ does not get reduced easily<br/>(C) Both $\\mathrm{Al^{3+}}$ and $\\mathrm{Tl^{3+}}$ are very stable in solution<br/>(D) $\\mathrm{Tl^{+}}$ is more stable than $\\mathrm{Tl^{3+}}$<br/>(E) $\\mathrm{Al^{3+}}$ and $\\mathrm{Tl^{+}}$ are highly stable<br/>Choose the correct answer from the options given below:",
+      "options": [
+        "(A), (B), (C), (D) and (E)",
+        "(A), (B), (D) and (E) only",
+        "(B), (D) and (E) only",
+        "(A), (C) and (D) only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By the inert pair effect, the $+1$ oxidation state becomes much more stable than $+3$ for thallium:</p>$$\\mathrm{Tl^{3+}} + 2e^- \\rightarrow \\mathrm{Tl^{+}} \\quad (\\text{highly favourable, so } \\mathrm{Tl^{3+}} \\text{ is a strong oxidising agent})$$<p>Thus (A), (B), (D), and (E) are correct, while (C) is false because $\\mathrm{Tl^{3+}}$ is unstable in aqueous solution:</p>$$\\text{(A), (B), (D) and (E) only}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (31 Jan Shift 2)",
+      "questionHtml": "Given below are two statements:<br/>Statement I: Group 13 trivalent halides get easily hydrolysed by water due to their covalent nature.<br/>Statement II: $\\mathrm{AlCl_3}$ upon hydrolysis in acidified aqueous solution forms octahedral $\\mathrm{[Al(H_2O)_6]^{3+}}$ ion.<br/>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement I is true but statement II is false",
+        "Statement I is false but statement II is true",
+        "Both statement I and statement II are false",
+        "Both statement I and statement II are true"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Due to the small size and high charge density of $\\mathrm{M^{3+}}$ ions (Fajans' rules), Group 13 trihalides have significant covalent character and undergo hydrolysis readily in water.</p>$$\\mathrm{AlCl_3} + 6\\mathrm{H_2O} \\xrightarrow{\\mathrm{H^+}} \\mathrm{[Al(H_2O)_6]^{3+}} + 3\\mathrm{Cl^-}$$<p>Both statements are accurate:</p>$$\\text{Both statement I and statement II are true}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (01 Feb Shift 2)",
+      "questionHtml": "Given below are two statements:<br/>Statement (I): $\\mathrm{SiO_2}$ and $\\mathrm{GeO_2}$ are acidic while $\\mathrm{SnO}$ and $\\mathrm{PbO}$ are amphoteric in nature.<br/>Statement (II): Allotropic forms of carbon are due to property of catenation and $p\\pi - d\\pi$ bond formation.<br/>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are false",
+        "Both Statement I and Statement II are true",
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>In Group 14 oxides, $\\mathrm{SiO_2}$ and $\\mathrm{GeO_2}$ are acidic whereas $\\mathrm{SnO}$ and $\\mathrm{PbO}$ are amphoteric (Statement I is true).</p><p>Carbon lacks vacant $d$-orbitals in its valence shell ($n=2$), so its allotropes arise from catenation and $p\\pi - p\\pi$ bonding rather than $p\\pi - d\\pi$ bonding (Statement II is false):</p>$$\\text{Statement I is true but Statement II is false}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (06 Apr Shift 2)",
+      "questionHtml": "Evaluate the following statements related to group 14 elements for their correctness.<br/>(A) Covalent radius decreases down the group from $\\mathrm{C}$ to $\\mathrm{Pb}$ in a regular manner.<br/>(B) Electronegativity decreases from $\\mathrm{C}$ to $\\mathrm{Pb}$ down the group gradually.<br/>(C) Maximum covalence of $\\mathrm{C}$ is $4$ whereas other elements can expand their covalence due to presence of $d$ orbitals.<br/>(D) Heavier elements do not form $p\\pi - p\\pi$ bonds.<br/>(E) Carbon can exhibit negative oxidation states.<br/>Choose the correct answer from the options given below:",
+      "options": [
+        "A, B and C Only",
+        "C, D and E Only",
+        "C and D Only",
+        "A and B Only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Evaluating each statement for Group 14:</p>$$\\text{(A) False: covalent radius increases down the group;}\\quad \\text{(B) False: electronegativity is nearly constant from Si to Pb}$$ <p>Carbon has no $d$-orbitals (max covalence $4$), heavier elements do not form stable $p\\pi - p\\pi$ bonds, and carbon exhibits negative oxidation states such as $-4$ in $\\mathrm{CH_4}$:</p>$$\\text{(C), (D) and (E) Only}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (29 Jan Shift 2)",
+      "questionHtml": "First ionisation enthalpy values of first four group 15 elements are given below. Choose the correct value for the element that is a main component of apatite family:",
+      "options": [
+        "$1402\\text{ kJ mol}^{-1}$",
+        "$834\\text{ kJ mol}^{-1}$",
+        "$1012\\text{ kJ mol}^{-1}$",
+        "$947\\text{ kJ mol}^{-1}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Phosphorus is the main constituent of the apatite family, $\\mathrm{Ca_9(PO_4)_6 \\cdot CaX_2}$ ($\\mathrm{X = F, Cl, OH}$).</p><p>First ionisation enthalpy decreases down Group 15 ($\\mathrm{N} > \\mathrm{P} > \\mathrm{As} > \\mathrm{Sb}$):</p>$$\\mathrm{N}: 1402,\\qquad \\mathrm{P}: 1012,\\qquad \\mathrm{As}: 947,\\qquad \\mathrm{Sb}: 834\\text{ kJ mol}^{-1}$$<p>Therefore, the correct value for phosphorus is:</p>$$1012\\text{ kJ mol}^{-1}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (01 Feb Shift 2)",
+      "questionHtml": "The strongest reducing agent among the following is:",
+      "options": [
+        "$\\mathrm{NH_3}$",
+        "$\\mathrm{SbH_3}$",
+        "$\\mathrm{BiH_3}$",
+        "$\\mathrm{PH_3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Down Group 15, the $\\mathrm{E-H}$ bond length increases and bond dissociation enthalpy decreases, making hydrogen release easiest from $\\mathrm{BiH_3}$:</p>$$\\mathrm{NH_3} < \\mathrm{PH_3} < \\mathrm{AsH_3} < \\mathrm{SbH_3} < \\mathrm{BiH_3}$$<p>Hence the strongest reducing agent is:</p>$$\\mathrm{BiH_3}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (01 Feb Shift 1)",
+      "questionHtml": "Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).<br/>Assertion (A) : $\\mathrm{PH_3}$ has lower boiling point than $\\mathrm{NH_3}$.<br/>Reason (R) : In liquid state $\\mathrm{NH_3}$ molecules are associated through van der Waals forces, but $\\mathrm{PH_3}$ molecules are associated through hydrogen bonding.<br/>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Both (A) and (R) are correct and (R) is not the correct explanation of (A)",
+        "Assertion (A) is not correct but (R) is correct",
+        "Both (A) and (R) are correct but (R) is the correct explanation of (A)",
+        "Assertion (A) is correct but (R) is not correct"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Liquid $\\mathrm{NH_3}$ forms intermolecular hydrogen bonds while $\\mathrm{PH_3}$ has only weak van der Waals forces, so $\\mathrm{PH_3}$ boils at a lower temperature than $\\mathrm{NH_3}$ (Assertion A is correct).</p><p>Reason (R) reverses the intermolecular forces between $\\mathrm{NH_3}$ and $\\mathrm{PH_3}$, making it incorrect:</p>$$\\text{(A) is correct but (R) is not correct}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "Given below are two statements:<br/>Statement I : Nitrogen forms oxides with $+1$ to $+5$ oxidation state due to the formation of $p\\pi - p\\pi$ bond with oxygen.<br/>Statement II : Nitrogen does not form halides with $+5$ oxidation state due to the absence of $d$-orbital in it.<br/>In the light of given statements, choose the correct answer from the options given below.",
+      "options": [
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are false",
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are true"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Nitrogen readily forms $p\\pi - p\\pi$ multiple bonds with oxygen, giving oxides across oxidation states $+1$ to $+5$ ($\\mathrm{N_2O, NO, N_2O_3, NO_2, N_2O_5}$).</p><p>Because nitrogen lacks vacant $d$-orbitals, its maximum covalency is $4$ and it cannot form pentahalides such as $\\mathrm{NCl_5}$ or $\\mathrm{NF_5}$:</p>$$\\text{Both Statement I and Statement II are true}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (3 Apr Shift 1)",
+      "questionHtml": "Given below are two statements:<br/>Statement I : The $\\mathrm{N-N}$ single bond is weaker and longer than that of $\\mathrm{P-P}$ single bond.<br/>Statement II : Compounds of group 15 elements in $+3$ oxidation states readily undergo disproportionation reactions.<br/>In the light of above statements, choose the correct answer from the options given below.",
+      "options": [
+        "Statement I is true but statement II is false",
+        "Both statement I and statement II are false",
+        "Statement I is false but statement II is true",
+        "Both statement I and statement II are true"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Although the $\\mathrm{N-N}$ single bond is weaker than $\\mathrm{P-P}$ due to lone-pair repulsion, nitrogen is smaller than phosphorus, so $\\mathrm{N-N}$ ($145\\text{ pm}$) is shorter than $\\mathrm{P-P}$ ($221\\text{ pm}$); hence Statement I is false.</p><p>In Group 15, only light $+3$ species such as $\\mathrm{HNO_2}$ and $\\mathrm{H_3PO_3}$ disproportionate readily, whereas heavier $+3$ compounds (especially $\\mathrm{Bi^{3+}}$) are stable against disproportionation (Statement II is false):</p>$$\\text{Both statement I and statement II are false}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (2 Apr Shift 2)",
+      "questionHtml": "The nature of oxide ($\\mathrm{TeO_2}$) and hydride ($\\mathrm{TeH_2}$) formed by $\\mathrm{Te}$, respectively are:",
+      "options": [
+        "Oxidising and acidic",
+        "Reducing and basic",
+        "Reducing and acidic",
+        "Oxidising and basic"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Across Group 16 dioxides, reducing character decreases down the group while oxidising character increases ($\\mathrm{SO_2}$ is reducing whereas $\\mathrm{TeO_2}$ is oxidising).</p><p>For Group 16 hydrides ($\\mathrm{H_2O}$ to $\\mathrm{H_2Te}$), the $\\mathrm{E-H}$ bond weakens down the group, making $\\mathrm{TeH_2}$ strongly acidic:</p>$$\\text{Oxidising and acidic}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (8 Apr Shift 2)",
+      "questionHtml": "Given below are two statements:<br/>Statement I: $\\mathrm{H_2Se}$ is more acidic than $\\mathrm{H_2Te}$.<br/>Statement II: $\\mathrm{H_2Se}$ has higher bond enthalpy for dissociation than $\\mathrm{H_2Te}$.<br/>In the light of the above statements, choose the correct answer from the options given below.",
+      "options": [
+        "Both statement I and Statement II are false.",
+        "Both statement I and Statement II are true.",
+        "Statement I is true but Statement II is false.",
+        "Statement I is false but Statement II is true."
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Down Group 16, atomic size increases, so the $\\mathrm{H-Te}$ bond is longer and weaker than the $\\mathrm{H-Se}$ bond (Statement II is true).</p><p>Because $\\mathrm{H_2Te}$ donates $\\mathrm{H^+}$ more easily than $\\mathrm{H_2Se}$, acidity follows $\\mathrm{H_2Se} < \\mathrm{H_2Te}$ (Statement I is false):</p>$$\\text{Statement I is false but Statement II is true.}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 1)",
+      "questionHtml": "The large difference between the melting and boiling points of oxygen and sulphur may be explained on the basis of",
+      "options": [
+        "Atomicity",
+        "Electron gain enthalpy",
+        "Electronegativity",
+        "Atomic size"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Oxygen exists as discrete diatomic molecules ($\\mathrm{O_2}$) held by weak van der Waals forces, whereas sulphur exists as polyatomic puckered rings ($\\mathrm{S_8}$) with much stronger dispersion forces:</p>$$\\text{Atomicity}: \\mathrm{O_2}\\;(2) \\quad \\text{vs.} \\quad \\mathrm{S_8}\\;(8)$$<p>Hence the large gap in melting and boiling points is explained by:</p>$$\\text{Atomicity}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (29 Jan Shift 2)",
+      "questionHtml": "Anomalous behaviour of oxygen is due to its",
+      "options": [
+        "Large size and high electronegativity",
+        "Small size and low electronegativity",
+        "Small size and high electronegativity",
+        "Large size and low electronegativity"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>As the first member of Group 16, oxygen exhibits anomalous properties (such as strong hydrogen bonding in $\\mathrm{H_2O}$ and $\\mathrm{O_2}$ existing as a gas) due to its absence of vacant $d$-orbitals together with:</p>$$\\text{Small size and high electronegativity}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (08 Apr Shift 1)",
+      "questionHtml": "Thiosulphate reacts differently with iodine and bromine in the reactions given below:<br/>$2\\mathrm{S_2O_3^{2-}} + \\mathrm{I_2} \\rightarrow \\mathrm{S_4O_6^{2-}} + 2\\mathrm{I^-}$<br/>$\\mathrm{S_2O_3^{2-}} + 4\\mathrm{Br_2} + 5\\mathrm{H_2O} \\rightarrow 2\\mathrm{SO_4^{2-}} + 8\\mathrm{Br^-} + 10\\mathrm{H^+}$<br/>Which of the following statements justifies the above dual behaviour of thiosulphate?",
+      "options": [
+        "Bromine is a stronger oxidant than iodine",
+        "Thiosulphate undergoes oxidation by bromine and reduction by iodine in these reactions",
+        "Bromine is a weaker oxidant than iodine",
+        "Bromine undergoes oxidation and iodine undergoes reduction in these reactions"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Comparing the change in average oxidation state of sulphur in $\\mathrm{S_2O_3^{2-}}$ ($+2$):</p>$$\\text{With } \\mathrm{I_2}:\\; +2 \\rightarrow +2.5\\; (\\mathrm{S_4O_6^{2-}}),\\qquad \\text{With } \\mathrm{Br_2}:\\; +2 \\rightarrow +6\\; (\\mathrm{SO_4^{2-}})$$<p>Since $\\mathrm{Br_2}$ oxidises sulphur to a much higher oxidation state than $\\mathrm{I_2}$:</p>$$\\text{Bromine is a stronger oxidant than iodine}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (29 Jan Shift 1)",
+      "questionHtml": "The bond dissociation energy is highest for",
+      "options": [
+        "$\\mathrm{Cl_2}$",
+        "$\\mathrm{I_2}$",
+        "$\\mathrm{Br_2}$",
+        "$\\mathrm{F_2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Due to strong lone-pair–lone-pair repulsion between the small fluorine atoms, the $\\mathrm{F-F}$ bond enthalpy drops below both $\\mathrm{Cl-Cl}$ and $\\mathrm{Br-Br}$:</p>$$\\mathrm{Cl_2}\\;(242.6) > \\mathrm{Br_2}\\;(192.8) > \\mathrm{F_2}\\;(158.8) > \\mathrm{I_2}\\;(151.1\\text{ kJ mol}^{-1})$$<p>Thus the halogen with the highest bond dissociation energy is:</p>$$\\mathrm{Cl_2}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2020 (07 Jan Shift 2)",
+      "questionHtml": "In the following reactions, products $(A)$ and $(B)$, respectively, are:<br/>$\\mathrm{NaOH} + \\mathrm{Cl_2} \\rightarrow (A) + \\text{side products}$ (hot and conc.)<br/>$\\mathrm{Ca(OH)_2} + \\mathrm{Cl_2} \\rightarrow (B) + \\text{side products}$ (dry)",
+      "options": [
+        "$\\mathrm{NaClO_3}$ and $\\mathrm{Ca(OCl)_2}$",
+        "$\\mathrm{NaClO_3}$ and $\\mathrm{Ca(ClO_3)_2}$",
+        "$\\mathrm{NaOCl}$ and $\\mathrm{Ca(OCl)_2}$",
+        "$\\mathrm{NaOCl}$ and $\\mathrm{Ca(ClO_3)_2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Hot concentrated $\\mathrm{NaOH}$ undergoes disproportionation with $\\mathrm{Cl_2}$ to give sodium chlorate:</p>$$6\\mathrm{NaOH} + 3\\mathrm{Cl_2} \\rightarrow 5\\mathrm{NaCl} + \\mathrm{NaClO_3} + 3\\mathrm{H_2O}$$<p>Dry slaked lime reacts with $\\mathrm{Cl_2}$ to form bleaching powder containing calcium hypochlorite:</p>$$2\\mathrm{Ca(OH)_2} + 2\\mathrm{Cl_2} \\rightarrow \\mathrm{Ca(OCl)_2} + \\mathrm{CaCl_2} + 2\\mathrm{H_2O}$$<p>Therefore, $(A)$ and $(B)$ are respectively:</p>$$\\mathrm{NaClO_3}\\text{ and }\\mathrm{Ca(OCl)_2}$$"
+    }
+  ]
+}
