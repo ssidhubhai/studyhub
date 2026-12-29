@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-04-quadratic-equations",
+  "title": "04. Quadratic Equations",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Quadratic Equations",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Quadratic Equations"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (3 Apr Shift 1)",
+      "questionHtml": "Let $\\alpha$ and $\\beta$ be the roots of $x^2 + \\sqrt{3}x - 16 = 0$, and $\\gamma$ and $\\delta$ be the roots of $x^2 + 3x - 1 = 0$. If $P_n = \\alpha^n + \\beta^n$ and $Q_n = \\gamma^n + \\delta^n$, then $\\dfrac{P_{25} + \\sqrt{3}P_{24}}{2P_{23}} + \\dfrac{Q_{25} - Q_{23}}{Q_{24}}$ is equal to",
+      "options": [
+        "$3$",
+        "$4$",
+        "$5$",
+        "$7$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Using Newton's sums on $x^2 + \\sqrt{3}x - 16 = 0$ with $P_n = \\alpha^n + \\beta^n$:</p>$$P_{25} + \\sqrt{3}P_{24} - 16P_{23} = 0$$$$\\frac{P_{25} + \\sqrt{3}P_{24}}{2P_{23}} = \\frac{16P_{23}}{2P_{23}} = 8$$<p>Using Newton's sums on $x^2 + 3x - 1 = 0$ with $Q_n = \\gamma^n + \\delta^n$:</p>$$Q_{25} + 3Q_{24} - Q_{23} = 0$$$$\\frac{Q_{25} - Q_{23}}{Q_{24}} = -3$$<p>Adding both values:</p>$$8 + (-3) = 5$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 1)",
+      "questionHtml": "If $\\alpha$ and $\\beta$ are the roots of the equation $2z^2 - 3z - 2i = 0$, where $i = \\sqrt{-1}$, then $16 \\cdot \\operatorname{Re}\\!\\left(\\dfrac{\\alpha^{19} + \\beta^{19} + \\alpha^{11} + \\beta^{11}}{\\alpha^{15} + \\beta^{15}}\\right) \\cdot \\operatorname{Im}\\!\\left(\\dfrac{\\alpha^{19} + \\beta^{19} + \\alpha^{11} + \\beta^{11}}{\\alpha^{15} + \\beta^{15}}\\right)$ is equal to",
+      "options": [
+        "$441$",
+        "$398$",
+        "$312$",
+        "$409$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Dividing $2z^2 - 3z - 2i = 0$ by $2z$ gives:</p>$$z - \\frac{i}{z} = \\frac{3}{2}$$<p>Squaring both sides:</p>$$z^2 - \\frac{1}{z^2} - 2i = \\frac{9}{4} \\implies z^2 - \\frac{1}{z^2} = \\frac{9}{4} + 2i$$<p>Squaring once more:</p>$$z^4 + \\frac{1}{z^4} - 2 = \\left(\\frac{9}{4} + 2i\\right)^2 = \\frac{81}{16} - 4 + 9i = \\frac{17}{16} + 9i$$$$z^4 + \\frac{1}{z^4} = \\frac{49}{16} + 9i$$<p>Since this value is the same for both $z = \\alpha$ and $z = \\beta$, it factors out:</p>$$\\frac{\\alpha^{15}\\!\\left(\\alpha^4 + \\alpha^{-4}\\right) + \\beta^{15}\\!\\left(\\beta^4 + \\beta^{-4}\\right)}{\\alpha^{15} + \\beta^{15}} = \\frac{49}{16} + 9i$$<p>Computing the required product:</p>$$16 \\cdot \\frac{49}{16} \\cdot 9 = 49 \\times 9 = 441$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 1)",
+      "questionHtml": "Let $\\alpha, \\beta$ be the roots of the equation $x^2 + 2\\sqrt{2}x - 1 = 0$. The quadratic equation, whose roots are $\\alpha^4 + \\beta^4$ and $\\dfrac{1}{10}(\\alpha^6 + \\beta^6)$, is:",
+      "options": [
+        "$x^2 - 190x + 9466 = 0$",
+        "$x^2 - 180x + 9506 = 0$",
+        "$x^2 - 195x + 9506 = 0$",
+        "$x^2 - 195x + 9466 = 0$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>From $x^2 + 2\\sqrt{2}x - 1 = 0$, Vieta's relations give:</p>$$\\alpha + \\beta = -2\\sqrt{2}, \\quad \\alpha\\beta = -1$$<p>Computing power sums successively:</p>$$\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = 8 + 2 = 10$$$$\\alpha^4 + \\beta^4 = (\\alpha^2 + \\beta^2)^2 - 2(\\alpha\\beta)^2 = 100 - 2 = 98$$<p>Using the recurrence $S_n = -2\\sqrt{2}\\,S_{n-1} + S_{n-2}$ (or cubing $\\alpha^2 + \\beta^2$):</p>$$\\alpha^6 + \\beta^6 = (\\alpha^2 + \\beta^2)^3 - 3(\\alpha\\beta)^2(\\alpha^2 + \\beta^2) = 1000 - 30 = 970$$$$\\frac{1}{10}(\\alpha^6 + \\beta^6) = 97$$<p>Forming the quadratic equation with roots $98$ and $97$:</p>$$x^2 - (98 + 97)x + (98 \\times 97) = 0$$$$x^2 - 195x + 9506 = 0$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (01 Feb Shift 2)",
+      "questionHtml": "Let $\\alpha$ and $\\beta$ be the roots of the equation $px^2 + qx - r = 0$, where $p \\ne 0$. If $p, q$ and $r$ be the consecutive terms of a non-constant G.P. and $\\dfrac{1}{\\alpha} + \\dfrac{1}{\\beta} = \\dfrac{3}{4}$, then the value of $(\\alpha - \\beta)^2$ is:",
+      "options": [
+        "$\\dfrac{80}{9}$",
+        "$9$",
+        "$\\dfrac{20}{3}$",
+        "$8$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let the common ratio of the G.P. be $k$ ($k \\ne 0, 1$), so $q = pk$ and $r = pk^2$. The equation becomes:</p>$$x^2 + kx - k^2 = 0$$<p>By Vieta's relations:</p>$$\\alpha + \\beta = -k, \\quad \\alpha\\beta = -k^2$$<p>Using $\\frac{1}{\\alpha} + \\frac{1}{\\beta} = \\frac{3}{4}$:</p>$$\\frac{\\alpha + \\beta}{\\alpha\\beta} = \\frac{-k}{-k^2} = \\frac{1}{k} = \\frac{3}{4} \\implies k = \\frac{4}{3}$$<p>Evaluating $(\\alpha - \\beta)^2$:</p>$$(\\alpha - \\beta)^2 = (\\alpha + \\beta)^2 - 4\\alpha\\beta = k^2 + 4k^2 = 5k^2$$$$5\\left(\\frac{4}{3}\\right)^2 = \\frac{80}{9}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2022 (26 Jul Shift 2)",
+      "questionHtml": "The minimum value of the sum of the squares of the roots of $x^2 + (3 - a)x = 2a - 1$ is",
+      "options": [
+        "$6$",
+        "$4$",
+        "$5$",
+        "$8$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Rewriting the equation in standard form:</p>$$x^2 + (3 - a)x + (1 - 2a) = 0$$<p>If $\\alpha, \\beta$ are the roots, then:</p>$$\\alpha + \\beta = a - 3, \\quad \\alpha\\beta = 1 - 2a$$<p>Expressing the sum of squares of roots in terms of $a$:</p>$$\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = (a - 3)^2 - 2(1 - 2a)$$$$\\alpha^2 + \\beta^2 = a^2 - 6a + 9 - 2 + 4a = a^2 - 2a + 7 = (a - 1)^2 + 6$$<p>At $a = 1$, the discriminant is $(3-1)^2 - 4(1-2) = 8 > 0$ (roots are real), so the minimum value is:</p>$$6$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2021 (01 Sep Shift 2)",
+      "questionHtml": "The number of pairs $(a, b)$ of real numbers, such that whenever $\\alpha$ is a root of the equation $x^2 + ax + b = 0$, $\\alpha^2 - 2$ is also a root of this equation, is:",
+      "options": [
+        "$6$",
+        "$8$",
+        "$4$",
+        "$2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let the roots be $\\alpha$ and $\\beta$. The map $f(x) = x^2 - 2$ must send the set $\\{\\alpha, \\beta\\}$ into itself. The fixed points of $f$ satisfy:</p>$$x^2 - 2 = x \\implies (x - 2)(x + 1) = 0 \\implies x \\in \\{2, -1\\}$$<p>Equal roots ($\\alpha = \\beta$): both must be fixed points, giving $(2, 2)$ and $(-1, -1)$, i.e., $2$ pairs $(a, b) = (-4, 4)$ and $(2, 1)$.</p><p>Distinct roots fixed by $f$: $\\{\\alpha, \\beta\\} = \\{2, -1\\}$, giving $1$ pair $(a, b) = (-1, -2)$.</p><p>Distinct roots with one fixed and the other mapping to it ($\\beta^2 - 2 = \\alpha = \\alpha^2 - 2$, so $\\beta = -\\alpha$): this gives $\\{2, -2\\}$ and $\\{-1, 1\\}$, i.e., $2$ pairs $(0, -4)$ and $(0, -1)$.</p><p>A $2$-cycle ($\\alpha^2 - 2 = \\beta$ and $\\beta^2 - 2 = \\alpha$, $\\alpha \\ne \\beta$): subtracting gives $\\alpha + \\beta = -1$, and adding gives $\\alpha^2 + \\beta^2 - 4 = -1 \\implies \\alpha\\beta = -1$. This gives $1$ pair $(1, -1)$ with real distinct roots ($D = 5 > 0$).</p><p>Total number of valid real pairs $(a, b)$:</p>$$2 + 1 + 2 + 1 = 6$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "Consider the equation $x^2 + 4x - n = 0$, where $n \\in [20, 100]$ is a natural number. Then the number of all distinct values of $n$, for which the given equation has integral roots, is equal to",
+      "options": [
+        "$7$",
+        "$8$",
+        "$6$",
+        "$5$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Applying the quadratic formula:</p>$$x = \\frac{-4 \\pm \\sqrt{16 + 4n}}{2} = -2 \\pm \\sqrt{n + 4}$$<p>For $x$ to be an integer, $n + 4$ must be a perfect square $m^2$ ($m \\in \\mathbb{N}$). Since $n \\in [20, 100]$:</p>$$24 \\le n + 4 \\le 104 \\implies 24 \\le m^2 \\le 104$$<p>The permissible integer values of $m$ are:</p>$$m \\in \\{5, 6, 7, 8, 9, 10\\}$$<p>This yields $n \\in \\{21, 32, 45, 60, 77, 96\\}$, so the number of distinct values of $n$ is:</p>$$6$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (29 Jan Shift 2)",
+      "questionHtml": "If the set of all $a \\in \\mathbb{R}$, for which the equation $2x^2 + (a - 5)x + 15 = 3a$ has no real root, is the interval $(\\alpha, \\beta)$, and $X = \\{x \\in \\mathbb{Z} : \\alpha < x < \\beta\\}$, then $\\sum_{x \\in X} x^2$ is equal to:",
+      "options": [
+        "$2109$",
+        "$2129$",
+        "$2119$",
+        "$2139$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Rewriting as $2x^2 + (a - 5)x + (15 - 3a) = 0$, the condition for no real roots is $D < 0$:</p>$$(a - 5)^2 - 8(15 - 3a) < 0$$$$a^2 + 14a - 95 < 0 \\implies (a + 19)(a - 5) < 0$$$$a \\in (-19, 5)$$<p>Thus $X = \\{-18, -17, \\ldots, -1, 0, 1, 2, 3, 4\\}$. Summing $x^2$ over $X$:</p>$$\\sum_{x \\in X} x^2 = \\sum_{k=1}^{18} k^2 + \\sum_{k=1}^{4} k^2 = \\frac{18 \\cdot 19 \\cdot 37}{6} + \\frac{4 \\cdot 5 \\cdot 9}{6}$$$$= 2109 + 30 = 2139$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 1)",
+      "questionHtml": "If the equation $a(b - c)x^2 + b(c - a)x + c(a - b) = 0$ has equal roots, where $a + c = 15$ and $b = \\dfrac{36}{5}$, then $a^2 + c^2$ is equal to",
+      "correctAnswer": 117,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The sum of coefficients is $a(b-c) + b(c-a) + c(a-b) = 0$, so $x = 1$ is a root. Since both roots are equal, both roots must be $1$:</p>$$\\text{Product of roots} = \\frac{c(a - b)}{a(b - c)} = 1$$$$ac - bc = ab - ac \\implies 2ac = b(a + c)$$<p>Substituting $a + c = 15$ and $b = \\frac{36}{5}$:</p>$$2ac = \\frac{36}{5} \\times 15 = 108$$<p>Evaluating $a^2 + c^2$:</p>$$a^2 + c^2 = (a + c)^2 - 2ac = 15^2 - 108 = 225 - 108 = 117$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2021 (25 Feb Shift 2)",
+      "questionHtml": "If $\\alpha, \\beta \\in \\mathbb{R}$ are such that $1 - 2i$ (here $i^2 = -1$) is a root of $z^2 + \\alpha z + \\beta = 0$, then $(\\alpha - \\beta)$ is equal to:",
+      "options": [
+        "$-7$",
+        "$7$",
+        "$-3$",
+        "$3$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Since the coefficients $\\alpha, \\beta$ are real, the conjugate $1 + 2i$ is also a root. By Vieta's relations:</p>$$-\\alpha = (1 - 2i) + (1 + 2i) = 2 \\implies \\alpha = -2$$$$\\beta = (1 - 2i)(1 + 2i) = 1^2 + 2^2 = 5$$<p>Computing $\\alpha - \\beta$:</p>$$\\alpha - \\beta = -2 - 5 = -7$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (31 Jan Shift 1)",
+      "questionHtml": "Let $a$ be the sum of all coefficients in the expansion of $(1 - 2x + 2x^2)^{2023}(3 - 4x^2 + 2x^3)^{2024}$ and $$b = \\lim_{x \\to 0}\\left(\\frac{\\int_0^x \\frac{\\log(1+t)}{t^{2024}+1}\\,dt}{x^2}\\right).$$ If the equations $cx^2 + dx + e = 0$ and $2bx^2 + ax + 4 = 0$ have a common root, where $c, d, e \\in \\mathbb{R}$, then $d : c : e$ equals",
+      "options": [
+        "$2 : 1 : 4$",
+        "$4 : 1 : 4$",
+        "$1 : 2 : 4$",
+        "$1 : 1 : 4$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Setting $x = 1$ gives the sum of all coefficients $a$:</p>$$a = (1 - 2 + 2)^{2023}(3 - 4 + 2)^{2024} = 1^{2023} \\cdot 1^{2024} = 1$$<p>Applying L'Hôpital's rule and the Leibniz rule to find $b$:</p>$$b = \\lim_{x \\to 0}\\frac{\\log(1+x)}{2x(x^{2024}+1)} = \\frac{1}{2}$$<p>Thus $2bx^2 + ax + 4 = 0$ becomes:</p>$$x^2 + x + 4 = 0$$<p>Its discriminant is $D = 1 - 16 = -15 < 0$, so its roots are non-real conjugates. Since $c, d, e \\in \\mathbb{R}$, sharing one root forces both roots to be common:</p>$$\\frac{c}{1} = \\frac{d}{1} = \\frac{e}{4} \\implies d : c : e = 1 : 1 : 4$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (30 Jan Shift 2)",
+      "questionHtml": "The parabolas: $ax^2 + 2bx + cy = 0$ and $dx^2 + 2ex + fy = 0$ intersect on the line $y = 1$. If $a, b, c, d, e, f$ are positive real numbers and $a, b, c$ are in G.P., then",
+      "options": [
+        "$d, e, f$ are in A.P.",
+        "$\\dfrac{d}{a}, \\dfrac{e}{b}, \\dfrac{f}{c}$ are in G.P.",
+        "$\\dfrac{d}{a}, \\dfrac{e}{b}, \\dfrac{f}{c}$ are in A.P.",
+        "$d, e, f$ are in G.P."
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Since $a, b, c > 0$ are in G.P., $b^2 = ac$. Substituting $y = 1$ into the first parabola gives a perfect square:</p>$$ax^2 + 2bx + c = 0 \\implies \\left(\\sqrt{a}\\,x + \\sqrt{c}\\right)^2 = 0 \\implies x = -\\frac{b}{a}$$<p>Because the parabolas intersect on $y = 1$, this value of $x$ satisfies $dx^2 + 2ex + f = 0$:</p>$$d\\left(\\frac{b^2}{a^2}\\right) - 2e\\left(\\frac{b}{a}\\right) + f = 0$$<p>Using $b^2 = ac$ and dividing through by $c$:</p>$$\\frac{d}{a} - \\frac{2e}{b} + \\frac{f}{c} = 0 \\implies \\frac{2e}{b} = \\frac{d}{a} + \\frac{f}{c}$$<p>Therefore:</p>$$\\frac{d}{a}, \\frac{e}{b}, \\frac{f}{c} \\text{ are in A.P.}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 2)",
+      "questionHtml": "If the range of the function $f(x) = \\dfrac{5 - x}{x^2 - 3x + 2}$, $x \\ne 1, 2$, is $(-\\infty, \\alpha] \\cup [\\beta, \\infty)$, then $\\alpha^2 + \\beta^2$ is equal to:",
+      "options": [
+        "$190$",
+        "$192$",
+        "$188$",
+        "$194$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Let $y = \\frac{5-x}{x^2-3x+2}$. Rearranging into a quadratic in $x$:</p>$$yx^2 + (1 - 3y)x + (2y - 5) = 0$$<p>Note $y = 0$ gives $x = 5$ (valid). For real $x$, we need $D \\ge 0$:</p>$$(1 - 3y)^2 - 4y(2y - 5) \\ge 0$$$$y^2 + 14y + 1 \\ge 0$$<p>At the boundary roots $\\alpha$ and $\\beta$ of $y^2 + 14y + 1 = 0$, neither root makes $x = 1$ or $x = 2$ (since the numerator $5 - x \\ne 0$ there). By Vieta's relations:</p>$$\\alpha + \\beta = -14, \\quad \\alpha\\beta = 1$$<p>Computing $\\alpha^2 + \\beta^2$:</p>$$\\alpha^2 + \\beta^2 = (\\alpha + \\beta)^2 - 2\\alpha\\beta = (-14)^2 - 2 = 194$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 1)",
+      "questionHtml": "Let the set of all values of $p \\in \\mathbb{R}$, for which both the roots of the equation $x^2 - (p + 2)x + (2p + 9) = 0$ are negative real numbers, be the interval $(\\alpha, \\beta]$. Then $\\beta - 2\\alpha$ is equal to",
+      "options": [
+        "$0$",
+        "$9$",
+        "$5$",
+        "$20$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For both roots to be negative real numbers, we require $D \\ge 0$, sum $< 0$, and product $> 0$:</p>$$D = (p + 2)^2 - 4(2p + 9) = p^2 - 4p - 32 = (p - 8)(p + 4) \\ge 0 \\implies p \\in (-\\infty, -4] \\cup [8, \\infty)$$$$\\text{Sum} = p + 2 < 0 \\implies p < -2$$$$\\text{Product} = 2p + 9 > 0 \\implies p > -\\frac{9}{2}$$<p>Taking the intersection of all three conditions:</p>$$p \\in \\left(-\\frac{9}{2}, -4\\right]$$<p>So $\\alpha = -\\frac{9}{2}$ and $\\beta = -4$. Computing $\\beta - 2\\alpha$:</p>$$-4 - 2\\left(-\\frac{9}{2}\\right) = -4 + 9 = 5$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (01 Feb Shift 2)",
+      "questionHtml": "The number of integral values of $k$, for which one root of the equation $2x^2 - 8x + k = 0$ lies in the interval $(1, 2)$ and its other root lies in the interval $(2, 3)$, is:",
+      "options": [
+        "$2$",
+        "$0$",
+        "$1$",
+        "$3$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let $f(x) = 2x^2 - 8x + k$ (upward parabola). For one root in $(1, 2)$ and the other in $(2, 3)$, we need $f(1) > 0$, $f(2) < 0$, and $f(3) > 0$:</p>$$f(1) = k - 6 > 0 \\implies k > 6$$$$f(2) = k - 8 < 0 \\implies k < 8$$$$f(3) = k - 6 > 0 \\implies k > 6$$<p>Combining the inequalities gives $6 < k < 8$, so the only integral value is $k = 7$:</p>$$1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2020 (03 Sep Shift 2)",
+      "questionHtml": "The set of all real values of $\\lambda$ for which the quadratic equation $(\\lambda^2 + 1)x^2 - 4\\lambda x + 2 = 0$ always have exactly one root in the interval $(0, 1)$, is:",
+      "options": [
+        "$(-3, -1)$",
+        "$(0, 2)$",
+        "$(1, 3]$",
+        "$(2, 4]$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let $f(x) = (\\lambda^2 + 1)x^2 - 4\\lambda x + 2$. Since $f(0) = 2 > 0$, the condition $f(0)f(1) < 0$ gives:</p>$$f(1) = \\lambda^2 - 4\\lambda + 3 = (\\lambda - 1)(\\lambda - 3) < 0 \\implies \\lambda \\in (1, 3)$$<p>Checking the boundary points where $f(1) = 0$:</p>$$\\lambda = 1 \\implies 2x^2 - 4x + 2 = 0 \\implies x = 1, 1 \\quad (\\text{no root in } (0, 1))$$$$\\lambda = 3 \\implies 10x^2 - 12x + 2 = 0 \\implies x = 1, \\frac{1}{5} \\quad (\\text{exactly one root in } (0, 1))$$<p>Thus $\\lambda = 3$ is included while $\\lambda = 1$ is excluded:</p>$$\\lambda \\in (1, 3]$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (29 Jan Shift 1)",
+      "questionHtml": "The number of solutions of the equation $\\left(\\dfrac{9}{x} - \\dfrac{9}{\\sqrt{x}} + 2\\right)\\left(\\dfrac{2}{x} - \\dfrac{7}{\\sqrt{x}} + 3\\right) = 0$ is:",
+      "options": [
+        "$2$",
+        "$3$",
+        "$1$",
+        "$4$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For the equation to be defined, $x > 0$. Setting $t = \\frac{1}{\\sqrt{x}} > 0$:</p>$$(9t^2 - 9t + 2)(2t^2 - 7t + 3) = 0$$<p>Factoring both quadratics:</p>$$(3t - 1)(3t - 2)(2t - 1)(t - 3) = 0$$$$t \\in \\left\\{\\frac{1}{3}, \\frac{1}{2}, \\frac{2}{3}, 3\\right\\}$$<p>All four values are distinct and strictly positive, yielding four distinct positive values of $x = \\frac{1}{t^2}$:</p>$$4$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2023 (11 Apr Shift 2)",
+      "questionHtml": "The number of points, where the curve $f(x) = e^{8x} - e^{6x} - 3e^{4x} - e^{2x} + 1$, $x \\in \\mathbb{R}$, cuts the $x$-axis, is equal to",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Setting $f(x) = 0$ and substituting $t = e^{2x} > 0$:</p>$$t^4 - t^3 - 3t^2 - t + 1 = 0$$<p>Dividing by $t^2$ and letting $y = t + \\frac{1}{t} \\ge 2$:</p>$$(y^2 - 2) - y - 3 = 0 \\implies y^2 - y - 5 = 0$$$$y = \\frac{1 \\pm \\sqrt{21}}{2}$$<p>Only the positive root satisfies $y \\ge 2$ (since $\\frac{1+\\sqrt{21}}{2} \\approx 2.79 > 2$). For any $y > 2$, $t + \\frac{1}{t} = y$ has two distinct positive real roots $t$, giving two distinct real solutions $x = \\frac{1}{2}\\ln t$:</p>$$2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2021 (18 Mar Shift 1)",
+      "questionHtml": "The value of $3 + \\dfrac{1}{4 + \\dfrac{1}{3 + \\dfrac{1}{4 + \\dfrac{1}{3 + \\ldots\\infty}}}}$ is equal to",
+      "options": [
+        "$1.5 + \\sqrt{3}$",
+        "$2 + \\sqrt{3}$",
+        "$3 + 2\\sqrt{3}$",
+        "$4 + \\sqrt{3}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let the value of the continued fraction be $x > 0$. By self-similarity:</p>$$x = 3 + \\frac{1}{4 + \\frac{1}{x}} = 3 + \\frac{x}{4x + 1}$$<p>Simplifying into a quadratic equation:</p>$$(x - 3)(4x + 1) = x \\implies 4x^2 - 12x - 3 = 0$$<p>Solving for the positive root $x > 0$:</p>$$x = \\frac{12 + \\sqrt{144 + 48}}{8} = \\frac{12 + 8\\sqrt{3}}{8} = 1.5 + \\sqrt{3}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (08 Apr Shift 1)",
+      "questionHtml": "Let $\\alpha, \\beta, \\gamma$ be the three roots of the equation $x^3 + bx + c = 0$. If $\\beta\\gamma = 1 = -\\alpha$, then $b^3 + 2c^3 - 3\\alpha^3 - 6\\beta^3 - 8\\gamma^3$ is equal to",
+      "options": [
+        "$\\dfrac{155}{8}$",
+        "$21$",
+        "$\\dfrac{169}{8}$",
+        "$19$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>From $\\beta\\gamma = 1 = -\\alpha$, we get $\\alpha = -1$. By Vieta's relations on $x^3 + bx + c = 0$:</p>$$\\alpha + \\beta + \\gamma = 0 \\implies \\beta + \\gamma = 1$$$$b = \\alpha(\\beta + \\gamma) + \\beta\\gamma = (-1)(1) + 1 = 0$$$$c = -\\alpha\\beta\\gamma = -(-1)(1) = 1$$<p>The cubic equation reduces to $x^3 + 1 = 0$, so every root satisfies $\\alpha^3 = \\beta^3 = \\gamma^3 = -1$. Evaluating the target expression:</p>$$b^3 + 2c^3 - 3\\alpha^3 - 6\\beta^3 - 8\\gamma^3 = 0 + 2(1) - 3(-1) - 6(-1) - 8(-1)$$$$= 2 + 3 + 6 + 8 = 19$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nxj5ytodajs"
+    }
+  ]
+}
