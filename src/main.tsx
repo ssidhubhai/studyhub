@@ -112,6 +112,8 @@ import {
   isValidHttpsVideoUrl,
   resolveQuestionVideoUrl,
   hasQuestionSolution,
+  getAvailableSubfoldersForUpload,
+  resolveUploadDestinationPreview,
 } from './lib/workspace-helpers';
 import {
   normalizeTestAnalytics,
@@ -582,6 +584,8 @@ declare global {
       isValidHttpsVideoUrl: typeof isValidHttpsVideoUrl;
       resolveQuestionVideoUrl: typeof resolveQuestionVideoUrl;
       hasQuestionSolution: typeof hasQuestionSolution;
+      getAvailableSubfoldersForUpload: typeof getAvailableSubfoldersForUpload;
+      resolveUploadDestinationPreview: typeof resolveUploadDestinationPreview;
       normalizeTestAnalytics: typeof normalizeTestAnalytics;
       normalizeDifficulty: typeof normalizeDifficulty;
       resolveQuestionChapter: typeof resolveQuestionChapter;
@@ -696,6 +700,8 @@ window.StudyHubHelpers = {
   isValidHttpsVideoUrl,
   resolveQuestionVideoUrl,
   hasQuestionSolution,
+  getAvailableSubfoldersForUpload,
+  resolveUploadDestinationPreview,
   normalizeTestAnalytics,
   normalizeDifficulty,
   resolveQuestionChapter,

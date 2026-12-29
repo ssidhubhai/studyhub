@@ -4352,6 +4352,13 @@
       <div id="uploadValidationChecklist" class="validation-checklist" hidden></div>
 
       <div id="uploadQueueWrap" class="upload-queue" hidden>
+        <div id="uploadBatchDestBar" class="upload-batch-dest-bar" hidden>
+          <span class="upload-batch-label">Batch destination</span>
+          <select id="uploadBatchDestSelect" class="field-select upload-dest-select" aria-label="Apply folder or subfolder to all queued files"></select>
+          <input id="uploadBatchDestCustomInput" type="text" class="field-input upload-dest-custom-input" placeholder="Subfolder name (e.g. Top Selective PYQs)" aria-label="Custom subfolder name for all queued files" hidden />
+          <button type="button" id="uploadBatchApplyBtn" class="btn btn-sm btn-primary">Apply to All</button>
+          <button type="button" id="uploadBatchResetBtn" class="btn btn-sm">Reset Defaults</button>
+        </div>
         <div id="uploadQueueList" class="upload-queue" style="margin-top:0"></div>
         <div class="queue-actions">
           <span id="queueSummary" class="queue-summary"></span>
@@ -4443,6 +4450,10 @@
           </div>
         </div>
         <div class="ws-folder-head-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" id="wsFolderRenameBtn" class="ws-new-folder-btn ws-folder-rename-btn" hidden>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Rename</span>
+          </button>
           <button type="button" id="wsFolderNewFolderBtn" class="ws-new-folder-btn" hidden>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v6M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
             <span>New Folder</span>
@@ -7642,6 +7653,11 @@
         uploadValidationAlert: document.getElementById('uploadValidationAlert'),
         uploadValidationChecklist: document.getElementById('uploadValidationChecklist'),
         uploadQueueWrap: document.getElementById('uploadQueueWrap'),
+        uploadBatchDestBar: document.getElementById('uploadBatchDestBar'),
+        uploadBatchDestSelect: document.getElementById('uploadBatchDestSelect'),
+        uploadBatchDestCustomInput: document.getElementById('uploadBatchDestCustomInput'),
+        uploadBatchApplyBtn: document.getElementById('uploadBatchApplyBtn'),
+        uploadBatchResetBtn: document.getElementById('uploadBatchResetBtn'),
         uploadQueueList: document.getElementById('uploadQueueList'),
         queueSummary: document.getElementById('queueSummary'),
         autoCleanQueueBtn: document.getElementById('autoCleanQueueBtn'),
@@ -7685,6 +7701,7 @@
         wsFolderHeaderIcon: document.getElementById('wsFolderHeaderIcon'),
         wsFolderTitle: document.getElementById('wsFolderTitle'),
         wsFolderSubtitle: document.getElementById('wsFolderSubtitle'),
+        wsFolderRenameBtn: document.getElementById('wsFolderRenameBtn'),
         wsFolderNewFolderBtn: document.getElementById('wsFolderNewFolderBtn'),
         wsSubFoldersSection: document.getElementById('wsSubFoldersSection'),
         wsSubFoldersGrid: document.getElementById('wsSubFoldersGrid'),
@@ -13135,13 +13152,37 @@
         }
       }
 
+      function createAccessibleFolderCard(className, onOpen) {
+        const card = document.createElement('div');
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        card.className = className;
+        card.addEventListener('click', (e) => {
+          if (e.target && e.target.closest && e.target.closest('button')) return;
+          onOpen();
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.target !== card) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onOpen();
+          }
+        });
+        return card;
+      }
+
+      function promptOwnerModeForRename() {
+        openOwnerModal();
+        showToast('Connect Owner Mode to rename folders and save to GitHub');
+      }
+
       function buildVirtualFolderCard(folder, accentKey, itemCount, onOpen) {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'ws-folder-card' + (itemCount === 0 ? ' is-empty' : '');
+        const card = createAccessibleFolderCard(
+          'ws-folder-card' + (itemCount === 0 ? ' is-empty' : ''),
+          onOpen
+        );
         card.dataset.virtualFolder = folder.id;
         card.setAttribute('aria-label', `Open ${folder.name} folder (${itemCount} items)`);
-        card.addEventListener('click', onOpen);
 
         const iconWrap = document.createElement('span');
         iconWrap.className = 'ws-folder-icon-wrap';
@@ -13204,6 +13245,13 @@
               icon: ICONS.trash,
               danger: true,
               onSelect: () => openFolderDeleteModal(folder)
+            });
+          } else {
+            menuItems.push({ separator: true });
+            menuItems.push({
+              label: 'Rename (Owner Mode)',
+              icon: ICONS.edit,
+              onSelect: promptOwnerModeForRename
             });
           }
           return menuItems;
@@ -13748,6 +13796,9 @@
         const inFolder = Boolean(state.workspace.subject || activeVf);
 
         if (els.wsHomeNewFolderBtn) els.wsHomeNewFolderBtn.hidden = !state.ownerConfig;
+        if (els.wsFolderRenameBtn) {
+          els.wsFolderRenameBtn.hidden = !Boolean(state.ownerConfig && inFolder);
+        }
         if (els.wsFolderNewFolderBtn) {
           const canAddSub = Boolean(state.ownerConfig && (!activeVf || !activeVf.parentId));
           els.wsFolderNewFolderBtn.hidden = !canAddSub;
@@ -13813,14 +13864,14 @@
             const frag = document.createDocumentFragment();
             summaries.forEach((s, idx) => {
               const displaySubLabel = getWorkspaceSubjectLabel(s.meta.id);
-              const card = document.createElement('button');
-              card.type = 'button';
-              card.className = 'ws-folder-card ws-folder-card--subject ws-card-stagger' + (s.totalItems === 0 ? ' is-empty' : '');
+              const card = createAccessibleFolderCard(
+                'ws-folder-card ws-folder-card--subject ws-card-stagger' + (s.totalItems === 0 ? ' is-empty' : ''),
+                () => navigateWorkspace(s.meta.id, null, 'folders')
+              );
               card.style.setProperty('--stagger-idx', String(Math.min(idx, 8)));
               card.dataset.subjectFolder = s.meta.id;
               card.dataset.accent = s.meta.accentKey;
               card.setAttribute('aria-label', `Open ${displaySubLabel} folder (${s.totalItems} items)`);
-              card.addEventListener('click', () => navigateWorkspace(s.meta.id, null, 'folders'));
 
               const iconWrap = document.createElement('span');
               iconWrap.className = 'ws-folder-icon-wrap';
@@ -13888,6 +13939,13 @@
                       })
                     });
                   }
+                } else {
+                  m.push({ separator: true });
+                  m.push({
+                    label: 'Rename (Owner Mode)',
+                    icon: ICONS.edit,
+                    onSelect: promptOwnerModeForRename
+                  });
                 }
                 return m;
               });
@@ -14045,14 +14103,14 @@
               } else {
                 const sfMetaDisp = getWorkspaceSubFolderMeta(sf.subFolderId, subjectId);
                 const sfDispLabel = sfMetaDisp.label || sf.label;
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.className = 'ws-folder-card ws-folder-card--subfolder ws-card-stagger';
+                const card = createAccessibleFolderCard(
+                  'ws-folder-card ws-folder-card--subfolder ws-card-stagger',
+                  () => navigateWorkspace(subjectId, sf.subFolderId, 'folders')
+                );
                 card.style.setProperty('--stagger-idx', String(Math.min(idx, 8)));
                 card.dataset.subFolder = sf.subFolderId;
                 card.dataset.accent = sf.accentKey;
                 card.setAttribute('aria-label', `Open ${sfDispLabel} (${sf.subtitle})`);
-                card.addEventListener('click', () => navigateWorkspace(subjectId, sf.subFolderId, 'folders'));
 
                 const iconWrap = document.createElement('span');
                 iconWrap.className = 'ws-folder-icon-wrap';
@@ -14115,6 +14173,13 @@
                         })
                       });
                     }
+                  } else {
+                    m.push({ separator: true });
+                    m.push({
+                      label: 'Rename (Owner Mode)',
+                      icon: ICONS.edit,
+                      onSelect: promptOwnerModeForRename
+                    });
                   }
                   return m;
                 });
@@ -14754,15 +14819,162 @@
         return { blockingErrorCount: allErrors.length, warningCount: allWarnings.length };
       }
 
+      function updateUploadDestPreviewEl(previewEl, preview) {
+        if (!previewEl || !preview) return;
+        previewEl.textContent = '';
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'upload-dest-icon';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.innerHTML = ICONS.folder;
+
+        const prefixSpan = document.createElement('span');
+        prefixSpan.className = 'upload-dest-prefix';
+        prefixSpan.textContent = 'Going to:';
+
+        const pathSpan = document.createElement('span');
+        pathSpan.className = 'upload-dest-path';
+        pathSpan.textContent = preview.fullLabel;
+
+        previewEl.append(iconSpan, prefixSpan, pathSpan);
+
+        if (preview.isAutoFromJson) {
+          const jsonBadge = document.createElement('span');
+          jsonBadge.className = 'upload-dest-badge is-json';
+          jsonBadge.textContent = 'From JSON';
+          previewEl.appendChild(jsonBadge);
+        }
+
+        const statusBadge = document.createElement('span');
+        if (!preview.isCustomFolder) {
+          statusBadge.className = 'upload-dest-badge is-default';
+          statusBadge.textContent = 'Default';
+        } else if (preview.willCreate) {
+          statusBadge.className = 'upload-dest-badge is-create';
+          statusBadge.textContent = 'Will create subfolder';
+        } else {
+          statusBadge.className = 'upload-dest-badge is-exists';
+          statusBadge.textContent = 'Exists';
+        }
+        previewEl.appendChild(statusBadge);
+      }
+
+      function getUploadDestinationPreviewForEntry(entry) {
+        const wsH = global.StudyHubHelpers;
+        if (wsH && typeof wsH.resolveUploadDestinationPreview === 'function') {
+          return wsH.resolveUploadDestinationPreview(entry, state.folders, state.folderLabels);
+        }
+        const sub = String(entry.subject || 'Other');
+        const fallbackSf = entry.isRecallDeck ? 'Recall Decks' : (entry.uploadAs === 'study-pack' ? 'Study Reader' : 'Test Papers');
+        const rawFp = String(entry.folderPath || '').trim();
+        return {
+          subject: sub,
+          subjectLabel: sub,
+          defaultSubFolderId: 'test-papers',
+          defaultSubFolderLabel: fallbackSf,
+          isCustomFolder: Boolean(rawFp),
+          folderPath: rawFp,
+          parentLabel: sub,
+          subFolderLabel: rawFp || fallbackSf,
+          fullLabel: rawFp ? rawFp.split('/').map((s) => s.trim()).filter(Boolean).join(' › ') : `${sub} › ${fallbackSf}`,
+          exists: !rawFp,
+          willCreate: Boolean(rawFp),
+          isAutoFromJson: Boolean(entry.folderAutoDetected),
+          matchedFolderId: null
+        };
+      }
+
+      function populateUploadBatchDestBar(count) {
+        if (!els.uploadBatchDestBar || !els.uploadBatchDestSelect) return;
+        const showBar = count >= 2;
+        els.uploadBatchDestBar.hidden = !showBar;
+        if (!showBar) return;
+
+        const wsH = global.StudyHubHelpers;
+        const prevValue = els.uploadBatchDestSelect.value;
+        els.uploadBatchDestSelect.textContent = '';
+
+        const defOpt = document.createElement('option');
+        defOpt.value = '';
+        defOpt.textContent = 'Default (by subject & type)';
+        els.uploadBatchDestSelect.appendChild(defOpt);
+
+        const seenValues = new Set();
+        const batchSubjects = [];
+        state.queue.forEach((q) => {
+          const norm = wsH && typeof wsH.normalizeWorkspaceSubject === 'function'
+            ? wsH.normalizeWorkspaceSubject(q.subject)
+            : String(q.subject || 'Other');
+          if (!batchSubjects.includes(norm)) batchSubjects.push(norm);
+        });
+
+        const primarySub = batchSubjects[0] || 'Other';
+        const avail = wsH && typeof wsH.getAvailableSubfoldersForUpload === 'function'
+          ? wsH.getAvailableSubfoldersForUpload(primarySub, state.folders, state.folderLabels)
+          : [];
+
+        const sameSubGroup = document.createElement('optgroup');
+        sameSubGroup.label = `Existing in ${getWorkspaceSubjectLabel(primarySub)}`;
+        const otherGroup = document.createElement('optgroup');
+        otherGroup.label = 'All Other Folders';
+
+        avail.forEach((optItem) => {
+          if (seenValues.has(optItem.value.toLowerCase())) return;
+          seenValues.add(optItem.value.toLowerCase());
+          const opt = document.createElement('option');
+          opt.value = optItem.value;
+          opt.textContent = optItem.label;
+          if (optItem.isSameSubject) sameSubGroup.appendChild(opt);
+          else otherGroup.appendChild(opt);
+        });
+
+        if (sameSubGroup.children.length > 0) els.uploadBatchDestSelect.appendChild(sameSubGroup);
+        if (otherGroup.children.length > 0) els.uploadBatchDestSelect.appendChild(otherGroup);
+
+        const customOpt = document.createElement('option');
+        customOpt.value = '__custom__';
+        customOpt.textContent = '+ New / custom subfolder…';
+        els.uploadBatchDestSelect.appendChild(customOpt);
+
+        if (prevValue && Array.from(els.uploadBatchDestSelect.options).some((o) => o.value === prevValue)) {
+          els.uploadBatchDestSelect.value = prevValue;
+        }
+        const isCustom = els.uploadBatchDestSelect.value === '__custom__';
+        if (els.uploadBatchDestCustomInput) {
+          els.uploadBatchDestCustomInput.hidden = !isCustom;
+          els.uploadBatchDestCustomInput.disabled = state.isPublishing;
+        }
+        els.uploadBatchDestSelect.disabled = state.isPublishing;
+        if (els.uploadBatchApplyBtn) els.uploadBatchApplyBtn.disabled = state.isPublishing;
+        if (els.uploadBatchResetBtn) els.uploadBatchResetBtn.disabled = state.isPublishing;
+      }
+
+      function normalizeCustomFolderInput(rawVal, subjectId) {
+        const wsH = global.StudyHubHelpers;
+        const cleaned = String(rawVal || '').trim().replace(/\\/g, '/');
+        if (!cleaned) return '';
+        const parts = cleaned.split('/').map((s) => s.trim()).filter(Boolean).slice(0, 2);
+        if (parts.length === 0) return '';
+        if (parts.length === 1) {
+          const normSub = wsH && typeof wsH.normalizeWorkspaceSubject === 'function'
+            ? wsH.normalizeWorkspaceSubject(subjectId)
+            : String(subjectId || 'Other');
+          return `${normSub}/${parts[0]}`;
+        }
+        return parts.join('/');
+      }
+
       function renderUploadQueue() {
         const count = state.queue.length;
         els.uploadQueueWrap.hidden = count === 0;
         els.uploadQueueList.textContent = '';
         if (count === 0) {
+          if (els.uploadBatchDestBar) els.uploadBatchDestBar.hidden = true;
           renderUploadValidationChecklist();
           return;
         }
 
+        populateUploadBatchDestBar(count);
+        const wsH = global.StudyHubHelpers;
         let totalBytes = 0;
         state.queue.forEach((entry, index) => {
           totalBytes += entry.file.size || 0;
@@ -14898,7 +15110,21 @@
             if (s === entry.subject) opt.selected = true;
             subSel.appendChild(opt);
           });
-          subSel.addEventListener('change', (e) => { entry.subject = e.target.value; });
+          subSel.addEventListener('change', (e) => {
+            const oldSubject = entry.subject;
+            const nextSubject = e.target.value;
+            entry.subject = nextSubject;
+            // Keep custom "Subject/Subfolder" aligned with the newly picked subject
+            if (entry.folderPath && !entry.folderAutoDetected && wsH && typeof wsH.parseFolderPathSegments === 'function') {
+              const segs = wsH.parseFolderPathSegments(entry.folderPath);
+              const oldNorm = wsH.normalizeWorkspaceSubject(oldSubject);
+              const nextNorm = wsH.normalizeWorkspaceSubject(nextSubject);
+              if (segs.length === 2 && wsH.normalizeWorkspaceSubject(segs[0]) === oldNorm) {
+                entry.folderPath = `${nextNorm}/${segs[1]}`;
+              }
+            }
+            renderUploadQueue();
+          });
           subField.appendChild(subLbl);
           subField.appendChild(subSel);
 
@@ -14923,7 +15149,106 @@
           grid.appendChild(subField);
           grid.appendChild(tagsField);
 
+          // Live Destination Preview + Folder/Subfolder Override Row
+          const preview = getUploadDestinationPreviewForEntry(entry);
+          const destRow = document.createElement('div');
+          destRow.className = 'upload-dest-row';
+
+          const previewEl = document.createElement('div');
+          previewEl.className = 'upload-dest-preview';
+          updateUploadDestPreviewEl(previewEl, preview);
+
+          const controlsEl = document.createElement('div');
+          controlsEl.className = 'upload-dest-controls';
+
+          const destSel = document.createElement('select');
+          destSel.id = `q-dest-${entry.queueId}`;
+          destSel.className = 'field-select upload-dest-select';
+          destSel.setAttribute('aria-label', `Destination folder for ${entry.file.name}`);
+          destSel.disabled = state.isPublishing;
+
+          const defaultOpt = document.createElement('option');
+          defaultOpt.value = '';
+          defaultOpt.textContent = `Default: ${preview.defaultSubFolderLabel}`;
+          destSel.appendChild(defaultOpt);
+
+          const availOpts = wsH && typeof wsH.getAvailableSubfoldersForUpload === 'function'
+            ? wsH.getAvailableSubfoldersForUpload(entry.subject, state.folders, state.folderLabels)
+            : [];
+          const sameSubOpts = availOpts.filter((o) => o.isSameSubject);
+          const otherOpts = availOpts.filter((o) => !o.isSameSubject);
+
+          if (sameSubOpts.length > 0) {
+            const grp = document.createElement('optgroup');
+            grp.label = `Subfolders in ${preview.subjectLabel}`;
+            sameSubOpts.forEach((o) => {
+              const opt = document.createElement('option');
+              opt.value = o.value;
+              opt.textContent = o.label;
+              grp.appendChild(opt);
+            });
+            destSel.appendChild(grp);
+          }
+          if (otherOpts.length > 0) {
+            const grp = document.createElement('optgroup');
+            grp.label = 'Other Folders';
+            otherOpts.forEach((o) => {
+              const opt = document.createElement('option');
+              opt.value = o.value;
+              opt.textContent = o.label;
+              grp.appendChild(opt);
+            });
+            destSel.appendChild(grp);
+          }
+
+          const customOpt = document.createElement('option');
+          customOpt.value = '__custom__';
+          customOpt.textContent = '+ New / custom subfolder…';
+          destSel.appendChild(customOpt);
+
+          const matchedOption = preview.isCustomFolder && !entry.folderCustomMode
+            ? availOpts.find((o) => o.folderId && o.folderId === preview.matchedFolderId)
+            : null;
+          const isUsingCustomInput = Boolean(entry.folderCustomMode || (preview.isCustomFolder && !matchedOption));
+          entry.folderCustomMode = isUsingCustomInput;
+          destSel.value = isUsingCustomInput ? '__custom__' : (matchedOption ? matchedOption.value : '');
+
+          const customInp = document.createElement('input');
+          customInp.id = `q-dest-custom-${entry.queueId}`;
+          customInp.type = 'text';
+          customInp.className = 'field-input upload-dest-custom-input';
+          customInp.placeholder = `New subfolder (e.g. Top Selective PYQs)`;
+          customInp.setAttribute('aria-label', `Custom subfolder path for ${entry.file.name}`);
+          customInp.disabled = state.isPublishing;
+          customInp.hidden = !isUsingCustomInput;
+          customInp.value = preview.isCustomFolder ? preview.folderPath : '';
+
+          destSel.addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (val === '__custom__') {
+              entry.folderCustomMode = true;
+              customInp.hidden = false;
+              customInp.focus();
+            } else {
+              entry.folderCustomMode = false;
+              entry.folderAutoDetected = false;
+              entry.folderPath = val;
+              renderUploadQueue();
+            }
+          });
+
+          customInp.addEventListener('input', (e) => {
+            entry.folderCustomMode = true;
+            entry.folderAutoDetected = false;
+            entry.folderPath = normalizeCustomFolderInput(e.target.value, entry.subject);
+            updateUploadDestPreviewEl(previewEl, getUploadDestinationPreviewForEntry(entry));
+          });
+
+          controlsEl.append(destSel, customInp);
+          destRow.append(previewEl, controlsEl);
+
           row.appendChild(grid);
+          row.appendChild(destRow);
           els.uploadQueueList.appendChild(row);
         });
 
@@ -16289,6 +16614,8 @@
                   title: String(rawObj.title || rawObj.unit || titleFromFilename(file.name)).trim(),
                   subject: String(rawObj.subject || guessSubject(file.name)).trim(),
                   folderPath: typeof rawObj.folder === 'string' ? rawObj.folder.trim() : '',
+                  folderAutoDetected: Boolean(typeof rawObj.folder === 'string' && rawObj.folder.trim()),
+                  folderCustomMode: false,
                   tagsText: Array.isArray(rawObj.tags) ? rawObj.tags.join(', ') : ''
                 });
                 continue;
@@ -16311,6 +16638,8 @@
                 title: parsed.title,
                 subject: parsed.subject,
                 folderPath: typeof rawObj.folder === 'string' ? rawObj.folder.trim() : '',
+                folderAutoDetected: Boolean(typeof rawObj.folder === 'string' && rawObj.folder.trim()),
+                folderCustomMode: false,
                 tagsText: parsed.tags.join(', ')
               });
             } catch (err) {
@@ -16327,6 +16656,9 @@
               questionCount: 0,
               title: titleFromFilename(file.name),
               subject: guessSubject(file.name),
+              folderPath: '',
+              folderAutoDetected: false,
+              folderCustomMode: false,
               tagsText: ''
             });
           }
@@ -16422,7 +16754,7 @@
                 ...(isRecallDeck ? { kind: 'recall-deck', chapterCount: entry.chapterCount || 0, cardCount: entry.cardCount || 0 } : {}),
                 ...(isStudyPack ? { kind: 'study-pack' } : {}),
                 ...(entry.isCbt && !isRecallDeck ? { format: 'cbt-v1', questionCount: entry.questionCount } : {}),
-                ...(entry.folderPath ? { folderPath: entry.folderPath.trim() } : {}),
+                ...(entry.folderPath ? { folderPath: (global.StudyHubHelpers && typeof global.StudyHubHelpers.parseFolderPathSegments === 'function' ? global.StudyHubHelpers.parseFolderPathSegments(entry.folderPath).join('/') : entry.folderPath.trim()) } : {}),
                 filename: sanitized,
                 path: publicPath,
                 size: uploadSize,
@@ -16461,7 +16793,7 @@
               if (wsHPub && typeof wsHPub.resolveBatchFolderAssignments === 'function') {
                 const resolved = wsHPub.resolveBatchFolderAssignments(doc.folders, orderedNew);
                 targetFolderPaths = resolved.targetFolderPaths;
-                return { folders: resolved.folders, items: [...resolved.items, ...doc.items] };
+                return { folders: resolved.folders, items: [...resolved.items, ...doc.items], folderLabels: doc.folderLabels };
               }
               let nextFolders = doc.folders;
               const seenTargets = new Set();
@@ -16481,7 +16813,7 @@
                 const { folderPath: _fp, ...clean } = it;
                 return clean;
               });
-              return { folders: nextFolders, items: [...resolvedNew, ...doc.items] };
+              return { folders: nextFolders, items: [...resolvedNew, ...doc.items], folderLabels: doc.folderLabels };
             },
             newlyUploaded.length === 1
               ? `Index ${newlyUploaded[0].kind === 'study-pack' ? 'study pack' : (newlyUploaded[0].kind === 'recall-deck' ? 'recall deck' : 'test')}: ${newlyUploaded[0].title}`
@@ -16490,6 +16822,7 @@
 
           state.folders = updatedDoc.folders;
           state.items = updatedDoc.items;
+          state.folderLabels = updatedDoc.folderLabels || state.folderLabels || {};
           // Keep any skipped files in the queue so the owner can inspect/fix them
           state.queue = state.queue.filter((e) => !uploadedQueueIds.has(e.queueId));
           els.uploadProgressWrap.hidden = true;
@@ -16906,6 +17239,94 @@
         }
         if (els.wsHomeNewFolderBtn) {
           els.wsHomeNewFolderBtn.addEventListener('click', () => openFolderActionModal({ mode: 'create', parentId: null }));
+        }
+        if (els.wsFolderRenameBtn) {
+          els.wsFolderRenameBtn.addEventListener('click', () => {
+            if (!state.ownerConfig) {
+              promptOwnerModeForRename();
+              return;
+            }
+            if (state.workspace.virtualFolderId) {
+              const cur = (state.folders || []).find((f) => f.id === state.workspace.virtualFolderId);
+              if (cur) {
+                openFolderActionModal({ mode: 'rename', folderId: cur.id, initialName: cur.name });
+              }
+              return;
+            }
+            if (state.workspace.subject && state.workspace.subFolder) {
+              const sfMeta = getWorkspaceSubFolderMeta(state.workspace.subFolder, state.workspace.subject);
+              openFolderActionModal({
+                mode: 'rename-label',
+                labelKey: `subfolder:${state.workspace.subject}:${state.workspace.subFolder}`,
+                defaultLabel: sfMeta.defaultLabel || sfMeta.label,
+                initialName: sfMeta.label
+              });
+              return;
+            }
+            if (state.workspace.subject) {
+              openFolderActionModal({
+                mode: 'rename-label',
+                labelKey: `subject:${state.workspace.subject}`,
+                defaultLabel: getWorkspaceSubjectDefaultLabel(state.workspace.subject),
+                initialName: getWorkspaceSubjectLabel(state.workspace.subject)
+              });
+            }
+          });
+        }
+        if (els.uploadBatchDestSelect) {
+          els.uploadBatchDestSelect.addEventListener('change', () => {
+            const isCustom = els.uploadBatchDestSelect.value === '__custom__';
+            if (els.uploadBatchDestCustomInput) {
+              els.uploadBatchDestCustomInput.hidden = !isCustom;
+              if (isCustom) els.uploadBatchDestCustomInput.focus();
+            }
+          });
+        }
+        if (els.uploadBatchApplyBtn) {
+          els.uploadBatchApplyBtn.addEventListener('click', () => {
+            if (!state.queue.length || !els.uploadBatchDestSelect) return;
+            const rawSel = els.uploadBatchDestSelect.value;
+            if (rawSel === '__custom__') {
+              const rawCustom = els.uploadBatchDestCustomInput ? els.uploadBatchDestCustomInput.value.trim() : '';
+              if (!rawCustom) {
+                if (els.uploadBatchDestCustomInput) els.uploadBatchDestCustomInput.focus();
+                showToast('Enter a subfolder name first', 'error');
+                return;
+              }
+              state.queue.forEach((entry) => {
+                entry.folderPath = normalizeCustomFolderInput(rawCustom, entry.subject);
+                entry.folderAutoDetected = false;
+                entry.folderCustomMode = true;
+              });
+              renderUploadQueue();
+              showToast(`Applied "${rawCustom}" to all ${state.queue.length} queued items`);
+              return;
+            }
+            state.queue.forEach((entry) => {
+              entry.folderPath = rawSel;
+              entry.folderAutoDetected = false;
+              entry.folderCustomMode = false;
+            });
+            renderUploadQueue();
+            showToast(rawSel ? `Applied "${rawSel.replace('/', ' › ')}" to all ${state.queue.length} items` : 'Reset all items to default subfolders');
+          });
+        }
+        if (els.uploadBatchResetBtn) {
+          els.uploadBatchResetBtn.addEventListener('click', () => {
+            if (!state.queue.length) return;
+            state.queue.forEach((entry) => {
+              entry.folderPath = '';
+              entry.folderAutoDetected = false;
+              entry.folderCustomMode = false;
+            });
+            if (els.uploadBatchDestSelect) els.uploadBatchDestSelect.value = '';
+            if (els.uploadBatchDestCustomInput) {
+              els.uploadBatchDestCustomInput.value = '';
+              els.uploadBatchDestCustomInput.hidden = true;
+            }
+            renderUploadQueue();
+            showToast('All queued items reset to default subfolders');
+          });
         }
         if (els.wsFolderNewFolderBtn) {
           els.wsFolderNewFolderBtn.addEventListener('click', () => {

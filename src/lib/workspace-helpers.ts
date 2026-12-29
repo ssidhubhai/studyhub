@@ -1731,4 +1731,246 @@ export function hasQuestionSolution(question: {
   return direct.length > 0;
 }
 
+/* ==========================================================================
+   Upload Queue Destination Preview & Override Helpers
+   ========================================================================== */
 
+export interface UploadQueueEntryPreviewInput {
+  title?: string;
+  subject?: string;
+  uploadAs?: string;
+  isCbt?: boolean;
+  isRecallDeck?: boolean;
+  tagsText?: string;
+  folderPath?: string;
+  folderAutoDetected?: boolean;
+}
+
+export interface UploadDestinationOption {
+  value: string; // canonical "Subject/Subfolder" or root folder name
+  label: string;
+  parentLabel: string;
+  subFolderLabel: string;
+  isSameSubject: boolean;
+  folderId: string;
+}
+
+export interface UploadDestinationPreview {
+  subject: WorkspaceSubjectId;
+  subjectLabel: string;
+  defaultSubFolderId: SubFolderId;
+  defaultSubFolderLabel: string;
+  isCustomFolder: boolean;
+  folderPath: string;
+  parentLabel: string;
+  subFolderLabel: string;
+  fullLabel: string;
+  exists: boolean;
+  willCreate: boolean;
+  isAutoFromJson: boolean;
+  matchedFolderId: string | null;
+}
+
+/**
+ * Lists existing virtual folders/subfolders available when choosing an upload
+ * destination for a given subject. Subfolders under the selected subject come
+ * first; other custom root folders and their children follow so nothing is hidden.
+ */
+export function getAvailableSubfoldersForUpload(
+  subjectId: string,
+  folders: VirtualFolder[] | null | undefined,
+  folderLabels?: Record<string, string> | null,
+): UploadDestinationOption[] {
+  const safeFolders = Array.isArray(folders) ? folders : [];
+  const normSub = normalizeWorkspaceSubject(subjectId);
+  const subMeta = WORKSPACE_SUBJECT_FOLDERS.find((s) => s.id === normSub);
+  const subDisplayLabel = getFolderDisplayLabel(
+    folderLabels,
+    `subject:${normSub}`,
+    subMeta ? subMeta.label : normSub,
+  );
+  const customForSub = getCustomSubfoldersForSubject(safeFolders, normSub);
+  const seenIds = new Set<string>();
+  const out: UploadDestinationOption[] = [];
+
+  for (const cf of customForSub) {
+    if (seenIds.has(cf.id)) continue;
+    seenIds.add(cf.id);
+    const parent = cf.parentId ? safeFolders.find((f) => f.id === cf.parentId) : null;
+    const parentName = parent ? parent.name : normSub;
+    out.push({
+      value: `${parentName}/${cf.name}`,
+      label: cf.name,
+      parentLabel: subDisplayLabel,
+      subFolderLabel: cf.name,
+      isSameSubject: true,
+      folderId: cf.id,
+    });
+  }
+
+  for (const f of safeFolders) {
+    if (seenIds.has(f.id)) continue;
+    const parent = f.parentId ? safeFolders.find((p) => p.id === f.parentId) : null;
+    const nmLow = String(f.name || '').trim().toLowerCase();
+    const isRootSubjectMirror = !f.parentId && WORKSPACE_SUBJECT_FOLDERS.some(
+      (s) => s.id.toLowerCase() === nmLow || s.label.toLowerCase() === nmLow,
+    );
+    if (isRootSubjectMirror) continue;
+    seenIds.add(f.id);
+    const value = parent ? `${parent.name}/${f.name}` : f.name;
+    const parentDisplay = parent
+      ? getFolderDisplayLabel(
+          folderLabels,
+          `subject:${normalizeWorkspaceSubject(parent.name)}`,
+          parent.name,
+        )
+      : '';
+    out.push({
+      value,
+      label: parent ? `${parentDisplay} › ${f.name}` : f.name,
+      parentLabel: parentDisplay,
+      subFolderLabel: f.name,
+      isSameSubject: false,
+      folderId: f.id,
+    });
+  }
+
+  return out;
+}
+
+/**
+ * Resolves the exact human-readable folder/subfolder destination preview for
+ * a queued upload item, honoring custom `folderLabels`, JSON `"folder"`,
+ * subject normalization, upload kind (Mock Test / Study Pack / Recall Deck),
+ * and case-insensitive matching against existing virtual folders.
+ */
+export function resolveUploadDestinationPreview(
+  entry: UploadQueueEntryPreviewInput | null | undefined,
+  folders: VirtualFolder[] | null | undefined,
+  folderLabels?: Record<string, string> | null,
+): UploadDestinationPreview {
+  const safe = entry || {};
+  const safeFolders = Array.isArray(folders) ? folders : [];
+  const normSub = normalizeWorkspaceSubject(safe.subject);
+  const subMeta = WORKSPACE_SUBJECT_FOLDERS.find((s) => s.id === normSub);
+  const subjectLabel = getFolderDisplayLabel(
+    folderLabels,
+    `subject:${normSub}`,
+    subMeta ? subMeta.label : normSub,
+  );
+
+  const isRecallDeck = Boolean(safe.isRecallDeck || safe.uploadAs === 'recall-deck');
+  const isStudyPack = !isRecallDeck && safe.uploadAs === 'study-pack';
+  const tags = String(safe.tagsText || '')
+    .split(',')
+    .map((t) => t.trim())
+    .filter(Boolean);
+
+  const fakeItem: WorkspaceManifestItem = {
+    id: '__preview__',
+    title: String(safe.title || '').trim(),
+    subject: normSub,
+    type: isRecallDeck ? 'Recall Deck' : (isStudyPack ? 'Study Pack' : (safe.isCbt ? 'Native CBT' : 'Interactive Test')),
+    ...(isRecallDeck ? { kind: 'recall-deck' } : {}),
+    ...(isStudyPack ? { kind: 'study-pack' } : {}),
+    tags,
+  };
+  const defaultSubFolderId = classifyItemSubFolder(fakeItem);
+  const defaultMeta = getSubFolderMeta(defaultSubFolderId);
+  const defaultSubFolderLabel = getFolderDisplayLabel(
+    folderLabels,
+    `subfolder:${normSub}:${defaultSubFolderId}`,
+    defaultMeta.label,
+  );
+
+  const segments = parseFolderPathSegments(safe.folderPath);
+  if (segments.length === 0) {
+    return {
+      subject: normSub,
+      subjectLabel,
+      defaultSubFolderId,
+      defaultSubFolderLabel,
+      isCustomFolder: false,
+      folderPath: '',
+      parentLabel: subjectLabel,
+      subFolderLabel: defaultSubFolderLabel,
+      fullLabel: `${subjectLabel} › ${defaultSubFolderLabel}`,
+      exists: true,
+      willCreate: false,
+      isAutoFromJson: false,
+      matchedFolderId: null,
+    };
+  }
+
+  // Case-insensitive match against existing virtual folders (same logic as ensureVirtualFolderPath)
+  const firstLow = segments[0].toLowerCase();
+  const rootMatch = safeFolders.find(
+    (f) => !f.parentId && String(f.name || '').trim().toLowerCase() === firstLow,
+  );
+
+  if (segments.length === 1) {
+    const segName = rootMatch ? rootMatch.name : segments[0];
+    const isSubMirror = WORKSPACE_SUBJECT_FOLDERS.some(
+      (s) => s.id.toLowerCase() === segName.toLowerCase() || s.label.toLowerCase() === segName.toLowerCase(),
+    );
+    const segDisplay = isSubMirror
+      ? getFolderDisplayLabel(folderLabels, `subject:${normalizeWorkspaceSubject(segName)}`, segName)
+      : segName;
+    return {
+      subject: normSub,
+      subjectLabel,
+      defaultSubFolderId,
+      defaultSubFolderLabel,
+      isCustomFolder: true,
+      folderPath: segName,
+      parentLabel: segDisplay,
+      subFolderLabel: '',
+      fullLabel: segDisplay,
+      exists: Boolean(rootMatch),
+      willCreate: !rootMatch,
+      isAutoFromJson: Boolean(safe.folderAutoDetected),
+      matchedFolderId: rootMatch ? rootMatch.id : null,
+    };
+  }
+
+  const secondLow = segments[1].toLowerCase();
+  let parentDisplay = segments[0];
+  let matchedChild: VirtualFolder | undefined;
+  const parentSubjectNorm = normalizeWorkspaceSubject(segments[0]);
+  const parentIsKnownSub = WORKSPACE_SUBJECT_FOLDERS.some(
+    (s) => s.id.toLowerCase() === firstLow || s.label.toLowerCase() === firstLow,
+  );
+  if (parentIsKnownSub) {
+    const pm = WORKSPACE_SUBJECT_FOLDERS.find((s) => s.id === parentSubjectNorm);
+    parentDisplay = getFolderDisplayLabel(folderLabels, `subject:${parentSubjectNorm}`, pm ? pm.label : segments[0]);
+  }
+  if (rootMatch) {
+    matchedChild = safeFolders.find(
+      (f) => f.parentId === rootMatch.id && String(f.name || '').trim().toLowerCase() === secondLow,
+    );
+  }
+  if (!matchedChild && parentIsKnownSub) {
+    // Also check subfolders linked via parentSubject (case-insensitive)
+    matchedChild = getCustomSubfoldersForSubject(safeFolders, parentSubjectNorm).find(
+      (f) => String(f.name || '').trim().toLowerCase() === secondLow,
+    );
+  }
+  const childName = matchedChild ? matchedChild.name : segments[1];
+  const canonicalParent = rootMatch ? rootMatch.name : segments[0];
+
+  return {
+    subject: normSub,
+    subjectLabel,
+    defaultSubFolderId,
+    defaultSubFolderLabel,
+    isCustomFolder: true,
+    folderPath: `${canonicalParent}/${childName}`,
+    parentLabel: parentDisplay,
+    subFolderLabel: childName,
+    fullLabel: `${parentDisplay} › ${childName}`,
+    exists: Boolean(matchedChild),
+    willCreate: !matchedChild,
+    isAutoFromJson: Boolean(safe.folderAutoDetected),
+    matchedFolderId: matchedChild ? matchedChild.id : null,
+  };
+}

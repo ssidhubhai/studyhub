@@ -121,6 +121,8 @@ import {
   isValidHttpsVideoUrl,
   resolveQuestionVideoUrl,
   hasQuestionSolution,
+  getAvailableSubfoldersForUpload,
+  resolveUploadDestinationPreview,
 } from '../src/lib/workspace-helpers';
 import {
   normalizeTestAnalytics,
@@ -3392,6 +3394,124 @@ test('5-Section Forensic Analytics helpers compute scoreboard, cutoffs, matrix, 
   assert.match(md, /Q2/);
   assert.match(md, /Q4/);
   assert.equal(md.includes('| Q1 |'), false);
+});
+
+test('getAvailableSubfoldersForUpload puts selected subject subfolders first and respects folderLabels', () => {
+  const phyRes = ensureVirtualFolderPath([], 'Physics/Top Selective PYQs', 'sky');
+  const mathRes = ensureVirtualFolderPath(phyRes.folders, 'Maths/Rank Booster', 'violet');
+  const customRootRes = createVirtualFolder(mathRes.folders, 'Grand Revisions', null, 'amber');
+  assert.ok(customRootRes.ok);
+  const labels = {
+    'subject:Physics': 'Physics Lab',
+    'subject:Maths': 'Calculus & Algebra',
+  };
+
+  const phyOpts = getAvailableSubfoldersForUpload('Physics', customRootRes.folders, labels);
+  assert.equal(phyOpts[0].isSameSubject, true);
+  assert.equal(phyOpts[0].subFolderLabel, 'Top Selective PYQs');
+  assert.equal(phyOpts[0].parentLabel, 'Physics Lab');
+  assert.equal(phyOpts[0].value, 'Physics/Top Selective PYQs');
+
+  assert.equal(phyOpts.some((o) => o.value === 'Physics' || o.value === 'Maths'), false);
+  assert.equal(phyOpts.some((o) => o.isSameSubject === false && o.subFolderLabel === 'Rank Booster'), true);
+  assert.equal(phyOpts.some((o) => o.isSameSubject === false && o.value === 'Grand Revisions'), true);
+});
+
+test('resolveUploadDestinationPreview handles defaults, renamed labels, case-insensitive matches, new subfolders, and upload kinds', () => {
+  const seeded = ensureVirtualFolderPath([], 'Maths/Top Selective PYQs', 'violet');
+  const labels = {
+    'subject:Physical & Inorganic': 'Inorganic Vault',
+    'subfolder:Physical & Inorganic:kpps-drills': 'Daily Drills',
+    'subject:Maths': 'Mathematics Pro',
+  };
+
+  const kppPreview = resolveUploadDestinationPreview(
+    {
+      title: 'KPP-05 Salt Analysis',
+      subject: 'Physical & Inorganic',
+      uploadAs: 'mock-test',
+      isCbt: true,
+    },
+    seeded.folders,
+    labels,
+  );
+  assert.equal(kppPreview.isCustomFolder, false);
+  assert.equal(kppPreview.defaultSubFolderId, 'kpps-drills');
+  assert.equal(kppPreview.fullLabel, 'Inorganic Vault › Daily Drills');
+  assert.equal(kppPreview.exists, true);
+  assert.equal(kppPreview.willCreate, false);
+  assert.equal(kppPreview.isAutoFromJson, false);
+
+  const packPreview = resolveUploadDestinationPreview(
+    {
+      title: 'KPP-05 Salt Analysis',
+      subject: 'Physical & Inorganic',
+      uploadAs: 'study-pack',
+      isCbt: true,
+    },
+    seeded.folders,
+    labels,
+  );
+  assert.equal(packPreview.defaultSubFolderId, 'study-reader');
+  assert.equal(packPreview.fullLabel, 'Inorganic Vault › Study Reader');
+
+  const recallPreview = resolveUploadDestinationPreview(
+    {
+      title: 'Periodic Table Deck',
+      subject: 'Physical & Inorganic',
+      uploadAs: 'recall-deck',
+      isRecallDeck: true,
+    },
+    seeded.folders,
+    labels,
+  );
+  assert.equal(recallPreview.defaultSubFolderId, 'recall-decks');
+  assert.equal(recallPreview.fullLabel, 'Inorganic Vault › Recall Decks');
+
+  const existingJson = resolveUploadDestinationPreview(
+    {
+      title: 'Determinants PYQ',
+      subject: 'Maths',
+      uploadAs: 'mock-test',
+      isCbt: true,
+      folderPath: 'maths/top selective pyqs',
+      folderAutoDetected: true,
+    },
+    seeded.folders,
+    labels,
+  );
+  assert.equal(existingJson.isCustomFolder, true);
+  assert.equal(existingJson.exists, true);
+  assert.equal(existingJson.willCreate, false);
+  assert.equal(existingJson.isAutoFromJson, true);
+  assert.equal(existingJson.folderPath, 'Maths/Top Selective PYQs');
+  assert.equal(existingJson.fullLabel, 'Mathematics Pro › Top Selective PYQs');
+  assert.ok(existingJson.matchedFolderId);
+
+  const newSub = resolveUploadDestinationPreview(
+    {
+      title: 'Rotational Tough Set',
+      subject: 'Physics',
+      uploadAs: 'mock-test',
+      isCbt: true,
+      folderPath: 'Physics/Evening Sprint',
+      folderAutoDetected: false,
+    },
+    seeded.folders,
+    labels,
+  );
+  assert.equal(newSub.isCustomFolder, true);
+  assert.equal(newSub.exists, false);
+  assert.equal(newSub.willCreate, true);
+  assert.equal(newSub.isAutoFromJson, false);
+  assert.equal(newSub.fullLabel, 'Physics › Evening Sprint');
+
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.match(html, /id="wsFolderRenameBtn"/);
+  assert.match(html, /id="uploadBatchDestBar"/);
+  assert.match(html, /Rename \(Owner Mode\)/);
+  assert.match(html, /function createAccessibleFolderCard\(/);
+  assert.match(html, /folderLabels:\s*doc\.folderLabels/);
 });
 
 
