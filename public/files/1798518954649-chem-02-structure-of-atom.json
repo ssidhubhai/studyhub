@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-02-structure-of-atom",
+  "title": "02. Structure of Atom",
+  "subtitle": "25 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "Structure of Atom",
+    "Physical Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 50,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Structure of Atom"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 26 July, 2022 (II)",
+      "questionHtml": "Consider an imaginary ion ${}_{22}^{48}\\mathrm{X}^{3-}$. The nucleus contains '$a$' % more neutrons than the number of electrons in the ion. The value of '$a$' is ________.",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For the ion ${}_{22}^{48}\\mathrm{X}^{3-}$, the atomic number is $Z = 22$ and mass number is $A = 48$:</p>$$n = A - Z = 48 - 22 = 26, \\qquad e^- = Z + 3 = 22 + 3 = 25$$<p>Calculating the percentage excess of neutrons over electrons:</p>$$a = \\frac{26 - 25}{25} \\times 100 = 4$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 April, 2025 (I)",
+      "questionHtml": "Which of the following statements are correct, if the threshold frequency of caesium is $5.16 \\times 10^{14}\\text{ Hz}$?<br/>A. When $\\mathrm{Cs}$ is placed inside a vacuum chamber with an ammeter connected to it and yellow light is focused on $\\mathrm{Cs}$, the ammeter shows the presence of current.<br/>B. When the brightness of the yellow light is dimmed, the value of the current in the ammeter is reduced.<br/>C. When a red light is used instead of the yellow light, the current produced is higher with respect to the yellow light.<br/>D. When a blue light is used, the ammeter shows the formation of current.<br/>E. When a white light is used, the ammeter shows the formation of current.<br/>Choose the correct answer from the options given below:<br/><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "A, D and E Only",
+        "B, C and D Only",
+        "A, C, D and E Only",
+        "A, B, D and E Only"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Calculating the threshold wavelength of caesium from $\\nu_0 = 5.16 \\times 10^{14}\\text{ Hz}$:</p>$$\\lambda_0 = \\frac{c}{\\nu_0} = \\frac{3 \\times 10^8}{5.16 \\times 10^{14}} \\approx 581\\text{ nm}$$<p>This falls in the yellow region of the visible spectrum, so yellow light, blue light ($\\lambda < \\lambda_0$), and white light (which contains shorter wavelengths) eject photoelectrons (A, D, E are correct). Dimming brightness reduces intensity and hence photocurrent (B is correct). Red light has $\\lambda > \\lambda_0$, so it produces no photocurrent (C is incorrect):</p>$$\\text{A, B, D and E Only}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 April, 2024 (II)",
+      "questionHtml": "Wavenumber for a radiation having $5800\\text{ \\AA}$ wavelength is $x \\times 10\\text{ cm}^{-1}$. The value of $x$ is ________. (Integer answer)",
+      "correctAnswer": 1724,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>Converting the wavelength into centimetres:</p>$$\\lambda = 5800\\text{ \\AA} = 5.8 \\times 10^{-5}\\text{ cm}$$<p>Computing the wavenumber $\\bar{\\nu} = \\frac{1}{\\lambda}$:</p>$$\\bar{\\nu} = \\frac{1}{5.8 \\times 10^{-5}} \\approx 17241.4\\text{ cm}^{-1} \\approx 1724 \\times 10\\text{ cm}^{-1} \\implies x = 1724$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 12 April, 2023 (I)",
+      "questionHtml": "Values of work function ($W_0$) for a few metals are given below:<br/><table style='border-collapse:collapse;margin:8px 0;width:100%;text-align:center;'><tr><th style='border:1px solid #888;padding:4px;'>Metal</th><th style='border:1px solid #888;padding:4px;'>$\\mathrm{Li}$</th><th style='border:1px solid #888;padding:4px;'>$\\mathrm{Na}$</th><th style='border:1px solid #888;padding:4px;'>$\\mathrm{K}$</th><th style='border:1px solid #888;padding:4px;'>$\\mathrm{Mg}$</th><th style='border:1px solid #888;padding:4px;'>$\\mathrm{Cu}$</th><th style='border:1px solid #888;padding:4px;'>$\\mathrm{Ag}$</th></tr><tr><td style='border:1px solid #888;padding:4px;'>$W_0 / \\mathrm{eV}$</td><td style='border:1px solid #888;padding:4px;'>$2.42$</td><td style='border:1px solid #888;padding:4px;'>$2.3$</td><td style='border:1px solid #888;padding:4px;'>$2.25$</td><td style='border:1px solid #888;padding:4px;'>$3.7$</td><td style='border:1px solid #888;padding:4px;'>$4.8$</td><td style='border:1px solid #888;padding:4px;'>$4.3$</td></tr></table>The number of metals which will show photoelectric effect when light of wavelength $400\\text{ nm}$ falls on it is ________.<br/>(Use $h = 6.6 \\times 10^{-34}\\text{ J s}$, $c = 3 \\times 10^8\\text{ m s}^{-1}$, $e = 1.6 \\times 10^{-19}\\text{ C}$)",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Calculating the energy of the incident photon in electron-volts:</p>$$E = \\frac{hc}{\\lambda e} = \\frac{6.6 \\times 10^{-34} \\times 3 \\times 10^8}{400 \\times 10^{-9} \\times 1.6 \\times 10^{-19}} \\approx 3.09\\text{ eV}$$<p>Only metals with $W_0 < 3.09\\text{ eV}$ show the photoelectric effect ($\\mathrm{Li}$, $\\mathrm{Na}$, and $\\mathrm{K}$):</p>$$3$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 08 April, 2025 (II)",
+      "questionHtml": "The energy of an electron in the first Bohr orbit of $\\mathrm{H}$-atom is $-13.6\\text{ eV}$. The magnitude of the energy value of an electron in the first excited state of $\\mathrm{Be}^{3+}$ is ________ $\\text{eV}$. (nearest integer value)",
+      "correctAnswer": 54,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>For $\\mathrm{Be}^{3+}$, the atomic number is $Z = 4$, and the first excited state corresponds to $n = 2$:</p>$$|E_2| = 13.6 \\times \\frac{Z^2}{n^2} = 13.6 \\times \\frac{4^2}{2^2} = 54.4\\text{ eV}$$<p>Rounding to the nearest integer:</p>$$54$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 April, 2025 (I)",
+      "questionHtml": "Which of the following postulates of Bohr's model of the hydrogen atom is not in agreement with the quantum mechanical model of an atom?",
+      "options": [
+        "An atom in a stationary state does not emit electromagnetic radiation as long as it stays in the same state",
+        "An atom can take only certain distinct energies $E_1, E_2, E_3$, etc. These allowed states of constant energy are called the stationary states of the atom",
+        "When an electron makes a transition from a higher energy stationary state to a lower energy stationary state, then it emits a photon of light",
+        "The electron in a $\\mathrm{H}$ atom's stationary state moves in a circle around the nucleus"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In the quantum mechanical model, electrons do not move in fixed circular orbits around the nucleus because definite trajectories violate Heisenberg's uncertainty principle; instead, they occupy probabilistic orbitals. Stationary states, quantized energy levels, and photon emission during transitions remain valid:</p>$$\\text{The electron in a }\\mathrm{H}\\text{ atom's stationary state moves in a circle around the nucleus}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 April, 2025 (I)",
+      "questionHtml": "According to Bohr's model of the hydrogen atom, which of the following statements is incorrect?",
+      "options": [
+        "Radius of $3^{\\text{rd}}$ orbit is nine times larger than that of $1^{\\text{st}}$ orbit.",
+        "Radius of $8^{\\text{th}}$ orbit is four times larger than that of $4^{\\text{th}}$ orbit.",
+        "Radius of $6^{\\text{th}}$ orbit is three times larger than that of $4^{\\text{th}}$ orbit.",
+        "Radius of $4^{\\text{th}}$ orbit is four times larger than that of $2^{\\text{nd}}$ orbit."
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For the hydrogen atom, the Bohr orbit radius satisfies $r_n \\propto n^2$. Checking the ratio for $n = 6$ and $n = 4$:</p>$$\\frac{r_6}{r_4} = \\frac{6^2}{4^2} = \\frac{36}{16} = 2.25 \\neq 3$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 05 April, 2024 (I)",
+      "questionHtml": "The value of Rydberg constant ($R_H$) is $2.18 \\times 10^{-18}\\text{ J}$. The velocity of an electron having mass $9.1 \\times 10^{-31}\\text{ kg}$ in Bohr's first orbit of hydrogen atom $= \\text{________} \\times 10^5\\text{ m s}^{-1}$ (nearest integer).",
+      "correctAnswer": 22,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>By the virial theorem in Bohr's first orbit, the kinetic energy equals the magnitude of the total energy, $K = |E_1| = R_H$:</p>$$\\frac{1}{2} m v^2 = R_H \\implies v = \\sqrt{\\frac{2 R_H}{m}} = \\sqrt{\\frac{2 \\times 2.18 \\times 10^{-18}}{9.1 \\times 10^{-31}}} \\approx 2.189 \\times 10^6\\text{ m s}^{-1}$$<p>Expressing in units of $10^5\\text{ m s}^{-1}$ and rounding to the nearest integer:</p>$$v \\approx 21.89 \\times 10^5\\text{ m s}^{-1} \\approx 22 \\times 10^5\\text{ m s}^{-1}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (I)",
+      "questionHtml": "Heat treatment of muscular pain involves radiation of wavelength of about $900\\text{ nm}$. Which spectral line of $\\mathrm{H}$ atom is suitable for this?<br/>(Use Rydberg constant $R_H = 10^5\\text{ cm}^{-1}$, $h = 6.6 \\times 10^{-34}\\text{ J s}$, $c = 3 \\times 10^8\\text{ m/s}$)",
+      "options": [
+        "Balmer series, $\\infty \\rightarrow 2$",
+        "Lyman series, $\\infty \\rightarrow 1$",
+        "Paschen series, $\\infty \\rightarrow 3$",
+        "Paschen series, $5 \\rightarrow 3$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Converting $\\lambda = 900\\text{ nm} = 9 \\times 10^{-5}\\text{ cm}$ and applying the Rydberg equation:</p>$$\\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right) \\implies \\frac{1}{9 \\times 10^{-5}} = 10^5\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$$<p>Simplifying gives:</p>$$\\frac{1}{n_1^2} - \\frac{1}{n_2^2} = \\frac{1}{9} \\implies n_1 = 3,\\; n_2 = \\infty \\quad (\\text{Paschen series, }\\infty \\rightarrow 3)$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2023 (I)",
+      "questionHtml": "Which transition in the hydrogen spectrum would have the same wavelength as the Balmer type transition from $n = 4$ to $n = 2$ of $\\mathrm{He}^+$ spectrum?",
+      "options": [
+        "$n = 2$ to $n = 1$",
+        "$n = 1$ to $n = 3$",
+        "$n = 1$ to $n = 2$",
+        "$n = 3$ to $n = 4$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Computing the wavenumber for the $n = 4 \\rightarrow 2$ transition of $\\mathrm{He}^+$ ($Z = 2$):</p>$$\\frac{1}{\\lambda} = R_H (2)^2\\left(\\frac{1}{2^2} - \\frac{1}{4^2}\\right) = R_H\\left(\\frac{1}{1^2} - \\frac{1}{2^2}\\right)$$<p>Comparing with the hydrogen atom ($Z = 1$), the matching emission transition is:</p>$$n = 2 \\text{ to } n = 1$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "If $a_0$ is denoted as the Bohr radius of the hydrogen atom, then what is the de-Broglie wavelength ($\\lambda$) of the electron present in the second orbit of the hydrogen atom? [$n$: any integer]",
+      "options": [
+        "$\\frac{8\\pi a_0}{n}$",
+        "$\\frac{2a_0}{n\\pi}$",
+        "$\\frac{4n}{\\pi a_0}$",
+        "$\\frac{4\\pi a_0}{n}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For the second Bohr orbit of hydrogen, the radius is $r_2 = 2^2 a_0 = 4a_0$. From Bohr's quantization condition $2\\pi r = n\\lambda$:</p>$$\\lambda = \\frac{2\\pi r_2}{n} = \\frac{2\\pi(4a_0)}{n} = \\frac{8\\pi a_0}{n}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 09 April, 2024 (II)",
+      "questionHtml": "Based on Heisenberg's uncertainty principle, the uncertainty in the velocity of the electron to be found within an atomic nucleus of diameter $10^{-15}\\text{ m}$ is ________ $\\times 10^9\\text{ m s}^{-1}$ (nearest integer).<br/>[Use: mass of electron $= 9.1 \\times 10^{-31}\\text{ kg}$, Planck's constant ($h$) $= 6.626 \\times 10^{-34}\\text{ J s}$, $\\pi = 3.14$]",
+      "correctAnswer": 58,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>Applying Heisenberg's uncertainty principle $\\Delta x \\cdot m\\Delta v = \\frac{h}{4\\pi}$ with $\\Delta x = 10^{-15}\\text{ m}$:</p>$$\\Delta v = \\frac{6.626 \\times 10^{-34}}{4 \\times 3.14 \\times 9.1 \\times 10^{-31} \\times 10^{-15}} \\approx 5.797 \\times 10^{10}\\text{ m s}^{-1}$$<p>Converting to units of $10^9\\text{ m s}^{-1}$ and rounding to the nearest integer:</p>$$\\Delta v \\approx 58 \\times 10^9\\text{ m s}^{-1}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 01 Feb, 2024 (I)",
+      "questionHtml": "According to the wave-particle duality of matter by de-Broglie, which of the following graph plots presents the most appropriate relationship between wavelength of an electron ($\\lambda$) and momentum of an electron ($p$)?",
+      "options": [
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>From the de-Broglie relation:</p>$$\\lambda = \\frac{h}{p} \\implies \\lambda p = h = \\text{constant}$$<p>Thus the plot of $\\lambda$ versus $p$ is a rectangular hyperbola in the first quadrant, which matches option A:</p>$$\\lambda \\propto \\frac{1}{p}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 20 July, 2021 (II)",
+      "questionHtml": "The wavelength of electrons accelerated from rest through a potential difference of $40\\text{ kV}$ is $x \\times 10^{-12}\\text{ m}$. The value of $x$ is ________. (Nearest integer)<br/>(Use: Mass of electron $= 9.1 \\times 10^{-31}\\text{ kg}$, Charge on an electron $= 1.6 \\times 10^{-19}\\text{ C}$, Planck's constant $= 6.63 \\times 10^{-34}\\text{ J s}$)",
+      "correctAnswer": 6,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>Using the de-Broglie wavelength formula for an electron accelerated through $V = 40\\text{ kV} = 4 \\times 10^4\\text{ V}$:</p>$$\\lambda = \\frac{h}{\\sqrt{2meV}} = \\frac{6.63 \\times 10^{-34}}{\\sqrt{2 \\times 9.1 \\times 10^{-31} \\times 1.6 \\times 10^{-19} \\times 4 \\times 10^4}} \\approx 6.14 \\times 10^{-12}\\text{ m}$$<p>Rounding $x$ to the nearest integer:</p>$$x = 6$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2025 (I)",
+      "questionHtml": "Which one of the following statements about an electron occupying the $1s$ orbital in a hydrogen atom is incorrect? (Bohr's radius is represented by $a_0$)",
+      "options": [
+        "The probability density of finding the electron is maximum at the nucleus",
+        "The electron can be found at a distance $2a_0$ from the nucleus",
+        "The $1s$ orbital is spherically symmetrical",
+        "The total energy of the electron is maximum when it is at a distance $a_0$ from the nucleus"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In a stationary state ($1s$ orbital), the total energy of the electron is fixed and independent of its distance $r$ from the nucleus ($E_1 = -13.6\\text{ eV}$). Therefore, stating that the total energy is maximum at $r = a_0$ is incorrect:</p>$$\\text{The total energy of the electron is maximum when it is at a distance } a_0 \\text{ from the nucleus}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 June, 2022 (II)",
+      "questionHtml": "Which of the following is the correct plot for the probability density $\\psi^2(r)$ as a function of distance '$r$' of the electron from the nucleus for the $2s$ orbital?",
+      "options": [
+        "<img src='data:image/webp;base64,UklGRnAFAABXRUJQVlA4IGQFAABQKACdASrpAMUAPlUqlEYjoqIhI9Q5oHAKiWlu4XExG/PJ8J/2PtI/v3Qu+DX6v+A9B/4v9gPxX5W/k78Gf4fricl/9836MAH49/Ov8dpGn+I44ugB/Ff5//xP7b6sP+1/mPPX8+/8/3Ef5H/Uf9563fUgftyOXc9w0VrY9jGohAwclJXrYv3rbnHTEinwclJXL/zEPq77jgRx7QlMSKsEliawzlMnpYQ/UByksTWCe3ZuVKbLnF0w7KjkbTxeDPEeRGiHCobP9wPTX+vwmsNS5IeKDxmxMyaW7NU1NTDsqOSiQhrjhWiDz1DqxNYamGOudPjPhBatg1Z85imHZUcj+4xip9GHZtR+tMLmzpHTJ3Zt2tybWxRQeYLTEl2dN/VLFpGef99VfhLzPLYi/awGrE1QC+IAGYlbCAI6ZHp3aVJh2VHJSWJrDUuQAP7/XRIlNpR/hruwDkcgA97weOfU3gY+3zYCQM+tKjRwN8StglIZHuyYbrV7zWCqW1wzaDM964vvV5DvtL5lTbJs5b/2LWk+4UNvzKvDDSeIcML/Hi1fBbgbAc+ViQFZKwFbFJtbyPO3M5sD0jCo23NXfgN60fqydEbTLlGl9xIi3IhlC15gUtEfyBYg/ffeNSS08rZEQvZd/jJoAFerzaOTa6tQnYz1yq67azlxyf9/oTN8ivP5f9tCZy7d/Pr7p6XG4055qa3ZxUcIuxXvZNZo268HyyQzB7sEli4z6cU8qEHo59uu39G/tk61CIjgXlSkb2Po8540Z3frzUXB5cF0Hnge0fmq9vBwwhW2sU77pW0hwx3ib/80X6Ah/w/HymNGKaELYsMkoLXQD/ZFi3//SPttpoN05PFupc+KkiL1WfVqWhugiOaQtqq5LF//harecwPEcOPZUL2x6w39GfNhLQzKRY3S0kDnsEHBbRMwmYMXNLMyvsXCQO+RuFIDlH/6NLfg1h3qqDHwqaaGc9wfwZcmb8o+zYz65i8si9zAk09XGSZ83bYX7dEIcpmtYjTpJmSbWNy/8nBxd//LrJ5r8Ynd42DN7aSaTmpYBQtR3n/ZUhj34fByNm7eo/iY8XFCo2jCxrwfBqRGAlttyDTkpmMOWu4tdCpNI7ZxWb3jI3JuZq/94UKRWjv7p5DDIdngYnSUupYzmyu+of7PVEAAUFcqP/7yBzORHJ3ChiWcLyR/byTa0tz3DmY6G0okyKFu10hfOoA8lQuDCu1wmJZcrOdw97uet6EteP98ovwLUm0NyQyO7dNkeOboovEHvKnw7/RytY+6pRZN6voHtiMzktIPM4XEKAmLYzcg7H7hTF/ULqovdrBPJ1kUVtl5ja/sxWw9N2/fjgMogW0UxZFjvXZi8o8RxRlxCr3XvsBqs+gYpSinIxc2VUZyFZrxIfAjdvkMSuvq+pURzxSe61Ck8vz7tValsnE3hF6wvEHN/KXHEP0uVDy9xlxPZvyKeCWZQotGJapgT2Jr9WgajEsPNYlA57R1aQ0R7QowztppkFCc+CZCWwT8dbdLd/xp3qk3GxQUUyWd1o0bU9l+xgp1Z3asYB/Z8XEpR2fXpdfPIcdy0tLk9+lA//odZy5D8c02qspk+vlwQmgnu9AwBKoNFiQ4EllmXHth68hLkD7mkfmUadiV5NexowgFHJDGeclagvn8ldzeW8r+co9snRyb94Fgk/zNlWIfMae//Kld/6Pf1zwzLmOkI6sFAgoAtfhelkWyxLYHo9DiR57ntroyercvwBahbZNzZ/c76Z9QjAyrUl/Pof5cFyra+BmL8PSIHu4lnlhYism/Zgg4PBP+tMXs8WrUDnSM1qCDy7LNnQ8KzAAAAAA=' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since $\\psi^2(r) \\ge 0$ everywhere and the $2s$ orbital has $n - l - 1 = 2 - 0 - 1 = 1$ radial node, the plot starts at a finite maximum at $r = 0$, touches zero once at $r = 2a_0$, rises to a smaller secondary maximum, and decays asymptotically to zero:</p>$$\\text{Graph B (1 radial node, always non-negative)}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 23 Jan, 2025 (II)",
+      "questionHtml": "Given below are two statements:<br/>Statement (I): For a given shell, the total number of allowed orbitals is given by $n^2$.<br/>Statement (II): For any subshell, the spatial orientation of the orbitals is given by $-l$ to $+l$ values including zero.<br/>In the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are true",
+        "Statement I is false but Statement II is true"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For principal quantum number $n$, the total number of orbitals is $\\sum_{l=0}^{n-1}(2l + 1) = n^2$ (Statement I is true). For each azimuthal quantum number $l$, the magnetic quantum number $m_l$ takes values from $-l$ to $+l$ including $0$, specifying the spatial orientation of the orbitals (Statement II is true):</p>$$\\text{Both Statement I and Statement II are true}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 05 April, 2024 (II)",
+      "questionHtml": "In an atom, the total number of electrons having quantum numbers $n = 4$, $|m_l| = 1$, and $m_s = -\\frac{1}{2}$ is ________.",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For $n = 4$, the allowed subshells are $l = 0, 1, 2, 3$. Only subshells with $l \\ge 1$ ($p, d, f$) contain $m_l = +1$ and $m_l = -1$, giving $2$ orbitals per subshell:</p>$$\\text{Total orbitals} = 3 \\times 2 = 6$$<p>Each orbital contains exactly one electron with $m_s = -\\frac{1}{2}$:</p>$$6$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 01 Feb, 2024 (II)",
+      "questionHtml": "The number of radial node/s for the $3p$ orbital is:",
+      "options": [
+        "1",
+        "4",
+        "2",
+        "3"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For a $3p$ orbital, $n = 3$ and $l = 1$:</p>$$\\text{Number of radial nodes} = n - l - 1 = 3 - 1 - 1 = 1$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Which of the following is/are not correct with respect to the energy of atomic orbitals of the hydrogen atom?<br/>(A) $1s < 2p < 3d < 4s$<br/>(B) $1s < 2s = 2p < 3s = 3p$<br/>(C) $1s < 2s < 2p < 3s < 3p$<br/>(D) $1s < 2s < 4s < 3d$<br/>Choose the correct answer from the options given below:",
+      "options": [
+        "$(A)$ and $(C)$ only",
+        "$(B)$ and $(D)$ only",
+        "$(C)$ and $(D)$ only",
+        "$(A)$ and $(B)$ only"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For a single-electron species like hydrogen, orbital energy depends solely on the principal quantum number $n$:</p>$$1s < 2s = 2p < 3s = 3p = 3d < 4s$$<p>Statements (A) and (B) are consistent with this ordering, whereas (C) incorrectly separates $2s < 2p$ and $3s < 3p$, and (D) incorrectly places $4s < 3d$:</p>$$\\text{(C) and (D) only}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "In a multielectron atom, which of the following orbitals described by three quantum numbers will have the same energy in the absence of electric and magnetic fields?<br/>A. $n = 1, l = 0, m_l = 0$<br/>B. $n = 2, l = 0, m_l = 0$<br/>C. $n = 2, l = 1, m_l = 1$<br/>D. $n = 3, l = 2, m_l = 1$<br/>E. $n = 3, l = 2, m_l = 0$<br/>Choose the correct answer from the options given below:",
+      "options": [
+        "B and C Only",
+        "A and B Only",
+        "C and D Only",
+        "D and E Only"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In a multielectron atom without external fields, orbitals sharing the same $(n, l)$ values are degenerate. Both D and E belong to the $3d$ subshell ($n = 3, l = 2$):</p>$$\\text{D and E Only}$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 April, 2024 (I)",
+      "questionHtml": "Compare the energies of the following sets of quantum numbers for a multielectron system:<br/>(A) $n = 4, l = 1$<br/>(B) $n = 4, l = 2$<br/>(C) $n = 3, l = 1$<br/>(D) $n = 3, l = 2$<br/>(E) $n = 4, l = 0$<br/>Choose the correct answer from the options given below:",
+      "options": [
+        "$(B) > (A) > (C) > (E) > (D)$",
+        "$(E) < (C) < (D) < (A) < (B)$",
+        "$(E) > (C) > (A) > (D) > (B)$",
+        "$(C) < (E) < (D) < (A) < (B)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Applying the $(n + l)$ rule (with lower $n$ breaking ties):</p>$$\\text{(C) } 3p\\; (n+l=4), \\quad \\text{(E) } 4s\\; (n+l=4), \\quad \\text{(D) } 3d\\; (n+l=5), \\quad \\text{(A) } 4p\\; (n+l=5), \\quad \\text{(B) } 4d\\; (n+l=6)$$<p>Ordering from lowest to highest energy:</p>$$\\text{(C)} < \\text{(E)} < \\text{(D)} < \\text{(A)} < \\text{(B)}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 April, 2025 (II)",
+      "questionHtml": "Consider the ground state of the chromium atom ($Z = 24$). How many electrons are with azimuthal quantum number $l = 1$ and $l = 2$ respectively?",
+      "options": [
+        "12 and 4",
+        "16 and 4",
+        "12 and 5",
+        "16 and 5"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Writing the ground-state electronic configuration of $\\mathrm{Cr}$ ($Z = 24$):</p>$$1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6\\,3d^5\\,4s^1$$<p>Counting electrons in $p$ subshells ($l = 1$) and $d$ subshells ($l = 2$):</p>$$N_{l=1} = 6 + 6 = 12, \\qquad N_{l=2} = 5$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (II)",
+      "questionHtml": "The four quantum numbers for the electron in the outermost orbital of potassium (atomic no. $19$) are:",
+      "options": [
+        "$n = 4, l = 2, m = -1, s = +\\frac{1}{2}$",
+        "$n = 4, l = 0, m = 0, s = +\\frac{1}{2}$",
+        "$n = 3, l = 0, m = -1, s = +\\frac{1}{2}$",
+        "$n = 2, l = 0, m = 0, s = +\\frac{1}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The electronic configuration of potassium ($\\mathrm{K}$, $Z = 19$) is $[\\mathrm{Ar}]\\,4s^1$. For the outermost $4s^1$ electron:</p>$$n = 4,\\; l = 0,\\; m = 0,\\; s = +\\frac{1}{2}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 27 Jan, 2024 (II)",
+      "questionHtml": "The total number of ions from the following with noble gas configuration is ________.<br/>$\\mathrm{Sr}^{2+}\\;(Z = 38)$, $\\mathrm{Cs}^{+}\\;(Z = 55)$, $\\mathrm{La}^{2+}\\;(Z = 57)$, $\\mathrm{Pb}^{2+}\\;(Z = 82)$, $\\mathrm{Yb}^{2+}\\;(Z = 70)$, and $\\mathrm{Fe}^{2+}\\;(Z = 26)$",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Counting the total electrons in each ion and comparing with noble gas atomic numbers ($2, 10, 18, 36, 54, 86$):</p>$$\\mathrm{Sr}^{2+}: 36\\;([\\mathrm{Kr}]), \\quad \\mathrm{Cs}^{+}: 54\\;([\\mathrm{Xe}]), \\quad \\mathrm{La}^{2+}: 55, \\quad \\mathrm{Pb}^{2+}: 80, \\quad \\mathrm{Yb}^{2+}: 68, \\quad \\mathrm{Fe}^{2+}: 24$$<p>Only $\\mathrm{Sr}^{2+}$ and $\\mathrm{Cs}^{+}$ have noble gas configurations:</p>$$2$$"
+    }
+  ]
+}
