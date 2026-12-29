@@ -1,0 +1,343 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "phy-05-gravitation",
+  "title": "05. Gravitation",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physics",
+  "folder": "Physics/Top Selective PYQs",
+  "tags": [
+    "Gravitation",
+    "Physics",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Gravitation"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (I)",
+      "questionHtml": "Four identical particles of mass $m$ are kept at the four corners of a square. If the gravitational force exerted on one of the masses by the other masses is $\\left(\\dfrac{2\\sqrt{2} + 1}{32}\\right)\\dfrac{Gm^2}{L^2}$, the length of the sides of the square is:",
+      "options": [
+        "$\\dfrac{L}{2}$",
+        "$4L$",
+        "$3L$",
+        "$2L$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Let the side length of the square be $a$. The two adjacent masses exert equal forces $\\frac{Gm^2}{a^2}$ perpendicular to each other, giving resultant $\\frac{\\sqrt{2}Gm^2}{a^2}$ along the diagonal. Adding the force from the diagonally opposite mass at distance $\\sqrt{2}a$:</p>$$F_{\\text{net}} = \\frac{\\sqrt{2}Gm^2}{a^2} + \\frac{Gm^2}{2a^2} = \\left(\\frac{2\\sqrt{2} + 1}{2}\\right)\\frac{Gm^2}{a^2}$$<p>Equating to the given expression:</p>$$\\frac{2\\sqrt{2} + 1}{2a^2} = \\frac{2\\sqrt{2} + 1}{32L^2} \\implies a^2 = 16L^2 \\implies a = 4L$$$$4L$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 22 Jan, 2025 (I)",
+      "questionHtml": "A small point of mass $m$ is placed at a distance $2R$ from the centre $O$ of a big uniform solid sphere of mass $M$ and radius $R$. The gravitational force on $m$ due to $M$ is $F_1$. A spherical part of radius $R/3$ is removed from the big sphere as shown in the figure and the gravitational force on $m$ due to remaining part of $M$ is found to be $F_2$. The value of ratio $F_1 : F_2$ is:<br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$12 : 11$",
+        "$11 : 10$",
+        "$12 : 9$",
+        "$16 : 9$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The force due to the complete solid sphere at distance $2R$ is:</p>$$F_1 = \\frac{GMm}{(2R)^2} = \\frac{GMm}{4R^2}$$<p>The removed cavity has radius $\\frac{R}{3}$, so its mass is $m_c = M\\left(\\frac{R/3}{R}\\right)^3 = \\frac{M}{27}$. Its centre is at $\\frac{2R}{3}$ from $O$, so its distance from $P$ is $2R - \\frac{2R}{3} = \\frac{4R}{3}$.</p>$$F_{\\text{cavity}} = \\frac{G(M/27)m}{(4R/3)^2} = \\frac{GMm}{48R^2}$$$$F_2 = F_1 - F_{\\text{cavity}} = \\frac{GMm}{R^2}\\left(\\frac{1}{4} - \\frac{1}{48}\\right) = \\frac{11}{48}\\frac{GMm}{R^2}$$$$F_1 : F_2 = \\frac{12}{48} : \\frac{11}{48} = 12 : 11$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 27 Jun, 2022 (II)",
+      "questionHtml": "Four spheres each of mass $m$ form a square of side $d$ (as shown in figure). A fifth sphere of mass $M$ is situated at the centre of the square. The total gravitational potential energy of the system is:<br><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$-\\dfrac{Gm}{d}\\left[(4 + \\sqrt{2})m + 4\\sqrt{2}M\\right]$",
+        "$-\\dfrac{Gm}{d}\\left[(4 + \\sqrt{2})M + 4\\sqrt{2}m\\right]$",
+        "$-\\dfrac{Gm}{d}\\left[3m^2 + 4\\sqrt{2}M\\right]$",
+        "$-\\dfrac{Gm}{d}\\left[6m^2 + 4\\sqrt{2}M\\right]$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Sum the pairwise gravitational potential energies: $4$ side pairs ($d$), $2$ diagonal pairs ($\\sqrt{2}d$), and $4$ corner–centre pairs ($d/\\sqrt{2}$).</p>$$U = -4\\frac{Gm^2}{d} - 2\\frac{Gm^2}{\\sqrt{2}d} - 4\\frac{GMm}{d/\\sqrt{2}}$$$$U = -\\frac{Gm}{d}\\left[(4 + \\sqrt{2})m + 4\\sqrt{2}M\\right]$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "Acceleration due to gravity on the surface of earth is $g$. If the diameter of earth is reduced to one third of its original value and mass remains unchanged, then the acceleration due to gravity on the surface of the earth is ________ $g$.",
+      "correctAnswer": 9,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Acceleration due to gravity at the surface is $g = \\frac{GM}{R^2}$. Reducing diameter to one-third reduces $R$ to $\\frac{R}{3}$:</p>$$g' = \\frac{GM}{(R/3)^2} = 9\\frac{GM}{R^2} = 9g$$$$9$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (II)",
+      "questionHtml": "Assuming the earth to be a sphere of uniform mass density, a body weighed $300\\text{ N}$ on the surface of earth. How much would it weigh at $R/4$ depth under the surface of earth?",
+      "options": [
+        "$75\\text{ N}$",
+        "$300\\text{ N}$",
+        "$375\\text{ N}$",
+        "$225\\text{ N}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>At depth $d = \\frac{R}{4}$ inside a uniform sphere, weight varies linearly with distance from the centre:</p>$$W_d = W\\left(1 - \\frac{d}{R}\\right) = 300\\left(1 - \\frac{1}{4}\\right) = 300 \\times \\frac{3}{4} = 225\\text{ N}$$$$225\\text{ N}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (II)",
+      "questionHtml": "A $90\\text{ kg}$ body placed at $2R$ distance from the surface of earth experiences gravitational pull of: ($R$ = Radius of earth, $g = 10\\text{ m s}^{-2}$)",
+      "options": [
+        "$100\\text{ N}$",
+        "$300\\text{ N}$",
+        "$225\\text{ N}$",
+        "$120\\text{ N}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>At height $h = 2R$, the distance from the centre of earth is $r = R + 2R = 3R$.</p>$$F = mg\\left(\\frac{R}{R + h}\\right)^2 = 90 \\times 10 \\times \\left(\\frac{1}{3}\\right)^2 = \\frac{900}{9} = 100\\text{ N}$$$$100\\text{ N}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (I)",
+      "questionHtml": "At what distance above and below the surface of the earth will a body have the same weight? (Take radius of earth as $R$)",
+      "options": [
+        "$\\sqrt{5}R - R$",
+        "$\\dfrac{\\sqrt{3}R - R}{2}$",
+        "$\\dfrac{R}{2}$",
+        "$\\dfrac{\\sqrt{5}R - R}{2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Equating gravitational acceleration at height $h$ and depth $d = h$:</p>$$\\frac{g}{(1 + h/R)^2} = g\\left(1 - \\frac{h}{R}\\right)$$<p>Let $x = \\frac{h}{R}$. Then $(1 - x)(1 + x)^2 = 1$ expands to:</p>$$x(1 - x - x^2) = 0 \\implies x^2 + x - 1 = 0$$<p>Taking the positive root:</p>$$h = \\frac{\\sqrt{5}R - R}{2}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2023 (II)",
+      "questionHtml": "The acceleration due to gravity at height $h$ above the earth if $h \\ll R$ (Radius of earth) is given by:",
+      "options": [
+        "$g' = g\\left(1 - \\dfrac{h^2}{2R^2}\\right)$",
+        "$g' = g\\left(1 - \\dfrac{h}{2R}\\right)$",
+        "$g' = g\\left(1 - \\dfrac{2h}{R}\\right)$",
+        "$g' = g\\left(1 - \\dfrac{2h^2}{R^2}\\right)$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Expand using the binomial approximation for $h \\ll R$:</p>$$g' = g\\left(1 + \\frac{h}{R}\\right)^{-2} \\approx g\\left(1 - \\frac{2h}{R}\\right)$$$$g' = g\\left(1 - \\frac{2h}{R}\\right)$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 02 Apr, 2025 (II)",
+      "questionHtml": "A satellite of mass $1000\\text{ kg}$ is launched to revolve around the earth in an orbit at a height of $270\\text{ km}$ from the earth's surface. Kinetic energy of the satellite in this orbit is ________ $\\times 10^{10}\\text{ J}$. (Mass of earth $= 6 \\times 10^{24}\\text{ kg}$, Radius of earth $= 6.4 \\times 10^6\\text{ m}$, Gravitational constant $= 6.67 \\times 10^{-11}\\text{ N m}^2\\text{ kg}^{-2}$)",
+      "correctAnswer": 3,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The orbital radius is $r = R + h = 6.4 \\times 10^6 + 0.27 \\times 10^6 = 6.67 \\times 10^6\\text{ m}$.</p>$$K = \\frac{GMm}{2r} = \\frac{(6.67 \\times 10^{-11})(6 \\times 10^{24})(1000)}{2(6.67 \\times 10^6)} = 3 \\times 10^{10}\\text{ J}$$$$3$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "Two planets, $A$ and $B$ are orbiting a common star in circular orbits of radii $R_A$ and $R_B$, respectively, with $R_B = 2R_A$. The planet $B$ is $4\\sqrt{2}$ times more massive than planet $A$. The ratio $\\left(\\dfrac{L_B}{L_A}\\right)$ of angular momentum ($L_B$) of planet $B$ to that of planet $A$ ($L_A$) is closest to integer ________.",
+      "correctAnswer": 8,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For a planet in circular orbit of radius $R$, the orbital angular momentum is $L = m\\sqrt{G M_{\\text{star}} R}$.</p>$$\\frac{L_B}{L_A} = \\frac{m_B}{m_A}\\sqrt{\\frac{R_B}{R_A}} = 4\\sqrt{2} \\times \\sqrt{2} = 8$$$$8$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "A satellite is launched into a circular orbit of radius $R$ around the earth. A second satellite is launched into an orbit of radius $1.03R$. The time period of revolution of the second satellite is larger than the first one approximately by:",
+      "options": [
+        "$9\\%$",
+        "$3\\%$",
+        "$4.5\\%$",
+        "$2.5\\%$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By Kepler's third law, $T \\propto R^{3/2}$. For a small fractional change $\\frac{\\Delta R}{R} = 3\\%$:</p>$$\\frac{\\Delta T}{T} \\approx \\frac{3}{2}\\frac{\\Delta R}{R} = \\frac{3}{2}(3\\%) = 4.5\\%$$$$4.5\\%$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 09 Apr, 2024 (II)",
+      "questionHtml": "A satellite of $10^3\\text{ kg}$ mass is revolving in a circular orbit of radius $2R$. If $\\dfrac{10^4 R}{6}\\text{ J}$ energy is supplied to the satellite, it would revolve in a new circular orbit of radius (use $g = 10\\text{ m/s}^2$, $R$ = radius of earth):",
+      "options": [
+        "$2.5R$",
+        "$3R$",
+        "$4R$",
+        "$6R$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The total mechanical energy of a satellite in circular orbit of radius $r$ is $E = -\\frac{mgR^2}{2r}$.</p>$$E_i = -\\frac{10^3 \\times 10 \\times R^2}{4R} = -2500R$$$$E_f = E_i + \\Delta E = -2500R + \\frac{10000R}{6} = -\\frac{5000R}{6}$$<p>Equating to $-\\frac{mgR^2}{2r_f}$:</p>$$\\frac{10^4 R^2}{2r_f} = \\frac{5000R}{6} \\implies r_f = 6R$$$$6R$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2024 (II)",
+      "questionHtml": "Two satellites $A$ and $B$ go round a planet in circular orbits having radii $4R$ and $R$ respectively. If the speed of $A$ is $3v$, the speed of $B$ will be:",
+      "options": [
+        "$3v$",
+        "$6v$",
+        "$\\dfrac{4}{3}v$",
+        "$12v$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Orbital speed varies as $v = \\sqrt{\\frac{GM}{r}} \\propto \\frac{1}{\\sqrt{r}}$:</p>$$\\frac{v_B}{v_A} = \\sqrt{\\frac{R_A}{R_B}} = \\sqrt{\\frac{4R}{R}} = 2 \\implies v_B = 2(3v) = 6v$$$$6v$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (II)",
+      "questionHtml": "Correct formula for height of a satellite from earth's surface is:",
+      "options": [
+        "$\\left(\\dfrac{T^2 R^2}{4\\pi^2 g}\\right)^{1/3} - R$",
+        "$\\left(\\dfrac{T^2 R^2 g}{4\\pi^2}\\right)^{1/3} - R$",
+        "$\\left(\\dfrac{T^2 R^2 g}{4\\pi^2}\\right)^{-1/3} + R$",
+        "$\\left(\\dfrac{T^2 R^2 g}{4\\pi}\\right)^{1/2} - R$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By Kepler's third law with $GM = gR^2$:</p>$$T^2 = \\frac{4\\pi^2 (R + h)^3}{gR^2} \\implies R + h = \\left(\\frac{T^2 R^2 g}{4\\pi^2}\\right)^{1/3}$$$$h = \\left(\\frac{T^2 R^2 g}{4\\pi^2}\\right)^{1/3} - R$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 01 Feb, 2024 (II)",
+      "questionHtml": "A light planet is revolving around a massive star in a circular orbit of radius $R$ with a period of revolution $T$. If the force of attraction between planet and star is proportional to $R^{-3/2}$, then choose the correct option:",
+      "options": [
+        "$T^2 \\propto R^{5/2}$",
+        "$T^2 \\propto R^{7/2}$",
+        "$T^2 \\propto R^{3/2}$",
+        "$T^2 \\propto R^3$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The gravitational force supplies the centripetal force:</p>$$m\\omega^2 R \\propto R^{-3/2} \\implies \\left(\\frac{2\\pi}{T}\\right)^2 \\propto R^{-5/2}$$$$T^2 \\propto R^{5/2}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2025 (II)",
+      "questionHtml": "An object is kept at rest at a distance of $3R$ above the earth's surface where $R$ is earth's radius. The minimum speed with which it must be projected so that it does not return to earth is: (Assume $M$ = mass of earth, $G$ = Universal gravitational constant)",
+      "options": [
+        "$\\sqrt{\\dfrac{GM}{2R}}$",
+        "$\\sqrt{\\dfrac{GM}{R}}$",
+        "$\\sqrt{\\dfrac{3GM}{R}}$",
+        "$\\sqrt{\\dfrac{2GM}{R}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>At height $h = 3R$, the distance from the centre is $r = 4R$. By conservation of energy, total energy must be zero to just escape:</p>$$\\frac{1}{2}mv^2 - \\frac{GMm}{4R} = 0 \\implies v = \\sqrt{\\frac{GM}{2R}}$$$$\\sqrt{\\frac{GM}{2R}}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "Earth has mass $8$ times and radius $2$ times that of a planet. If the escape velocity from the earth is $11.2\\text{ km/s}$, the escape velocity in $\\text{km/s}$ from the planet will be:",
+      "options": [
+        "$2.8$",
+        "$11.2$",
+        "$5.6$",
+        "$8.4$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Escape velocity is $v_e = \\sqrt{\\frac{2GM}{R}} \\propto \\sqrt{\\frac{M}{R}}$:</p>$$\\frac{v_p}{v_e} = \\sqrt{\\frac{M_p}{M_e}\\cdot\\frac{R_e}{R_p}} = \\sqrt{\\frac{1}{8} \\times 2} = \\frac{1}{2}$$$$v_p = \\frac{11.2}{2} = 5.6\\text{ km/s}$$$$5.6$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).<br>Assertion (A): The radius vector from the Sun to a planet sweeps out equal areas in equal intervals of time and thus areal velocity of planet is constant.<br>Reason (R): For a central force field the angular momentum is a constant.<br>In the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "Both A and R are correct and R is the correct explanation of A",
+        "Both A and R are correct but R is not the correct explanation of A",
+        "A is correct but R is not correct",
+        "A is not correct but R is correct"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Areal velocity is related to angular momentum $L$ by:</p>$$\\frac{dA}{dt} = \\frac{L}{2m}$$<p>Because the gravitational force is central, torque about the Sun is zero, so $L$ is constant and hence areal velocity is constant. Both (A) and (R) are correct and (R) correctly explains (A).</p>$$\\text{Both (A) and (R) are correct and (R) is the correct explanation of (A)}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 25 Jul, 2021 (I)",
+      "questionHtml": "The minimum and maximum distances of a planet revolving around the Sun are $x_1$ and $x_2$. If the minimum speed of the planet on its trajectory is $v_0$, then its maximum speed will be:",
+      "options": [
+        "$\\dfrac{v_0 x_1^2}{x_2^2}$",
+        "$\\dfrac{v_0 x_2^2}{x_1^2}$",
+        "$\\dfrac{v_0 x_1}{x_2}$",
+        "$\\dfrac{v_0 x_2}{x_1}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Minimum speed occurs at maximum distance $x_2$ and maximum speed occurs at minimum distance $x_1$. By conservation of angular momentum about the Sun:</p>$$m v_{\\max} x_1 = m v_0 x_2 \\implies v_{\\max} = \\frac{v_0 x_2}{x_1}$$$$\\frac{v_0 x_2}{x_1}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 25 Jan, 2023 (I)",
+      "questionHtml": "Assume that the earth is a solid sphere of uniform density and a tunnel is dug along its diameter throughout the earth. It is found that when a particle is released in this tunnel, it executes a simple harmonic motion. The mass of the particle is $100\\text{ g}$. The time period of the motion of the particle will be (approximately): (take $g = 10\\text{ m s}^{-2}$, radius of earth $= 6400\\text{ km}$)",
+      "options": [
+        "$24\\text{ hours}$",
+        "$1\\text{ hour }24\\text{ minutes}$",
+        "$1\\text{ hour }40\\text{ minutes}$",
+        "$12\\text{ hours}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The restoring force at displacement $x$ from the centre is $F = -\\frac{mg}{R}x$, giving $\\omega = \\sqrt{\\frac{g}{R}}$.</p>$$T = 2\\pi\\sqrt{\\frac{R}{g}} = 2\\pi\\sqrt{\\frac{6.4 \\times 10^6}{10}} = 2\\pi \\times 800 \\approx 5026.5\\text{ s}$$$$T \\approx 83.8\\text{ minutes} \\approx 1\\text{ hour }24\\text{ minutes}$$"
+    }
+  ]
+}
