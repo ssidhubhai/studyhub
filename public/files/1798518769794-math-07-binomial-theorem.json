@@ -1,0 +1,343 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-07-binomial-theorem",
+  "title": "07. Binomial Theorem",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Binomial Theorem",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Binomial Theorem"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (8 Apr Shift 2)",
+      "questionHtml": "The number of integral terms in the expansion of $\\left(5^{\\frac{1}{2}} + 7^{\\frac{1}{8}}\\right)^{1016}$ is",
+      "options": [
+        "$127$",
+        "$130$",
+        "$129$",
+        "$128$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Writing the general term of the expansion:</p>$$T_{r+1} = {}^{1016}C_r \\left(5^{\\frac{1}{2}}\\right)^{1016-r}\\left(7^{\\frac{1}{8}}\\right)^r = {}^{1016}C_r \\cdot 5^{\\frac{1016-r}{2}} \\cdot 7^{\\frac{r}{8}}$$<p>For the term to be integral, both exponents must be non-negative integers with $0 \\le r \\le 1016$:</p>$$r \\text{ must be a multiple of } \\operatorname{lcm}(2, 8) = 8$$<p>Note that when $r$ is a multiple of $8$, $1016 - r$ is automatically even since $1016 = 8 \\times 127$.</p>$$r \\in \\{0, 8, 16, \\dots, 1016\\} \\implies \\text{Number of terms} = \\frac{1016}{8} + 1$$$$128$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "In the expansion of $\\left(\\sqrt[3]{2} + \\frac{1}{\\sqrt[3]{3}}\\right)^n,\\; n \\in \\mathbb{N}$, if the ratio of $15^{\\text{th}}$ term from the beginning to the $15^{\\text{th}}$ term from the end is $\\frac{1}{6}$, then the value of ${}^nC_3$ is:",
+      "options": [
+        "$4060$",
+        "$1040$",
+        "$2300$",
+        "$4960$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Expressing the $15^{\\text{th}}$ term from the beginning and the $15^{\\text{th}}$ term from the end:</p>$$\\frac{T_{15}}{T'_{15}} = \\frac{{}^nC_{14}\\left(2^{1/3}\\right)^{n-14}\\left(3^{-1/3}\\right)^{14}}{{}^nC_{14}\\left(2^{1/3}\\right)^{14}\\left(3^{-1/3}\\right)^{n-14}} = \\frac{1}{6}$$<p>Simplifying the powers of $2$ and $3$:</p>$$2^{\\frac{n-28}{3}} \\cdot 3^{\\frac{n-28}{3}} = 6^{-1} \\implies 6^{\\frac{n-28}{3}} = 6^{-1}$$<p>Equating the exponents to find $n$:</p>$$\\frac{n - 28}{3} = -1 \\implies n = 25$$<p>Evaluating ${}^nC_3$ at $n = 25$:</p>$${}^{25}C_3 = \\frac{25 \\times 24 \\times 23}{6} = 2300$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (2 Apr Shift 1)",
+      "questionHtml": "The term independent of $x$ in the expansion of $\\left(\\frac{(x+1)}{(x^{2/3}+1-x^{1/3})} - \\frac{(x-1)}{(x-x^{1/2})}\\right)^{10},\\; x > 1$ is:",
+      "options": [
+        "$210$",
+        "$150$",
+        "$240$",
+        "$120$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Simplifying each fraction using $a^3 + b^3$ and $a^2 - b^2$ identities:</p>$$\\frac{x+1}{x^{2/3} + 1 - x^{1/3}} = \\frac{(x^{1/3}+1)(x^{2/3}-x^{1/3}+1)}{x^{2/3}-x^{1/3}+1} = x^{1/3} + 1$$<p>Simplifying the second fraction:</p>$$\\frac{x-1}{x - x^{1/2}} = \\frac{(x^{1/2}-1)(x^{1/2}+1)}{x^{1/2}(x^{1/2}-1)} = 1 + x^{-1/2}$$<p>Subtracting gives the reduced binomial expression:</p>$$\\left(x^{1/3} + 1 - (1 + x^{-1/2})\\right)^{10} = \\left(x^{1/3} - x^{-1/2}\\right)^{10}$$<p>Setting the exponent of $x$ in the general term $T_{r+1} = {}^{10}C_r (-1)^r x^{\\frac{10-r}{3} - \\frac{r}{2}}$ to zero:</p>$$\\frac{10-r}{3} - \\frac{r}{2} = 0 \\implies 20 - 2r - 3r = 0 \\implies r = 4$$<p>Substituting $r = 4$ gives the constant term:</p>$${}^{10}C_4 (-1)^4 = \\frac{10 \\times 9 \\times 8 \\times 7}{24} = 210$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (22 Jan Shift 2)",
+      "questionHtml": "Let $\\alpha, \\beta, \\gamma$ and $\\delta$ be the coefficients of $x^7, x^5, x^3$ and $x$ respectively in the expansion of $\\left(x + \\sqrt{x^3-1}\\right)^5 + \\left(x - \\sqrt{x^3-1}\\right)^5,\\; x > 1$. If $u$ and $v$ satisfy the equations $\\alpha u + \\beta v = 18$ and $\\gamma u + \\delta v = 20$, then $u + v$ equals:",
+      "options": [
+        "$5$",
+        "$3$",
+        "$4$",
+        "$8$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Applying $(A+B)^5 + (A-B)^5 = 2\\left({}^5C_0 A^5 + {}^5C_2 A^3 B^2 + {}^5C_4 A B^4\\right)$:</p>$$2\\left[x^5 + 10x^3(x^3-1) + 5x(x^3-1)^2\\right]$$<p>Expanding and collecting like powers of $x$:</p>$$2\\left[x^5 + 10x^6 - 10x^3 + 5x(x^6 - 2x^3 + 1)\\right] = 10x^7 + 20x^6 + 2x^5 - 20x^4 - 20x^3 + 10x$$<p>Reading off the required coefficients:</p>$$\\alpha = 10,\\quad \\beta = 2,\\quad \\gamma = -20,\\quad \\delta = 10$$<p>Solving the linear system $10u + 2v = 18$ and $-20u + 10v = 20$:</p>$$5u + v = 9 \\quad \\text{and} \\quad -2u + v = 2 \\implies 7u = 7 \\implies u = 1,\\; v = 4$$<p>Adding $u$ and $v$:</p>$$u + v = 5$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 2)",
+      "questionHtml": "The sum of the coefficient of $x^{2/3}$ and $x^{-2/5}$ in the binomial expansion of $\\left(x^{2/3} + \\frac{1}{2}x^{-2/5}\\right)^9$ is",
+      "options": [
+        "$\\frac{21}{4}$",
+        "$\\frac{63}{16}$",
+        "$\\frac{19}{4}$",
+        "$\\frac{69}{16}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Writing the general term of the expansion:</p>$$T_{r+1} = {}^9C_r \\left(\\frac{1}{2}\\right)^r x^{\\frac{2}{3}(9-r) - \\frac{2}{5}r} = {}^9C_r \\left(\\frac{1}{2}\\right)^r x^{6 - \\frac{16}{15}r}$$<p>Finding $r$ for the $x^{2/3}$ term:</p>$$6 - \\frac{16}{15}r = \\frac{2}{3} \\implies \\frac{16}{15}r = \\frac{16}{3} \\implies r = 5$$<p>Finding $r$ for the $x^{-2/5}$ term:</p>$$6 - \\frac{16}{15}r = -\\frac{2}{5} \\implies \\frac{16}{15}r = \\frac{32}{5} \\implies r = 6$$<p>Summing the two coefficients:</p>$${}^9C_5 \\left(\\frac{1}{2}\\right)^5 + {}^9C_6 \\left(\\frac{1}{2}\\right)^6 = \\frac{126}{32} + \\frac{84}{64} = \\frac{63}{16} + \\frac{21}{16} = \\frac{21}{4}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 1)",
+      "questionHtml": "The coefficient of $x^{70}$ in $x^2(1+x)^{98} + x^3(1+x)^{97} + x^4(1+x)^{96} + \\dots + x^{54}(1+x)^{46}$ is ${}^{99}C_p - {}^{46}C_q$. Then a possible value of $p + q$ is:",
+      "options": [
+        "$55$",
+        "$83$",
+        "$61$",
+        "$68$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The series is a finite geometric progression with first term $x^2(1+x)^{98}$, common ratio $\\frac{x}{1+x}$, and $53$ terms:</p>$$S = x^2(1+x)^{98}\\cdot\\frac{1 - \\left(\\frac{x}{1+x}\\right)^{53}}{1 - \\frac{x}{1+x}} = x^2(1+x)^{99} - x^{55}(1+x)^{46}$$<p>Extracting the coefficient of $x^{70}$ from both terms:</p>$$\\text{Coeff. of } x^{70} = {}^{99}C_{68} - {}^{46}C_{15}$$<p>Comparing with ${}^{99}C_p - {}^{46}C_q$ gives $p = 68$ and $q = 15$:</p>$$p + q = 68 + 15 = 83$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (05 Apr Shift 1)",
+      "questionHtml": "If the constant term in the expansion of $(1 + 2x - 3x^3)\\left(\\frac{3}{2}x^2 - \\frac{1}{3x}\\right)^9$ is $p$, then $108p$ is equal to",
+      "correctAnswer": 54,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Writing the general term of $\\left(\\frac{3}{2}x^2 - \\frac{1}{3x}\\right)^9$:</p>$$T_{r+1} = {}^9C_r \\left(\\frac{3}{2}\\right)^{9-r}\\left(-\\frac{1}{3}\\right)^r x^{18 - 3r}$$<p>The constant term receives contributions from $x^0$ (times $1$), $x^{-1}$ (times $2x$), and $x^{-3}$ (times $-3x^3$):</p>$$18 - 3r = 0 \\implies r = 6;\\quad 18 - 3r = -1 \\text{ (no integer } r\\text{)};\\quad 18 - 3r = -3 \\implies r = 7$$<p>Evaluating $p$ from $r = 6$ and $r = 7$:</p>$$p = {}^9C_6 \\left(\\frac{3}{2}\\right)^3\\left(-\\frac{1}{3}\\right)^6 - 3 \\cdot {}^9C_7 \\left(\\frac{3}{2}\\right)^2\\left(-\\frac{1}{3}\\right)^7$$<p>Simplifying the two terms:</p>$$p = 84 \\cdot \\frac{1}{8 \\cdot 27} + 3 \\cdot 36 \\cdot \\frac{1}{4 \\cdot 243} = \\frac{7}{18} + \\frac{1}{9} = \\frac{1}{2}$$<p>Multiplying by $108$:</p>$$108p = 108 \\times \\frac{1}{2} = 54$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (27 Jan Shift 2)",
+      "questionHtml": "The coefficient of $x^{2012}$ in the expansion of $(1-x)^{2008}(1+x+x^2)^{2007}$ is equal to ________.",
+      "correctAnswer": 0,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Pairing $(1-x)$ with $(1+x+x^2)$ using $1 - x^3 = (1-x)(1+x+x^2)$:</p>$$(1-x)^{2008}(1+x+x^2)^{2007} = (1-x)(1-x^3)^{2007}$$<p>The expansion of $(1-x^3)^{2007}$ contains only powers of $x$ that are multiples of $3$, so $(1-x)(1-x^3)^{2007}$ contains only powers of the form $3k$ or $3k+1$:</p>$$2012 = 3(670) + 2 \\equiv 2 \\pmod{3}$$<p>Therefore, no term with $x^{2012}$ exists in the expansion:</p>$$0$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 1)",
+      "questionHtml": "For some $n \\ne 10$, let the coefficients of the $5^{\\text{th}}$, $6^{\\text{th}}$ and $7^{\\text{th}}$ terms in the binomial expansion of $(1+x)^{n+4}$ be in A.P. Then the largest coefficient in the expansion of $(1+x)^{n+4}$ is:",
+      "options": [
+        "$20$",
+        "$10$",
+        "$35$",
+        "$70$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Let $m = n + 4$. The coefficients of $T_5, T_6, T_7$ are in A.P.:</p>$$2 \\cdot {}^mC_5 = {}^mC_4 + {}^mC_6$$<p>Dividing throughout by ${}^mC_5$ and simplifying:</p>$$2 = \\frac{5}{m-4} + \\frac{m-5}{6} \\implies 12(m-4) = 30 + (m-5)(m-4)$$<p>Rearranging into a quadratic in $m$:</p>$$m^2 - 21m + 98 = 0 \\implies (m - 7)(m - 14) = 0$$<p>Since $n \\ne 10$, we have $m = n + 4 \\ne 14$, so $m = 7$ ($n = 3$). The largest coefficient is the middle binomial coefficient:</p>$${}^7C_3 = {}^7C_4 = \\frac{7 \\times 6 \\times 5}{6} = 35$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2022 (28 Jul Shift 2)",
+      "questionHtml": "Let the coefficients of the middle terms in the expansion of $\\left(\\frac{1}{\\sqrt{6}} + \\beta x\\right)^4$, $(1 - 3\\beta x)^2$ and $\\left(1 - \\frac{\\beta}{2}x\\right)^6$, $\\beta > 0$, respectively form the first three terms of an A.P. If $d$ is the common difference of this A.P., then $50 - \\frac{2d}{\\beta^2}$ is equal to ________.",
+      "correctAnswer": 57,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Finding the middle-term coefficient of each of the three expansions:</p>$$a_1 = {}^4C_2\\left(\\frac{1}{\\sqrt{6}}\\right)^2\\beta^2 = \\beta^2,\\qquad a_2 = {}^2C_1(-3\\beta) = -6\\beta,\\qquad a_3 = {}^6C_3\\left(-\\frac{\\beta}{2}\\right)^3 = -\\frac{5}{2}\\beta^3$$<p>Applying the A.P. condition $2a_2 = a_1 + a_3$ and dividing by $\\beta > 0$:</p>$$-12\\beta = \\beta^2 - \\frac{5}{2}\\beta^3 \\implies 5\\beta^2 - 2\\beta - 24 = 0$$<p>Factoring to find the positive root:</p>$$(\\beta + 2)(5\\beta - 12) = 0 \\implies \\beta = \\frac{12}{5}$$<p>Computing the common difference $d = a_2 - a_1 = -6\\beta - \\beta^2$:</p>$$\\frac{2d}{\\beta^2} = \\frac{2(-6\\beta - \\beta^2)}{\\beta^2} = -\\frac{12}{\\beta} - 2 = -12 \\cdot \\frac{5}{12} - 2 = -7$$<p>Substituting into the required expression:</p>$$50 - \\frac{2d}{\\beta^2} = 50 - (-7) = 57$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "For an integer $n \\ge 2$, if the arithmetic mean of all coefficients in the binomial expansion of $(x+y)^{2n-3}$ is $16$, then the distance of the point $P(2n-1, n^2-4n)$ from the line $x + y = 8$ is:",
+      "options": [
+        "$\\sqrt{2}$",
+        "$2\\sqrt{2}$",
+        "$5\\sqrt{2}$",
+        "$3\\sqrt{2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The sum of all coefficients in $(x+y)^{2n-3}$ is $2^{2n-3}$ and there are $2n-2$ terms:</p>$$\\frac{2^{2n-3}}{2n-2} = 16 \\implies \\frac{2^{2n-4}}{n-1} = 2^4 \\implies 2^{2n-8} = n - 1$$<p>Checking integer values $n \\ge 2$ gives a unique solution:</p>$$n = 5 \\implies 2^{2} = 4 = 5 - 1$$<p>Determining the coordinates of $P(2n-1, n^2-4n)$ at $n = 5$:</p>$$P = (9, 25 - 20) = (9, 5)$$<p>Computing the perpendicular distance from $P(9,5)$ to $x + y - 8 = 0$:</p>$$\\frac{|9 + 5 - 8|}{\\sqrt{1^2 + 1^2}} = \\frac{6}{\\sqrt{2}} = 3\\sqrt{2}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (3 Apr Shift 2)",
+      "questionHtml": "Let $(1 + x + x^2)^{10} = a_0 + a_1x + a_2x^2 + \\dots + a_{20}x^{20}$. If $(a_1 + a_3 + a_5 + \\dots + a_{19}) - 11a_2 = 121k$, then $k$ is equal to ________.",
+      "correctAnswer": 239,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Substituting $x = 1$ and $x = -1$ into the identity:</p>$$a_0 + a_1 + a_2 + \\dots + a_{20} = 3^{10},\\qquad a_0 - a_1 + a_2 - \\dots + a_{20} = 1^{10} = 1$$<p>Subtracting the second equation from the first and dividing by $2$:</p>$$a_1 + a_3 + a_5 + \\dots + a_{19} = \\frac{3^{10} - 1}{2} = \\frac{59049 - 1}{2} = 29524$$<p>Finding $a_2$, the coefficient of $x^2$ in $(1 + x + x^2)^{10}$:</p>$$a_2 = {}^{10}C_1 + {}^{10}C_2 = 10 + 45 = 55$$<p>Substituting into the given equation:</p>$$121k = 29524 - 11(55) = 29524 - 605 = 28919 \\implies k = \\frac{28919}{121} = 239$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (30 Jan Shift 2)",
+      "questionHtml": "Suppose $28-p,\\; p,\\; 70-\\alpha,\\; \\alpha$ are the coefficient of four consecutive terms in the expansion of $(1+x)^n$. Then the value of $2\\alpha - 3p$ equals",
+      "options": [
+        "$7$",
+        "$10$",
+        "$4$",
+        "$6$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let the four consecutive binomial coefficients be ${}^nC_r, {}^nC_{r+1}, {}^nC_{r+2}, {}^nC_{r+3}$. Using Pascal's identity on the first two and last two terms:</p>$${}^{n+1}C_{r+1} = {}^nC_r + {}^nC_{r+1} = (28-p) + p = 28$$$${}^{n+1}C_{r+3} = {}^nC_{r+2} + {}^nC_{r+3} = (70-\\alpha) + \\alpha = 70$$<p>Since ${}^8C_2 = 28$ and ${}^8C_4 = 70$, we identify $n + 1 = 8 \\implies n = 7$ and $r + 1 = 2 \\implies r = 1$.</p>$$p = {}^7C_2 = 21,\\qquad \\alpha = {}^7C_4 = 35$$<p>Evaluating $2\\alpha - 3p$:</p>$$2(35) - 3(21) = 70 - 63 = 7$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (27 Jan Shift 1)",
+      "questionHtml": "${}^{n-1}C_r = (k^2 - 8)\\,{}^nC_{r+1}$ if and only if:",
+      "options": [
+        "$2\\sqrt{2} < k \\le 3$",
+        "$2\\sqrt{3} < k \\le 3\\sqrt{2}$",
+        "$2\\sqrt{3} < k < 3\\sqrt{3}$",
+        "$2\\sqrt{2} < k < 2\\sqrt{3}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Using the identity ${}^nC_{r+1} = \\frac{n}{r+1}\\,{}^{n-1}C_r$:</p>$$k^2 - 8 = \\frac{{}^{n-1}C_r}{{}^nC_{r+1}} = \\frac{r+1}{n}$$<p>For the binomial coefficient ${}^{n-1}C_r$ to be valid, $0 \\le r \\le n - 1$, which implies $1 \\le r + 1 \\le n$:</p>$$0 < \\frac{r+1}{n} \\le 1 \\implies 0 < k^2 - 8 \\le 1$$<p>Solving the inequality for positive $k$:</p>$$8 < k^2 \\le 9 \\implies 2\\sqrt{2} < k \\le 3$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 2)",
+      "questionHtml": "The sum of the series $2 \\times 1 \\times {}^{20}C_4 - 3 \\times 2 \\times {}^{20}C_5 + 4 \\times 3 \\times {}^{20}C_6 - 5 \\times 4 \\times {}^{20}C_7 + \\dots + 18 \\times 17 \\times {}^{20}C_{20}$, is equal to",
+      "correctAnswer": 34,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Writing the series in sigma notation with $r = k + 2$:</p>$$S = \\sum_{r=2}^{18} (-1)^r r(r-1)\\,{}^{20}C_{r+2} = \\sum_{r=2}^{18} (-1)^r r(r-1)\\,{}^{20}C_{18-r}$$<p>Recognizing $S$ as the coefficient of $x^{18}$ in the product of $\\sum_{r=2}^{\\infty} (-1)^r r(r-1)x^r$ and $(1+x)^{20}$:</p>$$\\sum_{r=2}^{\\infty} (-1)^r r(r-1)x^r = x^2 \\frac{d^2}{dx^2}\\left(\\frac{1}{1+x}\\right) = \\frac{2x^2}{(1+x)^3}$$<p>Multiplying by $(1+x)^{20}$:</p>$$S = \\text{Coeff. of } x^{18} \\text{ in } 2x^2(1+x)^{17} = 2 \\cdot {}^{17}C_{16} = 2 \\times 17$$$$34$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (2 Apr Shift 2)",
+      "questionHtml": "If $\\sum_{r=0}^{10} \\left(\\frac{10^{r+1}-1}{10^r}\\right) \\cdot {}^{11}C_{r+1} = \\frac{\\alpha^{11}-11^{11}}{10^{10}}$, then $\\alpha$ is equal to:",
+      "options": [
+        "$15$",
+        "$11$",
+        "$24$",
+        "$20$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Splitting the fraction inside the summation:</p>$$S = \\sum_{r=0}^{10} \\left(10 - \\frac{1}{10^r}\\right){}^{11}C_{r+1} = 10\\sum_{r=0}^{10}{}^{11}C_{r+1} - 10\\sum_{r=0}^{10}{}^{11}C_{r+1}\\left(\\frac{1}{10}\\right)^{r+1}$$<p>Applying the binomial theorem to both sums (each starts at $k = r + 1 = 1$):</p>$$S = 10\\left(2^{11} - 1\\right) - 10\\left[\\left(1 + \\frac{1}{10}\\right)^{11} - 1\\right]$$<p>Simplifying and combining over the common denominator $10^{10}$:</p>$$S = 10 \\cdot 2^{11} - 10 \\cdot \\frac{11^{11}}{10^{11}} = \\frac{10^{11}\\cdot 2^{11} - 11^{11}}{10^{10}} = \\frac{20^{11} - 11^{11}}{10^{10}}$$<p>Comparing with $\\frac{\\alpha^{11} - 11^{11}}{10^{10}}$:</p>$$\\alpha = 20$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (22 Jan Shift 1)",
+      "questionHtml": "If $\\sum_{r=0}^{5} \\frac{{}^{11}C_{2r+1}}{2r+2} = \\frac{m}{n}$, $\\gcd(m, n) = 1$, then $m - n$ is equal to ________",
+      "correctAnswer": 2035,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Using the identity $\\frac{{}^nC_k}{k+1} = \\frac{1}{n+1}\\,{}^{n+1}C_{k+1}$ with $n = 11$ and $k = 2r + 1$:</p>$$\\sum_{r=0}^{5} \\frac{{}^{11}C_{2r+1}}{2r+2} = \\frac{1}{12}\\sum_{r=0}^{5} {}^{12}C_{2r+2}$$<p>Recognizing $\\sum_{r=0}^{5} {}^{12}C_{2r+2}$ as the sum of all even-indexed binomial coefficients excluding ${}^{12}C_0 = 1$:</p>$$\\frac{1}{12}\\left(2^{11} - 1\\right) = \\frac{2048 - 1}{12} = \\frac{2047}{12}$$<p>Since $\\gcd(2047, 12) = 1$, we have $m = 2047$ and $n = 12$:</p>$$m - n = 2047 - 12 = 2035$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 2)",
+      "questionHtml": "If in the expansion of $(1+x)^p(1-x)^q$, the coefficients of $x$ and $x^2$ are $1$ and $-2$, respectively, then $p^2 + q^2$ is equal to:",
+      "options": [
+        "$18$",
+        "$13$",
+        "$8$",
+        "$20$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Expanding both binomials up to the $x^2$ term:</p>$$(1+x)^p(1-x)^q = \\left(1 + px + \\frac{p(p-1)}{2}x^2 + \\dots\\right)\\left(1 - qx + \\frac{q(q-1)}{2}x^2 + \\dots\\right)$$<p>Equating the coefficient of $x$ to $1$:</p>$$p - q = 1 \\implies p = q + 1$$<p>Equating the coefficient of $x^2$ to $-2$:</p>$$\\frac{p(p-1)}{2} + \\frac{q(q-1)}{2} - pq = -2 \\implies \\frac{(p-q)^2 - (p+q)}{2} = -2$$<p>Substituting $p - q = 1$ gives $p + q$:</p>$$1 - (p+q) = -4 \\implies p + q = 5$$<p>Solving $p - q = 1$ and $p + q = 5$ gives $p = 3$ and $q = 2$:</p>$$p^2 + q^2 = 3^2 + 2^2 = 13$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (8 Apr Shift 2)",
+      "questionHtml": "The product of the last two digits of $(1919)^{1919}$ is",
+      "correctAnswer": 63,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Only the last two digits of the base affect the result modulo $100$, so we expand $(20-1)^{1919}$:</p>$$(1919)^{1919} \\equiv (19)^{1919} = (20 - 1)^{1919} \\pmod{100}$$<p>Every term with $20^2$ or higher is divisible by $100$, leaving only the last two terms:</p>$$(20 - 1)^{1919} \\equiv {}^{1919}C_1 (20)(-1)^{1918} + (-1)^{1919} = 1919 \\times 20 - 1 \\pmod{100}$$<p>Reducing modulo $100$:</p>$$19 \\times 20 - 1 = 380 - 1 = 379 \\equiv 79 \\pmod{100}$$<p>The last two digits are $7$ and $9$, so their product is:</p>$$7 \\times 9 = 63$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (30 Jan Shift 2)",
+      "questionHtml": "Let $x = (8\\sqrt{3} + 13)^{13}$ and $y = (7\\sqrt{2} + 9)^9$. If $[t]$ denotes the greatest integer $\\le t$, then",
+      "options": [
+        "$[x] + [y]$ is even",
+        "$[x]$ is odd but $[y]$ is even",
+        "$[x]$ is even but $[y]$ is odd",
+        "$[x]$ and $[y]$ are both odd"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $x' = (8\\sqrt{3} - 13)^{13}$. Since $(8\\sqrt{3})^2 = 192$ and $13^2 = 169$, we have $0 < 8\\sqrt{3} - 13 < 1$, so $0 < x' < 1$.</p>$$x - x' = (8\\sqrt{3}+13)^{13} - (8\\sqrt{3}-13)^{13} = 2\\left({}^{13}C_1(8\\sqrt{3})^{12}\\cdot 13 + \\dots + {}^{13}C_{13}\\cdot 13^{13}\\right)$$<p>Since every term inside the parentheses is an integer, $x - x'$ is an even integer; with $x = [x] + f_x$ and $0 < x' < 1$, we get $f_x = x'$ and $[x]$ is even.</p><p>Similarly, let $y' = (7\\sqrt{2} - 9)^9$. Since $(7\\sqrt{2})^2 = 98$ and $9^2 = 81$, we have $0 < 7\\sqrt{2} - 9 < 1$, so $0 < y' < 1$.</p>$$y - y' = (7\\sqrt{2}+9)^9 - (7\\sqrt{2}-9)^9 = 2\\left({}^9C_1(7\\sqrt{2})^8\\cdot 9 + \\dots + {}^9C_9\\cdot 9^9\\right) = \\text{even integer}$$<p>Therefore $[y]$ is also even, and hence:</p>$$[x] + [y] \\text{ is even}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uWdQnt79rXA"
+    }
+  ]
+}
