@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-04-chemical-bonding",
+  "title": "04. Chemical Bonding",
+  "subtitle": "20 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "Chemical Bonding",
+    "Inorganic Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 40,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Chemical Bonding"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (29 Jan Shift 2)",
+      "questionHtml": "Total number of non bonded electrons present in $\\mathrm{NO_2^-}$ ion based on Lewis theory is",
+      "correctAnswer": 12,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Total valence electrons in $\\mathrm{NO_2^-}$:</p>$$5 + 2(6) + 1 = 18$$<p>In the Lewis structure ($\\mathrm{O=N-O^-}$), there are $3$ shared bond pairs ($6$ bonding electrons). Remaining non-bonded electrons:</p>$$18 - 6 = 12$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 1)",
+      "questionHtml": "<p>Match the LIST-I with LIST-II</p><table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;margin:8px 0;'><thead><tr><th>List-I (Classification of molecules based on octet rule)</th><th>List-II (Example)</th></tr></thead><tbody><tr><td>A. Molecules obeying octet rule</td><td>I. $\\mathrm{NO}$, $\\mathrm{NO_2}$</td></tr><tr><td>B. Molecules with incomplete octet</td><td>II. $\\mathrm{BCl_3}$, $\\mathrm{AlCl_3}$</td></tr><tr><td>C. Molecules with incomplete octet with odd electron</td><td>III. $\\mathrm{H_2SO_4}$, $\\mathrm{PCl_5}$</td></tr><tr><td>D. Molecules with expanded octet</td><td>IV. $\\mathrm{CCl_4}$, $\\mathrm{CO_2}$</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A-IV, B-I, C-III, D-II",
+        "A-IV, B-II, C-I, D-III",
+        "A-II, B-IV, C-III, D-I",
+        "A-III, B-II, C-I, D-IV"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Classifying each pair by central-atom valence electron count:</p>$$\\mathrm{A \\to IV\\;(\\mathrm{CCl_4, CO_2}: 8\\,e^-), \\quad B \\to II\\;(\\mathrm{BCl_3, AlCl_3}: 6\\,e^-)}$$$$\\mathrm{C \\to I\\;(\\mathrm{NO, NO_2}: \\text{odd }e^-), \\quad D \\to III\\;(\\mathrm{H_2SO_4, PCl_5}: >8\\,e^-)}$$<p>Therefore the correct match is:</p>$$\\text{A-IV, B-II, C-I, D-III}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (31 Jan Shift 2)",
+      "questionHtml": "Which of the following is least ionic?",
+      "options": [
+        "$\\mathrm{BaCl_2}$",
+        "$\\mathrm{AgCl}$",
+        "$\\mathrm{KCl}$",
+        "$\\mathrm{CoCl_2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By Fajan's rules, cations with a pseudo-noble gas configuration ($d^{10}$) polarize the anion most strongly due to poor shielding by $d$-electrons. Since $\\mathrm{Ag^+}$ has a $[\\mathrm{Kr}]4d^{10}$ configuration, $\\mathrm{AgCl}$ has the maximum covalent character and is therefore the least ionic:</p>$$\\mathrm{AgCl}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2020 (05 Sep Shift 1)",
+      "questionHtml": "The potential energy curve for the $\\mathrm{H_2}$ molecule as a function of internuclear distance is:",
+      "options": [
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>As two $\\mathrm{H}$ atoms approach from infinity, attractive forces lower the potential energy until reaching a minimum at the equilibrium bond length ($74\\text{ pm}$). Closer approach causes strong internuclear repulsion, driving energy sharply upward:</p>$$\\text{Curve (2)}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (29 Jan Shift 1)",
+      "questionHtml": "The difference in energy between the actual structure and the lowest energy resonance structure for the given compound is:",
+      "options": [
+        "electromeric energy",
+        "resonance energy",
+        "ionization energy",
+        "hyperconjugation energy"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>By definition, the stabilization energy obtained by subtracting the energy of the resonance hybrid (actual structure) from that of the most stable canonical (lowest-energy resonance) structure is called:</p>$$\\text{resonance energy}$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 1)",
+      "questionHtml": "<p>Match the LIST-I with LIST-II.</p><table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;margin:8px 0;'><thead><tr><th>LIST-I (Molecule/ion)</th><th>LIST-II (Bond pair : lone pair on the central atom)</th></tr></thead><tbody><tr><td>A. $\\mathrm{ICl_2^-}$</td><td>I. $4 : 2$</td></tr><tr><td>B. $\\mathrm{H_2O}$</td><td>II. $4 : 1$</td></tr><tr><td>C. $\\mathrm{SO_2}$</td><td>III. $2 : 3$</td></tr><tr><td>D. $\\mathrm{XeF_4}$</td><td>IV. $2 : 2$</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A-IV, B-III, C-II, D-I",
+        "A-III, B-IV, C-II, D-I",
+        "A-III, B-IV, C-I, D-II",
+        "A-II, B-I, C-IV, D-III"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Counting bond pairs (including $\\pi$ bonds for $\\mathrm{SO_2}$ as used by the table) and lone pairs on each central atom:</p>$$\\mathrm{ICl_2^- \\to 2:3\\;(III), \\quad H_2O \\to 2:2\\;(IV), \\quad SO_2 \\to 4:1\\;(II), \\quad XeF_4 \\to 4:2\\;(I)}$$<p>Therefore the correct match is:</p>$$\\text{A-III, B-IV, C-II, D-I}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 2)",
+      "questionHtml": "<p>Given below are two statements:</p><p>Statement (I): for $\\mathrm{ClF_3}$, all three possible structures may be drawn as follows.</p><p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /></p><p>Statement (II): Structure III is most stable, as the orbitals having the lone pairs are axial, where the $\\mathrm{lp - bp}$ repulsion is minimum.</p><p>In the light of the above statements, choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "Statement I is incorrect but statement II is correct.",
+        "Statement I is correct but statement II is incorrect.",
+        "Both Statement I and statement II are correct.",
+        "Both Statement I and statement II are incorrect."
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>All three ways of placing two lone pairs on a trigonal bipyramidal framework (equatorial-equatorial, axial-equatorial, axial-axial) are correctly depicted, so Statement I is correct. However, by VSEPR theory, Structure I (both lone pairs in equatorial positions, giving only four $90^\\circ$ $\\mathrm{lp-bp}$ repulsions and no $90^\\circ$ $\\mathrm{lp-lp}$ repulsion) is most stable—not Structure III (which has six $90^\\circ$ $\\mathrm{lp-bp}$ repulsions). Thus:</p>$$\\text{Statement I is correct but Statement II is incorrect}$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (2 Apr Shift 1)",
+      "questionHtml": "A molecule with the formula $\\mathrm{AX_4Y}$ has all its elements from p-block. Element $\\mathrm{A}$ is rarest, monoatomic, non-radioactive from its group and has the lowest ionization enthalpy value among $\\mathrm{A}$, $\\mathrm{X}$ and $\\mathrm{Y}$. Elements $\\mathrm{X}$ and $\\mathrm{Y}$ have first and second highest electronegativity values respectively among all the known elements. The shape of the molecule is:",
+      "options": [
+        "Square pyramidal",
+        "Octahedral",
+        "Pentagonal planar",
+        "Trigonal bipyramidal"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Identifying the p-block elements: $\\mathrm{A} = \\mathrm{Xe}$ (rarest non-radioactive noble gas with lowest IE among the three), $\\mathrm{X} = \\mathrm{F}$ (highest EN), and $\\mathrm{Y} = \\mathrm{O}$ (second highest EN). Thus $\\mathrm{AX_4Y}$ is $\\mathrm{XeOF_4}$.</p><p>Counting electron domains on $\\mathrm{Xe}$:</p>$$\\text{Steric number} = 5\\text{ bond pairs} + 1\\text{ lone pair} = 6\\;(\\mathrm{sp^3d^2})$$<p>With $1$ lone pair on an octahedral arrangement, the molecular shape is:</p>$$\\text{Square pyramidal}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 2)",
+      "questionHtml": "The correct increasing order for bond angles among $\\mathrm{BF_3}$, $\\mathrm{PF_3}$ and $\\mathrm{ClF_3}$ is:",
+      "options": [
+        "$\\mathrm{BF_3} < \\mathrm{PF_3} < \\mathrm{ClF_3}$",
+        "$\\mathrm{ClF_3} < \\mathrm{PF_3} < \\mathrm{BF_3}$",
+        "$\\mathrm{PF_3} < \\mathrm{BF_3} < \\mathrm{ClF_3}$",
+        "$\\mathrm{BF_3} = \\mathrm{PF_3} < \\mathrm{ClF_3}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Comparing the VSEPR bond angles:</p>$$\\mathrm{ClF_3\\;(\\text{T-shaped}) \\approx 87.5^\\circ, \\quad PF_3\\;(\\text{pyramidal}) \\approx 97.8^\\circ, \\quad BF_3\\;(\\text{trigonal planar}) = 120^\\circ}$$<p>Increasing order of bond angles:</p>$$\\mathrm{ClF_3} < \\mathrm{PF_3} < \\mathrm{BF_3}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 2)",
+      "questionHtml": "In $\\mathrm{SO_2}$, $\\mathrm{NO_2^-}$ and $\\mathrm{N_3^-}$ the hybridizations at the central atom are respectively:",
+      "options": [
+        "$\\mathrm{sp^2}$, $\\mathrm{sp^2}$ and $\\mathrm{sp}$",
+        "$\\mathrm{sp^2}$, $\\mathrm{sp}$ and $\\mathrm{sp}$",
+        "$\\mathrm{sp^2}$, $\\mathrm{sp^2}$ and $\\mathrm{sp^2}$",
+        "$\\mathrm{sp}$, $\\mathrm{sp^2}$ and $\\mathrm{sp}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Finding steric numbers ($\\sigma$ bonds + lone pairs) at each central atom:</p>$$\\mathrm{SO_2}: 2 + 1 = 3\\;(\\mathrm{sp^2}), \\quad \\mathrm{NO_2^-}: 2 + 1 = 3\\;(\\mathrm{sp^2}), \\quad \\mathrm{N_3^-}: 2 + 0 = 2\\;(\\mathrm{sp})$$<p>Therefore the hybridizations are:</p>$$\\mathrm{sp^2,\\; sp^2 \\text{ and } sp}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 1)",
+      "questionHtml": "<p>Which of the following linear combination of atomic orbitals will lead to formation of molecular orbitals in homonuclear diatomic molecules [internuclear axis in $z$-direction]?</p><p>A. $2p_z$ and $2p_x$<br/>B. $2s$ and $2p_x$<br/>C. $3d_{xy}$ and $3d_{x^2 - y^2}$<br/>D. $2s$ and $2p_z$<br/>E. $2p_z$ and $3d_{x^2 - y^2}$</p><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A and B Only",
+        "D Only",
+        "E Only",
+        "C and D Only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>With the $z$-axis as the internuclear axis, only atomic orbitals of matching rotational symmetry combine with non-zero net overlap. Pairs A, B, C, and E have zero net overlap due to symmetry mismatch; only $2s$ and $2p_z$ share $\\sigma$ symmetry:</p>$$\\text{D Only}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (01 Feb Shift 2)",
+      "questionHtml": "<p>Given below are two statements:</p><p>Statement (I): A $\\pi$ bonding MO has lower electron density above and below the inter-nuclear axis.</p><p>Statement (II): The $\\pi^*$ antibonding MO has a node between the nuclei.</p><p>In light of the above statements, choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "Both Statement I and Statement II are false",
+        "Both Statement I and Statement II are true",
+        "Statement I is false but Statement II is true",
+        "Statement I is true but Statement II is false"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>A $\\pi$ bonding molecular orbital has <em>higher</em> electron density above and below the internuclear axis, so Statement I is false. A $\\pi^*$ antibonding MO has a nodal plane perpendicular to the axis between the two nuclei, so Statement II is true:</p>$$\\text{Statement I is false but Statement II is true}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (08 Apr Shift 2)",
+      "questionHtml": "Number of molecules having bond order $2$ from the following molecules is: $\\mathrm{C_2}$, $\\mathrm{O_2}$, $\\mathrm{Be_2}$, $\\mathrm{Li_2}$, $\\mathrm{Ne_2}$, $\\mathrm{N_2}$, $\\mathrm{He_2}$",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Computing bond orders from molecular orbital theory:</p>$$\\mathrm{C_2: 2, \\quad O_2: 2, \\quad Be_2: 0, \\quad Li_2: 1, \\quad Ne_2: 0, \\quad N_2: 3, \\quad He_2: 0}$$<p>Only $\\mathrm{C_2}$ and $\\mathrm{O_2}$ have bond order $2$, so the count is:</p>$$2$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "<p>Which of the following molecule(s) show/s paramagnetic behavior?</p><p>(A) $\\mathrm{O_2}$<br/>(B) $\\mathrm{N_2}$<br/>(C) $\\mathrm{F_2}$<br/>(D) $\\mathrm{S_2}$<br/>(E) $\\mathrm{Cl_2}$</p><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "B only",
+        "A & C only",
+        "A & E only",
+        "A & D only"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>By molecular orbital theory, $\\mathrm{O_2}$ and its valence-isoelectronic analogue $\\mathrm{S_2}$ each have two unpaired electrons in degenerate $\\pi^*$ antibonding orbitals (paramagnetic). $\\mathrm{N_2}$, $\\mathrm{F_2}$, and $\\mathrm{Cl_2}$ have all electrons paired (diamagnetic):</p>$$\\text{A \\& D only}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (09 Apr Shift 2)",
+      "questionHtml": "Total number of electrons present in ($\\pi^*$) molecular orbitals of $\\mathrm{O_2}$, $\\mathrm{O_2^+}$ and $\\mathrm{O_2^-}$ is",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Counting electrons in the $\\pi^*_{2p}$ antibonding orbitals of each species:</p>$$\\mathrm{O_2}: \\pi^{*1}_{2p_x}\\pi^{*1}_{2p_y}\\;(2), \\quad \\mathrm{O_2^+}: \\pi^{*1}_{2p_x}\\;(1), \\quad \\mathrm{O_2^-}: \\pi^{*2}_{2p_x}\\pi^{*1}_{2p_y}\\;(3)$$<p>Total electrons in $\\pi^*$ orbitals:</p>$$2 + 1 + 3 = 6$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (13 Apr Shift 1)",
+      "questionHtml": "In which of the following processes, the bond order increases and paramagnetic character changes to diamagnetic one?",
+      "options": [
+        "$\\mathrm{O_2 \\to O_2^+}$",
+        "$\\mathrm{O_2 \\to O_2^{2-}}$",
+        "$\\mathrm{NO \\to NO^+}$",
+        "$\\mathrm{N_2 \\to N_2^+}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Removing the single antibonding $\\pi^*$ electron from $\\mathrm{NO}$ ($15\\,e^-$, $\\text{BO} = 2.5$, paramagnetic) yields $\\mathrm{NO^+}$ ($14\\,e^-$, $\\text{BO} = 3.0$, diamagnetic):</p>$$\\mathrm{NO \\to NO^+}$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (27 Jan Shift 1)",
+      "questionHtml": "Sum of bond order of $\\mathrm{CO}$ and $\\mathrm{NO^+}$ is",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Both $\\mathrm{CO}$ and $\\mathrm{NO^+}$ are isoelectronic $14$-electron species, each having a bond order of $3$:</p>$$3 + 3 = 6$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (22 Jan Shift 2)",
+      "questionHtml": "Arrange the following compounds in increasing order of their dipole moment: $\\mathrm{HBr}$, $\\mathrm{H_2S}$, $\\mathrm{NF_3}$ and $\\mathrm{CHCl_3}$",
+      "options": [
+        "$\\mathrm{H_2S} < \\mathrm{HBr} < \\mathrm{NF_3} < \\mathrm{CHCl_3}$",
+        "$\\mathrm{NF_3} < \\mathrm{HBr} < \\mathrm{H_2S} < \\mathrm{CHCl_3}$",
+        "$\\mathrm{HBr} < \\mathrm{H_2S} < \\mathrm{NF_3} < \\mathrm{CHCl_3}$",
+        "$\\mathrm{CHCl_3} < \\mathrm{NF_3} < \\mathrm{HBr} < \\mathrm{H_2S}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>In $\\mathrm{NF_3}$, the lone pair dipole opposes the three $\\mathrm{N-F}$ bond dipoles, giving the lowest moment ($\\approx 0.24\\text{ D}$). Comparing the remaining molecules ($\\mathrm{HBr} \\approx 0.79\\text{ D}$, $\\mathrm{H_2S} \\approx 0.95\\text{ D}$, $\\mathrm{CHCl_3} \\approx 1.04\\text{ D}$):</p>$$\\mathrm{NF_3} < \\mathrm{HBr} < \\mathrm{H_2S} < \\mathrm{CHCl_3}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2024 (06 Apr Shift 1)",
+      "questionHtml": "<p>Number of molecules from the following which can exhibit hydrogen bonding is _____ (nearest integer)</p><p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /></p>",
+      "correctAnswer": 5,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Hydrogen bonding requires $\\mathrm{H}$ covalently bonded to $\\mathrm{F}$, $\\mathrm{O}$, or $\\mathrm{N}$. Among the $7$ given species, $\\mathrm{CH_3OH}$, $\\mathrm{H_2O}$, <em>o</em>-nitrophenol (intramolecular), $\\mathrm{HF}$, and $\\mathrm{NH_3}$ exhibit hydrogen bonding, whereas $\\mathrm{C_2H_6}$ and $\\mathrm{C_6H_6}$ do not:</p>$$5$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (04 Apr Shift 2)",
+      "questionHtml": "<p>The correct statement/s about Hydrogen bonding is/are</p><p>A. Hydrogen bonding exists when $\\mathrm{H}$ is covalently bonded to the highly electro negative atom.<br/>B. Intermolecular H bonding is present in o-nitro phenol<br/>C. Intramolecular H bonding is present in $\\mathrm{HF}$.<br/>D. The magnitude of H bonding depends on the physical state of the compound.<br/>E. H-bonding has powerful effect on the structure and properties of compounds</p><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A, B, D only",
+        "A, D, E only",
+        "A only",
+        "A, B, C only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Statements A, D, and E are true. Statement B is false because <em>o</em>-nitrophenol exhibits <em>intramolecular</em> H-bonding, and Statement C is false because $\\mathrm{HF}$ exhibits <em>intermolecular</em> H-bonding:</p>$$\\text{A, D, E only}$$"
+    }
+  ]
+}
