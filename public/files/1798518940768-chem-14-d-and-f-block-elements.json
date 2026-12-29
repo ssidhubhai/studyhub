@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "chem-14-d-and-f-block-elements",
+  "title": "14. d and f Block Elements",
+  "subtitle": "25 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Physical & Inorganic",
+  "folder": "Chemistry/Top Selective PYQs",
+  "tags": [
+    "d and f Block Elements",
+    "Inorganic Chemistry",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 50,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "d and f Block Elements"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (22 Jan Shift 2)",
+      "questionHtml": "Niobium ($\\mathrm{Nb}$) and ruthenium ($\\mathrm{Ru}$) have '$x$' and '$y$' number of electrons in their respective $4d$ orbitals. The value of $x + y$ is",
+      "correctAnswer": 11,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Writing the anomalous ground-state electronic configurations of $\\mathrm{Nb}$ ($Z = 41$) and $\\mathrm{Ru}$ ($Z = 44$):</p>$$\\mathrm{Nb}: [\\mathrm{Kr}]\\,4d^4\\,5s^1 \\implies x = 4$$$$\\mathrm{Ru}: [\\mathrm{Kr}]\\,4d^7\\,5s^1 \\implies y = 7$$<p>Summing the $4d$ electrons:</p>$$x + y = 4 + 7 = 11$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 1)",
+      "questionHtml": "The number of valence electrons present in the metal among $\\mathrm{Cr}$, $\\mathrm{Co}$, $\\mathrm{Fe}$ and $\\mathrm{Ni}$ which has the lowest enthalpy of atomisation is",
+      "options": [
+        "$8$",
+        "$9$",
+        "$6$",
+        "$10$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Comparing standard enthalpies of atomisation: $\\mathrm{Cr}$ ($\\approx 397\\text{ kJ mol}^{-1}$) is lower than $\\mathrm{Fe}$ ($\\approx 416$), $\\mathrm{Co}$ ($\\approx 425$), and $\\mathrm{Ni}$ ($\\approx 430$). The configuration of $\\mathrm{Cr}$ is $[\\mathrm{Ar}]\\,3d^5\\,4s^1$, so its number of valence electrons is:</p>$$5 + 1 = 6$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 2)",
+      "questionHtml": "The incorrect relationship in the following pairs in relation to ionisation enthalpies is:",
+      "options": [
+        "$\\mathrm{Mn}^+ < \\mathrm{Cr}^+$",
+        "$\\mathrm{Mn}^+ < \\mathrm{Mn}^{2+}$",
+        "$\\mathrm{Fe}^{2+} < \\mathrm{Fe}^{3+}$",
+        "$\\mathrm{Mn}^{2+} < \\mathrm{Fe}^{2+}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For the third ionisation enthalpy, removing an electron from half-filled $\\mathrm{Mn}^{2+}$ ($3d^5$) requires more energy than removing a paired electron from $\\mathrm{Fe}^{2+}$ ($3d^6$). Therefore $\\mathrm{Mn}^{2+} > \\mathrm{Fe}^{2+}$, making the incorrect relation:</p>$$\\mathrm{Mn}^{2+} < \\mathrm{Fe}^{2+}$$"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (3 Apr Shift 2)",
+      "questionHtml": "<p>Given below are two statements:</p><p>Statement I: $\\mathrm{CrO_3}$ is a stronger oxidizing agent than $\\mathrm{MoO_3}$<br/>Statement II: $\\mathrm{Cr(VI)}$ is more stable than $\\mathrm{Mo(VI)}$</p><p>In the light of the above statements, choose the correct answer from the options given below</p>",
+      "options": [
+        "Statement I is false but Statement II is true",
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>In $d$-block groups, higher oxidation states become more stable down the group. Thus $\\mathrm{Mo(VI)}$ is more stable than $\\mathrm{Cr(VI)}$ (Statement II is false), which makes $\\mathrm{CrO_3}$ a stronger oxidising agent than $\\mathrm{MoO_3}$ (Statement I is true):</p>$$\\text{Statement I is true but Statement II is false}$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (7 Apr Shift 2)",
+      "questionHtml": "'$X$' is the number of acidic oxides among $\\mathrm{VO_2}$, $\\mathrm{V_2O_3}$, $\\mathrm{CrO_3}$, $\\mathrm{V_2O_5}$ and $\\mathrm{Mn_2O_7}$. The primary valency of cobalt in $\\mathrm{[Co(H_2NCH_2CH_2NH_2)_3]_2(SO_4)_3}$ is $Y$. The value of $X + Y$ is:",
+      "options": [
+        "$5$",
+        "$4$",
+        "$2$",
+        "$3$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Among the given oxides, only $\\mathrm{CrO_3}$ and $\\mathrm{Mn_2O_7}$ are strictly acidic ($\\mathrm{V_2O_5}$ and $\\mathrm{VO_2}$ are amphoteric, $\\mathrm{V_2O_3}$ is basic), giving $X = 2$. The primary valency (oxidation state) of $\\mathrm{Co}$ in $\\mathrm{[Co(en)_3]_2(SO_4)_3}$ is $Y = +3$:</p>$$X + Y = 2 + 3 = 5$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2023 (01 Feb Shift 1)",
+      "questionHtml": "<p>Highest oxidation state of $\\mathrm{Mn}$ is exhibited in $\\mathrm{Mn_2O_7}$. The correct statements about $\\mathrm{Mn_2O_7}$ are</p><p>(A) $\\mathrm{Mn}$ is tetrahedrally surrounded by oxygen atoms<br/>(B) $\\mathrm{Mn}$ is octahedrally surrounded by oxygen atoms<br/>(C) Contains $\\mathrm{Mn - O - Mn}$ bridge<br/>(D) Contains $\\mathrm{Mn - Mn}$ bond.</p><p>Choose the correct answer from the options given below</p>",
+      "options": [
+        "A and C only",
+        "A and D only",
+        "B and D only",
+        "B and C only"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>$\\mathrm{Mn_2O_7}$ consists of two tetrahedral $\\mathrm{MnO_4}$ units linked through a bridging oxygen atom ($\\mathrm{O_3Mn-O-MnO_3}$), with no direct $\\mathrm{Mn-Mn}$ bond:</p>$$\\text{A and C only}$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (05 Apr Shift 2)",
+      "questionHtml": "The number of ions from the following that have the ability to liberate hydrogen from a dilute acid is: $\\mathrm{Ti^{2+}}$, $\\mathrm{Cr^{2+}}$ and $\\mathrm{V^{2+}}$",
+      "options": [
+        "$2$",
+        "$3$",
+        "$1$",
+        "$0$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>All three ions ($\\mathrm{Ti^{2+}}$, $\\mathrm{V^{2+}}$, and $\\mathrm{Cr^{2+}}$) are strong reducing agents with negative $E^\\circ(\\mathrm{M^{3+}/M^{2+}})$ values, so all three readily reduce $\\mathrm{H^+}$ to liberate $\\mathrm{H_2}$ from dilute acids:</p>$$3$$"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (01 Feb Shift 2)",
+      "questionHtml": "<p>Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).</p><p>Assertion (A): In aqueous solutions $\\mathrm{Cr^{2+}}$ is reducing while $\\mathrm{Mn^{3+}}$ is oxidising in nature.<br/>Reason (R): Extra stability to half filled electronic configuration is observed than incompletely filled electronic configuration.</p><p>In the light of the above statement, choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true but (R) is not the correct explanation of (A)",
+        "Assertion (A) is false but Reason (R) is true",
+        "Assertion (A) is true but Reason (R) is false"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>In aqueous solution, $\\mathrm{Cr^{2+}}$ ($d^4$) oxidises to $\\mathrm{Cr^{3+}}$ ($d^3$, half-filled $t_{2g}^3$ level), while $\\mathrm{Mn^{3+}}$ ($d^4$) reduces to $\\mathrm{Mn^{2+}}$ ($d^5$, half-filled $3d$ subshell). Both statements are true and (R) explains (A):</p>$$\\text{Both (A) and (R) are true and (R) is the correct explanation of (A)}$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (01 Feb Shift 2)",
+      "questionHtml": "Which of the following compounds show colour due to $d-d$ transition?",
+      "options": [
+        "$\\mathrm{CuSO_4 \\cdot 5H_2O}$",
+        "$\\mathrm{K_2Cr_2O_7}$",
+        "$\\mathrm{K_2CrO_4}$",
+        "$\\mathrm{KMnO_4}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>$\\mathrm{K_2Cr_2O_7}$, $\\mathrm{K_2CrO_4}$ ($\\mathrm{Cr^{6+}}: 3d^0$), and $\\mathrm{KMnO_4}$ ($\\mathrm{Mn^{7+}}: 3d^0$) owe their colour to ligand-to-metal charge transfer (LMCT). Only $\\mathrm{CuSO_4 \\cdot 5H_2O}$ ($\\mathrm{Cu^{2+}}: 3d^9$) shows colour due to $d-d$ transition:</p>$$\\mathrm{CuSO_4 \\cdot 5H_2O}$$"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2022 (29 Jul Shift 1)",
+      "questionHtml": "In following pairs, the one in which both transition metal ions are colourless is",
+      "options": [
+        "$\\mathrm{Sc^{3+}}$, $\\mathrm{Zn^{2+}}$",
+        "$\\mathrm{Ti^{4+}}$, $\\mathrm{Cu^{2+}}$",
+        "$\\mathrm{V^{2+}}$, $\\mathrm{Ti^{3+}}$",
+        "$\\mathrm{Zn^{2+}}$, $\\mathrm{Mn^{2+}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Ions with completely empty ($d^0$) or completely filled ($d^{10}$) $d$-subshells cannot undergo $d-d$ transitions and are colourless. Both $\\mathrm{Sc^{3+}}$ ($3d^0$) and $\\mathrm{Zn^{2+}}$ ($3d^{10}$) satisfy this:</p>$$\\mathrm{Sc^{3+},\\; Zn^{2+}}$$"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (8 Apr Shift 2)",
+      "questionHtml": "The correct decreasing order of spin only magnetic moment values (BM) of $\\mathrm{Cu^+}$, $\\mathrm{Cu^{2+}}$, $\\mathrm{Cr^{2+}}$ and $\\mathrm{Cr^{3+}}$ ions is:",
+      "options": [
+        "$\\mathrm{Cu^+} > \\mathrm{Cu^{2+}} > \\mathrm{Cr^{3+}} > \\mathrm{Cr^{2+}}$",
+        "$\\mathrm{Cu^{2+}} > \\mathrm{Cu^+} > \\mathrm{Cr^{2+}} > \\mathrm{Cr^{3+}}$",
+        "$\\mathrm{Cr^{2+}} > \\mathrm{Cr^{3+}} > \\mathrm{Cu^{2+}} > \\mathrm{Cu^+}$",
+        "$\\mathrm{Cr^{3+}} > \\mathrm{Cr^{2+}} > \\mathrm{Cu^+} > \\mathrm{Cu^{2+}}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Using $\\mu = \\sqrt{n(n+2)}\\text{ BM}$ where $n$ is the number of unpaired electrons:</p>$$\\mathrm{Cr^{2+}\\;(d^4, n=4): 4.90, \\quad Cr^{3+}\\;(d^3, n=3): 3.87, \\quad Cu^{2+}\\;(d^9, n=1): 1.73, \\quad Cu^+\\;(d^{10}, n=0): 0}$$<p>Decreasing order:</p>$$\\mathrm{Cr^{2+}} > \\mathrm{Cr^{3+}} > \\mathrm{Cu^{2+}} > \\mathrm{Cu^+}$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2022 (27 Jul Shift 1)",
+      "questionHtml": "<p>Given below are two statements:</p><p>Statement I: $\\mathrm{O_2}$, $\\mathrm{Cu^{2+}}$ and $\\mathrm{Fe^{3+}}$ are weakly attracted by magnetic field and are magnetized in the same direction as magnetic field.<br/>Statement II: $\\mathrm{NaCl}$ and $\\mathrm{H_2O}$ are weakly magnetized in opposite direction to magnetic field.</p><p>In the light of the above statements, choose the most appropriate answer from the options given below</p>",
+      "options": [
+        "Both Statement I and Statement II are correct.",
+        "Both Statement I and Statement II are incorrect.",
+        "Statement I is correct but Statement II is incorrect.",
+        "Statement I is incorrect but Statement II is correct."
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>$\\mathrm{O_2}$, $\\mathrm{Cu^{2+}}$, and $\\mathrm{Fe^{3+}}$ are paramagnetic (weakly attracted in the field direction), while $\\mathrm{NaCl}$ and $\\mathrm{H_2O}$ are diamagnetic (weakly repelled / magnetised opposite to the field):</p>$$\\text{Both Statement I and Statement II are correct}$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (27 Jan Shift 2)",
+      "questionHtml": "Identity the incorrect pair from the following:",
+      "options": [
+        "Photography - $\\mathrm{AgBr}$",
+        "Polythene preparation - $\\mathrm{TiCl_4}$, $\\mathrm{Al(CH_3)_3}$",
+        "Haber process - Iron",
+        "Wacker process - $\\mathrm{PtCl_2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The Wacker process (oxidation of ethyne/ethene to ethanal) is catalysed by palladium(II) chloride ($\\mathrm{PdCl_2}$), not platinum(II) chloride ($\\mathrm{PtCl_2}$). The incorrect pair is:</p>$$\\text{Wacker process - }\\mathrm{PtCl_2}$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 2)",
+      "questionHtml": "<p>Match List - I with List - II.</p><table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;margin:8px 0;'><thead><tr><th>List - I</th><th>List - II</th></tr></thead><tbody><tr><td>(A) Bronze</td><td>(I) $\\mathrm{Cu, Ni}$</td></tr><tr><td>(B) Brass</td><td>(II) $\\mathrm{Fe, Cr, Ni, C}$</td></tr><tr><td>(C) UK silver coin</td><td>(III) $\\mathrm{Cu, Zn}$</td></tr><tr><td>(D) Stainless steel</td><td>(IV) $\\mathrm{Cu, Sn}$</td></tr></tbody></table><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "(A)-(IV), (B)-(II), (C)-(III), (D)-(I)",
+        "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)",
+        "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)",
+        "(A)-(III), (B)-(I), (C)-(IV), (D)-(II)"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Matching each alloy with its standard composition:</p>$$\\text{Bronze: }\\mathrm{Cu, Sn}\\;\\text{(IV)}, \\quad \\text{Brass: }\\mathrm{Cu, Zn}\\;\\text{(III)}$$$$\\text{UK silver coin: }\\mathrm{Cu, Ni}\\;\\text{(I)}, \\quad \\text{Stainless steel: }\\mathrm{Fe, Cr, Ni, C}\\;\\text{(II)}$$<p>Therefore:</p>$$\\text{(A)-(IV), (B)-(III), (C)-(I), (D)-(II)}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2019 (08 Apr Shift 2)",
+      "questionHtml": "The statement that is INCORRECT about the interstitial compounds is:",
+      "options": [
+        "They have high melting points.",
+        "They are very hard.",
+        "They are chemically reactive.",
+        "They have metallic conductivity."
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Interstitial compounds (such as $\\mathrm{TiC}$, $\\mathrm{Fe_3H}$, $\\mathrm{Mn_4N}$) are very hard, have high melting points, retain metallic conductivity, and are chemically <em>inert</em> (not reactive):</p>$$\\text{They are chemically reactive}$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (3 Apr Shift 1)",
+      "questionHtml": "<p>Consider the following reactions:</p><p>$\\mathrm{A + NaCl + H_2SO_4 \\text{ (little amount)} \\to CrO_2Cl_2 + \\text{Side Products}}$<br/>$\\mathrm{CrO_2Cl_2\\text{ (vapour)} + NaOH \\to B + NaCl + H_2O}$<br/>$\\mathrm{B + H^+ \\to C + H_2O}$</p><p>The number of terminal '$\\mathrm{O}$' present in the compound '$\\mathrm{C}$' is</p>",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From the chromyl chloride test:</p>$$\\mathrm{A = K_2Cr_2O_7, \\quad B = Na_2CrO_4, \\quad C = Na_2Cr_2O_7}$$ <p>The dichromate ion ($\\mathrm{Cr_2O_7^{2-}}$) contains $1$ bridging $\\mathrm{Cr-O-Cr}$ oxygen atom and $3 + 3 = 6$ terminal oxygen atoms:</p>$$6$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (29 Jan Shift 1)",
+      "questionHtml": "The molar mass of the water insoluble product formed from the fusion of chromite ore ($\\mathrm{FeCr_2O_4}$) with $\\mathrm{Na_2CO_3}$ in presence of $\\mathrm{O_2}$ is _____ $\\text{g mol}^{-1}$.",
+      "correctAnswer": 160,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Oxidative fusion of chromite ore:</p>$$\\mathrm{4FeCr_2O_4 + 8Na_2CO_3 + 7O_2 \\to 8Na_2CrO_4 + 2Fe_2O_3 + 8CO_2}$$<p>The water-insoluble residue is $\\mathrm{Fe_2O_3}$. Its molar mass is:</p>$$2(56) + 3(16) = 112 + 48 = 160\\text{ g mol}^{-1}$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (23 Jan Shift 2)",
+      "questionHtml": "<p>Consider the following reactions:</p>$$\\mathrm{K_2Cr_2O_7 \\xrightarrow[-\\mathrm{H_2O}]{\\mathrm{KOH}} [A] \\xrightarrow[-\\mathrm{H_2O}]{\\mathrm{H_2SO_4}} [B] + K_2SO_4}$$<p>The products $[A]$ and $[B]$, respectively are:</p>",
+      "options": [
+        "$\\mathrm{K_2CrO_4}$ and $\\mathrm{CrO}$",
+        "$\\mathrm{K_2CrO_4}$ and $\\mathrm{Cr_2O_3}$",
+        "$\\mathrm{K_2CrO_4}$ and $\\mathrm{K_2Cr_2O_7}$",
+        "$\\mathrm{K_2Cr(OH)_6}$ and $\\mathrm{Cr_2O_3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>In base, orange dichromate converts to yellow chromate; on acidification, yellow chromate reverts to orange dichromate:</p>$$\\mathrm{K_2Cr_2O_7 + 2KOH \\to 2K_2CrO_4\\;[A] + H_2O}$$$$\\mathrm{2K_2CrO_4 + H_2SO_4 \\to K_2Cr_2O_7\\;[B] + K_2SO_4 + H_2O}$$<p>Thus $[A]$ and $[B]$ are:</p>$$\\mathrm{K_2CrO_4 \\text{ and } K_2Cr_2O_7}$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (01 Feb Shift 1)",
+      "questionHtml": "<p>In acidic medium, $\\mathrm{K_2Cr_2O_7}$ shows oxidising action as represented in the half reaction:</p>$$\\mathrm{Cr_2O_7^{2-} + XH^+ + Ye^- \\to 2A + ZH_2O}$$<p>$X$, $Y$, $Z$ and $A$ are respectively are:</p>",
+      "options": [
+        "$8$, $6$, $4$ and $\\mathrm{Cr_2O_3}$",
+        "$14$, $7$, $6$ and $\\mathrm{Cr^{3+}}$",
+        "$8$, $4$, $6$ and $\\mathrm{Cr_2O_3}$",
+        "$14$, $6$, $7$ and $\\mathrm{Cr^{3+}}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The balanced acidic reduction half-reaction of dichromate is:</p>$$\\mathrm{Cr_2O_7^{2-} + 14H^+ + 6e^- \\to 2Cr^{3+} + 7H_2O}$$<p>Matching coefficients gives:</p>$$14,\\; 6,\\; 7 \\text{ and } \\mathrm{Cr^{3+}}$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (04 Apr Shift 1)",
+      "questionHtml": "<p>Consider the following reaction:</p>$$\\mathrm{MnO_2 + KOH + O_2 \\to A + H_2O}$$<p>Product '$A$' in neutral or acidic medium disproportionates to give products '$B$' and '$C$' along with water. The sum of spin-only magnetic moment values of $B$ and $C$ is _____ BM (nearest integer). (Given atomic number of $\\mathrm{Mn}$ is $25$)</p>",
+      "options": [
+        "$1$",
+        "$2$",
+        "$3$",
+        "$4$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Oxidative fusion gives $A = \\mathrm{K_2MnO_4}$. Disproportionation of $\\mathrm{MnO_4^{2-}}$ in neutral/acidic medium yields:</p>$$\\mathrm{3MnO_4^{2-} + 4H^+ \\to 2MnO_4^-\\;(B) + MnO_2\\;(C) + 2H_2O}$$<p>For $B$ ($\\mathrm{Mn^{7+}}: 3d^0$), $n = 0 \\implies \\mu_B = 0\\text{ BM}$. For $C$ ($\\mathrm{Mn^{4+}}: 3d^3$), $n = 3 \\implies \\mu_C = \\sqrt{3(3+2)} = \\sqrt{15} \\approx 3.87\\text{ BM}$:</p>$$\\mu_B + \\mu_C \\approx 3.87 \\approx 4\\text{ BM}$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2021 (17 Mar Shift 1)",
+      "questionHtml": "<p>Given below are two statements:</p><p>Statement I: Potassium permanganate on heating at $573\\text{ K}$ forms potassium manganate.<br/>Statement II: Both potassium permanganate and potassium manganate are tetrahedral and paramagnetic in nature.</p><p>In the light of the above statements, choose the most appropriate answer from the options given below:</p>",
+      "options": [
+        "Statement I is true but statement II is false",
+        "Both statement I and statement II are true",
+        "Statement I is false but statement II is true",
+        "Both statement I and statement II are false"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Heating $\\mathrm{KMnO_4}$ produces $\\mathrm{K_2MnO_4}$, $\\mathrm{MnO_2}$, and $\\mathrm{O_2}$, so Statement I is true. Both anions are tetrahedral, but $\\mathrm{KMnO_4}$ ($\\mathrm{Mn^{7+}}: 3d^0$) is <em>diamagnetic</em>, not paramagnetic, so Statement II is false:</p>$$\\text{Statement I is true but Statement II is false}$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JEE Main 2025 (4 Apr Shift 1)",
+      "questionHtml": "$\\mathrm{KMnO_4}$ acts as an oxidising agent in acidic medium. '$X$' is the difference between the oxidation states of $\\mathrm{Mn}$ in reactant and product. '$Y$' is the number of '$d$' electrons present in the brown red precipitate formed at the end of the acetate ion test with neutral ferric chloride. The value of $X + Y$ is",
+      "correctAnswer": 10,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>In acidic medium, $\\mathrm{MnO_4^-}$ ($+7$) is reduced to $\\mathrm{Mn^{2+}}$ ($+2$), so $X = 7 - 2 = 5$. The brown-red precipitate in the neutral $\\mathrm{FeCl_3}$ test for acetate is basic ferric acetate containing $\\mathrm{Fe^{3+}}$ ($3d^5$), so $Y = 5$:</p>$$X + Y = 5 + 5 = 10$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (22 Jan Shift 1)",
+      "questionHtml": "<p>Lanthanoid ions with $4f^7$ configuration are:</p><p>(A) $\\mathrm{Eu^{2+}}$<br/>(B) $\\mathrm{Gd^{3+}}$<br/>(C) $\\mathrm{Eu^{3+}}$<br/>(D) $\\mathrm{Tb^{3+}}$<br/>(E) $\\mathrm{Sm^{2+}}$</p><p>Choose the correct answer from the options given below:</p>",
+      "options": [
+        "A and D only",
+        "B and C only",
+        "A and B only",
+        "B and E only"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Checking the $4f$ counts: $\\mathrm{Eu^{2+}}$ ($[\\mathrm{Xe}]4f^7$), $\\mathrm{Gd^{3+}}$ ($[\\mathrm{Xe}]4f^7$), $\\mathrm{Eu^{3+}}$ ($4f^6$), $\\mathrm{Tb^{3+}}$ ($4f^8$), and $\\mathrm{Sm^{2+}}$ ($4f^6$). Therefore:</p>$$\\text{(A) and (B) only}$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2025 (24 Jan Shift 1)",
+      "questionHtml": "Which of the following ions is the strongest oxidizing agent? (Atomic Number of $\\mathrm{Ce} = 58$, $\\mathrm{Eu} = 63$, $\\mathrm{Tb} = 65$, $\\mathrm{Lu} = 71$)",
+      "options": [
+        "$\\mathrm{Eu^{2+}}$",
+        "$\\mathrm{Tb^{4+}}$",
+        "$\\mathrm{Lu^{3+}}$",
+        "$\\mathrm{Ce^{3+}}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Among the given ions, $\\mathrm{Tb^{4+}}$ ($4f^7$) strongly oxidises other species in order to revert to the stable common $+3$ lanthanoid state ($\\mathrm{Tb^{3+}}$), whereas $\\mathrm{Eu^{2+}}$ is a reducing agent and $\\mathrm{Lu^{3+}}$, $\\mathrm{Ce^{3+}}$ are already stable $+3$ ions:</p>$$\\mathrm{Tb^{4+}}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JEE Main 2024 (30 Jan Shift 1)",
+      "questionHtml": "Diamagnetic Lanthanoid ions are:",
+      "options": [
+        "$\\mathrm{Nd^{3+}}$ and $\\mathrm{Eu^{3+}}$",
+        "$\\mathrm{La^{3+}}$ and $\\mathrm{Ce^{4+}}$",
+        "$\\mathrm{Nd^{3+}}$ and $\\mathrm{Ce^{4+}}$",
+        "$\\mathrm{Lu^{3+}}$ and $\\mathrm{Eu^{3+}}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Both $\\mathrm{La^{3+}}$ ($[\\mathrm{Xe}]4f^0$) and $\\mathrm{Ce^{4+}}$ ($[\\mathrm{Xe}]4f^0$) have zero unpaired electrons and are therefore diamagnetic:</p>$$\\mathrm{La^{3+} \\text{ and } Ce^{4+}}$$"
+    }
+  ]
+}
