@@ -84,6 +84,9 @@ export interface RecallViewProps {
   onOpenOwnerUpload?: () => void;
   onDiagramClick?: (target: HTMLElement) => void;
   onNotify?: (message: string, variant?: 'success' | 'error') => void;
+  initialDeckId?: string | null;
+  onInitialDeckConsumed?: () => void;
+  onExitToWorkspace?: () => void;
 }
 
 const TYPE_OPTIONS: Array<{ value: 'All' | RecallCardType; label: string }> = [
@@ -461,6 +464,9 @@ export const RecallView: React.FC<RecallViewProps> = ({
   onOpenOwnerUpload,
   onDiagramClick,
   onNotify,
+  initialDeckId,
+  onInitialDeckConsumed,
+  onExitToWorkspace,
 }) => {
   // Load Kalam handwriting font on demand only when the Recall workspace opens
   useEffect(() => {
@@ -732,6 +738,16 @@ export const RecallView: React.FC<RecallViewProps> = ({
     setViewMode('card');
   };
 
+  useEffect(() => {
+    if (!initialDeckId) return;
+    const match = decks.find((d) => d.id === initialDeckId);
+    if (match) {
+      onInitialDeckConsumed?.();
+      void openDeck(match);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialDeckId, decks]);
+
   const handleBackToLibrary = () => {
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
@@ -756,6 +772,9 @@ export const RecallView: React.FC<RecallViewProps> = ({
     setEditorOpen(false);
     setEditingCard(null);
     setLoopNotice('');
+    if (onExitToWorkspace) {
+      onExitToWorkspace();
+    }
   };
 
   const handleChapterChange = (nextChapterId: string) => {

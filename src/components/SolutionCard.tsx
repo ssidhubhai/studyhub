@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pin, Star } from 'lucide-react';
+import { Pin, Play, Star } from 'lucide-react';
 import type { RevisionVaultItem } from '../lib/db';
 import {
   buildVaultSourceLabel,
@@ -7,6 +7,8 @@ import {
   resolveVaultSubject,
 } from '../lib/vault-helpers';
 import { SaveConceptPopover } from './SaveConceptPopover';
+import { resolveSolutionMethods, shouldShowMethodSwitcher } from '../lib/reader-helpers';
+import { sanitizeVideoUrl } from '../lib/workspace-helpers';
 import {
   formatClock,
   renderKaTeXInElement,
@@ -29,6 +31,8 @@ export interface SolutionQuestionData {
   overtime?: boolean;
   questionHtml?: string;
   solutionHtml?: string;
+  solutionMethods?: Array<{ label?: string; html?: string; solutionHtml?: string; solution?: string }>;
+  videoUrl?: string;
   options?: Array<{ id: string; label?: string; html: string }>;
   _sourceTestTitle?: string;
   _sourceTestId?: string;
@@ -69,14 +73,22 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
     fromSelection: false,
   });
 
+  const [activeMethodIdx, setActiveMethodIdx] = useState<number>(0);
+
+  const methods = useMemo(() => resolveSolutionMethods(question), [question.id, question.solutionHtml, question.solutionMethods]);
+  const safeMethodIdx = methods.length > 0 ? Math.min(activeMethodIdx, methods.length - 1) : 0;
+  const activeMethod = methods[safeMethodIdx] || null;
+  const showMethodTabs = shouldShowMethodSwitcher(methods);
+  const safeVideoUrl = useMemo(() => sanitizeVideoUrl(question.videoUrl), [question.id, question.videoUrl]);
+
   const sanitizedQuestionHtml = useMemo(
     () => sanitizeHtmlFragment(question.questionHtml),
     [question.id, question.questionHtml],
   );
 
   const sanitizedSolutionHtml = useMemo(
-    () => sanitizeHtmlFragment(question.solutionHtml),
-    [question.id, question.solutionHtml],
+    () => sanitizeHtmlFragment(activeMethod?.html),
+    [question.id, safeMethodIdx, activeMethod?.html],
   );
 
   const sanitizedOptions = useMemo(() => {
@@ -118,6 +130,12 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
       };
     }
   }, [question.id]);
+
+  // Re-run KaTeX cleanly when switching solution methods
+  useEffect(() => {
+    if (!solutionBodyRef.current || safeMethodIdx === 0) return;
+    renderKaTeXInElement(solutionBodyRef.current);
+  }, [question.id, safeMethodIdx]);
 
   const handleBodyClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!onDiagramClick) return;
@@ -342,14 +360,52 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           </div>
         ) : null}
 
-        {sanitizedSolutionHtml ? (
+        {methods.length > 0 || safeVideoUrl ? (
           <div className="cbt-solution-box">
-            <span className="cbt-solution-title">Official Solution</span>
-            <div
-              ref={solutionBodyRef}
-              className="solution-body"
-              dangerouslySetInnerHTML={{ __html: sanitizedSolutionHtml }}
-            />
+            <div className="cbt-solution-head-row">
+              <div className="cbt-solution-head-left">
+                {showMethodTabs ? (
+                  <div className="sp-method-tabs" role="tablist" aria-label="Solution methods">
+                    {methods.map((m, idx) => (
+                      <button
+                        key={`${m.label}-${idx}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === safeMethodIdx}
+                        className={`sp-method-tab${idx === safeMethodIdx ? ' is-active' : ''}`}
+                        onClick={() => setActiveMethodIdx(idx)}
+                      >
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : methods.length > 0 ? (
+                  <span className="cbt-solution-title">Official Solution</span>
+                ) : (
+                  <span className="cbt-solution-title">Video Solution</span>
+                )}
+              </div>
+              {safeVideoUrl ? (
+                <a
+                  href={safeVideoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sh-video-btn"
+                  data-testid={`report-watch-video-${question.id}`}
+                >
+                  <Play size={12} fill="currentColor" aria-hidden="true" />
+                  <span>Watch Video</span>
+                </a>
+              ) : null}
+            </div>
+            {activeMethod ? (
+              <div
+                key={`${question.id}::${safeMethodIdx}`}
+                ref={solutionBodyRef}
+                className="solution-body"
+                dangerouslySetInnerHTML={{ __html: sanitizedSolutionHtml }}
+              />
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -368,6 +424,8 @@ export const SolutionCard = React.memo(SolutionCardInner, (prev, next) => {
     prev.question.timeSpentSec === next.question.timeSpentSec &&
     prev.question.marks === next.question.marks &&
     prev.question.overtime === next.question.overtime &&
+    prev.question.videoUrl === next.question.videoUrl &&
+    prev.question.solutionMethods === next.question.solutionMethods &&
     prev.onSaveConcept === next.onSaveConcept &&
     prev.testTitle === next.testTitle &&
     prev.testSubject === next.testSubject

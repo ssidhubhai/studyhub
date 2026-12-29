@@ -65,6 +65,41 @@ import {
   computeDeckMastery,
   searchRecallCards,
 } from './lib/recall-helpers';
+import {
+  WORKSPACE_SUBJECT_FOLDERS,
+  SUB_FOLDER_METAS,
+  isRecallItem,
+  isReaderPackItem,
+  normalizeWorkspaceSubject,
+  getSubjectDisplayLabel,
+  classifyItemSubFolder,
+  getSubFolderMeta,
+  buildSubjectSummaries,
+  buildSubjectSubfolders,
+  selectDisplayTags,
+  searchWorkspaceItems,
+  buildContinueStudyingEntries,
+  buildSubjectCategoryTabs,
+  formatStarredRowBadge,
+  normalizeManifestDocument,
+  serializeManifestDocument,
+  parseFolderPathSegments,
+  buildFolderPathLabel,
+  getChildFolders,
+  getFolderSubtreeIds,
+  getFolderSubtreeItemCount,
+  getFolderDirectItemCount,
+  ensureVirtualFolderPath,
+  resolveBatchFolderAssignments,
+  formatUploadBatchSummary,
+  createVirtualFolder,
+  renameVirtualFolder,
+  deleteVirtualFolderSafe,
+  moveItemToFolder,
+  sanitizeVideoUrl,
+  isValidHttpsVideoUrl,
+  hasQuestionSolution,
+} from './lib/workspace-helpers';
 import './index.css';
 
 // Lazy-load heavy workspaces and overlays so initial Dashboard bundle stays lean
@@ -465,6 +500,39 @@ declare global {
       normalizeRecallDeck: typeof normalizeRecallDeck;
       computeDeckMastery: typeof computeDeckMastery;
       searchRecallCards: typeof searchRecallCards;
+      WORKSPACE_SUBJECT_FOLDERS: typeof WORKSPACE_SUBJECT_FOLDERS;
+      SUB_FOLDER_METAS: typeof SUB_FOLDER_METAS;
+      isRecallItem: typeof isRecallItem;
+      isReaderPackItem: typeof isReaderPackItem;
+      normalizeWorkspaceSubject: typeof normalizeWorkspaceSubject;
+      getSubjectDisplayLabel: typeof getSubjectDisplayLabel;
+      classifyItemSubFolder: typeof classifyItemSubFolder;
+      getSubFolderMeta: typeof getSubFolderMeta;
+      buildSubjectSummaries: typeof buildSubjectSummaries;
+      buildSubjectSubfolders: typeof buildSubjectSubfolders;
+      selectDisplayTags: typeof selectDisplayTags;
+      searchWorkspaceItems: typeof searchWorkspaceItems;
+      buildContinueStudyingEntries: typeof buildContinueStudyingEntries;
+      buildSubjectCategoryTabs: typeof buildSubjectCategoryTabs;
+      formatStarredRowBadge: typeof formatStarredRowBadge;
+      normalizeManifestDocument: typeof normalizeManifestDocument;
+      serializeManifestDocument: typeof serializeManifestDocument;
+      parseFolderPathSegments: typeof parseFolderPathSegments;
+      buildFolderPathLabel: typeof buildFolderPathLabel;
+      getChildFolders: typeof getChildFolders;
+      getFolderSubtreeIds: typeof getFolderSubtreeIds;
+      getFolderSubtreeItemCount: typeof getFolderSubtreeItemCount;
+      getFolderDirectItemCount: typeof getFolderDirectItemCount;
+      ensureVirtualFolderPath: typeof ensureVirtualFolderPath;
+      resolveBatchFolderAssignments: typeof resolveBatchFolderAssignments;
+      formatUploadBatchSummary: typeof formatUploadBatchSummary;
+      createVirtualFolder: typeof createVirtualFolder;
+      renameVirtualFolder: typeof renameVirtualFolder;
+      deleteVirtualFolderSafe: typeof deleteVirtualFolderSafe;
+      moveItemToFolder: typeof moveItemToFolder;
+      sanitizeVideoUrl: typeof sanitizeVideoUrl;
+      isValidHttpsVideoUrl: typeof isValidHttpsVideoUrl;
+      hasQuestionSolution: typeof hasQuestionSolution;
       MISTAKE_TAGS: typeof MISTAKE_TAGS;
       buildMistakeTagKey: typeof buildMistakeTagKey;
       toggleMistakeTagInMap: typeof toggleMistakeTagInMap;
@@ -512,6 +580,39 @@ window.StudyHubHelpers = {
   normalizeRecallDeck,
   computeDeckMastery,
   searchRecallCards,
+  WORKSPACE_SUBJECT_FOLDERS,
+  SUB_FOLDER_METAS,
+  isRecallItem,
+  isReaderPackItem,
+  normalizeWorkspaceSubject,
+  getSubjectDisplayLabel,
+  classifyItemSubFolder,
+  getSubFolderMeta,
+  buildSubjectSummaries,
+  buildSubjectSubfolders,
+  selectDisplayTags,
+  searchWorkspaceItems,
+  buildContinueStudyingEntries,
+  buildSubjectCategoryTabs,
+  formatStarredRowBadge,
+  normalizeManifestDocument,
+  serializeManifestDocument,
+  parseFolderPathSegments,
+  buildFolderPathLabel,
+  getChildFolders,
+  getFolderSubtreeIds,
+  getFolderSubtreeItemCount,
+  getFolderDirectItemCount,
+  ensureVirtualFolderPath,
+  resolveBatchFolderAssignments,
+  formatUploadBatchSummary,
+  createVirtualFolder,
+  renameVirtualFolder,
+  deleteVirtualFolderSafe,
+  moveItemToFolder,
+  sanitizeVideoUrl,
+  isValidHttpsVideoUrl,
+  hasQuestionSolution,
   MISTAKE_TAGS,
   buildMistakeTagKey,
   toggleMistakeTagInMap,

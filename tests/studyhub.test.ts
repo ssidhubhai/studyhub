@@ -84,6 +84,32 @@ import {
   mergeBookmarksForSync,
   mergeRecallProgressForSync,
 } from '../src/lib/cloud-merge';
+import {
+  classifyItemSubFolder,
+  buildSubjectSummaries,
+  buildSubjectSubfolders,
+  selectDisplayTags,
+  searchWorkspaceItems,
+  buildContinueStudyingEntries,
+  buildSubjectCategoryTabs,
+  formatStarredRowBadge,
+  normalizeWorkspaceSubject,
+  normalizeManifestDocument,
+  serializeManifestDocument,
+  ensureVirtualFolderPath,
+  resolveBatchFolderAssignments,
+  formatUploadBatchSummary,
+  createVirtualFolder,
+  renameVirtualFolder,
+  deleteVirtualFolderSafe,
+  moveItemToFolder,
+  buildFolderPathLabel,
+  getFolderDirectItemCount,
+  getFolderSubtreeItemCount,
+  sanitizeVideoUrl,
+  isValidHttpsVideoUrl,
+  hasQuestionSolution,
+} from '../src/lib/workspace-helpers';
 
 function loadStudyHubCore() {
   const htmlPath = path.resolve(process.cwd(), 'index.html');
@@ -2231,7 +2257,8 @@ test('db.ts upgrades studyhub_db to v5 with fileCache excluded from backup JSON 
   const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
   assert.equal(html.includes('fetch(`./${publicRel}?t=${Date.now()}`'), false);
   assert.match(html, /loadStudyFile/);
-  assert.match(html, /renderKaTeX\(previewSpan\)/);
+  assert.match(html, /renderKaTeX\(qBody\)/);
+  assert.match(html, /renderKaTeX\(solContent\)/);
   assert.match(html, /renderKaTeX\(btn\)/);
 });
 
@@ -2351,3 +2378,492 @@ test('PWA offline setup, icons, headers, and Recall pin/browse wiring stay intac
   assert.match(recallSrc, /data-testid="recall-pin-btn"/);
 });
 
+test('classifyItemSubFolder separates Test Papers, KPPs & Drills, Study Reader, and Recall Decks', () => {
+  assert.equal(
+    classifyItemSubFolder({ id: '1', title: 'Test Paper 05 — Electrostatics', subject: 'Physics' }),
+    'test-papers',
+  );
+  assert.equal(
+    classifyItemSubFolder({ id: '2', title: 'JEE Main — Physics Shift 1', subject: 'Physics' }),
+    'test-papers',
+  );
+  assert.equal(
+    classifyItemSubFolder({ id: '3', title: 'Full Syllabus Mock 01', subject: 'Full Mock' }),
+    'test-papers',
+  );
+  assert.equal(
+    classifyItemSubFolder({ id: '4', title: 'Final Revision KPP', subject: 'Physics' }),
+    'kpps-drills',
+  );
+  assert.equal(
+    classifyItemSubFolder({ id: '5', title: 'KPP- Motion in 1D', subject: 'Physics' }),
+    'kpps-drills',
+  );
+  assert.equal(
+    classifyItemSubFolder({
+      id: '6',
+      title: 'Test Paper 03 KPP Special',
+      subject: 'Physics',
+      tags: ['Test Paper', 'KPP'],
+    }),
+    'kpps-drills',
+  );
+  assert.equal(
+    classifyItemSubFolder({ id: '7', title: 'Sequential Reaction Master Drill', subject: 'Organic' }),
+    'kpps-drills',
+  );
+  assert.equal(
+    classifyItemSubFolder({ id: '8', title: 'Biomolecules Reader', subject: 'Organic', kind: 'study-pack' }),
+    'study-reader',
+  );
+  assert.equal(
+    classifyItemSubFolder({
+      id: '9',
+      title: 'Mechanics Recall',
+      subject: 'Physics',
+      schemaVersion: 'studyhub-recall-v1',
+    }),
+    'recall-decks',
+  );
+});
+
+test('buildSubjectSummaries hides Other when empty and counts sub-folders accurately', () => {
+  assert.equal(normalizeWorkspaceSubject('Mathematics'), 'Maths');
+  assert.equal(normalizeWorkspaceSubject('Organic Chemistry'), 'Organic');
+  assert.equal(normalizeWorkspaceSubject('Physical & Inorganic'), 'Physical & Inorganic');
+
+  const items = [
+    { id: 't1', title: 'Test Paper 01', subject: 'Physics' },
+    { id: 't2', title: 'KPP Circular Motion', subject: 'Physics' },
+    { id: 'r1', title: 'Physics Recall', subject: 'Physics', kind: 'recall-deck' },
+    { id: 's1', title: 'Organic Study Pack', subject: 'Organic', kind: 'study-pack' },
+  ];
+
+  const summaries = buildSubjectSummaries(items);
+  assert.equal(summaries.some((s) => s.meta.id === 'Other'), false);
+  const phy = summaries.find((s) => s.meta.id === 'Physics');
+  assert.ok(phy);
+  assert.equal(phy.totalItems, 3);
+  assert.equal(phy.nonEmptySubFolderCount, 3);
+  assert.equal(phy.subtitle, '3 folders · 3 items');
+
+  const withOther = buildSubjectSummaries([...items, { id: 'o1', title: 'Misc Drill', subject: 'General' }]);
+  assert.equal(withOther.some((s) => s.meta.id === 'Other'), true);
+});
+
+test('buildSubjectSubfolders enforces strict typed subfolders, custom auto-JSON folders, and safe delete fallback', () => {
+  const auto = ensureVirtualFolderPath([], 'Physics/Top Selective PYQs', 'sky');
+  assert.equal(auto.createdCount, 2);
+  const customSub = auto.folders.find((f) => f.name === 'Top Selective PYQs');
+  assert.ok(customSub);
+  assert.equal(customSub.parentSubject, 'Physics');
+
+  const items = [
+    { id: 't1', title: 'Test Paper 01 — Physics', subject: 'Physics' },
+    { id: 'k1', title: 'KPP Electrostatics', subject: 'Physics' },
+    { id: 'r1', title: 'Physics Recall Unit 1', subject: 'Physics', kind: 'recall-deck' },
+    {
+      id: 'p1',
+      title: 'Top Selective Rotational PYQs',
+      subject: 'Physics',
+      folderId: customSub.id,
+    },
+  ];
+
+  // No mixed "All" bucket; Study Reader is hidden because count === 0
+  const sfs = buildSubjectSubfolders(items, 'Physics', auto.folders);
+  assert.deepEqual(
+    sfs.map((s) => s.label),
+    ['Test Papers', 'KPPs & Drills', 'Recall Decks', 'Top Selective PYQs'],
+  );
+  assert.equal(sfs.some((s) => s.id === 'all' || s.id === 'study-reader'), false);
+  // Item filed in custom subfolder is NOT double-counted in KPPs & Drills
+  assert.equal(sfs.find((s) => s.id === 'kpps-drills')?.count, 1);
+  assert.equal(sfs.find((s) => s.id === customSub.id)?.count, 1);
+
+  // Empty custom subfolder hidden from students, shown in Owner Mode
+  const emptyAuto = ensureVirtualFolderPath(auto.folders, 'Physics/Weekend Revision', 'sky');
+  const studentView = buildSubjectSubfolders(items, 'Physics', emptyAuto.folders, {
+    includeEmptyCustom: false,
+  });
+  const ownerView = buildSubjectSubfolders(items, 'Physics', emptyAuto.folders, {
+    includeEmptyCustom: true,
+  });
+  assert.equal(studentView.some((s) => s.label === 'Weekend Revision'), false);
+  assert.equal(ownerView.some((s) => s.label === 'Weekend Revision'), true);
+
+  // Subject summary reflects all 4 non-empty subfolders and 4 total items
+  const phySummary = buildSubjectSummaries(items, emptyAuto.folders).find((s) => s.meta.id === 'Physics');
+  assert.equal(phySummary?.subtitle, '4 folders · 4 items');
+
+  // Safe delete removes custom folder without deleting p1 and returns it to default typed subfolder
+  const deleted = deleteVirtualFolderSafe(emptyAuto.folders, items, customSub.id);
+  assert.equal(deleted.movedItemCount, 1);
+  assert.equal(deleted.items.length, 4);
+  const afterDelete = buildSubjectSubfolders(deleted.items, 'Physics', deleted.folders);
+  assert.equal(afterDelete.some((s) => s.id === customSub.id), false);
+  assert.equal(afterDelete.find((s) => s.id === 'kpps-drills')?.count, 2);
+});
+
+test('selectDisplayTags strips redundant subject/format tags and caps at 3', () => {
+  const tags = selectDisplayTags(
+    ['Physics', 'NTA CBT', 'KPP', 'Kinematics', 'Vectors', 'Projectile', 'ExtraTag'],
+    { subject: 'Physics', subFolder: 'kpps-drills', maxTags: 3 },
+  );
+  assert.deepEqual(tags, ['Kinematics', 'Vectors', 'Projectile']);
+
+  const orgTags = selectDisplayTags(['Organic Chemistry', 'Study Pack', 'Study Reader', 'Aldehydes', 'PYQ'], {
+    subject: 'Organic',
+    subFolder: 'study-reader',
+  });
+  assert.deepEqual(orgTags, ['Aldehydes', 'PYQ']);
+});
+
+test('searchWorkspaceItems matches multi-token queries across subjects and ranks titles first', () => {
+  const items = [
+    { id: 'a', title: 'Electrostatics Test Paper 01', subject: 'Physics', tags: ['Charge', 'Gauss'] },
+    { id: 'b', title: 'Biomolecules Pack', subject: 'Organic', kind: 'study-pack', tags: ['Amino Acids'] },
+    { id: 'c', title: 'Circular Motion KPP', subject: 'Physics', tags: ['Electrostatics'] },
+    { id: 'd', title: 'Vectors Recall Deck', subject: 'Maths', kind: 'recall-deck', tags: ['Dot Product'] },
+  ];
+
+  const elec = searchWorkspaceItems(items, 'electrostatics');
+  assert.equal(elec.length, 2);
+  assert.equal(elec[0].item.id, 'a');
+  assert.equal(elec[0].kindLabel, 'Test Paper');
+  assert.equal(elec[1].item.id, 'c');
+  assert.equal(elec[1].kindLabel, 'KPP & Drill');
+
+  const bio = searchWorkspaceItems(items, 'organic biomolecules');
+  assert.equal(bio.length, 1);
+  assert.equal(bio[0].subFolderLabel, 'Study Reader');
+});
+
+test('buildContinueStudyingEntries returns up to 3 active items and omits untouched ones', () => {
+  const items = [
+    { id: 't1', title: 'Test Paper 01', subject: 'Physics', questionCount: 30 },
+    { id: 's1', title: 'Biomolecules', subject: 'Organic', kind: 'study-pack', questionCount: 20 },
+    { id: 'r1', title: 'Vectors Deck', subject: 'Maths', kind: 'recall-deck', cardCount: 40 },
+    { id: 't2', title: 'Untouched KPP', subject: 'Physics', questionCount: 15 },
+  ];
+
+  assert.deepEqual(
+    buildContinueStudyingEntries({ items, sessions: {}, readerProgress: {}, recallProgress: {} }),
+    [],
+  );
+
+  const entries = buildContinueStudyingEntries({
+    items,
+    sessions: {
+      t1: {
+        updatedAt: '2026-12-26T06:00:00Z',
+        cbtState: {
+          questionIds: Array.from({ length: 30 }, (_, i) => `q${i}`),
+          currentQuestionIndex: 3,
+          answers: { q0: 'A', q1: 'B', q2: 'C' },
+          remainingTimeSec: 3326,
+        },
+      },
+    },
+    readerProgress: {
+      s1: {
+        updatedAt: '2026-12-26T05:00:00Z',
+        unlockedIds: ['q1', 'q2', 'q3', 'q4'],
+        lastQuestionIndex: 3,
+      },
+    },
+    recallProgress: {
+      r1: {
+        updatedAt: '2026-12-26T04:00:00Z',
+        masteredIds: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10'],
+      },
+    },
+  });
+
+  assert.equal(entries.length, 3);
+  assert.equal(entries[0].kind, 'test');
+  assert.equal(entries[0].subtitle, 'Q4/30 · 55:26 left');
+  assert.equal(entries[1].kind, 'reader');
+  assert.equal(entries[1].subtitle, 'Q4 of 20 · 4 read');
+  assert.equal(entries[2].kind, 'recall');
+  assert.equal(entries[2].subtitle, '10 / 40 mastered');
+  assert.equal(entries[2].progressPct, 25);
+});
+
+test('buildSubjectCategoryTabs returns All plus non-empty sub-folder categories in order', () => {
+  const items = [
+    { id: 'p1', title: 'Test Paper 01', subject: 'Physics', questionCount: 25 },
+    { id: 'p2', title: 'Final Revision KPP Elasticity', subject: 'Physics', questionCount: 15 },
+    { id: 'p3', title: 'KPP Electrostatics', subject: 'Physics', questionCount: 12 },
+    { id: 'p4', title: 'Kinematics Recall', subject: 'Physics', kind: 'recall-deck', cardCount: 20 },
+    { id: 'o1', title: 'Biomolecules Pack', subject: 'Organic', kind: 'study-pack', questionCount: 18 },
+  ];
+
+  const physicsTabs = buildSubjectCategoryTabs(items, 'Physics');
+  assert.deepEqual(physicsTabs, [
+    { id: 'all', label: 'All', count: 4 },
+    { id: 'test-papers', label: 'Test Papers', count: 1 },
+    { id: 'kpps-drills', label: 'KPPs & Drills', count: 2 },
+    { id: 'recall-decks', label: 'Recall Decks', count: 1 },
+  ]);
+
+  const emptyTabs = buildSubjectCategoryTabs(items, 'Full Mocks');
+  assert.deepEqual(emptyTabs, [{ id: 'all', label: 'All', count: 0 }]);
+});
+
+test('formatStarredRowBadge strips raw LaTeX and falls back to clean subject or Saved', () => {
+  assert.equal(formatStarredRowBadge({ pyqTag: 'JM · 28 Jan 2025', subject: 'Physics' }), 'JM · 28 Jan 2025');
+  assert.equal(formatStarredRowBadge({ pyqTag: '10\\. I_ + I_{2} \\frac{a}{b}', subject: 'Physics' }), 'Physics');
+  assert.equal(formatStarredRowBadge({ pyqTag: 'x'.repeat(60), subject: 'Maths' }), 'Maths');
+  assert.equal(formatStarredRowBadge({ pyqTag: '', subject: 'All' }), 'Saved');
+  assert.equal(formatStarredRowBadge({}), 'Saved');
+});
+
+test('normalizeManifestDocument and serializeManifestDocument preserve legacy flat arrays and v2 folders', () => {
+  const legacy = [
+    { id: 't1', title: 'Test 1', subject: 'Physics' },
+    { id: 't2', title: 'Test 2', subject: 'Maths' },
+  ];
+  const fromLegacy = normalizeManifestDocument(legacy);
+  assert.deepEqual(fromLegacy.folders, []);
+  assert.equal(fromLegacy.items.length, 2);
+  // Serializing with no folders keeps clean flat array for backward compatibility
+  assert.deepEqual(serializeManifestDocument(fromLegacy.folders, fromLegacy.items), fromLegacy.items);
+
+  const v2 = {
+    version: 2,
+    folders: [
+      { id: 'f_phys', name: 'Physics', parentId: null },
+      { id: 'f_pyq', name: 'Top Selective PYQs', parentId: 'f_phys' },
+    ],
+    items: [{ id: 't1', title: 'Test 1', subject: 'Physics', folderId: 'f_pyq' }],
+  };
+  const parsedV2 = normalizeManifestDocument(v2);
+  assert.equal(parsedV2.folders.length, 2);
+  assert.equal(parsedV2.items[0].folderId, 'f_pyq');
+  const serialized = serializeManifestDocument(parsedV2.folders, parsedV2.items) as {
+    version: number;
+    folders: unknown[];
+    items: unknown[];
+  };
+  assert.equal(serialized.version, 2);
+  assert.equal(serialized.folders.length, 2);
+  assert.equal(serialized.items.length, 1);
+});
+
+test('ensureVirtualFolderPath auto-creates 2-level path without duplicating existing folders', () => {
+  const first = ensureVirtualFolderPath([], 'Physics/Top Selective PYQs', 'sky');
+  assert.ok(first.folderId);
+  assert.equal(first.folderPath, 'Physics/Top Selective PYQs');
+  assert.equal(first.folders.length, 2);
+  assert.equal(first.createdCount, 2);
+  assert.equal(buildFolderPathLabel(first.folders, first.folderId), 'Physics/Top Selective PYQs');
+
+  // Re-running with different casing/spacing must reuse exact IDs with zero duplicates
+  const second = ensureVirtualFolderPath(first.folders, '  physics / top selective pyqs  ', 'sky');
+  assert.equal(second.folderId, first.folderId);
+  assert.equal(second.folders.length, 2);
+  assert.equal(second.createdCount, 0);
+
+  // Adding a second sibling subfolder creates only 1 new folder under the same Physics parent
+  const third = ensureVirtualFolderPath(second.folders, 'Physics/Mechanics Drills', 'sky');
+  assert.equal(third.folders.length, 3);
+  assert.equal(third.createdCount, 1);
+  const physicsParent = first.folders.find((f) => f.parentId === null);
+  const mechanics = third.folders.find((f) => f.id === third.folderId);
+  assert.equal(mechanics?.parentId, physicsParent?.id);
+
+  // Paths deeper than 2 levels are clamped to Parent / Subfolder
+  const deep = ensureVirtualFolderPath(third.folders, 'Physics/Mechanics Drills/Extra Level', 'sky');
+  assert.equal(deep.folderPath, 'Physics/Mechanics Drills');
+  assert.equal(deep.createdCount, 0);
+});
+
+test('resolveBatchFolderAssignments deduplicates case-insensitive folder paths and leaves folderless items unassigned', () => {
+  const pending = [
+    { id: 'c1', title: 'Ch 01 Kinematics', subject: 'Physics', folderPath: 'Physics/Top Selective PYQs' },
+    { id: 'c2', title: 'Ch 02 NLM', subject: 'Physics', folderPath: 'physics/top selective pyqs' },
+    { id: 'c3', title: 'Ch 03 WPE', subject: 'Physics', folderPath: '  PHYSICS /  Top Selective PYQs  ' },
+    { id: 'c4', title: 'Unassigned Test Paper 01', subject: 'Physics' },
+  ];
+
+  const batch = resolveBatchFolderAssignments([], pending);
+  assert.equal(batch.createdFolderCount, 2); // 1 root (Physics) + 1 subfolder (Top Selective PYQs)
+  const pyqFolders = batch.folders.filter((f) => f.parentId !== null);
+  assert.equal(pyqFolders.length, 1);
+  assert.equal(pyqFolders[0].name, 'Top Selective PYQs');
+  assert.equal(pyqFolders[0].parentSubject, 'Physics');
+
+  const assignedId = pyqFolders[0].id;
+  assert.equal(batch.items[0].folderId, assignedId);
+  assert.equal(batch.items[1].folderId, assignedId);
+  assert.equal(batch.items[2].folderId, assignedId);
+  assert.equal(batch.items[3].folderId, undefined);
+  assert.equal(batch.items[3].folderPath, undefined);
+  assert.deepEqual(batch.targetFolderPaths, ['Physics/Top Selective PYQs']);
+
+  // Second batch matching existing root & subfolder case-insensitively creates 0 new folders
+  const secondBatch = resolveBatchFolderAssignments(batch.folders, [
+    { id: 'c5', title: 'Ch 04 Rotational', subject: 'Physics', folderPath: 'physics/TOP SELECTIVE PYQS' },
+  ]);
+  assert.equal(secondBatch.createdFolderCount, 0);
+  assert.equal(secondBatch.items[0].folderId, assignedId);
+
+  // Subject alias matching (Mathematics <-> Maths) reuses the exact same parent subject folder
+  const mathBatch = resolveBatchFolderAssignments([], [
+    { id: 'm1', title: 'Vectors Drill', subject: 'Maths', folderPath: 'Mathematics/Top PYQs' },
+    { id: 'm2', title: '3D Drill', subject: 'Maths', folderPath: 'maths/top pyqs' },
+  ]);
+  assert.equal(mathBatch.createdFolderCount, 2);
+  assert.equal(mathBatch.items[0].folderId, mathBatch.items[1].folderId);
+
+  // Summary toast formatting
+  assert.equal(
+    formatUploadBatchSummary(15, 16, 1, batch.targetFolderPaths),
+    '✓ Uploaded 15/16 files into Physics › Top Selective PYQs · 1 skipped',
+  );
+  assert.equal(
+    formatUploadBatchSummary(4, 4, 0, []),
+    '✓ Uploaded 4/4 files',
+  );
+});
+
+test('deleteVirtualFolderSafe preserves contained items and promotes child subfolders up one level', () => {
+  const pRes = createVirtualFolder([], 'Physics', null);
+  assert.equal(pRes.ok, true);
+  assert.ok(pRes.created);
+  const physId = pRes.created.id;
+
+  const subRes = createVirtualFolder(pRes.folders, 'PYQ Sets', physId);
+  assert.equal(subRes.ok, true);
+  assert.ok(subRes.created);
+  const pyqId = subRes.created.id;
+
+  const items = [
+    { id: 't1', title: 'PYQ 1', subject: 'Physics', folderId: pyqId, folderPath: 'Physics/PYQ Sets' },
+    { id: 't2', title: 'Phys Root 1', subject: 'Physics', folderId: physId, folderPath: 'Physics' },
+  ];
+
+  assert.equal(getFolderDirectItemCount(items, pyqId), 1);
+  assert.equal(getFolderSubtreeItemCount(subRes.folders, items, physId), 2);
+
+  // Delete child folder: t1 moves up to Physics, never deleted
+  const afterChildDelete = deleteVirtualFolderSafe(subRes.folders, items, pyqId);
+  assert.equal(afterChildDelete.items.length, 2);
+  assert.equal(afterChildDelete.items.find((i) => i.id === 't1')?.folderId, physId);
+  assert.equal(afterChildDelete.items.find((i) => i.id === 't1')?.folderPath, 'Physics');
+  assert.equal(afterChildDelete.movedItemCount, 1);
+
+  // Delete root folder: items clear folderId back to default subject view, never deleted
+  const afterRootDelete = deleteVirtualFolderSafe(afterChildDelete.folders, afterChildDelete.items, physId);
+  assert.equal(afterRootDelete.items.length, 2);
+  assert.equal(afterRootDelete.items.find((i) => i.id === 't1')?.folderId, undefined);
+  assert.equal(afterRootDelete.items.find((i) => i.id === 't1')?.folderPath, undefined);
+  assert.equal(afterRootDelete.movedItemCount, 2);
+
+  // Direct child subfolder promotion when a parent is deleted (using manually nested test fixture)
+  const nestedFolders = [
+    { id: 'f_parent', name: 'Parent', parentId: null },
+    { id: 'f_child', name: 'Child', parentId: 'f_parent' },
+  ];
+  const afterParentDelete = deleteVirtualFolderSafe(nestedFolders, [], 'f_parent');
+  assert.equal(afterParentDelete.folders.find((f) => f.id === 'f_child')?.parentId, null);
+});
+
+test('renameVirtualFolder and moveItemToFolder keep folderPath synchronized', () => {
+  const r1 = ensureVirtualFolderPath([], 'Physics/Old Name', 'sky');
+  const items = [{ id: 'a1', title: 'Drill A', subject: 'Physics', folderId: r1.folderId!, folderPath: r1.folderPath }];
+  const renamed = renameVirtualFolder(r1.folders, items, r1.folderId!, 'Modern Physics');
+  assert.equal(renamed.ok, true);
+  assert.equal(buildFolderPathLabel(renamed.folders, r1.folderId), 'Physics/Modern Physics');
+  assert.equal(renamed.items[0].folderPath, 'Physics/Modern Physics');
+
+  const unfiled = moveItemToFolder(renamed.folders, renamed.items, 'a1', null);
+  assert.equal(unfiled[0].folderId, undefined);
+  assert.equal(unfiled[0].folderPath, undefined);
+
+  const refiled = moveItemToFolder(renamed.folders, unfiled, 'a1', r1.folderId);
+  assert.equal(refiled[0].folderId, r1.folderId);
+  assert.equal(refiled[0].folderPath, 'Physics/Modern Physics');
+});
+
+test('videoUrl helpers and validateStudyHubTest accept valid https URLs, reject invalid ones, and ignore omitted values', () => {
+  assert.equal(sanitizeVideoUrl('https://youtu.be/abc123?t=45'), 'https://youtu.be/abc123?t=45');
+  assert.equal(sanitizeVideoUrl('  https://www.youtube.com/watch?v=xyz  '), 'https://www.youtube.com/watch?v=xyz');
+  assert.equal(sanitizeVideoUrl('http://youtube.com/watch?v=insecure'), null);
+  assert.equal(sanitizeVideoUrl('javascript:alert(1)'), null);
+  assert.equal(sanitizeVideoUrl('not-a-url'), null);
+  assert.equal(sanitizeVideoUrl(''), null);
+  assert.equal(isValidHttpsVideoUrl(undefined), false);
+  assert.equal(isValidHttpsVideoUrl(''), false);
+  assert.equal(isValidHttpsVideoUrl('https://youtu.be/ok123'), true);
+  assert.equal(isValidHttpsVideoUrl('http://youtu.be/bad'), false);
+
+  const core = loadStudyHubCore();
+  const basePayload = {
+    schemaVersion: 'studyhub-cbt-v1',
+    id: 'vid-test-01',
+    title: 'Video Validation Test',
+    subject: 'Physics',
+    durationMinutes: 15,
+    sections: [{ id: 'sec-a', name: 'Physics', positiveMarks: 4, negativeMarks: 1 }],
+    questions: [
+      {
+        id: 'q1',
+        sectionId: 'sec-a',
+        type: 'mcq',
+        questionHtml: '<p>What is 2+2?</p>',
+        options: [
+          { id: 'A', html: '3' },
+          { id: 'B', html: '4' },
+          { id: 'C', html: '5' },
+          { id: 'D', html: '6' },
+        ],
+        correctOptionIndex: 1,
+        solutionHtml: '<p>2 + 2 = 4</p>',
+      },
+    ],
+  };
+
+  // Omitted videoUrl passes
+  assert.equal(core.validateStudyHubTest(basePayload).valid, true);
+
+  // Empty videoUrl passes cleanly
+  const emptyVid = structuredClone(basePayload) as Record<string, any>;
+  emptyVid.questions[0].videoUrl = '   ';
+  assert.equal(core.validateStudyHubTest(emptyVid).valid, true);
+
+  // Valid https:// videoUrl passes and is preserved by parseCbtTestJson
+  const validVid = structuredClone(basePayload) as Record<string, any>;
+  validVid.questions[0].videoUrl = 'https://youtu.be/dQw4w9WgXcQ?t=42';
+  const validRes = core.validateStudyHubTest(validVid);
+  assert.equal(validRes.valid, true);
+  const parsed = core.parseCbtTestJson(validVid);
+  assert.equal(parsed.questions[0].videoUrl, 'https://youtu.be/dQw4w9WgXcQ?t=42');
+
+  // Invalid http:// or javascript: videoUrl is rejected
+  const httpVid = structuredClone(basePayload) as Record<string, any>;
+  httpVid.questions[0].videoUrl = 'http://youtu.be/insecure';
+  const httpRes = core.validateStudyHubTest(httpVid);
+  assert.equal(httpRes.valid, false);
+  assert.ok(httpRes.errors.some((e: string) => /videoUrl/i.test(e)));
+
+  const jsVid = structuredClone(basePayload) as Record<string, any>;
+  jsVid.questions[0].videoUrl = 'javascript:alert(1)';
+  const jsRes = core.validateStudyHubTest(jsVid);
+  assert.equal(jsRes.valid, false);
+  assert.ok(jsRes.errors.some((e: string) => /videoUrl/i.test(e)));
+});
+
+test('hasQuestionSolution and conditional UI omit empty solution fallbacks', () => {
+  assert.equal(hasQuestionSolution({}), false);
+  assert.equal(hasQuestionSolution({ solutionHtml: '   ' }), false);
+  assert.equal(hasQuestionSolution({ solutionMethods: [{ html: '  ' }] }), false);
+  assert.equal(hasQuestionSolution({ solutionHtml: '<p>Step 1</p>' }), true);
+  assert.equal(hasQuestionSolution({ solutionMethods: [{ html: '<p>Fast</p>' }] }), true);
+
+  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.ok(!html.includes('No detailed explanation provided'), 'Empty solution placeholder must be removed');
+  const reader = fs.readFileSync(path.resolve(process.cwd(), 'src/components/StudyReader.tsx'), 'utf8');
+  assert.ok(!reader.includes('No written solution available'), 'Study Reader empty solution placeholder must be removed');
+});

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Pin, RotateCcw, Star, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Pin, Play, RotateCcw, Star, X } from 'lucide-react';
 import type { RevisionVaultItem } from '../lib/db';
 import {
   buildVaultSourceLabel,
@@ -11,6 +11,7 @@ import {
   resolveSolutionMethods,
   shouldShowMethodSwitcher,
 } from '../lib/reader-helpers';
+import { sanitizeVideoUrl } from '../lib/workspace-helpers';
 import {
   renderKaTeXInElement,
   sanitizeHtmlFragment,
@@ -37,6 +38,7 @@ export interface StudyReaderQuestion {
   correctAnswer?: string;
   solutionHtml?: string;
   solutionMethods?: Array<{ label: string; html: string }>;
+  videoUrl?: string;
 }
 
 export interface StudyReaderProps {
@@ -144,6 +146,11 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
     methods.length > 0 ? Math.min(activeMethodIndex, methods.length - 1) : 0;
   const activeMethod = methods[safeMethodIndex] || null;
   const showMethodTabs = shouldShowMethodSwitcher(methods);
+  const safeVideoUrl = useMemo(
+    () => sanitizeVideoUrl(currentQuestion?.videoUrl),
+    [currentQuestion?.id, currentQuestion?.videoUrl],
+  );
+  const hasSolutionOrVideo = methods.length > 0 || Boolean(safeVideoUrl);
 
   const sanitizedQuestionHtml = useMemo(
     () => sanitizeHtmlFragment(currentQuestion?.questionHtml),
@@ -394,21 +401,22 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
             ) : null}
           </div>
 
-          {/* Solution Area */}
-          <div className="reader-solution-region">
-            {!isRevealed ? (
-              <div className="reader-lock-prompt is-ready">
-                <button
-                  type="button"
-                  className="reader-view-solution-btn"
-                  onClick={handleRevealSolution}
-                  data-testid="reader-view-solution"
-                >
-                  <Eye size={15} aria-hidden="true" />
-                  <span>View Solution</span>
-                </button>
-              </div>
-            ) : (
+          {/* Solution Area — Strict "If Available, Then Serve" */}
+          {hasSolutionOrVideo ? (
+            <div className="reader-solution-region">
+              {!isRevealed ? (
+                <div className="reader-lock-prompt is-ready">
+                  <button
+                    type="button"
+                    className="reader-view-solution-btn"
+                    onClick={handleRevealSolution}
+                    data-testid="reader-view-solution"
+                  >
+                    <Eye size={15} aria-hidden="true" />
+                    <span>View Solution</span>
+                  </button>
+                </div>
+              ) : (
               <section className="reader-solution-panel" aria-label="Solution">
                 <div className="reader-solution-bar">
                   <div className="reader-solution-bar-left">
@@ -447,6 +455,19 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
                         text={`Ans: ${currentQuestion.correctAnswer}`}
                         className="reader-answer-note"
                       />
+                    ) : null}
+
+                    {safeVideoUrl ? (
+                      <a
+                        href={safeVideoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="sh-video-btn"
+                        data-testid="reader-watch-video"
+                      >
+                        <Play size={12} fill="currentColor" aria-hidden="true" />
+                        <span>Watch Video</span>
+                      </a>
                     ) : null}
 
                     {onSaveConcept && activeMethod ? (
@@ -514,12 +535,11 @@ export const StudyReader: React.FC<StudyReaderProps> = ({
                     className="reader-solution solution-body"
                     dangerouslySetInnerHTML={{ __html: sanitizedSolutionHtml }}
                   />
-                ) : (
-                  <p className="reader-empty">No written solution available for this question.</p>
-                )}
+                ) : null}
               </section>
             )}
-          </div>
+            </div>
+          ) : null}
         </article>
       </div>
 

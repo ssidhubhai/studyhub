@@ -1,10 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
-  ChevronDown,
-  ChevronUp,
   ClipboardPaste,
   ImagePlus,
+  Maximize2,
   Plus,
   RotateCcw,
   Search,
@@ -44,6 +43,7 @@ interface VaultCardProps {
   onUpdateTitle?: (id: string, title: string) => void;
   onDeleteItem: (id: string) => void;
   onDiagramClick?: (target: HTMLElement) => void;
+  onExpandItem: (item: RevisionVaultItem) => void;
 }
 
 const VaultCardInner: React.FC<VaultCardProps> = ({
@@ -52,11 +52,11 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
   onUpdateTitle,
   onDeleteItem,
   onDiagramClick,
+  onExpandItem,
 }) => {
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const renderedForIdRef = useRef<string | null>(null);
   const [isOverflowing, setIsOverflowing] = useState<boolean>(false);
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [editingLabel, setEditingLabel] = useState<boolean>(false);
   const [labelDraft, setLabelDraft] = useState<string>('');
 
@@ -96,7 +96,7 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
     }
     const raf = window.requestAnimationFrame(() => {
       if (bodyRef.current) {
-        setIsOverflowing(bodyRef.current.scrollHeight > 192);
+        setIsOverflowing(bodyRef.current.scrollHeight > 144);
       }
     });
     return () => window.cancelAnimationFrame(raf);
@@ -141,7 +141,7 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
 
   return (
     <article
-      className={`qv-card${isMastered ? ' is-mastered' : ''}`}
+      className={`qv-card flex flex-col justify-between h-full transition-all duration-200 hover:-translate-y-0.5${isMastered ? ' is-mastered' : ''}`}
       data-vault-id={item.id}
       data-subject={item.subject}
     >
@@ -225,60 +225,66 @@ const VaultCardInner: React.FC<VaultCardProps> = ({
         </div>
       </div>
 
-      {item.imageDataUrl ? (
-        <div
-          className="qv-card-image-wrap group relative cursor-zoom-in"
-          onClick={handleMediaClick}
-          title="Click to zoom screenshot"
-        >
-          <img
-            src={item.imageDataUrl}
-            alt={hasUsefulTitle ? item.title : `${item.subject} revision snapshot`}
-            className="qv-card-image max-h-64 object-contain"
-            loading="lazy"
-            decoding="async"
-          />
-          <span className="qv-zoom-hint" aria-hidden="true">
-            Click to zoom
-          </span>
-        </div>
-      ) : null}
-
-      {sanitizedHtml ? (
-        <div className="qv-card-content-wrap">
+      <div className="flex flex-1 flex-col">
+        {item.imageDataUrl ? (
           <div
-            ref={bodyRef}
+            className="qv-card-image-wrap group relative cursor-zoom-in bg-zinc-50 dark:bg-zinc-900/70"
             onClick={handleMediaClick}
-            className={`qv-card-html solution-body${isOverflowing && !isExpanded ? ' is-clamped' : ''}`}
-            dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-          />
-          {isOverflowing ? (
-            <button
-              type="button"
-              className="qv-expand-btn"
-              onClick={() => setIsExpanded((prev) => !prev)}
-            >
-              {isExpanded ? (
-                <>
-                  <ChevronUp size={13} aria-hidden="true" />
-                  <span>Collapse</span>
-                </>
-              ) : (
-                <>
-                  <ChevronDown size={13} aria-hidden="true" />
-                  <span>Expand</span>
-                </>
-              )}
-            </button>
-          ) : null}
-        </div>
-      ) : null}
+            title="Click to zoom screenshot"
+          >
+            <img
+              src={item.imageDataUrl}
+              alt={hasUsefulTitle ? item.title : `${item.subject} revision snapshot`}
+              className="qv-card-image h-44 max-h-44 w-full object-contain rounded-lg bg-zinc-50 dark:bg-zinc-900/70"
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="qv-zoom-hint" aria-hidden="true">
+              Click to zoom
+            </span>
+          </div>
+        ) : null}
+
+        {sanitizedHtml ? (
+          <div className="qv-card-content-wrap flex-1">
+            <div
+              ref={bodyRef}
+              onClick={handleMediaClick}
+              className={`qv-card-html solution-body${isOverflowing ? ' is-clamped line-clamp-5 cursor-pointer' : ''}`}
+              dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
+            />
+            {isOverflowing ? (
+              <button
+                type="button"
+                className="qv-expand-btn"
+                onClick={() => onExpandItem(item)}
+              >
+                <Maximize2 size={12} aria-hidden="true" />
+                <span>Click to expand</span>
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
 
       {hasUsefulSource && (hasUsefulTitle || Boolean(sanitizedHtml)) ? (
         <div className="qv-card-foot">
           <span className="qv-card-source">{item.sourceLabel}</span>
         </div>
-      ) : null}
+      ) : (
+        <div className="qv-card-foot qv-card-foot-quiet">
+          <span className="qv-card-source">{item.subject}</span>
+          {item.imageDataUrl || isOverflowing ? (
+            <button
+              type="button"
+              className="qv-expand-btn"
+              onClick={() => onExpandItem(item)}
+            >
+              <span>View full</span>
+            </button>
+          ) : null}
+        </div>
+      )}
     </article>
   );
 };
@@ -315,6 +321,27 @@ export const QuickReviseView: React.FC<QuickReviseViewProps> = ({
   const [draftImageUrl, setDraftImageUrl] = useState<string>('');
   const [compressing, setCompressing] = useState<boolean>(false);
   const [pasteNotice, setPasteNotice] = useState<string>('');
+  const [expandedItem, setExpandedItem] = useState<RevisionVaultItem | null>(null);
+  const modalBodyRef = useRef<HTMLDivElement | null>(null);
+
+  const expandedSanitizedHtml = useMemo(
+    () => (expandedItem ? sanitizeHtmlFragment(expandedItem.htmlContent) : ''),
+    [expandedItem],
+  );
+
+  useEffect(() => {
+    if (!expandedItem) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExpandedItem(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [expandedItem]);
+
+  useEffect(() => {
+    if (!expandedItem || !expandedSanitizedHtml || !modalBodyRef.current) return;
+    renderKaTeXInElement(modalBodyRef.current);
+  }, [expandedItem, expandedSanitizedHtml]);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const noteInputRef = useRef<HTMLInputElement | null>(null);
@@ -669,7 +696,7 @@ export const QuickReviseView: React.FC<QuickReviseViewProps> = ({
 
       {filteredItems.length > 0 ? (
         <section
-          className="qv-grid columns-1 md:columns-2 gap-4"
+          className="qv-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"
           aria-label="Saved formulas and concepts"
         >
           {filteredItems.map((item) => (
@@ -680,6 +707,7 @@ export const QuickReviseView: React.FC<QuickReviseViewProps> = ({
               onUpdateTitle={onUpdateTitle}
               onDeleteItem={onDeleteItem}
               onDiagramClick={onDiagramClick}
+              onExpandItem={setExpandedItem}
             />
           ))}
         </section>
@@ -726,6 +754,93 @@ export const QuickReviseView: React.FC<QuickReviseViewProps> = ({
           ) : null}
         </div>
       )}
+
+      {expandedItem ? (
+        <div
+          className="qv-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-md dark:bg-slate-950/65"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Expanded Quick Revise note"
+          onClick={() => setExpandedItem(null)}
+        >
+          <div
+            className="qv-modal-card flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/90 bg-white/92 shadow-[0_24px_60px_-16px_rgba(30,64,175,0.22)] ring-1 ring-slate-900/[0.05] backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/90 dark:ring-white/5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200/70 px-5 py-3.5 dark:border-white/10">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span
+                  className={`qv-sub-badge ${
+                    expandedItem.subject === 'Chemistry'
+                      ? 'is-chem'
+                      : expandedItem.subject === 'Maths'
+                        ? 'is-maths'
+                        : 'is-phy'
+                  }`}
+                >
+                  {getSubjectMonogram(expandedItem.subject)}
+                </span>
+                <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  {expandedItem.title || expandedItem.sourceLabel || expandedItem.subject}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="qv-icon-action"
+                onClick={() => setExpandedItem(null)}
+                aria-label="Close expanded view"
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+            </div>
+            <div className="flex-1 space-y-4 overflow-y-auto p-5">
+              {expandedItem.imageDataUrl ? (
+                <div className="flex justify-center rounded-xl border border-slate-200/60 bg-slate-50/80 p-3 dark:border-white/5 dark:bg-slate-950/60">
+                  <img
+                    src={expandedItem.imageDataUrl}
+                    alt={expandedItem.title || `${expandedItem.subject} snapshot`}
+                    className="max-h-[60vh] w-auto max-w-full rounded-lg object-contain"
+                  />
+                </div>
+              ) : null}
+              {expandedSanitizedHtml ? (
+                <div
+                  ref={modalBodyRef}
+                  className="qv-card-html solution-body text-[15px] leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: expandedSanitizedHtml }}
+                />
+              ) : null}
+            </div>
+            <div className="flex items-center justify-between gap-3 border-t border-slate-200/70 bg-white/60 px-5 py-3 dark:border-white/10 dark:bg-slate-950/50">
+              <span className="truncate text-xs text-slate-500 dark:text-slate-400">
+                {expandedItem.sourceLabel || expandedItem.subject}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => {
+                    onToggleStatus(
+                      expandedItem.id,
+                      expandedItem.status === 'mastered' ? 'active' : 'mastered',
+                    );
+                    setExpandedItem(null);
+                  }}
+                >
+                  {expandedItem.status === 'mastered' ? 'Restore to To Learn' : 'Mark Learned'}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary"
+                  onClick={() => setExpandedItem(null)}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 };
