@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "math-08-straight-lines-circles",
+  "title": "08. Straight Lines & Circles",
+  "subtitle": "30 Top Selective JEE Main PYQs - Official Solutions Included",
+  "subject": "Maths",
+  "folder": "Maths/Top Selective PYQs",
+  "tags": [
+    "Straight Lines & Circles",
+    "Maths",
+    "Top Selective PYQs",
+    "JEE Main 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 60,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Straight Lines & Circles"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "Let the line $x + y = 1$ meet the axes of $x$ and $y$ at $A$ and $B$, respectively. A right angled triangle $AMN$ is inscribed in the triangle $OAB$, where $O$ is the origin and the points $M$ and $N$ lie on the lines $OB$ and $AB$, respectively. If the area of the triangle $AMN$ is $\\frac{4}{9}$ of the area of the triangle $OAB$ and $AN : NB = \\lambda : 1$, then the sum of all possible value(s) of $\\lambda$ is:",
+      "options": [
+        "$2$",
+        "$\\frac{5}{2}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{13}{6}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The intercepts of $x + y = 1$ are $A(1, 0)$ and $B(0, 1)$, so the area of $\\triangle OAB$ is $\\frac{1}{2}$.</p>$$[\\triangle AMN] = \\frac{4}{9} \\cdot \\frac{1}{2} = \\frac{2}{9}$$<p>Since $N$ divides $AB$ in the ratio $\\lambda : 1$ internally:</p>$$N = \\left(\\frac{1}{1+\\lambda}, \\frac{\\lambda}{1+\\lambda}\\right)$$<p>With $\\angle ANM = 90^\\circ$, the line $MN$ is perpendicular to $AB$ (slope $1$), meeting $OB$ ($x = 0$) at $M$:</p>$$M = \\left(0, \\frac{\\lambda - 1}{1 + \\lambda}\\right)$$<p>Computing the base $AN$ and height $MN$ of right $\\triangle AMN$:</p>$$AN = \\frac{\\lambda\\sqrt{2}}{1+\\lambda}, \\quad MN = \\frac{\\sqrt{2}}{1+\\lambda}$$<p>Equating the area to $\\frac{2}{9}$:</p>$$\\frac{1}{2} \\cdot \\frac{2\\lambda}{(1+\\lambda)^2} = \\frac{2}{9} \\implies 2\\lambda^2 - 5\\lambda + 2 = 0$$<p>Factoring gives $\\lambda = 2$ or $\\lambda = \\frac{1}{2}$. For $M$ to lie on the segment $OB$ ($y_M \\ge 0$), we require $\\lambda \\ge 1$, leaving only $\\lambda = 2$.</p>$$\\lambda = 2$$"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 31 Jan, 2024 (II)",
+      "questionHtml": "Let $A(-2, -1)$, $B(1, 0)$, $C(\\alpha, \\beta)$ and $D(\\gamma, \\delta)$ be the vertices of a parallelogram $ABCD$. If the point $C$ lies on $2x - y = 5$ and the point $D$ lies on $3x - 2y = 6$, then the value of $|\\alpha + \\beta + \\gamma + \\delta|$ is equal to ______.",
+      "correctAnswer": 32,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>In parallelogram $ABCD$, the mid-points of diagonals $AC$ and $BD$ coincide:</p>$$A + C = B + D \\implies (-2 + \\alpha, -1 + \\beta) = (1 + \\gamma, \\delta)$$<p>Expressing $\\gamma$ and $\\delta$ in terms of $\\alpha$ and $\\beta$:</p>$$\\gamma = \\alpha - 3, \\quad \\delta = \\beta - 1$$<p>Since $C(\\alpha, \\beta)$ lies on $2x - y = 5$ and $D(\\gamma, \\delta)$ lies on $3x - 2y = 6$:</p>$$2\\alpha - \\beta = 5$$$$3(\\alpha - 3) - 2(\\beta - 1) = 6 \\implies 3\\alpha - 2\\beta = 13$$<p>Solving the two linear equations simultaneously:</p>$$\\alpha = -3, \\quad \\beta = -11$$<p>Substituting back to find $D$:</p>$$\\gamma = -6, \\quad \\delta = -12$$<p>Evaluating the required absolute sum:</p>$$|\\alpha + \\beta + \\gamma + \\delta| = |-3 - 11 - 6 - 12| = 32$$",
+      "videoUrl": "https://www.youtube.com/watch?v=rsSwQ1SqA0g"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 12 Apr, 2023 (I)",
+      "questionHtml": "If the point $\\left(\\alpha, \\frac{7\\sqrt{3}}{3}\\right)$ lies on the curve traced by the mid-points of the line segments of the lines $x \\cos\\theta + y \\sin\\theta = 7$, $\\theta \\in \\left(0, \\frac{\\pi}{2}\\right)$ between the co-ordinate axes, then $\\alpha$ is equal to",
+      "options": [
+        "$-7$",
+        "$-7\\sqrt{3}$",
+        "$7\\sqrt{3}$",
+        "$7$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The line $x\\cos\\theta + y\\sin\\theta = 7$ meets the coordinate axes at $\\left(\\frac{7}{\\cos\\theta}, 0\\right)$ and $\\left(0, \\frac{7}{\\sin\\theta}\\right)$.</p><p>Let $(h, k)$ be the mid-point of this segment:</p>$$h = \\frac{7}{2\\cos\\theta}, \\quad k = \\frac{7}{2\\sin\\theta}$$<p>Eliminating $\\theta$ using $\\cos^2\\theta + \\sin^2\\theta = 1$:</p>$$\\frac{1}{h^2} + \\frac{1}{k^2} = \\frac{4}{49}$$<p>Since $\\theta \\in \\left(0, \\frac{\\pi}{2}\\right)$, we have $h > 0$ and $k > 0$. Substituting $\\left(\\alpha, \\frac{7}{\\sqrt{3}}\\right)$:</p>$$\\frac{1}{\\alpha^2} + \\frac{3}{49} = \\frac{4}{49} \\implies \\frac{1}{\\alpha^2} = \\frac{1}{49}$$<p>Taking the positive root since $\\alpha > 0$:</p>$$\\alpha = 7$$",
+      "videoUrl": "https://www.youtube.com/watch?v=cz-I2i7zNEQ"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (II)",
+      "questionHtml": "If the orthocentre of the triangle formed by the lines $y = x + 1$, $y = 4x - 8$ and $y = mx + c$ is at $(3, -1)$, then $m - c$ is:",
+      "options": [
+        "$0$",
+        "$-2$",
+        "$4$",
+        "$2$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The vertex $A$ formed by $y = x + 1$ and $y = 4x - 8$ satisfies $x + 1 = 4x - 8$:</p>$$A = (3, 4)$$<p>The altitude through $A(3, 4)$ and the orthocentre $H(3, -1)$ is the vertical line $x = 3$, so the opposite side $y = mx + c$ must be horizontal:</p>$$m = 0$$<p>Thus the third side is $y = c$, which meets $y = x + 1$ at $B(c - 1, c)$. The altitude from $B$ to $AC$ ($y = 4x - 8$, slope $4$) has slope $-\\frac{1}{4}$ and passes through $H(3, -1)$:</p>$$\\frac{c - (-1)}{(c - 1) - 3} = -\\frac{1}{4} \\implies 4(c + 1) = -(c - 4) \\implies 5c = 0 \\implies c = 0$$<p>Evaluating $m - c$:</p>$$m - c = 0 - 0 = 0$$"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "Let $A(6, 8)$, $B(10\\cos\\alpha, -10\\sin\\alpha)$ and $C(-10\\sin\\alpha, 10\\cos\\alpha)$, be the vertices of a triangle. If $L(a, 9)$ and $G(h, k)$ be its orthocenter and centroid respectively, then $(5a - 3h + 6k + 100\\sin 2\\alpha)$ is equal to ______.",
+      "correctAnswer": 145,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Checking the distance of each vertex from the origin $O(0, 0)$:</p>$$OA = \\sqrt{6^2 + 8^2} = 10, \\quad OB = 10, \\quad OC = 10$$<p>Hence the circumcentre is $O(0, 0)$, so the orthocentre satisfies $L = 3G = A + B + C$:</p>$$(a, 9) = \\big(6 + 10(\\cos\\alpha - \\sin\\alpha),\\; 8 + 10(\\cos\\alpha - \\sin\\alpha)\\big)$$<p>Comparing the $y$-coordinates:</p>$$10(\\cos\\alpha - \\sin\\alpha) = 1 \\implies \\cos\\alpha - \\sin\\alpha = \\frac{1}{10}$$<p>Squaring both sides gives $100\\sin 2\\alpha$:</p>$$1 - \\sin 2\\alpha = \\frac{1}{100} \\implies 100\\sin 2\\alpha = 99$$<p>From the $x$-coordinate and $G = L/3$:</p>$$a = 6 + 1 = 7, \\quad h = \\frac{7}{3}, \\quad k = \\frac{9}{3} = 3$$<p>Substituting into the target expression:</p>$$5(7) - 3\\left(\\frac{7}{3}\\right) + 6(3) + 99 = 35 - 7 + 18 + 99 = 145$$"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2024 (I)",
+      "questionHtml": "Let $\\left(5, \\frac{a}{4}\\right)$ be the circumcenter of a triangle with vertices $A(a, -2)$, $B(a, 6)$ and $C\\left(\\frac{a}{4}, -2\\right)$. Let $\\alpha$ denote the circumradius, $\\beta$ denote the area and $\\gamma$ denote the perimeter of the triangle. Then $\\alpha + \\beta + \\gamma$ is",
+      "options": [
+        "$60$",
+        "$53$",
+        "$62$",
+        "$30$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since $A(a, -2)$ and $B(a, 6)$ lie on the vertical line $x = a$, their perpendicular bisector is $y = 2$, which must pass through the circumcentre $\\left(5, \\frac{a}{4}\\right)$:</p>$$\\frac{a}{4} = 2 \\implies a = 8$$<p>Thus the vertices are $A(8, -2)$, $B(8, 6)$, $C(2, -2)$, and the circumcentre is $O(5, 2)$. The triangle is right-angled at $A$ with legs $AB = 8$, $AC = 6$ and hypotenuse $BC = 10$:</p>$$\\alpha = \\frac{BC}{2} = 5, \\quad \\beta = \\frac{1}{2}(8)(6) = 24, \\quad \\gamma = 6 + 8 + 10 = 24$$<p>Summing the three quantities:</p>$$\\alpha + \\beta + \\gamma = 5 + 24 + 24 = 53$$"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 13 Apr, 2023 (II)",
+      "questionHtml": "Let $(\\alpha, \\beta)$ be the centroid of the triangle formed by the lines $15x - y = 82$, $6x - 5y = -4$ and $9x + 4y = 17$. Then $\\alpha + 2\\beta$ and $2\\alpha - \\beta$ are the roots of the equation",
+      "options": [
+        "$x^2 - 7x + 12 = 0$",
+        "$x^2 - 14x + 48 = 0$",
+        "$x^2 - 13x + 42 = 0$",
+        "$x^2 - 10x + 25 = 0$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Solving the three pairs of lines gives the vertices of the triangle:</p>$$(6, 8), \\quad (1, 2), \\quad (5, -7)$$<p>Computing the centroid $(\\alpha, \\beta)$:</p>$$\\alpha = \\frac{6 + 1 + 5}{3} = 4, \\quad \\beta = \\frac{8 + 2 - 7}{3} = 1$$<p>The required roots are:</p>$$\\alpha + 2\\beta = 4 + 2 = 6, \\quad 2\\alpha - \\beta = 8 - 1 = 7$$<p>Forming the quadratic equation with roots $6$ and $7$:</p>$$x^2 - (6 + 7)x + (6 \\cdot 7) = 0 \\implies x^2 - 13x + 42 = 0$$",
+      "videoUrl": "https://www.youtube.com/watch?v=3QoTjGRp45Q"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jul, 2022 (I)",
+      "questionHtml": "Let the circumcentre of a triangle with vertices $A(a, 3)$, $B(b, 5)$ and $C(a, b)$, $ab > 0$ be $P(1, 1)$. If the line $AP$ intersects the line $BC$ at the point $Q(k_1, k_2)$, then $k_1 + k_2$ is equal to",
+      "options": [
+        "$2$",
+        "$\\frac{4}{7}$",
+        "$\\frac{2}{7}$",
+        "$4$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Equating $PA^2 = PC^2$:</p>$$(a - 1)^2 + (3 - 1)^2 = (a - 1)^2 + (b - 1)^2 \\implies (b - 1)^2 = 4$$<p>Since $A(a, 3)$ and $C(a, b)$ are distinct, $b \\neq 3$, so $b = -1$. Next, equating $PA^2 = PB^2$:</p>$$(a - 1)^2 + 4 = (-1 - 1)^2 + (5 - 1)^2 = 20 \\implies (a - 1)^2 = 16$$<p>Because $ab > 0$ and $b = -1$, we choose $a = -3$. Thus $A(-3, 3)$, $B(-1, 5)$, $C(-3, -1)$.</p><p>The equations of lines $AP$ and $BC$ are:</p>$$AP:\\; x + 2y = 3, \\quad BC:\\; y = 3x + 8$$<p>Solving for their intersection $Q(k_1, k_2)$:</p>$$x + 2(3x + 8) = 3 \\implies 7x = -13 \\implies k_1 = -\\frac{13}{7}, \\quad k_2 = \\frac{17}{7}$$<p>Adding the coordinates:</p>$$k_1 + k_2 = \\frac{4}{7}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=q4jDRRUZ3M8"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jul, 2022 (I)",
+      "questionHtml": "For $t \\in (0, 2\\pi)$, if $ABC$ is an equilateral triangle with vertices $A(\\sin t, -\\cos t)$, $B(\\cos t, \\sin t)$ and $C(a, b)$ such that its orthocentre lies on a circle with centre $\\left(1, \\frac{1}{3}\\right)$, then $(a^2 - b^2)$ is equal to",
+      "options": [
+        "$\\frac{8}{3}$",
+        "$8$",
+        "$\\frac{77}{9}$",
+        "$\\frac{80}{9}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>In an equilateral triangle, the orthocentre $(h, k)$ coincides with the centroid:</p>$$h = \\frac{\\sin t + \\cos t + a}{3}, \\quad k = \\frac{\\sin t - \\cos t + b}{3}$$<p>Rearranging and squaring both equations to eliminate $t$:</p>$$(3h - a)^2 + (3k - b)^2 = (\\sin t + \\cos t)^2 + (\\sin t - \\cos t)^2 = 2$$<p>Dividing by $9$ gives the equation of the circle on which the orthocentre lies:</p>$$\\left(h - \\frac{a}{3}\\right)^2 + \\left(k - \\frac{b}{3}\\right)^2 = \\frac{2}{9}$$<p>Matching its centre with $\\left(1, \\frac{1}{3}\\right)$:</p>$$\\frac{a}{3} = 1 \\implies a = 3, \\quad \\frac{b}{3} = \\frac{1}{3} \\implies b = 1$$<p>Computing $a^2 - b^2$:</p>$$a^2 - b^2 = 9 - 1 = 8$$",
+      "videoUrl": "https://www.youtube.com/watch?v=oKC_b5_IqR4"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 06 Apr, 2024 (I)",
+      "questionHtml": "Let a variable line of slope $m > 0$ passing through the point $(4, -9)$ intersect the coordinate axes at the points $A$ and $B$. The minimum value of the sum of the distances of $A$ and $B$ from the origin is",
+      "options": [
+        "$30$",
+        "$25$",
+        "$15$",
+        "$10$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The equation of the line passing through $(4, -9)$ with slope $m > 0$ is:</p>$$y + 9 = m(x - 4)$$<p>Its intercepts on the $x$-axis and $y$-axis are $A\\left(4 + \\frac{9}{m}, 0\\right)$ and $B(0, -9 - 4m)$. Since $m > 0$, the sum of distances from the origin is:</p>$$OA + OB = \\left(4 + \\frac{9}{m}\\right) + (9 + 4m) = 13 + 4m + \\frac{9}{m}$$<p>Applying the AM–GM inequality to $4m$ and $\\frac{9}{m}$:</p>$$4m + \\frac{9}{m} \\ge 2\\sqrt{4m \\cdot \\frac{9}{m}} = 12$$<p>Thus the minimum sum of distances is:</p>$$(OA + OB)_{\\min} = 13 + 12 = 25$$",
+      "videoUrl": "https://www.youtube.com/watch?v=PWRSww_Zcgc"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 08 Apr, 2025 (II)",
+      "questionHtml": "A line passing through the point $P(a, 0)$ makes an acute angle $\\alpha$ with the positive $x$-axis. Let this line be rotated about the point $P$ through an angle $\\frac{\\alpha}{2}$ in the clock-wise direction. If in the new position, the slope of the line is $2 - \\sqrt{3}$ and its distance from the origin is $\\frac{1}{\\sqrt{2}}$, then the value of $3a^2\\tan^2\\alpha - 2\\sqrt{3}$ is",
+      "options": [
+        "$4$",
+        "$6$",
+        "$5$",
+        "$8$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>After rotating clockwise by $\\frac{\\alpha}{2}$, the line makes angle $\\frac{\\alpha}{2}$ with the positive $x$-axis:</p>$$\\tan\\frac{\\alpha}{2} = 2 - \\sqrt{3} = \\tan 15^\\circ \\implies \\alpha = 30^\\circ$$<p>The equation of the rotated line through $P(a, 0)$ is:</p>$$(2 - \\sqrt{3})x - y - a(2 - \\sqrt{3}) = 0$$<p>Its distance from the origin is $\\frac{1}{\\sqrt{2}}$, and note that $(2 - \\sqrt{3})^2 + 1 = 4(2 - \\sqrt{3})$:</p>$$\\frac{|a|(2 - \\sqrt{3})}{2\\sqrt{2 - \\sqrt{3}}} = \\frac{1}{\\sqrt{2}} \\implies a^2(2 - \\sqrt{3}) = 2 \\implies a^2 = 2(2 + \\sqrt{3})$$<p>Evaluating the required expression with $\\tan^2 30^\\circ = \\frac{1}{3}$:</p>$$3a^2\\tan^2\\alpha - 2\\sqrt{3} = 3 \\cdot 2(2 + \\sqrt{3}) \\cdot \\frac{1}{3} - 2\\sqrt{3} = 4$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 04 Apr, 2025 (I)",
+      "questionHtml": "Let $C$ be the circle $x^2 + (y - 1)^2 = 2$, $E_1$ and $E_2$ be two ellipses whose centres lie at the origin and major axes lie on $x$-axis and $y$-axis respectively. Let the straight line $x + y = 3$ touch the curves $C$, $E_1$ and $E_2$ at $P(x_1, y_1)$, $Q(x_2, y_2)$ and $R(x_3, y_3)$ respectively. Given that $P$ is the mid-point of the line segment $QR$ and $PQ = \\frac{2\\sqrt{2}}{3}$, the value of $9(x_1y_1 + x_2y_2 + x_3y_3)$ is equal to ______.",
+      "correctAnswer": 46,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The point of tangency $P(x_1, y_1)$ of $x + y = 3$ to the circle $x^2 + (y - 1)^2 = 2$ is the foot of the perpendicular from the centre $(0, 1)$ to the line:</p>$$P(x_1, y_1) = (1, 2)$$<p>The line $x + y = 3$ has unit direction vector $\\left(\\frac{1}{\\sqrt{2}}, -\\frac{1}{\\sqrt{2}}\\right)$. Since $P$ is the mid-point of $QR$ and $PQ = PR = \\frac{2\\sqrt{2}}{3}$, using parametric form gives $Q$ and $R$ at $r = \\pm\\frac{2\\sqrt{2}}{3}$:</p>$$(x_2, y_2) = \\left(1 - \\frac{2}{3}, 2 + \\frac{2}{3}\\right) = \\left(\\frac{1}{3}, \\frac{8}{3}\\right)$$$$(x_3, y_3) = \\left(1 + \\frac{2}{3}, 2 - \\frac{2}{3}\\right) = \\left(\\frac{5}{3}, \\frac{4}{3}\\right)$$<p>Computing the required sum (symmetric in $Q$ and $R$):</p>$$9(x_1y_1 + x_2y_2 + x_3y_3) = 9\\left(2 + \\frac{8}{9} + \\frac{20}{9}\\right) = 18 + 28 = 46$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (I)",
+      "questionHtml": "Let $ABC$ be a triangle formed by the lines $7x - 6y + 3 = 0$, $x + 2y - 31 = 0$ and $9x - 2y - 19 = 0$. Let the point $(h, k)$ be the image of the centroid of $\\triangle ABC$ in the line $3x + 6y - 53 = 0$. Then $h^2 + k^2 + hk$ is equal to:",
+      "options": [
+        "$47$",
+        "$37$",
+        "$36$",
+        "$40$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Solving the three pairs of lines gives the vertices of $\\triangle ABC$:</p>$$A(9, 11), \\quad B(5, 13), \\quad C(3, 4)$$<p>The centroid $G$ of $\\triangle ABC$ is:</p>$$G = \\left(\\frac{9 + 5 + 3}{3}, \\frac{11 + 13 + 4}{3}\\right) = \\left(\\frac{17}{3}, \\frac{28}{3}\\right)$$<p>Finding the image $(h, k)$ of $G$ in the line $3x + 6y - 53 = 0$:</p>$$\\frac{h - 17/3}{3} = \\frac{k - 28/3}{6} = \\frac{-2\\big(3(17/3) + 6(28/3) - 53\\big)}{3^2 + 6^2} = \\frac{-2(20)}{45} = -\\frac{8}{9}$$<p>Hence $h = 3$ and $k = 4$. Evaluating the required expression:</p>$$h^2 + k^2 + hk = 9 + 16 + 12 = 37$$"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 22 Jan, 2025 (II)",
+      "questionHtml": "Let the distance between two parallel lines be $5$ units and a point $P$ lie between the lines at a unit distance from one of them. An equilateral triangle $PQR$ is formed such that $Q$ lies on one of the parallel lines, while $R$ lies on the other. Then $(QR)^2$ is equal to ______.",
+      "correctAnswer": 28,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Place the parallel lines at $y = 0$ and $y = 5$, with $P(0, 1)$, $Q$ on $y = 0$, and $R$ on $y = 5$. Let the side length of equilateral $\\triangle PQR$ be $a = QR$.</p><p>If $PQ$ makes an angle $\\theta$ below the horizontal toward $y = 0$, then $PR$ can make an angle $60^\\circ - \\theta$ above the horizontal toward $y = 5$:</p>$$a\\sin\\theta = 1, \\quad a\\sin(60^\\circ - \\theta) = 4$$<p>Expanding the second equation and substituting $a\\sin\\theta = 1$:</p>$$\\frac{\\sqrt{3}}{2}a\\cos\\theta - \\frac{1}{2}(1) = 4 \\implies a\\cos\\theta = 3\\sqrt{3}$$<p>Squaring and adding $a\\sin\\theta = 1$ and $a\\cos\\theta = 3\\sqrt{3}$:</p>$$(QR)^2 = a^2 = (3\\sqrt{3})^2 + 1^2 = 27 + 1 = 28$$",
+      "videoUrl": "https://www.youtube.com/watch?v=jpZZOndieAA"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (II)",
+      "questionHtml": "Let the points $\\left(\\frac{11}{2}, \\alpha\\right)$ lie on or inside the triangle with sides $x + y = 11$, $x + 2y = 16$ and $2x + 3y = 29$. Then the product of the smallest and the largest values of $\\alpha$ is equal to:",
+      "options": [
+        "$44$",
+        "$22$",
+        "$33$",
+        "$55$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Solving the three pairs of lines gives the vertices of the triangle:</p>$$(4, 7), \\quad (6, 5), \\quad (10, 3)$$<p>Since $x = \\frac{11}{2}$ lies between $4$ and $6$, the vertical line $x = \\frac{11}{2}$ intersects the sides $x + y = 11$ and $2x + 3y = 29$:</p>$$\\frac{11}{2} + y = 11 \\implies y = \\frac{11}{2}$$ $$2\\left(\\frac{11}{2}\\right) + 3y = 29 \\implies y = 6$$<p>Thus $\\alpha \\in \\left[\\frac{11}{2}, 6\\right]$. The product of its smallest and largest values is:</p>$$\\frac{11}{2} \\times 6 = 33$$"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "Consider the lines $x(3\\lambda + 1) + y(7\\lambda + 2) = 17\\lambda + 5$, $\\lambda$ being a parameter, all passing through a point $P$. One of these lines (say $L$) is farthest from the origin. If the distance of $L$ from the point $(3, 6)$ is $d$, then the value of $d^2$ is",
+      "options": [
+        "$20$",
+        "$30$",
+        "$10$",
+        "$15$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Grouping terms by $\\lambda$ gives the family of concurrent lines:</p>$$(x + 2y - 5) + \\lambda(3x + 7y - 17) = 0$$<p>Solving $x + 2y = 5$ and $3x + 7y = 17$ gives the fixed point:</p>$$P = (1, 2)$$<p>The line $L$ through $P$ farthest from the origin $O(0, 0)$ is perpendicular to $OP$ (slope $2$), so $L$ has slope $-\\frac{1}{2}$:</p>$$y - 2 = -\\frac{1}{2}(x - 1) \\implies x + 2y - 5 = 0$$<p>Computing the squared distance $d^2$ from $(3, 6)$ to $L$:</p>$$d^2 = \\frac{(3 + 12 - 5)^2}{1^2 + 2^2} = \\frac{100}{5} = 20$$"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 02 Apr, 2025 (II)",
+      "questionHtml": "Let the area of the triangle formed by a straight line $L: x + by + c = 0$ with co-ordinate axes be $48$ square units. If the perpendicular drawn from the origin to the line $L$ makes an angle of $45^\\circ$ with the positive $x$-axis, then the value of $b^2 + c^2$ is:",
+      "options": [
+        "$90$",
+        "$93$",
+        "$97$",
+        "$83$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Using the normal form of a line whose perpendicular from the origin makes $45^\\circ$ with the positive $x$-axis:</p>$$x\\cos 45^\\circ + y\\sin 45^\\circ = p \\implies x + y - p\\sqrt{2} = 0$$<p>Comparing with $x + by + c = 0$ gives $b = 1$. The intercepts on the axes are $-c$ and $-c$, so the area of the triangle is:</p>$$\\frac{1}{2}|c \\cdot c| = 48 \\implies c^2 = 96$$<p>Evaluating $b^2 + c^2$:</p>$$b^2 + c^2 = 1 + 96 = 97$$"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 03 Apr, 2025 (II)",
+      "questionHtml": "If the four distinct points $(4, 6)$, $(-1, 5)$, $(0, 0)$ and $(k, 3k)$ lie on a circle of radius $r$, then $10k + r^2$ is equal to",
+      "options": [
+        "$32$",
+        "$33$",
+        "$34$",
+        "$35$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since the circle passes through $(0, 0)$, let its equation be $x^2 + y^2 + 2gx + 2fy = 0$. Substituting $(4, 6)$ and $(-1, 5)$:</p>$$8g + 12f = -52 \\implies 2g + 3f = -13$$$$-2g + 10f = -26 \\implies -g + 5f = -13$$<p>Solving gives $g = -2$ and $f = -3$, so the circle is $x^2 + y^2 - 4x - 6y = 0$ with $r^2 = g^2 + f^2 = 13$.</p><p>Substituting $(k, 3k)$ into the circle equation:</p>$$10k^2 - 22k = 0 \\implies k = \\frac{11}{5} \\quad (k \\neq 0)$$<p>Evaluating $10k + r^2$:</p>$$10\\left(\\frac{11}{5}\\right) + 13 = 22 + 13 = 35$$"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 02 Apr, 2025 (I)",
+      "questionHtml": "The absolute difference between the squares of the radii of the two circles passing through the point $(-9, 4)$ and touching the lines $x + y = 3$ and $x - y = 3$, is equal to ______.",
+      "correctAnswer": 768,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The perpendicular lines $x + y = 3$ and $x - y = 3$ intersect at $(3, 0)$. The point $(-9, 4)$ lies in the region to the left of $(3, 0)$ bounded by both lines, whose angle bisector is the $x$-axis ($y = 0$).</p><p>Thus the centre of a circle of radius $r$ touching both lines lies at $(3 - r\\sqrt{2}, 0)$, since its distance from $x + y - 3 = 0$ is $\\frac{|-r\\sqrt{2}|}{\\sqrt{2}} = r$.</p><p>Because the circle passes through $(-9, 4)$:</p>$$(12 - r\\sqrt{2})^2 + 4^2 = r^2 \\implies r^2 - 24\\sqrt{2}\\,r + 160 = 0$$<p>Factoring gives the two radii:</p>$$(r - 4\\sqrt{2})(r - 20\\sqrt{2}) = 0 \\implies r_1 = 4\\sqrt{2}, \\quad r_2 = 20\\sqrt{2}$$<p>Computing the absolute difference of their squares:</p>$$|r_2^2 - r_1^2| = |800 - 32| = 768$$"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (I)",
+      "questionHtml": "Let the equation of the circle, which touches $x$-axis at the point $(a, 0)$, $a > 0$ and cuts off an intercept of length $b$ on $y$-axis be $x^2 + y^2 - \\alpha x + \\beta y + \\gamma = 0$. If the circle lies below $x$-axis, then the ordered pair $(2a, b^2)$ is equal to",
+      "options": [
+        "$(\\gamma, \\beta^2 - 4\\alpha)$",
+        "$(\\alpha, \\beta^2 + 4\\gamma)$",
+        "$(\\gamma, \\beta^2 + 4\\alpha)$",
+        "$(\\alpha, \\beta^2 - 4\\gamma)$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since the circle lies below the $x$-axis and touches it at $(a, 0)$, its centre is $(a, -r)$ and its radius is $r$:</p>$$(x - a)^2 + (y + r)^2 = r^2 \\implies x^2 + y^2 - 2ax + 2ry + a^2 = 0$$<p>Comparing with $x^2 + y^2 - \\alpha x + \\beta y + \\gamma = 0$:</p>$$\\alpha = 2a, \\quad \\beta = 2r, \\quad \\gamma = a^2$$<p>The length of the $y$-intercept is $b = 2\\sqrt{f^2 - c}$:</p>$$b^2 = 4(f^2 - c) = \\beta^2 - 4\\gamma$$<p>Therefore the ordered pair $(2a, b^2)$ is:</p>$$(\\alpha, \\beta^2 - 4\\gamma)$$"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 24 Jan, 2025 (I)",
+      "questionHtml": "Let circle $C$ be the image of $x^2 + y^2 - 2x + 4y - 4 = 0$ in the line $2x - 3y + 5 = 0$ and $A$ be the point on $C$ such that $OA$ is parallel to $x$-axis and $A$ lies on the right hand side of the centre $O$ of $C$. If $B(\\alpha, \\beta)$, with $\\beta < 4$, lies on $C$ such that the length of the arc $AB$ is $\\left(\\frac{1}{6}\\right)^{\\text{th}}$ of the perimeter of $C$, then $\\beta - \\sqrt{3}\\alpha$ is equal to",
+      "options": [
+        "$3 + \\sqrt{3}$",
+        "$4$",
+        "$4 - \\sqrt{3}$",
+        "$3$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>The given circle has centre $(1, -2)$ and radius $r = \\sqrt{1 + 4 + 4} = 3$. Reflecting $(1, -2)$ in $2x - 3y + 5 = 0$ gives the centre $O$ of $C$:</p>$$\\frac{x - 1}{2} = \\frac{y + 2}{-3} = \\frac{-2(2 + 6 + 5)}{4 + 9} = -2 \\implies O = (-3, 4)$$<p>An arc equal to $\\frac{1}{6}$ of the circumference subtends a central angle of $60^\\circ$. Since $B(\\alpha, \\beta)$ has $\\beta < 4$, $OB$ lies at angle $-60^\\circ$ from the horizontal ray $OA$:</p>$$\\alpha = -3 + 3\\cos(-60^\\circ) = -\\frac{3}{2}, \\quad \\beta = 4 + 3\\sin(-60^\\circ) = 4 - \\frac{3\\sqrt{3}}{2}$$<p>Evaluating $\\beta - \\sqrt{3}\\alpha$:</p>$$\\beta - \\sqrt{3}\\alpha = \\left(4 - \\frac{3\\sqrt{3}}{2}\\right) - \\sqrt{3}\\left(-\\frac{3}{2}\\right) = 4$$"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 04 Apr, 2024 (I)",
+      "questionHtml": "A square is inscribed in the circle $x^2 + y^2 - 10x - 6y + 30 = 0$. One side of this square is parallel to $y = x + 3$. If $(x_i, y_i)$ are the vertices of the square, then $\\sum(x_i^2 + y_i^2)$ is equal to:",
+      "options": [
+        "$148$",
+        "$152$",
+        "$160$",
+        "$156$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Rewriting the circle in centre-radius form gives centre $C(h, k) = (5, 3)$ and radius $r$:</p>$$(x - 5)^2 + (y - 3)^2 = 4 \\implies r = 2$$<p>For the four vertices of any square inscribed in a circle of centre $(h, k)$ and radius $r$, the sum of the vectors from the centre vanishes ($\\sum (\\vec{r}_i - \\vec{c}) = \\vec{0}$), so:</p>$$\\sum_{i=1}^{4} (x_i^2 + y_i^2) = \\sum_{i=1}^{4} \\left|\\vec{c} + (\\vec{r}_i - \\vec{c})\\right|^2 = 4(h^2 + k^2 + r^2)$$<p>Substituting $h = 5$, $k = 3$, and $r = 2$:</p>$$\\sum_{i=1}^{4} (x_i^2 + y_i^2) = 4(25 + 9 + 4) = 4 \\times 38 = 152$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 05 Apr, 2024 (I)",
+      "questionHtml": "Let a circle $C$ of radius $1$ and closer to the origin be such that the lines passing through the point $(3, 2)$ and parallel to the coordinate axes touch it. Then the shortest distance of the circle $C$ from the point $(5, 5)$ is:",
+      "options": [
+        "$2\\sqrt{2}$",
+        "$4\\sqrt{2}$",
+        "$4$",
+        "$5$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The two lines through $(3, 2)$ parallel to the coordinate axes are $x = 3$ and $y = 2$.</p><p>The circle of radius $1$ tangent to both lines and closest to the origin lies in the region $x < 3$, $y < 2$, so its centre is:</p>$$O = (3 - 1, 2 - 1) = (2, 1)$$<p>The shortest distance from $P(5, 5)$ to the circle is $OP - r$:</p>$$d_{\\min} = \\sqrt{(5 - 2)^2 + (5 - 1)^2} - 1 = 5 - 1 = 4$$"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 29 Jan, 2025 (II)",
+      "questionHtml": "Let a circle $C$ pass through the points $(4, 2)$ and $(0, 2)$, and its centre lie on $3x + 2y + 2 = 0$. Then the length of the chord, of the circle $C$, whose mid-point is $(1, 2)$, is:",
+      "options": [
+        "$\\sqrt{3}$",
+        "$2\\sqrt{2}$",
+        "$2\\sqrt{3}$",
+        "$4\\sqrt{2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The perpendicular bisector of $(4, 2)$ and $(0, 2)$ is the line $x = 2$. Intersecting with $3x + 2y + 2 = 0$ gives the centre $O$:</p>$$3(2) + 2y + 2 = 0 \\implies y = -4 \\implies O = (2, -4)$$<p>The squared radius of circle $C$ is:</p>$$r^2 = (4 - 2)^2 + (2 + 4)^2 = 4 + 36 = 40$$<p>For the chord with mid-point $M(1, 2)$, the squared distance from $O$ to $M$ is:</p>$$OM^2 = (2 - 1)^2 + (-4 - 2)^2 = 1 + 36 = 37$$<p>Thus the length of the chord is:</p>$$2\\sqrt{r^2 - OM^2} = 2\\sqrt{40 - 37} = 2\\sqrt{3}$$"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Jan, 2024 (I)",
+      "questionHtml": "If one of the diameters of the circle $x^2 + y^2 - 10x + 4y + 13 = 0$ is a chord of another circle $C$, whose center is the point of intersection of the lines $2x + 3y = 12$ and $3x - 2y = 5$, then the radius of the circle $C$ is",
+      "options": [
+        "$\\sqrt{20}$",
+        "$4$",
+        "$6$",
+        "$3\\sqrt{2}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The first circle has centre $O_1(5, -2)$ and radius:</p>$$r_1 = \\sqrt{5^2 + (-2)^2 - 13} = \\sqrt{16} = 4$$<p>Solving $2x + 3y = 12$ and $3x - 2y = 5$ gives the centre of $C$:</p>$$O_2 = (3, 2)$$<p>Since a diameter of the first circle is a chord of $C$, its mid-point is $O_1$. The radius $R$ of $C$ satisfies $R^2 = O_1O_2^2 + r_1^2$:</p>$$R = \\sqrt{(5 - 3)^2 + (-2 - 2)^2 + 4^2} = \\sqrt{4 + 16 + 16} = 6$$"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 29 Jan, 2024 (I)",
+      "questionHtml": "Equations of two diameters of a circle are $2x - 3y = 5$ and $3x - 4y = 7$. The line joining the points $\\left(-\\frac{22}{7}, -4\\right)$ and $\\left(-\\frac{1}{7}, 3\\right)$ intersects the circle at only one point $P(\\alpha, \\beta)$. Then $17\\beta - \\alpha$ is equal to ______.",
+      "correctAnswer": 2,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The intersection of the two diameters $2x - 3y = 5$ and $3x - 4y = 7$ is the centre of the circle:</p>$$O = (1, -1)$$<p>The line joining $\\left(-\\frac{22}{7}, -4\\right)$ and $\\left(-\\frac{1}{7}, 3\\right)$ has slope $\\frac{7}{3}$ and equation:</p>$$7x - 3y + 10 = 0$$<p>Since the line touches the circle at only one point $P(\\alpha, \\beta)$, $P$ is the foot of the perpendicular from $O(1, -1)$ to the line:</p>$$\\frac{\\alpha - 1}{7} = \\frac{\\beta + 1}{-3} = -\\frac{7(1) - 3(-1) + 10}{49 + 9} = -\\frac{20}{58} = -\\frac{10}{29}$$<p>Solving for $\\alpha$ and $\\beta$ gives $\\alpha = -\\frac{41}{29}$ and $\\beta = \\frac{1}{29}$. Evaluating $17\\beta - \\alpha$:</p>$$17\\left(\\frac{1}{29}\\right) - \\left(-\\frac{41}{29}\\right) = \\frac{58}{29} = 2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TPb_p3FTOiM"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 07 Apr, 2025 (I)",
+      "questionHtml": "Let $C_1$ be the circle in the third quadrant of radius $3$, that touches both coordinate axes. Let $C_2$ be the circle with centre $(1, 3)$ that touches $C_1$ externally at the point $(\\alpha, \\beta)$. If $(\\beta - \\alpha)^2 = \\frac{m}{n}$, $\\gcd(m, n) = 1$, then $m + n$ is equal to:",
+      "options": [
+        "$9$",
+        "$13$",
+        "$22$",
+        "$31$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Circle $C_1$ has radius $r_1 = 3$ and centre $O_1(-3, -3)$, while $C_2$ has centre $O_2(1, 3)$. The distance between their centres is:</p>$$O_1O_2 = \\sqrt{(1 + 3)^2 + (3 + 3)^2} = \\sqrt{52} = 2\\sqrt{13}$$<p>The point of external tangency $P(\\alpha, \\beta)$ lies on segment $O_1O_2$ at distance $r_1 = 3$ from $O_1$:</p>$$(\\alpha, \\beta) = (-3, -3) + \\frac{3}{2\\sqrt{13}}(4, 6) = \\left(-3 + \\frac{6}{\\sqrt{13}},\\; -3 + \\frac{9}{\\sqrt{13}}\\right)$$<p>Computing $(\\beta - \\alpha)^2$:</p>$$(\\beta - \\alpha)^2 = \\left(\\frac{3}{\\sqrt{13}}\\right)^2 = \\frac{9}{13}$$<p>With $m = 9$ and $n = 13$ ($\\gcd = 1$):</p>$$m + n = 9 + 13 = 22$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "pyqTag": "JM 30 Jan, 2024 (II)",
+      "questionHtml": "Consider two circles $C_1 : x^2 + y^2 = 25$ and $C_2 : (x - \\alpha)^2 + y^2 = 16$, where $\\alpha \\in (5, 9)$. Let the angle between the two radii (one to each circle) drawn from one of the intersection points of $C_1$ and $C_2$ be $\\sin^{-1}\\left(\\frac{\\sqrt{63}}{8}\\right)$. If the length of common chord of $C_1$ and $C_2$ is $\\beta$, then the value of $(\\alpha\\beta)^2$ equals ______.",
+      "correctAnswer": 1575,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The centres are $O_1(0, 0)$ and $O_2(\\alpha, 0)$ with radii $r_1 = 5$ and $r_2 = 4$, and distance between centres $O_1O_2 = \\alpha$.</p><p>If $P$ is a point of intersection of $C_1$ and $C_2$, the area of $\\triangle O_1PO_2$ can be written in two ways, using $\\sin\\theta = \\frac{\\sqrt{63}}{8}$ and altitude $\\frac{\\beta}{2}$:</p>$$\\frac{1}{2} \\cdot \\alpha \\cdot \\frac{\\beta}{2} = \\frac{1}{2} \\cdot r_1 r_2 \\sin\\theta$$<p>Simplifying gives the product $\\alpha\\beta$ directly (independent of whether $\\theta$ is acute or obtuse):</p>$$\\alpha\\beta = 2 \\cdot 5 \\cdot 4 \\cdot \\frac{\\sqrt{63}}{8} = 5\\sqrt{63}$$<p>Squaring both sides:</p>$$(\\alpha\\beta)^2 = 25 \\times 63 = 1575$$"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 28 Jan, 2025 (II)",
+      "questionHtml": "If $A$ and $B$ are the points of intersection of the circle $x^2 + y^2 - 8x = 0$ and the hyperbola $\\frac{x^2}{9} - \\frac{y^2}{4} = 1$ and a point $P$ moves on the line $2x - 3y + 4 = 0$, then the centroid of $\\triangle PAB$ lies on the line:",
+      "options": [
+        "$x + 9y = 36$",
+        "$4x - 9y = 12$",
+        "$6x - 9y = 20$",
+        "$9x - 9y = 32$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Substituting $y^2 = 8x - x^2$ from the circle into $4x^2 - 9y^2 = 36$:</p>$$4x^2 - 9(8x - x^2) = 36 \\implies 13x^2 - 72x - 36 = 0 \\implies (13x + 6)(x - 6) = 0$$<p>Since $x = -\\frac{6}{13}$ gives $y^2 < 0$, we have $x = 6$ and $y = \\pm 2\\sqrt{3}$, so $A(6, 2\\sqrt{3})$ and $B(6, -2\\sqrt{3})$.</p><p>Let $P(t, s)$ move on $2x - 3y + 4 = 0$ and let the centroid of $\\triangle PAB$ be $(h, k)$:</p>$$h = \\frac{t + 12}{3} \\implies t = 3h - 12, \\quad k = \\frac{s}{3} \\implies s = 3k$$<p>Substituting $(t, s)$ into $2t - 3s + 4 = 0$:</p>$$2(3h - 12) - 3(3k) + 4 = 0 \\implies 6x - 9y = 20$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 31 Aug, 2021 (II)",
+      "questionHtml": "The locus of mid-points of the line segments joining $(-3, -5)$ and the points on the ellipse $\\frac{x^2}{4} + \\frac{y^2}{9} = 1$ is:",
+      "options": [
+        "$36x^2 + 16y^2 + 90x + 56y + 145 = 0$",
+        "$36x^2 + 16y^2 + 108x + 80y + 145 = 0$",
+        "$9x^2 + 4y^2 + 18x + 8y + 145 = 0$",
+        "$36x^2 + 16y^2 + 72x + 32y + 145 = 0$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Let $(h, k)$ be the mid-point of the segment joining $(-3, -5)$ and a point $(x_1, y_1)$ on the ellipse:</p>$$x_1 = 2h + 3, \\quad y_1 = 2k + 5$$<p>Since $(x_1, y_1)$ lies on $9x^2 + 4y^2 = 36$:</p>$$9(2h + 3)^2 + 4(2k + 5)^2 = 36$$<p>Expanding and replacing $(h, k)$ with $(x, y)$:</p>$$36x^2 + 108x + 81 + 16y^2 + 80y + 100 - 36 = 0$$$$36x^2 + 16y^2 + 108x + 80y + 145 = 0$$"
+    }
+  ]
+}
