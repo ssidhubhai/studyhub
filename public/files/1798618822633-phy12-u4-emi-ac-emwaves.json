@@ -1,0 +1,710 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "phy12-u4-emi-ac-emwaves",
+  "title": "Class 12 Physics Unit 4: EMI, AC & EM Waves",
+  "subject": "Physics",
+  "tags": [
+    "Class 12",
+    "JEE Main",
+    "JEE Adv",
+    "Unit 4",
+    "EMI",
+    "Alternating Current",
+    "EM Waves"
+  ],
+  "version": 1,
+  "chapters": [
+    {
+      "id": "electromagnetic-induction",
+      "title": "Electromagnetic Induction (EMI)",
+      "subtopics": [
+        "Faraday's Law, Lenz's Law & Induced Charge",
+        "Motional EMF, Rails & Rotating Rod/Disc",
+        "Induced Electric Field, Self & Mutual Inductance",
+        "LR Growth/Decay Transients & LC Oscillations"
+      ]
+    },
+    {
+      "id": "alternating-current",
+      "title": "Alternating Current (AC)",
+      "subtopics": [
+        "RMS, Average Values & Pure R/L/C Phasors",
+        "Series LCR, Impedance & Resonance/Q-Factor",
+        "AC Power, Power Factor & Wattless Current",
+        "Transformers & Power Transmission"
+      ]
+    },
+    {
+      "id": "electromagnetic-waves",
+      "title": "Electromagnetic Waves",
+      "subtopics": [
+        "Displacement Current & Maxwell's Equations",
+        "EM Wave Properties, Speed & Energy/Poynting",
+        "Radiation Pressure & EM Spectrum"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "emi-01",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Faraday's Law & Induced Charge",
+      "type": "formula",
+      "prompt": "Faraday's Law ($\\mathcal{E}$) aur loop mein flow hone wala Induced Charge $q$? Kya $q$ speed/time pe depend karta hai?",
+      "hint": "$q = N|\\Delta\\Phi|/R$ — time $dt$ cancel ho jata hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"102\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"65\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">EMF = -N dΦ/dt</text>\n<text x=\"65\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Depends on speed</text>\n<rect x=\"128\" y=\"12\" width=\"98\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"177\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">q = N|ΔΦ| / R</text>\n<text x=\"177\" y=\"48\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Indep. of time!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\mathcal{E} = -N\\frac{d\\Phi}{dt}, \\qquad q = \\frac{N|\\Delta\\Phi|}{R} \\;\\;(\\text{independent of time!})$$</div>",
+      "yaadRakhna": "Coil ko $180^\\circ$ flip karne par $|\\Delta\\Phi| = \\mathbf{2BA}$ (0 nahi!) $\\implies q = \\frac{2NBA}{R}$."
+    },
+    {
+      "id": "emi-02",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Lenz's Law — Falling Magnet Trap",
+      "type": "trap",
+      "prompt": "Bar magnet ko ek Closed copper ring vs ek Slit (cut) ring se giraya — acceleration $a$ kya hoga? Lenz's law kis conservation pe based hai?",
+      "hint": "Slit ring mein EMF banta hai, par $I = 0 \\implies$ koi opposing force nahi!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"48\" y=\"8\" width=\"24\" height=\"24\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.6\"/>\n<text x=\"60\" y=\"24\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">N</text>\n<ellipse cx=\"60\" cy=\"54\" rx=\"28\" ry=\"10\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/>\n<text x=\"60\" y=\"78\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Closed: a &lt; g</text>\n\n<rect x=\"174\" y=\"8\" width=\"24\" height=\"24\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.6\"/>\n<text x=\"186\" y=\"24\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">N</text>\n<path d=\"M 158 54 A 28 10 0 1 1 210 58\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.4\"/>\n<text x=\"186\" y=\"78\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Slit/Cut: a = g!</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Closed ring:</strong> Induced $I$ opposes motion $\\implies \\mathbf{a < g}$ (conservation of <strong>Energy</strong>).</p><p><strong>• Cut / Slit ring:</strong> EMF exists, par $I = 0 \\implies \\mathbf{a = g}$!</p></div>",
+      "yaadRakhna": "Lenz's law = Conservation of Energy! Magnet enter kare ya exit kare, dono cases mein closed ring motion ko oppose karegi ($a < g$)."
+    },
+    {
+      "id": "emi-03",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Motional EMF & Polarity Rule",
+      "type": "formula",
+      "prompt": "Straight ya curved rod uniform $\\vec{B}$ mein velocity $\\vec{v}$ se chal raha hai — Motional EMF aur $+$ terminal kaise nikalein?",
+      "hint": "Curved wire ke liye sirf start-to-end $\\vec{L}_{\\text{eff}}$ lo; $+$ end = $\\vec{v}\\times\\vec{B}$ ki taraf!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"88\" y1=\"14\" x2=\"88\" y2=\"68\" stroke=\"#1d4ed8\" stroke-width=\"4\"/>\n<text x=\"88\" y=\"10\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">+ (high V)</text>\n<text x=\"88\" y=\"80\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">- (low V)</text>\n<line x1=\"94\" y1=\"41\" x2=\"152\" y2=\"41\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<polygon points=\"154,41 147,38 147,44\" fill=\"#15803d\"/>\n<text x=\"124\" y=\"34\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">v⃗</text>\n<text x=\"42\" y=\"45\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">⊗ B</text>\n<text x=\"196\" y=\"45\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">E = B v L</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\mathcal{E} = (\\vec{v}\\times\\vec{B})\\cdot\\vec{L}_{\\text{eff}} = Bvl \\;\\;(\\text{mutually } \\perp)$$</div>",
+      "yaadRakhna": "Agar $\\vec{v}, \\vec{B}, \\vec{L}$ mein koi bhi do parallel hon $\\implies \\mathcal{E} = 0$!"
+    },
+    {
+      "id": "emi-04",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Sliding Rod on Rails — Terminal Velocity",
+      "type": "process",
+      "prompt": "Resistance $R$ wale U-rails pe rod ($m, L$) slide kar raha hai — Magnetic braking force $F_m$, Power, aur vertical/inclined rails pe Terminal Velocity $v_T$?",
+      "hint": "$I = BvL/R \\implies F_m = IBL = B^2L^2v/R$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"24\" y1=\"20\" x2=\"210\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n<line x1=\"24\" y1=\"64\" x2=\"210\" y2=\"64\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n<rect x=\"20\" y=\"28\" width=\"12\" height=\"28\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n<text x=\"12\" y=\"45\" text-anchor=\"end\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">R</text>\n<line x1=\"128\" y1=\"16\" x2=\"128\" y2=\"68\" stroke=\"#1d4ed8\" stroke-width=\"3.5\"/>\n<line x1=\"132\" y1=\"42\" x2=\"178\" y2=\"42\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<polygon points=\"180,42 173,39 173,45\" fill=\"#15803d\"/>\n<text x=\"158\" y=\"35\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">v</text>\n<line x1=\"124\" y1=\"42\" x2=\"88\" y2=\"42\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<polygon points=\"86,42 93,39 93,45\" fill=\"#dc2626\"/>\n<text x=\"104\" y=\"35\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">F_m</text>\n<text x=\"125\" y=\"81\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">F_m = B²L²v / R  ⇒  v_T = mgR / B²L²</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$F_m = \\frac{B^2L^2v}{R}, \\qquad P = \\frac{B^2L^2v^2}{R}, \\qquad v_T = \\frac{mgR\\sin\\theta}{B^2L^2}$$</div>",
+      "yaadRakhna": "Vertical rails ($\\theta=90^\\circ$): $v_T = \\frac{mgR}{B^2L^2}$; time constant $\\tau = \\frac{mR}{B^2L^2}$!"
+    },
+    {
+      "id": "emi-05",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Sliding Rod on Rails with Capacitor C",
+      "type": "process",
+      "prompt": "Resistanceless rails pe Resistor $R$ ki jagah Capacitor $C$ laga hai aur rod pe constant force $F_{\\text{ext}}$ lagaya — acceleration $a$?",
+      "hint": "$I = C\\frac{d(BvL)}{dt} = CBL\\,a \\implies F_m = B^2L^2C\\,a$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"222\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"125\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"10\" font-weight=\"700\">Rail + Capacitor C (R = 0): Constant Accel!</text>\n<text x=\"125\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">a = F_ext / (m + B²L²C)   [m_eff = m + B²L²C]</text>\n</svg></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$a = \\frac{F_{\\text{ext}}}{m + B^2L^2C} = \\text{CONST!} \\quad (\\text{No terminal velocity!})$$</div>",
+      "yaadRakhna": "Capacitor rod ka effective mass $B^2L^2C$ se badha deta hai — JEE Adv ka classic shortcut!"
+    },
+    {
+      "id": "emi-06",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Rotating Rod & Faraday Disc",
+      "type": "formula",
+      "prompt": "Uniform $\\vec{B}$ mein rod ($L$) ya metallic disc ($R$) angular velocity $\\omega$ se ghoom raha hai — Center aur Rim ke beech EMF?",
+      "hint": "Average velocity $v_{\\text{avg}} = \\frac{\\omega L}{2} \\implies \\mathcal{E} = B v_{\\text{avg}} L$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"62\" cy=\"43\" r=\"30\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-dasharray=\"3,2\" stroke-width=\"1.4\"/>\n<circle cx=\"62\" cy=\"43\" r=\"3\" fill=\"#1e293b\"/>\n<line x1=\"62\" y1=\"43\" x2=\"90\" y2=\"30\" stroke=\"#dc2626\" stroke-width=\"2.8\"/>\n<text x=\"72\" y=\"25\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">L, ω</text>\n<text x=\"166\" y=\"34\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">E = ½ B ω L²</text>\n<text x=\"166\" y=\"54\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">100 spokes = SAME E!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\mathcal{E} = \\frac{1}{2}B\\omega L^2 = B f (\\pi L^2)$$</div>",
+      "yaadRakhna": "Cycle wheel mein 10 spokes hon ya 100 spokes — sab parallel batteries hain $\\implies$ Center-to-Rim EMF hamesha $\\frac{1}{2}B\\omega R^2$!"
+    },
+    {
+      "id": "emi-07",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Off-Center Rotating Rod Trap",
+      "type": "trap",
+      "prompt": "Length $L = l_1 + l_2$ ka rod apne end ke bajaye ek off-center pivot ($l_1$ aur $l_2$ parts) ke about ghoom raha hai — dono ends $A, B$ ke beech PD?",
+      "hint": "Dono parts ki polarity center se bahar (ya andar) SAME hoti hai $\\implies$ subtract!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"24\" y1=\"34\" x2=\"226\" y2=\"34\" stroke=\"#1d4ed8\" stroke-width=\"3.5\"/>\n<circle cx=\"90\" cy=\"34\" r=\"5\" fill=\"#dc2626\"/>\n<text x=\"57\" y=\"26\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">l₁</text>\n<text x=\"158\" y=\"26\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">l₂</text>\n<text x=\"125\" y=\"60\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">V_A - V_B = ½ B ω (l₂² - l₁²)</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$|V_A - V_B| = \\frac{1}{2}B\\omega |l_2^2 - l_1^2|$$</div>",
+      "yaadRakhna": "Midpoint ke about ($l_1 = l_2$) ghoomne par dono ends same potential par hote hain $\\implies V_A - V_B = \\mathbf{0}$!"
+    },
+    {
+      "id": "emi-08",
+      "chapterId": "electromagnetic-induction",
+      "topic": "AC Generator (Rotating Coil)",
+      "type": "formula",
+      "prompt": "Uniform $B$ mein $N$-turn coil ($A$) ko $\\omega$ se rotate kiya — instantaneous EMF $\\mathcal{E}(t)$ aur Peak EMF $\\mathcal{E}_0$?",
+      "hint": "$\\Phi = NBA\\cos(\\omega t)$ ko differentiate karo!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"44\" y=\"20\" width=\"52\" height=\"40\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"70\" stroke=\"#dc2626\" stroke-dasharray=\"3,2\" stroke-width=\"1.5\"/>\n<text x=\"168\" y=\"34\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">E = NBAω sin(ωt)</text>\n<text x=\"168\" y=\"54\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">E_max = NBAω</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\mathcal{E}(t) = NBA\\omega\\sin(\\omega t), \\qquad \\mathcal{E}_0 = NBA\\omega$$</div>",
+      "yaadRakhna": "Jab coil ka plane $B$ ke <strong>parallel</strong> hota hai ($\\Phi = 0$), tab EMF <strong>MAXIMUM</strong> hota hai!"
+    },
+    {
+      "id": "emi-09",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Induced Electric Field in Cylindrical B(t)",
+      "type": "formula",
+      "prompt": "Radius $R$ ke cylindrical region mein uniform $B(t)$ badal raha hai — Inside ($r < R$) aur Outside ($r > R$) Induced Electric Field $E_{\\text{ind}}$ + graph?",
+      "hint": "$\\oint \\vec{E}\\cdot d\\vec{l} = -\\frac{d\\Phi}{dt}$ lagao (circular loop of radius $r$)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 118\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"76\" x2=\"215\" y2=\"76\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"76\" x2=\"90\" y2=\"20\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<line x1=\"90\" y1=\"20\" x2=\"90\" y2=\"76\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<path d=\"M 90 20 Q 124 52 206 64\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"208\" y=\"88\" fill=\"#1e293b\" font-size=\"9.5\">r</text>\n<text x=\"10\" y=\"18\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E_ind</text>\n<text x=\"86\" y=\"89\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">R</text>\n<text x=\"46\" y=\"42\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">∝ r</text>\n<text x=\"148\" y=\"42\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">∝ 1/r</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Inside ($r < R$):</strong> $E_{\\text{ind}} = \\frac{r}{2}\\left|\\frac{dB}{dt}\\right| \\propto r$</p><p><strong>• Outside ($r > R$):</strong> $E_{\\text{ind}} = \\frac{R^2}{2r}\\left|\\frac{dB}{dt}\\right| \\propto \\frac{1}{r}$</p></div>",
+      "yaadRakhna": "Field lines concentric closed circles hoti hain — bahar $B = 0$ hone ke bawajood $E_{\\text{ind}} \\neq 0$!"
+    },
+    {
+      "id": "emi-10",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Electrostatic vs Induced Electric Field",
+      "type": "trap",
+      "prompt": "Electrostatic Field ($\\vec{E}_s$) vs Induced Electric Field ($\\vec{E}_{\\text{ind}}$) — 3 critical differences?",
+      "hint": "Conservative vs Non-conservative!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"56\" cy=\"36\" r=\"22\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<polygon points=\"78,34 75,41 81,41\" fill=\"#dc2626\"/>\n<text x=\"56\" y=\"40\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">dB/dt</text>\n<text x=\"158\" y=\"30\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">∮ E_ind · dl = -dΦ/dt ≠ 0</text>\n<text x=\"158\" y=\"50\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Non-conservative (no V!)</text>\n</svg></div><table style=\"width:100%;border-collapse:collapse;font-size:0.86em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Property</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Electrostatic $\\vec{E}_s$</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Induced $\\vec{E}_{\\text{ind}}$</th></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Nature</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Conservative ($\\oint \\vec{E}\\cdot d\\vec{l}=0$)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Non-conservative</strong> ($\\neq 0$)</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Field lines</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Open ($+ \\to -$)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Closed loops</strong></td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Potential $V$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Defined</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>NOT defined!</strong></td></tr></table>",
+      "yaadRakhna": "Induced $E$ mein do points ke beech work path pe depend karta hai!"
+    },
+    {
+      "id": "emi-11",
+      "chapterId": "electromagnetic-induction",
+      "topic": "EMF Across Straight Rod in Cylindrical B(t)",
+      "type": "process",
+      "prompt": "Cylindrical $B(t)$ region ke andar kisi arbitrary straight rod $AB$ (chord) mein induced EMF 5 second mein kaise nikalein?",
+      "hint": "Center $O$ se $A$ aur $B$ ko jodo — radial lines pe $\\vec{E}_{\\text{ind}} \\perp d\\vec{l} \\implies$ zero!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"72\" cy=\"43\" r=\"32\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-dasharray=\"3,2\" stroke-width=\"1.4\"/>\n<polygon points=\"72,43 52,20 96,24\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/>\n<line x1=\"52\" y1=\"20\" x2=\"96\" y2=\"24\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n<text x=\"72\" y=\"54\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">O</text>\n<text x=\"166\" y=\"36\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E_AB = Area(ΔOAB)</text>\n<text x=\"166\" y=\"54\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">× (dB/dt)</text>\n</svg></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\mathcal{E}_{AB} = (\\text{Area of } \\triangle OAB)\\cdot \\left|\\frac{dB}{dt}\\right|$$</div>",
+      "yaadRakhna": "JEE Adv super-trick: integration ki zaroorat hi nahi — sirf $\\triangle OAB$ ka area $\\times |dB/dt|$!"
+    },
+    {
+      "id": "emi-12",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Self-Inductance L & Magnetic Energy",
+      "type": "formula",
+      "prompt": "Self-inductance $L$, Solenoid ka $L$, Stored Energy $U$, aur Magnetic Energy Density $u_B$?",
+      "hint": "Inductor = electrical inertia (current change ka virodh karta hai)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"16\" y1=\"32\" x2=\"40\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n<path d=\"M 40 32 Q 48 14 56 32 Q 64 14 72 32 Q 80 14 88 32 Q 96 14 104 32\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"104\" y1=\"32\" x2=\"128\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n<text x=\"72\" y=\"54\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">L = μ₀n²Al</text>\n<text x=\"182\" y=\"28\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">U = ½ L I²</text>\n<text x=\"182\" y=\"50\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">u_B = B² / 2μ₀</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\Phi = LI, \\quad \\mathcal{E} = -L\\frac{dI}{dt}, \\quad L_{\\text{sol}} = \\mu_r\\mu_0 n^2 A l, \\quad U = \\frac{1}{2}LI^2, \\quad u_B = \\frac{B^2}{2\\mu_0}$$</div>",
+      "yaadRakhna": "$L$ sirf geometry aur core medium ($\\mu_r$) pe depend karta hai — current $I$ par nahi!"
+    },
+    {
+      "id": "emi-13",
+      "chapterId": "electromagnetic-induction",
+      "topic": "KVL Sign Across an Inductor",
+      "type": "process",
+      "prompt": "Circuit mein inductor $L$ ke through current $I$ ($A \\to B$) badh raha hai ya ghat raha hai — $V_A - V_B$ kaise likhein?",
+      "hint": "Inductor hamesha $dI/dt$ ko OPPOSE karne wali battery ban jata hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"104\" height=\"50\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"66\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">I Increasing (dI/dt&gt;0)</text>\n<text x=\"66\" y=\"49\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">V_A - V_B = +L|dI/dt|</text>\n\n<rect x=\"132\" y=\"12\" width=\"104\" height=\"50\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"184\" y=\"31\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">I Decreasing (dI/dt&lt;0)</text>\n<text x=\"184\" y=\"49\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">V_A - V_B = -L|dI/dt|</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$V_A - V_B = +L\\frac{dI}{dt} \\quad (\\text{with sign of } dI/dt\\text{!})$$</div><p><strong>•</strong> $I$ increasing ($dI/dt > 0$) $\\implies$ $A$ higher ($+$); $I$ decreasing ($dI/dt < 0$) $\\implies$ $B$ higher ($+$).</p>",
+      "yaadRakhna": "Simple rule: $V_A - L\\frac{dI}{dt} = V_B$ (jaise resistor mein $V_A - IR = V_B$ likhte hain)!"
+    },
+    {
+      "id": "emi-14",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Mutual Inductance M & Coupling k",
+      "type": "formula",
+      "prompt": "Mutual inductance $M$ — Co-axial solenoids, Concentric coplanar loops ($r \\ll R$), aur Coupling coefficient $k$?",
+      "hint": "Reciprocity: $M_{12} = M_{21} = M$; hamesha BADE coil mein $I$ bhej ke CHHOTE ka flux nikalo!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"62\" cy=\"41\" r=\"28\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<circle cx=\"62\" cy=\"41\" r=\"13\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"166\" y=\"28\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">M = k √(L₁L₂)  (k ≤ 1)</text>\n<text x=\"166\" y=\"50\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Solenoids: μ₀n₁n₂A_min l</text>\n<text x=\"166\" y=\"70\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Loops: μ₀πr² / 2R</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Co-axial Solenoids:</strong> $M = \\mu_r \\mu_0 n_1 n_2 A_{\\text{small}} l$</p><p><strong>• Concentric Loops ($r \\ll R$):</strong> $M = \\frac{\\mu_0 \\pi r^2}{2R}$ &nbsp;|&nbsp; <strong>Coupling:</strong> $M = k\\sqrt{L_1 L_2}\\;(0 \\le k \\le 1)$</p></div>",
+      "yaadRakhna": "Perpendicular coils ($90^\\circ$) ke liye flux zero $\\implies M = 0$!"
+    },
+    {
+      "id": "emi-15",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Series & Parallel Inductors (With M)",
+      "type": "formula",
+      "prompt": "Do inductors ($L_1, L_2$, mutual $M$) ko Series ya Parallel mein joda — $L_{\\text{eq}}$?",
+      "hint": "Same-sense flux: $+2M$; Opposite-sense flux: $-2M$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"30\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Series (with M)</text>\n<text x=\"67\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">L₁ + L₂ ± 2M</text>\n\n<rect x=\"132\" y=\"12\" width=\"104\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"184\" y=\"30\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Parallel (M=0)</text>\n<text x=\"184\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">L₁L₂ / (L₁+L₂)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Series:</strong> $L_{\\text{eq}} = L_1 + L_2 \\pm 2M$</p><p><strong>• Parallel ($M=0$):</strong> $\\frac{1}{L_{\\text{eq}}} = \\frac{1}{L_1} + \\frac{1}{L_2}$ &nbsp;|&nbsp; (With $M$: $\\frac{L_1 L_2 - M^2}{L_1 + L_2 \\mp 2M}$)</p></div>",
+      "yaadRakhna": "Distance bada ho ($M = 0$) toh inductors bilkul resistors jaise combine hote hain!"
+    },
+    {
+      "id": "emi-16",
+      "chapterId": "electromagnetic-induction",
+      "topic": "LR Growth Circuit & Time Constant",
+      "type": "formula",
+      "prompt": "LR circuit ko DC battery $\\mathcal{E}$ se connect kiya — $I(t)$, Time Constant $\\tau$, $t=0^+$ aur $t\\to\\infty$ behavior?",
+      "hint": "$t = 0^+$ pe Inductor = OPEN switch; $t \\to \\infty$ pe Inductor = SHORT wire!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"74\" x2=\"210\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"20\" x2=\"204\" y2=\"20\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.2\"/>\n<path d=\"M 28 74 Q 56 26 204 22\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"14\" y=\"18\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">I</text>\n<text x=\"160\" y=\"16\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">I₀ = E/R</text>\n<text x=\"120\" y=\"88\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">τ = L/R  |  t=τ → 63.2% I₀</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$I(t) = I_0(1 - e^{-t/\\tau}), \\qquad I_0 = \\frac{\\mathcal{E}}{R}, \\qquad \\tau = \\frac{L}{R}$$</div><p><strong>• Initial rate:</strong> $\\left.\\frac{dI}{dt}\\right|_{t=0} = \\frac{\\mathcal{E}}{L}$ &nbsp;|&nbsp; <strong>$t = \\tau$:</strong> $I = 63.2\\%\\,I_0$.</p>",
+      "yaadRakhna": "Unit check: $[L/R] = \\text{second}$ — JEE Main dimensional analysis favorite!"
+    },
+    {
+      "id": "emi-17",
+      "chapterId": "electromagnetic-induction",
+      "topic": "LR Decay Circuit",
+      "type": "formula",
+      "prompt": "Steady current $I_0$ wale LR loop se battery bypass kar di — $I(t)$, Half-life $t_{1/2}$ aur Total Heat in $R$?",
+      "hint": "Inductor ki poori stored energy $\\frac{1}{2}LI_0^2$ resistor mein heat ban jati hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 114\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"74\" x2=\"210\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<path d=\"M 28 18 Q 74 64 204 71\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"140\" y=\"34\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">I(t) = I₀ e⁻ᵗ/ᵀ</text>\n<text x=\"140\" y=\"52\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Heat in R = ½ L I₀²</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$I(t) = I_0 e^{-t/\\tau}, \\qquad t_{1/2} = \\frac{L}{R}\\ln 2, \\qquad H_{\\text{total}} = \\frac{1}{2}LI_0^2$$</div>",
+      "yaadRakhna": "Agar decay circuit mein $R_1, R_2$ parallel mein hon toh heat $1/R$ ratio mein divide hoti hai!"
+    },
+    {
+      "id": "emi-18",
+      "chapterId": "electromagnetic-induction",
+      "topic": "General LR Time Constant & Equation",
+      "type": "process",
+      "prompt": "Complex multi-resistor LR circuit mein $\\tau$ aur $I(t)$ bina differential equation solve kiye kaise nikalein?",
+      "hint": "Exact RC trick: batteries short karo, $L$ ke across $R_{\\text{eq}}$ nikalo!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"222\" height=\"46\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"125\" y=\"31\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Short all batteries → Find R_eq across L</text>\n<text x=\"125\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">τ = L / R_eq</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\tau = \\frac{L}{R_{\\text{eq}}}, \\qquad I(t) = I_\\infty + (I_0 - I_\\infty)e^{-t/\\tau}$$</div>",
+      "yaadRakhna": "$I_0$ ($t=0^+$) aur $I_\\infty$ ($t\\to\\infty$) nikal ke seedha formula mein daal do!"
+    },
+    {
+      "id": "emi-19",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Inductor Current Continuity Trap",
+      "type": "trap",
+      "prompt": "Switch close ya open hone ke turant baad ($t = 0^+$) inductor mein kaunsi quantity abruptly change NAHI ho sakti?",
+      "hint": "Current jump hota toh $L\\frac{dI}{dt} = \\infty$ (infinite voltage spark)!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Continuity Law:</strong> $I_L(0^+) = I_L(0^-)$ (inductor ka current sudden jump nahi kar sakta!).</p><p><strong>• Opening a live LR switch:</strong> Current forced to 0 $\\implies$ huge induced EMF $\\implies$ <strong>spark at switch!</strong></p></div>",
+      "yaadRakhna": "Capacitor mein $V_C$ continuous rehta hai; Inductor mein $I_L$ continuous rehta hai!"
+    },
+    {
+      "id": "emi-20",
+      "chapterId": "electromagnetic-induction",
+      "topic": "LC Oscillations",
+      "type": "formula",
+      "prompt": "Charged capacitor ($q_0$) ko pure inductor $L$ se joda — $\\omega$, $q(t)$, $I_{\\max}$, aur kab $U_E = U_B$ hota hai?",
+      "hint": "Undamped SHM: $\\omega = 1/\\sqrt{LC}$; energy equal hoti hai $q = q_0/\\sqrt{2}$ ($t = T/8$) par!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"24\" y=\"16\" width=\"52\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\" rx=\"5\"/>\n<text x=\"50\" y=\"43\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">U_E</text>\n<line x1=\"80\" y1=\"32\" x2=\"114\" y2=\"32\" stroke=\"#b45309\" stroke-width=\"1.8\"/>\n<polygon points=\"116,32 110,29 110,35\" fill=\"#b45309\"/>\n<line x1=\"114\" y1=\"48\" x2=\"80\" y2=\"48\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n<polygon points=\"78,48 84,45 84,51\" fill=\"#15803d\"/>\n<rect x=\"120\" y=\"16\" width=\"52\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.6\" rx=\"5\"/>\n<text x=\"146\" y=\"43\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"10\" font-weight=\"700\">U_B</text>\n<text x=\"208\" y=\"34\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">ω = 1/√LC</text>\n<text x=\"208\" y=\"54\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">I₀ = ωq₀</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\omega = \\frac{1}{\\sqrt{LC}}, \\qquad q(t) = q_0\\cos(\\omega t), \\qquad I_{\\max} = \\omega q_0 = \\frac{q_0}{\\sqrt{LC}}$$</div><p><strong>• $U_E = U_B$:</strong> at $q = \\frac{q_0}{\\sqrt{2}}$, $I = \\frac{I_{\\max}}{\\sqrt{2}}$ ($t = \\frac{T}{8}, \\frac{3T}{8}\\dots$).</p>",
+      "yaadRakhna": "Energy oscillation ki frequency current frequency ki <strong>double ($2f$)</strong> hoti hai!"
+    },
+    {
+      "id": "emi-21",
+      "chapterId": "electromagnetic-induction",
+      "topic": "LC Oscillations ↔ Mechanical SHM",
+      "type": "formula",
+      "prompt": "LC circuit aur Spring-Block SHM ka exact 1-to-1 analogy table?",
+      "hint": "L = mass, 1/C = spring constant!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.88em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Mechanical SHM</th><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">LC Circuit</th></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$x$ (disp), $v$ (vel)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$q$ (charge), $I$ (current)</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$m$ (mass), $k$ (spring)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$L$ (inductance), $1/C$</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\frac{1}{2}mv^2$, $\\frac{1}{2}kx^2$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\frac{1}{2}LI^2$, $\\frac{q^2}{2C}$</td></tr></table>",
+      "yaadRakhna": "Resistance $R$ add karo toh damped SHM ($b \\leftrightarrow R$) ban jata hai!"
+    },
+    {
+      "id": "emi-22",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Eddy Currents (NCERT High-Yield)",
+      "type": "trap",
+      "prompt": "Eddy currents kya hote hain, inhe kam kaise karte hain, aur 4 NCERT applications?",
+      "hint": "Bulk metal mein changing flux $\\implies$ swirling loops; lamination se resistance badhao!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Reduction:</strong> <strong>Laminated cores</strong> (insulated thin sheets) ya slots kaat kar path resistance badhao.</p><p><strong>• 4 Uses:</strong> Magnetic braking in trains, Induction furnace, Dead-beat galvanometer damping, Electric power meters.</p></div>",
+      "yaadRakhna": "Lamination planes hamesha magnetic field lines ke <strong>parallel</strong> (eddy loop ke perpendicular) rakhe jate hain!"
+    },
+    {
+      "id": "emi-23",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Loop Entering & Exiting Uniform B",
+      "type": "process",
+      "prompt": "Rectangular loop constant velocity $v$ se uniform $B$-region mein enter karke bahar nikalta hai — $I$-$t$ aur $F_{\\text{ext}}$-$t$ graphs?",
+      "hint": "Enter: $+I$, Inside: $I = 0$, Exit: $-I$; par external force DONO baar forward ($+F$)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"46\" x2=\"230\" y2=\"46\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<polyline points=\"24,46 36,18 76,18 82,46 144,46 150,74 190,74 202,46\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"56\" y=\"13\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Entering</text>\n<text x=\"114\" y=\"38\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Inside (I=0)</text>\n<text x=\"172\" y=\"84\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Exiting (-I)</text>\n</svg></div><p><strong>• Inside completely:</strong> $\\Phi = \\text{const} \\implies \\mathcal{E} = 0, I = 0, F = 0$.</p><p><strong>• Trap:</strong> Current reverse hota hai exit par, par <strong>Power &amp; $F_{\\text{ext}}$ dono baar positive</strong> rehte hain!</p>",
+      "yaadRakhna": "Triangular loop enter kare toh $I(t)$ linearly badhta hai (kyunki cutting length $l \\propto t$)!."
+    },
+    {
+      "id": "emi-24",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Closed Loop Moving Inside Uniform B",
+      "type": "trap",
+      "prompt": "Closed rectangular loop poori tarah uniform $\\vec{B}$ ke andar constant $\\vec{v}$ se chal raha hai — net EMF aur opposite sides ke beech PD?",
+      "hint": "Net loop EMF = 0, par vertical arms mein battery $Bvl$ exist karti hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Net EMF &amp; Current:</strong> $\\mathcal{E}_{\\text{net}} = 0$, $I = 0$ (dono vertical arms ki batteries oppose karti hain).</p><p><strong>• PD across top &amp; bottom edges:</strong> $\\Delta V = \\mathbf{Bvl \\neq 0}$!</p></div>",
+      "yaadRakhna": "JEE ka classic trap: $I = 0$ hone ka matlab yeh nahi ki rod ke ends ke beech $\\Delta V = 0$ ho!"
+    },
+    {
+      "id": "emi-25",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Mutual Inductance — Wire & Loop",
+      "type": "formula",
+      "prompt": "Long straight wire se $d$ distance par coplanar rectangular loop ($a \\times b$, $b \\parallel$ wire) — Mutual Inductance $M$?",
+      "hint": "Strip $dx$ ka flux $\\frac{\\mu_0 I}{2\\pi x} b\\,dx$ integrate karo $d$ se $d+a$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"34\" y1=\"10\" x2=\"34\" y2=\"70\" stroke=\"#1d4ed8\" stroke-width=\"3\"/>\n<text x=\"22\" y=\"42\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">I</text>\n<rect x=\"78\" y=\"18\" width=\"64\" height=\"44\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<text x=\"56\" y=\"42\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">d</text>\n<text x=\"110\" y=\"43\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">a × b</text>\n<text x=\"196\" y=\"44\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">M = (μ₀b/2π)ln(1+a/d)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$M = \\frac{\\mu_0 b}{2\\pi}\\ln\\left(1 + \\frac{a}{d}\\right)$$</div>",
+      "yaadRakhna": "Induced EMF jab $I$ badle: $\\mathcal{E} = M\\frac{dI}{dt}$ — seedha $M$ yaad rakho!"
+    },
+    {
+      "id": "emi-26",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Electric vs Magnetic Energy Density",
+      "type": "formula",
+      "prompt": "Vacuum mein Electric field energy density $u_E$ aur Magnetic field energy density $u_B$?",
+      "hint": "EM waves mein dono barabar hote hain!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$u_E = \\frac{1}{2}\\varepsilon_0 E^2, \\qquad u_B = \\frac{B^2}{2\\mu_0} \\quad (\\text{SI unit: J/m}^3)$$</div>",
+      "yaadRakhna": "Dimensional analysis trick: $\\frac{1}{2}\\varepsilon_0 E^2$, $\\frac{B^2}{2\\mu_0}$, aur Pressure sabki dimensions $[ML^{-1}T^{-2}]$ same hain!"
+    },
+    {
+      "id": "emi-27",
+      "chapterId": "electromagnetic-induction",
+      "topic": "Superconducting Loop (R = 0)",
+      "type": "trap",
+      "prompt": "Resistanceless superconducting loop ($L, R = 0$) mein external flux $\\Phi_{\\text{ext}}$ badal diya — induced current $I$ kaise nikalein?",
+      "hint": "$R = 0 \\implies \\mathcal{E}_{\\text{net}} = 0 \\implies$ Total flux conserved!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\Phi_{\\text{total}} = \\Phi_{\\text{ext}} + LI = \\text{const} \\implies \\Delta I = -\\frac{\\Delta\\Phi_{\\text{ext}}}{L}$$</div>",
+      "yaadRakhna": "Superconducting ring apne andar ka net flux kabhi change nahi hone deti!"
+    },
+    {
+      "id": "emi-28",
+      "chapterId": "electromagnetic-induction",
+      "topic": "RC vs LR Transients Master Table",
+      "type": "process",
+      "prompt": "RC aur LR circuits ka $t = 0^+$, $t \\to \\infty$, Time Constant $\\tau$, aur Continuity Law side-by-side?",
+      "hint": "Exact mirror opposites!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.86em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">State</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Capacitor (RC)</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Inductor (LR)</th></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$t = 0^+$ (uncharged/0)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Short wire</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Open switch</strong></td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$t \\to \\infty$ (steady)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Open switch</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Short wire</strong></td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Time constant $\\tau$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$R_{\\text{eq}} C$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$L / R_{\\text{eq}}$</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Continuous qty</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$q, V_C$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$I_L$</td></tr></table>",
+      "yaadRakhna": "Yeh 4 rows yaad ho gayi toh RC + LR ke 90% circuit questions 10 second mein solve!"
+    },
+    {
+      "id": "ac-01",
+      "chapterId": "alternating-current",
+      "topic": "Average & RMS Master Table",
+      "type": "formula",
+      "prompt": "Sine wave (full/half), Square wave aur Triangular/Sawtooth wave ke Average aur RMS values?",
+      "hint": "Full sine average = 0; Half-cycle average = $2I_0/\\pi$!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.86em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Waveform (Peak $I_0$)</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Avg (half/full)</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">RMS</th></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Full Sine</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$2I_0/\\pi$ (half), $0$ (full)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>$I_0/\\sqrt{2}$</strong></td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Half-Wave Rectified</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$I_0/\\pi$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>$I_0/2$</strong></td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Square ($\\pm I_0$)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$I_0$ (half), $0$ (full)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>$I_0$</strong></td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Triangular / Sawtooth</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$I_0/2$ (pos)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>$I_0/\\sqrt{3}$</strong></td></tr></table>",
+      "yaadRakhna": "RMS hamesha heating effect ($I_{\\text{rms}}^2 R$) pe based hota hai!"
+    },
+    {
+      "id": "ac-02",
+      "chapterId": "alternating-current",
+      "topic": "RMS of Combined DC + AC",
+      "type": "process",
+      "prompt": "$I = I_0 + I_1\\sin(\\omega t) + I_2\\cos(\\omega t)$ (ya different frequencies) ka $I_{\\text{rms}}$ 2 second mein kaise nikalein?",
+      "hint": "Cross terms ka average ZERO hota hai (orthogonal functions)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"222\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"125\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">I = I₀ + I₁sin(ωt) + I₂cos(2ωt)</text>\n<text x=\"125\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">I_rms = √(I₀² + I₁²/2 + I₂²/2)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$I_{\\text{rms}} = \\sqrt{I_0^2 + \\frac{I_1^2}{2} + \\frac{I_2^2}{2}}$$</div>",
+      "yaadRakhna": "Trap: agar SAME frequency ke do $\\sin(\\omega t)$ + $\\sin(\\omega t + \\phi)$ hon toh pehle phasor se combine karo, phir $/ \\sqrt{2}$!"
+    },
+    {
+      "id": "ac-03",
+      "chapterId": "alternating-current",
+      "topic": "AC Meter Readings & Mains Voltage",
+      "type": "trap",
+      "prompt": "AC Ammeter/Voltmeter kya read karte hain? Aur India ke $220\\text{ V}, 50\\text{ Hz}$ mains ka Peak Voltage kitna hota hai?",
+      "hint": "Har AC rating/meter RMS value batata hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Hot-wire AC meters:</strong> Always read <strong>RMS</strong> (scale non-uniform kyunki deflection $\\propto I^2$).</p><p><strong>• $220\\text{ V}$ AC mains:</strong> $V_{\\text{rms}} = 220\\text{ V} \\implies V_0 = 220\\sqrt{2} \\approx \\mathbf{311\\text{ V}}$!</p></div>",
+      "yaadRakhna": "Isliye $220\\text{ V}$ AC, $220\\text{ V}$ DC se zyada dangerous hota hai (peak $311\\text{ V}$ + frequency shock)!"
+    },
+    {
+      "id": "ac-04",
+      "chapterId": "alternating-current",
+      "topic": "Pure R, L, C — Reactance & CIVIL Trick",
+      "type": "formula",
+      "prompt": "Pure R, Pure L aur Pure C mein $V$-$I$ phase relation aur Reactance ($X_L, X_C$)?",
+      "hint": "CIVIL mnemonic yaad rakho: C mein I aage, L mein V aage!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"56\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"32\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">C: I leads V (90°)</text>\n<text x=\"67\" y=\"52\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">X_C = 1 / ωC</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"56\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"32\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">L: V leads I (90°)</text>\n<text x=\"183\" y=\"52\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">X_L = ωL</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>R:</strong> in phase ($\\phi=0$) &nbsp;|&nbsp; <strong>L:</strong> $V$ leads $I$ by $90^\\circ$ ($X_L = \\omega L$) &nbsp;|&nbsp; <strong>C:</strong> $I$ leads $V$ by $90^\\circ$ ($X_C = \\frac{1}{\\omega C}$)</div>",
+      "yaadRakhna": "<strong>C-I-V-I-L</strong>: <strong>C</strong>apacitor mein <strong>I</strong> pehle <strong>V</strong> se; <strong>V</strong> pehle <strong>I</strong> se in <strong>L</strong>!"
+    },
+    {
+      "id": "ac-05",
+      "chapterId": "alternating-current",
+      "topic": "X_L & X_C vs Frequency Graphs",
+      "type": "formula",
+      "prompt": "Frequency $f$ badhane par $X_L$ aur $X_C$ kaise badalte hain? DC ($f = 0$) ke liye $L$ aur $C$ kaise behave karte hain?",
+      "hint": "DC = $f = 0$: $X_L = 0$ (short), $X_C = \\infty$ (open)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 114\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"72\" x2=\"112\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"24\" y1=\"12\" x2=\"24\" y2=\"76\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"24\" y1=\"72\" x2=\"104\" y2=\"16\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"68\" y=\"85\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">X_L ∝ f (DC: 0)</text>\n\n<line x1=\"140\" y1=\"72\" x2=\"232\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"144\" y1=\"12\" x2=\"144\" y2=\"76\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<path d=\"M 150 16 Q 168 58 226 66\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"188\" y=\"85\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">X_C ∝ 1/f (DC: ∞)</text>\n</svg></div><p><strong>•</strong> $f \\uparrow \\implies X_L \\uparrow$ (blocks high $f$), $X_C \\downarrow$ (passes high $f$, blocks DC).</p>",
+      "yaadRakhna": "Isliye capacitor DC block karta hai par AC pass karta hai!"
+    },
+    {
+      "id": "ac-06",
+      "chapterId": "alternating-current",
+      "topic": "Series RL & Series RC Circuits",
+      "type": "formula",
+      "prompt": "Series RL aur Series RC mein Impedance $Z$, Phase angle $\\phi$, aur Source Voltage $V$?",
+      "hint": "Pythagoras lagao: $Z = \\sqrt{R^2 + X^2}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"36\" y1=\"68\" x2=\"108\" y2=\"68\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n<line x1=\"108\" y1=\"68\" x2=\"108\" y2=\"20\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<line x1=\"36\" y1=\"68\" x2=\"108\" y2=\"20\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"72\" y=\"80\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">R</text>\n<text x=\"122\" y=\"46\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">X_L</text>\n<text x=\"60\" y=\"38\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Z</text>\n<text x=\"186\" y=\"40\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Z = √(R² + X²)</text>\n<text x=\"186\" y=\"58\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">tanφ = X / R</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$Z = \\sqrt{R^2 + X^2}, \\qquad \\tan\\phi = \\frac{X}{R}, \\qquad V = \\sqrt{V_R^2 + V_X^2}$$</div>",
+      "yaadRakhna": "RL mein $V$ leads $I$; RC mein $I$ leads $V$!"
+    },
+    {
+      "id": "ac-07",
+      "chapterId": "alternating-current",
+      "topic": "Series LCR Circuit — Phasor & Impedance",
+      "type": "formula",
+      "prompt": "Series LCR circuit mein Impedance $Z$, Phase $\\phi$, aur Voltage Phasor relation?",
+      "hint": "$V_L$ aur $V_C$ exact $180^\\circ$ opposite hote hain $\\implies$ pehle $(V_L - V_C)$ nikalo!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"66\" y1=\"50\" x2=\"152\" y2=\"50\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n<polygon points=\"154,50 147,47 147,53\" fill=\"#1e293b\"/>\n<text x=\"160\" y=\"53\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">V_R (I)</text>\n<line x1=\"66\" y1=\"50\" x2=\"66\" y2=\"12\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<polygon points=\"66,10 63,17 69,17\" fill=\"#1d4ed8\"/>\n<text x=\"50\" y=\"18\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">V_L</text>\n<line x1=\"66\" y1=\"50\" x2=\"66\" y2=\"86\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<polygon points=\"66,88 63,81 69,81\" fill=\"#dc2626\"/>\n<text x=\"50\" y=\"86\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">V_C</text>\n<line x1=\"66\" y1=\"50\" x2=\"144\" y2=\"24\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<text x=\"118\" y=\"24\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">V_net</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\qquad \\tan\\phi = \\frac{X_L - X_C}{R}, \\qquad V = \\sqrt{V_R^2 + (V_L - V_C)^2}$$</div>",
+      "yaadRakhna": "$X_L > X_C \\implies$ Inductive ($V$ leads $I$); $X_C > X_L \\implies$ Capacitive ($I$ leads $V$)."
+    },
+    {
+      "id": "ac-08",
+      "chapterId": "alternating-current",
+      "topic": "LCR Voltmeter Reading Trap",
+      "type": "trap",
+      "prompt": "Series LCR mein $V_R = 40\\text{ V}, V_L = 80\\text{ V}, V_C = 50\\text{ V}$ read hua — Source voltage $V$ kitna hoga?",
+      "hint": "$40 + 80 + 50 = 170\\text{ V}$ GALAT hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">V_source = √[V_R² + (V_L - V_C)²]</text>\n<text x=\"120\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">NEVER add V_R + V_L + V_C algebraically!</text>\n</svg></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$V = \\sqrt{40^2 + (80 - 50)^2} = \\sqrt{40^2 + 30^2} = \\mathbf{50\\text{ V}}$$</div>",
+      "yaadRakhna": "Resonance pe $V_L = V_C$ cancel ho jate hain $\\implies$ voltmeter across $(L + C)$ reads <strong>ZERO</strong>, aur $V_R = V_{\\text{source}}$!"
+    },
+    {
+      "id": "ac-09",
+      "chapterId": "alternating-current",
+      "topic": "Series LCR Resonance",
+      "type": "formula",
+      "prompt": "Series LCR Resonance ki condition, Resonance Frequency $f_0$, Impedance $Z$, Current $I$, aur Phase $\\phi$?",
+      "hint": "$X_L = X_C \\implies$ circuit purely resistive ban jata hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 118\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"74\" x2=\"216\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"26\" y1=\"10\" x2=\"26\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<path d=\"M 32 72 Q 86 68 118 16 Q 150 68 206 72\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"118\" y1=\"16\" x2=\"118\" y2=\"74\" stroke=\"#dc2626\" stroke-dasharray=\"3,2\" stroke-width=\"1.3\"/>\n<text x=\"118\" y=\"88\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">f₀ = 1 / 2π√LC</text>\n<text x=\"14\" y=\"18\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">I</text>\n<text x=\"172\" y=\"28\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">I_max = V/R</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}, \\qquad Z_{\\min} = R, \\qquad I_{\\max} = \\frac{V}{R}, \\qquad \\phi = 0, \\qquad \\cos\\phi = 1$$</div>",
+      "yaadRakhna": "Resonance frequency $f_0$ resistance $R$ par depend NAHI karti!"
+    },
+    {
+      "id": "ac-10",
+      "chapterId": "alternating-current",
+      "topic": "Bandwidth, Half-Power & Q-Factor",
+      "type": "formula",
+      "prompt": "Half-power frequencies ($\\omega_1, \\omega_2$), Bandwidth ($\\Delta\\omega$), aur Quality Factor ($Q$) ke formulas?",
+      "hint": "Half-power par $I = I_{\\max}/\\sqrt{2}$, $Z = \\sqrt{2}R$, $\\phi = \\pm 45^\\circ$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 118\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"74\" x2=\"216\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<path d=\"M 32 72 Q 86 68 118 16 Q 150 68 206 72\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"88\" y1=\"40\" x2=\"148\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"118\" y=\"34\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Δω = R / L</text>\n<text x=\"58\" y=\"44\" text-anchor=\"end\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">I_max/√2</text>\n<text x=\"118\" y=\"88\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Q = ω₀/Δω = (1/R)√(L/C)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\Delta\\omega = \\omega_2 - \\omega_1 = \\frac{R}{L}, \\qquad \\omega_0 = \\sqrt{\\omega_1 \\omega_2}, \\qquad Q = \\frac{\\omega_0}{\\Delta\\omega} = \\frac{\\omega_0 L}{R} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$$</div>",
+      "yaadRakhna": "Frequency in Hz ke liye $\\Delta f = \\frac{R}{2\\pi L}$ — $2\\pi$ bhoolna mat!"
+    },
+    {
+      "id": "ac-11",
+      "chapterId": "alternating-current",
+      "topic": "Resonance Sharpness / Selectivity Trap",
+      "type": "trap",
+      "prompt": "Resistance $R$ kam karne se Resonance Curve aur Q-factor par kya asar padta hai?",
+      "hint": "$Q \\propto 1/R$ aur $I_{\\max} = V/R$!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>$R \\downarrow \\implies$</strong> $I_{\\max} \\uparrow$, Bandwidth $\\Delta\\omega \\downarrow$, <strong>$Q \\uparrow$</strong> $\\implies$ Curve <strong>taller &amp; sharper</strong> (better tuning selectivity)!</div>",
+      "yaadRakhna": "High $Q$ ke liye: Low $R$, High $L$, Low $C$ chahiye!"
+    },
+    {
+      "id": "ac-12",
+      "chapterId": "alternating-current",
+      "topic": "Average Power & Power Factor",
+      "type": "formula",
+      "prompt": "AC circuit mein Average Power $P_{\\text{avg}}$ aur Power Factor $\\cos\\phi$ ke formulas?",
+      "hint": "Poori power sirf RESISTOR $R$ mein dissipate hoti hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">P_avg = V_rms I_rms cosφ = I_rms² R</text>\n<text x=\"120\" y=\"49\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Power Factor: cosφ = R / Z</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$P_{\\text{avg}} = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi = I_{\\text{rms}}^2 R = \\frac{V_{\\text{rms}}^2 R}{Z^2}, \\qquad \\cos\\phi = \\frac{R}{Z}$$</div>",
+      "yaadRakhna": "Trap: $V_0 I_0 \\cos\\phi$ mein $\\frac{1}{2}$ lagana mat bhoolna ($P_{\\text{avg}} = \\frac{1}{2}V_0 I_0\\cos\\phi$)!"
+    },
+    {
+      "id": "ac-13",
+      "chapterId": "alternating-current",
+      "topic": "Wattless Current & Choke Coil",
+      "type": "formula",
+      "prompt": "Wattless current kya hota hai, aur Choke Coil (tubelight) mein high $L$, low $R$ kyun use karte hain?",
+      "hint": "$I_{\\text{rms}}\\sin\\phi$ component $V$ se $90^\\circ$ out-of-phase hota hai $\\implies$ zero average power!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"40\" y1=\"66\" x2=\"130\" y2=\"66\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n<line x1=\"40\" y1=\"66\" x2=\"112\" y2=\"20\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"112\" y1=\"20\" x2=\"112\" y2=\"66\" stroke=\"#dc2626\" stroke-dasharray=\"3,2\" stroke-width=\"1.6\"/>\n<text x=\"76\" y=\"79\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">I cosφ (active)</text>\n<text x=\"166\" y=\"44\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">I sinφ (wattless!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Wattless Current:</strong> $I_{\\text{wattless}} = I_{\\text{rms}}\\sin\\phi$ (peak: $I_0\\sin\\phi$).</p><p><strong>• Choke Coil:</strong> High $L$, low $R \\implies \\cos\\phi \\approx 0 \\implies$ current limit karta hai bina heat loss ke!</p></div>",
+      "yaadRakhna": "DC ke liye choke coil kaam NAHI karti kyunki $X_L = 0$!"
+    },
+    {
+      "id": "ac-14",
+      "chapterId": "alternating-current",
+      "topic": "Zero Power in Pure L & C Trap",
+      "type": "trap",
+      "prompt": "Pure Inductor ya Pure Capacitor mein Average Power $0$ hota hai — kya Instantaneous Power bhi hamesha $0$ hota hai?",
+      "hint": "Energy quarter-cycle mein store hoti hai, agle quarter-cycle mein source ko wapas!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>NAHI!</strong> Instantaneous power $P(t) = \\frac{1}{2}V_0 I_0\\sin(2\\omega t) \\neq 0$ — sirf <strong>Full-cycle Average Power = 0</strong> ($\\cos 90^\\circ = 0$)!</p></div>",
+      "yaadRakhna": "L aur C energy waste nahi karte, bas source ke saath to-and-fro exchange karte hain."
+    },
+    {
+      "id": "ac-15",
+      "chapterId": "alternating-current",
+      "topic": "Parallel LC Resonance (Rejector)",
+      "type": "process",
+      "prompt": "Ideal Parallel LC (Tank) circuit mein Resonance par Impedance $Z$ aur Net Current $I$ kya hota hai?",
+      "hint": "Series LCR = Acceptor ($Z_{\\min}, I_{\\max}$); Parallel LC = Rejector ($Z_{\\max}, I_{\\min}$!)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"50\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"32\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Parallel LC Resonance (Rejector)</text>\n<text x=\"120\" y=\"50\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Z_max = ∞, I_net = 0 at ω₀ = 1/√LC</text>\n</svg></div><p><strong>•</strong> $I_L$ aur $I_C$ exact $180^\\circ$ opposite aur equal $\\implies I_{\\text{net}} = 0$, $Z \\to \\infty$ at $\\omega_0 = \\frac{1}{\\sqrt{LC}}$.</p>",
+      "yaadRakhna": "Parallel LC ko <strong>Rejector / Anti-resonant</strong> circuit kehte hain!"
+    },
+    {
+      "id": "ac-16",
+      "chapterId": "alternating-current",
+      "topic": "Transformer Equations & Efficiency",
+      "type": "formula",
+      "prompt": "Transformer ka Turns Ratio relation (Ideal vs Real) aur Efficiency $\\eta$?",
+      "hint": "Step-up ($N_s > N_p$): $V \\uparrow$, $I \\downarrow$; Power conserved in ideal!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 108\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"92\" y=\"14\" width=\"66\" height=\"54\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n<rect x=\"106\" y=\"26\" width=\"38\" height=\"30\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n<path d=\"M 88 22 Q 76 28 88 34 Q 76 40 88 46 Q 76 52 88 58\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<path d=\"M 162 22 Q 174 28 162 34 Q 174 40 162 46 Q 174 52 162 58\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"44\" y=\"44\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">V_p, N_p</text>\n<text x=\"206\" y=\"44\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">V_s, N_s</text>\n<text x=\"125\" y=\"80\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">V_s/V_p = N_s/N_p = I_p/I_s (ideal)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = K, \\qquad \\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} = \\frac{V_s I_s}{V_p I_p} \\quad (\\text{Ideal: } \\eta = 1 \\implies V_s I_s = V_p I_p)$$</div>",
+      "yaadRakhna": "Step-up transformer voltage badhata hai, par current ghata deta hai — power/energy create NAHI karta!"
+    },
+    {
+      "id": "ac-17",
+      "chapterId": "alternating-current",
+      "topic": "Transformer Traps & 4 Energy Losses",
+      "type": "trap",
+      "prompt": "Transformer DC pe kyun nahi chalta? Frequency change hoti hai kya? Aur 4 energy losses + unke fixes?",
+      "hint": "Mutual induction ke liye changing flux chahiye; frequency NEVER changes!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• DC:</strong> $\\Delta\\Phi = 0 \\implies$ secondary EMF = $0$ (coil jal sakti hai!). <strong>Frequency:</strong> Always SAME!</p></div><p><strong>• 4 Losses &amp; Fixes:</strong> (1) <strong>Eddy</strong> $\\to$ laminated core; (2) <strong>Hysteresis</strong> $\\to$ soft iron; (3) <strong>Copper ($I^2R$)</strong> $\\to$ thick Cu wire; (4) <strong>Flux leakage</strong> $\\to$ concentric winding.</p>",
+      "yaadRakhna": "NCERT ka direct 4-mark / match-the-following favorite!"
+    },
+    {
+      "id": "ac-18",
+      "chapterId": "alternating-current",
+      "topic": "Long-Distance Power Transmission",
+      "type": "process",
+      "prompt": "Power plants se bijli HIGH voltage par kyun transmit ki jati hai? Line loss formula?",
+      "hint": "$I = P/V \\implies P_{\\text{loss}} = I^2 R \\propto 1/V^2$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"222\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"125\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">Line Loss: P_loss = I²R = (P / V)² R</text>\n<text x=\"125\" y=\"48\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Step-up V × 10 ⇒ Loss drops × 100!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$P_{\\text{loss}} = I^2 R_{\\text{line}} = \\left(\\frac{P}{V}\\right)^2 R_{\\text{line}} \\propto \\frac{1}{V^2}$$</div>",
+      "yaadRakhna": "Voltage $n$ times badhane par transmission heat loss $n^2$ times kam ho jata hai!"
+    },
+    {
+      "id": "ac-19",
+      "chapterId": "alternating-current",
+      "topic": "Voltage Magnification at Resonance",
+      "type": "formula",
+      "prompt": "Series LCR resonance par Inductor ($V_L$) ya Capacitor ($V_C$) ke across voltage source voltage $V$ se kitna guna hota hai?",
+      "hint": "Exact $Q$ times!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$V_L = V_C = I_{\\max} X_L = \\left(\\frac{V}{R}\\right)\\omega_0 L = \\mathbf{Q \\cdot V}$$</div>",
+      "yaadRakhna": "Agar $Q = 10$ aur $V = 200\\text{ V}$, toh $V_L = V_C = 2000\\text{ V}$ ho sakta hai — phir bhi source $200\\text{ V}$ hai!"
+    },
+    {
+      "id": "ac-20",
+      "chapterId": "alternating-current",
+      "topic": "Parallel R-L-C Circuit Shortcut",
+      "type": "process",
+      "prompt": "Parallel R-L-C circuit ($V$ same across all 3 branches) mein total current $I$ aur impedance $Z$ kaise nikalein?",
+      "hint": "Current phasors add karo: $I_C$ upar, $I_L$ niche, $I_R$ horizontal!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Parallel LCR: I = √[I_R² + (I_C - I_L)²]</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">1/Z = √[1/R² + (1/X_C - 1/X_L)²]</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$I = \\sqrt{I_R^2 + (I_C - I_L)^2}, \\qquad \\frac{1}{Z} = \\sqrt{\\frac{1}{R^2} + \\left(\\frac{1}{X_C} - \\frac{1}{X_L}\\right)^2}$$</div>",
+      "yaadRakhna": "Parallel mein $V$ reference hota hai $\\implies I_C$ leads $V$ by $90^\\circ$ aur $I_L$ lags $V$ by $90^\\circ$."
+    },
+    {
+      "id": "ac-21",
+      "chapterId": "alternating-current",
+      "topic": "Iron Core in AC Inductor Bulb Circuit",
+      "type": "trap",
+      "prompt": "AC bulb ke saath series mein air-core inductor laga hai — inductor mein soft iron rod daalne se bulb ki brightness badhegi ya ghategi?",
+      "hint": "Iron core $\\implies \\mu_r \\uparrow \\implies L \\uparrow \\implies X_L \\uparrow$!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Brightness DECREASES!</strong> Iron rod $\\implies L \\uparrow \\implies X_L = \\omega L \\uparrow \\implies Z \\uparrow \\implies I \\downarrow$.</p></div>",
+      "yaadRakhna": "Capacitor ke saath dielectric slab daalne par ulta: $C \\uparrow \\implies X_C \\downarrow \\implies Z \\downarrow \\implies$ <strong>Brightness INCREASES!</strong>"
+    },
+    {
+      "id": "ac-22",
+      "chapterId": "alternating-current",
+      "topic": "Removing L or C Gives Same Phase φ",
+      "type": "process",
+      "prompt": "Series LCR mein sirf $C$ hatane par phase $\\phi$, aur sirf $L$ hatane par bhi phase $\\phi$ aata hai — original circuit ka Power Factor $\\cos\\phi_{\\text{orig}}$?",
+      "hint": "$\\tan\\phi = X_L/R$ aur $\\tan\\phi = X_C/R \\implies X_L = X_C$!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$X_L = X_C \\implies \\text{Original circuit is at RESONANCE} \\implies \\mathbf{\\cos\\phi_{\\text{orig}} = 1}!$$</div>",
+      "yaadRakhna": "JEE Main ka 1-second repeat PYQ — solve karne ki zaroorat hi nahi, seedha $\\cos\\phi = 1$!"
+    },
+    {
+      "id": "ac-23",
+      "chapterId": "alternating-current",
+      "topic": "Half-Wave vs Full-Wave Rectifier Output",
+      "type": "formula",
+      "prompt": "Half-wave vs Full-wave rectified sine wave ($I_0$) ki RMS, Average aur Ripple Frequency?",
+      "hint": "Full-wave ki output frequency input ki DOUBLE ($2f$) hoti hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 16 56 Q 36 14 56 56 L 86 56 Q 106 14 126 56\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"70\" y=\"74\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Half: I₀/2, I₀/π</text>\n\n<path d=\"M 142 56 Q 162 14 182 56 Q 202 14 222 56\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<text x=\"182\" y=\"74\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Full: I₀/√2, 2I₀/π</text>\n</svg></div><p><strong>• Half-wave:</strong> $I_{\\text{rms}} = \\frac{I_0}{2}$, $I_{\\text{avg}} = \\frac{I_0}{\\pi}$, $f_{\\text{out}} = f$.</p><p><strong>• Full-wave:</strong> $I_{\\text{rms}} = \\frac{I_0}{\\sqrt{2}}$, $I_{\\text{avg}} = \\frac{2I_0}{\\pi}$, $f_{\\text{out}} = \\mathbf{2f}$.</p>",
+      "yaadRakhna": "Full-wave rectifier mein $50\\text{ Hz}$ input dene par output ripple frequency $100\\text{ Hz}$ hoti hai!"
+    },
+    {
+      "id": "ac-24",
+      "chapterId": "alternating-current",
+      "topic": "Power Frequency = 2f Trap",
+      "type": "trap",
+      "prompt": "Agar AC current ki frequency $f = 50\\text{ Hz}$ hai, toh resistor mein heating power $P(t) = I^2 R$ kis frequency se oscillate karti hai?",
+      "hint": "$\\sin^2(\\omega t) = \\frac{1 - \\cos(2\\omega t)}{2}$!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Frequency = $2f = 100\\text{ Hz}$!</strong> Ek AC cycle mein current 2 baar peak pe jata hai ($+I_0$ aur $-I_0$).</div>",
+      "yaadRakhna": "Isliye bulb ek second mein $2f = 100$ baar max brightness pe pahunchta hai!"
+    },
+    {
+      "id": "emw-01",
+      "chapterId": "electromagnetic-waves",
+      "topic": "Displacement Current & Ampere-Maxwell Law",
+      "type": "formula",
+      "prompt": "Displacement Current $I_d$ ka formula (in terms of $\\Phi_E$, $E$, aur capacitor $V$) + Ampere-Maxwell Law?",
+      "hint": "Changing electric field magnetic field banata hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"40\" x2=\"96\" y2=\"40\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"96\" y1=\"16\" x2=\"96\" y2=\"64\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n<line x1=\"142\" y1=\"16\" x2=\"142\" y2=\"64\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n<line x1=\"142\" y1=\"40\" x2=\"218\" y2=\"40\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"102\" y1=\"28\" x2=\"136\" y2=\"28\" stroke=\"#dc2626\" stroke-dasharray=\"3,2\" stroke-width=\"1.6\"/>\n<line x1=\"102\" y1=\"40\" x2=\"136\" y2=\"40\" stroke=\"#dc2626\" stroke-dasharray=\"3,2\" stroke-width=\"1.6\"/>\n<line x1=\"102\" y1=\"52\" x2=\"136\" y2=\"52\" stroke=\"#dc2626\" stroke-dasharray=\"3,2\" stroke-width=\"1.6\"/>\n<text x=\"58\" y=\"32\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">I_c</text>\n<text x=\"119\" y=\"12\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">I_d = ε₀ dΦ_E/dt</text>\n<text x=\"119\" y=\"76\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">I_c = I_d (continuous!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$I_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt} = \\varepsilon_0 A \\frac{dE}{dt} = C\\frac{dV}{dt}, \\qquad \\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0(I_c + I_d)$$</div>",
+      "yaadRakhna": "Displacement current mein koi actual charge flow nahi hota — yeh sirf changing $\\vec{E}$ ka magnetic effect hai!"
+    },
+    {
+      "id": "emw-02",
+      "chapterId": "electromagnetic-waves",
+      "topic": "I_c vs I_d Continuity Trap",
+      "type": "trap",
+      "prompt": "Charging capacitor ke connecting wire mein vs plates ke beech gap mein $I_c$ aur $I_d$ kya hote hain?",
+      "hint": "Wire mein sirf $I_c$, gap mein sirf $I_d$, par dono BARABAR hote hain!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Connecting wire:</strong> $I_c = I$, $I_d = 0$.</p><p><strong>• Between plates:</strong> $I_c = 0$, $I_d = I$. Har jagah $(I_c + I_d) = \\text{continuous!}$</p></div>",
+      "yaadRakhna": "Steady state (full charge) par $dV/dt = 0 \\implies I_c = I_d = 0$!"
+    },
+    {
+      "id": "emw-03",
+      "chapterId": "electromagnetic-waves",
+      "topic": "Four Maxwell's Equations (Master Table)",
+      "type": "formula",
+      "prompt": "Chaaro Maxwell's Equations (integral form) aur unke naam?",
+      "hint": "Gauss-E, Gauss-B, Faraday, Ampere-Maxwell!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.86em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Law</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Equation</th></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Gauss (Elec)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$\\oint \\vec{E}\\cdot d\\vec{A} = q_{\\text{in}}/\\varepsilon_0$</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Gauss (Mag)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$\\oint \\vec{B}\\cdot d\\vec{A} = 0$</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Faraday</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$\\oint \\vec{E}\\cdot d\\vec{l} = -d\\Phi_B/dt$</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Ampere-Maxwell</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_c + \\mu_0\\varepsilon_0 d\\Phi_E/dt$</td></tr></table>",
+      "yaadRakhna": "Symmetry dekho: changing $B$ makes $E$ (Faraday), changing $E$ makes $B$ (Maxwell) $\\implies$ self-sustaining EM wave!"
+    },
+    {
+      "id": "emw-04",
+      "chapterId": "electromagnetic-waves",
+      "topic": "EM Wave Properties & E-B-c Direction",
+      "type": "formula",
+      "prompt": "Plane EM wave mein $\\vec{E}$, $\\vec{B}$ aur propagation $\\hat{c}$ ka relation, phase difference, aur amplitude ratio?",
+      "hint": "$\\vec{E}$ aur $\\vec{B}$ hamesha IN PHASE ($\\Delta\\phi = 0$) hote hain!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"24\" y1=\"52\" x2=\"226\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<polygon points=\"228,52 221,49 221,55\" fill=\"#1e293b\"/>\n<text x=\"220\" y=\"66\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">c (x)</text>\n<path d=\"M 24 52 Q 54 10 84 52 Q 114 94 144 52 Q 174 10 204 52\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<path d=\"M 24 52 Q 54 36 84 52 Q 114 68 144 52 Q 174 36 204 52\" fill=\"none\" stroke=\"#1d4ed8\" stroke-dasharray=\"4,2\" stroke-width=\"2\"/>\n<text x=\"54\" y=\"14\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E⃗ (y)</text>\n<text x=\"114\" y=\"84\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">B⃗ (z)</text>\n<text x=\"174\" y=\"14\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Ê × B̂ = ĉ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\hat{E} \\times \\hat{B} = \\hat{c}, \\qquad \\frac{E_0}{B_0} = \\frac{E}{B} = c, \\qquad \\Delta\\phi(E, B) = \\mathbf{0}$$</div>",
+      "yaadRakhna": "Classic trap: $\\vec{E} \\perp \\vec{B}$ (space mein $90^\\circ$), par phase difference = $0^\\circ$ (saath-saath peak aur zero hote hain)!"
+    },
+    {
+      "id": "emw-05",
+      "chapterId": "electromagnetic-waves",
+      "topic": "Speed of EM Wave (Vacuum vs Medium)",
+      "type": "formula",
+      "prompt": "Vacuum mein speed $c$, medium $(\\mu_r, \\varepsilon_r)$ mein speed $v$, aur Refractive Index $n$?",
+      "hint": "$c = 1/\\sqrt{\\mu_0\\varepsilon_0} = 3\\times 10^8\\text{ m/s}$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">c = 1/√(μ₀ε₀)  |  v = 1/√(με) = c/n</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Refractive index: n = √(μ_r ε_r)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}, \\qquad v = \\frac{1}{\\sqrt{\\mu\\varepsilon}} = \\frac{c}{\\sqrt{\\mu_r\\varepsilon_r}}, \\qquad n = \\sqrt{\\mu_r \\varepsilon_r}$$</div>",
+      "yaadRakhna": "Non-magnetic media ($\\mu_r \\approx 1$) ke liye seedha $n = \\sqrt{K} = \\sqrt{\\varepsilon_r}$!"
+    },
+    {
+      "id": "emw-06",
+      "chapterId": "electromagnetic-waves",
+      "topic": "Energy Density of EM Wave",
+      "type": "formula",
+      "prompt": "EM wave mein average electric energy density $u_E$, magnetic $u_B$, aur total average energy density $u_{\\text{avg}}$?",
+      "hint": "Electric aur Magnetic energy EXACT 50%-50% barabar hoti hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"10\" font-weight=\"700\">u_E = u_B (50% - 50% equal share!)</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">u_avg = ½ ε₀ E₀² = B₀² / 2μ₀</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$u_E = u_B = \\frac{1}{4}\\varepsilon_0 E_0^2 = \\frac{B_0^2}{4\\mu_0}, \\qquad u_{\\text{avg}} = \\frac{1}{2}\\varepsilon_0 E_0^2 = \\frac{B_0^2}{2\\mu_0} = \\varepsilon_0 E_{\\text{rms}}^2$$</div>",
+      "yaadRakhna": "$\\frac{1}{2}$ factor peak ($E_0$) ke saath aata hai; $E_{\\text{rms}}$ ke saath $\\frac{1}{2}$ hat jata hai!"
+    },
+    {
+      "id": "emw-07",
+      "chapterId": "electromagnetic-waves",
+      "topic": "Intensity & Poynting Vector S",
+      "type": "formula",
+      "prompt": "Poynting vector $\\vec{S}$ aur EM wave ki Intensity $I$ ($E_0, B_0$ aur $u_{\\text{avg}}$ ke terms mein)?",
+      "hint": "$I = u_{\\text{avg}} \\cdot c$ (energy flowing per unit area per second)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">S⃗ = (1/μ₀)(E⃗ × B⃗)</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">I = S_avg = u_avg · c = ½ ε₀ E₀² c</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\vec{S} = \\frac{1}{\\mu_0}(\\vec{E}\\times\\vec{B}), \\qquad I = u_{\\text{avg}} c = \\frac{1}{2}\\varepsilon_0 E_0^2 c = \\frac{B_0^2 c}{2\\mu_0} = \\frac{E_0 B_0}{2\\mu_0}$$</div>",
+      "yaadRakhna": "Unit of $\\vec{S}$ aur $I$ = $\\text{W/m}^2$."
+    },
+    {
+      "id": "emw-08",
+      "chapterId": "electromagnetic-waves",
+      "topic": "Radiation Pressure & Momentum",
+      "type": "formula",
+      "prompt": "Intensity $I$ ki EM wave area $A$ par normally fall kare — Absorbing vs Reflecting vs Oblique ($\\theta$) Radiation Pressure & Force?",
+      "hint": "Momentum $p = U/c$; Reflection mein change $= 2U/c$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"104\" height=\"50\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"66\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Absorbing (a=1)</text>\n<text x=\"66\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">P = I / c</text>\n\n<rect x=\"132\" y=\"12\" width=\"104\" height=\"50\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"184\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Reflecting (R=1)</text>\n<text x=\"184\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">P = 2I / c</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Normal:</strong> $P_{\\text{abs}} = \\frac{I}{c}$, $P_{\\text{ref}} = \\frac{2I}{c}$, General reflectivity $R$: $P = \\frac{(1+R)I}{c}$.</p><p><strong>• Oblique (angle $\\theta$ with normal):</strong> $P_{\\text{abs}} = \\frac{I}{c}\\cos^2\\theta$, $P_{\\text{ref}} = \\frac{2I}{c}\\cos^2\\theta$.</p></div>",
+      "yaadRakhna": "Oblique incidence pe $\\cos^2\\theta$ aata hai (ek $\\cos\\theta$ projected area se, doosra normal momentum component se)!"
+    },
+    {
+      "id": "emw-09",
+      "chapterId": "electromagnetic-waves",
+      "topic": "EM Spectrum (NCERT Order & Uses)",
+      "type": "formula",
+      "prompt": "EM Spectrum ka increasing Frequency (decreasing $\\lambda$) order aur har band ka NCERT source/use?",
+      "hint": "R-M-I-V-U-X-G (Radio $\\to$ Gamma)!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.83em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Band ($\\lambda\\downarrow, f\\uparrow$)</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Range ($\\lambda$)</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">NCERT Use</th></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>Radio</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$> 0.1\\text{ m}$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">AM/FM, TV, cellular</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>Microwave</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$0.1\\text{ m}$–$1\\text{ mm}$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Radar, speed gun, oven</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>Infrared</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$1\\text{ mm}$–$700\\text{ nm}$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Heat/greenhouse, TV remote</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>Visible</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$700$–$400\\text{ nm}$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Human eye</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>UV</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$400$–$1\\text{ nm}$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">LASIK, water purifier, ozone</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>X-rays</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$1\\text{ nm}$–$10^{-3}\\text{ nm}$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Medical imaging, crystal study</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>Gamma</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$< 10^{-3}\\text{ nm}$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Nuclear decay, cancer therapy</td></tr></table>",
+      "yaadRakhna": "JEE Main mein har shift mein 1 free 4-mark question isi table se aata hai (especially Microwave = Radar/Oven, UV = LASIK/Purifier, IR = Greenhouse)!"
+    },
+    {
+      "id": "emw-10",
+      "chapterId": "electromagnetic-waves",
+      "topic": "Extracting B from E Wave Equation",
+      "type": "process",
+      "prompt": "Agar $\\vec{E} = E_0\\sin(kz - \\omega t)\\hat{i}$ diya ho, toh $\\vec{B}$ ki equation 5 second mein kaise likhein?",
+      "hint": "3 checks: (1) $B_0 = E_0/c$, (2) same phase $(kz-\\omega t)$, (3) $\\hat{B} = \\hat{c}\\times\\hat{E}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"222\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"125\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">E = E₀ sin(kz - ωt) î  ⇒  dir = +k̂</text>\n<text x=\"125\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">B₀ = E₀/c, B̂ = ĉ × Ê = +ĵ</text>\n</svg></div><p><strong>1.</strong> Phase $(kz - \\omega t) \\implies$ wave $+z$ ($\\hat{k}$) mein ja rahi hai (opposite signs = $+$ axis; same signs = $-$ axis).</p><p><strong>2.</strong> $\\hat{B} = \\hat{c}\\times\\hat{E} = \\hat{k}\\times\\hat{i} = +\\hat{j}$, $B_0 = E_0/c \\implies \\vec{B} = \\frac{E_0}{c}\\sin(kz-\\omega t)\\hat{j}$.</p>",
+      "yaadRakhna": "Formula yaad rakho: $\\hat{E}\\times\\hat{B} = \\hat{c} \\implies \\hat{B} = \\hat{c}\\times\\hat{E}$ aur $\\hat{E} = \\hat{B}\\times\\hat{c}$!"
+    },
+    {
+      "id": "emw-11",
+      "chapterId": "electromagnetic-waves",
+      "topic": "Source of EM Waves Trap",
+      "type": "trap",
+      "prompt": "Stationary charge, Uniform-velocity charge, aur Accelerated charge — kaun EM waves produce karta hai?",
+      "hint": "Sirf ACCELERATED (ya oscillating) charge EM waves radiate karta hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Stationary:</strong> Only $\\vec{E}$ &nbsp;|&nbsp; <strong>Constant $v$:</strong> $\\vec{E} + \\vec{B}$ (no wave) &nbsp;|&nbsp; <strong>Accelerated:</strong> Radiates <strong>EM Waves!</strong></p></div>",
+      "yaadRakhna": "Oscillating charge ki frequency = radiated EM wave ki frequency!"
+    },
+    {
+      "id": "emw-12",
+      "chapterId": "electromagnetic-waves",
+      "topic": "EM Wave Entering a Medium Trap",
+      "type": "trap",
+      "prompt": "EM wave vacuum se refractive index $n$ ke medium mein enter kare toh $f, \\lambda, v$ aur $E_0/B_0$ mein kya badalta hai?",
+      "hint": "Frequency $f$ kabhi nahi badalti; $E_0/B_0 = v = c/n$!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Same:</strong> Frequency $f$ (source property).</p><p><strong>• Divided by $n$:</strong> $v = c/n$, $\\lambda = \\lambda_0/n$, aur $\\frac{E_0}{B_0} = \\mathbf{v = c/n}$ (NOT $c$!).</p></div>",
+      "yaadRakhna": "Medium mein $B_0 = E_0 / v = n E_0 / c$ hota hai — exam mein $E_0/c$ rakhne ki galti mat karna!"
+    },
+    {
+      "id": "emw-13",
+      "chapterId": "electromagnetic-waves",
+      "topic": "B-Field Inside Charging Circular Capacitor",
+      "type": "formula",
+      "prompt": "Circular plates (radius $R$) wale charging capacitor (current $I$) ke gap mein distance $r$ par Magnetic Field $B(r)$?",
+      "hint": "Solid cylindrical wire jaisa exact same $B(r)$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"74\" x2=\"215\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"74\" x2=\"90\" y2=\"20\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"90\" y1=\"20\" x2=\"90\" y2=\"74\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<path d=\"M 90 20 Q 124 52 206 64\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"86\" y=\"87\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">R</text>\n<text x=\"46\" y=\"42\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">∝ r</text>\n<text x=\"148\" y=\"42\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">∝ 1/r</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Inside ($r < R$):</strong> $B = \\frac{\\mu_0 I r}{2\\pi R^2}$ &nbsp;|&nbsp; <strong>Outside ($r \\ge R$):</strong> $B = \\frac{\\mu_0 I}{2\\pi r}$</div>",
+      "yaadRakhna": "Maximum $B$ plates ke edge ($r = R$) par hota hai, aur center ($r = 0$) par $B = 0$!"
+    },
+    {
+      "id": "emw-14",
+      "chapterId": "electromagnetic-waves",
+      "topic": "Point Source Intensity & E_0",
+      "type": "trap",
+      "prompt": "Power $P$ ke isotropic point bulb (efficiency $\\eta$) se distance $r$ par Intensity $I$ aur Peak Electric Field $E_0$?",
+      "hint": "$I = \\frac{\\eta P}{4\\pi r^2} = \\frac{1}{2}\\varepsilon_0 E_0^2 c$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$I = \\frac{\\eta P}{4\\pi r^2} = \\frac{1}{2}\\varepsilon_0 E_0^2 c \\implies E_0 \\propto \\frac{1}{r}$$</div>",
+      "yaadRakhna": "Bulb ki efficiency (e.g. $5\\%$ visible light) di ho toh $\\eta P$ use karna mat bhoolna!"
+    }
+  ]
+}
