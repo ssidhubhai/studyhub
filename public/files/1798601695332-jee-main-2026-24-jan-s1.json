@@ -1,0 +1,1645 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "jee-main-2026-24-jan-s1",
+  "examMode": "full-mock",
+  "title": "JEE Main 2026 — 24 Jan (Shift 1)",
+  "subtitle": "Full Official Paper · Morning Session (9:00 AM – 12:00 PM) · Strict 3-Hour NTA CBT Mock",
+  "subject": "Full Mock",
+  "folder": "Full Mocks/JEE Main 2026 Jan",
+  "tags": [
+    "JEE Main 2026",
+    "January Session",
+    "24 Jan Shift 1",
+    "Full Mock",
+    "PYQ",
+    "With Video Solutions"
+  ],
+  "config": {
+    "defaultDurationMinutes": 180,
+    "strictTimer": true,
+    "showPerQuestionTimer": false,
+    "allowPause": false,
+    "defaultPerQuestionTimeSec": 144,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "shiftMeta": {
+    "date": "2026-01-24",
+    "shift": "Shift 1 (Morning)",
+    "difficultyTag": "Moderate (99%ile ≈ 168)",
+    "candidateBase": 1538468,
+    "cutoffs": {
+      "UR": 93.41,
+      "EWS": 82.42,
+      "OBC_NCL": 80.92,
+      "SC": 63.92,
+      "ST": 52.02
+    },
+    "percentileCurve": [
+      [
+        300,
+        100
+      ],
+      [
+        250,
+        99.95
+      ],
+      [
+        225,
+        99.87
+      ],
+      [
+        200,
+        99.66
+      ],
+      [
+        180,
+        99.33
+      ],
+      [
+        168,
+        99
+      ],
+      [
+        160,
+        98.71
+      ],
+      [
+        140,
+        97.61
+      ],
+      [
+        120,
+        95.88
+      ],
+      [
+        100,
+        93.08
+      ],
+      [
+        80,
+        88.47
+      ],
+      [
+        60,
+        81.78
+      ],
+      [
+        40,
+        68.33
+      ],
+      [
+        20,
+        36
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "id": "math-a",
+      "name": "Mathematics — Section A"
+    },
+    {
+      "id": "math-b",
+      "name": "Mathematics — Section B"
+    },
+    {
+      "id": "phy-a",
+      "name": "Physics — Section A"
+    },
+    {
+      "id": "phy-b",
+      "name": "Physics — Section B"
+    },
+    {
+      "id": "chem-a",
+      "name": "Chemistry — Section A"
+    },
+    {
+      "id": "chem-b",
+      "name": "Chemistry — Section B"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Continuity & Differentiability",
+      "subtopic": "Limits using Standard Expansions",
+      "difficulty": "easy",
+      "idealTimeSec": 90,
+      "questionHtml": "If the function $f(x) = \\dfrac{e^x \\left(e^{\\tan x - x} - 1\\right) + \\log_e(\\sec x + \\tan x) - x}{\\tan x - x}$ is continuous at $x = 0$, then the value of $f(0)$ is equal to",
+      "options": [
+        "$2$",
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{3}{2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For continuity at $x = 0$, we need $f(0) = \\lim_{x \\to 0} f(x)$. Split the fraction into two limits:</p>\n$$f(0) = \\lim_{x \\to 0} e^x \\cdot \\frac{e^{\\tan x - x} - 1}{\\tan x - x} + \\lim_{x \\to 0} \\frac{\\ln(\\sec x + \\tan x) - x}{\\tan x - x}$$\n<p>The first limit evaluates directly to $e^0 \\cdot 1 = 1$. For the second limit, apply Taylor expansions around $x = 0$:</p>\n$$\\tan x - x = \\frac{x^3}{3} + O(x^5)$$\n$$\\ln(\\sec x + \\tan x) = \\int_0^x \\sec t \\, dt = \\int_0^x \\left(1 + \\frac{t^2}{2} + O(t^4)\\right) dt = x + \\frac{x^3}{6} + O(x^5)$$\n<p>Substituting these expansions gives:</p>\n$$\\lim_{x \\to 0} \\frac{\\frac{x^3}{6} + O(x^5)}{\\frac{x^3}{3} + O(x^5)} = \\frac{1}{2}$$\n<p>Adding both parts yields:</p>\n$$f(0) = 1 + \\frac{1}{2} = \\frac{3}{2}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Circles",
+      "subtopic": "Locus of Centroid",
+      "difficulty": "easy",
+      "idealTimeSec": 90,
+      "questionHtml": "Let a circle of radius $4$ pass through the origin $O$, the points $A(-\\sqrt{3}a, 0)$ and $B(0, -\\sqrt{2}b)$, where $a$ and $b$ are real parameters and $ab \\neq 0$. Then the locus of the centroid of $\\triangle OAB$ is a circle of radius",
+      "options": [
+        "$\\dfrac{5}{3}$",
+        "$\\dfrac{7}{3}$",
+        "$\\dfrac{8}{3}$",
+        "$\\dfrac{11}{3}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Since $\\angle AOB = 90^\\circ$, the segment $AB$ is a diameter of the circle passing through $O$, $A$, and $B$.</p>\n<p>The diameter equals $2R = 8$, so:</p>\n$$AB^2 = (-\\sqrt{3}a)^2 + (-\\sqrt{2}b)^2 = 8^2 = 64$$\n<p>Let the centroid of $\\triangle OAB$ be $G(h, k)$. Then:</p>\n$$h = \\frac{0 - \\sqrt{3}a + 0}{3} \\implies -\\sqrt{3}a = 3h$$\n$$k = \\frac{0 + 0 - \\sqrt{2}b}{3} \\implies -\\sqrt{2}b = 3k$$\n<p>Substituting into the diameter relation gives:</p>\n$$(3h)^2 + (3k)^2 = 64 \\implies h^2 + k^2 = \\left(\\frac{8}{3}\\right)^2$$\n<p>Hence the locus of the centroid is a circle of radius $\\dfrac{8}{3}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Intersecting Lines & Distances",
+      "difficulty": "medium",
+      "idealTimeSec": 180,
+      "questionHtml": "Let the lines $L_1: \\vec{r} = \\hat{i} + 2\\hat{j} + 3\\hat{k} + \\lambda(2\\hat{i} + 3\\hat{j} + 4\\hat{k}), \\lambda \\in \\mathbb{R}$ and $L_2: \\vec{r} = (4\\hat{i} + \\hat{j}) + \\mu(5\\hat{i} + 2\\hat{j} + \\hat{k}), \\mu \\in \\mathbb{R}$, intersect at the point $R$. Let $P$ and $Q$ be the points lying on lines $L_1$ and $L_2$, respectively, such that $|\\overrightarrow{PR}| = \\sqrt{29}$ and $|\\overrightarrow{PQ}| = \\sqrt{\\dfrac{47}{3}}$. If the point $P$ lies in the first octant, then $27(QR)^2$ is equal to",
+      "options": [
+        "$340$",
+        "$360$",
+        "$320$",
+        "$348$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Equating coordinates of $L_1$ and $L_2$ to find the intersection point $R$:</p>\n$$1 + 2\\lambda = 4 + 5\\mu, \\quad 2 + 3\\lambda = 1 + 2\\mu, \\quad 3 + 4\\lambda = \\mu$$\n<p>Substituting $\\mu = 3 + 4\\lambda$ into the first equation gives:</p>\n$$1 + 2\\lambda = 4 + 5(3 + 4\\lambda) \\implies 18\\lambda = -18 \\implies \\lambda = -1, \\; \\mu = -1$$\n<p>Thus $R = (-1, -1, -1)$. Let $\\overrightarrow{d_1} = (2, 3, 4)$ and $\\overrightarrow{d_2} = (5, 2, 1)$. Note that $|\\overrightarrow{d_1}| = \\sqrt{4+9+16} = \\sqrt{29}$ and $|\\overrightarrow{d_2}| = \\sqrt{30}$.</p>\n<p>Since $|\\overrightarrow{PR}| = \\sqrt{29} = |\\overrightarrow{d_1}|$, we have $P = R \\pm \\overrightarrow{d_1}$. For $P$ to lie in the first octant:</p>\n$$P = (-1, -1, -1) + (2, 3, 4) = (1, 2, 3)$$\n<p>Let $Q = R + t\\overrightarrow{d_2}$. Using $|\\overrightarrow{PQ}|^2 = \\dfrac{47}{3}$:</p>\n$$|\\overrightarrow{PR} + t\\overrightarrow{d_2}|^2 = |-\\overrightarrow{d_1} + t\\overrightarrow{d_2}|^2 = 29 - 2t(\\overrightarrow{d_1}\\cdot\\overrightarrow{d_2}) + t^2|\\overrightarrow{d_2}|^2 = \\frac{47}{3}$$\n<p>Since $\\overrightarrow{d_1}\\cdot\\overrightarrow{d_2} = 10 + 6 + 4 = 20$:</p>\n$$30t^2 - 40t + 29 - \\frac{47}{3} = 0 \\implies 30t^2 - 40t + \\frac{40}{3} = 0$$\n<p>Dividing by $10$ and multiplying by $3$:</p>\n$$9t^2 - 12t + 4 = 0 \\implies (3t - 2)^2 = 0 \\implies t = \\frac{2}{3}$$\n<p>Therefore:</p>\n$$27(QR)^2 = 27 \\cdot t^2 |\\overrightarrow{d_2}|^2 = 27 \\cdot \\frac{4}{9} \\cdot 30 = 360$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Sequences & Series",
+      "subtopic": "Geometric Progression Sum",
+      "difficulty": "easy",
+      "idealTimeSec": 120,
+      "questionHtml": "Let $729, 81, 9, 1, \\ldots$ be a sequence and $P_n$ denote the product of the first $n$ terms of this sequence. If $2\\displaystyle\\sum_{n=1}^{40} (P_n)^{1/n} = \\dfrac{3^\\alpha - 1}{3^\\beta}$ and $\\gcd(\\alpha, \\beta) = 1$, then $\\alpha + \\beta$ is equal to",
+      "options": [
+        "$73$",
+        "$74$",
+        "$75$",
+        "$76$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The $k$-th term of the G.P. is $a_k = 3^{6 - 2(k-1)} = 3^{8 - 2k}$. The product of the first $n$ terms is:</p>\n$$P_n = \\prod_{k=1}^{n} 3^{8-2k} = 3^{8n - n(n+1)} = 3^{n(7 - n)}$$\n<p>Raising to the power $\\dfrac{1}{n}$ gives $(P_n)^{1/n} = 3^{7 - n}$. Therefore:</p>\n$$2\\sum_{n=1}^{40} 3^{7 - n} = 2 \\cdot 3^6 \\left(1 + \\frac{1}{3} + \\frac{1}{3^2} + \\cdots + \\frac{1}{3^{39}}\\right)$$\n<p>Summing the finite geometric series:</p>\n$$= 2 \\cdot 3^6 \\cdot \\frac{1 - 3^{-40}}{1 - \\frac{1}{3}} = 3^7 \\cdot \\frac{3^{40} - 1}{3^{40}} = \\frac{3^{40} - 1}{3^{33}}$$\n<p>Comparing with $\\dfrac{3^\\alpha - 1}{3^\\beta}$ gives $\\alpha = 40$ and $\\beta = 33$, with $\\gcd(40, 33) = 1$.</p>\n$$\\alpha + \\beta = 40 + 33 = 73$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Vector Algebra",
+      "subtopic": "Cross Product & Dot Product",
+      "difficulty": "easy",
+      "idealTimeSec": 120,
+      "questionHtml": "Let $\\vec{a} = 2\\hat{i} + \\hat{j} - 2\\hat{k}$, $\\vec{b} = \\hat{i} + \\hat{j}$ and $\\vec{c} = \\vec{a} \\times \\vec{b}$. Let $\\vec{d}$ be a vector such that $|\\vec{d} - \\vec{a}| = \\sqrt{11}$, $|\\vec{c} \\times \\vec{d}| = 3$ and the angle between $\\vec{c}$ and $\\vec{d}$ is $\\dfrac{\\pi}{4}$. Then $\\vec{a} \\cdot \\vec{d}$ is equal to",
+      "options": [
+        "$11$",
+        "$3$",
+        "$0$",
+        "$1$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Compute $|\\vec{a}|$ and $\\vec{c} = \\vec{a} \\times \\vec{b}$:</p>\n$$|\\vec{a}| = \\sqrt{4 + 1 + 4} = 3$$\n$$\\vec{c} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 1 & -2 \\\\ 1 & 1 & 0 \\end{vmatrix} = 2\\hat{i} - 2\\hat{j} + \\hat{k} \\implies |\\vec{c}| = \\sqrt{4 + 4 + 1} = 3$$\n<p>From $|\\vec{c} \\times \\vec{d}| = |\\vec{c}||\\vec{d}|\\sin\\frac{\\pi}{4} = 3$:</p>\n$$3 \\cdot |\\vec{d}| \\cdot \\frac{1}{\\sqrt{2}} = 3 \\implies |\\vec{d}| = \\sqrt{2}$$\n<p>Now expand $|\\vec{d} - \\vec{a}|^2 = 11$:</p>\n$$|\\vec{d}|^2 + |\\vec{a}|^2 - 2(\\vec{a} \\cdot \\vec{d}) = 11$$\n$$2 + 9 - 2(\\vec{a} \\cdot \\vec{d}) = 11 \\implies \\vec{a} \\cdot \\vec{d} = 0$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Functions",
+      "subtopic": "Domain of Logarithmic Functions",
+      "difficulty": "medium",
+      "idealTimeSec": 150,
+      "questionHtml": "If the domain of the function $f(x) = \\log_{(10x^2 - 17x + 7)}\\left(18x^2 - 11x + 1\\right)$ is $(-\\infty, a) \\cup (b, c) \\cup (d, \\infty) - \\{e\\}$, then $90(a + b + c + d + e)$ equals:",
+      "options": [
+        "$170$",
+        "$177$",
+        "$307$",
+        "$316$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For the logarithm to be defined, three conditions must hold simultaneously:</p>\n<p>First, the argument must be positive:</p>\n$$18x^2 - 11x + 1 = (9x - 1)(2x - 1) > 0 \\implies x \\in \\left(-\\infty, \\frac{1}{9}\\right) \\cup \\left(\\frac{1}{2}, \\infty\\right)$$\n<p>Second, the base must be positive:</p>\n$$10x^2 - 17x + 7 = (10x - 7)(x - 1) > 0 \\implies x \\in \\left(-\\infty, \\frac{7}{10}\\right) \\cup (1, \\infty)$$\n<p>Third, the base must not equal $1$:</p>\n$$10x^2 - 17x + 7 \\neq 1 \\implies (10x - 7)(x - 1) - 1 \\neq 0 \\implies 10x^2 - 17x + 6 = (5x - 6)(2x - 1) \\neq 0$$\n<p>Thus $x \\neq \\dfrac{1}{2}$ and $x \\neq \\dfrac{6}{5}$. Taking the intersection gives the domain:</p>\n$$\\left(-\\infty, \\frac{1}{9}\\right) \\cup \\left(\\frac{1}{2}, \\frac{7}{10}\\right) \\cup (1, \\infty) - \\left\\{\\frac{6}{5}\\right\\}$$\n<p>So $a = \\dfrac{1}{9}, b = \\dfrac{1}{2}, c = \\dfrac{7}{10}, d = 1, e = \\dfrac{6}{5}$. Multiplying the sum by $90$:</p>\n$$90\\left(\\frac{1}{9} + \\frac{1}{2} + \\frac{7}{10} + 1 + \\frac{6}{5}\\right) = 10 + 45 + 63 + 90 + 108 = 316$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Ellipse",
+      "subtopic": "Eccentricity, Foci & Latus Rectum",
+      "difficulty": "easy",
+      "idealTimeSec": 120,
+      "questionHtml": "Let each of the two ellipses $E_1: \\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1, (a > b)$ and $E_2: \\dfrac{x^2}{A^2} + \\dfrac{y^2}{B^2} = 1, (A < B)$ have eccentricity $\\dfrac{4}{5}$. Let the lengths of the latus recta of $E_1$ and $E_2$ be $l_1$ and $l_2$, respectively, such that $2l_1^2 = 9l_2$. If the distance between the foci of $E_1$ is $8$, then the distance between the foci of $E_2$ is",
+      "options": [
+        "$\\dfrac{96}{5}$",
+        "$\\dfrac{32}{5}$",
+        "$\\dfrac{16}{5}$",
+        "$\\dfrac{8}{5}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>For $E_1$, $e = \\dfrac{4}{5}$ and distance between foci is $2ae = 8$:</p>\n$$a = \\frac{4}{4/5} = 5, \\quad b = a\\sqrt{1 - e^2} = 5 \\cdot \\frac{3}{5} = 3$$\n<p>The latus rectum of $E_1$ is:</p>\n$$l_1 = \\frac{2b^2}{a} = \\frac{2 \\cdot 9}{5} = \\frac{18}{5}$$\n<p>For $E_2$ ($A < B$), the latus rectum is $l_2 = \\dfrac{2A^2}{B} = 2B(1 - e^2) = \\dfrac{18}{25}B$. Using $2l_1^2 = 9l_2$:</p>\n$$2\\left(\\frac{18}{5}\\right)^2 = 9 \\cdot \\frac{18}{25}B \\implies B = 4$$\n<p>The distance between the foci of $E_2$ is:</p>\n$$2Be = 2 \\cdot 4 \\cdot \\frac{4}{5} = \\frac{32}{5}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Trigonometric Functions",
+      "subtopic": "Trigonometric Identities",
+      "difficulty": "easy",
+      "idealTimeSec": 90,
+      "questionHtml": "The value of $\\dfrac{\\sqrt{3}\\csc 20^\\circ - \\sec 20^\\circ}{\\cos 20^\\circ \\cos 40^\\circ \\cos 60^\\circ \\cos 80^\\circ}$ is equal to",
+      "options": [
+        "$32$",
+        "$16$",
+        "$64$",
+        "$12$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Simplify the numerator:</p>\n$$\\sqrt{3}\\csc 20^\\circ - \\sec 20^\\circ = \\frac{\\sqrt{3}\\cos 20^\\circ - \\sin 20^\\circ}{\\sin 20^\\circ \\cos 20^\\circ} = \\frac{2\\sin(60^\\circ - 20^\\circ)}{\\frac{1}{2}\\sin 40^\\circ} = 4$$\n<p>For the denominator, apply $\\cos\\theta\\cos(60^\\circ-\\theta)\\cos(60^\\circ+\\theta) = \\frac{1}{4}\\cos 3\\theta$ with $\\theta = 20^\\circ$:</p>\n$$\\cos 20^\\circ \\cos 40^\\circ \\cos 80^\\circ \\cdot \\cos 60^\\circ = \\frac{1}{4}\\cos 60^\\circ \\cdot \\cos 60^\\circ = \\frac{1}{4} \\cdot \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{16}$$\n<p>Taking the ratio gives:</p>\n$$\\frac{4}{1/16} = 64$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Complex Numbers",
+      "subtopic": "Geometry of Complex Numbers",
+      "difficulty": "medium",
+      "idealTimeSec": 150,
+      "questionHtml": "Let $S = \\left\\{ z \\in \\mathbb{C} : \\left|\\dfrac{z - 6i}{z - 2i}\\right| = 1 \\text{ and } \\left|\\dfrac{z - 8 + 2i}{z + 2i}\\right| = \\dfrac{3}{5} \\right\\}$. Then $\\displaystyle\\sum_{z \\in S} |z|^2$ is equal to",
+      "options": [
+        "$398$",
+        "$413$",
+        "$423$",
+        "$385$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Let $z = x + iy$. From $|z - 6i| = |z - 2i|$, $z$ lies on the perpendicular bisector of $(0, 6)$ and $(0, 2)$, which is $y = 4$.</p>\n<p>Substitute $z = x + 4i$ into the second condition:</p>\n$$25|x - 8 + 6i|^2 = 9|x + 6i|^2$$\n$$25\\left((x-8)^2 + 36\\right) = 9(x^2 + 36)$$\n<p>Expanding and collecting terms:</p>\n$$25(x^2 - 16x + 100) = 9x^2 + 324 \\implies 16x^2 - 400x + 2176 = 0$$\n<p>Dividing by $16$ gives the quadratic for $x$:</p>\n$$x^2 - 25x + 136 = 0$$\n<p>This gives two real roots $x_1 = 8$ and $x_2 = 17$ (since $8+17=25$ and $8\\cdot 17=136$). Therefore:</p>\n$$\\sum_{z \\in S} |z|^2 = (x_1^2 + 16) + (x_2^2 + 16) = (64 + 16) + (289 + 16) = 80 + 305 = 385$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Trigonometric Functions",
+      "subtopic": "Compound Angle Identities",
+      "difficulty": "easy",
+      "idealTimeSec": 90,
+      "questionHtml": "If $\\cot x = \\dfrac{5}{12}$ for some $x \\in \\left(\\pi, \\dfrac{3\\pi}{2}\\right)$, then $\\sin 7x \\left(\\cos\\dfrac{13x}{2} + \\sin\\dfrac{13x}{2}\\right) + \\cos 7x \\left(\\cos\\dfrac{13x}{2} - \\sin\\dfrac{13x}{2}\\right)$ is equal to",
+      "options": [
+        "$\\dfrac{4}{\\sqrt{26}}$",
+        "$\\dfrac{6}{\\sqrt{26}}$",
+        "$\\dfrac{1}{\\sqrt{13}}$",
+        "$\\dfrac{5}{\\sqrt{13}}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Group the terms using the compound angle formulas:</p>\n$$\\left(\\sin 7x \\cos\\frac{13x}{2} - \\cos 7x \\sin\\frac{13x}{2}\\right) + \\left(\\cos 7x \\cos\\frac{13x}{2} + \\sin 7x \\sin\\frac{13x}{2}\\right)$$\n$$= \\sin\\left(7x - \\frac{13x}{2}\\right) + \\cos\\left(7x - \\frac{13x}{2}\\right) = \\sin\\frac{x}{2} + \\cos\\frac{x}{2}$$\n<p>Since $x \\in \\left(\\pi, \\dfrac{3\\pi}{2}\\right)$, we have $\\dfrac{x}{2} \\in \\left(\\dfrac{\\pi}{2}, \\dfrac{3\\pi}{4}\\right)$, where $\\sin\\frac{x}{2} > 0$, $\\cos\\frac{x}{2} < 0$, and $\\sin\\frac{x}{2} + \\cos\\frac{x}{2} > 0$.</p>\n<p>Also $\\cot x = \\dfrac{5}{12} \\implies \\sin x = -\\dfrac{12}{13}$. Therefore:</p>\n$$\\left(\\sin\\frac{x}{2} + \\cos\\frac{x}{2}\\right)^2 = 1 + \\sin x = 1 - \\frac{12}{13} = \\frac{1}{13}$$\n<p>Taking the positive square root yields $\\dfrac{1}{\\sqrt{13}}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Indefinite Integration",
+      "subtopic": "Substitution & e^u Form",
+      "difficulty": "medium",
+      "idealTimeSec": 120,
+      "questionHtml": "Let $f(t) = \\displaystyle\\int \\left(\\frac{1 - \\sin(\\log_e t)}{1 - \\cos(\\log_e t)}\\right) dt, \\; t > 1$. If $f(e^{\\pi/2}) = -e^{\\pi/2}$ and $f(e^{\\pi/4}) = \\alpha e^{\\pi/4}$, then $\\alpha$ equals",
+      "options": [
+        "$-1 - \\sqrt{2}$",
+        "$-1 - 2\\sqrt{2}$",
+        "$1 + \\sqrt{2}$",
+        "$-1 + \\sqrt{2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Substitute $\\log_e t = u \\implies t = e^u, \\; dt = e^u \\, du$:</p>\n$$f(e^u) = \\int e^u \\frac{1 - \\sin u}{1 - \\cos u} \\, du = \\int e^u \\left(\\frac{1}{2}\\csc^2\\frac{u}{2} - \\cot\\frac{u}{2}\\right) du$$\n<p>Notice that the derivative of $-\\cot\\dfrac{u}{2}$ is $+\\dfrac{1}{2}\\csc^2\\dfrac{u}{2}$. Using $\\int e^u [g(u) + g'(u)] \\, du = e^u g(u) + C$:</p>\n$$f(e^u) = -e^u \\cot\\frac{u}{2} + C$$\n<p>At $u = \\dfrac{\\pi}{2}$, $f(e^{\\pi/2}) = -e^{\\pi/2}\\cot\\frac{\\pi}{4} + C = -e^{\\pi/2} \\implies C = 0$.</p>\n<p>Evaluating at $u = \\dfrac{\\pi}{4}$ with $\\cot\\dfrac{\\pi}{8} = \\sqrt{2} + 1$:</p>\n$$f(e^{\\pi/4}) = -e^{\\pi/4}(\\sqrt{2} + 1) = (-1 - \\sqrt{2})e^{\\pi/4}$$\n<p>Hence $\\alpha = -1 - \\sqrt{2}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Sets, Relations & Functions",
+      "subtopic": "Counting Elements in a Relation",
+      "difficulty": "easy",
+      "idealTimeSec": 90,
+      "questionHtml": "Let $R$ be a relation defined on the set $\\{1, 2, 3, 4\\} \\times \\{1, 2, 3, 4\\}$ by $R = \\{ ((a, b), (c, d)) : 2a + 3b = 3c + 4d \\}$. Then the number of elements in $R$ is",
+      "options": [
+        "$6$",
+        "$18$",
+        "$12$",
+        "$15$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Rearrange the relation condition as:</p>\n$$2a + 3(b - c) = 4d \\implies 3(b - c) = 2(2d - a)$$\n<p>Thus $3 \\mid (2d - a)$ and $2 \\mid (b - c)$. Let $k = b - c$. Since $a, b, c, d \\in \\{1, 2, 3, 4\\}$, we have $2d - a \\in [-2, 7]$.</p>\n<p>Checking even multiples of $3$ in $[-2, 7]$? Wait: $2d - a = 3m$, and $b - c = 2m$, so $m \\in \\{-1, 0, 1\\}$ (since $|b - c| \\le 3$).</p>\n<p>For $m = -1$: $b - c = -2$ ($2$ pairs: $(1,3),(2,4)$) and $2d - a = -3$ ($0$ pairs since $2d-a \\ge -2$).</p>\n<p>For $m = 0$: $b - c = 0$ ($4$ pairs) and $2d - a = 0 \\implies a = 2d$ ($2$ pairs: $(2,1),(4,2)$). Count $= 4 \\times 2 = 8$.</p>\n<p>For $m = 1$: $b - c = 2$ ($2$ pairs: $(3,1),(4,2)$) and $2d - a = 3 \\implies (d,a) \\in \\{(2,1), (3,3)\\}$ ($2$ pairs). Count $= 2 \\times 2 = 4$.</p>\n<p>Total number of elements in $R = 8 + 4 = 12$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Straight Lines",
+      "subtopic": "Angle Bisector Equation",
+      "difficulty": "easy",
+      "idealTimeSec": 120,
+      "questionHtml": "Let $A(1, 0)$, $B(2, -1)$ and $C\\left(\\dfrac{7}{3}, \\dfrac{4}{3}\\right)$ be three points. If the equation of the bisector of the angle $ABC$ is $\\alpha x + \\beta y = 5$, then the value of $\\alpha^2 + \\beta^2$ is",
+      "options": [
+        "$8$",
+        "$5$",
+        "$13$",
+        "$10$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Compute the vectors $\\overrightarrow{BA}$ and $\\overrightarrow{BC}$:</p>\n$$\\overrightarrow{BA} = (-1, 1) \\implies |\\overrightarrow{BA}| = \\sqrt{2}$$\n$$\\overrightarrow{BC} = \\left(\\frac{1}{3}, \\frac{7}{3}\\right) \\implies |\\overrightarrow{BC}| = \\frac{\\sqrt{50}}{3} = \\frac{5\\sqrt{2}}{3}$$\n<p>Their unit vectors are:</p>\n$$\\hat{u} = \\frac{(-1, 1)}{\\sqrt{2}}, \\quad \\hat{v} = \\frac{(1, 7)}{5\\sqrt{2}}$$\n<p>The direction vector of the internal angle bisector of $\\angle ABC$ is along $\\hat{u} + \\hat{v}$:</p>\n$$\\hat{u} + \\hat{v} = \\frac{(-5, 5) + (1, 7)}{5\\sqrt{2}} = \\frac{(-4, 12)}{5\\sqrt{2}} \\parallel (-1, 3)$$\n<p>The line through $B(2, -1)$ with direction $(-1, 3)$ has slope $-3$:</p>\n$$y + 1 = -3(x - 2) \\implies 3x + y = 5$$\n<p>Thus $\\alpha = 3$ and $\\beta = 1$, giving $\\alpha^2 + \\beta^2 = 9 + 1 = 10$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Binomial Theorem",
+      "subtopic": "Binomial Coefficient Sums",
+      "difficulty": "easy",
+      "idealTimeSec": 90,
+      "questionHtml": "Let $S = \\dfrac{1}{25!} + \\dfrac{1}{3!23!} + \\dfrac{1}{5!21!} + \\cdots$ up to $13$ terms. If $13S = \\dfrac{2^k}{n!}, \\; k \\in \\mathbb{N}$, then $n + k$ is equal to",
+      "options": [
+        "$51$",
+        "$52$",
+        "$49$",
+        "$50$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Multiply $S$ by $26!$ to convert each term into a binomial coefficient:</p>\n$$26! \\cdot S = \\binom{26}{1} + \\binom{26}{3} + \\binom{26}{5} + \\cdots + \\binom{26}{25}$$\n<p>The sum of all odd-indexed binomial coefficients of degree $26$ equals $2^{26-1} = 2^{25}$. Therefore:</p>\n$$S = \\frac{2^{25}}{26!}$$\n<p>Multiplying both sides by $13$:</p>\n$$13S = \\frac{13 \\cdot 2^{25}}{26 \\cdot 25!} = \\frac{2^{24}}{25!}$$\n<p>Comparing with $\\dfrac{2^k}{n!}$ gives $k = 24$ and $n = 25$.</p>\n$$n + k = 25 + 24 = 49$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Sequences & Series",
+      "subtopic": "Arithmetic Progression",
+      "difficulty": "easy",
+      "idealTimeSec": 90,
+      "questionHtml": "Consider an A.P.: $a_1, a_2, \\ldots, a_n; \\; a_1 > 0$. If $a_2 - a_1 = \\dfrac{-3}{4}$, $a_n = \\dfrac{1}{4}a_1$, and $\\displaystyle\\sum_{i=1}^{n} a_i = \\dfrac{525}{2}$, then $\\displaystyle\\sum_{i=1}^{17} a_i$ is equal to",
+      "options": [
+        "$476$",
+        "$952$",
+        "$238$",
+        "$136$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The common difference is $d = -\\dfrac{3}{4}$. Using $a_n = a_1 + (n - 1)d = \\dfrac{1}{4}a_1$:</p>\n$$\\frac{3}{4}a_1 = (n - 1)\\frac{3}{4} \\implies a_1 = n - 1$$\n<p>Substituting into the sum formula $\\sum_{i=1}^{n} a_i = \\dfrac{n}{2}(a_1 + a_n) = \\dfrac{525}{2}$:</p>\n$$n\\left(\\frac{5}{4}a_1\\right) = 525 \\implies n(n - 1) = 420 \\implies n = 21$$\n<p>Hence $a_1 = 20$. The sum of the first $17$ terms is:</p>\n$$\\sum_{i=1}^{17} a_i = \\frac{17}{2}\\left[2(20) + 16\\left(-\\frac{3}{4}\\right)\\right] = \\frac{17}{2}(40 - 12) = 17 \\times 14 = 238$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Continuity & Differentiability",
+      "subtopic": "Piecewise Differentiability",
+      "difficulty": "easy",
+      "idealTimeSec": 90,
+      "questionHtml": "Let $\\alpha, \\beta \\in \\mathbb{R}$ be such that the function $f(x) = \\begin{cases} 2\\alpha(x^2 - 2) + 2\\beta x, & x < 1 \\\\ (\\alpha + 3)x + (\\alpha - \\beta), & x \\ge 1 \\end{cases}$ be differentiable at all $x \\in \\mathbb{R}$. Then $34(\\alpha + \\beta)$ is equal to",
+      "options": [
+        "$84$",
+        "$48$",
+        "$36$",
+        "$24$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Continuity at $x = 1$ requires:</p>\n$$-2\\alpha + 2\\beta = (\\alpha + 3) + (\\alpha - \\beta) \\implies 3\\beta - 4\\alpha = 3$$\n<p>Differentiability at $x = 1$ requires matching left and right derivatives:</p>\n$$f'(1^-) = 4\\alpha(1) + 2\\beta = 4\\alpha + 2\\beta, \\quad f'(1^+) = \\alpha + 3$$\n$$3\\alpha + 2\\beta = 3$$\n<p>Solving $3\\beta - 4\\alpha = 3$ and $2\\beta + 3\\alpha = 3$ simultaneously:</p>\n$$\\alpha = \\frac{3}{17}, \\quad \\beta = \\frac{21}{17}$$\n<p>Therefore:</p>\n$$34(\\alpha + \\beta) = 34 \\cdot \\frac{24}{17} = 48$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Probability",
+      "subtopic": "Binomial Distribution",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "From a lot containing $10$ defective and $90$ non-defective bulbs, $8$ bulbs are selected one by one with replacement. Then the probability of getting at least $7$ defective bulbs is",
+      "options": [
+        "$\\dfrac{7}{10^7}$",
+        "$\\dfrac{81}{10^8}$",
+        "$\\dfrac{67}{10^8}$",
+        "$\\dfrac{73}{10^8}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The probability of selecting a defective bulb is $p = \\dfrac{10}{100} = \\dfrac{1}{10}$, and non-defective is $q = \\dfrac{9}{10}$.</p>\n<p>With $n = 8$ independent trials:</p>\n$$P(X \\ge 7) = P(X = 7) + P(X = 8) = \\binom{8}{7}\\left(\\frac{1}{10}\\right)^7\\left(\\frac{9}{10}\\right) + \\binom{8}{8}\\left(\\frac{1}{10}\\right)^8$$\n$$= \\frac{72 + 1}{10^8} = \\frac{73}{10^8}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Statistics",
+      "subtopic": "Mean & Variance Under Replacement",
+      "difficulty": "easy",
+      "idealTimeSec": 90,
+      "questionHtml": "The mean and variance of a data of $10$ observations are $10$ and $2$, respectively. If an observation $\\alpha$ in this data is replaced by $\\beta$, then the mean and variance become $10.1$ and $1.99$, respectively. Then $\\alpha + \\beta$ equals",
+      "options": [
+        "$10$",
+        "$15$",
+        "$5$",
+        "$20$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>From the change in mean over $n = 10$ observations:</p>\n$$\\beta - \\alpha = 10(10.1 - 10) = 1$$\n<p>Initially, $\\sum x_i^2 = 10(\\sigma^2 + \\bar{x}^2) = 10(2 + 100) = 1020$.</p>\n<p>After replacement, $\\sum x_i'^2 = 10(1.99 + 10.1^2) = 10(1.99 + 102.01) = 1040$.</p>\n<p>Thus $\\beta^2 - \\alpha^2 = 1040 - 1020 = 20$. Dividing by $\\beta - \\alpha = 1$ gives:</p>\n$$\\alpha + \\beta = \\frac{20}{1} = 20$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Area Under Curves",
+      "subtopic": "Bounded Regions in First Quadrant",
+      "difficulty": "medium",
+      "idealTimeSec": 150,
+      "questionHtml": "Let $A_1$ be the bounded area enclosed by the curves $y = x^2 + 2$, $x + y = 8$ and $y$-axis that lies in the first quadrant. Let $A_2$ be the bounded area enclosed by the curves $y = x^2 + 2$, $y^2 = x$, $x = 2$, and $y$-axis that lies in the first quadrant. Then $A_1 - A_2$ is equal to",
+      "options": [
+        "$\\dfrac{2}{3}(2\\sqrt{2} + 1)$",
+        "$\\dfrac{2}{3}(4\\sqrt{2} + 1)$",
+        "$\\dfrac{2}{3}(\\sqrt{2} + 1)$",
+        "$\\dfrac{2}{3}(3\\sqrt{2} + 1)$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For $A_1$, find the intersection of $y = x^2 + 2$ and $y = 8 - x$ in the first quadrant:</p>\n$$x^2 + x - 6 = 0 \\implies x = 2$$\n<p>Integrating from $x = 0$ to $x = 2$:</p>\n$$A_1 = \\int_0^2 \\left[(8 - x) - (x^2 + 2)\\right] dx = \\int_0^2 (6 - x - x^2)\\,dx = \\left[6x - \\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^2 = 12 - 2 - \\frac{8}{3} = \\frac{22}{3}$$\n<p>For $A_2$, in the first quadrant $y = x^2 + 2$ lies above $y = \\sqrt{x}$ for all $x \\in [0, 2]$:</p>\n$$A_2 = \\int_0^2 \\left[(x^2 + 2) - \\sqrt{x}\\right] dx = \\left[\\frac{x^3}{3} + 2x - \\frac{2}{3}x^{3/2}\\right]_0^2 = \\frac{8}{3} + 4 - \\frac{4\\sqrt{2}}{3} = \\frac{20 - 4\\sqrt{2}}{3}$$\n<p>Subtracting gives:</p>\n$$A_1 - A_2 = \\frac{22}{3} - \\frac{20 - 4\\sqrt{2}}{3} = \\frac{2 + 4\\sqrt{2}}{3} = \\frac{2}{3}(2\\sqrt{2} + 1)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "math-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Quadratic Equations",
+      "subtopic": "Modulus Equations",
+      "difficulty": "easy",
+      "idealTimeSec": 120,
+      "questionHtml": "The number of the real solutions of the equation: $x|x + 3| + |x - 1| - 2 = 0$ is",
+      "options": [
+        "$3$",
+        "$2$",
+        "$5$",
+        "$4$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Solve case by case around the critical points $x = -3$ and $x = 1$:</p>\n<p>Case $x \\ge 1$: $x^2 + 3x + x - 1 - 2 = x^2 + 4x - 3 = 0 \\implies x = -2 \\pm \\sqrt{7}$. Since $-2 + \\sqrt{7} \\approx 0.65 < 1$, no root lies in this interval.</p>\n<p>Case $-3 \\le x < 1$: $x^2 + 3x + (1 - x) - 2 = x^2 + 2x - 1 = 0 \\implies x = -1 \\pm \\sqrt{2}$. Both $-1 + \\sqrt{2} \\approx 0.41$ and $-1 - \\sqrt{2} \\approx -2.41$ lie in $[-3, 1)$, giving $2$ solutions.</p>\n<p>Case $x < -3$: $-x^2 - 3x + 1 - x - 2 = -x^2 - 4x - 1 = 0 \\implies x^2 + 4x + 1 = 0 \\implies x = -2 \\pm \\sqrt{3}$. Only $x = -2 - \\sqrt{3} \\approx -3.73$ satisfies $x < -3$, giving $1$ solution.</p>\n<p>Total number of real solutions is $2 + 1 = 3$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "math-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Definite Integration",
+      "subtopic": "Functional Equation & Parabola",
+      "difficulty": "medium",
+      "idealTimeSec": 150,
+      "questionHtml": "Let a differentiable function $f$ satisfy the equation $\\displaystyle\\int_0^{36} f\\!\\left(\\frac{tx}{36}\\right) dt = 4\\alpha f(x)$. If $y = f(x)$ is a standard parabola passing through the points $(2, 1)$ and $(-4, \\beta)$, then $\\beta^\\alpha$ is equal to ______.",
+      "correctAnswer": 64,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Substitute $u = \\dfrac{tx}{36} \\implies dt = \\dfrac{36}{x}\\,du$ into the integral:</p>\n$$\\frac{36}{x} \\int_0^x f(u)\\,du = 4\\alpha f(x) \\implies 9\\int_0^x f(u)\\,du = \\alpha x f(x)$$\n<p>Differentiating both sides with respect to $x$:</p>\n$$9f(x) = \\alpha f(x) + \\alpha x f'(x) \\implies \\frac{f'(x)}{f(x)} = \\frac{9 - \\alpha}{\\alpha x}$$\n<p>Integrating gives $f(x) = C x^{(9 - \\alpha)/\\alpha}$. Since $y = f(x)$ is a standard parabola passing through $(2, 1)$:</p>\n$$\\frac{9 - \\alpha}{\\alpha} = 2 \\implies 9 = 3\\alpha \\implies \\alpha = 3$$\n<p>And $1 = C(2)^2 \\implies C = \\dfrac{1}{4}$, so $f(x) = \\dfrac{x^2}{4}$. At $x = -4$:</p>\n$$\\beta = f(-4) = \\frac{16}{4} = 4$$\n<p>Therefore:</p>\n$$\\beta^\\alpha = 4^3 = 64$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "math-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Three Dimensional Geometry",
+      "subtopic": "Common Perpendicular & Parallelogram Area",
+      "difficulty": "medium",
+      "idealTimeSec": 180,
+      "questionHtml": "Let a line $L$ passing through the point $P(1, 1, 1)$ be perpendicular to the lines $\\dfrac{x - 4}{4} = \\dfrac{y - 1}{1} = \\dfrac{z - 1}{1}$ and $\\dfrac{x - 17}{1} = \\dfrac{y - 71}{1} = \\dfrac{z}{0}$. Let the line $L$ intersect the $yz$-plane at the point $Q$. Another line parallel to $L$ and passing through the point $S(1, 0, -1)$ intersects the $yz$-plane at the point $R$. Then the square of the area of the parallelogram $PQRS$ is equal to ______.",
+      "correctAnswer": 6,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The direction vector $\\vec{d}$ of line $L$ is perpendicular to $(4, 1, 1)$ and $(1, 1, 0)$:</p>\n$$\\vec{d} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 4 & 1 & 1 \\\\ 1 & 1 & 0 \\end{vmatrix} = -\\hat{i} + \\hat{j} + 3\\hat{k} = (-1, 1, 3)$$\n<p>Line $L$ passes through $P(1, 1, 1)$: $(1 - t, 1 + t, 1 + 3t)$. It meets the $yz$-plane ($x = 0$) at $t = 1$, giving $Q(0, 2, 4)$.</p>\n<p>Thus $\\overrightarrow{PQ} = (-1, 1, 3)$ and $\\overrightarrow{PS} = S - P = (0, -1, -2)$.</p>\n<p>The cross product gives the area vector of parallelogram $PQRS$:</p>\n$$\\overrightarrow{PQ} \\times \\overrightarrow{PS} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ -1 & 1 & 3 \\\\ 0 & -1 & -2 \\end{vmatrix} = \\hat{i} - 2\\hat{j} + \\hat{k}$$\n<p>Hence the square of the area is:</p>\n$$|\\overrightarrow{PQ} \\times \\overrightarrow{PS}|^2 = 1^2 + (-2)^2 + 1^2 = 6$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "math-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Permutations & Combinations",
+      "subtopic": "Divisibility by 3 with Repetition",
+      "difficulty": "easy",
+      "idealTimeSec": 120,
+      "questionHtml": "The number of numbers greater than $5000$, less than $9000$ and divisible by $3$, that can be formed using the digits $0, 1, 2, 5, 9$, if the repetition of the digits is allowed, is ______.",
+      "correctAnswer": 42,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Any valid number is a $4$-digit number between $5000$ and $9000$, so its thousands digit must be $5$. (Numbers starting with $9$ are $\\ge 9000$.)</p>\n<p>Thus the number has the form $5abc$ with $a, b, c \\in \\{0, 1, 2, 5, 9\\}$, and divisibility by $3$ requires:</p>\n$$5 + a + b + c \\equiv 0 \\pmod{3} \\iff a + b + c \\equiv 1 \\pmod{3}$$\n<p>Classify the available digits by residue mod $3$: $\\{0, 9\\}$ ($2$ digits, residue $0$), $\\{1\\}$ ($1$ digit, residue $1$), and $\\{2, 5\\}$ ($2$ digits, residue $2$).</p>\n<p>Using generating functions or direct casework for $(a, b, c)$ with sum $\\equiv 1 \\pmod{3}$:</p>\n<p>Residues $(1,0,0)$ in $3$ orders: $3 \\times 1 \\times 2 \\times 2 = 12$.</p>\n<p>Residues $(2,2,0)$ in $3$ orders: $3 \\times 2 \\times 2 \\times 2 = 24$.</p>\n<p>Residues $(1,1,2)$ in $3$ orders: $3 \\times 1 \\times 1 \\times 2 = 6$.</p>\n<p>Total count (note $5000$ itself is not divisible by $3$):</p>\n$$12 + 24 + 6 = 42$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "math-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Application of Derivatives",
+      "subtopic": "Monotonicity & Local Maxima",
+      "difficulty": "medium",
+      "idealTimeSec": 150,
+      "questionHtml": "Let $(2\\alpha, \\alpha)$ be the largest interval in which the function $f(t) = \\dfrac{|t + 1|}{t^2}, \\; t < 0$, is strictly decreasing. Then the local maximum value of the function $g(x) = 2\\log_e(x - 2) + \\alpha x^2 + 4x - \\alpha, \\; x > 2$, is ______.",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For $t < 0$, rewrite $f(t)$ piecewise:</p>\n$$f(t) = \\begin{cases} \\dfrac{-(t+1)}{t^2} = -\\dfrac{1}{t} - \\dfrac{1}{t^2}, & t < -1 \\\\[8pt] \\dfrac{t+1}{t^2} = \\dfrac{1}{t} + \\dfrac{1}{t^2}, & -1 \\le t < 0 \\end{cases}$$\n<p>Differentiating on each branch:</p>\n<p>For $t < -1$: $f'(t) = \\dfrac{1}{t^2} + \\dfrac{2}{t^3} = \\dfrac{t + 2}{t^3}$, which is negative when $t + 2 > 0$, i.e., $t \\in (-2, -1)$.</p>\n<p>For $-1 < t < 0$: $f'(t) = -\\dfrac{1}{t^2} - \\dfrac{2}{t^3} = -\\dfrac{t + 2}{t^3} > 0$ (strictly increasing).</p>\n<p>Thus the largest interval where $f(t)$ is strictly decreasing is $(-2, -1)$, so $(2\\alpha, \\alpha) = (-2, -1) \\implies \\alpha = -1$.</p>\n<p>Substitute $\\alpha = -1$ into $g(x) = 2\\ln(x - 2) - x^2 + 4x + 1$ for $x > 2$:</p>\n$$g'(x) = \\frac{2}{x - 2} - 2x + 4 = \\frac{2}{x - 2} - 2(x - 2) = 0 \\implies (x - 2)^2 = 1 \\implies x = 3$$\n<p>Evaluating the local maximum at $x = 3$:</p>\n$$g(3) = 2\\ln(1) - 9 + 12 + 1 = 4$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "math-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Matrices & Determinants",
+      "subtopic": "Trace of A^T A & Counting Matrices",
+      "difficulty": "easy",
+      "idealTimeSec": 120,
+      "questionHtml": "The number of $3 \\times 2$ matrices $A$, which can be formed using the elements of the set $\\{-2, -1, 0, 1, 2\\}$ such that the sum of all the diagonal elements of $A^T A$ is $5$, is ______.",
+      "correctAnswer": 312,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The trace of $A^T A$ equals the sum of squares of all $6$ entries of $A$:</p>\n$$\\operatorname{tr}(A^T A) = \\sum_{i=1}^{3}\\sum_{j=1}^{2} a_{ij}^2 = 5$$\n<p>Each entry squared belongs to $\\{0, 1, 4\\}$. To sum to $5$ using $6$ entries, there are only two possible multisets of squares:</p>\n<p>Case 1: One entry with $a^2 = 4$ (from $\\{\\pm 2\\}$, $2$ choices), one entry with $a^2 = 1$ (from $\\{\\pm 1\\}$, $2$ choices), and four $0$'s:</p>\n$$\\frac{6!}{4!\\,1!\\,1!} \\times 2^1 \\times 2^1 = 30 \\times 4 = 120$$\n<p>Case 2: Five entries with $a^2 = 1$ (from $\\{\\pm 1\\}$, $2^5$ choices) and one $0$:</p>\n$$\\frac{6!}{5!\\,1!} \\times 2^5 = 6 \\times 32 = 192$$\n<p>Total number of matrices:</p>\n$$120 + 192 = 312$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UVgxQIVF9Ao"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Units & Dimensions",
+      "subtopic": "Dimensional Analysis of Magnetic Quantities",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "Match List-I with List-II:\n<table style='border-collapse:collapse;width:100%;margin:8px 0;' border='1' cellpadding='6'>\n<tr><th>List-I</th><th>List-II</th></tr>\n<tr><td>A. Magnetic induction</td><td>I. $\\mathrm{MLT^{-2}A^{-2}}$</td></tr>\n<tr><td>B. Magnetic flux</td><td>II. $\\mathrm{ML^2T^{-2}A^{-2}}$</td></tr>\n<tr><td>C. Magnetic permeability</td><td>III. $\\mathrm{ML^0T^{-2}A^{-1}}$</td></tr>\n<tr><td>D. Self inductance</td><td>IV. $\\mathrm{ML^2T^{-2}A^{-1}}$</td></tr>\n</table>\nChoose the correct answer from the options given below:",
+      "options": [
+        "A-IV, B-III, C-I, D-II",
+        "A-III, B-IV, C-II, D-I",
+        "A-I, B-III, C-IV, D-II",
+        "A-III, B-IV, C-I, D-II"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Find the dimensions of each physical quantity using standard relations:</p>\n<p>Magnetic induction: $[B] = \\dfrac{[F]}{[IL]} = \\dfrac{\\mathrm{MLT^{-2}}}{\\mathrm{AL}} = \\mathrm{ML^0T^{-2}A^{-1}}$ (III).</p>\n<p>Magnetic flux: $[\\Phi] = [BA] = \\mathrm{ML^2T^{-2}A^{-1}}$ (IV).</p>\n<p>Magnetic permeability: $[\\mu_0] = \\dfrac{[F]}{[I^2]} = \\mathrm{MLT^{-2}A^{-2}}$ (I).</p>\n<p>Self inductance: $[L] = \\dfrac{[\\Phi]}{[I]} = \\mathrm{ML^2T^{-2}A^{-2}}$ (II).</p>\n<p>Hence the correct match is A-III, B-IV, C-I, D-II.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Electrostatics",
+      "subtopic": "Resultant Electric Dipole Moment",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "Three charges $+2q, +3q$ and $-4q$ are situated at $(0, -3a), (2a, 0)$ and $(-2a, 0)$ respectively in the $xy$ plane. The resultant dipole moment about origin is ______.",
+      "options": [
+        "$2qa(3\\hat{j} - \\hat{i})$",
+        "$2qa(3\\hat{i} - 7\\hat{j})$",
+        "$2qa(7\\hat{i} - 3\\hat{j})$",
+        "$2qa(3\\hat{j} - 7\\hat{i})$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The electric dipole moment of a system of point charges about the origin is $\\vec{p} = \\sum q_i \\vec{r}_i$:</p>\n$$\\vec{p} = (2q)(-3a\\hat{j}) + (3q)(2a\\hat{i}) + (-4q)(-2a\\hat{i})$$\n<p>Combining the $\\hat{i}$ and $\\hat{j}$ components:</p>\n$$\\vec{p} = 14qa\\hat{i} - 6qa\\hat{j} = 2qa(7\\hat{i} - 3\\hat{j})$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Oscillations (SHM)",
+      "subtopic": "Floating Cylinder SHM",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "A cylindrical block of mass $M$ and area of cross section $A$ is floating in a liquid of density $\\rho$ and with its axis vertical. When depressed a little and released the block starts oscillating. The period of oscillation is ______.",
+      "options": [
+        "$2\\pi\\sqrt{\\dfrac{M}{\\rho A g}}$",
+        "$\\pi\\sqrt{\\dfrac{2M}{\\rho A g}}$",
+        "$\\pi\\sqrt{\\dfrac{\\rho A}{Mg}}$",
+        "$2\\pi\\sqrt{\\dfrac{\\rho A}{Mg}}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>When the block is depressed by a small displacement $x$, the extra buoyant restoring force is:</p>\n$$F = -\\rho A g x = M a$$\n<p>Comparing with $a = -\\omega^2 x$ gives $\\omega = \\sqrt{\\dfrac{\\rho A g}{M}}$. The time period is:</p>\n$$T = \\frac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\frac{M}{\\rho A g}}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Thermodynamics",
+      "subtopic": "First Law & Internal Energy Change",
+      "difficulty": "medium",
+      "idealTimeSec": 90,
+      "questionHtml": "Density of water at $4^\\circ\\mathrm{C}$ and $20^\\circ\\mathrm{C}$ are $1000\\text{ kg/m}^3$ and $998\\text{ kg/m}^3$ respectively. The increase in internal energy of $4\\text{ kg}$ of water when it is heated from $4^\\circ\\mathrm{C}$ to $20^\\circ\\mathrm{C}$ is ______ $\\mathrm{J}$. (specific heat capacity of water $= 4200\\text{ J/kg}\\cdot\\mathrm{K}$ and $1$ atmospheric pressure $= 10^5\\text{ Pa}$)",
+      "options": [
+        "$315826.2$",
+        "$234699.2$",
+        "$258700.8$",
+        "$268799.2$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Heat supplied to $4\\text{ kg}$ of water for $\\Delta T = 20 - 4 = 16\\text{ K}$:</p>\n$$Q = mc\\Delta T = 4 \\times 4200 \\times 16 = 268800\\text{ J}$$\n<p>Change in volume due to thermal expansion:</p>\n$$\\Delta V = m\\left(\\frac{1}{\\rho_2} - \\frac{1}{\\rho_1}\\right) = 4\\left(\\frac{1}{998} - \\frac{1}{1000}\\right) = \\frac{8}{998000} \\approx 8.016 \\times 10^{-6}\\text{ m}^3$$\n<p>Work done against atmospheric pressure $P = 10^5\\text{ Pa}$:</p>\n$$W = P\\Delta V \\approx 10^5 \\times 8 \\times 10^{-6} = 0.8\\text{ J}$$\n<p>By the first law of thermodynamics:</p>\n$$\\Delta U = Q - W = 268800 - 0.8 = 268799.2\\text{ J}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Current Electricity",
+      "subtopic": "Voltmeter Loading Effect",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "Two resistors of $100\\,\\Omega$ each are connected in series with a $9\\text{ V}$ battery. A voltmeter of $400\\,\\Omega$ resistance is connected to measure the voltage drop across one of the resistors. The voltmeter reading is ______ $\\mathrm{V}$.",
+      "options": [
+        "$3$",
+        "$4.5$",
+        "$4$",
+        "$2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The voltmeter in parallel with one $100\\,\\Omega$ resistor gives an equivalent resistance of:</p>\n$$R_p = \\frac{100 \\times 400}{100 + 400} = 80\\,\\Omega$$\n<p>Total circuit resistance is $R_{\\text{eq}} = 100 + 80 = 180\\,\\Omega$. By voltage division, the voltmeter reading is:</p>\n$$V = 9 \\times \\frac{80}{180} = 4\\text{ V}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Ray Optics",
+      "subtopic": "Prism at Minimum Deviation & TIR",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "The exit surface of a prism with refractive index $n$ is coated with a material having refractive index $\\dfrac{n}{2}$. When this prism is set for minimum angle of deviation, it exactly meets the condition of critical angle. The prism angle is ______.",
+      "options": [
+        "$60^\\circ$",
+        "$15^\\circ$",
+        "$30^\\circ$",
+        "$45^\\circ$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>At minimum deviation, the angle of incidence on the exit face is $r_2 = \\dfrac{A}{2}$.</p>\n<p>For this to equal the critical angle at the interface between refractive indices $n$ and $\\dfrac{n}{2}$:</p>\n$$\\sin r_2 = \\sin i_c = \\frac{n/2}{n} = \\frac{1}{2} \\implies \\frac{A}{2} = 30^\\circ \\implies A = 60^\\circ$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Atoms",
+      "subtopic": "Bohr Quantization Condition",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Two electrons are moving in orbits of two hydrogen like atoms with speeds $3 \\times 10^5\\text{ m/s}$ and $2.5 \\times 10^5\\text{ m/s}$ respectively. If the radii of these orbits are nearly same then the possible order of energy states are ______ respectively.",
+      "options": [
+        "$6\\text{ and }5$",
+        "$9\\text{ and }8$",
+        "$8\\text{ and }10$",
+        "$10\\text{ and }12$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>From Bohr's angular momentum quantization postulate $mvr = \\dfrac{nh}{2\\pi}$, when $r$ is nearly the same for both orbits:</p>\n$$v \\propto n \\implies \\frac{n_1}{n_2} = \\frac{v_1}{v_2} = \\frac{3 \\times 10^5}{2.5 \\times 10^5} = \\frac{6}{5}$$\n<p>Hence the possible principal quantum numbers are $6$ and $5$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=v5QEoWH6Wbk"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Ray Optics",
+      "subtopic": "Compound Microscope Magnification",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "In a microscope of tube length $10\\text{ cm}$ two convex lenses are arranged with focal length of $2\\text{ cm}$ and $5\\text{ cm}$. Total magnification obtained with this system for normal adjustment is $(5)^k$. The value of $k$ is ______.",
+      "options": [
+        "$2$",
+        "$5$",
+        "$3.5$",
+        "$4$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For normal adjustment of a compound microscope with $D = 25\\text{ cm}$, $L = 10\\text{ cm}$, $f_o = 2\\text{ cm}$, and $f_e = 5\\text{ cm}$:</p>\n$$M = \\frac{L}{f_o} \\times \\frac{D}{f_e} = \\frac{10}{2} \\times \\frac{25}{5} = 5 \\times 5 = 25 = 5^2$$\n<p>Comparing with $5^k$ gives $k = 2$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Alternating Current",
+      "subtopic": "Series LCR Power Factor",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "For the series LCR circuit connected with $220\\text{ V}, 50\\text{ Hz}$ a.c source as shown in the figure, the power factor is $\\dfrac{\\alpha}{10}$. The value of $\\alpha$ is ______.<img src='data:image/webp;base64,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' alt='Series LCR circuit with XL=70 ohm, XC=150 ohm, R=60 ohm' style='max-width:480px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$4$",
+        "$10$",
+        "$6$",
+        "$8$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>From the circuit diagram, $X_L = 70\\,\\Omega$, $X_C = 150\\,\\Omega$, and $R = 60\\,\\Omega$. The impedance is:</p>\n$$Z = \\sqrt{R^2 + (X_C - X_L)^2} = \\sqrt{60^2 + (150 - 70)^2} = \\sqrt{3600 + 6400} = 100\\,\\Omega$$\n<p>The power factor is:</p>\n$$\\cos\\phi = \\frac{R}{Z} = \\frac{60}{100} = \\frac{6}{10}$$\n<p>Hence $\\alpha = 6$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Electromagnetic Waves",
+      "subtopic": "Production of EM Waves",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Match List-I with List-II:\n<table style='border-collapse:collapse;width:100%;margin:8px 0;' border='1' cellpadding='6'>\n<tr><th>List-I</th><th>List-II</th></tr>\n<tr><td>A. Radio-wave</td><td>I. is produced by Magnetron valve</td></tr>\n<tr><td>B. Micro-wave</td><td>II. due to change in the vibrational modes of atoms</td></tr>\n<tr><td>C. Infrared-wave</td><td>III. due to inner shell electrons moving from higher energy level to lower energy level</td></tr>\n<tr><td>D. X-ray</td><td>IV. due to rapid acceleration of electrons</td></tr>\n</table>\nChoose the correct answer from the options given below:",
+      "options": [
+        "A-II, B-IV, C-III, D-I",
+        "A-IV, B-III, C-I, D-II",
+        "A-IV, B-I, C-II, D-III",
+        "A-IV, B-II, C-I, D-III"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Matching each electromagnetic wave with its standard production mechanism:</p>\n<p>Radio waves are produced by rapid acceleration of electrons in aerials (A-IV).</p>\n<p>Microwaves are produced by special vacuum tubes such as Magnetron valves (B-I).</p>\n<p>Infrared waves arise from vibrational modes of atoms and molecules (C-II).</p>\n<p>X-rays are produced when inner-shell electrons transition from higher to lower energy levels (D-III).</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Oscillations (SHM)",
+      "subtopic": "Cutting a Spring",
+      "difficulty": "easy",
+      "idealTimeSec": 30,
+      "questionHtml": "A spring of force constant $15\\text{ N/m}$ is cut into two pieces. If the ratio of their length is $1:3$, then the force constant of smaller piece is ______ $\\mathrm{N/m}$.",
+      "options": [
+        "$15$",
+        "$20$",
+        "$60$",
+        "$45$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For a uniform spring, $k l = \\text{constant}$. The smaller piece has length $l_1 = \\dfrac{1}{1+3}l = \\dfrac{l}{4}$.</p>\n$$k_1 = \\frac{k l}{l_1} = 4k = 4 \\times 15 = 60\\text{ N/m}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Current Electricity",
+      "subtopic": "Meter Bridge Null Point Shift",
+      "difficulty": "medium",
+      "idealTimeSec": 90,
+      "questionHtml": "Two resistors $2\\,\\Omega$ and $3\\,\\Omega$ are connected in the gaps of bridge as shown in figure. The null point is obtained with the contact of jockey at some point on wire $XY$. When an unknown resistor is connected in parallel with $3\\,\\Omega$ resistor, the null point is shifted by $22.5\\text{ cm}$ toward $Y$. The resistance of unknown resistor is ______ $\\Omega$.<img src='data:image/webp;base64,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' alt='Meter bridge with 2 ohm and 3 ohm resistors' style='max-width:480px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$3$",
+        "$2$",
+        "$4$",
+        "$1$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Initially, for a $100\\text{ cm}$ meter bridge wire, the balance condition gives:</p>\n$$\\frac{2}{3} = \\frac{l_1}{100 - l_1} \\implies l_1 = 40\\text{ cm}$$\n<p>After shifting by $22.5\\text{ cm}$ toward $Y$, the new balancing length is $l_2 = 40 + 22.5 = 62.5\\text{ cm}$, and $100 - l_2 = 37.5\\text{ cm}$.</p>\n<p>Let $R_{\\text{eq}}$ be the parallel combination of $3\\,\\Omega$ and the unknown resistor $R$:</p>\n$$\\frac{2}{R_{\\text{eq}}} = \\frac{62.5}{37.5} = \\frac{5}{3} \\implies R_{\\text{eq}} = \\frac{6}{5} = 1.2\\,\\Omega$$\n<p>Solving for $R$:</p>\n$$\\frac{1}{R} = \\frac{1}{1.2} - \\frac{1}{3} = \\frac{5 - 2}{6} = \\frac{1}{2} \\implies R = 2\\,\\Omega$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Nuclei",
+      "subtopic": "Binding Energy Per Nucleon",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Given below are two statements:<br/>\n<strong>Statement I:</strong> For all elements, greater the mass of the nucleus, greater is the binding energy per nucleon.<br/>\n<strong>Statement II:</strong> For all elements, nuclei with less binding energy per nucleon transforms to nuclei with greater binding energy per nucleon.<br/>\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Statement I is true but Statement II is false",
+        "Both Statement I and Statement II are false",
+        "Statement I is false but Statement II is true"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Statement I is false because binding energy per nucleon peaks near $^{56}\\mathrm{Fe}$ ($A \\approx 56$, about $8.75\\text{ MeV}$) and decreases for heavier nuclei such as $^{238}\\mathrm{U}$.</p>\n<p>Statement II is true as nuclear reactions (fission of heavy nuclei and fusion of light nuclei) naturally proceed toward products with higher binding energy per nucleon (greater stability).</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Thermal Properties of Matter",
+      "subtopic": "Thermal Stress & Tension",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "A brass wire of length $2\\text{ m}$ and radius $1\\text{ mm}$ at $27^\\circ\\mathrm{C}$ is held taut between two rigid supports. Initially it was cooled to a temperature of $-43^\\circ\\mathrm{C}$ creating a tension $T$ in the wire. The temperature to which the wire has to be cooled in order to increase the tension in it to $1.4T$, is ______ $^\\circ\\mathrm{C}$.",
+      "options": [
+        "$-86$",
+        "$-71$",
+        "$-65$",
+        "$-80$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Thermal tension is directly proportional to the temperature drop: $T = Y A \\alpha \\Delta T$.</p>\n<p>Initially, $\\Delta T_1 = 27 - (-43) = 70^\\circ\\mathrm{C}$. For tension $1.4T$:</p>\n$$\\Delta T_2 = 1.4 \\times 70 = 98^\\circ\\mathrm{C}$$\n<p>Hence the final temperature is:</p>\n$$T_f = 27 - 98 = -71^\\circ\\mathrm{C}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Electrostatics",
+      "subtopic": "Gauss's Law from Potential",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "The electrostatic potential in a charged spherical region of radius $r$ varies as $V = ar^3 + b$, where $a$ and $b$ are constants. The total charge in the sphere of unit radius is $\\alpha \\times \\pi a \\epsilon_0$. The value of $\\alpha$ is ______ (permittivity of vacuum is $\\epsilon_0$).",
+      "options": [
+        "$-12$",
+        "$-6$",
+        "$-9$",
+        "$-8$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The radial electric field is:</p>\n$$E = -\\frac{dV}{dr} = -3ar^2$$\n<p>Applying Gauss's law over a sphere of radius $r = 1$:</p>\n$$q_{\\text{in}} = \\epsilon_0 E(4\\pi r^2) = \\epsilon_0 (-3a)(4\\pi)(1)^4 = -12\\pi a \\epsilon_0$$\n<p>Comparing with $\\alpha \\pi a \\epsilon_0$ gives $\\alpha = -12$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Rotational Motion",
+      "subtopic": "Atwood Machine with Massive Pulley",
+      "difficulty": "medium",
+      "idealTimeSec": 120,
+      "questionHtml": "Two masses $400\\text{ g}$ and $350\\text{ g}$ are suspended from the ends of a light string passing over a heavy pulley of radius $2\\text{ cm}$. When released from rest the heavier mass is observed to fall $81\\text{ cm}$ in $9\\text{ s}$. The rotational inertia of the pulley is ______ $\\mathrm{kg\\cdot m^2}$. ($g = 9.8\\text{ m/s}^2$)",
+      "options": [
+        "$9.5 \\times 10^{-3}$",
+        "$4.75 \\times 10^{-3}$",
+        "$1.86 \\times 10^{-2}$",
+        "$8.3 \\times 10^{-3}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Find the linear acceleration from $s = \\dfrac{1}{2}at^2$:</p>\n$$0.81 = \\frac{1}{2}a(9)^2 \\implies a = 0.02\\text{ m/s}^2$$\n<p>For the Atwood machine with a pulley of radius $R = 0.02\\text{ m}$ and moment of inertia $I$:</p>\n$$a = \\frac{(m_1 - m_2)g}{m_1 + m_2 + I/R^2}$$\n<p>Substituting $m_1 = 0.4\\text{ kg}$, $m_2 = 0.35\\text{ kg}$, $g = 9.8\\text{ m/s}^2$:</p>\n$$0.02 = \\frac{0.05 \\times 9.8}{0.75 + I/R^2} \\implies 0.75 + \\frac{I}{R^2} = 24.5 \\implies \\frac{I}{R^2} = 23.75$$\n<p>Solving for $I$:</p>\n$$I = 23.75 \\times (0.02)^2 = 9.5 \\times 10^{-3}\\text{ kg}\\cdot\\text{m}^2$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Wave Optics",
+      "subtopic": "Brewster's Law",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "An unpolarised light is incident at an interface of two dielectric media having refractive indices of $2$ (incident medium) and $2\\sqrt{3}$ (medium) respectively. To satisfy the condition that reflected and refracted rays are perpendicular to each other, the angle of incidence is ______.",
+      "options": [
+        "$60^\\circ$",
+        "$10^\\circ$",
+        "$30^\\circ$",
+        "$45^\\circ$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>By Brewster's law, when reflected and refracted rays are perpendicular:</p>\n$$\\tan i_p = \\frac{n_2}{n_1} = \\frac{2\\sqrt{3}}{2} = \\sqrt{3} \\implies i_p = 60^\\circ$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Kinematics",
+      "subtopic": "Projectile Motion Height",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "A boy throws a ball into air at $45^\\circ$ from the horizontal to land it on a roof of a building of height $H$. If the ball attains maximum height in $2\\text{ s}$ and lands on the building in $3\\text{ s}$ after launch, then value of $H$ is ______ $\\mathrm{m}$. ($g = 10\\text{ m/s}^2$)",
+      "options": [
+        "$20$",
+        "$10$",
+        "$25$",
+        "$15$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The time to reach maximum height is $t_m = \\dfrac{u_y}{g} = 2\\text{ s} \\implies u_y = 20\\text{ m/s}$.</p>\n<p>The height at $t = 3\\text{ s}$ is:</p>\n$$H = u_y t - \\frac{1}{2}gt^2 = 20(3) - \\frac{1}{2}(10)(3)^2 = 60 - 45 = 15\\text{ m}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Electrostatics",
+      "subtopic": "Concentric Conducting Spherical Shells",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "There are three concentric conducting spherical shells $A, B$ and $C$ of radii $a, b$ and $c$ respectively ($c > b > a$) and they are charged with charge $q_1, q_2$ and $q_3$ respectively. The potentials of the spheres $A, B$ and $C$ respectively, are:",
+      "options": [
+        "$\\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1+q_2+q_3}{a}\\right),\\; \\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1+q_2+q_3}{b}\\right),\\; \\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1+q_2+q_3}{c}\\right)$",
+        "$\\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1+q_2+q_3}{a}\\right),\\; \\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1+q_2}{b}+\\dfrac{q_3}{c}\\right),\\; \\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1}{a}+\\dfrac{q_2}{b}+\\dfrac{q_3}{c}\\right)$",
+        "$\\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1}{a}+\\dfrac{q_2}{b}+\\dfrac{q_3}{c}\\right),\\; \\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1+q_2}{b}+\\dfrac{q_3}{c}\\right),\\; \\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1+q_2+q_3}{c}\\right)$",
+        "$\\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1}{a}+\\dfrac{q_2}{b}+\\dfrac{q_3}{c}\\right),\\; \\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1+q_2+q_3}{b}\\right),\\; \\dfrac{1}{4\\pi\\epsilon_0}\\!\\left(\\dfrac{q_1+q_2+q_3}{c}\\right)$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By superposition of potentials due to each uniformly charged spherical shell:</p>\n$$V_A = \\frac{1}{4\\pi\\epsilon_0}\\left(\\frac{q_1}{a} + \\frac{q_2}{b} + \\frac{q_3}{c}\\right)$$\n$$V_B = \\frac{1}{4\\pi\\epsilon_0}\\left(\\frac{q_1 + q_2}{b} + \\frac{q_3}{c}\\right)$$\n$$V_C = \\frac{1}{4\\pi\\epsilon_0}\\left(\\frac{q_1 + q_2 + q_3}{c}\\right)$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "phy-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Gravitation",
+      "subtopic": "Gravitational Potential Energy",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "Three masses $200\\text{ kg}, 300\\text{ kg}$ and $400\\text{ kg}$ are placed at the vertices of an equilateral triangle with sides $20\\text{ m}$. They are rearranged on the vertices of a bigger triangle of side $25\\text{ m}$ and with the same centre. The work done in this process is ______ $\\mathrm{J}$. (Gravitational constant $G = 6.7 \\times 10^{-11}\\text{ N}\\cdot\\text{m}^2/\\text{kg}^2$)",
+      "options": [
+        "$9.86 \\times 10^{-6}$",
+        "$2.85 \\times 10^{-7}$",
+        "$1.74 \\times 10^{-7}$",
+        "$4.77 \\times 10^{-7}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>The sum of pairwise mass products is:</p>\n$$S = (200)(300) + (300)(400) + (400)(200) = 60000 + 120000 + 80000 = 2.6 \\times 10^5\\text{ kg}^2$$\n<p>Work done by external agent equals $U_f - U_i$:</p>\n$$W = GS\\left(\\frac{1}{20} - \\frac{1}{25}\\right) = (6.7 \\times 10^{-11})(2.6 \\times 10^5)(0.01) \\approx 1.74 \\times 10^{-7}\\text{ J}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "phy-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Magnetism & Matter",
+      "subtopic": "Torque & Work on Bar Magnet",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "A short bar magnet placed with its axis at $30^\\circ$ with an external field of $800\\text{ Gauss}$, experiences a torque of $0.016\\text{ N}\\cdot\\text{m}$. The work done in moving it from most stable to most unstable position is $\\alpha \\times 10^{-3}\\text{ J}$. The value of $\\alpha$ is ______.",
+      "correctAnswer": 64,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>From the torque relation $\\tau = MB\\sin\\theta$ at $\\theta = 30^\\circ$:</p>\n$$0.016 = MB\\left(\\frac{1}{2}\\right) \\implies MB = 0.032\\text{ J}$$\n<p>Work done in rotating from most stable ($\\theta = 0^\\circ$) to most unstable ($\\theta = 180^\\circ$) equilibrium:</p>\n$$W = MB(\\cos 0^\\circ - \\cos 180^\\circ) = 2MB = 0.064\\text{ J} = 64 \\times 10^{-3}\\text{ J}$$\n<p>Thus $\\alpha = 64$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "phy-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Kinetic Theory of Gases",
+      "subtopic": "Gay-Lussac's Law (Celsius Trap)",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "trapNote": "Double the temperature in Celsius (50°C → 100°C), NOT Kelvin — verified by the official answer 3730 Pa.",
+      "questionHtml": "A gas of certain mass filled in a closed cylinder at a pressure of $3.23\\text{ kPa}$ has temperature $50^\\circ\\mathrm{C}$. The gas is now heated to double its temperature. The modified pressure is ______ $\\mathrm{Pa}$.",
+      "correctAnswer": 3730,
+      "tolerance": 1,
+      "solutionHtml": "<p>Doubling the stated Celsius temperature gives $T_1 = 50^\\circ\\mathrm{C} = 323\\text{ K}$ and $T_2 = 100^\\circ\\mathrm{C} = 373\\text{ K}$.</p>\n<p>At constant volume, $P \\propto T$:</p>\n$$P_2 = P_1 \\frac{T_2}{T_1} = 3230 \\times \\frac{373}{323} = 3730\\text{ Pa}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "phy-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Semiconductors",
+      "subtopic": "Zener Diode Voltage Regulator",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "A voltage regulating circuit consisting of Zener diode, having break-down voltage of $10\\text{ V}$ and maximum power dissipation of $0.4\\text{ W}$, is operated at $15\\text{ V}$. The approximate value of protective resistance in this circuit is ______ $\\Omega$.",
+      "correctAnswer": 125,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Maximum current through the Zener diode is:</p>\n$$I_Z = \\frac{P_{\\max}}{V_Z} = \\frac{0.4}{10} = 0.04\\text{ A}$$\n<p>The voltage drop across the protective series resistor is $V_R = 15 - 10 = 5\\text{ V}$. Therefore:</p>\n$$R_s = \\frac{V_R}{I_Z} = \\frac{5}{0.04} = 125\\,\\Omega$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "phy-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Laws of Motion & Friction",
+      "subtopic": "Stacked Blocks with Pulley",
+      "difficulty": "medium",
+      "idealTimeSec": 120,
+      "questionHtml": "In the given figure the blocks $A, B$ and $C$ weigh $4\\text{ kg}, 6\\text{ kg}$ and $8\\text{ kg}$ respectively. The co-efficient of sliding friction between any two surfaces is $0.5$. The force $\\vec{F}$ required to slide the block $C$ with constant speed is ______ $\\mathrm{N}$. (Use $g = 10\\text{ m/s}^2$)<img src='data:image/webp;base64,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' alt='Blocks A, B, C stacked with pulley attached to wall' style='max-width:380px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 210,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>Block $A$ is held stationary against the wall, so the friction between $A$ and $B$ is:</p>\n$$f_{AB} = \\mu m_A g = 0.5 \\times 4 \\times 10 = 20\\text{ N}$$\n<p>Block $B$ is connected by a pulley to block $C$, so as $C$ moves left at constant speed, $B$ moves right at constant speed. The friction between $B$ and $C$ is:</p>\n$$f_{BC} = \\mu (m_A + m_B) g = 0.5 \\times (4 + 6) \\times 10 = 50\\text{ N}$$\n<p>For equilibrium of block $B$, the string tension is:</p>\n$$T = f_{AB} + f_{BC} = 20 + 50 = 70\\text{ N}$$\n<p>Friction between block $C$ and the ground is:</p>\n$$f_{Cg} = \\mu (m_A + m_B + m_C) g = 0.5 \\times (4 + 6 + 8) \\times 10 = 90\\text{ N}$$\n<p>For constant speed of block $C$:</p>\n$$F = T + f_{BC} + f_{Cg} = 70 + 50 + 90 = 210\\text{ N}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=SQ-iZGP0R4Y"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "sectionId": "phy-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Mechanical Properties of Fluids",
+      "subtopic": "Terminal Velocity of Coalescing Drops",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Sixty four rain drops of radius $1\\text{ mm}$ each falling down with a terminal velocity of $10\\text{ cm/s}$ coalesce to form a bigger drop. The terminal velocity of bigger drop is ______ $\\mathrm{cm/s}$.",
+      "correctAnswer": 160,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>By conservation of volume, $R = n^{1/3}r = 64^{1/3}r = 4r$.</p>\n<p>Since terminal velocity obeys $v_T \\propto r^2$:</p>\n$$v_T' = v_T \\left(\\frac{R}{r}\\right)^2 = 10 \\times 4^2 = 160\\text{ cm/s}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=2U0eIInDLMo"
+    },
+    {
+      "id": "q51",
+      "number": 51,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Coordination Compounds",
+      "subtopic": "Hybridisation & Magnetic Moment",
+      "difficulty": "medium",
+      "idealTimeSec": 90,
+      "trapNote": "Official Answer Key lists (2) or (3) as accepted due to ambiguity in the printed formula K3[Co(CO3)3] / [Co(CO)3]3-. Both options B (index 1) and C (index 2) are accepted.",
+      "questionHtml": "Given below are two statements:<br/>\n<strong>Statement I:</strong> Hybridisation, shape and spin only magnetic moment of $\\ce{K3[Co(CO3)3]}$ is $\\mathrm{sp^3d^2}$, octahedral and $4.9\\text{ BM}$ respectively.<br/>\n<strong>Statement II:</strong> Geometry, hybridisation and spin only magnetic moment values ($\\mathrm{BM}$) of the ions $\\ce{[Ni(CN)4]^2-}$, $\\ce{[MnBr4]^2-}$ and $\\ce{[CoF6]^3-}$ respectively are square planar, tetrahedral, octahedral; $\\mathrm{dsp^2, sp^3, sp^3d^2}$ and $0, 5.9, 4.9$.<br/>\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are false",
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are true",
+        "Statement I is true but Statement II is false"
+      ],
+      "correctOptionIndex": 1,
+      "acceptedOptionIndices": [
+        1,
+        2
+      ],
+      "solutionHtml": "<p>In Statement II, $\\ce{[Ni(CN)4]^2-}$ ($\\mathrm{Ni^{2+}, d^8}$, strong-field $\\ce{CN-}$) is square planar, $\\mathrm{dsp^2}$, diamagnetic ($0\\text{ BM}$); $\\ce{[MnBr4]^2-}$ ($\\mathrm{Mn^{2+}, d^5}$, weak-field $\\ce{Br-}$) is tetrahedral, $\\mathrm{sp^3}$, $n = 5$ ($\\approx 5.9\\text{ BM}$); and $\\ce{[CoF6]^3-}$ ($\\mathrm{Co^{3+}, d^6}$, weak-field $\\ce{F-}$) is octahedral, $\\mathrm{sp^3d^2}$, $n = 4$ ($\\approx 4.9\\text{ BM}$). Thus Statement II is true.</p>\n<p>In Statement I, $\\ce{K3[Co(CO3)3]}$ contains $\\mathrm{Co^{3+}}$ ($3d^6$) with $\\ce{CO3^2-}$ acting as a bidentate ligand; treating it as a weak-field high-spin complex gives $\\mathrm{sp^3d^2}$, octahedral, $4.9\\text{ BM}$, whereas in some texts $\\ce{CO3^2-}$ with $\\mathrm{Co^{3+}}$ forms a low-spin $\\mathrm{d^2sp^3}$ diamagnetic complex. Because of this duality, the official answer key accepts both option (2) and option (3).</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q52",
+      "number": 52,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Chemical Kinetics",
+      "subtopic": "Reaction Energy Profile Diagram",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "$\\ce{A -> D}$ is an endothermic reaction occurring in three steps (elementary):<br/>(i) $\\ce{A -> B}\\;\\; \\Delta H_i = +\\text{ve}$ &emsp; (ii) $\\ce{B -> C}\\;\\; \\Delta H_{ii} = -\\text{ve}$ &emsp; (iii) $\\ce{C -> D}\\;\\; \\Delta H_{iii} = -\\text{ve}$<br/>Which of the following graphs between potential energy ($y$-axis) vs reaction coordinate ($x$-axis) correctly represents the reaction profile of $\\ce{A -> D}$?",
+      "options": [
+        "<img src='data:image/webp;base64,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' alt='Reaction profile option 1' style='max-width:220px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Reaction profile option 2' style='max-width:220px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Reaction profile option 3' style='max-width:220px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Reaction profile option 4' style='max-width:220px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>A three-step reaction must have $3$ peaks (transition states) and $2$ valleys (intermediates $B$ and $C$).</p>\n<p>Overall $\\ce{A -> D}$ is endothermic, so $E_D > E_A$. Step (i) is endothermic ($E_B > E_A$), step (ii) is exothermic ($E_C < E_B$), and step (iii) is exothermic ($E_D < E_C$).</p>\n<p>Ordering the levels: $E_B > E_C > E_D > E_A$. Graph (3) satisfies all these relative energy heights.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q53",
+      "number": 53,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "General Organic Chemistry",
+      "subtopic": "Alkene Stability & Hyperconjugation",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Arrange the following alkenes in decreasing order of stability:<img src='data:image/webp;base64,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' alt='Four alkene structures I, II, III, IV' style='max-width:600px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />Choose the correct answer from the options given below:",
+      "options": [
+        "$\\mathrm{III > I > II > IV}$",
+        "$\\mathrm{III > II > I > IV}$",
+        "$\\mathrm{I > III > II > IV}$",
+        "$\\mathrm{I > III > IV > II}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Count the $\\alpha$-hydrogen atoms for hyperconjugation and check steric repulsion:</p>\n<p>I (2,3-dimethylbut-2-ene): $12$ $\\alpha$-H atoms (tetrasubstituted, most stable).</p>\n<p>III (2-methylbut-2-ene): $9$ $\\alpha$-H atoms (trisubstituted).</p>\n<p>II (trans-but-2-ene): $6$ $\\alpha$-H atoms, less steric hindrance than cis.</p>\n<p>IV (cis-but-2-ene): $6$ $\\alpha$-H atoms, greater steric repulsion between methyl groups.</p>\n<p>Thus the decreasing stability order is $\\mathrm{I > III > II > IV}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q54",
+      "number": 54,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Chemical Bonding",
+      "subtopic": "Dipole Moment, Bond Order & Formal Charge",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "Given below are statements about some molecules/ions. Identify the CORRECT statements.<br/>\nA. The dipole moment value of $\\ce{NF3}$ is higher than that of $\\ce{NH3}$.<br/>\nB. The dipole moment value of $\\ce{BeH2}$ is zero.<br/>\nC. The bond order of $\\ce{O2^2-}$ and $\\ce{F2}$ is same.<br/>\nD. The formal charge on the central oxygen atom of ozone is $-1$.<br/>\nE. In $\\ce{NO2}$, all the three atoms satisfy the octet rule, hence it is very stable.<br/>\nChoose the correct answer from the options given below:",
+      "options": [
+        "A, B, C, D & E",
+        "B & C Only",
+        "B, C & D Only",
+        "A, C & D Only"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Statement A is incorrect: $\\ce{NH3}$ ($1.47\\text{ D}$) has a higher dipole moment than $\\ce{NF3}$ ($0.24\\text{ D}$).</p>\n<p>Statement B is correct: $\\ce{BeH2}$ is linear and symmetric, so its net dipole moment is zero.</p>\n<p>Statement C is correct: both $\\ce{O2^2-}$ and $\\ce{F2}$ are isoelectronic ($18$ electrons) with bond order $1$.</p>\n<p>Statement D is incorrect: the central oxygen in $\\ce{O3}$ has a formal charge of $+1$, not $-1$.</p>\n<p>Statement E is incorrect: $\\ce{NO2}$ is an odd-electron molecule ($17$ valence electrons), so nitrogen does not complete its octet.</p>\n<p>Hence only B & C are correct.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q55",
+      "number": 55,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Solutions",
+      "subtopic": "Osmotic Pressure of Mixed Solutes",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "A solution is prepared by dissolving $0.3\\text{ g}$ of a non-volatile non-electrolyte solute 'A' of molar mass $60\\text{ g mol}^{-1}$ and $0.9\\text{ g}$ of a non-volatile non-electrolyte solute 'B' of molar mass $180\\text{ g mol}^{-1}$ in $100\\text{ mL}$ $\\ce{H2O}$ at $27^\\circ\\mathrm{C}$. Osmotic pressure of the solution will be [Given: $R = 0.082\\text{ L atm K}^{-1}\\text{ mol}^{-1}$]",
+      "options": [
+        "$1.23\\text{ atm}$",
+        "$2.46\\text{ atm}$",
+        "$0.82\\text{ atm}$",
+        "$1.47\\text{ atm}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Total moles of non-electrolyte solutes:</p>\n$$n = \\frac{0.3}{60} + \\frac{0.9}{180} = 0.005 + 0.005 = 0.01\\text{ mol}$$\n<p>With $V = 0.1\\text{ L}$ and $T = 300\\text{ K}$:</p>\n$$\\pi = \\frac{n}{V}RT = \\frac{0.01}{0.1} \\times 0.082 \\times 300 = 2.46\\text{ atm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q56",
+      "number": 56,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Chemical Bonding",
+      "subtopic": "VSEPR Geometry & Hybridisation",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Among the following, the CORRECT combinations are:<br/>\nA. $\\ce{IF3} \\rightarrow$ T-shaped ($\\mathrm{sp^3d}$)<br/>\nB. $\\ce{IF5} \\rightarrow$ Square pyramidal ($\\mathrm{sp^3d^2}$)<br/>\nC. $\\ce{IF7} \\rightarrow$ Pentagonal bipyramidal ($\\mathrm{sp^3d^3}$)<br/>\nD. $\\ce{ClO4-} \\rightarrow$ Square planar ($\\mathrm{sp^2d}$)<br/>\nChoose the correct answer from the options given below:",
+      "options": [
+        "A, B and C Only",
+        "A and B Only",
+        "A, B, C and D",
+        "B, C and D Only"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>$\\ce{IF3}$ ($3\\text{ bp} + 2\\text{ lp}$) is T-shaped ($\\mathrm{sp^3d}$), $\\ce{IF5}$ ($5\\text{ bp} + 1\\text{ lp}$) is square pyramidal ($\\mathrm{sp^3d^2}$), and $\\ce{IF7}$ ($7\\text{ bp} + 0\\text{ lp}$) is pentagonal bipyramidal ($\\mathrm{sp^3d^3}$).</p>\n<p>$\\ce{ClO4-}$ ($4\\text{ bp} + 0\\text{ lp}$) is tetrahedral ($\\mathrm{sp^3}$), not square planar. Therefore only A, B and C are correct.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q57",
+      "number": 57,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Amines",
+      "subtopic": "Stability of Diazonium Salts",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "The correct stability order of the following diazonium salts is:<img src='data:image/webp;base64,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' alt='Four substituted benzenediazonium chloride salts (A)-(D)' style='max-width:580px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$A > B > C > D$",
+        "$C > D > B > A$",
+        "$A > C > D > B$",
+        "$C > A > D > B$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Electron-donating groups (via $+M/+I$) stabilize the positively charged diazonium ion by dispersing the positive charge, whereas electron-withdrawing groups ($-M/-I$) destabilize it.</p>\n<p>Order of electronic effect of para substituents: $-\\ce{OCH3}$ ($+M$, A) $> -\\ce{H}$ (C) $> -\\ce{CN}$ ($-M$, D) $> -\\ce{NO2}$ (stronger $-M$, B).</p>\n<p>Hence the stability order is $A > C > D > B$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q58",
+      "number": 58,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Coordination Compounds",
+      "subtopic": "Ionisation Isomerism & Precipitation",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "Consider a mixture 'X' which is made by dissolving $0.4\\text{ mol}$ of $\\ce{[Co(NH3)5SO4]Br}$ and $0.4\\text{ mol}$ of $\\ce{[Co(NH3)5Br]SO4}$ in water to make $4\\text{ L}$ of solution. When $2\\text{ L}$ of mixture 'X' is allowed to react with excess of $\\ce{AgNO3}$, it forms precipitate 'Y'. The rest $2\\text{ L}$ of mixture 'X' reacts with excess $\\ce{BaCl2}$ to form precipitate 'Z'. Which of the following statements is CORRECT?",
+      "options": [
+        "$0.2\\text{ mol}$ of 'Z' is formed.",
+        "'Y' is $\\ce{BaSO4}$ and 'Z' is $\\ce{AgBr}$.",
+        "$0.4\\text{ mol}$ of 'Z' is formed.",
+        "$0.1\\text{ mol}$ of 'Y' is formed."
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>In $2\\text{ L}$ (half of the $4\\text{ L}$ mixture), there are $0.2\\text{ mol}$ of free $\\ce{Br-}$ ions and $0.2\\text{ mol}$ of free $\\ce{SO4^2-}$ ions.</p>\n<p>With excess $\\ce{AgNO3}$, precipitate 'Y' is $0.2\\text{ mol}$ of $\\ce{AgBr}$. With excess $\\ce{BaCl2}$, precipitate 'Z' is $0.2\\text{ mol}$ of $\\ce{BaSO4}$.</p>\n<p>Hence option (1) is correct.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q59",
+      "number": 59,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Coordination Compounds",
+      "subtopic": "Paramagnetism & Unpaired Electrons",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "Given below are two statements:<br/>\n<strong>Statement I:</strong> The number of paramagnetic species among $\\ce{[CoF6]^3-}$, $\\ce{[TiF6]^3-}$, $\\ce{V2O5}$ and $\\ce{[Fe(CN)6]^3-}$ is $3$.<br/>\n<strong>Statement II:</strong> $\\ce{K4[Fe(CN)6]} < \\ce{K3[Fe(CN)6]} < \\ce{[Fe(H2O)6]SO4.H2O} < \\ce{[Fe(H2O)6]Cl3}$ is the correct order in terms of number of unpaired electron(s) present in the complexes.<br/>\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>In Statement I: $\\ce{[CoF6]^3-}$ ($d^6$, high-spin, $n=4$), $\\ce{[TiF6]^3-}$ ($d^1$, $n=1$), and $\\ce{[Fe(CN)6]^3-}$ ($d^5$, low-spin, $n=1$) are paramagnetic ($3$ species). $\\ce{V2O5}$ has $\\mathrm{V^{5+}}$ ($d^0$), so it is diamagnetic. Thus Statement I is true.</p>\n<p>In Statement II, the number of unpaired electrons is: $\\ce{K4[Fe(CN)6]}$ ($d^6$ low-spin: $0$) $< \\ce{K3[Fe(CN)6]}$ ($d^5$ low-spin: $1$) $< \\ce{[Fe(H2O)6]SO4.H2O}$ ($d^6$ high-spin: $4$) $< \\ce{[Fe(H2O)6]Cl3}$ ($d^5$ high-spin: $5$). Thus Statement II is true.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q60",
+      "number": 60,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Qualitative Analysis",
+      "subtopic": "Solubility of Metal Chlorides",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Consider three metal chlorides $x, y$ and $z$, where $x$ is water soluble at room temperature, $y$ is sparingly soluble in water at room temperature and $z$ is soluble in hot water. $x, y$ and $z$ are respectively:",
+      "options": [
+        "$\\ce{MgCl2, AgCl}$ and $\\ce{AlCl3}$",
+        "$\\ce{AgCl, Hg2Cl2}$ and $\\ce{PbCl2}$",
+        "$\\ce{AlCl3, PbCl2}$ and $\\ce{BaCl2}$",
+        "$\\ce{CuCl2, AgCl}$ and $\\ce{PbCl2}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>$\\ce{CuCl2}$ is readily soluble in water at room temperature ($x$).</p>\n<p>$\\ce{AgCl}$ is insoluble/sparingly soluble in water at room temperature ($y$).</p>\n<p>$\\ce{PbCl2}$ is sparingly soluble in cold water but soluble in hot water ($z$).</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q61",
+      "number": 61,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Haloalkanes & Haloarenes",
+      "subtopic": "Classification of Chloro Derivatives",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Match List-I with List-II:\n<table style='border-collapse:collapse;width:100%;margin:8px 0;' border='1' cellpadding='6'>\n<tr><th>List-I (Chloro derivative)</th><th>List-II (Example)</th></tr>\n<tr><td>A. Vinyl Chloride</td><td>I. $\\ce{CH2=CH-CH2Cl}$</td></tr>\n<tr><td>B. Benzyl Chloride</td><td>II. $\\ce{CH3-CH(Cl)CH3}$</td></tr>\n<tr><td>C. Alkyl Chloride</td><td>III. $\\ce{CH2=CHCl}$</td></tr>\n<tr><td>D. Allyl Chloride</td><td>IV. <img src='data:image/webp;base64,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' alt='1-chloroethylbenzene structure' style='max-width:180px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /></td></tr>\n</table>\nChoose the correct answer from the options given below:",
+      "options": [
+        "A-IV, B-I, C-III, D-II",
+        "A-III, B-IV, C-I, D-II",
+        "A-III, B-IV, C-II, D-I",
+        "A-I, B-II, C-IV, D-III"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Vinyl chloride has $\\ce{Cl}$ directly attached to an $sp^2$ vinylic carbon: $\\ce{CH2=CHCl}$ (A-III).</p>\n<p>Benzylic chloride (IV) has $\\ce{Cl}$ on the carbon directly attached to the benzene ring (B-IV).</p>\n<p>Alkyl chloride is $\\ce{CH3-CH(Cl)CH3}$ (C-II).</p>\n<p>Allyl chloride has $\\ce{Cl}$ on an $sp^3$ carbon adjacent to a double bond: $\\ce{CH2=CH-CH2Cl}$ (D-I).</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q62",
+      "number": 62,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Solutions",
+      "subtopic": "RLVP & Elevation in Boiling Point",
+      "difficulty": "medium",
+      "idealTimeSec": 120,
+      "questionHtml": "'W' g of a non-volatile electrolyte solid solute of molar mass 'M' $\\text{g mol}^{-1}$ when dissolved in $100\\text{ mL}$ water, decreases vapour pressure of water from $640\\text{ mm Hg}$ to $600\\text{ mm Hg}$. If aqueous solution of the electrolyte boils at $375\\text{ K}$ and $K_b$ for water is $0.52\\text{ K kg mol}^{-1}$, then the mole fraction of the electrolyte solute ($x_2$) in the solution can be expressed as (Given: density of water $= 1\\text{ g/mL}$ and boiling point of water $= 373\\text{ K}$)",
+      "options": [
+        "$\\dfrac{1.3}{8} \\times \\dfrac{W}{M}$",
+        "$\\dfrac{16}{2.6} \\times \\dfrac{W}{M}$",
+        "$\\dfrac{2.6}{16} \\times \\dfrac{M}{W}$",
+        "$\\dfrac{1.3}{8} \\times \\dfrac{M}{W}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>From Raoult's law for relative lowering of vapour pressure (including van't Hoff factor $i$):</p>\n$$\\frac{P^\\circ - P}{P} = \\frac{i n_2}{n_1} \\implies \\frac{640 - 600}{600} = \\frac{1}{15} = \\frac{i W / M}{100 / 18}$$\n<p>And from boiling point elevation $\\Delta T_b = 375 - 373 = 2\\text{ K}$:</p>\n$$\\Delta T_b = i K_b m \\implies 2 = i (0.52) \\frac{W / M}{0.1} \\implies i\\frac{W}{M} = \\frac{2}{5.2} = \\frac{1}{2.6}$$\n<p>Using the exact form with total mole fraction $x_2 = \\dfrac{n_2}{n_1 + n_2}$ and $\\dfrac{P^\\circ - P}{P^\\circ} = \\dfrac{40}{640} = \\dfrac{1}{16} = i x_2$:</p>\n$$i = \\frac{1}{2.6(W/M)} \\implies x_2 = \\frac{1/16}{i} = \\frac{2.6}{16}\\cdot\\frac{W}{M} = \\frac{1.3}{8}\\times\\frac{W}{M}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q63",
+      "number": 63,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Thermodynamics",
+      "subtopic": "Isothermal Work Done",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Match List-I with List-II:\n<table style='border-collapse:collapse;width:100%;margin:8px 0;' border='1' cellpadding='6'>\n<tr><th>List-I (Isothermal process for ideal gas system)</th><th>List-II (Work done, $V_f > V_i$)</th></tr>\n<tr><td>A. Reversible expansion</td><td>I. $w = 0$</td></tr>\n<tr><td>B. Free expansion</td><td>II. $w = -nRT\\ln\\dfrac{V_f}{V_i}$</td></tr>\n<tr><td>C. Irreversible expansion</td><td>III. $w = -p_{\\text{ex}}(V_f - V_i)$</td></tr>\n<tr><td>D. Irreversible compression</td><td>IV. $w = -p_{\\text{ex}}(V_i - V_f)$</td></tr>\n</table>\nChoose the correct answer from the options given below:",
+      "options": [
+        "A-IV, B-I, C-III, D-II",
+        "A-IV, B-II, C-III, D-I",
+        "A-I, B-III, C-II, D-IV",
+        "A-II, B-I, C-III, D-IV"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Under the IUPAC sign convention ($w = -\\int p_{\\text{ex}}\\,dV$):</p>\n<p>Reversible isothermal expansion: $w = -nRT\\ln\\dfrac{V_f}{V_i}$ (A-II).</p>\n<p>Free expansion ($p_{\\text{ex}} = 0$): $w = 0$ (B-I).</p>\n<p>Irreversible expansion: $w = -p_{\\text{ex}}(V_f - V_i)$ (C-III).</p>\n<p>Irreversible compression (between $V_f$ and $V_i$): $w = -p_{\\text{ex}}(V_i - V_f)$ (D-IV).</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q64",
+      "number": 64,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Aldehydes, Ketones & Carboxylic Acids",
+      "subtopic": "Tollen's Test (Hemiacetal)",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "A student is given one compound among the following compounds that gives positive test with Tollen's reagent.<img src='data:image/webp;base64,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' alt='Cyclic ethers and hemiacetal A, B, C, D' style='max-width:580px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />The compound is:",
+      "options": [
+        "D",
+        "A",
+        "B",
+        "C"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Only a cyclic hemiacetal (with $-\\ce{OH}$ and $-\\ce{OR}$ attached to the same ring carbon) opens in basic aqueous solution to yield a free aldehyde group that reduces Tollen's reagent.</p>\n<p>Compound C is a cyclic hemiacetal (2-hydroxytetrahydrofuran), so it gives a positive Tollen's test.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q65",
+      "number": 65,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Alcohols, Phenols & Ethers",
+      "subtopic": "Acetylation & Counting -OH Groups",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "A hydroxy compound (X) with molar mass $122\\text{ g mol}^{-1}$ is acetylated with acetic anhydride, using a large excess of the reagent ensuring complete acetylation of all hydroxyl groups. The product obtained has a molar mass of $290\\text{ g mol}^{-1}$. The number of hydroxyl groups present in compound (X) is:",
+      "options": [
+        "$3$",
+        "$5$",
+        "$2$",
+        "$4$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Acetylation of each $-\\ce{OH}$ group replaces $\\ce{H}$ ($1\\text{ g mol}^{-1}$) with $-\\ce{COCH3}$ ($43\\text{ g mol}^{-1}$), increasing the molar mass by $42\\text{ g mol}^{-1}$ per $-\\ce{OH}$ group.</p>\n$$n = \\frac{290 - 122}{42} = \\frac{168}{42} = 4$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q66",
+      "number": 66,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Chemical Kinetics",
+      "subtopic": "Arrhenius Equation & Catalyst",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "At $27^\\circ\\mathrm{C}$ in presence of a catalyst, activation energy of a reaction is lowered by $10\\text{ kJ mol}^{-1}$. The logarithm of ratio of $\\dfrac{k\\text{ (catalysed)}}{k\\text{ (uncatalysed)}}$ is ______ (Consider that the frequency factor for both the reactions is same)",
+      "options": [
+        "$17.41$",
+        "$1.741$",
+        "$3.482$",
+        "$0.1741$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>From the Arrhenius equation with identical pre-exponential factor $A$ and $T = 300\\text{ K}$:</p>\n$$\\log_{10}\\frac{k_{\\text{cat}}}{k_{\\text{uncat}}} = \\frac{E_a - E_a'}{2.303 RT} = \\frac{10000}{2.303 \\times 8.314 \\times 300} \\approx \\frac{10000}{5744.1} \\approx 1.741$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q67",
+      "number": 67,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Haloalkanes & Haloarenes",
+      "subtopic": "Bond Strength & SN1 Racemisation",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "Given below are two statements:<br/>\n<strong>Statement I:</strong> 'C–Cl' bond is stronger in $\\ce{CH2=CH-Cl}$ than $\\ce{CH3-CH2-Cl}$.<br/>\n<strong>Statement II:</strong> The given optically active molecule, <img src='data:image/webp;base64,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' alt='Optically active Ph-C(Cl)(Me)(Et) molecule' style='max-width:140px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' /> on hydrolysis gives a solution that can rotate the plane polarized light.<br/>\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Statement I is false but Statement II is true",
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>In Statement I, vinyl chloride ($\\ce{CH2=CH-Cl}$) exhibits resonance creating partial double-bond character in the $\\ce{C-Cl}$ bond, making it stronger than in ethyl chloride. Thus Statement I is true.</p>\n<p>In Statement II, the tertiary benzylic halide undergoes $\\mathrm{S_N1}$ hydrolysis via a planar carbocation, yielding a racemic mixture ($\\pm$) that is optically inactive and does not rotate plane-polarized light. Thus Statement II is false.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q68",
+      "number": 68,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Alcohols, Phenols & Ethers",
+      "subtopic": "Acidity Test with Na and NaHCO3",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Consider the following two reactions A and B:<img src='data:image/webp;base64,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' alt='Phenol + Na -> gas x; Benzoic acid + NaHCO3 -> gas y' style='max-width:520px;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />Numerical value of $[\\text{molar mass of } x + \\text{molar mass of } y]$ is ______.",
+      "options": [
+        "$4$",
+        "$88$",
+        "$46$",
+        "$160$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Phenol reacts with $\\ce{Na}$ to liberate hydrogen gas ($\\ce{H2}$), so $x = \\ce{H2}$ (molar mass $2\\text{ g mol}^{-1}$).</p>\n<p>Benzoic acid reacts with $\\ce{NaHCO3}$ to liberate carbon dioxide gas ($\\ce{CO2}$), so $y = \\ce{CO2}$ (molar mass $44\\text{ g mol}^{-1}$).</p>\n$$M_x + M_y = 2 + 44 = 46$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q69",
+      "number": 69,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "General Organic Chemistry",
+      "subtopic": "Carbanion Stability",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "Arrange the following carbanions in the decreasing order of stability:<br/>\nI. $p\\text{-}\\ce{Br-C6H4-\\overset{\\ominus}{C}H2}$<br/>\nII. $\\ce{C6H5-\\overset{\\ominus}{C}H2}$<br/>\nIII. $p\\text{-}\\ce{CH3O-C6H4-\\overset{\\ominus}{C}H2}$<br/>\nIV. $p\\text{-}\\ce{CHO-C6H4-\\overset{\\ominus}{C}H2}$<br/>\nV. $p\\text{-}\\ce{CH3-C6H4-\\overset{\\ominus}{C}H2}$<br/>\nChoose the correct answer from the options given below:",
+      "options": [
+        "I > II > IV > V > III",
+        "I > IV > II > V > III",
+        "IV > I > II > V > III",
+        "IV > II > I > III > V"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Carbanions are stabilized by electron-withdrawing groups ($-M, -I$) and destabilized by electron-donating groups ($+M, +I$).</p>\n<p>IV ($-\\ce{CHO}$, strong $-M$) is most stable, followed by I ($-\\ce{Br}$, net $-I$), II ($-\\ce{H}$, reference), V ($-\\ce{CH3}$, $+I$/hyperconjugation), and III ($-\\ce{OCH3}$, strong $+M$).</p>\n<p>Hence the decreasing stability order is $\\mathrm{IV > I > II > V > III}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q70",
+      "number": 70,
+      "sectionId": "chem-a",
+      "type": "mcq",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Periodic Classification",
+      "subtopic": "Metallic Character & Ionic Radius",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "Given below are two statements:<br/>\n<strong>Statement I:</strong> $\\ce{K} > \\ce{Mg} > \\ce{Al} > \\ce{B}$ is the correct order in terms of metallic character.<br/>\n<strong>Statement II:</strong> Atomic radius is always greater than the ionic radius for any element.<br/>\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is false but Statement II is true",
+        "Statement I is true but Statement II is false"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Metallic character decreases across a period and increases down a group, so $\\ce{K > Mg > Al > B}$ is correct (Statement I is true).</p>\n<p>Statement II is false because the radius of an anion (e.g., $\\ce{Cl-}$) is greater than the atomic radius of its parent neutral atom ($\\ce{Cl}$).</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q71",
+      "number": 71,
+      "sectionId": "chem-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Electrochemistry",
+      "subtopic": "Faraday's Laws & Oxygen Evolution",
+      "difficulty": "hard",
+      "idealTimeSec": 180,
+      "questionHtml": "Electricity is passed through an acidic solution of $\\ce{Cu^2+}$ till all the $\\ce{Cu^2+}$ was exhausted, leading to the deposition of $300\\text{ mg}$ of $\\ce{Cu}$ metal. However, a current of $600\\text{ mA}$ was continued to pass through the same solution for another $28$ minutes by keeping the total volume of the solution fixed at $200\\text{ mL}$. The total volume of oxygen evolved at STP during the entire process is ______ $\\mathrm{mL}$. (Nearest integer)<br/>[Given: $\\ce{Cu^2+(aq) + 2e- -> Cu(s)}\\; E^\\circ_{\\text{red}} = +0.34\\text{ V}$; $\\ce{O2(g) + 4H+ + 4e- -> 2H2O}\\; E^\\circ_{\\text{red}} = +1.23\\text{ V}$; Molar mass of $\\ce{Cu} = 63.54\\text{ g mol}^{-1}$; Molar mass of $\\ce{O2} = 32\\text{ g mol}^{-1}$; Faraday Constant $= 96500\\text{ C mol}^{-1}$; Molar volume at STP $= 22.4\\text{ L}$]",
+      "correctAnswer": 111,
+      "tolerance": 1,
+      "solutionHtml": "<p>At the anode, $\\ce{O2}$ is evolved continuously during both stages ($2\\ce{H2O} \\to \\ce{O2} + 4\\ce{H+} + 4e^-$). Thus total moles of $\\ce{O2}$ equals $\\dfrac{1}{4}$ of total moles of electrons passed.</p>\n<p>Stage 1 (depositing $0.300\\text{ g}$ of $\\ce{Cu}$):</p>\n$$n_{e,1} = 2 \\times \\frac{0.300}{63.54} \\approx 0.009443\\text{ mol}$$\n<p>Stage 2 ($I = 0.6\\text{ A}$ for $t = 28 \\times 60 = 1680\\text{ s}$):</p>\n$$n_{e,2} = \\frac{I t}{F} = \\frac{0.6 \\times 1680}{96500} = \\frac{1008}{96500} \\approx 0.010446\\text{ mol}$$\n<p>Total moles of $\\ce{O2}$ evolved:</p>\n$$n_{\\ce{O2}} = \\frac{n_{e,1} + n_{e,2}}{4} = \\frac{0.019889}{4} \\approx 0.004972\\text{ mol}$$\n<p>Volume of $\\ce{O2}$ at STP:</p>\n$$V_{\\ce{O2}} = 0.004972 \\times 22400\\text{ mL} \\approx 111.4\\text{ mL} \\approx 111\\text{ mL}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q72",
+      "number": 72,
+      "sectionId": "chem-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Ionic Equilibrium",
+      "subtopic": "Selective Precipitation of Sulphides",
+      "difficulty": "medium",
+      "idealTimeSec": 120,
+      "questionHtml": "Consider two Group IV metal ions $\\ce{X^2+}$ and $\\ce{Y^2+}$. A solution containing $0.01\\text{ M}$ $\\ce{X^2+}$ and $0.01\\text{ M}$ $\\ce{Y^2+}$ is saturated with $\\ce{H2S}$. The pH at which the metal sulphide $\\ce{YS}$ will form as a precipitate is ______ (Nearest integer).<br/>(Given: $K_{sp}(\\ce{XS}) = 1 \\times 10^{-22}$ at $25^\\circ\\mathrm{C}$, $K_{sp}(\\ce{YS}) = 4 \\times 10^{-16}$ at $25^\\circ\\mathrm{C}$, $[\\ce{H2S}] = 0.1\\text{ M}$ in solution, $K_{a1} \\times K_{a2}(\\ce{H2S}) = 1.0 \\times 10^{-21}$, $\\log 2 = 0.30, \\log 3 = 0.48, \\log 5 = 0.70$)",
+      "correctAnswer": 4,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>For $\\ce{YS}$ to just start precipitating with $[\\ce{Y^2+}] = 0.01\\text{ M}$:</p>\n$$[\\ce{S^2-}] = \\frac{K_{sp}(\\ce{YS})}{[\\ce{Y^2+}]} = \\frac{4 \\times 10^{-16}}{10^{-2}} = 4 \\times 10^{-14}\\text{ M}$$\n<p>Using the overall dissociation of $\\ce{H2S}$:</p>\n$$K_{a1}K_{a2} = \\frac{[\\ce{H+}]^2 [\\ce{S^2-}]}{[\\ce{H2S}]} \\implies 10^{-21} = \\frac{[\\ce{H+}]^2 (4 \\times 10^{-14})}{0.1}$$\n$$[\\ce{H+}]^2 = 2.5 \\times 10^{-9} = 25 \\times 10^{-10} \\implies [\\ce{H+}] = 5 \\times 10^{-5}\\text{ M}$$\n<p>Taking the negative logarithm:</p>\n$$\\mathrm{pH} = 5 - \\log 5 = 5 - 0.70 = 4.3 \\approx 4$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q73",
+      "number": 73,
+      "sectionId": "chem-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Atomic Structure",
+      "subtopic": "Hydrogen Spectral Lines Ratio",
+      "difficulty": "easy",
+      "idealTimeSec": 45,
+      "questionHtml": "The hydrogen spectrum consists of several spectral lines in Lyman series ($L_1, L_2, L_3 \\ldots$; $L_1$ has lowest energy among Lyman series). Similarly it consists of several spectral lines in Balmer series ($B_1, B_2, B_3 \\ldots$; $B_1$ has lowest energy among Balmer lines). The energy of $L_1$ is $x$ times the energy of $B_1$. The value of $x$ is ______ $\\times 10^{-1}$. (Nearest integer)",
+      "correctAnswer": 54,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>The lowest-energy line of the Lyman series is $n = 2 \\to 1$, and of the Balmer series is $n = 3 \\to 2$:</p>\n$$\\frac{E(L_1)}{E(B_1)} = \\frac{\\frac{1}{1^2} - \\frac{1}{2^2}}{\\frac{1}{2^2} - \\frac{1}{3^2}} = \\frac{3/4}{5/36} = \\frac{27}{5} = 5.4 = 54 \\times 10^{-1}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q74",
+      "number": 74,
+      "sectionId": "chem-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Quantitative Analysis",
+      "subtopic": "Dumas Method for Nitrogen",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "In Dumas method for estimation of nitrogen, $0.50\\text{ g}$ of an organic compound gave $70\\text{ mL}$ of nitrogen collected at $300\\text{ K}$ and $715\\text{ mm}$ pressure. The percentage of nitrogen in the organic compound is ______ $\\%$. (Aqueous tension at $300\\text{ K}$ is $15\\text{ mm}$).",
+      "correctAnswer": 15,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Pressure of dry $\\ce{N2}$ gas is $P = 715 - 15 = 700\\text{ mm Hg}$. Convert volume to STP:</p>\n$$V_0 = \\frac{P V T_0}{P_0 T} = \\frac{700 \\times 70 \\times 273}{760 \\times 300} \\approx 58.67\\text{ mL}$$\n<p>Mass of $\\ce{N2}$ gas:</p>\n$$m_{\\ce{N2}} = \\frac{28 \\times 58.67}{22400} \\approx 0.0733\\text{ g}$$\n<p>Percentage of nitrogen:</p>\n$$\\%\\mathrm{N} = \\frac{0.0733}{0.50} \\times 100 \\approx 14.67\\% \\approx 15\\%$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    },
+    {
+      "id": "q75",
+      "number": 75,
+      "sectionId": "chem-b",
+      "type": "numerical",
+      "pyqTag": "JEE Main 24 Jan 2026 (Shift 1)",
+      "chapter": "Redox Reactions",
+      "subtopic": "Electron Transfer with Acidified K2Cr2O7",
+      "difficulty": "easy",
+      "idealTimeSec": 60,
+      "questionHtml": "$X$ and $Y$ are the number of electrons involved, respectively during the oxidation of $\\ce{I-}$ to $\\ce{I2}$ and $\\ce{S^2-}$ to $\\ce{S}$ by acidified $\\ce{K2Cr2O7}$. The value of $X + Y$ is ______.",
+      "correctAnswer": 12,
+      "tolerance": 0.01,
+      "solutionHtml": "<p>One mole of $\\ce{Cr2O7^2-}$ in acidic medium accepts $6$ electrons ($\\ce{Cr2O7^2- + 14H+ + 6e- -> 2Cr^3+ + 7H2O}$).</p>\n<p>In the balanced oxidation of $\\ce{I-}$ to $\\ce{I2}$: $\\ce{Cr2O7^2- + 14H+ + 6I- -> 2Cr^3+ + 3I2 + 7H2O}$, involving $X = 6$ electrons.</p>\n<p>In the balanced oxidation of $\\ce{S^2-}$ to $\\ce{S}$: $\\ce{Cr2O7^2- + 14H+ + 3S^2- -> 2Cr^3+ + 3S + 7H2O}$, involving $Y = 6$ electrons.</p>\n$$X + Y = 6 + 6 = 12$$",
+      "videoUrl": "https://www.youtube.com/watch?v=LfsXwA-UNvo"
+    }
+  ]
+}
