@@ -1,0 +1,701 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "phy12-u5-optics",
+  "title": "Class 12 Physics Unit 5: Ray & Wave Optics",
+  "subject": "Physics",
+  "tags": [
+    "Class 12",
+    "JEE Main",
+    "JEE Adv",
+    "Unit 5",
+    "Ray Optics",
+    "Wave Optics",
+    "Optical Instruments"
+  ],
+  "version": 1,
+  "chapters": [
+    {
+      "id": "ray-optics-instruments",
+      "title": "Ray Optics & Optical Instruments",
+      "subtopics": [
+        "Plane & Spherical Mirrors",
+        "Refraction, Slabs & Total Internal Reflection",
+        "Thin Lenses, Combinations & Silvered Lens",
+        "Prisms & Optical Instruments"
+      ]
+    },
+    {
+      "id": "wave-optics",
+      "title": "Wave Optics",
+      "subtopics": [
+        "Huygens' Principle, Coherence & Superposition",
+        "YDSE, Slab Shift, White Light & Thin Film",
+        "Single-Slit Diffraction & Resolving Power",
+        "Polarization, Malus's Law, Brewster's Law & Doppler"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "ray-01",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Reflection Vector, Deviation & Mirror Rotation",
+      "type": "formula",
+      "prompt": "Plane mirror se reflection ka vector form $\\hat{r}$, deviation $\\delta$, aur mirror ko $\\theta$ rotate karne par reflected ray kitna ghoomti hai?",
+      "hint": "Mirror $\\theta \\implies$ Reflected ray $2\\theta$ same sense mein!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"24\" y1=\"64\" x2=\"144\" y2=\"64\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n<line x1=\"84\" y1=\"12\" x2=\"84\" y2=\"64\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n<line x1=\"36\" y1=\"18\" x2=\"84\" y2=\"64\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<line x1=\"84\" y1=\"64\" x2=\"132\" y2=\"18\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"66\" y=\"34\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">i</text>\n<text x=\"98\" y=\"34\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">r=i</text>\n<text x=\"196\" y=\"32\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">δ = π - 2i</text>\n<text x=\"196\" y=\"54\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Mirror θ ⇒ Ray 2θ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\hat{r} = \\hat{i} - 2(\\hat{i}\\cdot\\hat{n})\\hat{n}, \\qquad \\delta = \\pi - 2i, \\qquad \\theta_{\\text{mirror}} \\implies 2\\theta_{\\text{ray}}$$</div>",
+      "yaadRakhna": "Do mirrors angle $\\theta$ par hon toh 2 reflections ke baad net deviation $\\delta = 360^\\circ - 2\\theta$ (independent of $i$!)."
+    },
+    {
+      "id": "ray-02",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Image Velocity in Plane Mirror",
+      "type": "formula",
+      "prompt": "Plane mirror ($v_M$) ke saamne object ($v_O$) chal raha hai — Image velocity $v_I$ ($\\perp$ aur $\\parallel$ components)?",
+      "hint": "Parallel component SAME; perpendicular mein $v_{I\\perp} + v_{O\\perp} = 2v_{M\\perp}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"120\" y1=\"10\" x2=\"120\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n<circle cx=\"56\" cy=\"40\" r=\"6\" fill=\"#1d4ed8\"/>\n<line x1=\"64\" y1=\"40\" x2=\"96\" y2=\"40\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<polygon points=\"98,40 92,37 92,43\" fill=\"#1d4ed8\"/>\n<text x=\"56\" y=\"26\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">O (v_O)</text>\n<circle cx=\"184\" cy=\"40\" r=\"6\" fill=\"#dc2626\"/>\n<line x1=\"176\" y1=\"40\" x2=\"144\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<polygon points=\"142,40 148,37 148,43\" fill=\"#dc2626\"/>\n<text x=\"184\" y=\"26\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">I (v_I)</text>\n<text x=\"120\" y=\"79\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">v_I⊥ = 2v_M⊥ - v_O⊥  |  v_I∥ = v_O∥</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$v_{I\\perp} = 2v_{M\\perp} - v_{O\\perp}, \\qquad v_{I\\parallel} = v_{O\\parallel}$$</div>",
+      "yaadRakhna": "Direction signs carefully rakho — mirror stationary ($v_M = 0$) ho toh $v_{I\\perp} = -v_{O\\perp}$."
+    },
+    {
+      "id": "ray-03",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Images by Two Inclined Mirrors",
+      "type": "formula",
+      "prompt": "Do plane mirrors angle $\\theta$ par rakhe hain ($m = 360^\\circ/\\theta$) — total images kitni banengi?",
+      "hint": "Even pe hamesha $m-1$; Odd pe symmetric vs asymmetric check karo!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"34\" y1=\"64\" x2=\"112\" y2=\"64\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n<line x1=\"34\" y1=\"64\" x2=\"78\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n<text x=\"58\" y=\"56\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n<circle cx=\"80\" cy=\"44\" r=\"4\" fill=\"#1d4ed8\"/>\n<text x=\"168\" y=\"28\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">m = 360°/θ even → m-1</text>\n<text x=\"168\" y=\"48\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">m odd, sym → m-1</text>\n<text x=\"168\" y=\"68\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">m odd, asym → m</text>\n</svg></div><p><strong>•</strong> $m$ even $\\implies m - 1$ | $m$ odd &amp; on bisector $\\implies m - 1$ | $m$ odd &amp; asymmetric $\\implies m$.</p>",
+      "yaadRakhna": "Saari images ek <strong>circle</strong> par lie karti hain jiska center mirror intersection point hota hai!"
+    },
+    {
+      "id": "ray-04",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Minimum Plane Mirror Height",
+      "type": "formula",
+      "prompt": "Height $H$ ka insaan apni full image dekhne ke liye vs peeche ki height $H$ wall dekhne ke liye minimum mirror height?",
+      "hint": "Distance se independent ($H/2$); back wall ke liye midway pe $H/3$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"104\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"66\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Full Self Image</text>\n<text x=\"66\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">h_min = H / 2</text>\n\n<rect x=\"132\" y=\"12\" width=\"104\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"184\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Full Back Wall (mid)</text>\n<text x=\"184\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">h_min = H / 3</text>\n</svg></div><p><strong>•</strong> Full self-image: $\\frac{H}{2}$ (distance-independent) | Back wall (man at center): $\\frac{H}{3}$.</p>",
+      "yaadRakhna": "Mirror ka bottom edge floor se eye-level ke half height par hona chahiye."
+    },
+    {
+      "id": "ray-05",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Spherical Mirror Formula & Magnification",
+      "type": "formula",
+      "prompt": "Spherical Mirror formula, Sign Convention, aur Transverse Magnification $m$ ($u, v, f$ forms)?",
+      "hint": "Incident light direction = $+$; Concave $f = -$, Convex $f = +$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"16\" y1=\"46\" x2=\"234\" y2=\"46\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n<path d=\"M 164 12 Q 180 46 164 80\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.6\"/>\n<circle cx=\"172\" cy=\"46\" r=\"2.5\" fill=\"#1e293b\"/>\n<text x=\"176\" y=\"58\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">P</text>\n<circle cx=\"122\" cy=\"46\" r=\"2.5\" fill=\"#dc2626\"/>\n<text x=\"122\" y=\"60\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">F</text>\n<circle cx=\"72\" cy=\"46\" r=\"2.5\" fill=\"#1d4ed8\"/>\n<text x=\"72\" y=\"60\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">C</text>\n<line x1=\"36\" y1=\"22\" x2=\"108\" y2=\"22\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<polygon points=\"110,22 103,19 103,25\" fill=\"#15803d\"/>\n<text x=\"72\" y=\"16\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">+ve (incident dir)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}, \\qquad f = \\frac{R}{2}, \\qquad m = -\\frac{v}{u} = \\frac{f}{f - u} = \\frac{f - v}{f}$$</div>",
+      "yaadRakhna": "Real object ke liye $m < 0 \\implies$ Real &amp; Inverted; $m > 0 \\implies$ Virtual &amp; Erect!"
+    },
+    {
+      "id": "ray-06",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Concave vs Convex Mirror (Master Table)",
+      "type": "formula",
+      "prompt": "Concave aur Convex mirror mein Real object ke liye Image nature aur magnification $m$?",
+      "hint": "Convex mirror hamesha Virtual, Erect, Diminished ($0 < m < 1$) banata hai!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.86em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Mirror / Pos</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Image Pos</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Nature &amp; Size</th></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Concave: $u > 2f$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Between $F$ &amp; $C$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Real, Inv, Diminished</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Concave: $F < u < C$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Beyond $C$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Real, Inv, Magnified</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Concave: $u < F$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Behind mirror</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Virtual, Erect, Magnified</strong></td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Convex (any $u$)</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Between $P$ &amp; $F$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Virtual, Erect, Diminished</strong></td></tr></table>",
+      "yaadRakhna": "Virtual + Magnified = Concave mirror; Virtual + Diminished = Convex mirror!"
+    },
+    {
+      "id": "ray-07",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Longitudinal Magnification & Image Velocity (Mirror)",
+      "type": "formula",
+      "prompt": "Spherical mirror mein chhote axial rod ka Longitudinal Magnification $m_L$ aur Image Velocity $v_I$ (along axis vs $\\perp$)?",
+      "hint": "Mirror formula differentiate karo: $dv/dt = -(v^2/u^2)(du/dt)$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"48\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"10\" font-weight=\"700\">Mirror: v_I∥ = -m² v_O∥   (m_L = -m²)</text>\n<text x=\"120\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Note: v_I &amp; v_O are relative to mirror!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$m_L = \\frac{dv}{du} = -m^2, \\qquad v_{I/M,\\parallel} = -m^2 v_{O/M,\\parallel}, \\qquad v_{I,\\perp} = m\\,v_{O,\\perp}$$</div>",
+      "yaadRakhna": "Mirror mein object aur image axis ke along hamesha <strong>OPPOSITE</strong> direction mein chalte hain ($-m^2$)!"
+    },
+    {
+      "id": "ray-08",
+      "chapterId": "ray-optics-instruments",
+      "topic": "1/v vs 1/u Graph & Newton's Formula",
+      "type": "formula",
+      "prompt": "Mirror ke liye $1/v$ vs $1/u$ graph ka slope & intercepts + Newton's formula ($x_1, x_2$ from focus $F$)?",
+      "hint": "Distances focus $F$ se measure hon toh $x_1 x_2 = f^2$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"54\" x2=\"112\" y2=\"54\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"66\" y1=\"10\" x2=\"66\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"30\" y1=\"54\" x2=\"66\" y2=\"18\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"66\" y=\"88\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">1/v vs 1/u (slope -1)</text>\n\n<rect x=\"132\" y=\"18\" width=\"106\" height=\"54\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"185\" y=\"38\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"10\" font-weight=\"700\">Newton's Formula</text>\n<text x=\"185\" y=\"58\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">x₁ · x₂ = f²</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$x_1 x_2 = f^2 \\quad (x_1, x_2 \\text{ measured from } F), \\qquad \\text{Graph } \\frac{1}{v}\\text{ vs }\\frac{1}{u}: \\text{slope} = -1, \\text{ int} = \\frac{1}{f}$$</div>",
+      "yaadRakhna": "Newton's formula mirror aur thin lens dono ke liye lagta hai (bas $x_1, x_2$ focus se naapna!)."
+    },
+    {
+      "id": "ray-09",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Half-Covered Mirror or Lens Trap",
+      "type": "trap",
+      "prompt": "Convex lens ya concave mirror ka aadha hissa black paper se dhak diya — kya aadhi image gayab ho jayegi?",
+      "hint": "NAHI! Poori image banegi, bas brightness/intensity aadhi ho jayegi!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>COMPLETE image banegi!</strong> Focal length $f$ &amp; position SAME; sirf <strong>Intensity $\\propto \\text{Exposed Area}$</strong> kam ho jati hai!</div>",
+      "yaadRakhna": "Aperture radius $R/2$ dhakne par exposed area $= \\pi R^2 - \\pi(R/2)^2 = \\frac{3}{4}A \\implies I' = \\frac{3}{4}I$!"
+    },
+    {
+      "id": "ray-10",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Snell's Law & Optical Path",
+      "type": "formula",
+      "prompt": "Snell's Law, Refraction mein Frequency/Wavelength/Speed ka change, aur Optical Path $\\Delta_{\\text{opt}}$?",
+      "hint": "Refraction mein Frequency $f$ NEVER changes!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"20\" y=\"44\" width=\"190\" height=\"38\" fill=\"#dbeafe\" stroke=\"none\"/>\n<line x1=\"20\" y1=\"44\" x2=\"210\" y2=\"44\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n<line x1=\"115\" y1=\"8\" x2=\"115\" y2=\"82\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n<line x1=\"64\" y1=\"12\" x2=\"115\" y2=\"44\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<line x1=\"115\" y1=\"44\" x2=\"146\" y2=\"78\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"98\" y=\"26\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">i (μ₁)</text>\n<text x=\"128\" y=\"68\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">r (μ₂)</text>\n<text x=\"176\" y=\"28\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">μ₁sin i = μ₂sin r</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\mu_1\\sin i = \\mu_2\\sin r, \\qquad \\frac{\\mu_2}{\\mu_1} = \\frac{v_1}{v_2} = \\frac{\\lambda_1}{\\lambda_2}, \\qquad \\Delta_{\\text{opt}} = \\mu t$$</div>",
+      "yaadRakhna": "Ray bends <strong>towards normal</strong> (Rarer $\\to$ Denser) aur <strong>away from normal</strong> (Denser $\\to$ Rarer)."
+    },
+    {
+      "id": "ray-11",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Apparent Depth (Single & Multi-Slab)",
+      "type": "formula",
+      "prompt": "Normal viewing par Apparent Depth ($d_{\\text{app}}$) aur $n$ parallel layers ($d_i, \\mu_i$) ka total apparent depth?",
+      "hint": "Observer jis medium mein hai uska $\\mu_{\\text{obs}}$ upar aata hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"26\" y=\"28\" width=\"110\" height=\"50\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<circle cx=\"81\" cy=\"70\" r=\"4\" fill=\"#1e293b\"/>\n<text x=\"94\" y=\"73\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">O (d)</text>\n<circle cx=\"81\" cy=\"52\" r=\"4\" fill=\"#dc2626\"/>\n<text x=\"94\" y=\"55\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">I (d/μ)</text>\n<text x=\"188\" y=\"42\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">d_app = d / μ_rel</text>\n<text x=\"188\" y=\"62\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Multi: Σ (d_i / μ_i)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$d_{\\text{app}} = d\\,\\frac{\\mu_{\\text{obs}}}{\\mu_{\\text{obj}}}, \\qquad d_{\\text{app, multi}} = \\sum \\frac{d_i}{\\mu_i}\\;(\\text{viewed from air})$$</div>",
+      "yaadRakhna": "Formula $\\frac{\\mu_{\\text{obs}}}{\\mu_{\\text{obj}}}$ yaad rakho — bird-fish dono automatically sahi aayenge!"
+    },
+    {
+      "id": "ray-12",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Glass Slab — Normal Shift & Lateral Shift",
+      "type": "formula",
+      "prompt": "Parallel glass slab ($\\mu, t$) ki wajah se Normal Shift $s$ (for normal rays) aur Lateral Shift $d$ (for oblique angle $i$)?",
+      "hint": "Normal shift $s$ slab ki position (distance from object) pe depend NAHI karta!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 108\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"82\" y=\"14\" width=\"52\" height=\"56\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"108\" y=\"46\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">μ, t</text>\n<circle cx=\"34\" cy=\"42\" r=\"4\" fill=\"#1e293b\"/>\n<text x=\"34\" y=\"58\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">O</text>\n<circle cx=\"52\" cy=\"42\" r=\"4\" fill=\"#dc2626\"/>\n<text x=\"52\" y=\"32\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">I</text>\n<text x=\"188\" y=\"34\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">s = t(1 - 1/μ)</text>\n<text x=\"188\" y=\"54\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Shift along ray!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$s = t\\left(1 - \\frac{1}{\\mu}\\right), \\qquad d_{\\text{lateral}} = \\frac{t\\sin(i - r)}{\\cos r} \\approx t\\,i\\left(1 - \\frac{1}{\\mu}\\right)$$</div>",
+      "yaadRakhna": "Slab ko object aur mirror/lens ke beech kahin bhi khiskao, shift $s = t(1-1/\\mu)$ hamesha incident ray ki direction mein SAME rehta hai!"
+    },
+    {
+      "id": "ray-13",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Bird-Fish Apparent Distance & Velocity",
+      "type": "process",
+      "prompt": "Paani ($\\mu$) ke upar bird ($h_B, v_B$) aur andar fish ($h_F, v_F$) — Bird ko fish kitni door/tez aur Fish ko bird kitni door/tez dikhegi?",
+      "hint": "Differentiate apparent distance directly to get apparent velocity!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Bird sees Fish</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">h_B + h_F / μ</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Fish sees Bird</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">h_F + μ h_B</text>\n</svg></div><p><strong>• Bird sees Fish:</strong> $y = h_B + \\frac{h_F}{\\mu} \\implies v_{\\text{app}} = v_B + \\frac{v_F}{\\mu}$.</p><p><strong>• Fish sees Bird:</strong> $y = h_F + \\mu h_B \\implies v_{\\text{app}} = v_F + \\mu v_B$.</p>",
+      "yaadRakhna": "Fish ko bird asli height se $\\mu$ times <strong>zyada upar</strong> aur $\\mu$ times <strong>zyada tez</strong> dikhti hai!"
+    },
+    {
+      "id": "ray-14",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Total Internal Reflection (TIR) & Critical Angle",
+      "type": "formula",
+      "prompt": "TIR ki 2 mandatory conditions aur Critical Angle $C$ ka formula?",
+      "hint": "Denser $\\to$ Rarer + $i > C$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"20\" y=\"42\" width=\"200\" height=\"36\" fill=\"#dbeafe\" stroke=\"none\"/>\n<line x1=\"20\" y1=\"42\" x2=\"220\" y2=\"42\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n<line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"78\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n<line x1=\"58\" y1=\"74\" x2=\"110\" y2=\"42\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<line x1=\"110\" y1=\"42\" x2=\"162\" y2=\"74\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"90\" y=\"64\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">i &gt; C</text>\n<text x=\"176\" y=\"24\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">sin C = μ_R / μ_D</text>\n<text x=\"176\" y=\"36\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Denser → Rarer!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\sin C = \\frac{\\mu_R}{\\mu_D} \\quad (\\text{Air: } \\sin C = \\frac{1}{\\mu})$$</div>",
+      "yaadRakhna": "Color order: $\\mu_V > \\mu_R \\implies C_{\\text{violet}} < C_{\\text{red}}$ (Violet pehle TIR karta hai, Red sabse baad mein!)."
+    },
+    {
+      "id": "ray-15",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Circle of Illuminance (Fish's View Cone)",
+      "type": "formula",
+      "prompt": "Paani ($\\mu$) mein depth $h$ par point source / fish hai — surface par bright circle ka Radius $R$ aur Area?",
+      "hint": "Cone half-angle $= C \\implies R = h\\tan C$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"24\" y=\"24\" width=\"192\" height=\"54\" fill=\"#dbeafe\" stroke=\"none\"/>\n<line x1=\"24\" y1=\"24\" x2=\"216\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<line x1=\"120\" y1=\"72\" x2=\"72\" y2=\"24\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<line x1=\"120\" y1=\"72\" x2=\"168\" y2=\"24\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<line x1=\"72\" y1=\"24\" x2=\"168\" y2=\"24\" stroke=\"#b45309\" stroke-width=\"3\"/>\n<text x=\"120\" y=\"16\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">R = h / √(μ² - 1)</text>\n<text x=\"120\" y=\"54\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">2C</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$R = h\\tan C = \\frac{h}{\\sqrt{\\mu^2 - 1}}, \\qquad \\text{Area} = \\frac{\\pi h^2}{\\mu^2 - 1}$$</div>",
+      "yaadRakhna": "Fraction of total light escaping $= \\frac{1 - \\cos C}{2}$ (solid angle $\\Omega = 2\\pi(1-\\cos C)$)."
+    },
+    {
+      "id": "ray-16",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Optical Fiber Acceptance Angle",
+      "type": "formula",
+      "prompt": "Optical fiber ($\\mu_{\\text{core}} > \\mu_{\\text{clad}}$) mein TIR ke liye air se maximum Acceptance Angle $i_{\\max}$?",
+      "hint": "Entry pe Snell's law + wall pe critical angle $C$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"64\" y=\"18\" width=\"160\" height=\"40\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n<rect x=\"64\" y=\"26\" width=\"160\" height=\"24\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<line x1=\"20\" y1=\"54\" x2=\"64\" y2=\"38\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<polyline points=\"64,38 114,26 164,50 214,26\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<text x=\"144\" y=\"13\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">sin i_max = √(μ_core² - μ_clad²)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\sin i_{\\max} = \\sqrt{\\mu_{\\text{core}}^2 - \\mu_{\\text{clad}}^2} \\quad (\\text{Numerical Aperture})$$</div>",
+      "yaadRakhna": "Agar fiber air mein nahi balki medium $\\mu_0$ mein ho toh $\\mu_0\\sin i_{\\max} = \\sqrt{\\mu_{\\text{core}}^2 - \\mu_{\\text{clad}}^2}$."
+    },
+    {
+      "id": "ray-17",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Refraction at Spherical Surface",
+      "type": "formula",
+      "prompt": "Spherical refracting surface ($\\mu_1 \\to \\mu_2$, radius $R$) ka image formula aur lateral magnification $m$?",
+      "hint": "$\\mu_2$ hamesha $v$ (refracted side) ke saath aur $\\mu_1$ hamesha $u$ (incident side) ke saath!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"42\" x2=\"220\" y2=\"42\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n<path d=\"M 118 12 Q 98 42 118 72\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n<text x=\"58\" y=\"28\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">μ₁ (u)</text>\n<text x=\"166\" y=\"28\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">μ₂ (v, R)</text>\n<text x=\"120\" y=\"79\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">μ₂/v - μ₁/u = (μ₂ - μ₁)/R</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{\\mu_2}{v} - \\frac{\\mu_1}{u} = \\frac{\\mu_2 - \\mu_1}{R}, \\qquad m = \\frac{\\mu_1 v}{\\mu_2 u}$$</div>",
+      "yaadRakhna": "Glass sphere ($R$) ke andar bubble dekhne wale saare JEE problems isi ek formula se 10 second mein solve hote hain!"
+    },
+    {
+      "id": "ray-18",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Porro Prisms (45°-90°-45°) & TIR Uses",
+      "type": "trap",
+      "prompt": "$45^\\circ$-$90^\\circ$-$45^\\circ$ glass prism ($\\mu = 1.5, C \\approx 42^\\circ$) ray ko $90^\\circ$ ya $180^\\circ$ bina intensity loss kaise turn karta hai?",
+      "hint": "Glass-air critical angle $42^\\circ < 45^\\circ \\implies$ 100% TIR!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>•</strong> $i = 45^\\circ > C \\approx 42^\\circ \\implies$ 100% TIR (mirrors se better kyunki zero absorption loss!).</p><p><strong>• Other TIR examples:</strong> Mirage, Sparkling diamond ($C \\approx 24.4^\\circ$), Optical fibers.</p></div>",
+      "yaadRakhna": "Agar $\\mu < \\sqrt{2} \\approx 1.414$ ho jaye toh $C > 45^\\circ \\implies$ TIR nahi hoga, ray refract ho jayegi!"
+    },
+    {
+      "id": "ray-19",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Lens Maker's Formula",
+      "type": "formula",
+      "prompt": "Medium $\\mu_m$ mein rakhe thin lens ($\\mu_L, R_1, R_2$) ka Lens Maker's Formula aur Equiconvex / Plano-convex shortcuts?",
+      "hint": "Equiconvex: $R_1 = +R, R_2 = -R$; Plano-convex: $R_2 = \\infty$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 58 14 Q 76 42 58 70 Q 40 42 58 14 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<text x=\"156\" y=\"30\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">1/f = (μ_L/μ_m - 1)(1/R₁ - 1/R₂)</text>\n<text x=\"156\" y=\"54\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Equiconvex: f = R / 2(μ-1)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{1}{f} = \\left(\\frac{\\mu_L}{\\mu_m} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$$</div><p><strong>• Equiconvex:</strong> $f = \\frac{R}{2(\\mu-1)}$ ($\\mu=1.5 \\implies f = R$) &nbsp;|&nbsp; <strong>Plano-convex:</strong> $f = \\frac{R}{\\mu-1}$ ($\\mu=1.5 \\implies f = 2R$).</p>",
+      "yaadRakhna": "Convex lens ko ulta (flip) karne se $f$ kabhi NAHI badalta!"
+    },
+    {
+      "id": "ray-20",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Thin Lens Formula, Magnification & Power",
+      "type": "formula",
+      "prompt": "Thin Lens equation, Magnification $m$, aur Power $P$ (Dioptre)?",
+      "hint": "Mirror mein $+$ tha, Lens mein $-$ hai ($\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$) aur $m = +\\frac{v}{u}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">1/v - 1/u = 1/f  |  m = +v/u = f/(f+u)</text>\n<text x=\"120\" y=\"49\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">P = 1 / f(m)  [+Convex, -Concave]</text>\n</svg></div><p><strong>•</strong> $m < 0 \\implies$ Real &amp; Inverted; $m > 0 \\implies$ Virtual &amp; Erect. Medium $\\mu_m$ mein $P = \\frac{\\mu_m}{f}$.</p>",
+      "yaadRakhna": "Power in Dioptre ke liye $f$ hamesha <strong>METERS</strong> mein rakhna ($P = 100/f_{\\text{cm}}$)!"
+    },
+    {
+      "id": "ray-21",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Lens Immersed in Liquid Trap",
+      "type": "formula",
+      "prompt": "Glass lens ($\\mu_L = 1.5$) ko paani ($\\mu_w = 4/3$) mein ya denser liquid ($\\mu_m > \\mu_L$) mein dubone par focal length $f$ &amp; nature?",
+      "hint": "Air bubble in water ($\\mu_L = 1 < \\mu_m = 1.33$) acts as DIVERGING lens!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Glass (1.5) in Water</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">f_w = 4 f_air</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">μ_m &gt; μ_L</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Nature FLIPS!</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Glass in Water:</strong> $f_w = \\mathbf{4\\,f_{\\text{air}}}$ (power $1/4$ ho jati hai).</p><p><strong>• $\\mu_m = \\mu_L$:</strong> $f = \\infty$ (invisible!). <strong>$\\mu_m > \\mu_L$:</strong> Convex $\\leftrightarrow$ Concave FLIPS!</p></div>",
+      "yaadRakhna": "Mirror ki focal length $f = R/2$ paani mein dubone par <strong>UNCHANGED</strong> rehti hai (sirf lens ki badalti hai)!"
+    },
+    {
+      "id": "ray-22",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Image Velocity in Thin Lens",
+      "type": "formula",
+      "prompt": "Thin lens mein object axis ke along $v_O$ se chal raha hai — Image velocity $v_I$?",
+      "hint": "Mirror mein $-m^2$ tha; Lens mein $+m^2$ (SAME direction!)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"10\" font-weight=\"700\">Lens: v_I∥ = +m² v_O∥   (SAME dir!)</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Mirror had -m²; Lens has +m²!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$v_{I/L,\\parallel} = +m^2 v_{O/L,\\parallel}, \\qquad v_{I,\\perp} = m\\,v_{O,\\perp}$$</div>",
+      "yaadRakhna": "Convex lens mein jab object lens ki taraf aata hai, toh real image lens se DOOR (same $+x$ direction mein) bhagti hai!"
+    },
+    {
+      "id": "ray-23",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Combination of Thin Lenses",
+      "type": "formula",
+      "prompt": "Do thin lenses ($f_1, f_2$) in contact vs separated by distance $d$ — Equivalent $F$, Power $P$, aur Magnification $m$?",
+      "hint": "Contact: powers add directly, magnifications multiply!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 46 14 Q 58 38 46 62 Q 34 38 46 14 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<path d=\"M 88 14 Q 100 38 88 62 Q 76 38 88 14 Z\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.6\"/>\n<line x1=\"46\" y1=\"68\" x2=\"88\" y2=\"68\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n<text x=\"67\" y=\"78\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">d</text>\n<text x=\"176\" y=\"32\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">1/F = 1/f₁ + 1/f₂ - d/f₁f₂</text>\n<text x=\"176\" y=\"54\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Contact (d=0): P = P₁ + P₂</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{1}{F} = \\frac{1}{f_1} + \\frac{1}{f_2} - \\frac{d}{f_1 f_2}, \\qquad P = P_1 + P_2 - d P_1 P_2, \\qquad m_{\\text{net}} = m_1 m_2$$</div>",
+      "yaadRakhna": "Separated lenses formula ($\\frac{1}{F} = \\frac{1}{f_1}+\\frac{1}{f_2}-\\frac{d}{f_1f_2}$) sirf <strong>parallel incident beam</strong> ke liye lagta hai!"
+    },
+    {
+      "id": "ray-24",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Cutting a Lens (Vertical vs Horizontal)",
+      "type": "formula",
+      "prompt": "Equiconvex lens ($f$) ko vertically (principal axis ke $\\perp$) vs horizontally (axis ke $\\parallel$) 2 halves mein cut kiya — naya $f'$ aur intensity?",
+      "hint": "Vertical cut = plano-convex ($2f$); Horizontal cut = aperture aadha ($f$ same)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 52 14 Q 70 40 52 66 Q 34 40 52 14 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<line x1=\"52\" y1=\"10\" x2=\"52\" y2=\"70\" stroke=\"#dc2626\" stroke-dasharray=\"3,2\" stroke-width=\"1.6\"/>\n<text x=\"52\" y=\"80\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Vertical: f → 2f</text>\n\n<path d=\"M 184 14 Q 202 40 184 66 Q 166 40 184 14 Z\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<line x1=\"158\" y1=\"40\" x2=\"210\" y2=\"40\" stroke=\"#dc2626\" stroke-dasharray=\"3,2\" stroke-width=\"1.6\"/>\n<text x=\"184\" y=\"80\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Horizontal: f SAME, I/2</text>\n</svg></div><p><strong>• Vertical cut:</strong> Each half has $f' = \\mathbf{2f}$, Intensity SAME.</p><p><strong>• Horizontal cut:</strong> Each half has $f' = \\mathbf{f}$ (SAME), Intensity $= \\mathbf{I/2}$.</p>",
+      "yaadRakhna": "Dono vertical halves ko wapas chipkao (chahe ek ulta ho!) $\\implies \\frac{1}{F} = \\frac{1}{2f} + \\frac{1}{2f} = \\frac{1}{f}$ (same $f$!)."
+    },
+    {
+      "id": "ray-25",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Silvered Lens (Lens + Mirror)",
+      "type": "formula",
+      "prompt": "Thin lens ($f_L$) ki ek surface silver kar di (mirror focal length $f_M$) — system kis tarah behave karta hai aur equivalent $F_{\\text{eq}}$?",
+      "hint": "Ray lens se 2 baar aur mirror se 1 baar pass hoti hai: $P_{\\text{eq}} = 2P_L + P_M$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 62 14 Q 78 40 62 66 Q 46 40 62 14 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<path d=\"M 64 14 Q 80 40 64 66\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.2\"/>\n<text x=\"158\" y=\"30\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Acts as MIRROR!</text>\n<text x=\"158\" y=\"52\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">1/F_eq = 1/f_M - 2/f_L</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$P_{\\text{eq}} = 2P_L + P_M \\implies \\frac{1}{F_{\\text{eq}}} = \\frac{1}{f_M} - \\frac{2}{f_L} \\quad (\\text{use mirror sign!})$$</div>",
+      "yaadRakhna": "Plane side silvered plano-convex lens ($f_M = \\infty$): $F_{\\text{eq}} = -f_L/2 = -\\frac{R}{2(\\mu-1)}$ (concave mirror!)."
+    },
+    {
+      "id": "ray-26",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Displacement Method (Convex Lens)",
+      "type": "formula",
+      "prompt": "Fixed object & screen (distance $D > 4f$) ke beech lens ki 2 sharp-image positions (separation $d$) — $f$, Object height $O$, aur $m_1 m_2$?",
+      "hint": "Dono positions conjugate ($u_1 = v_2$) hoti hain!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"42\" x2=\"230\" y2=\"42\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n<line x1=\"26\" y1=\"22\" x2=\"26\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n<line x1=\"224\" y1=\"16\" x2=\"224\" y2=\"68\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n<path d=\"M 88 18 Q 96 42 88 66 Q 80 42 88 18 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<path d=\"M 162 18 Q 170 42 162 66 Q 154 42 162 18 Z\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n<text x=\"125\" y=\"32\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">← d →</text>\n<text x=\"125\" y=\"76\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">f = (D² - d²)/4D  |  O = √(I₁I₂)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$f = \\frac{D^2 - d^2}{4D}, \\qquad O = \\sqrt{I_1 I_2}, \\qquad m_1 m_2 = 1, \\qquad \\frac{I_1}{I_2} = \\left(\\frac{D+d}{D-d}\\right)^2$$</div>",
+      "yaadRakhna": "Agar $D < 4f$ ho toh screen par ek bhi real image nahi banegi!"
+    },
+    {
+      "id": "ray-27",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Min Distance Between Object & Real Image",
+      "type": "trap",
+      "prompt": "Convex lens (focal length $f$) ke liye real object aur uski real image ke beech MINIMUM possible distance kitna hota hai?",
+      "hint": "Object at $2f \\implies$ Image at $2f$!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Convex Lens: $D_{\\min} = \\mathbf{4f}$</strong> (at $u = -2f, v = +2f$). &nbsp;|&nbsp; <strong>Concave Mirror: $D_{\\min} = \\mathbf{0}$</strong> (at $C$, $u = v = -2f$!).</div>",
+      "yaadRakhna": "Mirror mein object aur image dono same side ($C$) par coincide kar sakte hain ($D_{\\min} = 0$), lens mein opposite sides ($4f$)!"
+    },
+    {
+      "id": "ray-28",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Chromatic Aberration & Achromatic Doublet",
+      "type": "trap",
+      "prompt": "White light mein Violet aur Red ke focus alag kyun hote hain? Do contact lenses ko Achromatic (color-free) banane ki condition?",
+      "hint": "$\\mu_V > \\mu_R \\implies f_V < f_R$; achromatic ke liye ek convex + ek concave!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\text{Longitudinal CA} = f_R - f_V = \\omega f_Y, \\qquad \\text{Achromatic (contact): } \\frac{\\omega_1}{f_1} + \\frac{\\omega_2}{f_2} = 0$$</div>",
+      "yaadRakhna": "Spherical mirror mein <strong>ZERO chromatic aberration</strong> hota hai (kyunki reflection $\\lambda$ pe depend nahi karta)!"
+    },
+    {
+      "id": "ray-29",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Prism Equations & Deviation",
+      "type": "formula",
+      "prompt": "Prism (apex angle $A$) ke 2 fundamental equations aur Grazing Incidence / Emergence?",
+      "hint": "$r_1 + r_2 = A$ aur $\\delta = i + e - A$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 114\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<polygon points=\"56,74 114,14 172,74\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<text x=\"114\" y=\"32\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">A</text>\n<polyline points=\"20,56 76,46 152,46 212,60\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"42\" y=\"46\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">i</text>\n<text x=\"188\" y=\"48\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">e</text>\n<text x=\"114\" y=\"62\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">r₁ + r₂ = A</text>\n<text x=\"114\" y=\"86\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">δ = i + e - A</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$r_1 + r_2 = A, \\qquad \\delta = i + e - A$$</div>",
+      "yaadRakhna": "Maximum deviation hamesha grazing incidence ($i = 90^\\circ$) ya grazing emergence ($e = 90^\\circ$) par hota hai!"
+    },
+    {
+      "id": "ray-30",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Minimum Deviation in Prism & δ-i Graph",
+      "type": "formula",
+      "prompt": "Prism mein Minimum Deviation ($\\delta_m$) ki conditions, Prism Formula ($\\mu$), aur $\\delta$-$i$ graph?",
+      "hint": "Symmetric ray path: $i = e$, $r_1 = r_2 = A/2$, ray parallel to base!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"74\" x2=\"124\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<path d=\"M 38 18 Q 66 72 118 28\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<circle cx=\"67\" cy=\"48\" r=\"3\" fill=\"#dc2626\"/>\n<text x=\"67\" y=\"64\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">δ_m (i=e)</text>\n<text x=\"16\" y=\"18\" fill=\"#1e293b\" font-size=\"9.5\">δ</text>\n<text x=\"120\" y=\"86\" fill=\"#1e293b\" font-size=\"9.5\">i</text>\n<text x=\"184\" y=\"38\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">r₁ = r₂ = A/2</text>\n<text x=\"184\" y=\"58\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Ray ∥ base!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$i = e = \\frac{A + \\delta_m}{2}, \\qquad r_1 = r_2 = \\frac{A}{2}, \\qquad \\mu = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}$$</div>",
+      "yaadRakhna": "$\\delta$-$i$ curve asymmetric hota hai; kisi bhi $\\delta > \\delta_m$ ke liye 2 angles ($i_1, i_2$) milte hain jahan $i_1 + i_2 = A + \\delta$!"
+    },
+    {
+      "id": "ray-31",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Thin Prism, Dispersion & Dispersive Power ω",
+      "type": "formula",
+      "prompt": "Thin prism ($A < 10^\\circ$) ka Deviation $\\delta$, Angular Dispersion $\\theta$, aur Dispersive Power $\\omega$?",
+      "hint": "$\\omega$ sirf prism material ki property hai — angle $A$ se independent!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">Thin Prism: δ = (μ - 1)A</text>\n<text x=\"120\" y=\"49\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">ω = (μ_V - μ_R) / (μ_Y - 1)  [indep. of A!]</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\delta = (\\mu - 1)A, \\qquad \\theta = \\delta_V - \\delta_R = (\\mu_V - \\mu_R)A, \\qquad \\omega = \\frac{\\theta}{\\delta_Y} = \\frac{\\mu_V - \\mu_R}{\\mu_Y - 1}$$</div>",
+      "yaadRakhna": "Mean color hamesha <strong>Yellow</strong> ($\\mu_Y = \\frac{\\mu_V + \\mu_R}{2}$) liya jata hai!"
+    },
+    {
+      "id": "ray-32",
+      "chapterId": "ray-optics-instruments",
+      "topic": "No Emergence vs Always Emergence (Prism)",
+      "type": "trap",
+      "prompt": "Prism (angle $A$, critical angle $C$) se ray kabhi bahar NAHI niklegi ($A > ?$) vs hamesha bahar niklegi ($A \\le ?$)?",
+      "hint": "No emergence: $A > 2C$; Always emergence: $A \\le C$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">NO Emergence</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">A &gt; 2C</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">ALWAYS Emerges</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">A ≤ C</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• $A > 2C$:</strong> <strong>NO emergence</strong> for ANY $i$ (hamesha TIR!).</p><p><strong>• $A \\le C$:</strong> <strong>ALWAYS emerges</strong> for ALL $i \\in [0^\\circ, 90^\\circ]$.</p></div>",
+      "yaadRakhna": "$C < A < 2C$ mein emergence sirf tab hoti hai jab $i > i_{\\min}$ ($\\sin i_{\\min} = \\mu\\sin(A - C)$)!"
+    },
+    {
+      "id": "ray-33",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Combination of Two Thin Prisms",
+      "type": "formula",
+      "prompt": "Do thin prisms opposite sense mein rakhe hain — (1) Dispersion without Deviation ($\\delta_{\\text{net}}=0$), (2) Deviation without Dispersion ($\\theta_{\\text{net}}=0$)?",
+      "hint": "Net $\\delta = \\delta_1 - \\delta_2$; Net $\\theta = \\theta_1 - \\theta_2 = \\omega_1\\delta_1 - \\omega_2\\delta_2$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">No Deviation (δ=0)</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">(μ₁-1)A₁ = (μ₂-1)A₂</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">No Dispersion (θ=0)</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">ω₁δ₁ = ω₂δ₂</text>\n</svg></div><p><strong>• No Deviation:</strong> $(\\mu_1 - 1)A_1 = (\\mu_2 - 1)A_2 \\implies \\theta_{\\text{net}} = \\delta_1(\\omega_1 - \\omega_2)$.</p><p><strong>• No Dispersion:</strong> $(\\mu_{V1}-\\mu_{R1})A_1 = (\\mu_{V2}-\\mu_{R2})A_2 \\implies \\delta_{\\text{net}} = \\delta_1\\left(1 - \\frac{\\omega_1}{\\omega_2}\\right)$.</p>",
+      "yaadRakhna": "Crown + Flint glass prisms ko opposite rakh ke achromatic (no dispersion) ya direct-vision spectroscope (no deviation) banate hain!"
+    },
+    {
+      "id": "ray-34",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Simple Microscope",
+      "type": "formula",
+      "prompt": "Simple Microscope (1 convex lens, $f$) ki Magnifying Power $M$ — Relaxed eye (image at $\\infty$) vs Strained eye (image at $D = 25\\text{ cm}$)?",
+      "hint": "$D/f$ vs $1 + D/f$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Relaxed (∞): M = D / f</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Strained (D=25cm): M = 1 + D / f</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$M_{\\infty} = \\frac{D}{f}, \\qquad M_D = 1 + \\frac{D}{f} \\quad (D = 25\\text{ cm})$$</div>",
+      "yaadRakhna": "Agar eye lens se distance $a$ peeche ho toh $D$ ki jagah $(D - a)$ rakhna: $M_D = 1 + \\frac{D - a}{f}$."
+    },
+    {
+      "id": "ray-35",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Compound Microscope",
+      "type": "formula",
+      "prompt": "Compound Microscope ki Magnifying Power $M$ aur Tube Length $L$ (Relaxed eye $\\infty$ vs Near point $D$)?",
+      "hint": "$M = m_o \\times M_e$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 102\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 62 24 Q 70 40 62 56 Q 54 40 62 24 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"62\" y=\"70\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Obj (small f_o)</text>\n<path d=\"M 182 14 Q 194 40 182 66 Q 170 40 182 14 Z\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<text x=\"182\" y=\"76\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Eye (larger f_e)</text>\n<line x1=\"68\" y1=\"40\" x2=\"174\" y2=\"40\" stroke=\"#b45309\" stroke-dasharray=\"3,2\" stroke-width=\"1.4\"/>\n<text x=\"121\" y=\"33\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">L = v_o + u_e</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Relaxed ($\\infty$):</strong> $M = -\\frac{v_o}{u_o}\\left(\\frac{D}{f_e}\\right) \\approx -\\frac{L D}{f_o f_e}$, &nbsp; $L = v_o + f_e$</p><p><strong>• Near Point ($D$):</strong> $M = -\\frac{v_o}{u_o}\\left(1 + \\frac{D}{f_e}\\right)$, &nbsp; $L = v_o + u_e$</p></div>",
+      "yaadRakhna": "High magnification ke liye dono $f_o$ aur $f_e$ <strong>CHHOTE</strong> hone chahiye ($f_o < f_e$)!"
+    },
+    {
+      "id": "ray-36",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Astronomical Telescope",
+      "type": "formula",
+      "prompt": "Astronomical Refracting Telescope ki Magnifying Power $M$ aur Tube Length $L$ (Relaxed eye $\\infty$ vs Near point $D$)?",
+      "hint": "Normal adjustment ($\\infty$): $M = -f_o/f_e$, $L = f_o + f_e$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 102\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 62 12 Q 76 40 62 68 Q 48 40 62 12 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<text x=\"62\" y=\"77\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Obj (LARGE f_o)</text>\n<path d=\"M 182 24 Q 190 40 182 56 Q 174 40 182 24 Z\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<text x=\"182\" y=\"70\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Eye (small f_e)</text>\n<line x1=\"70\" y1=\"40\" x2=\"176\" y2=\"40\" stroke=\"#b45309\" stroke-dasharray=\"3,2\" stroke-width=\"1.4\"/>\n<text x=\"123\" y=\"33\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Relaxed: L = f_o + f_e</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Relaxed ($\\infty$):</strong> $M = -\\frac{f_o}{f_e}$, &nbsp; $L = f_o + f_e$</p><p><strong>• Near Point ($D$):</strong> $M = -\\frac{f_o}{f_e}\\left(1 + \\frac{f_e}{D}\\right)$, &nbsp; $L = f_o + u_e = f_o + \\frac{f_e D}{f_e + D}$</p></div>",
+      "yaadRakhna": "Telescope mein objective ka <strong>focal length $f_o$ BADA</strong> aur <strong>aperture BADA</strong> (zyada light + high resolving power) hota hai!"
+    },
+    {
+      "id": "ray-37",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Microscope vs Telescope (Master Table)",
+      "type": "trap",
+      "prompt": "Compound Microscope vs Astronomical Telescope — Objective vs Eyepiece focal lengths & aperture ka quick comparison?",
+      "hint": "Microscope mein dono chhote ($f_o < f_e$); Telescope mein $f_o \\gg f_e$!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.86em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Feature</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Compound Microscope</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Astronomical Telescope</th></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Focal lengths</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Both small ($f_o < f_e$)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>$f_o \\gg f_e$</strong></td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Larger Aperture</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Eyepiece</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Objective</strong></td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$M_\\infty$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$-LD / f_o f_e$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$-f_o / f_e$</td></tr></table>",
+      "yaadRakhna": "Reflecting telescope (Cassegrain) refracting se better hota hai kyunki usmein <strong>chromatic aberration ZERO</strong> aur light-weight mirror hota hai!"
+    },
+    {
+      "id": "ray-38",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Eye Defects (Myopia vs Hypermetropia)",
+      "type": "trap",
+      "prompt": "Myopia (near-sighted) aur Hypermetropia (far-sighted) ke liye kaunsa lens aur exact focal length formula?",
+      "hint": "Myopia: $u=-\\infty \\to v=-x_{\\text{far}}$; Hypermetropia: $u=-25\\text{ cm} \\to v=-x_{\\text{near}}$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Myopia (Concave):</strong> $f = -x_{\\text{far}}$ ($P < 0$).</p><p><strong>• Hypermetropia (Convex):</strong> $\\frac{1}{f} = \\frac{1}{D} - \\frac{1}{x_{\\text{near}}}$ ($P > 0$).</p></div>",
+      "yaadRakhna": "Astigmatism = Cylindrical lens; Presbyopia = Bifocal lens."
+    },
+    {
+      "id": "ray-39",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Cauchy's Formula & Rayleigh Scattering",
+      "type": "formula",
+      "prompt": "Refractive index ka $\\lambda$ ke saath relation (Cauchy) aur Sky blue / Sunset red kyun hota hai (Rayleigh)?",
+      "hint": "Short $\\lambda$ (Violet/Blue) sabse zyada refract aur sabse zyada scatter hoti hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\mu = A + \\frac{B}{\\lambda^2} \\;\\;(\\mu_V > \\mu_R), \\qquad I_{\\text{scattered}} \\propto \\frac{1}{\\lambda^4} \\;\\;(\\text{for } a \\ll \\lambda)$$</div>",
+      "yaadRakhna": "Clouds white isliye dikhte hain kyunki water droplets ka size $a \\gg \\lambda \\implies$ sab wavelengths equally scatter hoti hain!"
+    },
+    {
+      "id": "ray-40",
+      "chapterId": "ray-optics-instruments",
+      "topic": "Mirror vs Lens Quick Sign Check",
+      "type": "trap",
+      "prompt": "Mirror aur Lens formulas mein jo 3 sign flips exam mein galti karate hain, woh kaunse hain?",
+      "hint": "Formula sign, $m$ sign, aur $v_I$ sign!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.88em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Qty</th><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Spherical Mirror</th><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Thin Lens</th></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Formula</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\frac{1}{v} \\mathbf{+} \\frac{1}{u} = \\frac{1}{f}$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\frac{1}{v} \\mathbf{-} \\frac{1}{u} = \\frac{1}{f}$</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$m$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\mathbf{-}v/u$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\mathbf{+}v/u$</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$v_{I\\parallel}$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\mathbf{-}m^2 v_O$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\mathbf{+}m^2 v_O$</td></tr></table>",
+      "yaadRakhna": "Bas itna yaad rakho: Mirror = $(+, -, -)$; Lens = $(-, +, +)$!"
+    },
+    {
+      "id": "wav-01",
+      "chapterId": "wave-optics",
+      "topic": "Huygens' Principle & Wavefronts",
+      "type": "formula",
+      "prompt": "Point source, Line source aur Distant source ke Wavefronts? Ray aur Wavefront ke beech angle? Coherent sources kya hote hain?",
+      "hint": "Coherent = same frequency + CONSTANT phase difference!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"42\" cy=\"38\" r=\"10\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<circle cx=\"42\" cy=\"38\" r=\"20\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<text x=\"42\" y=\"72\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Point → Sphere</text>\n\n<line x1=\"120\" y1=\"16\" x2=\"120\" y2=\"58\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<line x1=\"134\" y1=\"16\" x2=\"134\" y2=\"58\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<line x1=\"148\" y1=\"16\" x2=\"148\" y2=\"58\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<text x=\"134\" y=\"72\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Far → Plane</text>\n\n<text x=\"208\" y=\"34\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Ray ⊥</text>\n<text x=\"208\" y=\"50\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Wavefront</text>\n</svg></div><p><strong>•</strong> Point $\\to$ Spherical | Line/Slit $\\to$ Cylindrical | Distant $\\to$ Plane. Rays hamesha wavefront ke <strong>$\\perp$</strong>.</p><p><strong>• Coherent:</strong> Same $f$ + <strong>constant $\\Delta\\phi$</strong> (2 independent bulbs NEVER coherent!).</p>",
+      "yaadRakhna": "Huygens' principle se Snell's law derive karne par $v_{\\text{denser}} < v_{\\text{rarer}}$ aata hai (Newton corpuscular ka ulta!)."
+    },
+    {
+      "id": "wav-02",
+      "chapterId": "wave-optics",
+      "topic": "Resultant Intensity in Interference",
+      "type": "formula",
+      "prompt": "Do coherent waves ($I_1, I_2$, phase diff $\\phi$) ke interference ka Resultant Intensity $I$? Aur jab $I_1 = I_2 = I_0$?",
+      "hint": "Equal sources: $I = 4I_0\\cos^2(\\phi/2)$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">I = I₁ + I₂ + 2√(I₁I₂) cosφ</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Equal I₀: I = 4 I₀ cos²(φ/2)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\phi, \\qquad I_1 = I_2 = I_0 \\implies I = 4I_0\\cos^2\\left(\\frac{\\phi}{2}\\right)$$</div>",
+      "yaadRakhna": "Phase diff aur Path diff relation: $\\phi = \\frac{2\\pi}{\\lambda}\\Delta x$!"
+    },
+    {
+      "id": "wav-03",
+      "chapterId": "wave-optics",
+      "topic": "Maxima/Minima & I_max / I_min Ratio",
+      "type": "formula",
+      "prompt": "Constructive (Bright) aur Destructive (Dark) interference ki $\\Delta x, \\phi$ conditions aur $I_{\\max}/I_{\\min}$ ratio?",
+      "hint": "$I_{\\max} = (\\sqrt{I_1} + \\sqrt{I_2})^2$, $I_{\\min} = (\\sqrt{I_1} - \\sqrt{I_2})^2$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Bright:</strong> $\\Delta x = n\\lambda$, $\\phi = 2n\\pi$ &nbsp;|&nbsp; <strong>Dark:</strong> $\\Delta x = (2n-1)\\frac{\\lambda}{2}$, $\\phi = (2n-1)\\pi$</p>$$\\frac{I_{\\max}}{I_{\\min}} = \\left(\\frac{A_1 + A_2}{A_1 - A_2}\\right)^2 = \\left(\\frac{\\sqrt{I_1} + \\sqrt{I_2}}{\\sqrt{I_1} - \\sqrt{I_2}}\\right)^2$$</div>",
+      "yaadRakhna": "Fringe visibility $V = \\frac{I_{\\max} - I_{\\min}}{I_{\\max} + I_{\\min}}$ ($V = 1$ max contrast jab $I_1 = I_2$!)."
+    },
+    {
+      "id": "wav-04",
+      "chapterId": "wave-optics",
+      "topic": "YDSE — Fringe Width β & Angular Width",
+      "type": "formula",
+      "prompt": "YDSE mein Path Difference $\\Delta x$, $n$-th Bright/Dark position $y_n$, Fringe Width $\\beta$, aur Angular Width $\\theta$?",
+      "hint": "Bright aur Dark dono ki fringe width EXACT same ($\\beta = \\lambda D/d$) hoti hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"48\" y1=\"10\" x2=\"48\" y2=\"26\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n<line x1=\"48\" y1=\"34\" x2=\"48\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n<line x1=\"48\" y1=\"62\" x2=\"48\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n<line x1=\"208\" y1=\"10\" x2=\"208\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n<line x1=\"48\" y1=\"30\" x2=\"208\" y2=\"22\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<line x1=\"48\" y1=\"58\" x2=\"208\" y2=\"22\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"34\" y=\"46\" text-anchor=\"end\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">d</text>\n<text x=\"128\" y=\"76\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">← D →   |   β = λD / d</text>\n<text x=\"218\" y=\"25\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">P(y)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\Delta x = d\\sin\\theta \\approx \\frac{yd}{D}, \\qquad \\beta = \\frac{\\lambda D}{d}, \\qquad \\theta = \\frac{\\beta}{D} = \\frac{\\lambda}{d}$$</div><p><strong>•</strong> $y_{n,\\text{bright}} = n\\beta$, &nbsp; $y_{n,\\text{dark}} = (2n - 1)\\frac{\\beta}{2}$.</p>",
+      "yaadRakhna": "Angular fringe width $\\theta = \\lambda/d$ screen distance $D$ pe depend NAHI karti!"
+    },
+    {
+      "id": "wav-05",
+      "chapterId": "wave-optics",
+      "topic": "YDSE Immersed in Liquid Trap",
+      "type": "trap",
+      "prompt": "Poore YDSE apparatus ko refractive index $\\mu$ ke liquid mein dubo diya — Fringe width $\\beta'$ kya hogi?",
+      "hint": "Liquid mein $\\lambda' = \\lambda / \\mu$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">YDSE in Liquid (μ): β' = β / μ</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Fringes SHRINK (closer together!)</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\beta' = \\frac{\\beta}{\\mu} \\implies \\text{Fringes SHRINK (jyada fringes dikhengi!)}$$</div>",
+      "yaadRakhna": "Agar sirf source ko liquid mein rakho (slits-to-screen air mein ho) toh $\\beta$ <strong>UNCHANGED</strong> rehta hai!"
+    },
+    {
+      "id": "wav-06",
+      "chapterId": "wave-optics",
+      "topic": "Thin Slab in Front of One YDSE Slit",
+      "type": "formula",
+      "prompt": "Ek slit ke saamne thin glass slab ($\\mu, t$) rakh diya — Fringe shift $\\Delta y$, Number of fringes shifted $N$, aur Fringe width $\\beta$?",
+      "hint": "Optical path difference $= (\\mu - 1)t$; poora pattern SLAB wali side shift hota hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"54\" y=\"18\" width=\"14\" height=\"22\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.6\"/>\n<text x=\"61\" y=\"13\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">μ, t</text>\n<line x1=\"46\" y1=\"29\" x2=\"176\" y2=\"29\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<text x=\"140\" y=\"24\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Shifts TOWARD slab!</text>\n<text x=\"125\" y=\"64\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Δy = (μ-1)t D/d  |  N = (μ-1)t / λ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\Delta y = \\frac{(\\mu - 1)t D}{d}, \\qquad N = \\frac{(\\mu - 1)t}{\\lambda}, \\qquad \\beta = \\mathbf{\\text{UNCHANGED!}}$$</div>",
+      "yaadRakhna": "Minimum thickness to make center DARK: $(\\mu - 1)t = \\frac{\\lambda}{2} \\implies t_{\\min} = \\frac{\\lambda}{2(\\mu - 1)}$!"
+    },
+    {
+      "id": "wav-07",
+      "chapterId": "wave-optics",
+      "topic": "White Light in YDSE & Missing Wavelengths",
+      "type": "trap",
+      "prompt": "YDSE mein White light use karne par Central fringe aur aas-paas ke colors kya dikhte hain? Slit ke theek saamne ($y = d/2$) missing $\\lambda$?",
+      "hint": "Center pe $\\Delta x = 0$ sabhi $\\lambda$ ke liye $\\implies$ WHITE!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"48\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">Central Max = WHITE (Δx = 0 for all λ)</text>\n<text x=\"120\" y=\"49\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Nearest = Violet  |  Farthest = Red</text>\n</svg></div><p><strong>•</strong> Center = <strong>White</strong>; nearest colored fringe = <strong>Violet</strong> ($\\beta \\propto \\lambda$); farthest = <strong>Red</strong>.</p><p><strong>• Missing $\\lambda$ at $y$:</strong> Destructive condition $\\frac{yd}{D} = (2n-1)\\frac{\\lambda}{2} \\implies \\lambda = \\frac{2yd}{(2n-1)D}$.</p>",
+      "yaadRakhna": "Slit ke theek saamne $y = d/2 \\implies \\Delta x = \\frac{d^2}{2D} \\implies$ missing $\\lambda = \\frac{d^2}{D}, \\frac{d^2}{3D}, \\frac{d^2}{5D}\\dots$!"
+    },
+    {
+      "id": "wav-08",
+      "chapterId": "wave-optics",
+      "topic": "Two Wavelengths Coinciding in YDSE",
+      "type": "process",
+      "prompt": "Do wavelengths ($\\lambda_1, \\lambda_2$) ek saath YDSE mein daali — center se minimum distance $y$ jahan dono ke bright fringes coincide karein?",
+      "hint": "$n_1\\lambda_1 = n_2\\lambda_2 \\implies \\frac{n_1}{n_2} = \\frac{\\lambda_2}{\\lambda_1}$ simplest integers!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"10\" font-weight=\"700\">Coinciding Bright: n₁λ₁ = n₂λ₂</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Min y = LCM(λ₁, λ₂) · D / d</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$n_1 \\lambda_1 = n_2 \\lambda_2 \\implies y_{\\min} = \\frac{n_1 \\lambda_1 D}{d} = \\frac{\\text{LCM}(\\lambda_1, \\lambda_2)\\cdot D}{d}$$</div>",
+      "yaadRakhna": "Example: $400\\text{ nm}$ &amp; $600\\text{ nm} \\implies \\text{LCM} = 1200\\text{ nm}$ ($3\\text{rd}$ of $400$ = $2\\text{nd}$ of $600$)!"
+    },
+    {
+      "id": "wav-09",
+      "chapterId": "wave-optics",
+      "topic": "Maximum Number of Maxima in YDSE",
+      "type": "process",
+      "prompt": "Given slit separation $d$ aur wavelength $\\lambda$ — poori infinite screen par total kitne Bright fringes (maxima) banenge?",
+      "hint": "$|\\sin\\theta| \\le 1 \\implies |n\\lambda| \\le d$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">|d sinθ| ≤ d  ⇒  n_max = ⌊d / λ⌋</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Total Maxima = 2 n_max + 1</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$n_{\\max} = \\left\\lfloor \\frac{d}{\\lambda} \\right\\rfloor \\implies \\text{Total Maxima} = 2n_{\\max} + 1$$</div>",
+      "yaadRakhna": "Trap: agar $d/\\lambda$ exact integer ho (e.g. $d = 3\\lambda$), toh $n = \\pm 3$ $\\theta = \\pm 90^\\circ$ ($\\infty$) pe hota hai — finite screen pe $2(3-1)+1 = 5$!"
+    },
+    {
+      "id": "wav-10",
+      "chapterId": "wave-optics",
+      "topic": "Oblique Incidence in YDSE",
+      "type": "process",
+      "prompt": "Parallel beam slits par normal ke bajaye angle $\\alpha$ par fall kare — net $\\Delta x$ aur Central Maximum kahan shift hoga?",
+      "hint": "Slits se pehle hi $d\\sin\\alpha$ path difference aa gaya!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"24\" x2=\"72\" y2=\"42\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<line x1=\"72\" y1=\"42\" x2=\"188\" y2=\"62\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<text x=\"120\" y=\"24\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Δx = d(sinα + sinθ)</text>\n<text x=\"120\" y=\"72\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Central Max at θ = -α (straight ahead!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\Delta x = d\\sin\\alpha + d\\sin\\theta \\implies \\text{Central Max at } \\theta = -\\alpha \\;\\;(\\text{straight along beam!})$$</div>",
+      "yaadRakhna": "Slab laga kar central max ko wapas $O$ ($\\theta = 0$) par laane ke liye: $(\\mu - 1)t = d\\sin\\alpha$!"
+    },
+    {
+      "id": "wav-11",
+      "chapterId": "wave-optics",
+      "topic": "Incoherent Sources & Slit Width Trap",
+      "type": "trap",
+      "prompt": "Agar YDSE mein do independent (incoherent) sources use karein, ya ek slit band kar dein, toh screen pe kya dikhega?",
+      "hint": "$\\langle \\cos\\phi \\rangle = 0 \\implies$ NO interference fringes!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Incoherent sources:</strong> Uniform illumination $I = I_1 + I_2$ (NO fringes!).</p><p><strong>• One slit closed:</strong> Interference gayab $\\to$ single-slit <strong>Diffraction</strong> pattern bachta hai!</p></div>",
+      "yaadRakhna": "Coherent equal sources: $I_{\\text{avg}} = 2I_0$ ($I_{\\max} = 4I_0, I_{\\min} = 0$). Incoherent equal: uniform $2I_0$!"
+    },
+    {
+      "id": "wav-12",
+      "chapterId": "wave-optics",
+      "topic": "Thin Film Interference (Soap/Oil)",
+      "type": "formula",
+      "prompt": "Air mein rakhi thin soap/oil film ($\\mu, t$) mein Reflected light ke liye Bright &amp; Dark conditions (normal incidence)?",
+      "hint": "Top surface (Air $\\to$ Film) pe $\\lambda/2$ phase jump hota hai $\\implies$ conditions FLIP!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"30\" y=\"34\" width=\"180\" height=\"24\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"120\" y=\"50\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Thin Film (μ, t)</text>\n<text x=\"120\" y=\"22\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Reflected (λ/2 jump): 2μt cos r = (2n-1)λ/2 (Bright!)</text>\n<text x=\"120\" y=\"74\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Transmitted: 2μt cos r = nλ (Bright!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Reflected (1 denser jump):</strong> Bright: $2\\mu t\\cos r = (2n-1)\\frac{\\lambda}{2}$ &nbsp;|&nbsp; Dark: $2\\mu t\\cos r = n\\lambda$</p><p><strong>• Transmitted (0 jumps):</strong> Bright: $2\\mu t\\cos r = n\\lambda$ &nbsp;|&nbsp; Dark: $(2n-1)\\frac{\\lambda}{2}$</p></div>",
+      "yaadRakhna": "Extremely thin film ($t \\to 0$) reflected light mein <strong>DARK (black)</strong> dikhti hai kyunki $\\Delta x = \\lambda/2$!"
+    },
+    {
+      "id": "wav-13",
+      "chapterId": "wave-optics",
+      "topic": "Circular Fringes & Lloyd's Mirror",
+      "type": "formula",
+      "prompt": "Do coherent sources ($S_1, S_2$) ko screen ke perpendicular line par rakhein toh fringes ka shape? Aur Lloyd's mirror mein central fringe?",
+      "hint": "Concentric circles! Aur Lloyd's mirror mein reflection se $\\lambda/2$ flip $\\implies$ Central DARK!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"52\" cy=\"37\" r=\"10\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<circle cx=\"52\" cy=\"37\" r=\"20\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<text x=\"162\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">S₁S₂ ⊥ Screen → Circles!</text>\n<text x=\"162\" y=\"51\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Lloyd Mirror → Central DARK!</text>\n</svg></div><p><strong>• $S_1 S_2 \\perp$ screen:</strong> Concentric <strong>circular fringes</strong> ($\\Delta x = d\\cos\\theta$).</p><p><strong>• Lloyd's Mirror:</strong> Grazing reflection gives $\\pi$ phase jump $\\implies$ <strong>Central fringe is DARK!</strong></p>",
+      "yaadRakhna": "Standard YDSE ($S_1 S_2 \\parallel$ screen) mein fringes hyperbolas hote hain (center ke paas approx straight lines!)."
+    },
+    {
+      "id": "wav-14",
+      "chapterId": "wave-optics",
+      "topic": "Conservation of Energy in Interference",
+      "type": "trap",
+      "prompt": "Dark fringe pe intensity $0$ aur bright pe $4I_0$ ho jati hai — kya interference mein energy destroy/create hoti hai?",
+      "hint": "Average over full fringe $= 2I_0 = I_1 + I_2$!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>NO! Energy is 100% CONSERVED:</strong> $I_{\\text{avg}} = \\frac{I_{\\max} + I_{\\min}}{2} = \\frac{4I_0 + 0}{2} = 2I_0 = I_1 + I_2$. Energy bas dark se bright pe shift hoti hai!</div>",
+      "yaadRakhna": "Dono Interference aur Diffraction mein total energy strictly conserved rehti hai."
+    },
+    {
+      "id": "wav-15",
+      "chapterId": "wave-optics",
+      "topic": "Single-Slit Diffraction — Minima & Maxima",
+      "type": "formula",
+      "prompt": "Single-slit Fraunhofer diffraction (slit width $a$) mein Minima aur Secondary Maxima ki exact conditions?",
+      "hint": "YDSE ka EXACT ULTA: $a\\sin\\theta = n\\lambda$ yahan MINIMA deta hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"48\" y1=\"10\" x2=\"48\" y2=\"28\" stroke=\"#1e293b\" stroke-width=\"3.5\"/>\n<line x1=\"48\" y1=\"52\" x2=\"48\" y2=\"70\" stroke=\"#1e293b\" stroke-width=\"3.5\"/>\n<text x=\"36\" y=\"43\" text-anchor=\"end\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">a</text>\n<line x1=\"48\" y1=\"28\" x2=\"188\" y2=\"20\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<line x1=\"48\" y1=\"52\" x2=\"188\" y2=\"20\" stroke=\"#dc2626\" stroke-width=\"1.5\"/>\n<text x=\"150\" y=\"54\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Minima: a sinθ = nλ</text>\n<text x=\"150\" y=\"72\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Sec Max: (2n+1)λ/2</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Minima (Dark):</strong> $a\\sin\\theta = n\\lambda \\;\\;(n = \\pm 1, \\pm 2\\dots)$</p><p><strong>• Secondary Maxima:</strong> $a\\sin\\theta = (2n + 1)\\frac{\\lambda}{2} \\;\\;(n = \\pm 1, \\pm 2\\dots)$</p></div>",
+      "yaadRakhna": "Trap: $n = 0$ yahan <strong>Central MAXIMUM</strong> hai (minima $n = 1$ se start hota hai)!"
+    },
+    {
+      "id": "wav-16",
+      "chapterId": "wave-optics",
+      "topic": "Central Maximum Width & Intensity Graph",
+      "type": "formula",
+      "prompt": "Single-slit diffraction mein Central Maximum ki Linear Width ($W_c$) aur Angular Width ($\\theta_c$)? Secondary maxima intensities?",
+      "hint": "Central max baaki secondary maxima se DOUBLE chauda hota hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"74\" x2=\"230\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<path d=\"M 28 74 Q 44 64 56 74 Q 70 58 84 74 Q 106 10 125 10 Q 144 10 166 74 Q 180 58 194 74 Q 206 64 222 74\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<text x=\"125\" y=\"88\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Central Width = 2λD/a (2× other fringes!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$W_c = \\frac{2\\lambda D}{a}, \\qquad \\theta_c = \\frac{2\\lambda}{a}, \\qquad I_0 : I_1 : I_2 \\approx 1 : \\frac{1}{22} : \\frac{1}{62}$$</div>",
+      "yaadRakhna": "Slit width $a$ chhota karne par diffraction zyada spread hota hai ($W_c \\propto 1/a$ badhta hai)!"
+    },
+    {
+      "id": "wav-17",
+      "chapterId": "wave-optics",
+      "topic": "Interference vs Diffraction (Master Table)",
+      "type": "trap",
+      "prompt": "YDSE Interference vs Single-Slit Diffraction — 4 key differences?",
+      "hint": "Fringe width, maxima intensity, minima intensity, condition!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.86em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Feature</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">YDSE Interference</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Single-Slit Diffraction</th></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Fringe width</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">All equal ($\\lambda D/d$)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Central = $2\\times$ others</strong></td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Maxima $I$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">All equal ($4I_0$)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Drops rapidly</strong></td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$n\\lambda$ gives</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Maxima</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Minima</strong></td></tr></table>",
+      "yaadRakhna": "YDSE mein finite slit width $a$ hone par number of interference maxima inside central diffraction peak $= \\frac{2d}{a} - 1$!"
+    },
+    {
+      "id": "wav-18",
+      "chapterId": "wave-optics",
+      "topic": "Fresnel Distance (Z_F)",
+      "type": "formula",
+      "prompt": "Fresnel Distance $Z_F$ kya hota hai aur uska formula?",
+      "hint": "Jahan diffraction spread $\\frac{\\lambda Z_F}{a}$ slit width $a$ ke barabar ho jaye!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">Fresnel Distance: Z_F = a² / λ</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">D ≪ Z_F: Ray Optics | D ≫ Z_F: Diffraction</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$Z_F = \\frac{a^2}{\\lambda}$$</div>",
+      "yaadRakhna": "$D \\ll Z_F \\implies$ Ray optics valid; $D \\gg Z_F \\implies$ Wave optics (diffraction dominates)!"
+    },
+    {
+      "id": "wav-19",
+      "chapterId": "wave-optics",
+      "topic": "Rayleigh Criterion & Resolving Power",
+      "type": "formula",
+      "prompt": "Circular aperture ka Limit of Resolution ($\\theta_{\\min}$), Microscope ka Resolving Power ($RP$), aur Telescope ka $RP$?",
+      "hint": "Circular aperture mein $1.22$ factor aata hai; $RP = 1 / \\text{Limit of Resolution}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Microscope RP</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">2μ sinθ / λ</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Telescope RP</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">D / 1.22 λ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\theta_{\\min} = \\frac{1.22\\lambda}{D}, \\qquad RP_{\\text{tele}} = \\frac{D}{1.22\\lambda}, \\qquad RP_{\\text{micro}} = \\frac{2\\mu\\sin\\theta}{\\lambda}$$</div>",
+      "yaadRakhna": "Resolving power badhane ke liye: <strong>Aperture $D$ bada</strong> karo ya <strong>$\\lambda$ chhota</strong> (blue/UV/electron microscope) karo!"
+    },
+    {
+      "id": "wav-20",
+      "chapterId": "wave-optics",
+      "topic": "Polarization & Malus's Law",
+      "type": "formula",
+      "prompt": "Unpolarized light ($I_0$) pehle Polarizer se guzre, phir angle $\\theta$ wale Analyzer se — final Intensity $I$?",
+      "hint": "Unpolarized light 1st polarizer se pass hote hi EXACT AADHI ($I_0/2$) ho jati hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 102\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"20\" y=\"20\" width=\"54\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.4\" rx=\"3\"/>\n<text x=\"47\" y=\"42\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Unpol I₀</text>\n<line x1=\"74\" y1=\"38\" x2=\"96\" y2=\"38\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<rect x=\"96\" y=\"14\" width=\"10\" height=\"48\" fill=\"#1d4ed8\"/>\n<text x=\"126\" y=\"32\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">I₀/2</text>\n<line x1=\"106\" y1=\"38\" x2=\"150\" y2=\"38\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<rect x=\"150\" y=\"14\" width=\"10\" height=\"48\" fill=\"#dc2626\"/>\n<text x=\"202\" y=\"42\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">(I₀/2)cos²θ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\text{After } P_1: I_1 = \\frac{I_0}{2}, \\qquad \\text{After } P_2 (\\text{angle } \\theta): I_2 = I_1\\cos^2\\theta = \\frac{I_0}{2}\\cos^2\\theta$$</div>",
+      "yaadRakhna": "Trap: Check karo question mein incoming light <strong>Unpolarized</strong> ($I_0/2 \\cos^2\\theta$) hai ya already <strong>Polarized</strong> ($I_0\\cos^2\\theta$)!"
+    },
+    {
+      "id": "wav-21",
+      "chapterId": "wave-optics",
+      "topic": "3-Polarizer Sandwich Shortcut",
+      "type": "process",
+      "prompt": "Do crossed polarizers ($90^\\circ$) ke beech 3rd polarizer angle $\\theta$ par rakh diya (unpolarized $I_0$) — emerging intensity $I$ aur max $I$?",
+      "hint": "Do baar Malus lagao: $\\frac{I_0}{2}\\cos^2\\theta\\sin^2\\theta$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Crossed P₁⊥P₃ + middle P₂ at θ:</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">I = (I₀/8) sin²(2θ)  |  Max at 45° → I₀/8</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$I = \\frac{I_0}{2}\\cos^2\\theta\\sin^2\\theta = \\frac{I_0}{8}\\sin^2(2\\theta) \\implies I_{\\max} = \\frac{I_0}{8} \\;\\;(\\text{at } \\theta = 45^\\circ)$$</div>",
+      "yaadRakhna": "JEE Main ka har saal aane wala super-hit question — $\\theta = 45^\\circ \\implies I_0/8$ (ya polarized input ke liye $I_0/4$)!"
+    },
+    {
+      "id": "wav-22",
+      "chapterId": "wave-optics",
+      "topic": "Brewster's Law (Polarization by Reflection)",
+      "type": "formula",
+      "prompt": "Brewster's Angle ($i_B$) par reflected ray completely polarized hoti hai — $\\tan i_B$ aur reflected &amp; refracted rays ke beech angle?",
+      "hint": "Reflected $\\perp$ Refracted $\\implies i_B + r = 90^\\circ$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"20\" y=\"46\" width=\"200\" height=\"34\" fill=\"#dbeafe\" stroke=\"none\"/>\n<line x1=\"20\" y1=\"46\" x2=\"220\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n<line x1=\"110\" y1=\"8\" x2=\"110\" y2=\"80\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n<line x1=\"56\" y1=\"14\" x2=\"110\" y2=\"46\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n<line x1=\"110\" y1=\"46\" x2=\"164\" y2=\"14\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<line x1=\"110\" y1=\"46\" x2=\"138\" y2=\"78\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<text x=\"144\" y=\"42\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">90°</text>\n<text x=\"184\" y=\"22\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">100% Pol</text>\n<text x=\"58\" y=\"68\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">tan i_B = μ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\tan i_B = \\mu = \\frac{\\mu_2}{\\mu_1}, \\qquad i_B + r = 90^\\circ$$</div>",
+      "yaadRakhna": "Reflected ray ka electric field plane of incidence ke <strong>PERPENDICULAR</strong> (dots $\\odot$) hota hai!"
+    },
+    {
+      "id": "wav-23",
+      "chapterId": "wave-optics",
+      "topic": "Brewster's Angle — Refracted Ray Trap",
+      "type": "trap",
+      "prompt": "Brewster's angle $i_B$ par Reflected ray vs Refracted ray — kya dono 100% polarized hoti hain?",
+      "hint": "NAHI! Sirf reflected 100% polarized hoti hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Reflected ray:</strong> <strong>100% Plane-Polarized</strong> ($\\perp$ to plane of incidence).</p><p><strong>• Refracted ray:</strong> Only <strong>PARTIALLY Polarized</strong>!</p></div>",
+      "yaadRakhna": "Agar incident ray ka $\\vec{E}$ plane of incidence ke parallel ho aur $i = i_B$ ho $\\implies$ <strong>ZERO reflection</strong> (100% transmission)!"
+    },
+    {
+      "id": "wav-24",
+      "chapterId": "wave-optics",
+      "topic": "Transverse Nature Proof Trap",
+      "type": "trap",
+      "prompt": "Interference, Diffraction aur Polarization mein se kaunsa phenomenon uniquely prove karta hai ki Light ek TRANSVERSE wave hai?",
+      "hint": "Longitudinal waves (sound) mein bhi interference aur diffraction hota hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>ONLY Polarization!</strong> Sound (longitudinal wave) polarize NAHI ho sakti, par interference aur diffraction dikhati hai.</div>",
+      "yaadRakhna": "Direct 4-mark NCERT conceptual question!"
+    },
+    {
+      "id": "wav-25",
+      "chapterId": "wave-optics",
+      "topic": "Optical Doppler Effect (Redshift / Blueshift)",
+      "type": "formula",
+      "prompt": "Light source radial velocity $v \\ll c$ se door ja raha hai ya paas aa raha hai — $\\Delta\\lambda/\\lambda$ aur $\\Delta f/f$?",
+      "hint": "Door jana = Redshift ($\\lambda \\uparrow, f \\downarrow$); Paas aana = Blueshift ($\\lambda \\downarrow, f \\uparrow$)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">Δλ / λ = -Δf / f = v_radial / c</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Receding → Redshift (λ↑) | Approach → Blueshift</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{\\Delta\\lambda}{\\lambda} = -\\frac{\\Delta f}{f} = \\frac{v_{\\text{radial}}}{c} \\quad (v \\ll c)$$</div>",
+      "yaadRakhna": "Light ka Doppler effect sirf <strong>relative radial velocity</strong> pe depend karta hai (sound ki tarah source vs observer alag nahi hota!)."
+    },
+    {
+      "id": "wav-26",
+      "chapterId": "wave-optics",
+      "topic": "Slit Width vs Intensity vs Amplitude Trap",
+      "type": "trap",
+      "prompt": "YDSE mein do slits ki width ka ratio $w_1 : w_2 = 1 : 4$ hai — unke Amplitudes ka ratio $A_1 : A_2$ aur $I_{\\max} : I_{\\min}$?",
+      "hint": "Slit width $w \\propto I \\propto A^2$ (width amplitude ke nahi, INTENSITY ke proportional hoti hai!)!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{w_1}{w_2} = \\frac{I_1}{I_2} = \\left(\\frac{A_1}{A_2}\\right)^2 \\implies \\frac{A_1}{A_2} = \\sqrt{\\frac{1}{4}} = \\frac{1}{2} \\implies \\frac{I_{\\max}}{I_{\\min}} = \\left(\\frac{3}{1}\\right)^2 = \\mathbf{9:1}$$</div>",
+      "yaadRakhna": "Sabse common silly mistake: $w_1/w_2$ ko seedha $A_1/A_2$ mat rakhna — pehle $\\sqrt{w_1/w_2}$ lo!"
+    }
+  ]
+}
