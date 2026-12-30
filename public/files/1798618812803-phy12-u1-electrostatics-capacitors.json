@@ -1,0 +1,732 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "phy12-u1-electrostatics-capacitors",
+  "title": "Class 12 Physics Unit 1: Electrostatics & Capacitors",
+  "subject": "Physics",
+  "tags": [
+    "Class 12",
+    "JEE Main",
+    "JEE Adv",
+    "Unit 1",
+    "Electrostatics",
+    "Capacitors"
+  ],
+  "version": 4,
+  "chapters": [
+    {
+      "id": "electrostatics-field-gauss",
+      "title": "Electric Charges, Field & Gauss's Law",
+      "subtopics": [
+        "Coulomb's Law & Equilibrium",
+        "Electric Field of Standard Bodies",
+        "E-r Graphs & Cavity Superposition",
+        "Electric Flux, Solid Angle & Gauss's Law"
+      ]
+    },
+    {
+      "id": "electrostatics-potential-conductors",
+      "title": "Electric Potential, Dipole & Conductors",
+      "subtopics": [
+        "Potential, Work & E-V Relation",
+        "Standard Body Potentials & V-r Graphs",
+        "Potential Energy & Self-Energy",
+        "Electric Dipole",
+        "Conductors, Plates, Shells & Earthing"
+      ]
+    },
+    {
+      "id": "capacitors",
+      "title": "Capacitors & Dielectrics",
+      "subtopics": [
+        "Standard Capacitances & Plate Force",
+        "Circuits, Symmetry & Plate Arrangements",
+        "Charge Sharing & Switch-Closing Heat",
+        "Dielectrics, Slabs & Variable K(x)",
+        "Battery Connected vs Disconnected & Breakdown"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "efg-01",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Coulomb's Law & Medium",
+      "type": "formula",
+      "prompt": "Coulomb's Law (air vs dielectric medium $K$) + medium mein slab ($t$) rakhne par effective distance?",
+      "hint": "Medium mein net force $1/K$ ho jata hai",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 312 114\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"30\" y1=\"45\" x2=\"250\" y2=\"45\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/>\n<rect x=\"115\" y=\"16\" width=\"44\" height=\"58\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"2\"/>\n<text x=\"137\" y=\"49\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"11\" font-weight=\"700\">K</text>\n<line x1=\"115\" y1=\"80\" x2=\"159\" y2=\"80\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n<text x=\"137\" y=\"88\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">t</text>\n<circle cx=\"42\" cy=\"45\" r=\"10\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">q₁</text>\n<circle cx=\"238\" cy=\"45\" r=\"10\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"238\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">q₂</text>\n<line x1=\"42\" y1=\"14\" x2=\"238\" y2=\"14\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n<text x=\"137\" y=\"11\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">r  (air gap = r - t)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$F_{\\text{air}} = \\frac{k q_1 q_2}{r^2}, \\qquad F_{\\text{med}} = \\frac{F_{\\text{air}}}{K}$$</div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Slab ($t, K$) shortcut:</strong> $t \\to t\\sqrt{K}$ &nbsp;$\\implies$&nbsp; $r_{\\text{eff}} = (r - t) + t\\sqrt{K}$</div>",
+      "yaadRakhna": "Medium daalne se $q_1, q_2$ ka direct force nahi badalta — medium ke induced charges opposite force laga ke NET force ko $F/K$ kar dete hain."
+    },
+    {
+      "id": "efg-02",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "3-Charge Equilibrium",
+      "type": "process",
+      "prompt": "Do charges $q_1, q_2$ ($d$ apart) ke beech 3rd charge $q_0$ ko kahan rakhein ki equilibrium mile?",
+      "hint": "Formula mat ratna — bas $F_1 = F_2$ karke square root le lo!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 322 119\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<text x=\"8\" y=\"24\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Same sign (+, +): BEECH mein</text>\n<line x1=\"25\" y1=\"36\" x2=\"255\" y2=\"36\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<circle cx=\"45\" cy=\"36\" r=\"8\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<text x=\"45\" y=\"39\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">q₁</text>\n<circle cx=\"132\" cy=\"36\" r=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n<text x=\"132\" y=\"28\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">q₀</text>\n<circle cx=\"235\" cy=\"36\" r=\"9\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<text x=\"235\" y=\"39\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">q₂</text>\n<text x=\"88\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">x</text>\n<text x=\"184\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">d - x</text>\n\n<text x=\"8\" y=\"68\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Opp sign (+, -): BAHAR, chhote ke paas</text>\n<line x1=\"25\" y1=\"80\" x2=\"255\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<circle cx=\"45\" cy=\"80\" r=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n<text x=\"45\" y=\"72\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">q₀</text>\n<circle cx=\"122\" cy=\"80\" r=\"8\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<text x=\"122\" y=\"83\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">-q₁</text>\n<circle cx=\"220\" cy=\"80\" r=\"10\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<text x=\"220\" y=\"83\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">+q₂</text>\n<text x=\"84\" y=\"92\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">x</text>\n<text x=\"171\" y=\"92\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">d</text>\n</svg></div><div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>Sign check</strong> → <strong>Zone pick</strong> → <strong>$F_1 = F_2$ &amp; take $\\sqrt{\\phantom{x}}$</strong></div><p><strong>1.</strong> Same sign $\\to$ <strong>beech mein</strong>. Opposite sign $\\to$ <strong>bahar</strong>, chhote charge ke paas.</p><p><strong>2.</strong> $$\\frac{q_1}{x^2} = \\frac{q_2}{(d \\mp x)^2} \\implies \\frac{\\sqrt{|q_1|}}{x} = \\frac{\\sqrt{|q_2|}}{d \\mp x}$$</p><p><strong>3.</strong> Poora system eq. chahiye? $q_0$ opposite sign rakho aur $q_1$ pe bhi $F_{\\text{net}} = 0$ kar do.</p>",
+      "yaadRakhna": "Fixed charges ke liye $x$ ki value $q_0$ ke magnitude aur sign pe depend NAHI karti."
+    },
+    {
+      "id": "efg-03",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Stable vs Unstable Equilibrium",
+      "type": "trap",
+      "prompt": "Do $+Q, +Q$ ke midpoint pe $+q$ aur $-q$ — line ke along vs perpendicular bisector pe kaun stable hai?",
+      "hint": "Halka sa hila ke dekho: wapas center aaye toh Stable!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 302 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"25\" y1=\"48\" x2=\"245\" y2=\"48\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"135\" y1=\"10\" x2=\"135\" y2=\"86\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1.2\"/>\n<circle cx=\"45\" cy=\"48\" r=\"9\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<text x=\"45\" y=\"51\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">+Q</text>\n<circle cx=\"225\" cy=\"48\" r=\"9\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<text x=\"225\" y=\"51\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">+Q</text>\n<circle cx=\"135\" cy=\"48\" r=\"7\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n<text x=\"135\" y=\"51\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">+q</text>\n<line x1=\"108\" y1=\"42\" x2=\"124\" y2=\"42\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<polygon points=\"124,42 119,39 119,45\" fill=\"#15803d\"/>\n<line x1=\"162\" y1=\"42\" x2=\"146\" y2=\"42\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<polygon points=\"146,42 151,39 151,45\" fill=\"#15803d\"/>\n<text x=\"135\" y=\"72\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Along line: STABLE (→ ←)</text>\n<line x1=\"135\" y1=\"29\" x2=\"135\" y2=\"14\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<polygon points=\"135,12 132,18 138,18\" fill=\"#dc2626\"/>\n<text x=\"176\" y=\"20\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">⊥ bisector: UNSTABLE</text>\n</svg></div><table style=\"width:100%;border-collapse:collapse;font-size:0.9em;margin-top:4px;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Midpoint Charge</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Along Line</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">⊥ Bisector</th></tr><tr><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\"><strong>$+q$ (same)</strong></td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;color:#15803d;\"><strong>STABLE (SHM)</strong></td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;color:#dc2626;\">UNSTABLE</td></tr><tr><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\"><strong>$-q$ (opp.)</strong></td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;color:#dc2626;\">UNSTABLE</td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;color:#15803d;\"><strong>STABLE (SHM)</strong></td></tr></table>",
+      "yaadRakhna": "Ek check yaad rakho: $+q$ ko $+Q$ dhakka dega toh wapas center bhejega = Stable. Baaki sab ulta!"
+    },
+    {
+      "id": "efg-04",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Charged Pendulum in Air & Liquid",
+      "type": "process",
+      "prompt": "Do charged pith balls string ($L$) se latki hain (angle $2\\theta$). Air mein equilibrium aur liquid mein same angle kaise solve karein?",
+      "hint": "FBD banao: $\\tan\\theta = F_e / mg$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 302 149\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"90\" y1=\"12\" x2=\"180\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n<line x1=\"135\" y1=\"12\" x2=\"135\" y2=\"96\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/>\n<line x1=\"135\" y1=\"12\" x2=\"82\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"135\" y1=\"12\" x2=\"188\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<path d=\"M 122 30 A 20 20 0 0 0 135 32\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.4\"/>\n<path d=\"M 135 32 A 20 20 0 0 0 148 30\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.4\"/>\n<text x=\"122\" y=\"42\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n<text x=\"142\" y=\"42\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n<text x=\"98\" y=\"50\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">L</text>\n<text x=\"167\" y=\"50\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">L</text>\n<circle cx=\"82\" cy=\"88\" r=\"8\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"82\" y=\"91\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">q</text>\n<circle cx=\"188\" cy=\"88\" r=\"8\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"188\" y=\"91\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">q</text>\n<line x1=\"196\" y1=\"88\" x2=\"232\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"234,88 228,85 228,91\" fill=\"#dc2626\"/>\n<text x=\"236\" y=\"91\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Fₑ</text>\n<line x1=\"188\" y1=\"96\" x2=\"188\" y2=\"119\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<polygon points=\"188,121 185,115 191,115\" fill=\"#1d4ed8\"/>\n<text x=\"195\" y=\"117\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">mg</text>\n<line x1=\"183\" y1=\"81\" x2=\"165\" y2=\"55\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n<polygon points=\"164,53 165,60 170,56\" fill=\"#15803d\"/>\n<text x=\"155\" y=\"65\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">T</text>\n<line x1=\"82\" y1=\"104\" x2=\"188\" y2=\"104\" stroke=\"#64748b\" stroke-width=\"1\"/>\n<text x=\"135\" y=\"115\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">x</text>\n</svg></div><p><strong>1. Air mein:</strong> $\\tan\\theta = \\frac{F_e}{mg}$ (small angle pe $\\tan\\theta \\approx \\sin\\theta = \\frac{x}{2L}$).</p><p><strong>2. Liquid ($\\rho_l, K$):</strong> $F_e \\to \\frac{F_e}{K}$ aur $mg \\to mg\\left(1 - \\frac{\\rho_l}{\\rho_b}\\right)$.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Same angle $\\theta$:</strong> &nbsp; $K = \\frac{\\rho_b}{\\rho_b - \\rho_l}$</div>",
+      "yaadRakhna": "Zero gravity (satellite) mein le jaoge toh $g=0 \\implies$ angle $180^\\circ$ ho jayega aur $T = \\frac{kq^2}{(2L)^2}$."
+    },
+    {
+      "id": "efg-05",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Electric Field Lines",
+      "type": "trap",
+      "prompt": "Electric field lines ke 3 classic traps (especially particle path aur closed loops)?",
+      "hint": "Curved field line pe charge chhoda toh kya line follow karega?",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 28 68 Q 115 10 225 58\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<text x=\"218\" y=\"45\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">E-line</text>\n<circle cx=\"95\" cy=\"40\" r=\"4.5\" fill=\"#b45309\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n<line x1=\"95\" y1=\"40\" x2=\"152\" y2=\"21\" stroke=\"#dc2626\" stroke-width=\"1.7\"/>\n<polygon points=\"154,20 147,19 149,25\" fill=\"#dc2626\"/>\n<text x=\"156\" y=\"21\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">F, a (tangent)</text>\n<path d=\"M 95 40 Q 145 26 198 30\" fill=\"none\" stroke=\"#15803d\" stroke-dasharray=\"4,2\" stroke-width=\"1.6\"/>\n<text x=\"180\" y=\"22\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">actual path</text>\n<text x=\"130\" y=\"80\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Curved line pe rest se chhoda charge line follow NAHI karta</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>1. Path $\\neq$ Field Line:</strong> Curved line pe rest se chhoda charge line follow <strong>NAHI</strong> karta.</p><p><strong>2. No Closed Loops:</strong> Electrostatic lines closed loop nahi banati (EMI ki induced $E$-lines banati hain!).</p><p><strong>3. Density $\\propto |E|$:</strong> Paas-paas lines = stronger $E$.</p></div>",
+      "yaadRakhna": "Field line ka tangent <strong>acceleration (force)</strong> ki direction deta hai, velocity ki nahi."
+    },
+    {
+      "id": "efg-06",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "E-Field — Straight Rod",
+      "type": "formula",
+      "prompt": "Finite, Semi-infinite aur Infinite straight rod ($\\lambda$) ka $E_\\perp$ aur $E_\\parallel$?",
+      "hint": "$E_\\perp$ mein $\\sin$ judte hain, $E_\\parallel$ mein $\\cos$ ghatte hain",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 302 142\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"55\" y1=\"18\" x2=\"55\" y2=\"104\" stroke=\"#1d4ed8\" stroke-width=\"4.5\"/>\n<text x=\"42\" y=\"64\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">λ</text>\n<line x1=\"55\" y1=\"62\" x2=\"180\" y2=\"62\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1.2\"/>\n<text x=\"115\" y=\"57\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">r</text>\n<line x1=\"55\" y1=\"18\" x2=\"180\" y2=\"62\" stroke=\"#b45309\" stroke-width=\"1.2\"/>\n<line x1=\"55\" y1=\"104\" x2=\"180\" y2=\"62\" stroke=\"#b45309\" stroke-width=\"1.2\"/>\n<text x=\"132\" y=\"54\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ₁</text>\n<text x=\"132\" y=\"75\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ₂</text>\n<circle cx=\"180\" cy=\"62\" r=\"3.5\" fill=\"#1e293b\"/>\n<line x1=\"180\" y1=\"62\" x2=\"232\" y2=\"62\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"234,62 228,59 228,65\" fill=\"#dc2626\"/>\n<text x=\"236\" y=\"65\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E⊥</text>\n<line x1=\"180\" y1=\"62\" x2=\"180\" y2=\"26\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n<polygon points=\"180,24 177,30 183,30\" fill=\"#15803d\"/>\n<text x=\"187\" y=\"30\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">E∥</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E_\\perp = \\frac{k\\lambda}{r}(\\sin\\theta_1 + \\sin\\theta_2), \\qquad E_\\parallel = \\frac{k\\lambda}{r}(\\cos\\theta_2 - \\cos\\theta_1)$$</div><p><strong>• Infinite:</strong> $\\frac{2k\\lambda}{r}$ &nbsp;|&nbsp; <strong>Semi-infinite:</strong> $E_\\perp = E_\\parallel = \\frac{k\\lambda}{r}$ ($\\frac{\\sqrt{2}k\\lambda}{r}$ at $45^\\circ$)</p><p><strong>• Rod axis (end se $a$ door):</strong> $E = \\frac{kQ}{a(a+L)}$</p>",
+      "yaadRakhna": "Rod ke axis pe $r^2$ ki jagah dono ends ki distances ka product $a(a+L)$ aa jata hai!"
+    },
+    {
+      "id": "efg-07",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "E-Field — Circular Arc",
+      "type": "formula",
+      "prompt": "Circular arc ($\\lambda$, radius $R$, angle $\\theta$) ke center pe $E$? Semicircle aur quarter circle bhi.",
+      "hint": "Direction hamesha angle bisector ke along",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 65 72 A 52 52 0 0 1 165 72\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.6\"/>\n<line x1=\"115\" y1=\"84\" x2=\"65\" y2=\"72\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<line x1=\"115\" y1=\"84\" x2=\"165\" y2=\"72\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<circle cx=\"115\" cy=\"84\" r=\"3\" fill=\"#1e293b\"/>\n<text x=\"115\" y=\"66\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n<text x=\"72\" y=\"42\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">λ, R</text>\n<line x1=\"115\" y1=\"30\" x2=\"115\" y2=\"8\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"115,6 112,12 118,12\" fill=\"#dc2626\"/>\n<text x=\"122\" y=\"16\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E (bisector)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E = \\frac{2k\\lambda}{R}\\sin\\left(\\frac{\\theta}{2}\\right)$$</div><p><strong>• Semicircle ($\\pi$):</strong> $\\frac{2k\\lambda}{R}$ &nbsp;|&nbsp; <strong>Quarter ($\\pi/2$):</strong> $\\frac{\\sqrt{2}k\\lambda}{R}$ &nbsp;|&nbsp; <strong>Full Ring:</strong> $0$</p>",
+      "yaadRakhna": "Semicircle ka $\\frac{2k\\lambda}{R}$ infinite rod ke $\\frac{2k\\lambda}{r}$ jaisa dikhta hai — easy to remember!"
+    },
+    {
+      "id": "efg-08",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "E-Field — Charged Ring (Axis)",
+      "type": "formula",
+      "prompt": "Ring (radius $R$, charge $Q$) ke axis pe $E(x)$, $E_{\\max}$ ki position, aur $E$-$x$ graph?",
+      "hint": "$x = \\pm R/\\sqrt{2}$ pe maximum aata hai",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 129\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"15\" y1=\"52\" x2=\"245\" y2=\"52\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"130\" y1=\"8\" x2=\"130\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<path d=\"M 22 55 Q 72 60 94 84 Q 112 96 130 52 Q 148 8 166 20 Q 188 44 238 49\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"160\" y1=\"18\" x2=\"160\" y2=\"52\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<line x1=\"100\" y1=\"86\" x2=\"100\" y2=\"52\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<text x=\"235\" y=\"45\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">x</text>\n<text x=\"135\" y=\"16\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">E</text>\n<text x=\"148\" y=\"65\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">+R/√2</text>\n<text x=\"76\" y=\"46\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">-R/√2</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E(x) = \\frac{kQx}{(R^2 + x^2)^{3/2}}$$</div><p><strong>• Max $E$:</strong> $x = \\pm\\frac{R}{\\sqrt{2}}$ par, $E_{\\max} = \\frac{2}{3\\sqrt{3}}\\frac{kQ}{R^2}$</p><p><strong>• $x \\ll R$:</strong> $E \\approx \\frac{kQ}{R^3}x$ $\\implies$ $-q$ karega SHM ($a = \\omega^2 x$ se $T$ nikalo).</p>",
+      "yaadRakhna": "Center pe $E = 0$, aur opposite side jaane pe direction flip hoti hai."
+    },
+    {
+      "id": "efg-09",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "E-Field — Uniform Disc",
+      "type": "formula",
+      "prompt": "Uniformly charged disc (radius $R$, density $\\sigma$) ke axis pe $x$ distance par $E$?",
+      "hint": "$\\cos\\theta = \\frac{x}{\\sqrt{R^2 + x^2}}$ form sabse easy hai",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<ellipse cx=\"62\" cy=\"48\" rx=\"14\" ry=\"36\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<text x=\"38\" y=\"51\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">σ</text>\n<line x1=\"62\" y1=\"48\" x2=\"215\" y2=\"48\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1.2\"/>\n<line x1=\"62\" y1=\"12\" x2=\"182\" y2=\"48\" stroke=\"#b45309\" stroke-width=\"1.3\"/>\n<line x1=\"62\" y1=\"84\" x2=\"182\" y2=\"48\" stroke=\"#b45309\" stroke-width=\"1.3\"/>\n<text x=\"148\" y=\"44\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n<text x=\"115\" y=\"60\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">x</text>\n<text x=\"68\" y=\"29\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">R</text>\n<circle cx=\"182\" cy=\"48\" r=\"3\" fill=\"#1e293b\"/>\n<line x1=\"182\" y1=\"48\" x2=\"225\" y2=\"48\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"227,48 221,45 221,51\" fill=\"#dc2626\"/>\n<text x=\"229\" y=\"51\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E = \\frac{\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{R^2 + x^2}}\\right) = \\frac{\\sigma}{2\\varepsilon_0}(1 - \\cos\\theta)$$</div><p><strong>• $R \\to \\infty$ (Infinite sheet):</strong> $\\frac{\\sigma}{2\\varepsilon_0}$ &nbsp;|&nbsp; <strong>$x \\gg R$:</strong> $\\frac{kQ}{x^2}$</p>",
+      "yaadRakhna": "Half-angle $\\theta$ form yaad rakho — solid angle wale questions mein direct click karta hai."
+    },
+    {
+      "id": "efg-10",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Sheet vs Conducting Plate",
+      "type": "trap",
+      "prompt": "Thin non-conducting sheet vs Conducting plate ke bahar $E$ mein factor of 2 ka trap kya hai?",
+      "hint": "Question mein $\\sigma$ diya hai ya total charge $Q$ — pehle yeh dekho!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 312 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"58\" y1=\"16\" x2=\"58\" y2=\"76\" stroke=\"#1d4ed8\" stroke-width=\"2.6\"/>\n<text x=\"58\" y=\"88\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">Thin sheet (σ)</text>\n<line x1=\"64\" y1=\"46\" x2=\"96\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<polygon points=\"98,46 92,43 92,49\" fill=\"#dc2626\"/>\n<text x=\"80\" y=\"39\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">σ/2ε₀</text>\n<line x1=\"52\" y1=\"46\" x2=\"20\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<polygon points=\"18,46 24,43 24,49\" fill=\"#dc2626\"/>\n\n<rect x=\"186\" y=\"16\" width=\"22\" height=\"60\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<text x=\"197\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">E=0</text>\n<text x=\"197\" y=\"88\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">Metal plate (σ/face)</text>\n<line x1=\"210\" y1=\"46\" x2=\"248\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<polygon points=\"250,46 244,43 244,49\" fill=\"#dc2626\"/>\n<text x=\"232\" y=\"39\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">σ/ε₀</text>\n<line x1=\"184\" y1=\"46\" x2=\"146\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<polygon points=\"144,46 150,43 150,49\" fill=\"#dc2626\"/>\n<text x=\"164\" y=\"39\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">σ/ε₀</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Isolated conducting plate (area $A$) ko total charge $Q$ diya $\\implies$ dono faces pe $Q/2$ jayega $\\implies \\sigma = \\frac{Q}{2A} \\implies E = \\frac{Q}{2A\\varepsilon_0}$!</p></div>",
+      "yaadRakhna": "Conducting plate pe har face ka $\\sigma$ alag ho sakta hai — hamesha $E_{\\text{just out}} = \\frac{\\sigma_{\\text{that face}}}{\\varepsilon_0}$ lagao."
+    },
+    {
+      "id": "efg-11",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Hollow / Conducting Sphere — E",
+      "type": "formula",
+      "prompt": "Hollow sphere (ya solid conducting sphere) ka $E(r)$ inside, outside aur graph?",
+      "hint": "Andar charge $0 \\implies E = 0$, surface pe jump!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"78\" x2=\"215\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"78\" x2=\"90\" y2=\"78\" stroke=\"#1d4ed8\" stroke-width=\"2.6\"/>\n<circle cx=\"90\" cy=\"78\" r=\"3\" fill=\"#fdfbf7\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<circle cx=\"90\" cy=\"20\" r=\"3\" fill=\"#1d4ed8\"/>\n<line x1=\"90\" y1=\"20\" x2=\"90\" y2=\"78\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<path d=\"M 90 20 Q 120 58 205 72\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"208\" y=\"90\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">r</text>\n<text x=\"14\" y=\"18\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">E</text>\n<text x=\"86\" y=\"91\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">R</text>\n<text x=\"46\" y=\"70\" fill=\"#64748b\" font-size=\"9.5\" font-weight=\"600\">E = 0</text>\n<text x=\"135\" y=\"45\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">∝ 1/r²</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Inside ($r < R$):</strong> $E = 0$ &nbsp;|&nbsp; <strong>Outside ($r \\ge R$):</strong> $E = \\frac{kQ}{r^2}$</div>",
+      "yaadRakhna": "Surface ($r = R$) pe $E$ discontinuous hota hai ($0 \\to \\frac{kQ}{R^2}$)."
+    },
+    {
+      "id": "efg-12",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Solid Non-Conducting Sphere — E",
+      "type": "formula",
+      "prompt": "Uniform solid non-conducting sphere ($R, Q, \\rho$) ka $E(r)$ inside, outside aur graph?",
+      "hint": "Andar linear ($\\propto r$), bahar $\\propto 1/r^2$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"78\" x2=\"215\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"78\" x2=\"90\" y2=\"20\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"90\" y1=\"20\" x2=\"90\" y2=\"78\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<path d=\"M 90 20 Q 120 58 205 72\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"208\" y=\"90\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">r</text>\n<text x=\"14\" y=\"18\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">E</text>\n<text x=\"86\" y=\"91\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">R</text>\n<text x=\"40\" y=\"44\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">∝ r</text>\n<text x=\"135\" y=\"45\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">∝ 1/r²</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Inside ($r \\le R$):</strong> $\\vec{E} = \\frac{kQ}{R^3}\\vec{r} = \\frac{\\rho \\vec{r}}{3\\varepsilon_0}$ &nbsp;|&nbsp; <strong>Outside:</strong> $\\frac{kQ}{r^2}$</div>",
+      "yaadRakhna": "$\\vec{E}_{\\text{in}} = \\frac{\\rho \\vec{r}}{3\\varepsilon_0}$ vector form rat lo — cavity questions 2 second mein ban jayenge."
+    },
+    {
+      "id": "efg-13",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Infinite Cylinder — E",
+      "type": "formula",
+      "prompt": "Solid non-conducting cylinder ($\\rho, R$) vs Hollow cylinder ($\\lambda$) ka $E(r)$?",
+      "hint": "Sphere mein niche $3\\varepsilon_0$, cylinder mein $2\\varepsilon_0$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 118\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"76\" x2=\"215\" y2=\"76\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"76\" x2=\"90\" y2=\"22\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"90\" y1=\"22\" x2=\"90\" y2=\"76\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<path d=\"M 90 22 Q 125 52 205 64\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"208\" y=\"88\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">r</text>\n<text x=\"14\" y=\"18\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">E</text>\n<text x=\"86\" y=\"89\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">R</text>\n<text x=\"38\" y=\"44\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">ρr/2ε₀</text>\n<text x=\"140\" y=\"44\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">∝ 1/r</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Solid:</strong> Inside $\\frac{\\rho \\vec{r}}{2\\varepsilon_0}$ &nbsp;|&nbsp; Outside $\\frac{\\rho R^2}{2\\varepsilon_0 r} = \\frac{2k\\lambda}{r}$</p><p><strong>• Hollow:</strong> Inside $0$ &nbsp;|&nbsp; Outside $\\frac{2k\\lambda}{r}$</p></div>",
+      "yaadRakhna": "Quick chain: Sheet $\\frac{\\sigma}{2\\varepsilon_0}$ $\\to$ Cylinder inside $\\frac{\\rho r}{2\\varepsilon_0}$ $\\to$ Sphere inside $\\frac{\\rho r}{3\\varepsilon_0}$."
+    },
+    {
+      "id": "efg-14",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Non-Uniform Density ρ(r)",
+      "type": "process",
+      "prompt": "Solid sphere ya cylinder mein $\\rho(r) = k r^n$ diya ho toh $E(r)$ kaise nikalein?",
+      "hint": "Thin shell se $q_{\\text{in}}$ integrate karo + Gauss's Law",
+      "answerHtml": "<div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>Thin shell $dV$</strong> → <strong>$q_{\\text{in}} = \\int_0^r \\rho\\,dV$</strong> → <strong>Gauss Law</strong></div><p><strong>1.</strong> Sphere: $dV = 4\\pi r^2 dr$ &nbsp;|&nbsp; Cylinder: $dV = 2\\pi r L\\,dr$. ($r > R$ pe limit $R$ tak!)</p><p><strong>2.</strong> $E(4\\pi r^2) = \\frac{q_{\\text{in}}}{\\varepsilon_0}$.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>JEE Result:</strong> Constant $E$ inside sphere ke liye $\\rho = \\frac{A}{r} \\implies E = \\frac{A}{2\\varepsilon_0}$.</div>",
+      "yaadRakhna": "$\\rho = A/r \\implies E = \\text{constant}$ JEE Main mein 4–5 baar aa chuka hai!"
+    },
+    {
+      "id": "efg-15",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Cavity Inside Solid Sphere / Cylinder",
+      "type": "formula",
+      "prompt": "Solid non-conducting sphere (ya cylinder) mein eccentric cavity kaat di (center-to-center vector $\\vec{a}$). Cavity ke andar $E$ kitna hota hai?",
+      "hint": "Superposition: full $+\\rho$ + cavity mein $-\\rho$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 232 132\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"95\" cy=\"54\" r=\"44\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<circle cx=\"114\" cy=\"48\" r=\"17\" fill=\"#fdfbf7\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<circle cx=\"95\" cy=\"54\" r=\"2.5\" fill=\"#1e293b\"/>\n<circle cx=\"114\" cy=\"48\" r=\"2.5\" fill=\"#1e293b\"/>\n<line x1=\"95\" y1=\"54\" x2=\"112\" y2=\"49\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"114,48 108,47 109,52\" fill=\"#dc2626\"/>\n<text x=\"101\" y=\"64\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">a⃗</text>\n<text x=\"64\" y=\"34\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">+ρ</text>\n<text x=\"146\" y=\"52\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E = ρa⃗/3ε₀</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Sphere cavity:</strong> $\\vec{E} = \\frac{\\rho \\vec{a}}{3\\varepsilon_0}$ &nbsp;|&nbsp; <strong>Cylinder cavity:</strong> $\\vec{E} = \\frac{\\rho \\vec{a}}{2\\varepsilon_0}$ (UNIFORM!)</div><p><strong>Bahar kisi point pe:</strong> $\\vec{E} = \\vec{E}_{\\text{full }(+\\rho)} + \\vec{E}_{\\text{cavity }(-\\rho)}$.</p>",
+      "yaadRakhna": "Cavity ka radius kuch bhi ho, andar ka $E$ sirf $\\vec{a}$ pe depend karta hai — aur yeh sirf NON-CONDUCTING body ke liye hai!"
+    },
+    {
+      "id": "efg-16",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Gauss's Law & Key Trap",
+      "type": "trap",
+      "prompt": "Gauss's Law $\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{in}}}{\\varepsilon_0}$ mein $\\vec{E}$ kiski wajah se hota hai — sirf $q_{\\text{in}}$ ya sabhi charges?",
+      "hint": "LHS vs RHS trap!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• LHS ka $\\vec{E}$:</strong> <strong>ALL charges</strong> (andar + bahar dono) ki wajah se net field.</p><p><strong>• RHS ka $q_{\\text{in}}$:</strong> Sirf surface ke <strong>andar</strong> wale charges ka sum.</p></div><p>Isliye $q_{\\text{in}} = 0 \\implies \\Phi_{\\text{net}} = 0$, par <strong>zaroori nahi ki $E = 0$ ho!</strong></p>",
+      "yaadRakhna": "Bahar ka charge hilane se $\\Phi_{\\text{net}}$ nahi badalta, par surface ke har point pe $\\vec{E}$ badal jata hai."
+    },
+    {
+      "id": "efg-17",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Solid Angle & Disc/Cone Flux",
+      "type": "formula",
+      "prompt": "Point charge $q$ kisi disc (radius $R$) ke axis pe $x$ distance pe hai (half-angle $\\theta$). Disc se flux $\\Phi$?",
+      "hint": "Solid angle $\\Omega = 2\\pi(1 - \\cos\\theta)$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"48\" cy=\"48\" r=\"5\" fill=\"#dc2626\"/>\n<text x=\"36\" y=\"51\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">q</text>\n<line x1=\"48\" y1=\"48\" x2=\"168\" y2=\"16\" stroke=\"#1e293b\" stroke-width=\"1.3\"/>\n<line x1=\"48\" y1=\"48\" x2=\"168\" y2=\"80\" stroke=\"#1e293b\" stroke-width=\"1.3\"/>\n<line x1=\"48\" y1=\"48\" x2=\"180\" y2=\"48\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<ellipse cx=\"168\" cy=\"48\" rx=\"12\" ry=\"32\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<path d=\"M 88 48 A 40 40 0 0 0 85 38\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.4\"/>\n<text x=\"93\" y=\"43\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n<text x=\"125\" y=\"60\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">x</text>\n<text x=\"172\" y=\"31\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">R</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\Phi = \\frac{q}{2\\varepsilon_0}(1 - \\cos\\theta) = \\frac{q}{2\\varepsilon_0}\\left(1 - \\frac{x}{\\sqrt{R^2 + x^2}}\\right)$$</div>",
+      "yaadRakhna": "Cone ya cylinder ke base center pe $q$ ho (just inside), toh curved surface ka flux $= \\frac{q}{2\\varepsilon_0} - \\Phi_{\\text{other base}}$."
+    },
+    {
+      "id": "efg-18",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Cube Symmetry Flux",
+      "type": "formula",
+      "prompt": "Cube ke Center, Face, Edge aur Corner pe $q$ rakha — poore cube se aur individual faces se flux?",
+      "hint": "Symmetry ke liye kitne cubes lagenge, utne se divide karo",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 118\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"35\" y=\"26\" width=\"52\" height=\"52\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n<rect x=\"55\" y=\"12\" width=\"52\" height=\"52\" fill=\"none\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.1\"/>\n<line x1=\"35\" y1=\"26\" x2=\"55\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n<line x1=\"87\" y1=\"26\" x2=\"107\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n<line x1=\"35\" y1=\"78\" x2=\"55\" y2=\"64\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n<line x1=\"87\" y1=\"78\" x2=\"107\" y2=\"64\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n<circle cx=\"71\" cy=\"45\" r=\"3.5\" fill=\"#dc2626\"/>\n<text x=\"118\" y=\"24\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Center: q/ε₀ (face: q/6ε₀)</text>\n<text x=\"118\" y=\"41\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Face: q/2ε₀ (1 cube × 2)</text>\n<text x=\"118\" y=\"58\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Edge: q/4ε₀ (4 cubes)</text>\n<text x=\"118\" y=\"75\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Corner: q/8ε₀ (opp: q/24ε₀)</text>\n</svg></div><table style=\"width:100%;border-collapse:collapse;font-size:0.88em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Position</th><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Total Cube</th><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Each Non-Zero Face</th></tr><tr><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Center</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$q/\\varepsilon_0$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$q/6\\varepsilon_0$ (all 6)</td></tr><tr><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Face (2 cubes)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$q/2\\varepsilon_0$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">touching = 0</td></tr><tr><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Edge (4 cubes)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$q/4\\varepsilon_0$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">2 touching = 0</td></tr><tr><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\"><strong>Corner (8)</strong></td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$q/8\\varepsilon_0$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\"><strong>$q/24\\varepsilon_0$ (3 opp.)</strong></td></tr></table>",
+      "yaadRakhna": "Square (side $a$) ke center se $a/2$ upar $q \\implies$ imaginary cube ka center $\\implies \\frac{q}{6\\varepsilon_0}$."
+    },
+    {
+      "id": "efg-19",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Flux in Uniform & Variable E",
+      "type": "process",
+      "prompt": "Closed 3D shape (hemisphere, cone, cylinder) uniform ya variable $\\vec{E}$ mein rakha hai — flux kaise nikalein?",
+      "hint": "Uniform $\\vec{E}$ mein closed surface ka net flux = 0!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 38 66 A 40 40 0 0 1 118 66 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<line x1=\"78\" y1=\"16\" x2=\"78\" y2=\"4\" stroke=\"#dc2626\" stroke-width=\"1.7\"/>\n<polygon points=\"78,2 75,8 81,8\" fill=\"#dc2626\"/>\n<line x1=\"56\" y1=\"22\" x2=\"56\" y2=\"10\" stroke=\"#dc2626\" stroke-width=\"1.7\"/>\n<line x1=\"100\" y1=\"22\" x2=\"100\" y2=\"10\" stroke=\"#dc2626\" stroke-width=\"1.7\"/>\n<text x=\"78\" y=\"80\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">E⊥ base → πR²E</text>\n\n<path d=\"M 148 66 A 40 40 0 0 1 228 66 Z\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/>\n<line x1=\"138\" y1=\"42\" x2=\"236\" y2=\"42\" stroke=\"#dc2626\" stroke-width=\"1.7\"/>\n<polygon points=\"238,42 232,39 232,45\" fill=\"#dc2626\"/>\n<text x=\"188\" y=\"80\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">E∥ base → 0</text>\n</svg></div><p><strong>1. Uniform $\\vec{E}$ + Closed:</strong> $\\Phi_{\\text{net}} = 0 \\implies \\Phi_{\\text{curved}} = -\\Phi_{\\text{flat base}}$.</p><p><strong>2. Open curved (uniform $\\vec{E}$):</strong> Projected area trick $\\Phi = E \\cdot A_\\perp$.</p><p><strong>3. Variable $\\vec{E}(x)$:</strong> Har face pe $\\vec{E}\\cdot\\vec{A}$ alag nikalo $\\to q_{\\text{in}} = \\varepsilon_0 \\Phi_{\\text{net}}$.</p>",
+      "yaadRakhna": "Uniform $\\vec{E}$ mein shape kuch bhi ho, net closed flux hamesha $0$ hota hai!"
+    },
+    {
+      "id": "efg-20",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Charge Fired in Uniform E",
+      "type": "process",
+      "prompt": "Charge $q, m$ ko uniform $E$ ke perpendicular $v_0$ se plates (length $L$) ke beech fire kiya — deflection $y$ aur angle $\\theta$?",
+      "hint": "Horizontal projectile hai! Bas $g \\to a = qE/m$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"48\" y=\"12\" width=\"120\" height=\"7\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n<rect x=\"48\" y=\"76\" width=\"120\" height=\"7\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n<text x=\"108\" y=\"10\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">L (+ + + +)</text>\n<text x=\"108\" y=\"92\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">(- - - -)</text>\n<line x1=\"18\" y1=\"48\" x2=\"48\" y2=\"48\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<polygon points=\"48,48 42,45 42,51\" fill=\"#1d4ed8\"/>\n<text x=\"20\" y=\"42\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">v₀</text>\n<path d=\"M 48 48 Q 112 48 168 68\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<line x1=\"168\" y1=\"68\" x2=\"215\" y2=\"85\" stroke=\"#dc2626\" stroke-dasharray=\"3,2\" stroke-width=\"1.4\"/>\n<line x1=\"48\" y1=\"48\" x2=\"215\" y2=\"48\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/>\n<text x=\"176\" y=\"61\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">y</text>\n<text x=\"218\" y=\"66\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n</svg></div><div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>$t = L/v_0$</strong> → <strong>$a_y = qE/m$</strong> → <strong>$y = \\frac{1}{2}a_y t^2$</strong></div><p><strong>• Deflection:</strong> $y = \\frac{qEL^2}{2mv_0^2}$ &nbsp;|&nbsp; <strong>Angle:</strong> $\\tan\\theta = \\frac{v_y}{v_x} = \\frac{2y}{L}$</p>",
+      "yaadRakhna": "Same KE ($\\frac{1}{2}mv_0^2$) se enter karne par $y \\propto q$ (mass cancel ho jata hai!)."
+    },
+    {
+      "id": "efg-21",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Pendulum in Uniform E",
+      "type": "formula",
+      "prompt": "Simple pendulum ($m, q, L$) uniform electric field $\\vec{E}$ mein hai — equilibrium angle aur Time Period $T$?",
+      "hint": "$\\vec{g}_{\\text{eff}} = \\vec{g} + \\frac{q\\vec{E}}{m}$ (vector sum!)",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 242 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"70\" y1=\"12\" x2=\"120\" y2=\"12\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n<line x1=\"95\" y1=\"12\" x2=\"128\" y2=\"66\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"95\" y1=\"12\" x2=\"95\" y2=\"70\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<circle cx=\"128\" cy=\"66\" r=\"7\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/>\n<line x1=\"128\" y1=\"66\" x2=\"128\" y2=\"90\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"115\" y=\"88\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">mg</text>\n<line x1=\"128\" y1=\"66\" x2=\"164\" y2=\"66\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"167\" y=\"69\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">qE</text>\n<line x1=\"128\" y1=\"66\" x2=\"158\" y2=\"86\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n<text x=\"160\" y=\"90\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">mg_eff</text>\n<text x=\"98\" y=\"34\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$T = 2\\pi\\sqrt{\\frac{L}{g_{\\text{eff}}}}, \\qquad \\vec{g}_{\\text{eff}} = \\vec{g} + \\frac{q\\vec{E}}{m}$$</div><p><strong>• Horizontal $E$:</strong> $g_{\\text{eff}} = \\sqrt{g^2 + (qE/m)^2}$, $\\tan\\theta = \\frac{qE}{mg}$.</p>",
+      "yaadRakhna": "Vertical $E$ ke liye $g_{\\text{eff}} = g \\pm qE/m$ (downward $+$, upward $-$ for $+q$)."
+    },
+    {
+      "id": "efg-22",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Missing Charge / Symmetry Trick",
+      "type": "process",
+      "prompt": "Regular $N$-polygon ke $(N-1)$ corners pe $+q$ rakha hai (radius $r$). Center pe net $E$ 2 second mein kaise nikalein?",
+      "hint": "Superposition: missing corner pe $+q$ aur $-q$ dono rakh do!",
+      "answerHtml": "<div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>Add $(+q, -q)$ at missing corner</strong> → <strong>Full polygon = 0</strong> → <strong>Only $-q$ left</strong></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E_{\\text{net}} = \\frac{kq}{r^2} \\quad (\\text{towards missing corner})$$</div>",
+      "yaadRakhna": "Same trick ring mein cut ya sphere mein pin-hole pe lagti hai!"
+    },
+    {
+      "id": "efg-23",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Conducting Shell with Pin-Hole",
+      "type": "formula",
+      "prompt": "Charged hollow conducting sphere ($\\sigma$) mein chhota sa pin-hole kar diya. Hole ke center pe $E$ kitna hoga?",
+      "hint": "Full sphere ke bahar $\\sigma/\\varepsilon_0$ mein se aadha patch ka aur aadha baaki sphere ka",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 232 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"95\" cy=\"46\" r=\"34\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3\"/>\n<rect x=\"124\" y=\"40\" width=\"12\" height=\"12\" fill=\"#fdfbf7\"/>\n<line x1=\"129\" y1=\"46\" x2=\"168\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"170,46 164,43 164,49\" fill=\"#dc2626\"/>\n<text x=\"148\" y=\"38\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">σ/2ε₀</text>\n<text x=\"95\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">E_in = 0</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E_{\\text{hole}} = \\frac{\\sigma}{2\\varepsilon_0} \\quad (\\text{radially outward})$$</div>",
+      "yaadRakhna": "Yahi field baaki sphere patch pe lagata hai $\\implies$ outward pressure $P = \\sigma \\cdot \\frac{\\sigma}{2\\varepsilon_0} = \\frac{\\sigma^2}{2\\varepsilon_0}$."
+    },
+    {
+      "id": "efg-24",
+      "chapterId": "electrostatics-field-gauss",
+      "topic": "Tension in Charged Ring",
+      "type": "formula",
+      "prompt": "Charged ring ($R, Q$) ke center pe $+q$ rakh diya — ring mein kitni extra tension $\\Delta T$ aayegi?",
+      "hint": "$2\\Delta T \\sin(d\\theta/2) = dF_e \\implies \\Delta T = dF_e / d\\theta$",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\Delta T = \\frac{dF_e}{d\\theta} = \\frac{k Q q}{2\\pi R^2} = \\frac{Q q}{8\\pi^2\\varepsilon_0 R^2}$$</div>",
+      "yaadRakhna": "Kisi bhi circular ring pe uniform radial force $dF$ lage toh $T = \\frac{dF}{d\\theta}$!"
+    },
+    {
+      "id": "epc-01",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Work Done & Potential",
+      "type": "formula",
+      "prompt": "Charge $q$ ko $A \\to B$ le jaane mein $W_{\\text{elec}}$ aur $W_{\\text{ext}}$ (slowly vs general)?",
+      "hint": "$q$ hamesha WITH SIGN rakhna!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Field:</strong> $W_{\\text{elec}} = -\\Delta U = q(V_A - V_B)$</p><p><strong>• External (general):</strong> $W_{\\text{ext}} = \\Delta U + \\Delta K = q(V_B - V_A) + \\Delta K$</p><p><strong>• Slowly ($\\Delta K = 0$):</strong> $W_{\\text{ext}} = q(V_B - V_A)$</p></div>",
+      "yaadRakhna": "Check karo: 'work by field' pucha hai ya 'work by external agent' — dono opposite sign ke hote hain (when $\\Delta K = 0$)."
+    },
+    {
+      "id": "epc-02",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "E & V Relation + Graphs",
+      "type": "formula",
+      "prompt": "$V$ se $\\vec{E}$ aur $\\vec{E}$ se $\\Delta V$ kaise nikalte hain (formulas + graph rules)?",
+      "hint": "Minus sign mat bhoolna — field ki direction mein $V$ ghatta hai",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"70\" x2=\"112\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"24\" y1=\"12\" x2=\"24\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"28\" y1=\"60\" x2=\"100\" y2=\"20\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<text x=\"105\" y=\"80\" fill=\"#1e293b\" font-size=\"9.5\">x</text>\n<text x=\"12\" y=\"18\" fill=\"#1e293b\" font-size=\"9.5\">V</text>\n<text x=\"64\" y=\"62\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">slope = -Eₓ</text>\n\n<line x1=\"145\" y1=\"70\" x2=\"240\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"150\" y1=\"12\" x2=\"150\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<polygon points=\"162,70 162,36 220,24 220,70\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<text x=\"234\" y=\"80\" fill=\"#1e293b\" font-size=\"9.5\">x</text>\n<text x=\"134\" y=\"18\" fill=\"#1e293b\" font-size=\"9.5\">Eₓ</text>\n<text x=\"191\" y=\"54\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">area = -ΔV</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E_x = -\\frac{\\partial V}{\\partial x}, \\quad E_y = -\\frac{\\partial V}{\\partial y}, \\quad V_B - V_A = -\\int_A^B \\vec{E}\\cdot d\\vec{r}$$</div><p><strong>Uniform $E$:</strong> $\\Delta V = -\\vec{E}\\cdot\\Delta\\vec{r}$.</p>",
+      "yaadRakhna": "Coupled field ($\\vec{E} = y\\hat{i} + x\\hat{j}$) mein $dV = -d(xy)$ exact differential bana ke 1 line mein integrate karo!"
+    },
+    {
+      "id": "epc-03",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Equipotential Surfaces",
+      "type": "trap",
+      "prompt": "Equipotential surfaces ke rules + classic '$E=0$ vs $V=0$' trap?",
+      "hint": "Kya $E=0$ hone par $V=0$ zaroori hai?",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"35\" y1=\"16\" x2=\"195\" y2=\"16\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<line x1=\"35\" y1=\"42\" x2=\"195\" y2=\"42\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<line x1=\"35\" y1=\"68\" x2=\"195\" y2=\"68\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"200\" y=\"19\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">30 V</text>\n<text x=\"200\" y=\"45\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">20 V</text>\n<text x=\"200\" y=\"71\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">10 V</text>\n<line x1=\"115\" y1=\"16\" x2=\"115\" y2=\"78\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"115,80 112,74 118,74\" fill=\"#dc2626\"/>\n<text x=\"122\" y=\"58\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E ⊥ (High→Low)</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>•</strong> $E = 0 \\not\\Rightarrow V = 0$ (hollow sphere ke andar $E=0, V=\\frac{kQ}{R}$).</p><p><strong>•</strong> $V = 0 \\not\\Rightarrow E = 0$ (dipole ka equatorial plane!).</p></div>",
+      "yaadRakhna": "Equipotential surface pe charge move karne mein work done hamesha $0$; paas-paas surfaces = strong $E$."
+    },
+    {
+      "id": "epc-04",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential — Ring, Disc & Rod",
+      "type": "formula",
+      "prompt": "Charged Ring (axis), Uniform Disc (axis & edge) aur Rod (end se $a$ door) ka Potential $V$?",
+      "hint": "Potential scalar hai — bas $\\sum k\\,dq/r$ add hota hai",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 108\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<ellipse cx=\"48\" cy=\"42\" rx=\"12\" ry=\"28\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"48\" y1=\"42\" x2=\"115\" y2=\"42\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1\"/>\n<line x1=\"48\" y1=\"14\" x2=\"115\" y2=\"42\" stroke=\"#b45309\" stroke-width=\"1.2\"/>\n<text x=\"86\" y=\"25\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">√(R²+x²)</text>\n<text x=\"78\" y=\"78\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">Ring (Q)</text>\n\n<line x1=\"148\" y1=\"42\" x2=\"215\" y2=\"42\" stroke=\"#1d4ed8\" stroke-width=\"4\"/>\n<circle cx=\"238\" cy=\"42\" r=\"3\" fill=\"#dc2626\"/>\n<text x=\"182\" y=\"34\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">L (λ)</text>\n<text x=\"226\" y=\"54\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">a</text>\n<text x=\"192\" y=\"78\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">Rod axis</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Ring (axis):</strong> $V = \\frac{kQ}{\\sqrt{R^2 + x^2}}$ &nbsp;(Center: $\\frac{kQ}{R}$)</p><p><strong>• Disc (axis):</strong> $V = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{R^2 + x^2} - x\\right)$ &nbsp;|&nbsp; Center: $\\frac{\\sigma R}{2\\varepsilon_0}$, Edge: $\\frac{\\sigma R}{\\pi\\varepsilon_0}$</p><p><strong>• Rod axis:</strong> $V = k\\lambda\\ln\\left(\\frac{a+L}{a}\\right)$</p></div>",
+      "yaadRakhna": "Disc ke liye $\\frac{V_{\\text{center}}}{V_{\\text{edge}}} = \\frac{\\pi}{2}$ direct yaad rakho."
+    },
+    {
+      "id": "epc-05",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Hollow / Conducting Sphere — V",
+      "type": "formula",
+      "prompt": "Hollow sphere (ya conducting sphere) ka $V(r)$ inside, outside aur graph?",
+      "hint": "Andar $E = 0 \\implies V = \\text{const} = V_{\\text{surface}}$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"78\" x2=\"215\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"26\" x2=\"90\" y2=\"26\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/>\n<line x1=\"90\" y1=\"26\" x2=\"90\" y2=\"78\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<path d=\"M 90 26 Q 124 54 205 68\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"208\" y=\"90\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">r</text>\n<text x=\"14\" y=\"18\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">V</text>\n<text x=\"86\" y=\"91\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">R</text>\n<text x=\"34\" y=\"20\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">kQ/R (const)</text>\n<text x=\"140\" y=\"46\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">∝ 1/r</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Inside ($r \\le R$):</strong> $V = \\frac{kQ}{R}$ (const) &nbsp;|&nbsp; <strong>Outside:</strong> $V = \\frac{kQ}{r}$</div>",
+      "yaadRakhna": "$E$ graph mein jump hota hai, par $V$ graph hamesha continuous rehta hai."
+    },
+    {
+      "id": "epc-06",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Solid Non-Conducting Sphere — V",
+      "type": "formula",
+      "prompt": "Solid non-conducting sphere ka $V_{\\text{in}}$, $V_{\\text{center}}$, $V_{\\text{out}}$ aur graph?",
+      "hint": "Center pe potential surface ka $1.5$ times hota hai",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"78\" x2=\"215\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<path d=\"M 28 16 Q 64 16 90 38\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<path d=\"M 90 38 Q 124 60 205 70\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"90\" y1=\"38\" x2=\"90\" y2=\"78\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<line x1=\"28\" y1=\"38\" x2=\"90\" y2=\"38\" stroke=\"#b45309\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<text x=\"208\" y=\"90\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">r</text>\n<text x=\"14\" y=\"14\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"600\">V</text>\n<text x=\"86\" y=\"91\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">R</text>\n<text x=\"34\" y=\"14\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">1.5 kQ/R</text>\n<text x=\"34\" y=\"49\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">kQ/R</text>\n<text x=\"140\" y=\"52\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">∝ 1/r</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>In ($r \\le R$):</strong> $\\frac{kQ}{2R^3}(3R^2 - r^2)$ &nbsp;|&nbsp; <strong>Center:</strong> $1.5\\frac{kQ}{R}$ &nbsp;|&nbsp; <strong>Out:</strong> $\\frac{kQ}{r}$</div>",
+      "yaadRakhna": "Andar inverted parabola, aur $r = R$ par smooth curve (no sharp corner!)."
+    },
+    {
+      "id": "epc-07",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Infinite Line & Sheet — ΔV",
+      "type": "trap",
+      "prompt": "Infinite line charge ($\\lambda$) aur infinite sheet ($\\sigma$) ke liye $\\Delta V$ ka formula?",
+      "hint": "Yahan $\\infty$ pe $V=0$ nahi le sakte — sirf potential difference hota hai",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Infinite Line:</strong> $V(r_2) - V(r_1) = -2k\\lambda\\ln\\left(\\frac{r_2}{r_1}\\right)$</p><p><strong>• Infinite Sheet:</strong> $V(x_2) - V(x_1) = -\\frac{\\sigma}{2\\varepsilon_0}(x_2 - x_1)$</p></div>",
+      "yaadRakhna": "Door jaane pe ($r_2 > r_1$) positive charge ka potential ghatta hai — minus sign check kar lena."
+    },
+    {
+      "id": "epc-08",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Potential Energy of N Charges",
+      "type": "process",
+      "prompt": "$N$ charges (square/cube corners) ki total Potential Energy $U$ bina double-count kiye kaise nikalein?",
+      "hint": "Symmetric figure mein ek charge ka $V_{\\text{others}}$ nikalo, phir $\\frac{1}{2} N q V$",
+      "answerHtml": "<div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>Symmetric?</strong> → <strong>Pick 1 corner ($V_{\\text{others}}$)</strong> → <strong>$U = \\frac{1}{2} N q V_{\\text{others}}$</strong></div><p><strong>• Pair method:</strong> Total $\\frac{N(N-1)}{2}$ unique pairs ka $\\sum \\frac{kq_i q_j}{r_{ij}}$.</p><p><strong>• Cube (8 corners):</strong> 1 corner ke liye: 3 at $a$, 3 at $\\sqrt{2}a$, 1 at $\\sqrt{3}a$.</p>",
+      "yaadRakhna": "$\\frac{1}{2}$ factor mat bhoolna — warna har pair double count ho jayega!"
+    },
+    {
+      "id": "epc-09",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Self-Energy & Energy Density",
+      "type": "formula",
+      "prompt": "Hollow sphere vs Solid non-conducting sphere ki Self-Energy $U_{\\text{self}}$, aur Field Energy Density $u$?",
+      "hint": "Hollow = $1/2$, Solid = $3/5$",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.9em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Body</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Self-Energy $U_{\\text{self}}$</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Split</th></tr><tr><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Hollow / Metal</td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\"><strong>$\\frac{kQ^2}{2R}$</strong></td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\">100% outside</td></tr><tr><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Solid Non-Cond.</td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\"><strong>$\\frac{3kQ^2}{5R}$</strong></td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\">In: $\\frac{1}{10}$, Out: $\\frac{1}{2}$</td></tr></table><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Energy Density:</strong> $u = \\frac{1}{2}\\varepsilon_0 K E^2$</div>",
+      "yaadRakhna": "Two concentric shells ($R_1 < R_2$): $U = \\frac{kQ_1^2}{2R_1} + \\frac{kQ_2^2}{2R_2} + \\frac{kQ_1 Q_2}{R_2}$ (interaction mein outer radius $R_2$!)."
+    },
+    {
+      "id": "epc-10",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Closest Approach / Max Speed",
+      "type": "process",
+      "prompt": "Do free charges ko release ya throw kiya — closest approach $r_{\\min}$ ya max speed kaise nikalein?",
+      "hint": "Dono free hon toh Momentum + Energy Conservation dono!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"38\" x2=\"230\" y2=\"38\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1\"/>\n<circle cx=\"52\" cy=\"38\" r=\"9\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"52\" y=\"41\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">q₁</text>\n<line x1=\"61\" y1=\"38\" x2=\"98\" y2=\"38\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"100,38 94,35 94,41\" fill=\"#dc2626\"/>\n<text x=\"80\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">v_cm</text>\n<circle cx=\"182\" cy=\"38\" r=\"9\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.6\"/>\n<text x=\"182\" y=\"41\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">q₂</text>\n<line x1=\"191\" y1=\"38\" x2=\"225\" y2=\"38\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"227,38 221,35 221,41\" fill=\"#dc2626\"/>\n<text x=\"208\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">v_cm</text>\n<line x1=\"52\" y1=\"58\" x2=\"182\" y2=\"58\" stroke=\"#1e293b\" stroke-width=\"1.1\"/>\n<text x=\"117\" y=\"68\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">r_min (v_rel = 0)</text>\n</svg></div><div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>Both free?</strong> → <strong>$v_{\\text{rel}} = 0$ at $r_{\\min}$</strong> → <strong>Use $\\mu v_{\\text{rel}}^2/2$</strong></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{1}{2}\\mu v_{\\text{rel}}^2 + \\frac{kq_1 q_2}{r_i} = \\frac{kq_1 q_2}{r_{\\min}}, \\qquad \\mu = \\frac{m_1 m_2}{m_1 + m_2}$$</div>",
+      "yaadRakhna": "Ek fixed ho toh seedha Energy Conservation ($K_i + U_i = K_f + U_f$)."
+    },
+    {
+      "id": "epc-11",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Electric Dipole — E & V",
+      "type": "formula",
+      "prompt": "Short dipole ($\\vec{p} = q\\vec{d}$, from $-q$ to $+q$) ka Axial, Equatorial aur General $(r, \\theta)$ par $E$ & $V$?",
+      "hint": "Axial pe $2kp/r^3$, Equatorial pe $-kp/r^3$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 126\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"40\" y1=\"78\" x2=\"108\" y2=\"78\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/>\n<polygon points=\"110,78 103,74 103,82\" fill=\"#1d4ed8\"/>\n<circle cx=\"40\" cy=\"78\" r=\"5\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/>\n<circle cx=\"108\" cy=\"78\" r=\"5\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.3\"/>\n<text x=\"74\" y=\"92\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">p⃗ (-q → +q)</text>\n<line x1=\"74\" y1=\"78\" x2=\"165\" y2=\"32\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n<text x=\"100\" y=\"73\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n<text x=\"115\" y=\"48\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">r</text>\n<line x1=\"165\" y1=\"32\" x2=\"205\" y2=\"12\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<polygon points=\"207,11 200,11 203,16\" fill=\"#dc2626\"/>\n<text x=\"208\" y=\"18\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E_r</text>\n<line x1=\"165\" y1=\"32\" x2=\"180\" y2=\"56\" stroke=\"#15803d\" stroke-width=\"1.8\"/>\n<text x=\"184\" y=\"56\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">E_θ</text>\n<text x=\"195\" y=\"38\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">α</text>\n</svg></div><table style=\"width:100%;border-collapse:collapse;font-size:0.88em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Point</th><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Electric Field $\\vec{E}$</th><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Potential $V$</th></tr><tr><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Axial ($\\theta=0$)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$+\\frac{2k\\vec{p}}{r^3}$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\frac{kp}{r^2}$</td></tr><tr><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Equatorial ($90^\\circ$)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$-\\frac{k\\vec{p}}{r^3}$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$0$</td></tr><tr><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">General $(r,\\theta)$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\frac{kp}{r^3}\\sqrt{1+3\\cos^2\\theta}$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\frac{kp\\cos\\theta}{r^2}$</td></tr></table>",
+      "yaadRakhna": "Angle formula: $\\tan\\alpha = \\frac{1}{2}\\tan\\theta$ ($\\alpha$ hai $\\vec{E}$ aur $\\vec{r}$ ke beech)."
+    },
+    {
+      "id": "epc-12",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Dipole in Uniform E",
+      "type": "formula",
+      "prompt": "Uniform $\\vec{E}$ mein dipole $\\vec{p}$ par Force, Torque, Potential Energy $U$, Work Done aur SHM Time Period?",
+      "hint": "Uniform field mein $F_{\\text{net}} = 0$ hamesha!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 108\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"22\" x2=\"210\" y2=\"22\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"20\" y1=\"42\" x2=\"210\" y2=\"42\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"20\" y1=\"62\" x2=\"210\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<text x=\"214\" y=\"45\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">E⃗</text>\n<line x1=\"78\" y1=\"60\" x2=\"152\" y2=\"24\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/>\n<circle cx=\"78\" cy=\"60\" r=\"5\" fill=\"#1d4ed8\"/>\n<circle cx=\"152\" cy=\"24\" r=\"5\" fill=\"#dc2626\"/>\n<line x1=\"152\" y1=\"24\" x2=\"186\" y2=\"24\" stroke=\"#dc2626\" stroke-width=\"1.7\"/>\n<polygon points=\"188,24 182,21 182,27\" fill=\"#dc2626\"/>\n<text x=\"172\" y=\"17\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">+qE</text>\n<line x1=\"78\" y1=\"60\" x2=\"44\" y2=\"60\" stroke=\"#1d4ed8\" stroke-width=\"1.7\"/>\n<polygon points=\"42,60 48,57 48,63\" fill=\"#1d4ed8\"/>\n<text x=\"48\" y=\"75\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">-qE</text>\n<text x=\"116\" y=\"38\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">θ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>•</strong> $F_{\\text{net}} = 0$, &nbsp; $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$, &nbsp; $U = -\\vec{p}\\cdot\\vec{E} = -pE\\cos\\theta$</p><p><strong>•</strong> $W_{\\text{ext}} = pE(\\cos\\theta_1 - \\cos\\theta_2)$ &nbsp;|&nbsp; $T = 2\\pi\\sqrt{\\frac{I}{pE}}$</p></div>",
+      "yaadRakhna": "$\\theta = 0^\\circ$ Stable ($U = -pE$), $\\theta = 180^\\circ$ Unstable ($U = +pE$), $\\theta = 90^\\circ$ pe $U = 0$."
+    },
+    {
+      "id": "epc-13",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Dipole in Non-Uniform E",
+      "type": "formula",
+      "prompt": "Non-uniform field mein dipole pe Force $F$, aur Point-Dipole vs Dipole-Dipole force ka $r$-dependence?",
+      "hint": "$F = p\\frac{dE}{dr}$ (when aligned)",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"25\" y1=\"24\" x2=\"72\" y2=\"24\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<polygon points=\"74,24 67,20 67,28\" fill=\"#1d4ed8\"/>\n<line x1=\"104\" y1=\"24\" x2=\"151\" y2=\"24\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<polygon points=\"153,24 146,20 146,28\" fill=\"#1d4ed8\"/>\n<text x=\"89\" y=\"42\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Co-axial: 6kp₁p₂/r⁴ (Att)</text>\n\n<line x1=\"196\" y1=\"36\" x2=\"196\" y2=\"8\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<polygon points=\"196,6 192,13 200,13\" fill=\"#dc2626\"/>\n<line x1=\"230\" y1=\"36\" x2=\"230\" y2=\"8\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<polygon points=\"230,6 226,13 234,13\" fill=\"#dc2626\"/>\n<text x=\"213\" y=\"54\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Parallel: 3kp₁p₂/r⁴</text>\n<text x=\"213\" y=\"65\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\">(Repulsive)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>1D Non-uniform $E$:</strong> $F = p\\frac{dE}{dr}$ &nbsp;|&nbsp; <strong>Point + Dipole:</strong> $F \\propto \\frac{1}{r^3}$ &nbsp;|&nbsp; <strong>Dipole + Dipole:</strong> $F \\propto \\frac{1}{r^4}$</div>",
+      "yaadRakhna": "Power of $r$ aur $F = -dU/dr$ yaad rakho — exam mein 2 second mein derive bhi ho jata hai."
+    },
+    {
+      "id": "epc-14",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Conductors — 5 Golden Rules",
+      "type": "formula",
+      "prompt": "Electrostatic equilibrium mein conductor ki 5 golden properties?",
+      "hint": "$E_{\\text{in}}$, $V$, $q_{\\text{in}}$, $E_{\\text{out}}$, sharp edges",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>1.</strong> Bulk ke andar $\\vec{E} = 0$ &nbsp;|&nbsp; <strong>2.</strong> Poora conductor equipotential ($V = \\text{const}$).</p><p><strong>3.</strong> Excess charge sirf outer surface pe &nbsp;|&nbsp; <strong>4.</strong> Just outside: $\\vec{E} = \\frac{\\sigma}{\\varepsilon_0}\\hat{n}$.</p><p><strong>5.</strong> Sharp edges pe $\\sigma \\propto \\frac{1}{R}$ zyada hota hai.</p></div>",
+      "yaadRakhna": "External field conductor ke andar jata hai, par induced charges cancel karke net $E_{\\text{in}} = 0$ kar dete hain."
+    },
+    {
+      "id": "epc-15",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Parallel Conducting Plates",
+      "type": "process",
+      "prompt": "Parallel conducting plates pe charges $Q_1, Q_2, \\dots, Q_n$ hain — har face ka charge 10 second mein kaise nikalein?",
+      "hint": "Outermost faces = $\\Sigma Q / 2$, facing faces = equal & opposite!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"46\" y=\"14\" width=\"12\" height=\"62\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.3\"/>\n<rect x=\"122\" y=\"14\" width=\"12\" height=\"62\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.3\"/>\n<rect x=\"198\" y=\"14\" width=\"12\" height=\"62\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.3\"/>\n<text x=\"52\" y=\"88\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Q₁</text>\n<text x=\"128\" y=\"88\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Q₂</text>\n<text x=\"204\" y=\"88\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Q₃</text>\n<text x=\"28\" y=\"48\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">ΣQ/2</text>\n<text x=\"228\" y=\"48\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">ΣQ/2</text>\n<text x=\"72\" y=\"34\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">+x</text>\n<text x=\"108\" y=\"34\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">-x</text>\n<text x=\"148\" y=\"34\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">+y</text>\n<text x=\"184\" y=\"34\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">-y</text>\n</svg></div><div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>Outer = $\\Sigma Q / 2$</strong> → <strong>Plate 1 conservation</strong> → <strong>Facing = $\\pm x$</strong></div><p><strong>1.</strong> Sabse left aur right outer face $= \\frac{\\Sigma Q}{2}$.</p><p><strong>2.</strong> Facing inner faces hamesha equal &amp; opposite ($+x, -x$).</p>",
+      "yaadRakhna": "Koi plate EARTHED ho toh outermost faces equal nahi rahenge — tab $V_{\\text{earthed}} = 0$ se solve karo."
+    },
+    {
+      "id": "epc-16",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Concentric Shells — Charges & V",
+      "type": "process",
+      "prompt": "Concentric conducting shells ($a < b < c$, charges $q_1, q_2, q_3$) pe surface charges aur potentials kaise likhein?",
+      "hint": "Charges andar se bahar; potential superposition se",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 242 132\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"95\" cy=\"54\" r=\"46\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.7\"/>\n<circle cx=\"95\" cy=\"54\" r=\"31\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.7\"/>\n<circle cx=\"95\" cy=\"54\" r=\"16\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.7\"/>\n<text x=\"95\" y=\"57\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">q₁ (a)</text>\n<text x=\"131\" y=\"36\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">q₂ (b)</text>\n<text x=\"146\" y=\"56\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">q₃ (c)</text>\n<text x=\"146\" y=\"72\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"600\">inner = -q_in</text>\n</svg></div><p><strong>1. Charges (andar → bahar):</strong> Inner face $= -q_{\\text{in}}$, outer face conservation se.</p><p><strong>2. Potential:</strong> Andar wale charges ke liye <strong>apna radius</strong>, bahar walon ke liye <strong>unka radius</strong>:</p><p>$$V_a = \\frac{kq_1}{a} + \\frac{kq_2}{b} + \\frac{kq_3}{c}, \\qquad V_b = \\frac{k(q_1+q_2)}{b} + \\frac{kq_3}{c}$$</p>",
+      "yaadRakhna": "$V_a - V_b = kq_1\\left(\\frac{1}{a} - \\frac{1}{b}\\right)$ sirf andar wale charge $q_1$ pe depend karta hai!"
+    },
+    {
+      "id": "epc-17",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Earthing & Connecting Shells",
+      "type": "process",
+      "prompt": "Concentric shells mein kisi shell ko EARTH kar diya ya do shells ko WIRE se jod diya — kaise solve karein?",
+      "hint": "Earthing $\\implies V = 0$ (not $q = 0$!); Wire $\\implies$ inner se saara charge outer pe!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"62\" cy=\"44\" r=\"30\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.7\"/>\n<circle cx=\"62\" cy=\"44\" r=\"14\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<line x1=\"92\" y1=\"44\" x2=\"112\" y2=\"44\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"112\" y1=\"36\" x2=\"112\" y2=\"52\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"116\" y1=\"39\" x2=\"116\" y2=\"49\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<text x=\"62\" y=\"84\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Earth: V_outer = 0</text>\n\n<circle cx=\"182\" cy=\"44\" r=\"30\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.7\"/>\n<circle cx=\"182\" cy=\"44\" r=\"14\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<line x1=\"196\" y1=\"44\" x2=\"212\" y2=\"44\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<text x=\"182\" y=\"47\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">q'=0</text>\n<text x=\"182\" y=\"84\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Wire: all goes outer</text>\n</svg></div><p><strong>1. Earthed Shell:</strong> Uska naya charge $x$ maano aur $V_{\\text{earthed}} = 0$ solve karke $x$ nikalo ($\\Delta q_{\\text{earth}} = q_i - x$).</p><p><strong>2. Wire connect (inner &amp; outer):</strong> Inner shell ka saara charge <strong>outer shell</strong> pe chala jata hai ($q'_{\\text{inner}} = 0$).</p>",
+      "yaadRakhna": "Inner ko outer se jodo toh inner hamesha empty ($0$ charge) ho jata hai — chahe bahar aur shells kyun na hon!"
+    },
+    {
+      "id": "epc-18",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Earthed vs Neutral Sphere + Point Charge",
+      "type": "trap",
+      "prompt": "Conducting sphere ($R$) ke center se $d$ ($d > R$) door $+q$ rakha hai: (1) Earthed ho toh $q_{\\text{ind}}$? (2) Neutral isolated ho toh $V_{\\text{sphere}}$?",
+      "hint": "Center pe potential likho — saare surface elements center se $R$ door hain!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"72\" cy=\"44\" r=\"28\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<text x=\"72\" y=\"47\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">R</text>\n<line x1=\"72\" y1=\"44\" x2=\"180\" y2=\"44\" stroke=\"#64748b\" stroke-dasharray=\"3,3\" stroke-width=\"1.1\"/>\n<circle cx=\"180\" cy=\"44\" r=\"7\" fill=\"#dc2626\"/>\n<text x=\"180\" y=\"32\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">+q</text>\n<text x=\"132\" y=\"39\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">d</text>\n<text x=\"72\" y=\"83\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Earthed: q_ind = -qR/d</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Earthed ($V_c = 0$):</strong> $\\frac{kq}{d} + \\frac{kq_{\\text{ind}}}{R} = 0 \\implies q_{\\text{ind}} = -q\\frac{R}{d}$</p><p><strong>• Neutral isolated ($q_{\\text{ind,total}} = 0$):</strong> $V_{\\text{sphere}} = V_c = \\frac{kq}{d}$</p></div>",
+      "yaadRakhna": "Neutral sphere ke center pe $E_{\\text{ind}} = \\frac{kq}{d^2}$ (towards $+q$) hota hai taaki $E_{\\text{net}} = 0$ rahe."
+    },
+    {
+      "id": "epc-19",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Cavity Inside Conductor & Shielding",
+      "type": "trap",
+      "prompt": "Conducting sphere ke andar cavity mein $+q$ rakha hai (bahar $Q_{\\text{ext}}$ bhi hai) — kaun kisko affect karta hai?",
+      "hint": "Bahar se andar 100% shielded; andar se bahar sirf total $q$ dikhta hai",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 242 120\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"95\" cy=\"48\" r=\"38\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n<circle cx=\"105\" cy=\"44\" r=\"16\" fill=\"#fdfbf7\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<circle cx=\"111\" cy=\"40\" r=\"3.5\" fill=\"#dc2626\"/>\n<text x=\"103\" y=\"44\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">+q</text>\n<text x=\"88\" y=\"36\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">-q</text>\n<circle cx=\"176\" cy=\"48\" r=\"5\" fill=\"#b45309\"/>\n<text x=\"176\" y=\"36\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Q_ext</text>\n<text x=\"95\" y=\"94\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">Q_ext blocked | +q visible outside</text>\n</svg></div><p><strong>• Bahar → Andar:</strong> $Q_{\\text{ext}}$ andar <strong>ZERO</strong> effect daalta hai (Shielding).</p><p><strong>• Andar → Bahar:</strong> $+q$ ko cavity mein hilane se outer distribution nahi badalta (if spherical), par $+q$ ke hone se bahar field <strong>HOTA HAI</strong>!</p>",
+      "yaadRakhna": "Outer surface ko earth kar do toh andar ka $+q$ bhi bahar zero field dega — complete shielding!"
+    },
+    {
+      "id": "epc-20",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Electrostatic Pressure & Soap Bubble",
+      "type": "formula",
+      "prompt": "Charged conductor surface pe outward Electrostatic Pressure $P$, aur hollow sphere ke do halves ke beech force $F$?",
+      "hint": "Pressure hamesha outward — chahe $+$ charge ho ya $-$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 232 114\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 92 16 A 30 30 0 0 0 92 76\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<path d=\"M 108 16 A 30 30 0 0 1 108 76\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.2\"/>\n<line x1=\"92\" y1=\"46\" x2=\"108\" y2=\"46\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"100\" y=\"40\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">F</text>\n<text x=\"100\" y=\"88\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">P = σ²/2ε₀, F = P·πR²</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$P = \\frac{\\sigma^2}{2\\varepsilon_0} = \\frac{1}{2}\\varepsilon_0 E^2, \\qquad F = P \\cdot (\\pi R^2) = \\frac{kQ^2}{8R^2}$$</div>",
+      "yaadRakhna": "Soap bubble ko $+$ ya $-$ koi bhi charge do, outward pressure ki wajah se uska radius hamesha <strong>badhta</strong> hai!"
+    },
+    {
+      "id": "epc-21",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Merging of n Charged Drops",
+      "type": "formula",
+      "prompt": "$n$ identical drops ($r, q, V, E, U$) milkar 1 bada drop banate hain — powers of $n$ kya hoti hain?",
+      "hint": "Volume conservation: $R = n^{1/3} r$",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.9em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Qty</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">$R, C, E, \\sigma$</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">$V$</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">$Q$</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">$U$</th></tr><tr style=\"text-align:center;\"><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\"><strong>Power of $n$</strong></td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\"><strong>$n^{1/3}$</strong></td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\"><strong>$n^{2/3}$</strong></td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\"><strong>$n^1$</strong></td><td style=\"padding:4px 6px;border:1px solid #cbd5e1;\"><strong>$n^{5/3}$</strong></td></tr></table>",
+      "yaadRakhna": "Bas sequence rat lo: $1/3 \\;\\to\\; 2/3 \\;\\to\\; 1 \\;\\to\\; 5/3$."
+    },
+    {
+      "id": "epc-22",
+      "chapterId": "electrostatics-potential-conductors",
+      "topic": "Two Spheres Connected by Wire",
+      "type": "process",
+      "prompt": "Do door rakhe spheres ($R_1, Q_1$ aur $R_2, Q_2$) ko wire se connect kar diya — final charges aur $\\sigma_1 / \\sigma_2$?",
+      "hint": "Potential same karo: $V_1 = V_2 \\implies q \\propto R$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"52\" cy=\"34\" r=\"14\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"52\" y=\"37\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">R₁</text>\n<circle cx=\"192\" cy=\"34\" r=\"22\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.6\"/>\n<text x=\"192\" y=\"37\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">R₂</text>\n<line x1=\"66\" y1=\"34\" x2=\"170\" y2=\"34\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<text x=\"118\" y=\"28\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">V₁ = V₂</text>\n<text x=\"122\" y=\"66\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">q ∝ R  |  σ, E ∝ 1/R (chhote pe zyada!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$q_1' = \\frac{R_1}{R_1 + R_2}(Q_1 + Q_2), \\qquad \\frac{\\sigma_1}{\\sigma_2} = \\frac{E_1}{E_2} = \\frac{R_2}{R_1}$$</div>",
+      "yaadRakhna": "Heat lost nikalni ho toh $C = 4\\pi\\varepsilon_0 R$ maan ke capacitor wala $\\frac{1}{2}\\frac{C_1 C_2}{C_1+C_2}(V_1-V_2)^2$ lagao."
+    },
+    {
+      "id": "cap-01",
+      "chapterId": "capacitors",
+      "topic": "Parallel Plate & Isolated Sphere",
+      "type": "formula",
+      "prompt": "Parallel plate capacitor, Isolated sphere ka $C$, aur Energy stored $U$?",
+      "hint": "$Q = CV$ basic relation",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 242 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"46\" y=\"14\" width=\"8\" height=\"52\" fill=\"#1d4ed8\"/>\n<rect x=\"148\" y=\"14\" width=\"8\" height=\"52\" fill=\"#dc2626\"/>\n<line x1=\"16\" y1=\"40\" x2=\"46\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<line x1=\"156\" y1=\"40\" x2=\"186\" y2=\"40\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<text x=\"50\" y=\"79\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">+Q</text>\n<text x=\"152\" y=\"79\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">-Q</text>\n<line x1=\"60\" y1=\"28\" x2=\"142\" y2=\"28\" stroke=\"#b45309\" stroke-width=\"1.2\"/>\n<polygon points=\"144,28 138,25 138,31\" fill=\"#b45309\"/>\n<line x1=\"60\" y1=\"48\" x2=\"142\" y2=\"48\" stroke=\"#b45309\" stroke-width=\"1.2\"/>\n<polygon points=\"144,48 138,45 138,51\" fill=\"#b45309\"/>\n<text x=\"101\" y=\"23\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">E = σ/ε₀</text>\n<text x=\"101\" y=\"64\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">d (area A)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Parallel Plate:</strong> $C = \\frac{\\varepsilon_0 A}{d}$ &nbsp;|&nbsp; <strong>Isolated Sphere:</strong> $C = 4\\pi\\varepsilon_0 R$</p><p><strong>• Energy:</strong> $U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\frac{1}{2}QV$</p></div>",
+      "yaadRakhna": "$C$ sirf geometry ($A, d$) aur medium ($K$) pe depend karta hai — $Q$ ya $V$ pe NAHI."
+    },
+    {
+      "id": "cap-02",
+      "chapterId": "capacitors",
+      "topic": "Spherical & Cylindrical Capacitor",
+      "type": "formula",
+      "prompt": "Spherical capacitor (outer earthed vs inner earthed) aur Cylindrical capacitor ($a < b$) ka $C$?",
+      "hint": "Inner earthed mein outer sphere bahar $\\infty$ ke saath bhi capacitor banata hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 112\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"62\" cy=\"40\" r=\"28\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/>\n<circle cx=\"62\" cy=\"40\" r=\"13\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"62\" y=\"43\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">a</text>\n<text x=\"95\" y=\"43\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">b</text>\n<text x=\"62\" y=\"80\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">Spherical (a &lt; b)</text>\n\n<ellipse cx=\"180\" cy=\"40\" rx=\"22\" ry=\"11\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<ellipse cx=\"180\" cy=\"40\" rx=\"9\" ry=\"4.5\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n<line x1=\"158\" y1=\"40\" x2=\"158\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n<line x1=\"202\" y1=\"40\" x2=\"202\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n<text x=\"180\" y=\"80\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">Cylindrical (L)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Spherical (outer earthed):</strong> $C = \\frac{4\\pi\\varepsilon_0 ab}{b - a}$</p><p><strong>• Spherical (inner earthed):</strong> $C = \\frac{4\\pi\\varepsilon_0 ab}{b - a} + 4\\pi\\varepsilon_0 b = \\frac{4\\pi\\varepsilon_0 b^2}{b - a}$</p><p><strong>• Cylindrical ($L$):</strong> $C = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}$</p></div>",
+      "yaadRakhna": "Inner earthed mein $+4\\pi\\varepsilon_0 b$ parallel mein add ho jata hai — classic JEE trap!"
+    },
+    {
+      "id": "cap-03",
+      "chapterId": "capacitors",
+      "topic": "Force Between Capacitor Plates",
+      "type": "trap",
+      "prompt": "Charged parallel plate capacitor ki dono plates ke beech Attraction Force $F$? ($QE$ kyun nahi hota?)",
+      "hint": "Ek plate sirf DOOSRI plate ke field ($\\sigma/2\\varepsilon_0$) se force feel karti hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 252 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"46\" y=\"14\" width=\"10\" height=\"50\" fill=\"#1d4ed8\"/>\n<rect x=\"156\" y=\"14\" width=\"10\" height=\"50\" fill=\"#dc2626\"/>\n<line x1=\"154\" y1=\"39\" x2=\"112\" y2=\"39\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<polygon points=\"110,39 116,36 116,42\" fill=\"#dc2626\"/>\n<text x=\"128\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">F = Q²/2ε₀A</text>\n<text x=\"110\" y=\"74\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">Only other plate field: σ/2ε₀</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$F = Q\\left(\\frac{\\sigma}{2\\varepsilon_0}\\right) = \\frac{Q^2}{2\\varepsilon_0 A} = \\frac{1}{2}\\varepsilon_0 A E^2 = \\frac{CV^2}{2d}$$</div>",
+      "yaadRakhna": "Constant $Q$ pe plates ke beech ka force separation $d$ pe depend NAHI karta."
+    },
+    {
+      "id": "cap-04",
+      "chapterId": "capacitors",
+      "topic": "Series, Parallel & Dividers",
+      "type": "formula",
+      "prompt": "Series aur Parallel mein $C_{\\text{eq}}$, Voltage Divider aur Charge Divider?",
+      "hint": "Resistors ka exact ulta!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"16\" y1=\"36\" x2=\"42\" y2=\"36\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"42\" y1=\"22\" x2=\"42\" y2=\"50\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"50\" y1=\"22\" x2=\"50\" y2=\"50\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"50\" y1=\"36\" x2=\"78\" y2=\"36\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"78\" y1=\"22\" x2=\"78\" y2=\"50\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"86\" y1=\"22\" x2=\"86\" y2=\"50\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"86\" y1=\"36\" x2=\"112\" y2=\"36\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<text x=\"64\" y=\"68\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Series: same Q</text>\n\n<line x1=\"146\" y1=\"36\" x2=\"168\" y2=\"36\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"168\" y1=\"18\" x2=\"168\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"168\" y1=\"18\" x2=\"192\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"192\" y1=\"8\" x2=\"192\" y2=\"28\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<line x1=\"200\" y1=\"8\" x2=\"200\" y2=\"28\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<line x1=\"200\" y1=\"18\" x2=\"224\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"168\" y1=\"54\" x2=\"192\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"192\" y1=\"44\" x2=\"192\" y2=\"64\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"64\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<line x1=\"200\" y1=\"54\" x2=\"224\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"224\" y1=\"18\" x2=\"224\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"224\" y1=\"36\" x2=\"246\" y2=\"36\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<text x=\"196\" y=\"75\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Parallel: same V</text>\n</svg></div><table style=\"width:100%;border-collapse:collapse;font-size:0.88em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Mode</th><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$C_{\\text{eq}}$</th><th style=\"padding:3px 6px;border:1px solid #cbd5e1;\">Divider Rule</th></tr><tr><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\"><strong>Series</strong> (same $Q$)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$\\frac{C_1 C_2}{C_1 + C_2}$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$V_1 = \\frac{C_2}{C_1+C_2}V$</td></tr><tr><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\"><strong>Parallel</strong> (same $V$)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$C_1 + C_2$</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$Q_1 = \\frac{C_1}{C_1+C_2}Q$</td></tr></table>",
+      "yaadRakhna": "Series mein chhote $C$ pe zyada voltage & energy; parallel mein bade $C$ pe zyada charge & energy."
+    },
+    {
+      "id": "cap-05",
+      "chapterId": "capacitors",
+      "topic": "Parallel Plate Arrangements",
+      "type": "process",
+      "prompt": "$n$ identical parallel plates ke ajeeb connections diye hain — $C_{\\text{eq}}$ bina galti ke kaise nikalein?",
+      "hint": "Node-labeling trick: har gap = 1 capacitor $C$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 262 110\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"40\" y1=\"22\" x2=\"165\" y2=\"22\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/>\n<line x1=\"40\" y1=\"38\" x2=\"165\" y2=\"38\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n<line x1=\"40\" y1=\"54\" x2=\"165\" y2=\"54\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/>\n<line x1=\"40\" y1=\"70\" x2=\"165\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n<text x=\"26\" y=\"25\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">A</text>\n<text x=\"174\" y=\"41\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">B</text>\n<text x=\"26\" y=\"57\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">A</text>\n<text x=\"174\" y=\"73\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">B</text>\n<text x=\"102\" y=\"33\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">gap 1 = C</text>\n<text x=\"102\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">gap 2 = C</text>\n<text x=\"102\" y=\"65\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">gap 3 = C</text>\n<text x=\"206\" y=\"49\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">= 3C</text>\n</svg></div><div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>Label plates ($A, B, x$)</strong> → <strong>Each gap = $C$</strong> → <strong>Drop $A$-$A$</strong> → <strong>Redraw</strong></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Alternate $n$ plates:</strong> $C_{\\text{eq}} = (n - 1)\\frac{\\varepsilon_0 A}{d}$</div>",
+      "yaadRakhna": "Is node trick se koi bhi plate question 20 second mein pakka sahi hota hai."
+    },
+    {
+      "id": "cap-06",
+      "chapterId": "capacitors",
+      "topic": "Circuit Symmetry & Cube Values",
+      "type": "process",
+      "prompt": "Complex capacitor network (bridge, symmetry, cube) solve karne ke 4 tools + Cube ke direct answers?",
+      "hint": "Cube capacitors = Cube resistors ka exact reciprocal!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 242 114\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<polygon points=\"35,44 105,12 175,44 105,76\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<line x1=\"105\" y1=\"12\" x2=\"105\" y2=\"76\" stroke=\"#dc2626\" stroke-dasharray=\"4,3\" stroke-width=\"1.6\"/>\n<text x=\"24\" y=\"47\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">A</text>\n<text x=\"181\" y=\"47\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">B</text>\n<text x=\"64\" y=\"24\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">C₁</text>\n<text x=\"142\" y=\"24\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">C₂</text>\n<text x=\"64\" y=\"70\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">C₃</text>\n<text x=\"142\" y=\"70\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">C₄</text>\n<text x=\"105\" y=\"47\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">REMOVE</text>\n</svg></div><div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>Wheatstone?</strong> → <strong>Mirror / Folding</strong> → <strong>1V Nodal KCL</strong></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Cube of $C$:</strong> Body diag $= \\frac{6}{5}C$ &nbsp;|&nbsp; Face diag $= \\frac{4}{3}C$ &nbsp;|&nbsp; Edge $= \\frac{12}{7}C$</div>",
+      "yaadRakhna": "Kuch na dikhe toh $1\\text{ V}$ battery laga ke nodal analysis se total $Q$ nikalo $\\implies C_{\\text{eq}} = Q$."
+    },
+    {
+      "id": "cap-07",
+      "chapterId": "capacitors",
+      "topic": "Infinite Capacitor Ladder",
+      "type": "process",
+      "prompt": "Infinite repeating capacitor ladder ($C_1$ series, $C_2$ parallel) ka $C_{\\text{eq}}$ kaise nikalein?",
+      "hint": "First cell ke baad baaki tail ko $x = C_{\\text{eq}}$ maan lo",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"18\" y1=\"20\" x2=\"46\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"46\" y1=\"10\" x2=\"46\" y2=\"30\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"54\" y1=\"10\" x2=\"54\" y2=\"30\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"54\" y1=\"20\" x2=\"108\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<text x=\"50\" y=\"9\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">C₁</text>\n<line x1=\"18\" y1=\"58\" x2=\"108\" y2=\"58\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"94\" y1=\"20\" x2=\"94\" y2=\"35\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"84\" y1=\"35\" x2=\"104\" y2=\"35\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<line x1=\"84\" y1=\"43\" x2=\"104\" y2=\"43\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<line x1=\"94\" y1=\"43\" x2=\"94\" y2=\"58\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<text x=\"76\" y=\"43\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">C₂</text>\n<rect x=\"118\" y=\"16\" width=\"110\" height=\"46\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-dasharray=\"4,2\" stroke-width=\"1.4\" rx=\"4\"/>\n<text x=\"173\" y=\"43\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">Rest = x (C_eq)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$x = \\frac{C_1(C_2 + x)}{C_1 + C_2 + x} \\qquad (C_1 = C_2 = C \\implies C_{\\text{eq}} = \\frac{\\sqrt{5}-1}{2}C)$$</div>",
+      "yaadRakhna": "Agar har step pe $C$ half ($C, C/2, C/4\\dots$) ho raha ho, toh tail ko $x/2$ se replace karna!"
+    },
+    {
+      "id": "cap-08",
+      "chapterId": "capacitors",
+      "topic": "Charge Sharing & Heat Loss",
+      "type": "formula",
+      "prompt": "Do charged capacitors ($C_1, V_1$ aur $C_2, V_2$) parallel mein jode — Common Potential $V_c$ aur Heat Loss $\\Delta H$?",
+      "hint": "Opposite polarity mein $V_2 \\to -V_2$ rakh do!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"36\" y1=\"20\" x2=\"204\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"36\" y1=\"56\" x2=\"204\" y2=\"56\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"62\" y1=\"20\" x2=\"62\" y2=\"33\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"50\" y1=\"33\" x2=\"74\" y2=\"33\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"50\" y1=\"41\" x2=\"74\" y2=\"41\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"62\" y1=\"41\" x2=\"62\" y2=\"56\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<text x=\"42\" y=\"31\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">+</text>\n<text x=\"42\" y=\"51\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">-</text>\n<text x=\"82\" y=\"41\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">C₁,V₁</text>\n\n<line x1=\"172\" y1=\"20\" x2=\"172\" y2=\"33\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<line x1=\"160\" y1=\"33\" x2=\"184\" y2=\"33\" stroke=\"#b45309\" stroke-width=\"2.2\"/>\n<line x1=\"160\" y1=\"41\" x2=\"184\" y2=\"41\" stroke=\"#b45309\" stroke-width=\"2.2\"/>\n<line x1=\"172\" y1=\"41\" x2=\"172\" y2=\"56\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n<text x=\"190\" y=\"31\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">+/–</text>\n<text x=\"132\" y=\"41\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">C₂,V₂</text>\n<text x=\"120\" y=\"13\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Common V_c</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$V_c = \\frac{C_1 V_1 \\pm C_2 V_2}{C_1 + C_2}, \\qquad \\Delta H = \\frac{1}{2}\\frac{C_1 C_2}{C_1 + C_2}(V_1 \\mp V_2)^2$$</div><p><strong>• Same polarity:</strong> $V_c$ mein $+$, $\\Delta H$ mein $-$ &nbsp;|&nbsp; <strong>Opposite:</strong> $V_2 \\to -V_2$!</p>",
+      "yaadRakhna": "Opposite polarity mein zyada heat nikalti hai kyunki charges pehle cancel hote hain."
+    },
+    {
+      "id": "cap-09",
+      "chapterId": "capacitors",
+      "topic": "Switch Closing — Heat Produced",
+      "type": "process",
+      "prompt": "Switch close karne ya battery connect karne par total Heat $H$ kaise nikalein?",
+      "hint": "Universal Energy Balance: $W_{\\text{bat}} = \\Delta U + H$",
+      "answerHtml": "<div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>$U_i$ (before)</strong> → <strong>$U_f$ (after)</strong> → <strong>$W_{\\text{bat}} = \\sum \\Delta q \\cdot \\mathcal{E}$</strong> → <strong>$H = W_{\\text{bat}} - \\Delta U$</strong></div><p><strong>1.</strong> Har battery ke $+$ terminal se nikla hua charge $\\Delta q$ nikalo.</p><p><strong>2.</strong> Agar charge $+$ terminal ke ANDAR gaya toh $W_{\\text{bat}}$ negative lena!</p>",
+      "yaadRakhna": "Universal rule hai — 1 battery ho ya 3, kabhi galti nahi hoti."
+    },
+    {
+      "id": "cap-10",
+      "chapterId": "capacitors",
+      "topic": "Charging Heat & Polarity Flip Trap",
+      "type": "trap",
+      "prompt": "Capacitor $C$ ko battery $V$ se charge kiya: (1) Heat loss $R$ pe depend karta hai? (2) Battery ulta laga dein ($-CV \\to +CV$) toh kitni heat niklegi?",
+      "hint": "Battery flip pe $\\Delta q = 2CV$ aur $\\Delta U = 0$!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Normal charging ($0 \\to CV$):</strong> $H = \\frac{1}{2}CV^2$ (50% loss, <strong>$R$ se independent!</strong>)</p><p><strong>• Battery flip ($-CV \\to +CV$):</strong> $\\Delta q = 2CV, \\Delta U = 0 \\implies H = 2CV^2$ ($4\\times$!)</p></div>",
+      "yaadRakhna": "Direct yaad rakho: uncharged $\\to$ charged mein $\\frac{1}{2}CV^2$, aur polarity flip mein $2CV^2$."
+    },
+    {
+      "id": "cap-11",
+      "chapterId": "capacitors",
+      "topic": "Nodal Analysis with Initial Charge",
+      "type": "trap",
+      "prompt": "Initially charged capacitors wale circuit mein isolated node par KCL / charge conservation kaise likhein?",
+      "hint": "RHS zero nahi hota agar initial charge ho!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\sum q_{\\text{final}} = \\sum q_{\\text{initial}} \\implies \\sum C_i(V_{\\text{node}} - V_i) = \\sum q_{i,\\text{initial}}$$</div>",
+      "yaadRakhna": "Switch close karne se pehle har plate pe initial charge ($+$ / $-$) zaroor likh lena."
+    },
+    {
+      "id": "cap-12",
+      "chapterId": "capacitors",
+      "topic": "Dielectric — Bound Charge & Field",
+      "type": "formula",
+      "prompt": "Dielectric slab ($K$) ko electric field $E_0$ mein rakha — Net field $E$ aur Induced bound charge $q_b$?",
+      "hint": "Bound charge mein $(1 - 1/K)$ factor aata hai",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 252 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"26\" y=\"14\" width=\"8\" height=\"52\" fill=\"#1d4ed8\"/>\n<rect x=\"186\" y=\"14\" width=\"8\" height=\"52\" fill=\"#dc2626\"/>\n<rect x=\"66\" y=\"16\" width=\"88\" height=\"48\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n<text x=\"74\" y=\"30\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">-q_b</text>\n<text x=\"132\" y=\"30\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">+q_b</text>\n<line x1=\"78\" y1=\"44\" x2=\"140\" y2=\"44\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<polygon points=\"142,44 136,41 136,47\" fill=\"#1e293b\"/>\n<text x=\"110\" y=\"57\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">E = E₀ / K</text>\n<text x=\"110\" y=\"78\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\">q_b = q(1 - 1/K)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E = \\frac{E_0}{K}, \\qquad q_b = q\\left(1 - \\frac{1}{K}\\right), \\qquad K = 1 + \\chi_e$$</div>",
+      "yaadRakhna": "Metal ke liye $K \\to \\infty \\implies E = 0$ aur $q_b = q$."
+    },
+    {
+      "id": "cap-13",
+      "chapterId": "capacitors",
+      "topic": "Partial Dielectric & Metal Slab",
+      "type": "formula",
+      "prompt": "Parallel plate capacitor ($A, d$) ke beech thickness $t$ ka dielectric slab ($K$) ya metal slab rakha — Capacitance $C$?",
+      "hint": "Effective thickness $= d - t + t/K$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 252 102\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"30\" y=\"12\" width=\"8\" height=\"50\" fill=\"#1d4ed8\"/>\n<rect x=\"182\" y=\"12\" width=\"8\" height=\"50\" fill=\"#dc2626\"/>\n<rect x=\"82\" y=\"12\" width=\"46\" height=\"50\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n<text x=\"105\" y=\"40\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">K</text>\n<text x=\"105\" y=\"72\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">t (total gap = d)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Dielectric ($t, K$):</strong> $C = \\frac{\\varepsilon_0 A}{d - t + t/K}$ &nbsp;|&nbsp; <strong>Metal ($K \\to \\infty$):</strong> $C = \\frac{\\varepsilon_0 A}{d - t}$</div>",
+      "yaadRakhna": "Slab ko plates ke beech kahin bhi shift kar do, $C$ <strong>NAHI badalta</strong>! Thin metal foil ($t \\to 0$) se $C$ unchanged."
+    },
+    {
+      "id": "cap-14",
+      "chapterId": "capacitors",
+      "topic": "Slabs in Series vs Parallel",
+      "type": "process",
+      "prompt": "Capacitor ke andar multiple dielectric slabs bhare hain — Series aur Parallel kaise pehchanein?",
+      "hint": "Distance ($d$) split = Series; Area ($A$) split = Parallel!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 108\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"26\" y=\"12\" width=\"80\" height=\"8\" fill=\"#1e293b\"/>\n<rect x=\"26\" y=\"58\" width=\"80\" height=\"8\" fill=\"#1e293b\"/>\n<rect x=\"26\" y=\"20\" width=\"80\" height=\"19\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n<rect x=\"26\" y=\"39\" width=\"80\" height=\"19\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1\"/>\n<text x=\"66\" y=\"33\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">K₁ (d₁)</text>\n<text x=\"66\" y=\"52\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">K₂ (d₂)</text>\n<text x=\"66\" y=\"79\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">d split = SERIES</text>\n\n<rect x=\"154\" y=\"12\" width=\"80\" height=\"8\" fill=\"#1e293b\"/>\n<rect x=\"154\" y=\"58\" width=\"80\" height=\"8\" fill=\"#1e293b\"/>\n<rect x=\"154\" y=\"20\" width=\"40\" height=\"38\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1\"/>\n<rect x=\"194\" y=\"20\" width=\"40\" height=\"38\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1\"/>\n<text x=\"174\" y=\"42\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">K₁</text>\n<text x=\"214\" y=\"42\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">K₂</text>\n<text x=\"194\" y=\"79\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">A split = PARALLEL</text>\n</svg></div><p><strong>• $d$ split = SERIES:</strong> Equal halves $\\to K_{\\text{eff}} = \\frac{2K_1 K_2}{K_1 + K_2}$ (HM).</p><p><strong>• $A$ split = PARALLEL:</strong> Equal halves $\\to K_{\\text{eff}} = \\frac{K_1 + K_2}{2}$ (AM).</p>",
+      "yaadRakhna": "Spherical/cylindrical mein bhi: concentric layers = Series, hemispheres/sectors = Parallel!"
+    },
+    {
+      "id": "cap-15",
+      "chapterId": "capacitors",
+      "topic": "Variable Dielectric K(x)",
+      "type": "process",
+      "prompt": "Agar dielectric constant $K(x)$ continuously vary kare, toh $C$ integrate karke kaise nikalein?",
+      "hint": "Element $dx$ plates ke parallel hai (series) ya perpendicular (parallel)?",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 252 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"36\" y=\"10\" width=\"120\" height=\"8\" fill=\"#1e293b\"/>\n<rect x=\"36\" y=\"56\" width=\"120\" height=\"8\" fill=\"#1e293b\"/>\n<rect x=\"36\" y=\"18\" width=\"120\" height=\"38\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.2\"/>\n<rect x=\"36\" y=\"34\" width=\"120\" height=\"6\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.2\"/>\n<text x=\"164\" y=\"40\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">dx</text>\n<text x=\"96\" y=\"74\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">Series slices: ∫ dx / (ε₀A K(x))</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Across $d$ (Series slices):</strong> $\\frac{1}{C} = \\int_0^d \\frac{dx}{\\varepsilon_0 A\\,K(x)}$</p><p><strong>• Along $L$ (Parallel strips):</strong> $C = \\int_0^L \\frac{\\varepsilon_0 K(x)\\,b\\,dx}{d}$</p></div>",
+      "yaadRakhna": "Series mein $\\frac{1}{dC}$ integrate hota hai, parallel mein direct $dC$ integrate hota hai!"
+    },
+    {
+      "id": "cap-16",
+      "chapterId": "capacitors",
+      "topic": "Battery Connected vs Disconnected",
+      "type": "formula",
+      "prompt": "Charged capacitor mein dielectric ($K$) poora insert kiya: Battery Connected ($V$ const) vs Disconnected ($Q$ const) mein $C, Q, V, E, U$?",
+      "hint": "Connected = $V$ const; Disconnected = $Q$ const",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.9em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Qty</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Connected ($V$ const)</th><th style=\"padding:4px 6px;border:1px solid #cbd5e1;\">Disconnected ($Q$ const)</th></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\"><strong>$C$</strong></td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;color:#15803d;\">$K C_0$ ($\\uparrow$)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;color:#15803d;\">$K C_0$ ($\\uparrow$)</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\"><strong>$Q$</strong></td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;color:#15803d;\">$K Q_0$ ($\\uparrow$)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">$Q_0$ (same)</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\"><strong>$V, E$</strong></td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\">same</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;color:#dc2626;\">$1/K$ ($\\downarrow$)</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 6px;border:1px solid #cbd5e1;\"><strong>$U$</strong></td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;color:#15803d;\">$K U_0$ ($\\uparrow$)</td><td style=\"padding:3px 6px;border:1px solid #cbd5e1;color:#dc2626;\">$U_0/K$ ($\\downarrow$)</td></tr></table>",
+      "yaadRakhna": "Energy trick: $V$ const pe $U = \\frac{1}{2}CV^2 \\propto C$ ($\\uparrow$); $Q$ const pe $U = \\frac{Q^2}{2C} \\propto \\frac{1}{C}$ ($\\downarrow$)."
+    },
+    {
+      "id": "cap-17",
+      "chapterId": "capacitors",
+      "topic": "Pulling Plates Apart (d → 2d)",
+      "type": "trap",
+      "prompt": "Charged capacitor ki plates ko slowly door khincha ($d \\to 2d$): Battery Disconnected vs Connected mein $U$ aur $W_{\\text{ext}}$?",
+      "hint": "Plates attract karti hain, toh dono cases mein $W_{\\text{ext}}$ positive hoga!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Disconnected ($Q$ const):</strong> $C \\to C/2$, $U \\to 2U_0 \\implies W_{\\text{ext}} = +U_0$.</p><p><strong>• Connected ($V$ const):</strong> $U \\to U_0/2$, $W_{\\text{bat}} = -U_0 \\implies W_{\\text{ext}} = \\Delta U - W_{\\text{bat}} = +U_0/2$!</p></div>",
+      "yaadRakhna": "Dono cases mein $W_{\\text{ext}} > 0$ hota hai — bas $W_{\\text{ext}} + W_{\\text{bat}} = \\Delta U$ lagao!"
+    },
+    {
+      "id": "cap-18",
+      "chapterId": "capacitors",
+      "topic": "Force on Dielectric Slab",
+      "type": "formula",
+      "prompt": "Capacitor (width $b$, gap $d$) mein dielectric slab ($K$) partially inserted hai — andar ki taraf Force $F$ (Constant $V$ vs Constant $Q$)?",
+      "hint": "$C(x) = \\frac{\\varepsilon_0 b}{d}[L + (K-1)x] \\implies \\frac{dC}{dx} = \\frac{\\varepsilon_0 b(K-1)}{d}$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"44\" y=\"12\" width=\"116\" height=\"8\" fill=\"#1e293b\"/>\n<rect x=\"44\" y=\"52\" width=\"116\" height=\"8\" fill=\"#1e293b\"/>\n<rect x=\"98\" y=\"20\" width=\"96\" height=\"32\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n<text x=\"150\" y=\"39\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">K</text>\n<line x1=\"96\" y1=\"36\" x2=\"62\" y2=\"36\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<polygon points=\"60,36 66,33 66,39\" fill=\"#dc2626\"/>\n<text x=\"76\" y=\"30\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">F (pull in)</text>\n<text x=\"130\" y=\"70\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">inserted length = x</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• $V$ const:</strong> $F = \\frac{1}{2}V^2\\frac{dC}{dx} = \\frac{\\varepsilon_0 b V^2(K - 1)}{2d}$ (<strong>CONSTANT!</strong>)</p><p><strong>• $Q$ const:</strong> $F = \\frac{Q^2}{2C(x)^2}\\frac{dC}{dx}$ (decreases as $x \\uparrow$)</p></div>",
+      "yaadRakhna": "Constant $V$ pe force constant hai $\\implies$ chhod do toh periodic oscillation (NOT SHM!)."
+    },
+    {
+      "id": "cap-19",
+      "chapterId": "capacitors",
+      "topic": "Breakdown Voltage of Combinations",
+      "type": "process",
+      "prompt": "$(C_1, V_{1,\\max})$ aur $(C_2, V_{2,\\max})$ ko Parallel ya Series mein lagaya — max safe voltage $V_{\\text{safe}}$ kaise nikalein?",
+      "hint": "Parallel mein min $V$ dekho; Series mein min CHARGE ($q_{\\max} = C V_{\\max}$) dekho!",
+      "answerHtml": "<div style=\"background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 8px;border-radius:5px;margin:6px 0;font-size:0.9em;text-align:center;\"><strong>Parallel:</strong> $\\min(V_{\\max})$ &nbsp;|&nbsp; <strong>Series:</strong> $q_{\\text{safe}} = \\min(C_i V_{i,\\max})$ → $V_{\\text{safe}} = q_{\\text{safe}}/C_{\\text{eq}}$</div>",
+      "yaadRakhna": "Series mein kabhi $V_{1,\\max} + V_{2,\\max}$ mat kar dena — pehle chhote $q_{\\max}$ wala fuse hoga!"
+    },
+    {
+      "id": "cap-20",
+      "chapterId": "capacitors",
+      "topic": "Unequal Charges on Plates",
+      "type": "trap",
+      "prompt": "Parallel plate capacitor ki plates ko $+Q_1$ aur $+Q_2$ charge diya (isolated). Plates ke beech Potential Difference $V$?",
+      "hint": "Facing inner faces pe $\\pm\\frac{Q_1 - Q_2}{2}$ aata hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 252 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"52\" y=\"14\" width=\"12\" height=\"46\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n<rect x=\"148\" y=\"14\" width=\"12\" height=\"46\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"1.4\"/>\n<text x=\"26\" y=\"40\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">(Q₁+Q₂)/2</text>\n<text x=\"188\" y=\"40\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">(Q₁+Q₂)/2</text>\n<text x=\"86\" y=\"38\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">+ΔQ/2</text>\n<text x=\"122\" y=\"38\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">-ΔQ/2</text>\n<text x=\"106\" y=\"72\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">ΔQ = Q₁ - Q₂  →  V = |ΔQ| / 2C</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$V = \\frac{|Q_1 - Q_2|}{2C}$$</div>",
+      "yaadRakhna": "Ek plate pe $+Q$ aur doosri pe $0$ ho toh $V = \\frac{Q}{2C}$ hota hai, $\\frac{Q}{C}$ NAHI!"
+    },
+    {
+      "id": "cap-21",
+      "chapterId": "capacitors",
+      "topic": "Series Capacitors with Initial Charges",
+      "type": "trap",
+      "prompt": "Initially charged capacitors ($q_1, q_2$) ko series mein battery $V$ se joda — kya final charges equal honge?",
+      "hint": "Equal $q$ nahi, equal $\\Delta q$ flow hota hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>NAHI!</strong> Series ka asli rule <strong>same $\\Delta q$</strong> hai.</p>$$\\frac{q_1 + \\Delta q}{C_1} + \\frac{q_2 + \\Delta q}{C_2} = V$$</div>",
+      "yaadRakhna": "Har loop mein charge flow $\\Delta q$ maan ke KVL likho — 100% foolproof."
+    },
+    {
+      "id": "cap-22",
+      "chapterId": "capacitors",
+      "topic": "RC Circuit — t=0 & Steady State",
+      "type": "process",
+      "prompt": "DC circuit mein capacitors + resistors mix hain — $t = 0^+$ aur $t \\to \\infty$ (steady state) pe capacitor ko kya maanein?",
+      "hint": "$t = 0^+$ pe short wire, $t \\to \\infty$ pe open wire!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 292 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<text x=\"64\" y=\"16\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">t = 0⁺ (uncharged)</text>\n<line x1=\"20\" y1=\"36\" x2=\"108\" y2=\"36\" stroke=\"#15803d\" stroke-width=\"2.4\"/>\n<circle cx=\"64\" cy=\"36\" r=\"4\" fill=\"#15803d\"/>\n<text x=\"64\" y=\"56\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">SHORT WIRE (V_C = 0)</text>\n\n<text x=\"196\" y=\"16\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">t → ∞ (steady state)</text>\n<line x1=\"150\" y1=\"36\" x2=\"184\" y2=\"36\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n<line x1=\"208\" y1=\"36\" x2=\"242\" y2=\"36\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n<circle cx=\"184\" cy=\"36\" r=\"3\" fill=\"#fdfbf7\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<circle cx=\"208\" cy=\"36\" r=\"3\" fill=\"#fdfbf7\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"196\" y=\"56\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"600\">OPEN WIRE (I = 0)</text>\n</svg></div><p><strong>• Charged at $t = 0^+$:</strong> $V_0$ ki ideal battery se replace karo.</p><p><strong>• Steady state:</strong> Parallel branch ke resistors ka potential difference hi $V_C$ hota hai.</p>",
+      "yaadRakhna": "Steady state mein capacitor ke series wale resistor mein current $0 \\implies$ voltage drop $0$!"
+    }
+  ]
+}
