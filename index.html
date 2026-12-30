@@ -4281,6 +4281,14 @@
           <span id="navQuickReviseCount" class="ws-shortcut-count" hidden>0</span>
         </button>
 
+        <button type="button" id="navMistakeVaultTabBtn" class="ws-shortcut-pill ws-shortcut-mistakes" title="Mistake Vault &amp; Personal Rulebook" data-testid="nav-mistake-vault-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span class="ws-shortcut-label">Mistakes</span>
+          <span id="navMistakeVaultCount" class="ws-shortcut-count" hidden>0</span>
+        </button>
+
         <div id="wsViewToggle" class="ws-view-toggle" role="group" aria-label="Toggle grid or list view">
           <button type="button" id="wsViewGridBtn" class="ws-view-btn is-active" aria-label="Grid view" aria-pressed="true" title="Grid view">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4428,6 +4436,13 @@
             </button>
           </div>
         </div>
+        <button type="button" id="wsDueMistakesPill" class="ws-due-mistakes-pill" hidden data-testid="home-due-mistakes-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span id="wsDueMistakesText" class="tabular-nums">0 Mistakes Due Today</span>
+          <span class="ws-due-cta">Start Re-Test →</span>
+        </button>
         <div id="wsSubjectFoldersGrid" class="ws-folders-grid" data-testid="subject-folders-grid"></div>
       </section>
 
@@ -4464,6 +4479,9 @@
           </button>
         </div>
       </section>
+
+      <!-- Cross-Mock Intelligence Dashboard (strictly visible inside Full Mock folder when >= 2 full mocks exist) -->
+      <div id="wsCrossMockMount" hidden></div>
 
       <!-- Strict Subfolder Cards Grid (Test Papers, KPPs & Drills, Study Reader, Recall Decks, Custom) -->
       <section id="wsSubFoldersSection" class="ws-section" aria-label="Sub-folders" hidden>
@@ -4611,6 +4629,11 @@
     <section id="quickReviseView" aria-label="Quick Revise" hidden>
       <div id="quickReviseMount"></div>
     </section>
+
+    <!-- Spaced-Repetition Mistake Vault & Personal Rulebook View -->
+    <section id="mistakeVaultView" aria-label="Mistake Vault" hidden>
+      <div id="mistakeVaultMount"></div>
+    </section>
   </main>
 
   <!-- Slim Bottom Status Bar (h-8 / 32px) -->
@@ -4695,6 +4718,9 @@
                 <span class="cbt-setup-label">Choose Starting Subject</span>
                 <div id="cbtFmSubjectGrid" class="cbt-fm-subject-grid"></div>
               </div>
+
+              <!-- 20-Second Pre-Flight Checklist (Top 5 Personal Rules, strictly hidden when none exist) -->
+              <div id="cbtFmPreflightChecklist" class="cbt-fm-preflight" hidden data-testid="preflight-checklist"></div>
 
               <div class="cbt-fm-rules-bar">
                 <div class="cbt-fm-rules-text">
@@ -4913,7 +4939,8 @@
 
     <!-- Native Performance Report Screen -->
     <div id="cbtReportView" class="cbt-report-view" hidden>
-      <div class="cbt-report-shell">
+      <div id="cbtReportReactMount" class="cbt-report-react-mount"></div>
+      <div class="cbt-report-shell cbt-report-legacy-fallback" hidden>
         <div class="cbt-setup-topbar">
           <button type="button" id="cbtReportBackBtn" class="btn btn-sm">&larr; Back to Dashboard</button>
           <span id="cbtReportAttemptMeta" class="runner-attempt-tag"></span>
@@ -6029,6 +6056,12 @@
             const sHtml = q.solutionHtml !== undefined ? q.solutionHtml : q.solution;
             const qCtrl = detectControlCharacters(qHtml, 'questionHtml', qLabel);
             const sCtrl = detectControlCharacters(sHtml, 'solutionHtml', qLabel);
+            const subCtrl = q.subtopic !== undefined && q.subtopic !== null
+              ? detectControlCharacters(String(q.subtopic), 'subtopic', qLabel)
+              : [];
+            const trapCtrl = q.trapNote !== undefined && q.trapNote !== null
+              ? detectControlCharacters(String(q.trapNote), 'trapNote', qLabel)
+              : [];
             const smCtrl = [];
             if (q.solutionMethods !== undefined && !Array.isArray(q.solutionMethods)) {
               schemaOk = false;
@@ -6064,7 +6097,7 @@
                 errors.push(`${qLabel}: "${rawVidCandidate.key}" must be a valid https:// URL when provided.`);
               }
             }
-            for (const msg of qCtrl.concat(sCtrl, smCtrl)) {
+            for (const msg of qCtrl.concat(sCtrl, subCtrl, trapCtrl, smCtrl)) {
               controlCharHits.push(msg);
               errors.push(msg);
             }
@@ -6166,6 +6199,8 @@
             if (typeof nextQ.question === 'string') nextQ.question = healLatex(nextQ.question);
             if (typeof nextQ.solutionHtml === 'string') nextQ.solutionHtml = healLatex(nextQ.solutionHtml);
             if (typeof nextQ.solution === 'string') nextQ.solution = healLatex(nextQ.solution);
+            if (typeof nextQ.subtopic === 'string') nextQ.subtopic = healLatex(nextQ.subtopic);
+            if (typeof nextQ.trapNote === 'string') nextQ.trapNote = healLatex(nextQ.trapNote);
             if (Array.isArray(nextQ.solutionMethods)) {
               nextQ.solutionMethods = nextQ.solutionMethods.map((method) => {
                 if (!method || typeof method !== 'object') return method;
@@ -6395,6 +6430,8 @@
           }
 
           const chapterVal = String(q.chapter || q.chapterName || q.topic || '').trim();
+          const subtopicVal = typeof q.subtopic === 'string' ? q.subtopic.trim() : '';
+          const trapNoteVal = typeof q.trapNote === 'string' ? q.trapNote.trim() : '';
           const diffHelper = global.StudyHubHelpers && typeof global.StudyHubHelpers.normalizeDifficulty === 'function'
             ? global.StudyHubHelpers.normalizeDifficulty
             : (v) => {
@@ -6422,6 +6459,8 @@
             ...(solutionMethods ? { solutionMethods } : {}),
             ...(videoUrl ? { videoUrl } : {}),
             ...(chapterVal ? { chapter: chapterVal } : {}),
+            ...(subtopicVal ? { subtopic: subtopicVal } : {}),
+            ...(trapNoteVal ? { trapNote: trapNoteVal } : {}),
             ...(difficultyVal ? { difficulty: difficultyVal } : {}),
             ...(idealTimeSecVal ? { idealTimeSec: idealTimeSecVal } : {}),
             ...(isDropped ? { isDropped: true } : {}),
@@ -6554,6 +6593,7 @@
         const markedMap = st.markedForReview && typeof st.markedForReview === 'object' ? st.markedForReview : {};
         const timeMap = st.perQuestionTimeSec && typeof st.perQuestionTimeSec === 'object' ? st.perQuestionTimeSec : {};
         const visitMap = st.visitCount && typeof st.visitCount === 'object' ? st.visitCount : {};
+        const firstVisitMap = st.firstVisitAtSec && typeof st.firstVisitAtSec === 'object' ? st.firstVisitAtSec : {};
         const answeredAtMap = st.answeredAtElapsedSec && typeof st.answeredAtElapsedSec === 'object' ? st.answeredAtElapsedSec : {};
         const historyMap = st.optionHistory && typeof st.optionHistory === 'object' ? st.optionHistory : {};
         const limitSec = Number.isFinite(Number(st.perQuestionLimitSec)) && Number(st.perQuestionLimitSec) > 0
@@ -6672,6 +6712,9 @@
           else sec.unattempted++;
 
           const qVisits = Number(visitMap[q.id]);
+          const qFirstVisitAt = firstVisitMap[q.id] !== undefined && firstVisitMap[q.id] !== null && Number.isFinite(Number(firstVisitMap[q.id]))
+            ? Math.max(0, Math.round(Number(firstVisitMap[q.id])))
+            : undefined;
           const qAnsAt = answeredAtMap[q.id] !== undefined && answeredAtMap[q.id] !== null && Number.isFinite(Number(answeredAtMap[q.id]))
             ? Math.max(0, Math.round(Number(answeredAtMap[q.id])))
             : undefined;
@@ -6694,6 +6737,7 @@
             ...(isDropped ? { isDropped: true } : {}),
             ...(qMarked ? { markedForReview: true } : {}),
             ...(Number.isFinite(qVisits) && qVisits > 0 ? { visitCount: Math.round(qVisits) } : {}),
+            ...(qFirstVisitAt !== undefined ? { firstVisitAtSec: qFirstVisitAt } : {}),
             ...(qAnsAt !== undefined ? { answeredAtElapsedSec: qAnsAt } : {}),
             ...(qHist && qHist.length > 0 ? { optionHistory: qHist } : {})
           };
@@ -7034,6 +7078,7 @@
               ...(q.isDropped ? { isDropped: true } : {}),
               ...(q.markedForReview ? { markedForReview: true } : {}),
               ...(Number.isFinite(Number(q.visitCount)) && Number(q.visitCount) > 0 ? { visitCount: Math.round(Number(q.visitCount)) } : {}),
+              ...(q.firstVisitAtSec !== undefined && q.firstVisitAtSec !== null && Number.isFinite(Number(q.firstVisitAtSec)) ? { firstVisitAtSec: Math.max(0, Math.round(Number(q.firstVisitAtSec))) } : {}),
               ...(q.answeredAtElapsedSec !== undefined && q.answeredAtElapsedSec !== null && Number.isFinite(Number(q.answeredAtElapsedSec)) ? { answeredAtElapsedSec: Math.max(0, Math.round(Number(q.answeredAtElapsedSec))) } : {}),
               ...(Array.isArray(q.optionHistory) && q.optionHistory.length > 0 ? { optionHistory: q.optionHistory.slice(0, 30) } : {}),
               ...(q.switchTag ? { switchTag: String(q.switchTag) } : {})
@@ -7468,6 +7513,7 @@
         bookmarks: [],
         bookmarkMap: new Map(),
         revisionVault: [],
+        mistakeVault: [],
         readerProgress: {},
         recallProgress: {},
         recallCache: {},
@@ -7546,6 +7592,7 @@
             visited: {},
             perQuestionTimeSec: {},
             visitCount: {},
+            firstVisitAtSec: {},
             answeredAtElapsedSec: {},
             optionHistory: {},
             focusLossCount: 0,
@@ -7599,6 +7646,8 @@
         navStarredCount: document.getElementById('navStarredCount'),
         navQuickReviseTabBtn: document.getElementById('navQuickReviseTabBtn'),
         navQuickReviseCount: document.getElementById('navQuickReviseCount'),
+        navMistakeVaultTabBtn: document.getElementById('navMistakeVaultTabBtn'),
+        navMistakeVaultCount: document.getElementById('navMistakeVaultCount'),
         dashboardView: document.getElementById('dashboardView'),
         readerView: document.getElementById('readerView'),
         readerMetaText: document.getElementById('readerMetaText'),
@@ -7628,6 +7677,8 @@
         starredMobileBackBtn: document.getElementById('starredMobileBackBtn'),
         quickReviseView: document.getElementById('quickReviseView'),
         quickReviseMount: document.getElementById('quickReviseMount'),
+        mistakeVaultView: document.getElementById('mistakeVaultView'),
+        mistakeVaultMount: document.getElementById('mistakeVaultMount'),
 
         backupBtn: document.getElementById('backupBtn'),
         themeToggleBtn: document.getElementById('themeToggleBtn'),
@@ -7694,6 +7745,9 @@
         wsContinueGrid: document.getElementById('wsContinueGrid'),
         wsQuietStats: document.getElementById('wsQuietStats'),
         wsSubjectFoldersGrid: document.getElementById('wsSubjectFoldersGrid'),
+        wsDueMistakesPill: document.getElementById('wsDueMistakesPill'),
+        wsDueMistakesText: document.getElementById('wsDueMistakesText'),
+        wsCrossMockMount: document.getElementById('wsCrossMockMount'),
         wsHomeNewFolderBtn: document.getElementById('wsHomeNewFolderBtn'),
         wsCustomFoldersSection: document.getElementById('wsCustomFoldersSection'),
         wsCustomFoldersGrid: document.getElementById('wsCustomFoldersGrid'),
@@ -7828,6 +7882,7 @@
         cbtExitGuardLeaveBtn: document.getElementById('cbtExitGuardLeaveBtn'),
 
         cbtReportView: document.getElementById('cbtReportView'),
+        cbtReportReactMount: document.getElementById('cbtReportReactMount'),
         cbtReportBackBtn: document.getElementById('cbtReportBackBtn'),
         cbtReportAttemptMeta: document.getElementById('cbtReportAttemptMeta'),
         cbtReportScore: document.getElementById('cbtReportScore'),
@@ -7979,7 +8034,25 @@
       }
 
       function getRecallDeckItems() {
-        return state.items.filter(isRecallDeckItem);
+        const base = state.items.filter(isRecallDeckItem);
+        const recallMistakes = (state.mistakeVault || []).filter((r) => Boolean(r && r.inRecallDeck));
+        if (recallMistakes.length > 0) {
+          const deckId = (global.StudyHubHelpers && global.StudyHubHelpers.MISTAKE_RECALL_DECK_ID) || 'mistake-recall-deck';
+          const virtualDeckItem = {
+            id: deckId,
+            title: 'Mistake Recall Deck',
+            subject: 'All',
+            unit: 'From Mistake Vault',
+            kind: 'recall-deck',
+            format: 'recall-v1',
+            isVirtualMistakeRecall: true,
+            cardCount: recallMistakes.length,
+            chapterCount: new Set(recallMistakes.map((r) => r.subject || 'Other')).size,
+            updatedAt: recallMistakes.reduce((m, r) => (String(r.updatedAt || '') > m ? String(r.updatedAt) : m), '')
+          };
+          return [virtualDeckItem, ...base];
+        }
+        return base;
       }
 
       function updateReaderProgressState(packId, updater) {
@@ -8940,6 +9013,9 @@
         if (global.StudyHubReact) {
           global.StudyHubReact.unmountExamTimer();
           global.StudyHubReact.unmountReportSolutions();
+          if (typeof global.StudyHubReact.unmountPerformanceReport === 'function') {
+            global.StudyHubReact.unmountPerformanceReport();
+          }
           global.StudyHubReact.closePdfExportPicker();
         }
         if (els.cbtQuestionPane) els.cbtQuestionPane.classList.remove('is-overtime');
@@ -9147,6 +9223,43 @@
             els.cbtFmMetaGrid.appendChild(card);
           });
           renderFullMockSubjectSelector(testData);
+          const preflightEl = document.getElementById('cbtFmPreflightChecklist');
+          if (preflightEl) {
+            const topRules = helpers && typeof helpers.getTopPreFlightRules === 'function'
+              ? helpers.getTopPreFlightRules(state.mistakeVault || [], 5)
+              : [];
+            if (topRules.length > 0) {
+              preflightEl.hidden = false;
+              preflightEl.textContent = '';
+              const head = document.createElement('div');
+              head.className = 'cbt-fm-preflight-head';
+              const kicker = document.createElement('span');
+              kicker.className = 'cbt-setup-label';
+              kicker.style.margin = '0';
+              kicker.textContent = '20-Second Pre-Flight Checklist (Your Top Personal Rules)';
+              head.appendChild(kicker);
+              const list = document.createElement('ol');
+              list.className = 'cbt-fm-preflight-list';
+              topRules.forEach((entry) => {
+                const li = document.createElement('li');
+                li.className = 'cbt-fm-preflight-item';
+                const ruleSpan = document.createElement('span');
+                ruleSpan.textContent = entry.rule;
+                li.appendChild(ruleSpan);
+                if (entry.frequency > 1) {
+                  const badge = document.createElement('em');
+                  badge.className = 'cbt-fm-preflight-freq tabular-nums';
+                  badge.textContent = `${entry.frequency}×`;
+                  li.appendChild(badge);
+                }
+                list.appendChild(li);
+              });
+              preflightEl.append(head, list);
+            } else {
+              preflightEl.hidden = true;
+              preflightEl.textContent = '';
+            }
+          }
         }
 
         if (savedSession && savedSession.cbtState) {
@@ -9300,6 +9413,7 @@
             visited: ex.visited,
             perQuestionTimeSec: ex.perQuestionTimeSec,
             visitCount: ex.visitCount || {},
+            firstVisitAtSec: ex.firstVisitAtSec || {},
             answeredAtElapsedSec: ex.answeredAtElapsedSec || {},
             optionHistory: ex.optionHistory || {},
             focusLossCount: Number(ex.focusLossCount) || 0,
@@ -9407,6 +9521,7 @@
           visited: { [firstQ.id]: true },
           perQuestionTimeSec: {},
           visitCount: { [firstQ.id]: 1 },
+          firstVisitAtSec: { [firstQ.id]: 0 },
           answeredAtElapsedSec: {},
           optionHistory: {},
           focusLossCount: 0,
@@ -9456,9 +9571,11 @@
         const visited = { ...(st.visited || {}), [curQ.id]: true };
         const visitCount = { ...(st.visitCount || {}) };
         visitCount[curQ.id] = (Number(visitCount[curQ.id]) || 0) + 1;
+        const firstVisitAtSec = { ...(st.firstVisitAtSec || {}) };
         const totalDurationSec = Math.max(1, Number(st.totalDurationSec) || 10800);
         const remainingTimeSec = Math.max(1, Number(st.remainingTimeSec) || totalDurationSec);
         const initialElapsedSec = Math.max(0, Number(savedSession.elapsedSeconds) || Math.max(0, totalDurationSec - remainingTimeSec));
+        if (firstVisitAtSec[curQ.id] === undefined) firstVisitAtSec[curQ.id] = Math.max(0, Math.round(initialElapsedSec));
         const perQuestionTimeSec = { ...(st.perQuestionTimeSec || {}) };
         const helpers = global.StudyHubHelpers;
         const isFullMock = !st.redoMode && Boolean(
@@ -9487,6 +9604,7 @@
           visited,
           perQuestionTimeSec,
           visitCount,
+          firstVisitAtSec,
           answeredAtElapsedSec: { ...(st.answeredAtElapsedSec || {}) },
           optionHistory: { ...(st.optionHistory || {}) },
           focusLossCount: Math.max(0, Number(st.focusLossCount) || 0),
@@ -9832,6 +9950,10 @@
         if (nextQ) {
           if (!ex.visitCount || typeof ex.visitCount !== 'object') ex.visitCount = {};
           ex.visitCount[nextQ.id] = (Number(ex.visitCount[nextQ.id]) || 0) + 1;
+          if (!ex.firstVisitAtSec || typeof ex.firstVisitAtSec !== 'object') ex.firstVisitAtSec = {};
+          if (ex.firstVisitAtSec[nextQ.id] === undefined) {
+            ex.firstVisitAtSec[nextQ.id] = Math.max(0, Math.round(Number(ex.elapsedSeconds) || 0));
+          }
         }
         if (nextQ && ex.timerState && global.StudyHubHelpers) {
           ex.timerState = global.StudyHubHelpers.switchQuestionTimer(
@@ -10011,7 +10133,9 @@
           elapsedSeconds: ex.elapsedSeconds
         });
 
-        const isVirtual = Boolean(testItem.isVirtualStarredDrill);
+        const isVirtualStarred = Boolean(testItem.isVirtualStarredDrill);
+        const isVirtualMistake = Boolean(testItem.isVirtualMistakeDrill);
+        const isVirtual = isVirtualStarred || isVirtualMistake;
         const existingList = isVirtual ? [] : (Array.isArray(state.attempts[testItem.id]) ? state.attempts[testItem.id] : []);
         const attempt = buildAttemptRecord({
           testId: testItem.id,
@@ -10046,6 +10170,37 @@
           if (window.location.hash.startsWith('#cbt=')) setActiveCbtHash(null);
         }
 
+        if (isVirtualMistake && global.StudyHubHelpers && typeof global.StudyHubHelpers.advanceMistakeSchedule === 'function') {
+          const evaluatedQs = Array.isArray(evalResult.evaluatedQuestions) ? evalResult.evaluatedQuestions : [];
+          const nowIso = new Date().toISOString();
+          let advancedCount = 0;
+          let resetCount = 0;
+          const updates = [];
+          evaluatedQs.forEach((eq) => {
+            const mvId = eq._mistakeVaultId || (eq.id && String(eq.id).startsWith('mv_') ? String(eq.id) : null);
+            if (!mvId) return;
+            const prev = (state.mistakeVault || []).find((r) => r.id === mvId);
+            if (!prev) return;
+            if (eq.status === 'unattempted') return;
+            const solvedCorrectly = eq.status === 'correct';
+            const nextRec = global.StudyHubHelpers.advanceMistakeSchedule(prev, solvedCorrectly, nowIso);
+            updates.push(nextRec);
+            if (solvedCorrectly) advancedCount++;
+            else resetCount++;
+          });
+          if (updates.length > 0) {
+            updates.forEach((u) => {
+              persistMistakeVaultItem(u).catch(() => {});
+            });
+          }
+          openCbtReportView(testItem, testData, attempt, evalResult);
+          requestAnimationFrame(() => renderAll());
+          showToast(
+            `Re-Test Done: ${advancedCount} advanced, ${resetCount} reset to Day 1`
+          );
+          return;
+        }
+
         openCbtReportView(testItem, testData, attempt, evalResult);
         requestAnimationFrame(() => renderAll());
         showToast(
@@ -10061,6 +10216,7 @@
         const markedForReview = {};
         const perQuestionTimeSec = {};
         const visitCount = {};
+        const firstVisitAtSec = {};
         const answeredAtElapsedSec = {};
         const optionHistory = {};
         const questionIds = [];
@@ -10070,6 +10226,9 @@
           if (b.markedForReview) markedForReview[b.id] = true;
           if (b.timeSpentSec !== undefined) perQuestionTimeSec[b.id] = b.timeSpentSec;
           if (b.visitCount !== undefined) visitCount[b.id] = b.visitCount;
+          if (b.firstVisitAtSec !== undefined && b.firstVisitAtSec !== null && Number.isFinite(Number(b.firstVisitAtSec))) {
+            firstVisitAtSec[b.id] = Math.max(0, Math.round(Number(b.firstVisitAtSec)));
+          }
           if (b.answeredAtElapsedSec !== undefined) answeredAtElapsedSec[b.id] = b.answeredAtElapsedSec;
           if (Array.isArray(b.optionHistory) && b.optionHistory.length > 0) optionHistory[b.id] = b.optionHistory;
         });
@@ -10079,6 +10238,7 @@
           markedForReview,
           perQuestionTimeSec,
           visitCount,
+          firstVisitAtSec,
           answeredAtElapsedSec,
           optionHistory,
           perQuestionLimitSec: attempt.perQuestionLimitSec || testData.config.perQuestionLimitSec,
@@ -10237,6 +10397,221 @@
 
         const attemptsForTest = isVirtual ? [] : (state.attempts[testItem.id] || []);
         els.cbtCompareBtn.hidden = attemptsForTest.length < 2;
+
+        // Primary path: render modern Pinned 6-KPI Bar + 4-Tab React PerformanceReport
+        if (
+          els.cbtReportReactMount &&
+          global.StudyHubReact &&
+          typeof global.StudyHubReact.renderPerformanceReport === 'function'
+        ) {
+          const legacyShell = els.cbtReportView.querySelector('.cbt-report-legacy-fallback');
+          if (legacyShell) legacyShell.hidden = true;
+          els.cbtReportReactMount.hidden = false;
+
+          const attemptIdKey = (attempt && attempt.attemptId) || 'report';
+          const attemptMetaText = els.cbtReportAttemptMeta.textContent || '';
+          const subtitleText = els.cbtReportSubtitle.textContent || '';
+          const testTitleStr = (testData && testData.title) || (testItem && testItem.title) || 'Study Hub Test';
+          const testSubjectStr = (testData && testData.subject) || (testItem && testItem.subject) || '';
+
+          const renderReportIsland = () => {
+            const list = evalResult.evaluatedQuestions || [];
+            const mistakeTagByQ = getAttemptMistakeTagMap(attemptIdKey, list);
+            const starredIds = isVirtual
+              ? Array.from(state.bookmarkMap.keys())
+              : list.filter((q) => isQuestionBookmarked(q, testItem)).map((q) => String(q.id));
+
+            global.StudyHubReact.renderPerformanceReport(els.cbtReportReactMount, {
+              testId: (testItem && testItem.id) || attempt.testId || '',
+              testTitle: testTitleStr,
+              testSubject: testSubjectStr,
+              attemptMetaText,
+              subtitleText,
+              attemptId: attemptIdKey,
+              score: attempt.score,
+              maxScore: attempt.maxScore,
+              accuracy: attempt.accuracy,
+              correct: attempt.correct,
+              wrong: attempt.wrong,
+              unattempted: attempt.unattempted,
+              timeSpentSeconds: attempt.timeSpentSeconds,
+              totalDurationSec: (testData && testData.config && Number(testData.config.defaultDurationMinutes) > 0)
+                ? Math.round(Number(testData.config.defaultDurationMinutes) * 60)
+                : attempt.timeSpentSeconds,
+              perQuestionLimitSec: evalResult.perQuestionLimitSec || (testData && testData.config && testData.config.perQuestionLimitSec) || 120,
+              isVirtual,
+              canCompare: attemptsForTest.length >= 2,
+              wrongSkippedCount: wrongSkippedIds.length,
+              wrongOnlyCount: wrongOnlyIds.length,
+              shiftMeta: testData && testData.shiftMeta,
+              analytics: testData && testData.analytics,
+              questions: list,
+              starredIds,
+              mistakeTagByQuestionId: mistakeTagByQ,
+              mistakeVaultRecords: state.mistakeVault || [],
+              notesValue: attempt.notes || '',
+              scrollRoot: els.cbtReportView,
+              onBack: closeCbtOverlay,
+              onSavePdf: () => {
+                if (!global.StudyHubReact || typeof global.StudyHubReact.openPdfExportPicker !== 'function') return;
+                const attemptLabel = isVirtual
+                  ? (testItem && testItem.isVirtualMistakeDrill ? 'Mistake Re-Test' : 'Starred Questions Drill')
+                  : (attempt.redoLabel ? `${attempt.redoLabel} · Attempt #${attempt.attemptNumber}` : `Attempt #${attempt.attemptNumber}`);
+                global.StudyHubReact.openPdfExportPicker({
+                  testTitle: testTitleStr,
+                  dateText: formatDate(attempt.timestamp, true),
+                  attemptLabel,
+                  score: attempt.score,
+                  maxScore: attempt.maxScore,
+                  accuracy: attempt.accuracy,
+                  correct: attempt.correct,
+                  wrong: attempt.wrong,
+                  unattempted: attempt.unattempted,
+                  totalTimeText: formatDuration(attempt.timeSpentSeconds),
+                  avgTimePerQSec: evalResult.avgTimePerQuestionSec,
+                  overtimeCount: evalResult.overtimeCount,
+                  sectionStats: evalResult.sectionStats || [],
+                  questions: list
+                });
+              },
+              onReattempt: () => {
+                if (testItem && testItem.isVirtualMistakeDrill) launchDueMistakesExam();
+                else if (isVirtual) launchStarredQuestionsExam();
+                else launchTestRunner(testItem, 'reattempt');
+              },
+              onRedoWrongSkipped: () => launchTargetedReattempt('wrong_and_skipped'),
+              onRedoWrongOnly: () => launchTargetedReattempt('wrong_only'),
+              onCompare: () => {
+                closeCbtOverlay();
+                if (!isVirtual) openAnalysisModal(testItem, 'compare');
+              },
+              onSaveNotes: (nextNotes) => {
+                if (isVirtual) return;
+                const attList = Array.isArray(state.attempts[testItem.id]) ? state.attempts[testItem.id] : [];
+                const cleaned = String(nextNotes || '').trim();
+                const target = attList.find((a) => a.attemptId === attempt.attemptId);
+                if (target) {
+                  target.notes = cleaned;
+                  attempt.notes = cleaned;
+                  persistAttemptRecordToDb(target);
+                  showToast('Mistake notes saved');
+                }
+              },
+              onToggleStar: async (q) => {
+                const nowStarred = await toggleQuestionBookmark(q, state.cbt.activeTest);
+                if (state.cbt.view === 'report' && state.cbt.report.evalResult === evalResult) {
+                  renderReportIsland();
+                }
+                showToast(nowStarred ? `Q${q.num} added to Starred Questions` : `Q${q.num} removed from Starred Questions`);
+              },
+              onToggleMistakeTag: (q, tag) => {
+                const helpers = global.StudyHubHelpers;
+                if (!helpers || typeof helpers.toggleMistakeTagInMap !== 'function') return;
+                const key = helpers.buildMistakeTagKey(attemptIdKey, q.id);
+                const nextMap = helpers.toggleMistakeTagInMap(helpers.loadMistakeTagMap(), key, tag);
+                helpers.saveMistakeTagMap(nextMap);
+                const activeTag = nextMap[key];
+                if (activeTag && typeof helpers.buildMistakeSnapshotFromQuestion === 'function') {
+                  const mvId = helpers.buildMistakeVaultId(q._sourceTestId || (testItem && testItem.id) || attempt.testId, q._sourceQId || q.id);
+                  const existing = (state.mistakeVault || []).find((r) => r.id === mvId) || null;
+                  const snap = helpers.buildMistakeSnapshotFromQuestion({
+                    testId: q._sourceTestId || (testItem && testItem.id) || attempt.testId,
+                    testTitle: q._sourceTestTitle || testTitleStr,
+                    attemptId: attemptIdKey,
+                    question: q,
+                    mistakeTag: activeTag,
+                    existing
+                  });
+                  persistMistakeVaultItem(snap).then(() => {
+                    if (state.cbt.view === 'report' && state.cbt.report.evalResult === evalResult) {
+                      renderReportIsland();
+                    }
+                  }).catch(() => {});
+                  return;
+                }
+                if (state.cbt.view === 'report' && state.cbt.report.evalResult === evalResult) {
+                  renderReportIsland();
+                }
+              },
+              onSaveMistakeRecord: async (rec) => {
+                await persistMistakeVaultItem(rec);
+                if (state.cbt.view === 'report' && state.cbt.report.evalResult === evalResult) {
+                  renderReportIsland();
+                }
+              },
+              onSendToRecall: async (rec) => {
+                await sendMistakeToRecall(rec);
+                if (state.cbt.view === 'report' && state.cbt.report.evalResult === evalResult) {
+                  renderReportIsland();
+                }
+              },
+              onSendQuestionToRecall: async (q, tag) => {
+                const helpers = global.StudyHubHelpers;
+                if (!helpers || typeof helpers.buildMistakeSnapshotFromQuestion !== 'function') return;
+                const mvId = helpers.buildMistakeVaultId(q._sourceTestId || (testItem && testItem.id) || attempt.testId, q._sourceQId || q.id);
+                const existing = (state.mistakeVault || []).find((r) => r.id === mvId) || null;
+                const snap = helpers.buildMistakeSnapshotFromQuestion({
+                  testId: q._sourceTestId || (testItem && testItem.id) || attempt.testId,
+                  testTitle: q._sourceTestTitle || testTitleStr,
+                  attemptId: attemptIdKey,
+                  question: q,
+                  mistakeTag: tag,
+                  existing,
+                  inRecallDeck: true
+                });
+                await sendMistakeToRecall(snap);
+                if (state.cbt.view === 'report' && state.cbt.report.evalResult === evalResult) {
+                  renderReportIsland();
+                }
+              },
+              onOpenMistakeVault: () => {
+                closeCbtOverlay();
+                setActiveTopNavTab('mistake-vault');
+              },
+              onSaveConcept: async (item) => {
+                await handleAddRevisionVaultItem(item);
+                showToast('Saved to Quick Revise');
+              },
+              onExportMistakeLog: () => {
+                const helpers = global.StudyHubHelpers;
+                if (!helpers || typeof helpers.buildMistakeLogMarkdown !== 'function') return;
+                const sb = typeof helpers.interpolateShiftMetaPercentile === 'function'
+                  ? helpers.interpolateShiftMetaPercentile(attempt.score, attempt.maxScore, testData && testData.shiftMeta, testData && testData.analytics)
+                  : null;
+                const md = helpers.buildMistakeLogMarkdown({
+                  title: testTitleStr,
+                  date: attempt.timestamp ? String(attempt.timestamp).slice(0, 10) : undefined,
+                  score: attempt.score,
+                  maxScore: attempt.maxScore,
+                  percentile: sb ? sb.formattedPercentile : undefined,
+                  crlRank: sb ? sb.formattedRank : undefined
+                }, list, evalResult.perQuestionLimitSec || 120);
+                const slug = testTitleStr.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'mock';
+                const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${slug}-mistake-log.md`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Mistake Log downloaded (.md)');
+              },
+              onDiagramClick: openDiagramLightbox
+            });
+          };
+
+          renderReportIsland();
+          setCbtView('report');
+          els.cbtReportView.scrollTop = 0;
+          return;
+        }
+
+        // Fallback legacy shell path
+        if (els.cbtReportReactMount) els.cbtReportReactMount.hidden = true;
+        const legacyShell = els.cbtReportView.querySelector('.cbt-report-legacy-fallback');
+        if (legacyShell) legacyShell.hidden = false;
 
         // 7 Bento KPI Cards (painted immediately <30ms)
         els.cbtReportKpis.textContent = '';
@@ -11175,9 +11550,9 @@
           if (filter === 'correct') return q.status === 'correct';
           if (filter === 'starred') return isQuestionBookmarked(q, activeTest);
           if (filter === 'unverified') return q.status === 'unverified';
-          if (filter === 'tag-silly') return mistakeTagByQ[String(q.id)] === 'silly';
-          if (filter === 'tag-concept') return mistakeTagByQ[String(q.id)] === 'concept';
-          if (filter === 'tag-time') return mistakeTagByQ[String(q.id)] === 'time';
+          if (filter === 'tag-silly') return mistakeTagByQ[String(q.id)] === 'calc_silly' || mistakeTagByQ[String(q.id)] === 'silly';
+          if (filter === 'tag-concept') return mistakeTagByQ[String(q.id)] === 'concept_gap' || mistakeTagByQ[String(q.id)] === 'concept';
+          if (filter === 'tag-time') return mistakeTagByQ[String(q.id)] === 'time_ego' || mistakeTagByQ[String(q.id)] === 'time';
           return true;
         });
 
@@ -13267,10 +13642,13 @@
         if (els.recallView) els.recallView.hidden = true;
         els.starredView.hidden = true;
         if (els.quickReviseView) els.quickReviseView.hidden = true;
+        if (els.mistakeVaultView) els.mistakeVaultView.hidden = true;
         els.navStarredTabBtn.classList.remove('is-active');
         if (els.navQuickReviseTabBtn) els.navQuickReviseTabBtn.classList.remove('is-active');
+        if (els.navMistakeVaultTabBtn) els.navMistakeVaultTabBtn.classList.remove('is-active');
         els.navStarredTabBtn.removeAttribute('aria-current');
         if (els.navQuickReviseTabBtn) els.navQuickReviseTabBtn.removeAttribute('aria-current');
+        if (els.navMistakeVaultTabBtn) els.navMistakeVaultTabBtn.removeAttribute('aria-current');
 
         const target = (state.folders || []).find((f) => f.id === folderId) || null;
         if (!target) {
@@ -13295,10 +13673,13 @@
         if (els.recallView) els.recallView.hidden = true;
         els.starredView.hidden = true;
         if (els.quickReviseView) els.quickReviseView.hidden = true;
+        if (els.mistakeVaultView) els.mistakeVaultView.hidden = true;
         els.navStarredTabBtn.classList.remove('is-active');
         if (els.navQuickReviseTabBtn) els.navQuickReviseTabBtn.classList.remove('is-active');
+        if (els.navMistakeVaultTabBtn) els.navMistakeVaultTabBtn.classList.remove('is-active');
         els.navStarredTabBtn.removeAttribute('aria-current');
         if (els.navQuickReviseTabBtn) els.navQuickReviseTabBtn.removeAttribute('aria-current');
+        if (els.navMistakeVaultTabBtn) els.navMistakeVaultTabBtn.removeAttribute('aria-current');
 
         state.workspace.subject = subject || null;
         state.workspace.subFolder = subFolder || null;
@@ -13978,6 +14359,7 @@
             }
           }
 
+          renderMistakeVaultCountChrome();
           updateBottomStatusBar();
           triggerWsViewAnim(els.wsHomeView);
           return;
@@ -14060,6 +14442,7 @@
         }
 
         updateBottomStatusBar();
+        renderCrossMockPanelIfEligible(activeVf, subjectId);
 
         // LEVEL 2: STRICT SUBJECT SUBFOLDER PICKER (ZERO MIXED "ALL" ITEMS)
         if (isSubjectSubfolderPicker) {
@@ -15377,6 +15760,284 @@
         });
       }
 
+      /* ---------------- Mistake Vault, Spaced Re-Test & Cross-Mock Intelligence ---------------- */
+      function renderMistakeVaultCountChrome() {
+        const helpers = global.StudyHubHelpers;
+        const records = state.mistakeVault || [];
+        const dueList = helpers && typeof helpers.getDueMistakes === 'function'
+          ? helpers.getDueMistakes(records)
+          : records.filter((r) => r && r.status !== 'mastered' && Date.parse(r.nextDueAt || '') <= Date.now());
+        const dueCount = dueList.length;
+        const total = records.length;
+
+        if (els.navMistakeVaultCount) {
+          els.navMistakeVaultCount.textContent = String(dueCount > 0 ? dueCount : total);
+          els.navMistakeVaultCount.hidden = dueCount === 0 && total === 0;
+          els.navMistakeVaultCount.classList.toggle('is-due', dueCount > 0);
+        }
+
+        if (els.wsDueMistakesPill && els.wsDueMistakesText) {
+          if (dueCount > 0) {
+            const estMin = helpers && typeof helpers.estimateMistakeReTestMinutes === 'function'
+              ? helpers.estimateMistakeReTestMinutes(dueCount)
+              : Math.max(2, Math.round(dueCount * 1.75));
+            els.wsDueMistakesText.textContent = `${dueCount} ${dueCount === 1 ? 'Mistake' : 'Mistakes'} Due Today (~${estMin} min)`;
+            els.wsDueMistakesPill.hidden = false;
+          } else {
+            els.wsDueMistakesPill.hidden = true;
+          }
+        }
+      }
+
+      async function persistMistakeVaultItem(record) {
+        if (!record) return null;
+        const helpers = global.StudyHubHelpers;
+        let saved = helpers && typeof helpers.normalizeMistakeVaultRecord === 'function'
+          ? (helpers.normalizeMistakeVaultRecord(record) || record)
+          : record;
+        if (global.StudyHubDB && typeof global.StudyHubDB.putMistakeVaultItem === 'function') {
+          try {
+            saved = await global.StudyHubDB.putMistakeVaultItem(saved);
+          } catch (err) {
+            showToast(err && err.message ? err.message : 'Failed to save mistake locally.', 'error');
+            return null;
+          }
+        }
+        state.mistakeVault = [saved, ...(state.mistakeVault || []).filter((r) => r.id !== saved.id)]
+          .sort((a, b) => Date.parse(b.updatedAt || b.createdAt || '') - Date.parse(a.updatedAt || a.createdAt || ''));
+        renderMistakeVaultCountChrome();
+        renderRecallCountChrome();
+        if (state.activeTab === 'mistake-vault') renderMistakeVaultView();
+        if (state.activeTab === 'recall') renderRecallView();
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.pushMistakeVaultItem === 'function') {
+          global.StudyHubCloud.pushMistakeVaultItem(saved).catch(() => {});
+        }
+        return saved;
+      }
+
+      async function deleteMistakeVaultItem(id) {
+        if (!id) return;
+        state.mistakeVault = (state.mistakeVault || []).filter((r) => r.id !== id);
+        renderMistakeVaultCountChrome();
+        renderRecallCountChrome();
+        if (state.activeTab === 'mistake-vault') renderMistakeVaultView();
+        if (state.activeTab === 'recall') renderRecallView();
+        if (global.StudyHubDB && typeof global.StudyHubDB.deleteMistakeVaultItem === 'function') {
+          await global.StudyHubDB.deleteMistakeVaultItem(id).catch(() => {});
+        }
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.deleteMistakeVaultItemCloud === 'function') {
+          global.StudyHubCloud.deleteMistakeVaultItemCloud(id).catch(() => {});
+        }
+        showToast('Removed from Mistake Vault');
+      }
+
+      async function sendMistakeToRecall(record) {
+        if (!record) return;
+        const next = { ...record, inRecallDeck: true, updatedAt: new Date().toISOString() };
+        await persistMistakeVaultItem(next);
+        showToast('Added to Mistake Recall Deck');
+      }
+
+      function launchDueMistakesExam(overrideRecords) {
+        const helpers = global.StudyHubHelpers;
+        const dueRecords = Array.isArray(overrideRecords) && overrideRecords.length > 0
+          ? overrideRecords
+          : (helpers && typeof helpers.getDueMistakes === 'function'
+            ? helpers.getDueMistakes(state.mistakeVault || [])
+            : []);
+        if (!dueRecords.length) {
+          showToast('No mistakes are due for re-test right now.');
+          return;
+        }
+        const sectionsMap = new Map();
+        const drillQuestions = dueRecords.map((rec, idx) => {
+          const secName = rec.subject || 'Mixed';
+          if (!sectionsMap.has(secName)) {
+            sectionsMap.set(secName, { id: secName, name: secName });
+          }
+          const isMcq = rec.type === 'mcq' || (Array.isArray(rec.options) && rec.options.length > 0);
+          return {
+            id: rec.id,
+            _mistakeVaultId: rec.id,
+            _sourceTestId: rec.testId,
+            _sourceTestTitle: rec.testTitle,
+            _sourceQId: rec.qId,
+            _sourceSubject: rec.subject,
+            num: idx + 1,
+            sectionId: secName,
+            section: secName,
+            chapter: rec.chapter || '',
+            subtopic: rec.subtopic || '',
+            type: isMcq ? 'mcq' : 'numerical',
+            questionHtml: rec.questionHtml || '<p>Review this mistake snapshot.</p>',
+            options: Array.isArray(rec.options) ? rec.options : [],
+            correctAnswer: rec.correctAnswer || '',
+            correctOptionIndex: rec.correctOptionIndex,
+            acceptedAnswers: rec.acceptedAnswers,
+            acceptedOptionIndices: rec.acceptedOptionIndices,
+            solutionHtml: rec.solutionHtml || '',
+            videoUrl: rec.videoUrl || '',
+            trapNote: rec.trapNote || '',
+            marking: { correct: 4, incorrect: -1, unattempted: 0 }
+          };
+        });
+        const virtualTestId = 'mistake-retest-' + Date.now();
+        const virtualItem = {
+          id: virtualTestId,
+          title: `Due Mistakes Re-Test (${drillQuestions.length} Qs)`,
+          subject: 'Full Mock',
+          type: 'Native CBT',
+          format: 'cbt-v1',
+          isVirtualMistakeDrill: true
+        };
+        const virtualTestData = {
+          schemaVersion: 'studyhub-cbt-v1',
+          title: virtualItem.title,
+          subtitle: `${drillQuestions.length} Spaced-Repetition Due ${drillQuestions.length === 1 ? 'Question' : 'Questions'}`,
+          subject: 'Full Mock',
+          tags: ['mistake-retest'],
+          config: {
+            defaultDurationMinutes: Math.max(4, Math.ceil((drillQuestions.length * 105) / 60)),
+            perQuestionLimitSec: 120,
+            marking: { correct: 4, incorrect: -1, unattempted: 0 },
+            numericalTolerance: 1e-2
+          },
+          sections: Array.from(sectionsMap.values()),
+          questions: drillQuestions
+        };
+        state.cbt.activeTest = virtualItem;
+        state.cbt.testData = virtualTestData;
+        state.cbt.attemptNumber = 1;
+        openCbtSetupView(virtualItem, virtualTestData, null);
+      }
+
+      function renderMistakeVaultView() {
+        renderMistakeVaultCountChrome();
+        if (!els.mistakeVaultMount || !global.StudyHubReact || typeof global.StudyHubReact.renderMistakeVault !== 'function') {
+          return;
+        }
+        global.StudyHubReact.renderMistakeVault(els.mistakeVaultMount, {
+          records: state.mistakeVault || [],
+          onSaveRecord: persistMistakeVaultItem,
+          onDeleteRecord: deleteMistakeVaultItem,
+          onSendToRecall: sendMistakeToRecall,
+          onStartDueReTest: (due) => launchDueMistakesExam(due),
+          onOpenRecallDeck: () => {
+            const deckId = (global.StudyHubHelpers && global.StudyHubHelpers.MISTAKE_RECALL_DECK_ID) || 'mistake-recall-deck';
+            state.workspace.recallLaunchDeckId = deckId;
+            state.workspace.recallReturnToWorkspace = true;
+            setActiveTopNavTab('recall');
+          },
+          onNotify: (msg, tone) => showToast(msg, tone === 'error' ? 'error' : undefined)
+        });
+      }
+
+      let crossMockMetaLoadingToken = 0;
+      function collectFullMockAttemptsAndItems() {
+        const helpers = global.StudyHubHelpers;
+        const fullMockItems = state.items.filter((it) => {
+          const normSub = helpers && typeof helpers.normalizeWorkspaceSubject === 'function'
+            ? helpers.normalizeWorkspaceSubject(it.subject)
+            : normalizeSubject(it.subject);
+          if (normSub === 'Full Mock') return true;
+          if (it.examMode === 'full-mock') return true;
+          return /full[\s-]*mock/i.test(String(it.title || ''));
+        });
+        const itemById = new Map(fullMockItems.map((it) => [it.id, it]));
+        const fullMockAttempts = [];
+        for (const [tid, list] of Object.entries(state.attempts || {})) {
+          if (!Array.isArray(list)) continue;
+          const isFmItem = itemById.has(tid);
+          list.forEach((att) => {
+            if (!att || att.redoMode) return;
+            if (isFmItem || att.examMode === 'full-mock') {
+              fullMockAttempts.push(att);
+            }
+          });
+        }
+        return { fullMockItems, fullMockAttempts };
+      }
+
+      function renderCrossMockPanelIfEligible(activeVf, subjectId) {
+        const mount = els.wsCrossMockMount;
+        if (!mount) return;
+        const isFullMockFolder =
+          subjectId === 'Full Mock' ||
+          Boolean(activeVf && /full[\s-]*mock/i.test(String(activeVf.name || '')));
+        if (!isFullMockFolder) {
+          mount.hidden = true;
+          if (global.StudyHubReact && typeof global.StudyHubReact.unmountCrossMockIntelligence === 'function') {
+            global.StudyHubReact.unmountCrossMockIntelligence();
+          }
+          return;
+        }
+        const { fullMockItems, fullMockAttempts } = collectFullMockAttemptsAndItems();
+        if (fullMockAttempts.length < 2) {
+          mount.hidden = true;
+          if (global.StudyHubReact && typeof global.StudyHubReact.unmountCrossMockIntelligence === 'function') {
+            global.StudyHubReact.unmountCrossMockIntelligence();
+          }
+          return;
+        }
+        mount.hidden = false;
+        const metaByTestId = {};
+        fullMockItems.forEach((it) => {
+          metaByTestId[it.id] = {
+            testId: it.id,
+            title: it.title || it.id,
+            shiftMeta: it.shiftMeta || null,
+            analytics: it.analytics || null,
+            chapterByQId: {},
+            subtopicByQId: {}
+          };
+        });
+        if (global.StudyHubReact && typeof global.StudyHubReact.renderCrossMockIntelligence === 'function') {
+          global.StudyHubReact.renderCrossMockIntelligence(mount, {
+            fullMockAttempts,
+            metaByTestId,
+            mistakeVaultRecords: state.mistakeVault || []
+          });
+        }
+        // Enrich shiftMeta/chapter/subtopic from cached/fetched full-mock JSONs without blocking render
+        const myToken = ++crossMockMetaLoadingToken;
+        const uniqueIds = Array.from(new Set(fullMockAttempts.map((a) => a.testId)));
+        Promise.all(uniqueIds.map(async (tid) => {
+          const item = state.items.find((it) => it.id === tid);
+          if (!item) return;
+          try {
+            const td = await fetchCbtTestData(item);
+            if (!td) return;
+            const chMap = {};
+            const stMap = {};
+            (td.questions || []).forEach((q) => {
+              if (q && q.id !== undefined) {
+                if (q.chapter) chMap[String(q.id)] = String(q.chapter);
+                if (q.subtopic) stMap[String(q.id)] = String(q.subtopic);
+              }
+            });
+            metaByTestId[tid] = {
+              testId: tid,
+              title: td.title || item.title || tid,
+              shiftMeta: td.shiftMeta || item.shiftMeta || null,
+              analytics: td.analytics || item.analytics || null,
+              chapterByQId: chMap,
+              subtopicByQId: stMap
+            };
+          } catch {
+            // Skip unreachable test JSON
+          }
+        })).then(() => {
+          if (myToken !== crossMockMetaLoadingToken || mount.hidden) return;
+          if (global.StudyHubReact && typeof global.StudyHubReact.renderCrossMockIntelligence === 'function') {
+            global.StudyHubReact.renderCrossMockIntelligence(mount, {
+              fullMockAttempts,
+              metaByTestId,
+              mistakeVaultRecords: state.mistakeVault || []
+            });
+          }
+        });
+      }
+
       function renderRecallCountChrome() {
         const count = getRecallDeckItems().length;
         if (els.navRecallCount) {
@@ -15387,6 +16048,11 @@
 
       async function loadRecallDeckData(item) {
         if (!item) throw new Error('Missing Recall Deck item.');
+        if (item.isVirtualMistakeRecall && global.StudyHubHelpers && typeof global.StudyHubHelpers.buildMistakeRecallDeck === 'function') {
+          const deck = global.StudyHubHelpers.buildMistakeRecallDeck(state.mistakeVault || []);
+          state.recallCache[item.id] = deck;
+          return deck;
+        }
         const version = global.StudyHubHelpers && typeof global.StudyHubHelpers.computeManifestItemVersion === 'function'
           ? global.StudyHubHelpers.computeManifestItemVersion(item)
           : String(item.updatedAt || item.id || '1');
@@ -15492,25 +16158,30 @@
             ? 'reader'
             : (tabName === 'recall'
               ? 'recall'
-              : (tabName === 'quick-revise' ? 'quick-revise' : 'tests')));
+              : (tabName === 'quick-revise'
+                ? 'quick-revise'
+                : (tabName === 'mistake-vault' ? 'mistake-vault' : 'tests'))));
         state.activeTab = next;
         const isTests = next === 'tests';
         const isReader = next === 'reader';
         const isRecall = next === 'recall';
         const isStarred = next === 'starred';
         const isQuickRevise = next === 'quick-revise';
+        const isMistakeVault = next === 'mistake-vault';
 
         els.dashboardView.hidden = !isTests;
         if (els.readerView) els.readerView.hidden = !isReader;
         if (els.recallView) els.recallView.hidden = !isRecall;
         els.starredView.hidden = !isStarred;
         if (els.quickReviseView) els.quickReviseView.hidden = !isQuickRevise;
+        if (els.mistakeVaultView) els.mistakeVaultView.hidden = !isMistakeVault;
 
         els.navTestsTabBtn.classList.toggle('is-active', isTests);
         if (els.navReaderTabBtn) els.navReaderTabBtn.classList.toggle('is-active', isReader);
         if (els.navRecallTabBtn) els.navRecallTabBtn.classList.toggle('is-active', isRecall);
         els.navStarredTabBtn.classList.toggle('is-active', isStarred);
         if (els.navQuickReviseTabBtn) els.navQuickReviseTabBtn.classList.toggle('is-active', isQuickRevise);
+        if (els.navMistakeVaultTabBtn) els.navMistakeVaultTabBtn.classList.toggle('is-active', isMistakeVault);
 
         if (isTests) els.navTestsTabBtn.setAttribute('aria-current', 'page');
         else els.navTestsTabBtn.removeAttribute('aria-current');
@@ -15533,6 +16204,11 @@
           else els.navQuickReviseTabBtn.removeAttribute('aria-current');
         }
 
+        if (els.navMistakeVaultTabBtn) {
+          if (isMistakeVault) els.navMistakeVaultTabBtn.setAttribute('aria-current', 'page');
+          else els.navMistakeVaultTabBtn.removeAttribute('aria-current');
+        }
+
         document.body.classList.toggle('starred-split-active', isStarred);
         if (isReader) renderReaderLibrary();
         if (isRecall) renderRecallView();
@@ -15543,6 +16219,10 @@
         if (isQuickRevise) {
           renderQuickReviseView();
           triggerWsViewAnim(els.quickReviseView);
+        }
+        if (isMistakeVault) {
+          renderMistakeVaultView();
+          triggerWsViewAnim(els.mistakeVaultView);
         }
         renderBreadcrumbs();
         renderViewToggleChrome();
@@ -16934,7 +17614,7 @@
 
       function handleExportBackup() {
         const payload = global.StudyHubDB && typeof global.StudyHubDB.buildFullBackupPayload === 'function'
-          ? global.StudyHubDB.buildFullBackupPayload(state.attempts, state.sessions, state.bookmarks, state.readerProgress, state.revisionVault, state.recallProgress)
+          ? global.StudyHubDB.buildFullBackupPayload(state.attempts, state.sessions, state.bookmarks, state.readerProgress, state.revisionVault, state.recallProgress, state.mistakeVault)
           : buildBackupPayload(state.attempts, state.sessions);
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -16961,7 +17641,8 @@
               text,
               state.readerProgress,
               state.revisionVault,
-              state.recallProgress
+              state.recallProgress,
+              state.mistakeVault
             );
             await global.StudyHubDB.replaceMergedBackupInDb(merged);
             state.attempts = merged.attempts;
@@ -16969,16 +17650,20 @@
             state.readerProgress = merged.readerProgress || {};
             state.recallProgress = merged.recallProgress || {};
             state.revisionVault = merged.revisionVault || [];
+            state.mistakeVault = merged.mistakeVault || [];
             setBookmarksState(merged.bookmarks);
             renderQuickReviseCountChrome();
+            renderMistakeVaultCountChrome();
+            renderRecallCountChrome();
             renderAll();
             if (state.activeTab === 'quick-revise') renderQuickReviseView();
+            if (state.activeTab === 'mistake-vault') renderMistakeVaultView();
             if (state.activeTab === 'recall') renderRecallView();
             openBackupModal();
             setAlertBox(
               els.backupModalStatus,
               'success',
-              `Imported ${merged.addedAttempts} attempts, ${merged.addedSessions} sessions, ${merged.addedBookmarks} starred, ${merged.addedReaderProgress || 0} reader, ${merged.addedRecallProgress || 0} recall, and ${merged.addedRevisionVault || 0} Quick Revise cards.`
+              `Imported ${merged.addedAttempts} attempts, ${merged.addedSessions} sessions, ${merged.addedBookmarks} starred, ${merged.addedReaderProgress || 0} reader, ${merged.addedRecallProgress || 0} recall, ${merged.addedRevisionVault || 0} Quick Revise, and ${merged.addedMistakeVault || 0} Mistake Vault items.`
             );
             showToast('IndexedDB backup history merged');
             if (global.StudyHubCloud && typeof global.StudyHubCloud.syncNowWithCloud === 'function') {
@@ -17072,6 +17757,12 @@
         els.navStarredTabBtn.addEventListener('click', () => setActiveTopNavTab('starred'));
         if (els.navQuickReviseTabBtn) {
           els.navQuickReviseTabBtn.addEventListener('click', () => setActiveTopNavTab('quick-revise'));
+        }
+        if (els.navMistakeVaultTabBtn) {
+          els.navMistakeVaultTabBtn.addEventListener('click', () => setActiveTopNavTab('mistake-vault'));
+        }
+        if (els.wsDueMistakesPill) {
+          els.wsDueMistakesPill.addEventListener('click', () => launchDueMistakesExam());
         }
         if (els.readerUploadBtn) {
           els.readerUploadBtn.addEventListener('click', () => {
@@ -18098,8 +18789,10 @@
             state.readerProgress = dbData.readerProgress || {};
             state.recallProgress = dbData.recallProgress || {};
             state.revisionVault = dbData.revisionVault || [];
+            state.mistakeVault = dbData.mistakeVault || [];
             setBookmarksState(dbData.bookmarks || []);
             renderQuickReviseCountChrome();
+            renderMistakeVaultCountChrome();
             if (dbData.migration && (dbData.migration.migratedAttempts > 0 || dbData.migration.migratedSessions > 0)) {
               showToast(`Migrated ${dbData.migration.migratedAttempts} attempts & ${dbData.migration.migratedSessions} sessions into IndexedDB`);
             }
@@ -18109,13 +18802,17 @@
             state.readerProgress = {};
             state.recallProgress = {};
             state.revisionVault = [];
+            state.mistakeVault = [];
             setBookmarksState([]);
             renderQuickReviseCountChrome();
+            renderMistakeVaultCountChrome();
           }
         }
 
         renderAll();
+        renderMistakeVaultCountChrome();
         if (state.activeTab === 'quick-revise') renderQuickReviseView();
+        if (state.activeTab === 'mistake-vault') renderMistakeVaultView();
         if (state.activeTab === 'recall') renderRecallView();
         loadLibrary();
 
@@ -18131,10 +18828,14 @@
             state.readerProgress = merged.readerProgress || {};
             state.recallProgress = merged.recallProgress || {};
             state.revisionVault = merged.revisionVault || [];
+            state.mistakeVault = merged.mistakeVault || [];
             setBookmarksState(merged.bookmarks || []);
             renderQuickReviseCountChrome();
+            renderMistakeVaultCountChrome();
+            renderRecallCountChrome();
             renderAll();
             if (state.activeTab === 'quick-revise') renderQuickReviseView();
+            if (state.activeTab === 'mistake-vault') renderMistakeVaultView();
             if (state.activeTab === 'recall') renderRecallView();
             if (state.activeTab === 'starred') renderStarredView();
             if (merged.pulledCount > 0) {

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pin, Play, Star } from 'lucide-react';
+import { Check, Eye, EyeOff, Lightbulb, Pin, Play, RotateCcw, Sparkles, Star } from 'lucide-react';
 import type { RevisionVaultItem } from '../lib/db';
 import {
   buildVaultSourceLabel,
@@ -16,7 +16,7 @@ import {
   sanitizeHtmlFragment,
   stripRedundantOptionPrefix,
 } from '../lib/render-utils';
-import { MISTAKE_TAGS, type MistakeTag } from '../lib/mistake-tags';
+import { MISTAKE_TAGS, isRecallEligibleMistakeTag, type MistakeTag } from '../lib/mistake-tags';
 
 export interface SolutionQuestionData {
   id: string;
@@ -36,12 +36,18 @@ export interface SolutionQuestionData {
   videoUrl?: string;
   youtubeUrl?: string;
   chapter?: string;
+  subtopic?: string;
+  trapNote?: string;
   difficulty?: string;
   idealTimeSec?: number;
   isDropped?: boolean;
   markedForReview?: boolean;
   switchTag?: string | null;
   visitCount?: number;
+  firstVisitAtSec?: number | null;
+  answeredAtElapsedSec?: number | null;
+  acceptedAnswers?: number[];
+  acceptedOptionIndices?: number[];
   options?: Array<{ id: string; label?: string; html: string }>;
   _sourceTestTitle?: string;
   _sourceTestId?: string;
@@ -57,9 +63,50 @@ export interface SolutionCardProps {
   onSaveConcept?: (item: RevisionVaultItem) => Promise<void> | void;
   mistakeTag?: MistakeTag | null;
   onToggleMistakeTag?: (question: SolutionQuestionData, tag: MistakeTag) => void;
+  inRecallDeck?: boolean;
+  onSendToRecall?: (question: SolutionQuestionData, tag: MistakeTag) => void;
   testTitle?: string;
   testSubject?: string;
   onDiagramClick?: (target: HTMLElement) => void;
+  activeRecallReveal?: boolean;
+  isTiltQuestion?: boolean;
+}
+
+function checkRetryNumerical(question: SolutionQuestionData, rawInput: string): boolean {
+  const cleaned = rawInput.trim();
+  if (!cleaned) return false;
+  const userNum = Number(cleaned);
+  if (!Number.isFinite(userNum)) return false;
+  const tol = 1e-2;
+  if (Array.isArray(question.acceptedAnswers) && question.acceptedAnswers.length > 0) {
+    return question.acceptedAnswers.some((v) => Number.isFinite(Number(v)) && Math.abs(userNum - Number(v)) <= tol);
+  }
+  const corrRaw = String(question.correctAnswer || '').trim();
+  if (!corrRaw) return false;
+  const parts = corrRaw.split('/').map((p) => Number(p.trim())).filter((n) => Number.isFinite(n));
+  if (parts.length > 0) {
+    return parts.some((p) => Math.abs(userNum - p) <= tol);
+  }
+  const corrNum = Number(corrRaw);
+  return Number.isFinite(corrNum) && Math.abs(userNum - corrNum) <= tol;
+}
+
+function checkRetryMcq(question: SolutionQuestionData, chosenIdOrLabel: string): boolean {
+  const pick = chosenIdOrLabel.trim().toLowerCase();
+  if (!pick) return false;
+  const opts = Array.isArray(question.options) ? question.options : [];
+  if (Array.isArray(question.acceptedOptionIndices) && question.acceptedOptionIndices.length > 0) {
+    const idx = opts.findIndex(
+      (o, i) =>
+        String(o.id || '').trim().toLowerCase() === pick ||
+        String(o.label || String.fromCharCode(65 + i)).trim().toLowerCase() === pick,
+    );
+    return idx >= 0 && question.acceptedOptionIndices.includes(idx);
+  }
+  const corrRaw = String(question.correctAnswer || '').trim().toLowerCase();
+  if (!corrRaw) return false;
+  const tokens = corrRaw.split('/').map((t) => t.trim()).filter(Boolean);
+  return tokens.includes(pick);
 }
 
 const SolutionCardInner: React.FC<SolutionCardProps> = ({
@@ -69,12 +116,17 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
   onSaveConcept,
   mistakeTag,
   onToggleMistakeTag,
+  inRecallDeck = false,
+  onSendToRecall,
   testTitle,
   testSubject,
   onDiagramClick,
+  activeRecallReveal = false,
+  isTiltQuestion = false,
 }) => {
   const cardRef = useRef<HTMLElement | null>(null);
   const solutionBodyRef = useRef<HTMLDivElement | null>(null);
+  const trapNoteRef = useRef<HTMLDivElement | null>(null);
   const renderedForIdRef = useRef<string | null>(null);
   const [pinOpen, setPinOpen] = useState<boolean>(false);
   const [capturedClip, setCapturedClip] = useState<{ html: string; fromSelection: boolean }>({
@@ -84,7 +136,17 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
 
   const [activeMethodIdx, setActiveMethodIdx] = useState<number>(0);
 
-  const methods = useMemo(() => resolveSolutionMethods(question), [question.id, question.solutionHtml, question.solutionMethods]);
+  // 2-Step Active Recall Solution Reveal state (Step 1: hint+retry, Step 2: full reveal)
+  const useTwoStep = Boolean(activeRecallReveal);
+  const [step, setStep] = useState<'retry' | 'revealed'>(useTwoStep ? 'retry' : 'revealed');
+  const [retryMcqPick, setRetryMcqPick] = useState<string>('');
+  const [retryNumInput, setRetryNumInput] = useState<string>('');
+  const [retryStatus, setRetryStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
+
+  const methods = useMemo(
+    () => resolveSolutionMethods(question),
+    [question.id, question.solutionHtml, question.solutionMethods],
+  );
   const safeMethodIdx = methods.length > 0 ? Math.min(activeMethodIdx, methods.length - 1) : 0;
   const activeMethod = methods[safeMethodIdx] || null;
   const showMethodTabs = shouldShowMethodSwitcher(methods);
@@ -103,6 +165,11 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
     [question.id, safeMethodIdx, activeMethod?.html],
   );
 
+  const sanitizedTrapNoteHtml = useMemo(
+    () => (question.trapNote ? sanitizeHtmlFragment(question.trapNote) : ''),
+    [question.id, question.trapNote],
+  );
+
   const sanitizedOptions = useMemo(() => {
     if (question.type !== 'mcq' || !Array.isArray(question.options)) return [];
     return question.options.map((opt, idx) => ({
@@ -112,7 +179,17 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
     }));
   }, [question.id, question.type, question.options]);
 
-  // Run KaTeX strictly once per question.id (never on star toggles, hover, or scroll)
+  // Reset reveal/retry when question identity changes
+  useEffect(() => {
+    setStep(useTwoStep ? 'retry' : 'revealed');
+    setRetryMcqPick('');
+    setRetryNumInput('');
+    setRetryStatus('idle');
+    setActiveMethodIdx(0);
+    renderedForIdRef.current = null;
+  }, [question.id, useTwoStep]);
+
+  // Run KaTeX strictly once per question.id on visible question body
   useEffect(() => {
     if (!cardRef.current) return;
     if (renderedForIdRef.current === question.id) return;
@@ -143,11 +220,17 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
     }
   }, [question.id]);
 
-  // Re-run KaTeX cleanly when switching solution methods
+  // Re-run KaTeX on solution body when revealed or switching solution methods
   useEffect(() => {
-    if (!solutionBodyRef.current || safeMethodIdx === 0) return;
+    if (step !== 'revealed' || !solutionBodyRef.current) return;
     renderKaTeXInElement(solutionBodyRef.current);
-  }, [question.id, safeMethodIdx]);
+  }, [question.id, safeMethodIdx, step]);
+
+  // Render KaTeX on trap note if present
+  useEffect(() => {
+    if (!trapNoteRef.current || !sanitizedTrapNoteHtml) return;
+    renderKaTeXInElement(trapNoteRef.current);
+  }, [question.id, sanitizedTrapNoteHtml, step]);
 
   const handleBodyClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!onDiagramClick) return;
@@ -187,12 +270,14 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
       ? ''
       : String(question.correctAnswer || '').trim().toLowerCase();
 
-  const idealSec = Number.isFinite(Number(question.idealTimeSec)) && Number(question.idealTimeSec) > 0
-    ? Math.round(Number(question.idealTimeSec))
-    : 0;
-  const timeText = idealSec > 0
-    ? `${formatClock(question.timeSpentSec)} / ${formatClock(idealSec)} ideal`
-    : formatClock(question.timeSpentSec);
+  const idealSec =
+    Number.isFinite(Number(question.idealTimeSec)) && Number(question.idealTimeSec) > 0
+      ? Math.round(Number(question.idealTimeSec))
+      : 0;
+  const timeText =
+    idealSec > 0
+      ? `${formatClock(question.timeSpentSec)} / ${formatClock(idealSec)} ideal`
+      : formatClock(question.timeSpentSec);
   const marksText = `${question.marks > 0 ? '+' + question.marks : question.marks} marks · ${timeText}`;
   const diffLabel = formatDifficultyLabel(question.difficulty);
 
@@ -211,6 +296,13 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
     [question._sourceTestTitle, testTitle, question.num],
   );
 
+  const hasSolutionOrVideo = methods.length > 0 || Boolean(safeVideoUrl);
+  const canRetry = !isDropped && question.status !== 'unverified' && (sanitizedOptions.length > 0 || question.type === 'numerical');
+  const chapterBreadcrumb =
+    question.chapter && question.subtopic
+      ? `${question.chapter} → ${question.subtopic}`
+      : question.chapter || question.subtopic || '';
+
   const captureCurrentClip = () => {
     const selectedFromSol = extractSelectionHtmlInside(solutionBodyRef.current);
     const selectedFromCard = !selectedFromSol ? extractSelectionHtmlInside(cardRef.current) : '';
@@ -222,10 +314,23 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
     }
   };
 
+  const handleMcqRetryCheck = (optId: string, optLabel: string) => {
+    setRetryMcqPick(optLabel || optId);
+    const ok = checkRetryMcq(question, optId) || checkRetryMcq(question, optLabel);
+    setRetryStatus(ok ? 'correct' : 'wrong');
+  };
+
+  const handleNumericalRetryCheck = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!retryNumInput.trim()) return;
+    const ok = checkRetryNumerical(question, retryNumInput);
+    setRetryStatus(ok ? 'correct' : 'wrong');
+  };
+
   return (
     <article
       ref={cardRef}
-      className={`cbt-review-card solution-card ${statusClass}`}
+      className={`cbt-review-card solution-card ${statusClass}${isTiltQuestion ? ' is-tilt-card' : ''}`}
       data-question-id={question.id}
     >
       <div className="cbt-review-card-head">
@@ -240,15 +345,20 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           {diffLabel ? (
             <span className={`cbt-forensic-chip is-diff-${diffLabel.toLowerCase()}`}>{diffLabel}</span>
           ) : null}
-          {question.chapter ? (
-            <span className="cbt-forensic-chip is-chapter">{question.chapter}</span>
+          {chapterBreadcrumb ? (
+            <span className="cbt-forensic-chip is-chapter">{chapterBreadcrumb}</span>
           ) : null}
           {question.switchTag ? (
             <span
-              className={`cbt-forensic-chip is-switch-${question.switchTag === 'R→W' ? 'rw' : (question.switchTag === 'W→R' ? 'wr' : 'ww')}`}
+              className={`cbt-forensic-chip is-switch-${question.switchTag === 'R→W' ? 'rw' : question.switchTag === 'W→R' ? 'wr' : 'ww'}`}
               title="Answer switched during exam"
             >
               {`Switched ${question.switchTag}`}
+            </span>
+          ) : null}
+          {isTiltQuestion ? (
+            <span className="cbt-forensic-chip is-tilt" title="Part of a 3+ consecutive wrong streak">
+              Tilt Streak
             </span>
           ) : null}
           {question.markedForReview ? (
@@ -258,7 +368,7 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           {question.overtime ? <span className="cbt-q-overtime-flag">OVERTIME</span> : null}
         </div>
         <div className="cbt-review-q-meta qv-anchor-wrap">
-          <span className="cbt-review-score-meta">{marksText}</span>
+          <span className="cbt-review-score-meta tabular-nums">{marksText}</span>
           {onSaveConcept ? (
             <button
               type="button"
@@ -266,7 +376,6 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
               aria-expanded={pinOpen}
               aria-label={`Save concept from Q${question.num} to Quick Revise`}
               onMouseDown={() => {
-                // Capture highlighted selection before button click clears focus/selection
                 if (!pinOpen) captureCurrentClip();
               }}
               onClick={(e) => {
@@ -326,10 +435,12 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
               const isUserOpt = Boolean(
                 userAnsNorm && (userAnsNorm === optIdNorm || userAnsNorm === optLblNorm),
               );
+              // Hide answer highlight while user is still retrying in Step 1
+              const revealColors = step === 'revealed' || !useTwoStep;
               const optCls =
                 'cbt-review-opt option-card' +
-                (isCorrectOpt ? ' is-correct-ans' : '') +
-                (!isCorrectOpt && question.status !== 'unverified' && isUserOpt ? ' is-wrong-ans' : '');
+                (revealColors && isCorrectOpt ? ' is-correct-ans' : '') +
+                (revealColors && !isCorrectOpt && question.status !== 'unverified' && isUserOpt ? ' is-wrong-ans' : '');
 
               return (
                 <div key={opt.id || opt.label} className={optCls}>
@@ -364,21 +475,40 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           </span>
           <span>
             Correct Answer:{' '}
-            <strong
-              style={{
-                color: question.status === 'unverified' ? 'var(--warning)' : 'var(--success)',
-              }}
-            >
-              {question.status === 'unverified'
-                ? 'Missing Key (0 marks)'
-                : question.correctAnswer || '—'}
-            </strong>
+            {step === 'revealed' || !useTwoStep ? (
+              <strong
+                style={{
+                  color: question.status === 'unverified' ? 'var(--warning)' : 'var(--success)',
+                }}
+              >
+                {question.status === 'unverified'
+                  ? 'Missing Key (0 marks)'
+                  : question.correctAnswer || '—'}
+              </strong>
+            ) : (
+              <span className="cbt-hidden-ans-hint">Hidden until revealed</span>
+            )}
           </span>
         </div>
 
+        {/* Post-test-only trap note callout (strictly conditional) */}
+        {sanitizedTrapNoteHtml ? (
+          <div className="cbt-trap-callout" data-testid={`trap-note-${question.id}`}>
+            <Lightbulb size={15} className="cbt-trap-icon" aria-hidden="true" />
+            <div className="cbt-trap-copy">
+              <span className="cbt-trap-kicker">Exam Trap Note</span>
+              <div
+                ref={trapNoteRef}
+                className="cbt-trap-body"
+                dangerouslySetInnerHTML={{ __html: sanitizedTrapNoteHtml }}
+              />
+            </div>
+          </div>
+        ) : null}
+
         {onToggleMistakeTag && (question.status === 'wrong' || question.overtime || Boolean(mistakeTag)) ? (
           <div className="mistake-tag-row" role="group" aria-label={`Tag mistake type for Q${question.num}`}>
-            <span className="mistake-tag-label">Tag mistake:</span>
+            <span className="mistake-tag-label">Mistake log:</span>
             {MISTAKE_TAGS.map((tagMeta) => {
               const active = mistakeTag === tagMeta.id;
               return (
@@ -395,11 +525,114 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
                 </button>
               );
             })}
+            {onSendToRecall && mistakeTag && isRecallEligibleMistakeTag(mistakeTag) ? (
+              <button
+                type="button"
+                className={`mv-recall-btn${inRecallDeck ? ' is-added' : ''}`}
+                onClick={() => onSendToRecall(question, mistakeTag)}
+                disabled={inRecallDeck}
+                data-testid={`send-to-recall-${question.id}`}
+              >
+                {inRecallDeck ? (
+                  <>
+                    <Check size={12} aria-hidden="true" />
+                    <span>Added to Recall</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles size={12} aria-hidden="true" />
+                    <span>Send to Recall Deck</span>
+                  </>
+                )}
+              </button>
+            ) : null}
           </div>
         ) : null}
 
-        {methods.length > 0 || safeVideoUrl ? (
-          <div className="cbt-solution-box">
+        {hasSolutionOrVideo && useTwoStep && step === 'retry' ? (
+          <div className="cbt-recall-gate" data-testid={`recall-gate-${question.id}`}>
+            <div className="cbt-recall-gate-head">
+              <div>
+                <div className="cbt-recall-gate-kicker">Step 1 · Hint &amp; Retry</div>
+                <div className="cbt-recall-gate-sub">
+                  {chapterBreadcrumb
+                    ? `Focus: ${chapterBreadcrumb}`
+                    : 'Re-solve before reading the solution to lock in recall.'}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm cbt-reveal-sol-btn"
+                onClick={() => setStep('revealed')}
+                data-testid={`reveal-solution-${question.id}`}
+              >
+                <Eye size={14} aria-hidden="true" />
+                <span>Reveal Full Solution</span>
+              </button>
+            </div>
+
+            {canRetry ? (
+              sanitizedOptions.length > 0 ? (
+                <div className="cbt-retry-row">
+                  <span className="cbt-retry-label">Retry Blank Now:</span>
+                  <div className="cbt-retry-opts" role="group" aria-label={`Retry Q${question.num} options`}>
+                    {sanitizedOptions.map((opt) => {
+                      const picked = retryMcqPick === (opt.label || opt.id);
+                      const isCorrectPick = picked && retryStatus === 'correct';
+                      const isWrongPick = picked && retryStatus === 'wrong';
+                      return (
+                        <button
+                          key={opt.id || opt.label}
+                          type="button"
+                          className={`cbt-retry-opt-btn${isCorrectPick ? ' is-correct' : isWrongPick ? ' is-wrong' : ''}`}
+                          onClick={() => handleMcqRetryCheck(opt.id, opt.label)}
+                          data-testid={`retry-opt-${question.id}-${opt.label}`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {retryStatus === 'correct' ? (
+                    <span className="cbt-retry-feedback is-correct">Correct on retry! Now confirm the method.</span>
+                  ) : retryStatus === 'wrong' ? (
+                    <span className="cbt-retry-feedback is-wrong">Not quite — try another option or reveal solution.</span>
+                  ) : null}
+                </div>
+              ) : (
+                <form className="cbt-retry-row" onSubmit={handleNumericalRetryCheck}>
+                  <label className="cbt-retry-label" htmlFor={`retry-num-${question.id}`}>
+                    Retry Blank Now:
+                  </label>
+                  <input
+                    id={`retry-num-${question.id}`}
+                    type="text"
+                    inputMode="decimal"
+                    className="cbt-retry-num-input tabular-nums"
+                    placeholder="Enter answer"
+                    value={retryNumInput}
+                    onChange={(e) => {
+                      setRetryNumInput(e.target.value);
+                      if (retryStatus !== 'idle') setRetryStatus('idle');
+                    }}
+                    data-testid={`retry-num-input-${question.id}`}
+                  />
+                  <button type="submit" className="btn btn-sm" data-testid={`retry-check-${question.id}`}>
+                    Check
+                  </button>
+                  {retryStatus === 'correct' ? (
+                    <span className="cbt-retry-feedback is-correct">Correct on retry!</span>
+                  ) : retryStatus === 'wrong' ? (
+                    <span className="cbt-retry-feedback is-wrong">Not quite — try again or reveal solution.</span>
+                  ) : null}
+                </form>
+              )
+            ) : null}
+          </div>
+        ) : null}
+
+        {hasSolutionOrVideo && (!useTwoStep || step === 'revealed') ? (
+          <div className="cbt-solution-box" data-testid={`solution-box-${question.id}`}>
             <div className="cbt-solution-head-row">
               <div className="cbt-solution-head-left">
                 {showMethodTabs ? (
@@ -418,23 +651,42 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
                     ))}
                   </div>
                 ) : methods.length > 0 ? (
-                  <span className="cbt-solution-title">Official Solution</span>
+                  <span className="cbt-solution-title">
+                    {useTwoStep ? 'Step 2 · Full Solution' : 'Official Solution'}
+                  </span>
                 ) : (
                   <span className="cbt-solution-title">Video Solution</span>
                 )}
               </div>
-              {safeVideoUrl ? (
-                <a
-                  href={safeVideoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sh-video-btn"
-                  data-testid={`report-watch-video-${question.id}`}
-                >
-                  <Play size={12} fill="currentColor" aria-hidden="true" />
-                  <span>Watch Video</span>
-                </a>
-              ) : null}
+              <div className="cbt-solution-head-right">
+                {safeVideoUrl ? (
+                  <a
+                    href={safeVideoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sh-video-btn"
+                    data-testid={`report-watch-video-${question.id}`}
+                  >
+                    <Play size={12} fill="currentColor" aria-hidden="true" />
+                    <span>Watch Video</span>
+                  </a>
+                ) : null}
+                {useTwoStep ? (
+                  <button
+                    type="button"
+                    className="cbt-hide-sol-btn"
+                    onClick={() => setStep('retry')}
+                    title="Hide solution and retry again"
+                  >
+                    {retryStatus !== 'idle' ? (
+                      <RotateCcw size={12} aria-hidden="true" />
+                    ) : (
+                      <EyeOff size={12} aria-hidden="true" />
+                    )}
+                    <span>Hide</span>
+                  </button>
+                ) : null}
+              </div>
             </div>
             {activeMethod ? (
               <div
@@ -456,6 +708,10 @@ export const SolutionCard = React.memo(SolutionCardInner, (prev, next) => {
     prev.question.id === next.question.id &&
     prev.isStarred === next.isStarred &&
     prev.mistakeTag === next.mistakeTag &&
+    prev.inRecallDeck === next.inRecallDeck &&
+    prev.onSendToRecall === next.onSendToRecall &&
+    prev.activeRecallReveal === next.activeRecallReveal &&
+    prev.isTiltQuestion === next.isTiltQuestion &&
     prev.onToggleMistakeTag === next.onToggleMistakeTag &&
     prev.question.status === next.question.status &&
     prev.question.userAnswer === next.question.userAnswer &&
@@ -469,6 +725,8 @@ export const SolutionCard = React.memo(SolutionCardInner, (prev, next) => {
     prev.question.isDropped === next.question.isDropped &&
     prev.question.idealTimeSec === next.question.idealTimeSec &&
     prev.question.chapter === next.question.chapter &&
+    prev.question.subtopic === next.question.subtopic &&
+    prev.question.trapNote === next.question.trapNote &&
     prev.question.difficulty === next.question.difficulty &&
     prev.question.solutionMethods === next.question.solutionMethods &&
     prev.onSaveConcept === next.onSaveConcept &&

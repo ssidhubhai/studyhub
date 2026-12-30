@@ -205,6 +205,102 @@ service cloud.firestore {
         && isValidSyncedAt(data);
     }
 
+    function isValidMistakeVaultItem(data, itemId) {
+      let required = [
+        'id',
+        'testId',
+        'testTitle',
+        'subject',
+        'chapter',
+        'subtopic',
+        'qId',
+        'number',
+        'questionHtml',
+        'options',
+        'type',
+        'userAnswer',
+        'correctAnswer',
+        'solutionHtml',
+        'videoUrl',
+        'trapNote',
+        'mistakeTag',
+        'personalRule',
+        'intervalDays',
+        'nextDueAt',
+        'status',
+        'createdAt',
+        'updatedAt',
+        'syncedAt'
+      ];
+      let allowed = [
+        'id',
+        'testId',
+        'testTitle',
+        'subject',
+        'chapter',
+        'subtopic',
+        'qId',
+        'number',
+        'questionHtml',
+        'options',
+        'type',
+        'userAnswer',
+        'correctAnswer',
+        'correctOptionIndex',
+        'acceptedAnswers',
+        'acceptedOptionIndices',
+        'solutionHtml',
+        'videoUrl',
+        'trapNote',
+        'mistakeTag',
+        'personalRule',
+        'intervalDays',
+        'nextDueAt',
+        'status',
+        'inRecallDeck',
+        'attemptId',
+        'reviewCount',
+        'lastReviewedAt',
+        'createdAt',
+        'updatedAt',
+        'syncedAt'
+      ];
+      return data.keys().hasAll(required)
+        && data.keys().hasOnly(allowed)
+        && data.id == itemId
+        && isValidId(data.id)
+        && isNonEmptyBoundedString(data.testId, 160)
+        && isBoundedString(data.testTitle, 240)
+        && isBoundedString(data.subject, 60)
+        && isBoundedString(data.chapter, 120)
+        && isBoundedString(data.subtopic, 120)
+        && isNonEmptyBoundedString(data.qId, 120)
+        && data.number is number && data.number >= 0 && data.number <= 10000
+        && isBoundedString(data.questionHtml, 16000)
+        && data.options is list && data.options.size() <= 10
+        && isBoundedString(data.type, 24)
+        && isBoundedString(data.userAnswer, 200)
+        && isBoundedString(data.correctAnswer, 200)
+        && (!('correctOptionIndex' in data) || (data.correctOptionIndex is number && data.correctOptionIndex >= 0 && data.correctOptionIndex <= 9))
+        && (!('acceptedAnswers' in data) || (data.acceptedAnswers is list && data.acceptedAnswers.size() <= 10))
+        && (!('acceptedOptionIndices' in data) || (data.acceptedOptionIndices is list && data.acceptedOptionIndices.size() <= 10))
+        && isBoundedString(data.solutionHtml, 28000)
+        && isBoundedString(data.videoUrl, 600)
+        && isBoundedString(data.trapNote, 2000)
+        && data.mistakeTag in ['calc_silly', 'misread_q', 'formula_forgot', 'concept_gap', 'guess_trap', 'time_ego']
+        && isBoundedString(data.personalRule, 400)
+        && data.intervalDays is number && data.intervalDays >= 1 && data.intervalDays <= 15
+        && isNonEmptyBoundedString(data.nextDueAt, 64)
+        && data.status in ['due', 'open', 'mastered']
+        && (!('inRecallDeck' in data) || data.inRecallDeck is bool)
+        && (!('attemptId' in data) || isBoundedString(data.attemptId, 140))
+        && (!('reviewCount' in data) || (data.reviewCount is number && data.reviewCount >= 0 && data.reviewCount <= 500))
+        && (!('lastReviewedAt' in data) || isBoundedString(data.lastReviewedAt, 64))
+        && isNonEmptyBoundedString(data.createdAt, 64)
+        && isNonEmptyBoundedString(data.updatedAt, 64)
+        && isValidSyncedAt(data);
+    }
+
     match /users/{userId} {
       allow read, write: if false;
 
@@ -275,6 +371,20 @@ service cloud.firestore {
           && isValidRecallProgress(request.resource.data, deckId)
           && request.resource.data.deckId == resource.data.deckId;
         allow delete: if isOwner(userId) && isValidId(deckId);
+      }
+
+      match /mistakeVault/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(itemId)
+          && isValidMistakeVaultItem(request.resource.data, itemId);
+        allow update: if isOwner(userId)
+          && isValidId(itemId)
+          && isValidMistakeVaultItem(request.resource.data, itemId)
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId) && isValidId(itemId);
       }
     }
   }

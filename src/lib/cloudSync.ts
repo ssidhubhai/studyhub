@@ -5,6 +5,7 @@ import type {
   RecallProgressRecord,
   RevisionVaultItem,
 } from './db';
+import type { MistakeVaultRecord } from './mistake-vault';
 import {
   CLOUD_SIGNED_IN_KEY,
   hasPersistedCloudSignIn,
@@ -38,6 +39,7 @@ export interface CloudDataMergedPayload {
   readerProgress: Record<string, ReaderProgressRecord>;
   revisionVault: RevisionVaultItem[];
   recallProgress: Record<string, RecallProgressRecord>;
+  mistakeVault: MistakeVaultRecord[];
   pulledCount: number;
   pushedCount: number;
 }
@@ -283,6 +285,16 @@ export async function deleteRecallProgressCloud(deckId: string): Promise<void> {
   return runtimeModule.deleteRecallProgressCloud(deckId);
 }
 
+export async function pushMistakeVaultItem(item: MistakeVaultRecord): Promise<void> {
+  if (!runtimeModule) return;
+  return runtimeModule.pushMistakeVaultItem(item);
+}
+
+export async function deleteMistakeVaultItemCloud(id: string): Promise<void> {
+  if (!runtimeModule) return;
+  return runtimeModule.deleteMistakeVaultItemCloud(id);
+}
+
 export const StudyHubCloud = {
   isCloudEnabled,
   CLOUD_SIGNED_IN_KEY,
@@ -301,6 +313,8 @@ export const StudyHubCloud = {
   deleteRevisionVaultItemCloud,
   pushRecallProgress,
   deleteRecallProgressCloud,
+  pushMistakeVaultItem,
+  deleteMistakeVaultItemCloud,
   setOnCloudDataMerged,
   getCloudAuthSnapshot,
   subscribeCloudAuth,

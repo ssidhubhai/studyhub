@@ -39,10 +39,13 @@ export interface EvaluatedQuestionAnalyticsLike {
   chapter?: string;
   chapterName?: string;
   topic?: string;
+  subtopic?: string;
+  trapNote?: string;
   difficulty?: string;
   idealTimeSec?: number;
   expectedTimeSec?: number;
   avgTimeSec?: number;
+  firstVisitAtSec?: number | null;
   marking?: { correct?: number; incorrect?: number; unattempted?: number };
 }
 
@@ -1364,4 +1367,1229 @@ export function buildMistakeLogMarkdown(
 
   return lines.join('\n') + '\n';
 }
+
+/* ==========================================================================
+   Post-Test Performance Report Overhaul: Pure Analytics & Forensics Engines
+   ========================================================================== */
+
+export type NegativeMarkCategory = 'wild_guess' | 'execution_slip' | 'ego_trap';
+
+export interface RecoverableMarksBreakdown {
+  total: number;
+  wrongEasyModMarks: number;
+  wrongEasyModCount: number;
+  unattemptedEasyMarks: number;
+  unattemptedEasyCount: number;
+  hasDifficultyData: boolean;
+}
+
+export interface NegativeMarkItem {
+  id: string;
+  num: number;
+  section: string;
+  chapter?: string;
+  subtopic?: string;
+  difficulty?: QuestionDifficulty;
+  timeSpentSec: number;
+  idealTimeSec: number;
+  marks: number;
+  category: NegativeMarkCategory;
+}
+
+export interface NegativeMarkBucket {
+  category: NegativeMarkCategory;
+  label: string;
+  ruleLabel: string;
+  count: number;
+  marksLost: number;
+  swingMarks: number;
+  questions: NegativeMarkItem[];
+}
+
+export interface NegativeMarkClassifierResult {
+  totalWrong: number;
+  totalNegativeMarksLost: number;
+  wildGuesses: NegativeMarkBucket;
+  executionSlips: NegativeMarkBucket;
+  egoTraps: NegativeMarkBucket;
+  byQuestionId: Record<string, NegativeMarkCategory>;
+}
+
+export interface WhatIfToggles {
+  fixSillyPct: number; // 0..100
+  dropWildGuesses: boolean;
+  captureUnattemptedEasyPct: number; // 0..100
+}
+
+export interface WhatIfSimulationResult {
+  baseScore: number;
+  projectedScore: number;
+  maxScore: number;
+  scoreDelta: number;
+  sillyRecoveredMarks: number;
+  sillyEligibleCount: number;
+  wildGuessRecoveredMarks: number;
+  wildGuessEligibleCount: number;
+  unattemptedEasyRecoveredMarks: number;
+  unattemptedEasyEligibleCount: number;
+  baseScoreboard: ShiftCalibratedScoreboard | null;
+  projectedScoreboard: ShiftCalibratedScoreboard | null;
+  percentileDelta: number | null;
+  crlRanksRecovered: number | null;
+  deltaSummary: string;
+}
+
+export interface PrescriptionMove {
+  id: 'fastest_15' | 'bleed_cause' | 'bleeder_topic';
+  label: string;
+  headline: string;
+  detail: string;
+  metricBadge: string;
+  actionFilter?: string;
+}
+
+export interface SubjectDifficultyCell {
+  subject: string;
+  tier: 'easy' | 'moderate' | 'tough';
+  total: number;
+  correct: number;
+  wrong: number;
+  unattempted: number;
+  accuracy: number;
+  netMarks: number;
+}
+
+export interface SubjectDifficultyHeatmap {
+  hasAny: boolean;
+  subjects: string[];
+  tiers: Array<{ tier: 'easy' | 'moderate' | 'tough'; label: string }>;
+  rows: Array<{ subject: string; cells: Record<'easy' | 'moderate' | 'tough', SubjectDifficultyCell> }>;
+}
+
+export type ChapterActionBucketId = 'bleeders' | 'unclaimed_gold' | 'time_sinks' | 'strongholds';
+
+export interface SubtopicActionRow {
+  subtopic: string;
+  total: number;
+  correct: number;
+  wrong: number;
+  unattempted: number;
+  score: number;
+  maxScore: number;
+  accuracy: number;
+  avgTimeSec: number;
+  unattemptedEasyMod: number;
+}
+
+export interface ChapterActionRow {
+  chapter: string;
+  subject: string;
+  total: number;
+  correct: number;
+  wrong: number;
+  unattempted: number;
+  score: number;
+  maxScore: number;
+  marksLost: number;
+  accuracy: number;
+  avgTimeSec: number;
+  avgIdealTimeSec: number;
+  unattemptedEasyMod: number;
+  buckets: ChapterActionBucketId[];
+  hasSubtopics: boolean;
+  subtopics: SubtopicActionRow[];
+}
+
+export interface ChapterActionBucketsResult {
+  hasChapters: boolean;
+  hasSubtopics: boolean;
+  bleeders: ChapterActionRow[];
+  unclaimedGold: ChapterActionRow[];
+  timeSinks: ChapterActionRow[];
+  strongholds: ChapterActionRow[];
+  allChapters: ChapterActionRow[];
+}
+
+export interface QuestionSelectionIQResult {
+  score: number; // 0..100
+  label: 'Elite Selector' | 'Disciplined' | 'Developing' | 'Needs Triage';
+  summary: string;
+  hasDifficultyData: boolean;
+  easyCaptureRate: number;
+  toughTrapShare: number;
+  orderBonus: number | null;
+}
+
+export interface RoundStrategyReplayResult {
+  hasVisitData: boolean;
+  hasFirstVisitTimestamps: boolean;
+  totalVisited: number;
+  revisitedCount: number;
+  multiVisitPct: number;
+  subjectOrder: string[];
+  subjectSwitches: number;
+  strategyType: 'Two-Round Sweep' | 'Linear Deep-Dive' | 'Mixed Switching';
+  summary: string;
+}
+
+export interface TiltStreak {
+  index: number;
+  startSec: number;
+  endSec: number;
+  length: number;
+  marksLost: number;
+  swingLost: number;
+  questions: Array<{
+    id: string;
+    num: number;
+    section: string;
+    chapter?: string;
+    answeredAtElapsedSec: number;
+    marks: number;
+    timeSpentSec: number;
+  }>;
+}
+
+export interface TiltDominoResult {
+  hasTimestamps: boolean;
+  streaks: TiltStreak[];
+  totalTiltQuestions: number;
+  totalTiltMarksLost: number;
+  tiltQuestionIds: string[];
+}
+
+export interface TimelineBlock {
+  subject: string;
+  startSec: number;
+  endSec: number;
+  durationSec: number;
+  questionCount: number;
+  wrongCount: number;
+}
+
+export interface TimelineWrongMarker {
+  id: string;
+  num: number;
+  atSec: number;
+  subject: string;
+  marks: number;
+}
+
+export interface SunkCostQuestion {
+  id: string;
+  num: number;
+  section: string;
+  subject: string;
+  chapter?: string;
+  subtopic?: string;
+  difficulty?: QuestionDifficulty;
+  status: string;
+  marks: number;
+  timeSpentSec: number;
+  idealTimeSec: number;
+}
+
+export interface AttemptTimelineResult {
+  hasTimelineData: boolean;
+  totalDurationSec: number;
+  blocks: TimelineBlock[];
+  wrongMarkers: TimelineWrongMarker[];
+  topSunkCost: SunkCostQuestion[];
+}
+
+export function resolveQuestionSubtopic(q: EvaluatedQuestionAnalyticsLike | null | undefined): string {
+  if (!q || typeof q !== 'object') return '';
+  return String(q.subtopic ?? '').trim();
+}
+
+export function computeNetNegatives(evaluatedQuestions: EvaluatedQuestionAnalyticsLike[]): number {
+  let neg = 0;
+  for (const q of evaluatedQuestions || []) {
+    if (!q || q.status !== 'wrong') continue;
+    const m = Number(q.marks);
+    if (Number.isFinite(m) && m < 0) neg += m;
+  }
+  return round2(neg);
+}
+
+export function computeRecoverableMarks(
+  evaluatedQuestions: EvaluatedQuestionAnalyticsLike[],
+): RecoverableMarksBreakdown {
+  let hasDifficultyData = false;
+  let wrongEasyModMarks = 0;
+  let wrongEasyModCount = 0;
+  let unattemptedEasyMarks = 0;
+  let unattemptedEasyCount = 0;
+
+  for (const q of evaluatedQuestions || []) {
+    if (!q || typeof q !== 'object') continue;
+    const diff = normalizeDifficulty(q.difficulty);
+    if (!diff) continue;
+    hasDifficultyData = true;
+    const pos = Number.isFinite(Number(q.marking?.correct)) ? Number(q.marking?.correct) : 4;
+    const neg = Number.isFinite(Number(q.marks)) && Number(q.marks) < 0
+      ? Number(q.marks)
+      : (Number.isFinite(Number(q.marking?.incorrect)) ? Number(q.marking?.incorrect) : -1);
+
+    if (q.status === 'wrong' && (diff === 'easy' || diff === 'medium')) {
+      wrongEasyModCount++;
+      wrongEasyModMarks += Math.max(0, pos - neg);
+    } else if (q.status === 'unattempted' && diff === 'easy') {
+      unattemptedEasyCount++;
+      unattemptedEasyMarks += Math.max(0, pos);
+    }
+  }
+
+  return {
+    total: round2(wrongEasyModMarks + unattemptedEasyMarks),
+    wrongEasyModMarks: round2(wrongEasyModMarks),
+    wrongEasyModCount,
+    unattemptedEasyMarks: round2(unattemptedEasyMarks),
+    unattemptedEasyCount,
+    hasDifficultyData,
+  };
+}
+
+export function computeNegativeMarkClassifier(
+  evaluatedQuestions: ForensicQuestionLike[],
+  defaultLimitSec = 120,
+): NegativeMarkClassifierResult {
+  const fallback = Number.isFinite(Number(defaultLimitSec)) && Number(defaultLimitSec) > 0
+    ? Number(defaultLimitSec)
+    : 120;
+
+  const wild: NegativeMarkItem[] = [];
+  const slips: NegativeMarkItem[] = [];
+  const ego: NegativeMarkItem[] = [];
+  const byQuestionId: Record<string, NegativeMarkCategory> = {};
+  let totalNegativeMarksLost = 0;
+
+  for (const q of evaluatedQuestions || []) {
+    if (!q || q.status !== 'wrong') continue;
+    const tSec = Math.max(0, Math.round(Number(q.timeSpentSec) || 0));
+    const ideal = resolveQuestionIdealTimeSec(q) || fallback;
+    const egoThreshold = ideal * 1.5;
+    const marks = Number.isFinite(Number(q.marks)) ? Number(q.marks) : -1;
+    if (marks < 0) totalNegativeMarksLost += Math.abs(marks);
+
+    let category: NegativeMarkCategory = 'execution_slip';
+    if (tSec < 25) {
+      category = 'wild_guess';
+    } else if (tSec > egoThreshold) {
+      category = 'ego_trap';
+    }
+
+    const item: NegativeMarkItem = {
+      id: String(q.id),
+      num: Number(q.num) || 0,
+      section: q.section || '',
+      ...(resolveQuestionChapter(q) ? { chapter: resolveQuestionChapter(q) } : {}),
+      ...(resolveQuestionSubtopic(q) ? { subtopic: resolveQuestionSubtopic(q) } : {}),
+      ...(normalizeDifficulty(q.difficulty) ? { difficulty: normalizeDifficulty(q.difficulty) } : {}),
+      timeSpentSec: tSec,
+      idealTimeSec: ideal,
+      marks: round2(marks),
+      category,
+    };
+
+    byQuestionId[item.id] = category;
+    if (category === 'wild_guess') wild.push(item);
+    else if (category === 'ego_trap') ego.push(item);
+    else slips.push(item);
+  }
+
+  const summarizeBucket = (
+    category: NegativeMarkCategory,
+    label: string,
+    ruleLabel: string,
+    items: NegativeMarkItem[],
+  ): NegativeMarkBucket => {
+    const marksLost = round2(items.reduce((sum, it) => sum + Math.max(0, -it.marks), 0));
+    const swingMarks = round2(items.reduce((sum, it) => sum + (4 + Math.max(0, -it.marks)), 0));
+    return {
+      category,
+      label,
+      ruleLabel,
+      count: items.length,
+      marksLost,
+      swingMarks,
+      questions: items.sort((a, b) => b.timeSpentSec - a.timeSpentSec),
+    };
+  };
+
+  return {
+    totalWrong: wild.length + slips.length + ego.length,
+    totalNegativeMarksLost: round2(totalNegativeMarksLost),
+    wildGuesses: summarizeBucket('wild_guess', 'Wild Guesses', '< 25s wrong', wild),
+    executionSlips: summarizeBucket('execution_slip', 'Execution Slips', '25s – 1.5× ideal', slips),
+    egoTraps: summarizeBucket('ego_trap', 'Ego Traps', '> 1.5× ideal wrong', ego),
+    byQuestionId,
+  };
+}
+
+export function computeWhatIfSimulation(params: {
+  baseScore: number;
+  maxScore: number;
+  questions: ForensicQuestionLike[];
+  shiftMeta?: ShiftMetaConfig | Record<string, unknown> | null;
+  fallbackAnalytics?: unknown;
+  defaultLimitSec?: number;
+  mistakeTagByQuestionId?: Record<string, string>;
+  toggles: WhatIfToggles;
+}): WhatIfSimulationResult {
+  const {
+    baseScore,
+    maxScore,
+    questions,
+    shiftMeta,
+    fallbackAnalytics,
+    defaultLimitSec = 120,
+    mistakeTagByQuestionId = {},
+    toggles,
+  } = params;
+
+  const list = Array.isArray(questions) ? questions : [];
+  const fallback = Number.isFinite(Number(defaultLimitSec)) && Number(defaultLimitSec) > 0 ? Number(defaultLimitSec) : 120;
+  const fixSillyRatio = Math.max(0, Math.min(100, Number(toggles.fixSillyPct) || 0)) / 100;
+  const captureEasyRatio = Math.max(0, Math.min(100, Number(toggles.captureUnattemptedEasyPct) || 0)) / 100;
+  const dropWild = Boolean(toggles.dropWildGuesses);
+
+  const wildGuessIds = new Set<string>();
+  let wildGuessPotential = 0;
+  const sillyCandidates: Array<{ id: string; swing: number }> = [];
+  let unattemptedEasyPotential = 0;
+  let unattemptedEasyEligibleCount = 0;
+
+  // Check whether user manually tagged any silly mistakes
+  const hasTaggedSilly = list.some((q) => q.status === 'wrong' && mistakeTagByQuestionId[String(q.id)] === 'silly');
+
+  for (const q of list) {
+    if (!q) continue;
+    const pos = Number.isFinite(Number(q.marking?.correct)) ? Number(q.marking?.correct) : 4;
+    const neg = Number.isFinite(Number(q.marks)) && Number(q.marks) < 0
+      ? Number(q.marks)
+      : (Number.isFinite(Number(q.marking?.incorrect)) ? Number(q.marking?.incorrect) : -1);
+    const tSec = Math.max(0, Math.round(Number(q.timeSpentSec) || 0));
+    const ideal = resolveQuestionIdealTimeSec(q) || fallback;
+    const diff = normalizeDifficulty(q.difficulty);
+    const id = String(q.id);
+
+    if (q.status === 'wrong') {
+      if (tSec < 25) {
+        wildGuessIds.add(id);
+        wildGuessPotential += Math.max(0, -neg);
+      }
+      const isTaggedSilly = mistakeTagByQuestionId[id] === 'silly';
+      const isInferredSlip = !hasTaggedSilly && tSec >= 25 && tSec <= ideal * 1.5 && (!diff || diff === 'easy' || diff === 'medium');
+      if (isTaggedSilly || isInferredSlip) {
+        // Avoid double-counting if this question is already dropped as a wild guess
+        const alreadyRecovered = dropWild && wildGuessIds.has(id) ? Math.max(0, -neg) : 0;
+        const swing = Math.max(0, (pos - neg) - alreadyRecovered);
+        sillyCandidates.push({ id, swing });
+      }
+    } else if (q.status === 'unattempted' && diff === 'easy') {
+      unattemptedEasyEligibleCount++;
+      unattemptedEasyPotential += Math.max(0, pos);
+    }
+  }
+
+  const wildGuessRecoveredMarks = dropWild ? round2(wildGuessPotential) : 0;
+  const sillyPotentialTotal = sillyCandidates.reduce((s, c) => s + c.swing, 0);
+  const sillyRecoveredMarks = round2(sillyPotentialTotal * fixSillyRatio);
+  const unattemptedEasyRecoveredMarks = round2(unattemptedEasyPotential * captureEasyRatio);
+
+  const safeBase = Number.isFinite(Number(baseScore)) ? Number(baseScore) : 0;
+  const safeMax = Number.isFinite(Number(maxScore)) && Number(maxScore) > 0 ? Number(maxScore) : Math.max(safeBase, 100);
+  const rawProjected = safeBase + wildGuessRecoveredMarks + sillyRecoveredMarks + unattemptedEasyRecoveredMarks;
+  const projectedScore = round2(Math.min(safeMax, Math.max(safeBase, rawProjected)));
+  const scoreDelta = round2(projectedScore - safeBase);
+
+  const baseScoreboard = interpolateShiftMetaPercentile(safeBase, safeMax, shiftMeta, fallbackAnalytics);
+  const projectedScoreboard = baseScoreboard
+    ? interpolateShiftMetaPercentile(projectedScore, safeMax, shiftMeta, fallbackAnalytics)
+    : null;
+
+  let percentileDelta: number | null = null;
+  let crlRanksRecovered: number | null = null;
+  if (baseScoreboard && projectedScoreboard) {
+    percentileDelta = round2(projectedScoreboard.percentile - baseScoreboard.percentile);
+    crlRanksRecovered = Math.max(0, baseScoreboard.crlRank - projectedScoreboard.crlRank);
+  }
+
+  const fmt = new Intl.NumberFormat('en-IN');
+  const deltaSummary = scoreDelta <= 0
+    ? 'Toggle a lever to simulate your recoverable score & rank.'
+    : (crlRanksRecovered !== null && crlRanksRecovered > 0
+      ? `+${scoreDelta} marks · +${fmt.format(crlRanksRecovered)} CRL ranks recovered`
+      : `+${scoreDelta} marks recovered`);
+
+  return {
+    baseScore: round2(safeBase),
+    projectedScore,
+    maxScore: round2(safeMax),
+    scoreDelta,
+    sillyRecoveredMarks,
+    sillyEligibleCount: sillyCandidates.length,
+    wildGuessRecoveredMarks,
+    wildGuessEligibleCount: wildGuessIds.size,
+    unattemptedEasyRecoveredMarks,
+    unattemptedEasyEligibleCount,
+    baseScoreboard,
+    projectedScoreboard,
+    percentileDelta,
+    crlRanksRecovered,
+    deltaSummary,
+  };
+}
+
+export function computeSubjectDifficultyHeatmap(
+  evaluatedQuestions: ForensicQuestionLike[],
+): SubjectDifficultyHeatmap {
+  const subjects = ['Physics', 'Chemistry', 'Mathematics'];
+  const tiers: Array<{ tier: 'easy' | 'moderate' | 'tough'; label: string }> = [
+    { tier: 'easy', label: 'Easy' },
+    { tier: 'moderate', label: 'Moderate' },
+    { tier: 'tough', label: 'Tough' },
+  ];
+
+  const hasDiff = (evaluatedQuestions || []).some((q) => Boolean(normalizeDifficulty(q?.difficulty)));
+  if (!hasDiff) {
+    return { hasAny: false, subjects, tiers, rows: [] };
+  }
+
+  const map = new Map<string, Record<'easy' | 'moderate' | 'tough', SubjectDifficultyCell>>();
+  const ensureRow = (subj: string) => {
+    if (!map.has(subj)) {
+      map.set(subj, {
+        easy: { subject: subj, tier: 'easy', total: 0, correct: 0, wrong: 0, unattempted: 0, accuracy: 0, netMarks: 0 },
+        moderate: { subject: subj, tier: 'moderate', total: 0, correct: 0, wrong: 0, unattempted: 0, accuracy: 0, netMarks: 0 },
+        tough: { subject: subj, tier: 'tough', total: 0, correct: 0, wrong: 0, unattempted: 0, accuracy: 0, netMarks: 0 },
+      });
+    }
+    return map.get(subj)!;
+  };
+
+  for (const q of evaluatedQuestions || []) {
+    const norm = normalizeDifficulty(q?.difficulty);
+    if (!norm) continue;
+    const tier: 'easy' | 'moderate' | 'tough' = norm === 'easy' ? 'easy' : (norm === 'medium' ? 'moderate' : 'tough');
+    const subj = inferSubjectBucket(q.section);
+    const cell = ensureRow(subj)[tier];
+    cell.total++;
+    cell.netMarks += Number.isFinite(Number(q.marks)) ? Number(q.marks) : 0;
+    if (q.status === 'correct') cell.correct++;
+    else if (q.status === 'wrong') cell.wrong++;
+    else if (q.status === 'unattempted') cell.unattempted++;
+  }
+
+  const presentSubjects = Array.from(map.keys()).sort((a, b) => {
+    const ia = subjects.indexOf(a);
+    const ib = subjects.indexOf(b);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
+
+  const rows = presentSubjects.map((subject) => {
+    const cells = map.get(subject)!;
+    for (const { tier } of tiers) {
+      cells[tier].accuracy = computeAttemptAccuracy(cells[tier].correct, cells[tier].wrong);
+      cells[tier].netMarks = round2(cells[tier].netMarks);
+    }
+    return { subject, cells };
+  });
+
+  return { hasAny: rows.length > 0, subjects: presentSubjects, tiers, rows };
+}
+
+export function computeChapterActionBuckets(
+  evaluatedQuestions: ForensicQuestionLike[],
+  defaultLimitSec = 120,
+): ChapterActionBucketsResult {
+  const fallback = Number.isFinite(Number(defaultLimitSec)) && Number(defaultLimitSec) > 0
+    ? Number(defaultLimitSec)
+    : 120;
+
+  interface ChAccum {
+    chapter: string;
+    subject: string;
+    total: number;
+    correct: number;
+    wrong: number;
+    unattempted: number;
+    score: number;
+    maxScore: number;
+    timeSum: number;
+    idealSum: number;
+    unattemptedEasyMod: number;
+    subMap: Map<string, SubtopicActionRow & { timeSum: number }>;
+  }
+
+  const chMap = new Map<string, ChAccum>();
+  let hasSubtopicsGlobal = false;
+
+  for (const q of evaluatedQuestions || []) {
+    const chapter = resolveQuestionChapter(q);
+    if (!chapter) continue;
+    const subtopic = resolveQuestionSubtopic(q);
+    const subj = inferSubjectBucket(q.section);
+    const diff = normalizeDifficulty(q.difficulty);
+    const m = Number.isFinite(Number(q.marks)) ? Number(q.marks) : 0;
+    const maxQ = Number.isFinite(Number(q.marking?.correct)) ? Number(q.marking?.correct) : 4;
+    const tSec = Math.max(0, Math.round(Number(q.timeSpentSec) || 0));
+    const ideal = resolveQuestionIdealTimeSec(q) || fallback;
+
+    if (!chMap.has(chapter)) {
+      chMap.set(chapter, {
+        chapter,
+        subject: subj,
+        total: 0,
+        correct: 0,
+        wrong: 0,
+        unattempted: 0,
+        score: 0,
+        maxScore: 0,
+        timeSum: 0,
+        idealSum: 0,
+        unattemptedEasyMod: 0,
+        subMap: new Map(),
+      });
+    }
+    const c = chMap.get(chapter)!;
+    c.total++;
+    c.score += m;
+    if (q.status !== 'unverified') c.maxScore += maxQ;
+    c.timeSum += tSec;
+    c.idealSum += ideal;
+    if (q.status === 'correct') c.correct++;
+    else if (q.status === 'wrong') c.wrong++;
+    else if (q.status === 'unattempted') {
+      c.unattempted++;
+      if (diff === 'easy' || diff === 'medium') c.unattemptedEasyMod++;
+    }
+
+    if (subtopic) {
+      hasSubtopicsGlobal = true;
+      if (!c.subMap.has(subtopic)) {
+        c.subMap.set(subtopic, {
+          subtopic,
+          total: 0,
+          correct: 0,
+          wrong: 0,
+          unattempted: 0,
+          score: 0,
+          maxScore: 0,
+          accuracy: 0,
+          avgTimeSec: 0,
+          unattemptedEasyMod: 0,
+          timeSum: 0,
+        });
+      }
+      const s = c.subMap.get(subtopic)!;
+      s.total++;
+      s.score += m;
+      if (q.status !== 'unverified') s.maxScore += maxQ;
+      s.timeSum += tSec;
+      if (q.status === 'correct') s.correct++;
+      else if (q.status === 'wrong') s.wrong++;
+      else if (q.status === 'unattempted') {
+        s.unattempted++;
+        if (diff === 'easy' || diff === 'medium') s.unattemptedEasyMod++;
+      }
+    }
+  }
+
+  if (chMap.size === 0) {
+    return {
+      hasChapters: false,
+      hasSubtopics: false,
+      bleeders: [],
+      unclaimedGold: [],
+      timeSinks: [],
+      strongholds: [],
+      allChapters: [],
+    };
+  }
+
+  const allChapters: ChapterActionRow[] = Array.from(chMap.values()).map((c) => {
+    const score = round2(c.score);
+    const maxScore = round2(c.maxScore);
+    const accuracy = computeAttemptAccuracy(c.correct, c.wrong);
+    const avgTimeSec = c.total > 0 ? round1(c.timeSum / c.total) : 0;
+    const avgIdealTimeSec = c.total > 0 ? round1(c.idealSum / c.total) : fallback;
+    const attempted = c.correct + c.wrong;
+    const buckets: ChapterActionBucketId[] = [];
+
+    if ((attempted > 0 && (score <= 0 || accuracy < 50))) buckets.push('bleeders');
+    if (c.unattemptedEasyMod > 0) buckets.push('unclaimed_gold');
+    if (avgTimeSec > avgIdealTimeSec * 1.5) buckets.push('time_sinks');
+    if (attempted > 0 && accuracy >= 80 && avgTimeSec <= avgIdealTimeSec * 1.5) buckets.push('strongholds');
+
+    const subtopics: SubtopicActionRow[] = Array.from(c.subMap.values())
+      .map(({ timeSum, ...s }) => ({
+        ...s,
+        score: round2(s.score),
+        maxScore: round2(s.maxScore),
+        accuracy: computeAttemptAccuracy(s.correct, s.wrong),
+        avgTimeSec: s.total > 0 ? round1(timeSum / s.total) : 0,
+      }))
+      .sort((a, b) => (b.maxScore - b.score) - (a.maxScore - a.score) || a.accuracy - b.accuracy);
+
+    return {
+      chapter: c.chapter,
+      subject: c.subject,
+      total: c.total,
+      correct: c.correct,
+      wrong: c.wrong,
+      unattempted: c.unattempted,
+      score,
+      maxScore,
+      marksLost: round2(Math.max(0, maxScore - score)),
+      accuracy,
+      avgTimeSec,
+      avgIdealTimeSec,
+      unattemptedEasyMod: c.unattemptedEasyMod,
+      buckets,
+      hasSubtopics: subtopics.length > 0,
+      subtopics,
+    };
+  });
+
+  const bleeders = allChapters.filter((r) => r.buckets.includes('bleeders')).sort((a, b) => b.marksLost - a.marksLost || a.score - b.score);
+  const unclaimedGold = allChapters.filter((r) => r.buckets.includes('unclaimed_gold')).sort((a, b) => b.unattemptedEasyMod - a.unattemptedEasyMod || b.marksLost - a.marksLost);
+  const timeSinks = allChapters.filter((r) => r.buckets.includes('time_sinks')).sort((a, b) => (b.avgTimeSec / Math.max(1, b.avgIdealTimeSec)) - (a.avgTimeSec / Math.max(1, a.avgIdealTimeSec)));
+  const strongholds = allChapters.filter((r) => r.buckets.includes('strongholds')).sort((a, b) => b.score - a.score || b.accuracy - a.accuracy);
+
+  return {
+    hasChapters: true,
+    hasSubtopics: hasSubtopicsGlobal,
+    bleeders,
+    unclaimedGold,
+    timeSinks,
+    strongholds,
+    allChapters: allChapters.sort((a, b) => b.marksLost - a.marksLost),
+  };
+}
+
+export function computeQuestionSelectionIQ(
+  evaluatedQuestions: ForensicQuestionLike[],
+  defaultLimitSec = 120,
+): QuestionSelectionIQResult {
+  const list = Array.isArray(evaluatedQuestions) ? evaluatedQuestions : [];
+  const fallback = Number.isFinite(Number(defaultLimitSec)) && Number(defaultLimitSec) > 0 ? Number(defaultLimitSec) : 120;
+  if (list.length === 0) {
+    return {
+      score: 50,
+      label: 'Developing',
+      summary: 'No questions evaluated.',
+      hasDifficultyData: false,
+      easyCaptureRate: 0,
+      toughTrapShare: 0,
+      orderBonus: null,
+    };
+  }
+
+  let easyTotal = 0;
+  let easyCorrect = 0;
+  let easyAttempted = 0;
+  let modTotal = 0;
+  let modAttempted = 0;
+  let toughTrapTime = 0;
+  let totalTime = 0;
+  let hasDifficultyData = false;
+  let earlyEasyCount = 0;
+  let earlyToughTrapCount = 0;
+  let hasFirstVisit = false;
+
+  const firstVisits = list
+    .filter((q) => q.firstVisitAtSec !== undefined && q.firstVisitAtSec !== null && Number.isFinite(Number(q.firstVisitAtSec)))
+    .map((q) => Number(q.firstVisitAtSec));
+  const maxVisitSec = firstVisits.length > 0 ? Math.max(...firstVisits, 1) : 1;
+
+  for (const q of list) {
+    const tSec = Math.max(0, Number(q.timeSpentSec) || 0);
+    const ideal = resolveQuestionIdealTimeSec(q) || fallback;
+    const diff = normalizeDifficulty(q.difficulty);
+    totalTime += tSec;
+    const isAttempted = q.status === 'correct' || q.status === 'wrong';
+
+    if (diff) hasDifficultyData = true;
+    if (diff === 'easy') {
+      easyTotal++;
+      if (isAttempted) easyAttempted++;
+      if (q.status === 'correct') easyCorrect++;
+    } else if (diff === 'medium') {
+      modTotal++;
+      if (isAttempted) modAttempted++;
+    } else if (diff === 'hard') {
+      if (q.status !== 'correct' && tSec > ideal) {
+        toughTrapTime += tSec;
+      }
+    } else if (!hasDifficultyData && q.status !== 'correct' && tSec > ideal * 1.5) {
+      toughTrapTime += tSec;
+    }
+
+    if (q.firstVisitAtSec !== undefined && q.firstVisitAtSec !== null && Number.isFinite(Number(q.firstVisitAtSec))) {
+      hasFirstVisit = true;
+      const inFirstHalf = Number(q.firstVisitAtSec) <= maxVisitSec * 0.55;
+      if (inFirstHalf && diff === 'easy') earlyEasyCount++;
+      if (inFirstHalf && diff === 'hard' && tSec > ideal * 1.5 && q.status !== 'correct') earlyToughTrapCount++;
+    }
+  }
+
+  let easyCaptureRate = 0;
+  let modCaptureRate = 0;
+  const toughTrapShare = totalTime > 0 ? Math.min(1, toughTrapTime / totalTime) : 0;
+
+  let rawScore = 60;
+  if (hasDifficultyData && (easyTotal > 0 || modTotal > 0)) {
+    easyCaptureRate = easyTotal > 0 ? easyCorrect / easyTotal : (modAttempted / Math.max(1, modTotal));
+    const easyAttRate = easyTotal > 0 ? easyAttempted / easyTotal : 0.7;
+    modCaptureRate = modTotal > 0 ? modAttempted / modTotal : 0.7;
+    // Weighted: 45 pts Easy capture accuracy, 25 pts Easy/Mod attempt coverage, 30 pts avoiding tough time-traps
+    rawScore = easyCaptureRate * 45 + ((easyAttRate * 0.6 + modCaptureRate * 0.4) * 25) + ((1 - Math.min(1, toughTrapShare * 2.2)) * 30);
+  } else {
+    // Fallback without difficulty tags: reward high accuracy and penalize sunk time traps (>1.5× ideal)
+    const correctCount = list.filter((q) => q.status === 'correct').length;
+    const wrongCount = list.filter((q) => q.status === 'wrong').length;
+    const acc = correctCount + wrongCount > 0 ? correctCount / (correctCount + wrongCount) : 0;
+    const trapCount = list.filter((q) => q.status !== 'correct' && (Number(q.timeSpentSec) || 0) > (resolveQuestionIdealTimeSec(q) || fallback) * 1.5).length;
+    const trapPenalty = Math.min(35, (trapCount / Math.max(1, list.length)) * 120);
+    rawScore = acc * 65 + (35 - trapPenalty);
+    easyCaptureRate = acc;
+  }
+
+  let orderBonus: number | null = null;
+  if (hasFirstVisit && hasDifficultyData) {
+    orderBonus = (earlyEasyCount > 0 ? 5 : 0) - Math.min(12, earlyToughTrapCount * 4);
+    rawScore += orderBonus;
+  }
+
+  const score = Math.max(0, Math.min(100, Math.round(rawScore)));
+  const label: QuestionSelectionIQResult['label'] =
+    score >= 82 ? 'Elite Selector' : (score >= 65 ? 'Disciplined' : (score >= 45 ? 'Developing' : 'Needs Triage'));
+
+  const summary = hasDifficultyData
+    ? `Captured ${Math.round(easyCaptureRate * 100)}% of Easy Qs with ${Math.round(toughTrapShare * 100)}% of time spent on Tough traps.`
+    : `Balanced attempt discipline with ${Math.round(toughTrapShare * 100)}% of time in >1.5× ideal traps.`;
+
+  return {
+    score,
+    label,
+    summary,
+    hasDifficultyData,
+    easyCaptureRate: round1(easyCaptureRate * 100),
+    toughTrapShare: round1(toughTrapShare * 100),
+    orderBonus,
+  };
+}
+
+export function computeRoundStrategyReplay(
+  evaluatedQuestions: ForensicQuestionLike[],
+): RoundStrategyReplayResult {
+  const list = Array.isArray(evaluatedQuestions) ? evaluatedQuestions : [];
+  const visitedQs = list.filter((q) => (Number(q.visitCount) || 0) > 0 || (Number(q.timeSpentSec) || 0) > 0);
+  const withVisitCount = list.filter((q) => Number.isFinite(Number(q.visitCount)) && Number(q.visitCount) > 0);
+  const hasVisitData = withVisitCount.length > 0;
+  const revisitedCount = withVisitCount.filter((q) => Number(q.visitCount) >= 2).length;
+  const multiVisitPct = withVisitCount.length > 0 ? round1((revisitedCount / withVisitCount.length) * 100) : 0;
+
+  const timed = list
+    .filter((q) => q.firstVisitAtSec !== undefined && q.firstVisitAtSec !== null && Number.isFinite(Number(q.firstVisitAtSec)))
+    .slice()
+    .sort((a, b) => Number(a.firstVisitAtSec) - Number(b.firstVisitAtSec));
+
+  const hasFirstVisitTimestamps = timed.length >= 2;
+  const subjectOrder: string[] = [];
+  let subjectSwitches = 0;
+
+  const seq = hasFirstVisitTimestamps ? timed : visitedQs;
+  for (const q of seq) {
+    const subj = inferSubjectBucket(q.section);
+    if (subjectOrder.length === 0 || subjectOrder[subjectOrder.length - 1] !== subj) {
+      if (subjectOrder.length > 0) subjectSwitches++;
+      subjectOrder.push(subj);
+    }
+  }
+
+  let strategyType: RoundStrategyReplayResult['strategyType'] = 'Linear Deep-Dive';
+  let summary = 'Solved sequentially with minimal revisits.';
+
+  if (multiVisitPct >= 25) {
+    strategyType = 'Two-Round Sweep';
+    summary = `${multiVisitPct}% of questions revisited across multiple passes — solid round-based triage.`;
+  } else if (subjectSwitches >= 4) {
+    strategyType = 'Mixed Switching';
+    summary = `Switched subjects ${subjectSwitches} times with ${multiVisitPct}% revisits — watch context-switch overhead.`;
+  } else {
+    strategyType = 'Linear Deep-Dive';
+    summary = `${multiVisitPct}% revisits with ${subjectSwitches} subject switches — consider a fast Round-1 sweep to grab Easy Qs first.`;
+  }
+
+  return {
+    hasVisitData,
+    hasFirstVisitTimestamps,
+    totalVisited: visitedQs.length,
+    revisitedCount,
+    multiVisitPct,
+    subjectOrder: subjectOrder.slice(0, 12),
+    subjectSwitches,
+    strategyType,
+    summary,
+  };
+}
+
+export function computeTiltDominoStreaks(
+  evaluatedQuestions: ForensicQuestionLike[],
+): TiltDominoResult {
+  const chronological = (evaluatedQuestions || [])
+    .filter((q) => q && q.answeredAtElapsedSec !== undefined && q.answeredAtElapsedSec !== null && Number.isFinite(Number(q.answeredAtElapsedSec)))
+    .filter((q) => q.status === 'correct' || q.status === 'wrong')
+    .slice()
+    .sort((a, b) => Number(a.answeredAtElapsedSec) - Number(b.answeredAtElapsedSec) || (Number(a.num) || 0) - (Number(b.num) || 0));
+
+  if (chronological.length === 0) {
+    return {
+      hasTimestamps: false,
+      streaks: [],
+      totalTiltQuestions: 0,
+      totalTiltMarksLost: 0,
+      tiltQuestionIds: [],
+    };
+  }
+
+  const streaks: TiltStreak[] = [];
+  let run: ForensicQuestionLike[] = [];
+
+  const flushRun = () => {
+    // 1 wrong answer immediately followed by 2+ consecutive wrong answers => length >= 3
+    if (run.length >= 3) {
+      const marksLost = round2(run.reduce((sum, q) => sum + (Number(q.marks) < 0 ? Math.abs(Number(q.marks)) : 0), 0));
+      const swingLost = round2(run.reduce((sum, q) => {
+        const pos = Number.isFinite(Number(q.marking?.correct)) ? Number(q.marking?.correct) : 4;
+        const neg = Number.isFinite(Number(q.marks)) && Number(q.marks) < 0 ? Math.abs(Number(q.marks)) : 1;
+        return sum + pos + neg;
+      }, 0));
+      streaks.push({
+        index: streaks.length + 1,
+        startSec: Math.max(0, Math.round(Number(run[0].answeredAtElapsedSec) || 0)),
+        endSec: Math.max(0, Math.round(Number(run[run.length - 1].answeredAtElapsedSec) || 0)),
+        length: run.length,
+        marksLost,
+        swingLost,
+        questions: run.map((q) => ({
+          id: String(q.id),
+          num: Number(q.num) || 0,
+          section: q.section || '',
+          ...(resolveQuestionChapter(q) ? { chapter: resolveQuestionChapter(q) } : {}),
+          answeredAtElapsedSec: Math.max(0, Math.round(Number(q.answeredAtElapsedSec) || 0)),
+          marks: Number.isFinite(Number(q.marks)) ? Number(q.marks) : -1,
+          timeSpentSec: Math.max(0, Math.round(Number(q.timeSpentSec) || 0)),
+        })),
+      });
+    }
+    run = [];
+  };
+
+  for (const q of chronological) {
+    if (q.status === 'wrong') {
+      run.push(q);
+    } else {
+      flushRun();
+    }
+  }
+  flushRun();
+
+  const tiltQuestionIds = streaks.flatMap((s) => s.questions.map((q) => q.id));
+  const totalTiltMarksLost = round2(streaks.reduce((sum, s) => sum + s.marksLost, 0));
+
+  return {
+    hasTimestamps: true,
+    streaks,
+    totalTiltQuestions: tiltQuestionIds.length,
+    totalTiltMarksLost,
+    tiltQuestionIds,
+  };
+}
+
+export function computeAttemptTimelineStrip(
+  evaluatedQuestions: ForensicQuestionLike[],
+  totalDurationSec = 10800,
+  defaultLimitSec = 120,
+): AttemptTimelineResult {
+  const list = Array.isArray(evaluatedQuestions) ? evaluatedQuestions : [];
+  const fallback = Number.isFinite(Number(defaultLimitSec)) && Number(defaultLimitSec) > 0 ? Number(defaultLimitSec) : 120;
+
+  const topSunkCost: SunkCostQuestion[] = list
+    .filter((q) => q && (q.status === 'wrong' || q.status === 'unattempted') && (Number(q.timeSpentSec) || 0) > 0)
+    .map((q) => ({
+      id: String(q.id),
+      num: Number(q.num) || 0,
+      section: q.section || '',
+      subject: inferSubjectBucket(q.section),
+      ...(resolveQuestionChapter(q) ? { chapter: resolveQuestionChapter(q) } : {}),
+      ...(resolveQuestionSubtopic(q) ? { subtopic: resolveQuestionSubtopic(q) } : {}),
+      ...(normalizeDifficulty(q.difficulty) ? { difficulty: normalizeDifficulty(q.difficulty) } : {}),
+      status: q.status,
+      marks: Number.isFinite(Number(q.marks)) ? Number(q.marks) : 0,
+      timeSpentSec: Math.max(0, Math.round(Number(q.timeSpentSec) || 0)),
+      idealTimeSec: resolveQuestionIdealTimeSec(q) || fallback,
+    }))
+    .sort((a, b) => b.timeSpentSec - a.timeSpentSec || a.marks - b.marks)
+    .slice(0, 5);
+
+  const events = list
+    .filter((q) => {
+      const hasFirst = q.firstVisitAtSec !== undefined && q.firstVisitAtSec !== null && Number.isFinite(Number(q.firstVisitAtSec));
+      const hasAns = q.answeredAtElapsedSec !== undefined && q.answeredAtElapsedSec !== null && Number.isFinite(Number(q.answeredAtElapsedSec));
+      return hasFirst || hasAns;
+    })
+    .map((q) => {
+      const atSec = Math.max(0, Math.round(Number(
+        q.answeredAtElapsedSec !== undefined && q.answeredAtElapsedSec !== null
+          ? q.answeredAtElapsedSec
+          : q.firstVisitAtSec,
+      ) || 0));
+      return { q, atSec, subject: inferSubjectBucket(q.section) };
+    })
+    .sort((a, b) => a.atSec - b.atSec);
+
+  const maxEventSec = events.length > 0 ? events[events.length - 1].atSec : 0;
+  const effectiveDuration = Math.max(
+    Number.isFinite(Number(totalDurationSec)) && Number(totalDurationSec) > 0 ? Number(totalDurationSec) : 10800,
+    maxEventSec,
+    60,
+  );
+
+  const blocks: TimelineBlock[] = [];
+  for (let i = 0; i < events.length; i++) {
+    const ev = events[i];
+    const startSec = i === 0 ? 0 : events[i - 1].atSec;
+    const endSec = i === events.length - 1 ? Math.max(ev.atSec, Math.min(effectiveDuration, ev.atSec + 120)) : ev.atSec;
+    const last = blocks[blocks.length - 1];
+    if (last && last.subject === ev.subject) {
+      last.endSec = Math.max(last.endSec, endSec);
+      last.durationSec = Math.max(0, last.endSec - last.startSec);
+      last.questionCount++;
+      if (ev.q.status === 'wrong') last.wrongCount++;
+    } else {
+      blocks.push({
+        subject: ev.subject,
+        startSec,
+        endSec: Math.max(startSec + 1, endSec),
+        durationSec: Math.max(1, endSec - startSec),
+        questionCount: 1,
+        wrongCount: ev.q.status === 'wrong' ? 1 : 0,
+      });
+    }
+  }
+
+  const wrongMarkers: TimelineWrongMarker[] = events
+    .filter((ev) => ev.q.status === 'wrong')
+    .map((ev) => ({
+      id: String(ev.q.id),
+      num: Number(ev.q.num) || 0,
+      atSec: ev.atSec,
+      subject: ev.subject,
+      marks: Number.isFinite(Number(ev.q.marks)) ? Number(ev.q.marks) : -1,
+    }));
+
+  return {
+    hasTimelineData: events.length > 0,
+    totalDurationSec: Math.round(effectiveDuration),
+    blocks,
+    wrongMarkers,
+    topSunkCost,
+  };
+}
+
+export function computePostMockPrescription(
+  evaluatedQuestions: ForensicQuestionLike[],
+  defaultLimitSec = 120,
+): PrescriptionMove[] {
+  const list = Array.isArray(evaluatedQuestions) ? evaluatedQuestions : [];
+  const fallback = Number.isFinite(Number(defaultLimitSec)) && Number(defaultLimitSec) > 0 ? Number(defaultLimitSec) : 120;
+
+  // 1. Fastest +15 Marks
+  const unattEasy = list.filter((q) => q.status === 'unattempted' && normalizeDifficulty(q.difficulty) === 'easy');
+  const toughBurnQs = list.filter((q) => normalizeDifficulty(q.difficulty) === 'hard' && q.status !== 'correct');
+  const toughBurnMin = Math.round(toughBurnQs.reduce((s, q) => s + (Number(q.timeSpentSec) || 0), 0) / 60);
+  const overtimeWrongQs = list.filter((q) => q.status !== 'correct' && (Number(q.timeSpentSec) || 0) > (resolveQuestionIdealTimeSec(q) || fallback) * 1.5);
+  const overtimeBurnMin = Math.round(overtimeWrongQs.reduce((s, q) => s + (Number(q.timeSpentSec) || 0), 0) / 60);
+
+  const easyGain = unattEasy.length * 4;
+  const fastestMove: PrescriptionMove = unattEasy.length > 0
+    ? {
+        id: 'fastest_15',
+        label: '1. Fastest +15 Marks',
+        headline: `${unattEasy.length} unattempted Easy Q${unattEasy.length === 1 ? '' : 's'} left on the table`,
+        detail: toughBurnMin > 0
+          ? `Worth +${easyGain} marks while ${toughBurnMin}m was burned on Tough non-scoring Qs.`
+          : `Worth +${easyGain} marks — sweep Easy questions before grinding Tough ones.`,
+        metricBadge: `+${easyGain} pts`,
+        actionFilter: 'unattempted-easy',
+      }
+    : {
+        id: 'fastest_15',
+        label: '1. Fastest +15 Marks',
+        headline: overtimeWrongQs.length > 0
+          ? `Cut ${overtimeBurnMin}m spent on ${overtimeWrongQs.length} slow traps`
+          : 'Clean Easy-question coverage across the paper',
+        detail: overtimeWrongQs.length > 0
+          ? 'Re-allocate >1.5× ideal time from dead ends to checkable MCQs and numericals.'
+          : 'Next gains come from trimming negative marks on attempted questions.',
+        metricBadge: overtimeWrongQs.length > 0 ? `${overtimeBurnMin}m freed` : 'On track',
+        actionFilter: overtimeWrongQs.length > 0 ? 'time-traps' : 'wrong',
+      };
+
+  // 2. #1 Bleed Cause
+  const hourly = computeHourlyStaminaSplit(list);
+  const negClass = computeNegativeMarkClassifier(list, fallback);
+  const swAudit = computeAnswerSwitchAudit(list);
+  const tilt = computeTiltDominoStreaks(list);
+
+  const causes: Array<{ weight: number; headline: string; detail: string; badge: string; filter: string }> = [];
+  if (hourly && hourly[0].attempts >= 2 && hourly[2].attempts >= 2 && (hourly[0].accuracy - hourly[2].accuracy) >= 15) {
+    const drop = round1(hourly[0].accuracy - hourly[2].accuracy);
+    causes.push({
+      weight: drop + hourly[2].wrong * 4,
+      headline: `Hour-3 fatigue drop (-${drop}% accuracy)`,
+      detail: `Accuracy slid from ${hourly[0].accuracy}% in Hour 1 to ${hourly[2].accuracy}% in Hour 3.`,
+      badge: `-${drop}% acc`,
+      filter: 'wrong',
+    });
+  }
+  if (negClass.egoTraps.count > 0) {
+    causes.push({
+      weight: negClass.egoTraps.swingMarks + 2,
+      headline: `Ego Traps (${negClass.egoTraps.count} wrong after >1.5× ideal time)`,
+      detail: `Cost -${negClass.egoTraps.marksLost} negative marks (up to ${negClass.egoTraps.swingMarks} swing).`,
+      badge: `-${negClass.egoTraps.marksLost} neg`,
+      filter: 'time-traps',
+    });
+  }
+  if (negClass.wildGuesses.count > 0) {
+    causes.push({
+      weight: negClass.wildGuesses.swingMarks + 1,
+      headline: `Negative-mark spike (${negClass.wildGuesses.count} wild guesses <25s)`,
+      detail: `Rushed attempts leaked -${negClass.wildGuesses.marksLost} marks without enough solving time.`,
+      badge: `-${negClass.wildGuesses.marksLost} neg`,
+      filter: 'wrong',
+    });
+  }
+  if (tilt.streaks.length > 0) {
+    causes.push({
+      weight: tilt.totalTiltMarksLost * 6 + tilt.totalTiltQuestions * 2,
+      headline: `Tilt domino streak (${tilt.totalTiltQuestions} consecutive wrongs)`,
+      detail: `${tilt.streaks.length} wrong-answer cascade${tilt.streaks.length === 1 ? '' : 's'} leaked -${tilt.totalTiltMarksLost} marks.`,
+      badge: `${tilt.streaks.length} streak${tilt.streaks.length === 1 ? '' : 's'}`,
+      filter: 'tilt',
+    });
+  }
+  if (swAudit.rightToWrong > 0) {
+    causes.push({
+      weight: swAudit.rightToWrong * 5,
+      headline: `Second-guessing (${swAudit.rightToWrong} R→W switches)`,
+      detail: `Switched away from your correct first pick, costing ${swAudit.rightToWrong * -5} marks.`,
+      badge: `${swAudit.rightToWrong * -5} pts`,
+      filter: 'switched-rw',
+    });
+  }
+  if (negClass.executionSlips.count > 0) {
+    causes.push({
+      weight: negClass.executionSlips.marksLost * 4,
+      headline: `Execution slips (${negClass.executionSlips.count} wrong in ideal window)`,
+      detail: `Cost -${negClass.executionSlips.marksLost} marks — audit sign flips, unit errors, and misreads.`,
+      badge: `-${negClass.executionSlips.marksLost} neg`,
+      filter: 'wrong',
+    });
+  }
+  causes.sort((a, b) => b.weight - a.weight);
+  const topCause = causes[0];
+  const bleedMove: PrescriptionMove = topCause
+    ? {
+        id: 'bleed_cause',
+        label: '2. #1 Bleed Cause',
+        headline: topCause.headline,
+        detail: topCause.detail,
+        metricBadge: topCause.badge,
+        actionFilter: topCause.filter,
+      }
+    : {
+        id: 'bleed_cause',
+        label: '2. #1 Bleed Cause',
+        headline: 'Zero negative marks leaked',
+        detail: 'Execution remained calm with no major bleeding pattern detected.',
+        metricBadge: 'Clean',
+        actionFilter: 'all',
+      };
+
+  // 3. Top Bleeder Subtopic / Chapter (fallback to section)
+  const lossMap = new Map<string, { label: string; lost: number; wrong: number; unatt: number }>();
+  for (const q of list) {
+    const ch = resolveQuestionChapter(q);
+    const sub = resolveQuestionSubtopic(q);
+    const key = ch ? (sub ? `${ch} → ${sub}` : ch) : (q.section || 'General');
+    const maxQ = Number.isFinite(Number(q.marking?.correct)) ? Number(q.marking?.correct) : 4;
+    const m = Number.isFinite(Number(q.marks)) ? Number(q.marks) : 0;
+    const lost = q.status === 'unverified' || q.status === 'dropped' ? 0 : Math.max(0, maxQ - m);
+    if (!lossMap.has(key)) lossMap.set(key, { label: key, lost: 0, wrong: 0, unatt: 0 });
+    const entry = lossMap.get(key)!;
+    entry.lost += lost;
+    if (q.status === 'wrong') entry.wrong++;
+    else if (q.status === 'unattempted') entry.unatt++;
+  }
+  const topBleeder = Array.from(lossMap.values()).sort((a, b) => b.lost - a.lost || b.wrong - a.wrong)[0];
+  const topicMove: PrescriptionMove = topBleeder && topBleeder.lost > 0
+    ? {
+        id: 'bleeder_topic',
+        label: '3. Top Bleeder Topic',
+        headline: topBleeder.label,
+        detail: `Cost ${round2(topBleeder.lost)} potential marks (${topBleeder.wrong} wrong · ${topBleeder.unatt} skipped).`,
+        metricBadge: `-${round2(topBleeder.lost)} pts`,
+        actionFilter: 'wrong',
+      }
+    : {
+        id: 'bleeder_topic',
+        label: '3. Top Bleeder Topic',
+        headline: 'Full retention across topics',
+        detail: 'No significant chapter-level mark leakage found in this attempt.',
+        metricBadge: '0 lost',
+        actionFilter: 'all',
+      };
+
+  return [fastestMove, bleedMove, topicMove];
+}
+
+export function buildDebriefPriorityIds(
+  evaluatedQuestions: ForensicQuestionLike[],
+  defaultLimitSec = 120,
+): string[] {
+  const list = Array.isArray(evaluatedQuestions) ? evaluatedQuestions : [];
+  const fallback = Number.isFinite(Number(defaultLimitSec)) && Number(defaultLimitSec) > 0 ? Number(defaultLimitSec) : 120;
+  const tiltIds = new Set(computeTiltDominoStreaks(list).tiltQuestionIds);
+  const scored: Array<{ id: string; priority: number }> = [];
+
+  for (const q of list) {
+    if (!q) continue;
+    const id = String(q.id);
+    const diff = normalizeDifficulty(q.difficulty);
+    const tSec = Math.max(0, Number(q.timeSpentSec) || 0);
+    const ideal = resolveQuestionIdealTimeSec(q) || fallback;
+    let priority = 0;
+
+    if (q.status === 'wrong' && (diff === 'easy' || diff === 'medium')) priority += 100;
+    else if (q.status === 'wrong') priority += 70;
+    if (q.switchTag === 'R→W') priority += 35;
+    if (tiltIds.has(id)) priority += 30;
+    if (q.status === 'unattempted' && diff === 'easy') priority += 65;
+    if (tSec > ideal * 1.5 && q.status !== 'correct') priority += 25;
+
+    if (priority > 0) scored.push({ id, priority });
+  }
+
+  return scored.sort((a, b) => b.priority - a.priority).map((s) => s.id);
+}
+
 

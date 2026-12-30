@@ -44,6 +44,10 @@ import {
   MAX_VAULT_IMAGE_DATA_URL_CHARS,
   estimateDataUrlBytes,
 } from './vault-helpers';
+import {
+  normalizeMistakeVaultRecord,
+  type MistakeVaultRecord,
+} from './mistake-vault';
 import type { CloudAuthSnapshot, CloudDataMergedPayload, CloudSyncStatus } from './cloudSync';
 
 const SYNC_QUERY_LIMIT = 500;
@@ -177,6 +181,46 @@ function sanitizeRecallProgressPayload(
     lastChapterId: norm.lastChapterId ? norm.lastChapterId.slice(0, 120) : undefined,
     lastCardId: norm.lastCardId ? norm.lastCardId.slice(0, 120) : undefined,
     cardStates: norm.cardStates && Object.keys(norm.cardStates).length > 0 ? norm.cardStates : undefined,
+    updatedAt: norm.updatedAt.slice(0, 64),
+    syncedAt: serverTimestamp(),
+  });
+}
+
+function sanitizeMistakeVaultPayload(
+  item: MistakeVaultRecord,
+): Record<string, unknown> | null {
+  const norm = normalizeMistakeVaultRecord(item);
+  if (!norm || !isSafeDocId(norm.id)) return null;
+  return stripUndefined({
+    id: norm.id,
+    testId: norm.testId.slice(0, 160),
+    testTitle: norm.testTitle.slice(0, 240),
+    subject: norm.subject.slice(0, 60),
+    chapter: norm.chapter.slice(0, 120),
+    subtopic: norm.subtopic.slice(0, 120),
+    qId: norm.qId.slice(0, 120),
+    number: Math.max(0, Math.min(10000, norm.number)),
+    questionHtml: norm.questionHtml.slice(0, 16000),
+    options: norm.options.slice(0, 10),
+    type: norm.type.slice(0, 24),
+    userAnswer: norm.userAnswer.slice(0, 200),
+    correctAnswer: norm.correctAnswer.slice(0, 200),
+    correctOptionIndex: norm.correctOptionIndex !== null ? norm.correctOptionIndex : undefined,
+    acceptedAnswers: norm.acceptedAnswers && norm.acceptedAnswers.length > 0 ? norm.acceptedAnswers.slice(0, 10) : undefined,
+    acceptedOptionIndices: norm.acceptedOptionIndices && norm.acceptedOptionIndices.length > 0 ? norm.acceptedOptionIndices.slice(0, 10) : undefined,
+    solutionHtml: norm.solutionHtml.slice(0, 28000),
+    videoUrl: norm.videoUrl.slice(0, 600),
+    trapNote: norm.trapNote.slice(0, 2000),
+    mistakeTag: norm.mistakeTag,
+    personalRule: norm.personalRule.slice(0, 400),
+    intervalDays: Math.max(1, Math.min(15, Math.round(norm.intervalDays))),
+    nextDueAt: norm.nextDueAt.slice(0, 64),
+    status: norm.status,
+    inRecallDeck: norm.inRecallDeck ? true : undefined,
+    attemptId: norm.attemptId ? norm.attemptId.slice(0, 140) : undefined,
+    reviewCount: norm.reviewCount !== undefined ? norm.reviewCount : undefined,
+    lastReviewedAt: norm.lastReviewedAt ? norm.lastReviewedAt.slice(0, 64) : undefined,
+    createdAt: norm.createdAt.slice(0, 64),
     updatedAt: norm.updatedAt.slice(0, 64),
     syncedAt: serverTimestamp(),
   });
@@ -500,6 +544,33 @@ export async function deleteRecallProgressCloud(deckId: string): Promise<void> {
   }
 }
 
+export async function pushMistakeVaultItem(item: MistakeVaultRecord): Promise<void> {
+  const uid = auth?.currentUser?.uid;
+  if (!db || !uid || !item) return;
+  const payload = sanitizeMistakeVaultPayload(item);
+  if (!payload) return;
+  const path = `users/${uid}/mistakeVault/${item.id}`;
+  try {
+    await setDoc(doc(db, 'users', uid, 'mistakeVault', item.id), payload);
+    if (snapshot.status === 'offline' || snapshot.status === 'error') {
+      setStatus('synced', null);
+    }
+  } catch (err) {
+    handleBackgroundWriteError(err, OperationType.WRITE, path);
+  }
+}
+
+export async function deleteMistakeVaultItemCloud(id: string): Promise<void> {
+  const uid = auth?.currentUser?.uid;
+  if (!db || !uid || !isSafeDocId(id)) return;
+  const path = `users/${uid}/mistakeVault/${id}`;
+  try {
+    await deleteDoc(doc(db, 'users', uid, 'mistakeVault', id));
+  } catch (err) {
+    handleBackgroundWriteError(err, OperationType.DELETE, path);
+  }
+}
+
 export async function syncNowWithCloud(): Promise<boolean> {
   const user = auth?.currentUser;
   if (!db || !user) return false;
@@ -510,21 +581,29 @@ export async function syncNowWithCloud(): Promise<boolean> {
     setStatus('syncing', 'Syncing...');
 
     try {
-      const [localAttempts, localBookmarks, localReaderProgress, localVault, localRecallProgress] =
-        await Promise.all([
-          StudyHubDB.getAllAttemptsMap(),
-          StudyHubDB.getAllBookmarks(),
-          StudyHubDB.getAllReaderProgressMap(),
-          StudyHubDB.getAllRevisionVaultItems(),
-          StudyHubDB.getAllRecallProgressMap(),
-        ]);
+      const [
+        localAttempts,
+        localBookmarks,
+        localReaderProgress,
+        localVault,
+        localRecallProgress,
+        localMistakeVault,
+      ] = await Promise.all([
+        StudyHubDB.getAllAttemptsMap(),
+        StudyHubDB.getAllBookmarks(),
+        StudyHubDB.getAllReaderProgressMap(),
+        StudyHubDB.getAllRevisionVaultItems(),
+        StudyHubDB.getAllRecallProgressMap(),
+        StudyHubDB.getAllMistakeVaultItems(),
+      ]);
 
-      const [attSnap, bmSnap, rpSnap, rvSnap, rcSnap] = await Promise.all([
+      const [attSnap, bmSnap, rpSnap, rvSnap, rcSnap, mvSnap] = await Promise.all([
         getDocs(query(collection(db!, 'users', uid, 'attempts'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'bookmarks'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'readerProgress'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'revisionVault'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'recallProgress'), limit(SYNC_QUERY_LIMIT))),
+        getDocs(query(collection(db!, 'users', uid, 'mistakeVault'), limit(SYNC_QUERY_LIMIT))),
       ]);
 
       const cloudAttempts: AttemptRecord[] = attSnap.docs
@@ -547,6 +626,10 @@ export async function syncNowWithCloud(): Promise<boolean> {
         .map((d) => normalizeRecallProgressRecord(stripSyncedMeta(d.data() as Record<string, unknown>)))
         .filter((r): r is RecallProgressRecord => r !== null);
 
+      const cloudMistakeVault: MistakeVaultRecord[] = mvSnap.docs
+        .map((d) => normalizeMistakeVaultRecord(stripSyncedMeta(d.data() as Record<string, unknown>)))
+        .filter((m): m is MistakeVaultRecord => m !== null);
+
       const merged = mergeAllCloudRecords(
         {
           attempts: localAttempts,
@@ -554,6 +637,7 @@ export async function syncNowWithCloud(): Promise<boolean> {
           readerProgress: localReaderProgress,
           revisionVault: localVault,
           recallProgress: localRecallProgress,
+          mistakeVault: localMistakeVault,
         },
         {
           attempts: cloudAttempts,
@@ -561,6 +645,7 @@ export async function syncNowWithCloud(): Promise<boolean> {
           readerProgress: cloudReaderProgress,
           revisionVault: cloudVault,
           recallProgress: cloudRecallProgress,
+          mistakeVault: cloudMistakeVault,
         },
       );
 
@@ -579,6 +664,9 @@ export async function syncNowWithCloud(): Promise<boolean> {
       }
       if (merged.toWriteLocal.recallProgress.length > 0) {
         await Promise.all(merged.toWriteLocal.recallProgress.map((rc) => StudyHubDB.saveRecallProgress(rc)));
+      }
+      if (merged.toWriteLocal.mistakeVault.length > 0) {
+        await Promise.all(merged.toWriteLocal.mistakeVault.map((mv) => StudyHubDB.putMistakeVaultItem(mv)));
       }
 
       // Push local-only / newer records to Firestore (skipping active sessions & test .json files)
@@ -614,6 +702,12 @@ export async function syncNowWithCloud(): Promise<boolean> {
           pushTasks.push(setDoc(doc(db!, 'users', uid, 'recallProgress', rc.deckId), payload));
         }
       }
+      for (const mv of merged.toPushCloud.mistakeVault) {
+        const payload = sanitizeMistakeVaultPayload(mv);
+        if (payload) {
+          pushTasks.push(setDoc(doc(db!, 'users', uid, 'mistakeVault', mv.id), payload));
+        }
+      }
 
       if (pushTasks.length > 0) {
         await Promise.all(pushTasks);
@@ -626,6 +720,7 @@ export async function syncNowWithCloud(): Promise<boolean> {
           readerProgress: merged.readerProgress,
           revisionVault: merged.revisionVault,
           recallProgress: merged.recallProgress,
+          mistakeVault: merged.mistakeVault,
           pulledCount: merged.pulledCount,
           pushedCount: merged.pushedCount,
         });

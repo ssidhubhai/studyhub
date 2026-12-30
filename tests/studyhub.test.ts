@@ -55,11 +55,29 @@ import {
   searchRecallCards,
 } from '../src/lib/recall-helpers';
 import {
+  MISTAKE_TAGS,
   buildMistakeTagKey,
   countMistakeTagsForAttempt,
+  isRecallEligibleMistakeTag,
   isValidMistakeTag,
+  migrateLegacyMistakeTag,
+  migrateMistakeTagMap,
   toggleMistakeTagInMap,
 } from '../src/lib/mistake-tags';
+import {
+  MISTAKE_RECALL_DECK_ID,
+  advanceMistakeSchedule,
+  buildMistakeRecallDeck,
+  buildMistakeSnapshotFromQuestion,
+  compilePersonalRulebook,
+  estimateMistakeReTestMinutes,
+  getDueMistakes,
+  getTopPreFlightRules,
+} from '../src/lib/mistake-vault';
+import {
+  computeCrossMockIntelligence,
+  computeRecurringBleederRadar,
+} from '../src/lib/cross-mock';
 import { LruCache } from '../src/lib/lru-cache';
 import {
   buildStudyFileUrl,
@@ -82,6 +100,7 @@ import { normalizeLatexSpacingSuperscripts } from '../src/lib/render-utils';
 import {
   mergeAllCloudRecords,
   mergeBookmarksForSync,
+  mergeMistakeVaultForSync,
   mergeRecallProgressForSync,
 } from '../src/lib/cloud-merge';
 import {
@@ -139,6 +158,17 @@ import {
   computeAnswerSwitchAudit,
   computeForensicDifficultyChapter,
   buildMistakeLogMarkdown,
+  computeNetNegatives,
+  computeRecoverableMarks,
+  computeNegativeMarkClassifier,
+  computeWhatIfSimulation,
+  computeSubjectDifficultyHeatmap,
+  computeChapterActionBuckets,
+  computeQuestionSelectionIQ,
+  computeRoundStrategyReplay,
+  computeTiltDominoStreaks,
+  computeAttemptTimelineStrip,
+  computePostMockPrescription,
 } from '../src/lib/analytics-helpers';
 
 function loadStudyHubCore() {
@@ -1109,7 +1139,7 @@ test('IndexedDB backup payload and mergeFullBackupPayload merge attempts, newest
     ],
   );
 
-  assert.equal(incomingPayload.version, 5);
+  assert.equal(incomingPayload.version, 6);
   assert.equal(JSON.stringify(incomingPayload).includes('data:image/'), false);
 
   const merged = mergeFullBackupPayload(
@@ -1314,7 +1344,7 @@ test('readerProgress serializes in backups, merges across devices, and keeps Stu
     },
   );
 
-  assert.equal(backupPayload.version, 5);
+  assert.equal(backupPayload.version, 6);
   assert.equal(Object.keys(backupPayload.readerProgress).length, 2);
 
   const merged = mergeFullBackupPayload(
@@ -1465,7 +1495,7 @@ test('revisionVault filtering, counts, and backup merge deduplicate and preserve
 
   // Backup serialization & merge deduplication
   const exported = buildFullBackupPayload({}, {}, [], {}, existingVault);
-  assert.equal(exported.version, 5);
+  assert.equal(exported.version, 6);
   assert.equal(exported.revisionVault.length, 3);
 
   const incomingJson = JSON.stringify({
@@ -1970,7 +2000,7 @@ test('recallProgress merges cleanly in both backup payload and cloud sync withou
 
   // Backup roundtrip
   const backup = buildFullBackupPayload({}, {}, [], {}, [], localRecall);
-  assert.equal(backup.version, 5);
+  assert.equal(backup.version, 6);
   assert.deepEqual(backup.recallProgress['deck-1'].masteredIds, ['c1', 'c2']);
 
   const mergedBackup = mergeFullBackupPayload({}, {}, [], JSON.stringify({ recallProgress: { 'deck-1': cloudRecall[0], 'deck-2': cloudRecall[1] } }), {}, [], localRecall);
@@ -2262,9 +2292,10 @@ test('file-loader: version-safe memory LRU -> IndexedDB fileCache -> network fet
   assert.equal(idbMap.has('1797865223831-electrostatics.json'), false);
 });
 
-test('db.ts upgrades studyhub_db to v5 with fileCache excluded from backup JSON and cloud sync', () => {
+test('db.ts upgrades studyhub_db to v6 with mistakeVault synced and fileCache excluded from backup JSON and cloud sync', () => {
   const dbSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/lib/db.ts'), 'utf8');
-  assert.match(dbSrc, /export const DB_VERSION = 5;/);
+  assert.match(dbSrc, /export const DB_VERSION = 6;/);
+  assert.match(dbSrc, /MISTAKE_VAULT:\s*'mistakeVault'/);
   assert.match(dbSrc, /FILE_CACHE:\s*'fileCache'/);
   assert.match(dbSrc, /createObjectStore\(STORES\.FILE_CACHE,\s*\{\s*keyPath:\s*'filename'\s*\}\)/);
 
@@ -2334,34 +2365,70 @@ test('searchRecallCards filters by multi-token text, chapter, type, and review b
   );
 });
 
-test('mistake-tags helpers toggle, validate, and count per-attempt tags safely', () => {
-  assert.equal(isValidMistakeTag('silly'), true);
-  assert.equal(isValidMistakeTag('concept'), true);
-  assert.equal(isValidMistakeTag('time'), true);
+test('mistake-tags helpers support 6 JEE root-cause tags, legacy migration, and safe attempt counting', () => {
+  assert.equal(MISTAKE_TAGS.length, 6);
+  assert.equal(isValidMistakeTag('calc_silly'), true);
+  assert.equal(isValidMistakeTag('misread_q'), true);
+  assert.equal(isValidMistakeTag('formula_forgot'), true);
+  assert.equal(isValidMistakeTag('concept_gap'), true);
+  assert.equal(isValidMistakeTag('guess_trap'), true);
+  assert.equal(isValidMistakeTag('time_ego'), true);
+  assert.equal(isValidMistakeTag('silly'), false);
   assert.equal(isValidMistakeTag('other'), false);
+
+  assert.equal(migrateLegacyMistakeTag('silly'), 'calc_silly');
+  assert.equal(migrateLegacyMistakeTag('concept'), 'concept_gap');
+  assert.equal(migrateLegacyMistakeTag('time'), 'time_ego');
+  assert.equal(migrateLegacyMistakeTag('misread_q'), 'misread_q');
+  assert.equal(migrateLegacyMistakeTag('bogus'), null);
+
+  const migrated = migrateMistakeTagMap({
+    'att-1::q1': 'silly',
+    'att-1::q2': 'concept',
+    'att-1::q3': 'time',
+    'att-1::q4': 'guess_trap',
+    'att-1::q5': 'invalid',
+  });
+  assert.equal(migrated.migratedCount, 3);
+  assert.deepEqual(migrated.map, {
+    'att-1::q1': 'calc_silly',
+    'att-1::q2': 'concept_gap',
+    'att-1::q3': 'time_ego',
+    'att-1::q4': 'guess_trap',
+  });
+
+  assert.equal(isRecallEligibleMistakeTag('formula_forgot'), true);
+  assert.equal(isRecallEligibleMistakeTag('concept_gap'), true);
+  assert.equal(isRecallEligibleMistakeTag('calc_silly'), false);
 
   const k1 = buildMistakeTagKey('att-1', 'q1');
   const k2 = buildMistakeTagKey('att-1', 'q2');
   const kOther = buildMistakeTagKey('att-2', 'q1');
   assert.equal(k1, 'att-1::q1');
 
-  let map = toggleMistakeTagInMap({}, k1, 'silly');
-  map = toggleMistakeTagInMap(map, k2, 'concept');
-  map = toggleMistakeTagInMap(map, kOther, 'time');
+  let map = toggleMistakeTagInMap({}, k1, 'calc_silly');
+  map = toggleMistakeTagInMap(map, k2, 'concept_gap');
+  map = toggleMistakeTagInMap(map, kOther, 'time_ego');
   assert.deepEqual(countMistakeTagsForAttempt(map, 'att-1', ['q1', 'q2', 'q3']), {
-    silly: 1,
-    concept: 1,
-    time: 0,
+    calc_silly: 1,
+    misread_q: 0,
+    formula_forgot: 0,
+    concept_gap: 1,
+    guess_trap: 0,
+    time_ego: 0,
     total: 2,
   });
 
   // Re-toggling same tag removes it
-  map = toggleMistakeTagInMap(map, k1, 'silly');
+  map = toggleMistakeTagInMap(map, k1, 'calc_silly');
   assert.equal(map[k1], undefined);
   assert.deepEqual(countMistakeTagsForAttempt(map, 'att-1', ['q1', 'q2']), {
-    silly: 0,
-    concept: 1,
-    time: 0,
+    calc_silly: 0,
+    misread_q: 0,
+    formula_forgot: 0,
+    concept_gap: 1,
+    guess_trap: 0,
+    time_ego: 0,
     total: 1,
   });
 });
@@ -3514,4 +3581,408 @@ test('resolveUploadDestinationPreview handles defaults, renamed labels, case-ins
   assert.match(html, /folderLabels:\s*doc\.folderLabels/);
 });
 
+test('computeNegativeMarkClassifier splits wrong answers into wild guesses, execution slips, and ego traps', () => {
+  const qs = [
+    { id: 'q1', num: 1, section: 'Physics', status: 'wrong', marks: -1, timeSpentSec: 18, idealTimeSec: 120 },
+    { id: 'q2', num: 2, section: 'Physics', status: 'wrong', marks: -1, timeSpentSec: 25, idealTimeSec: 120 },
+    { id: 'q3', num: 3, section: 'Chemistry', status: 'wrong', marks: -1, timeSpentSec: 180, idealTimeSec: 120 },
+    { id: 'q4', num: 4, section: 'Mathematics', status: 'wrong', marks: -1, timeSpentSec: 181, idealTimeSec: 120 },
+    { id: 'q5', num: 5, section: 'Physics', status: 'correct', marks: 4, timeSpentSec: 90, idealTimeSec: 120 },
+  ];
+  const res = computeNegativeMarkClassifier(qs, 120);
+  assert.equal(res.totalWrong, 4);
+  assert.equal(res.totalNegativeMarksLost, 4);
+  assert.equal(res.wildGuesses.count, 1);
+  assert.equal(res.wildGuesses.questions[0].id, 'q1');
+  assert.equal(res.executionSlips.count, 2);
+  assert.deepEqual(res.executionSlips.questions.map((q) => q.id), ['q3', 'q2']);
+  assert.equal(res.egoTraps.count, 1);
+  assert.equal(res.egoTraps.questions[0].id, 'q4');
+  assert.equal(res.byQuestionId.q1, 'wild_guess');
+  assert.equal(res.byQuestionId.q2, 'execution_slip');
+  assert.equal(res.byQuestionId.q4, 'ego_trap');
+  assert.equal(computeNetNegatives(qs), -4);
+});
 
+test('computeWhatIfSimulation live-recalculates score, percentile, and CRL without double-counting wild guesses', () => {
+  const shiftMeta = {
+    date: '2026-01-22',
+    shift: 'Shift 1',
+    candidateBase: 1_500_000,
+    percentileCurve: [
+      [200, 99.0],
+      [150, 96.0],
+      [100, 90.0],
+    ] as Array<[number, number]>,
+  };
+  const qs = [
+    { id: 'w1', num: 1, section: 'Physics', difficulty: 'easy', status: 'wrong', marks: -1, timeSpentSec: 15, idealTimeSec: 120 },
+    { id: 's1', num: 2, section: 'Chemistry', difficulty: 'easy', status: 'wrong', marks: -1, timeSpentSec: 95, idealTimeSec: 120 },
+    { id: 'u1', num: 3, section: 'Physics', difficulty: 'easy', status: 'unattempted', marks: 0, timeSpentSec: 0, idealTimeSec: 120 },
+    { id: 'u2', num: 4, section: 'Mathematics', difficulty: 'hard', status: 'unattempted', marks: 0, timeSpentSec: 150, idealTimeSec: 120 },
+  ];
+  const sim = computeWhatIfSimulation({
+    baseScore: 150,
+    maxScore: 300,
+    questions: qs,
+    defaultLimitSec: 120,
+    toggles: { fixSillyPct: 100, dropWildGuesses: true, captureUnattemptedEasyPct: 100 },
+    shiftMeta,
+  });
+
+  assert.equal(sim.wildGuessEligibleCount, 1);
+  assert.equal(sim.wildGuessRecoveredMarks, 1);
+  assert.equal(sim.sillyEligibleCount, 1);
+  assert.equal(sim.sillyRecoveredMarks, 5);
+  assert.equal(sim.unattemptedEasyEligibleCount, 1);
+  assert.equal(sim.unattemptedEasyRecoveredMarks, 4);
+  assert.equal(sim.scoreDelta, 10);
+  assert.equal(sim.projectedScore, 160);
+  assert.ok(sim.baseScoreboard && sim.projectedScoreboard);
+  assert.ok((sim.percentileDelta || 0) > 0);
+  assert.ok((sim.crlRanksRecovered || 0) > 0);
+  assert.match(sim.deltaSummary, /\+10 marks/);
+  assert.match(sim.deltaSummary, /CRL ranks recovered/);
+
+  const rec = computeRecoverableMarks(qs);
+  assert.equal(rec.hasDifficultyData, true);
+  assert.equal(rec.wrongEasyModCount, 2);
+  assert.equal(rec.unattemptedEasyCount, 1);
+  assert.equal(rec.total, 14);
+});
+
+test('computeQuestionSelectionIQ rewards easy-first capture and penalizes tough time traps', () => {
+  const disciplined = [
+    { id: 'd1', num: 1, section: 'Physics', difficulty: 'easy', status: 'correct', marks: 4, timeSpentSec: 60, idealTimeSec: 120, firstVisitAtSec: 10 },
+    { id: 'd2', num: 2, section: 'Chemistry', difficulty: 'easy', status: 'correct', marks: 4, timeSpentSec: 50, idealTimeSec: 90, firstVisitAtSec: 80 },
+    { id: 'd3', num: 3, section: 'Physics', difficulty: 'medium', status: 'correct', marks: 4, timeSpentSec: 110, idealTimeSec: 120, firstVisitAtSec: 150 },
+    { id: 'd4', num: 4, section: 'Mathematics', difficulty: 'hard', status: 'unattempted', marks: 0, timeSpentSec: 30, idealTimeSec: 180, firstVisitAtSec: 900 },
+  ];
+  const poorTriage = [
+    { id: 'p1', num: 1, section: 'Physics', difficulty: 'easy', status: 'unattempted', marks: 0, timeSpentSec: 0, idealTimeSec: 120, firstVisitAtSec: 900 },
+    { id: 'p2', num: 2, section: 'Chemistry', difficulty: 'easy', status: 'wrong', marks: -1, timeSpentSec: 20, idealTimeSec: 90, firstVisitAtSec: 800 },
+    { id: 'p3', num: 3, section: 'Mathematics', difficulty: 'hard', status: 'wrong', marks: -1, timeSpentSec: 400, idealTimeSec: 180, firstVisitAtSec: 10 },
+    { id: 'p4', num: 4, section: 'Physics', difficulty: 'hard', status: 'unattempted', marks: 0, timeSpentSec: 360, idealTimeSec: 180, firstVisitAtSec: 420 },
+  ];
+  const goodIQ = computeQuestionSelectionIQ(disciplined, 120);
+  const badIQ = computeQuestionSelectionIQ(poorTriage, 120);
+  assert.equal(goodIQ.hasDifficultyData, true);
+  assert.ok(goodIQ.score > badIQ.score + 30, `expected good IQ (${goodIQ.score}) >> bad IQ (${badIQ.score})`);
+  assert.ok(goodIQ.score >= 80);
+  assert.ok(badIQ.score <= 50);
+
+  const legacyIQ = computeQuestionSelectionIQ([
+    { id: 'l1', num: 1, section: 'Physics', status: 'correct', marks: 4, timeSpentSec: 60 },
+  ], 120);
+  assert.equal(legacyIQ.hasDifficultyData, false);
+  assert.ok(legacyIQ.score >= 0 && legacyIQ.score <= 100);
+});
+
+test('computeTiltDominoStreaks ignores short runs and detects 3+ consecutive wrongs chronologically', () => {
+  const qs = [
+    { id: 'q1', num: 1, section: 'Physics', status: 'wrong', marks: -1, timeSpentSec: 60, answeredAtElapsedSec: 100 },
+    { id: 'q2', num: 2, section: 'Physics', status: 'wrong', marks: -1, timeSpentSec: 60, answeredAtElapsedSec: 200 },
+    { id: 'q3', num: 3, section: 'Physics', status: 'correct', marks: 4, timeSpentSec: 60, answeredAtElapsedSec: 300 },
+    { id: 'q6', num: 6, section: 'Maths', status: 'wrong', marks: -1, timeSpentSec: 70, answeredAtElapsedSec: 520 },
+    { id: 'q4', num: 4, section: 'Chemistry', status: 'wrong', marks: -1, timeSpentSec: 50, answeredAtElapsedSec: 400 },
+    { id: 'q5', num: 5, section: 'Chemistry', status: 'wrong', marks: -1, timeSpentSec: 55, answeredAtElapsedSec: 460 },
+    { id: 'q7', num: 7, section: 'Maths', status: 'correct', marks: 4, timeSpentSec: 90, answeredAtElapsedSec: 700 },
+  ];
+  const tilt = computeTiltDominoStreaks(qs);
+  assert.equal(tilt.hasTimestamps, true);
+  assert.equal(tilt.streaks.length, 1);
+  assert.equal(tilt.streaks[0].length, 3);
+  assert.equal(tilt.streaks[0].marksLost, 3);
+  assert.equal(tilt.streaks[0].swingLost, 15);
+  assert.deepEqual(tilt.streaks[0].questions.map((q) => q.id), ['q4', 'q5', 'q6']);
+  assert.deepEqual(tilt.tiltQuestionIds, ['q4', 'q5', 'q6']);
+});
+
+test('heatmap, chapter/subtopic action buckets, strategy replay, timeline strip, and prescription work cleanly', () => {
+  const qs = [
+    { id: 'a1', num: 1, section: 'Physics', chapter: 'Electrostatics', subtopic: 'Gauss Law', difficulty: 'easy', status: 'correct', marks: 4, timeSpentSec: 60, idealTimeSec: 120, visitCount: 1, firstVisitAtSec: 0, answeredAtElapsedSec: 60 },
+    { id: 'a2', num: 2, section: 'Physics', chapter: 'Electrostatics', subtopic: 'Dipole Torque', difficulty: 'medium', status: 'wrong', marks: -1, timeSpentSec: 210, idealTimeSec: 120, visitCount: 2, firstVisitAtSec: 100, answeredAtElapsedSec: 620 },
+    { id: 'a3', num: 3, section: 'Chemistry', chapter: 'Thermo', subtopic: 'Enthalpy', difficulty: 'easy', status: 'unattempted', marks: 0, timeSpentSec: 0, idealTimeSec: 90, visitCount: 2, firstVisitAtSec: 250 },
+    { id: 'a4', num: 4, section: 'Mathematics', chapter: 'Vectors', difficulty: 'hard', status: 'wrong', marks: -1, timeSpentSec: 280, idealTimeSec: 150, visitCount: 1, firstVisitAtSec: 400, answeredAtElapsedSec: 900 },
+  ];
+
+  const hm = computeSubjectDifficultyHeatmap(qs);
+  assert.equal(hm.hasAny, true);
+  assert.equal(hm.rows.find((r) => r.subject === 'Physics')?.cells.easy.correct, 1);
+
+  const buckets = computeChapterActionBuckets(qs, 120);
+  assert.equal(buckets.hasChapters, true);
+  assert.equal(buckets.hasSubtopics, true);
+  const electro = buckets.allChapters.find((c) => c.chapter === 'Electrostatics');
+  assert.ok(electro && electro.hasSubtopics && electro.subtopics.length === 2);
+  assert.ok(buckets.unclaimedGold.some((c) => c.chapter === 'Thermo'));
+  assert.ok(buckets.bleeders.some((c) => c.chapter === 'Vectors'));
+
+  const replay = computeRoundStrategyReplay(qs);
+  assert.equal(replay.hasVisitData, true);
+  assert.equal(replay.revisitedCount, 2);
+  assert.equal(replay.strategyType, 'Two-Round Sweep');
+
+  const tl = computeAttemptTimelineStrip(qs, 1800, 120);
+  assert.equal(tl.hasTimelineData, true);
+  assert.ok(tl.blocks.length >= 2);
+  assert.equal(tl.wrongMarkers.length, 2);
+  assert.equal(tl.topSunkCost[0].id, 'a4');
+
+  const moves = computePostMockPrescription(qs, 120);
+  assert.equal(moves.length, 3);
+  assert.equal(moves[0].id, 'fastest_15');
+  assert.equal(moves[1].id, 'bleed_cause');
+  assert.equal(moves[2].id, 'bleeder_topic');
+});
+
+test('parseCbtTestJson preserves optional subtopic and trapNote, and sanitizeAttemptForStorage preserves firstVisitAtSec', () => {
+  const core = loadStudyHubCore();
+  const parsed = core.parseCbtTestJson({
+    schemaVersion: 'studyhub-cbt-v1',
+    title: 'Telemetry & Recall Check',
+    sections: [{ id: 'sec-p', name: 'Physics' }],
+    questions: [
+      {
+        id: 'p1',
+        num: 1,
+        sectionId: 'sec-p',
+        type: 'mcq',
+        chapter: 'Kinematics',
+        subtopic: 'Relative Velocity',
+        trapNote: 'Watch sign of wind velocity relative to ground.',
+        questionHtml: '<p>Test question</p>',
+        options: ['A1', 'B1', 'C1', 'D1'],
+        correctOptionIndex: 1,
+        solutionHtml: '<p>Sol</p>',
+      },
+    ],
+  });
+  assert.equal(parsed.questions[0].subtopic, 'Relative Velocity');
+  assert.equal(parsed.questions[0].trapNote, 'Watch sign of wind velocity relative to ground.');
+
+  const sanitized = sanitizeAttemptForStorage({
+    attemptId: 'att-1',
+    testId: 't-1',
+    attemptNumber: 1,
+    timestamp: '2026-01-01T00:00:00.000Z',
+    score: 4,
+    maxScore: 4,
+    accuracy: 100,
+    correct: 1,
+    wrong: 0,
+    unattempted: 0,
+    timeSpentSeconds: 90,
+    notes: '',
+    questionBreakdown: [
+      {
+        id: 'p1',
+        num: 1,
+        label: 'Q1',
+        status: 'correct',
+        userAnswer: 'B',
+        correctAnswer: 'B',
+        timeSpentSec: 90,
+        visitCount: 2,
+        firstVisitAtSec: 12.7,
+        answeredAtElapsedSec: 88,
+      },
+    ],
+  });
+  assert.equal(sanitized.questionBreakdown?.[0]?.firstVisitAtSec, 13);
+});
+
+test('mistake-vault spaced repetition advances 1 -> 3 -> 7 -> 15 -> mastered and resets to 1 on miss', () => {
+  const baseNow = '2026-01-10T10:00:00.000Z';
+  const rec = buildMistakeSnapshotFromQuestion({
+    testId: 'mock-1',
+    testTitle: 'Full Mock 1',
+    attemptId: 'att-1',
+    question: {
+      id: 'q1',
+      num: 1,
+      section: 'Physics',
+      chapter: 'Electrostatics',
+      subtopic: 'Gauss Law',
+      questionHtml: '<p>Find flux</p>',
+      options: [
+        { id: 'a', label: 'A', html: '0' },
+        { id: 'b', label: 'B', html: 'q/ε0' },
+        { id: 'c', label: 'C', html: 'q/2ε0' },
+        { id: 'd', label: 'D', html: '2q/ε0' },
+      ],
+      type: 'mcq',
+      correctOptionIndex: 1,
+      correctAnswer: 'B',
+      userAnswer: 'A',
+      solutionHtml: '<p>Use Gauss law</p>',
+    },
+    mistakeTag: 'formula_forgot',
+    personalRule: 'Check enclosed charge only.',
+    nowIso: baseNow,
+  });
+
+  assert.equal(rec.intervalDays, 1);
+  assert.equal(rec.status, 'open');
+
+  // Day 1 -> 3
+  const step1 = advanceMistakeSchedule(rec, true, '2026-01-11T10:00:00.000Z');
+  assert.equal(step1.intervalDays, 3);
+  assert.equal(step1.status, 'open');
+  assert.equal(step1.nextDueAt, '2026-01-14T10:00:00.000Z');
+
+  // Day 3 -> 7
+  const step2 = advanceMistakeSchedule(step1, true, '2026-01-14T10:00:00.000Z');
+  assert.equal(step2.intervalDays, 7);
+  assert.equal(step2.status, 'open');
+
+  // Miss resets to Day 1
+  const missed = advanceMistakeSchedule(step2, false, '2026-01-21T10:00:00.000Z');
+  assert.equal(missed.intervalDays, 1);
+  assert.equal(missed.status, 'open');
+  assert.equal(missed.nextDueAt, '2026-01-22T10:00:00.000Z');
+
+  // Progress from 1 -> 3 -> 7 -> 15 -> mastered
+  const r3 = advanceMistakeSchedule(missed, true, '2026-01-22T10:00:00.000Z');
+  const r7 = advanceMistakeSchedule(r3, true, '2026-01-25T10:00:00.000Z');
+  const r15 = advanceMistakeSchedule(r7, true, '2026-02-01T10:00:00.000Z');
+  assert.equal(r15.intervalDays, 15);
+  assert.equal(r15.status, 'open');
+  const mastered = advanceMistakeSchedule(r15, true, '2026-02-16T10:00:00.000Z');
+  assert.equal(mastered.intervalDays, 15);
+  assert.equal(mastered.status, 'mastered');
+
+  // Due list + minutes estimate
+  const due = getDueMistakes([rec, mastered], Date.parse('2026-01-12T00:00:00.000Z'));
+  assert.equal(due.length, 1);
+  assert.equal(due[0].id, rec.id);
+  assert.ok(estimateMistakeReTestMinutes(due.length) >= 2);
+});
+
+test('mistake-vault compiles Rulebook, ranks Top 5 Pre-Flight rules, and builds Recall Deck', () => {
+  const mk = (id: string, subject: string, tag: 'formula_forgot' | 'concept_gap' | 'calc_silly', rule: string, updatedAt: string, inRecallDeck = false) => ({
+    ...buildMistakeSnapshotFromQuestion({
+      testId: 'm1',
+      testTitle: 'Mock 1',
+      question: {
+        id,
+        num: 1,
+        section: subject,
+        chapter: 'Kinematics',
+        questionHtml: `<p>Question ${id}</p>`,
+        options: [
+          { id: 'a', label: 'A', html: 'A' },
+          { id: 'b', label: 'B', html: 'B' },
+        ],
+        type: 'mcq',
+        correctOptionIndex: 0,
+        correctAnswer: 'A',
+        solutionHtml: `<p>Solution ${id}</p>`,
+      },
+      mistakeTag: tag,
+      personalRule: rule,
+      nowIso: updatedAt,
+    }),
+    inRecallDeck,
+  });
+
+  const recs = [
+    mk('1', 'Physics', 'calc_silly', 'Check units first', '2026-01-01T00:00:00.000Z'),
+    mk('2', 'Physics', 'calc_silly', 'Check units first', '2026-01-02T00:00:00.000Z'),
+    mk('3', 'Physics', 'formula_forgot', 'Verify sign convention', '2026-01-03T00:00:00.000Z', true),
+    mk('4', 'Chemistry', 'concept_gap', 'Balance redox in acidic medium', '2026-01-04T00:00:00.000Z', true),
+    mk('5', 'Maths', 'calc_silly', 'Check domain restrictions', '2026-01-05T00:00:00.000Z'),
+    mk('6', 'Maths', 'calc_silly', 'Test boundary case', '2026-01-06T00:00:00.000Z'),
+    mk('7', 'Chemistry', 'calc_silly', 'Re-read STP temperature', '2026-01-07T00:00:00.000Z'),
+  ];
+
+  const book = compilePersonalRulebook(recs);
+  assert.equal(book.length, 3);
+  const top5 = getTopPreFlightRules(recs, 5);
+  assert.equal(top5.length, 5);
+  assert.equal(top5[0].rule, 'Check units first');
+  assert.equal(top5[0].frequency, 2);
+
+  const deck = buildMistakeRecallDeck(recs);
+  assert.equal(deck.id, MISTAKE_RECALL_DECK_ID);
+  assert.equal(deck.cards.length, 2);
+  assert.ok(deck.cards.every((c) => c.prompt && c.answerHtml));
+});
+
+test('mistake-vault backup payload and cloud sync merge resolve latest updatedAt', () => {
+  const older = buildMistakeSnapshotFromQuestion({
+    testId: 'm1',
+    testTitle: 'Mock 1',
+    question: { id: 'q1', num: 1, section: 'Physics', chapter: 'Optics', questionHtml: '<p>Q1</p>', solutionHtml: '<p>S1</p>' },
+    mistakeTag: 'calc_silly',
+    personalRule: 'Old rule',
+    nowIso: '2026-01-01T00:00:00.000Z',
+  });
+  const newer = {
+    ...older,
+    mistakeTag: 'concept_gap' as const,
+    personalRule: 'New refined rule',
+    updatedAt: '2026-01-05T00:00:00.000Z',
+    inRecallDeck: true,
+  };
+
+  const mergedSync = mergeMistakeVaultForSync([older], [newer]);
+  assert.equal(mergedSync.merged.length, 1);
+  assert.equal(mergedSync.merged[0].personalRule, 'New refined rule');
+  assert.equal(mergedSync.merged[0].inRecallDeck, true);
+  assert.equal(mergedSync.toWriteLocal.length, 1);
+  assert.equal(mergedSync.toPushCloud.length, 0);
+
+  const payload = buildFullBackupPayload({}, {}, [], {}, [], {}, [newer]);
+  assert.equal(payload.mistakeVault?.length, 1);
+  const restored = mergeFullBackupPayload({}, {}, [], payload as unknown as Record<string, unknown>, {}, [], {}, [older]);
+  assert.equal(restored.mistakeVault.length, 1);
+  assert.equal(restored.mistakeVault[0].personalRule, 'New refined rule');
+});
+
+test('cross-mock intelligence computes recurring bleeders and unlocks best subject order at 3 mocks', () => {
+  const mkMock = (id: string, ts: string, score: number, order: [string, string, string]) => ({
+    attemptId: `att-${id}`,
+    testId: `mock-${id}`,
+    attemptNumber: 1,
+    timestamp: ts,
+    score,
+    maxScore: 300,
+    accuracy: 75,
+    correct: 40,
+    wrong: 10,
+    unattempted: 25,
+    timeSpentSeconds: 10800,
+    notes: '',
+    questionBreakdown: [
+      { id: 'q1', num: 1, label: 'Q1', section: order[0], status: 'wrong' as const, marks: -1, timeSpentSec: 90, firstVisitAtSec: 10, answeredAtElapsedSec: 120 },
+      { id: 'q2', num: 2, label: 'Q2', section: order[1], status: 'wrong' as const, marks: -1, timeSpentSec: 90, firstVisitAtSec: 4000, answeredAtElapsedSec: 4100 },
+      { id: 'q3', num: 3, label: 'Q3', section: order[2], status: 'correct' as const, marks: 4, timeSpentSec: 90, firstVisitAtSec: 8000, answeredAtElapsedSec: 8100 },
+    ],
+  });
+
+  const m1 = mkMock('1', '2026-01-01T10:00:00.000Z', 140, ['Chemistry', 'Physics', 'Mathematics']);
+  const m2 = mkMock('2', '2026-01-08T10:00:00.000Z', 160, ['Chemistry', 'Physics', 'Mathematics']);
+  const m3 = mkMock('3', '2026-01-15T10:00:00.000Z', 180, ['Physics', 'Chemistry', 'Mathematics']);
+
+  const meta = {
+    'mock-1': { testId: 'mock-1', title: 'Mock 1', chapterByQId: { q1: 'Electrostatics', q2: 'Thermo' } },
+    'mock-2': { testId: 'mock-2', title: 'Mock 2', chapterByQId: { q1: 'Electrostatics', q2: 'Optics' } },
+    'mock-3': { testId: 'mock-3', title: 'Mock 3', chapterByQId: { q1: 'Electrostatics', q2: 'Thermo' } },
+  };
+
+  // With only 2 mocks, subject order must remain locked
+  const two = computeCrossMockIntelligence([m1, m2], meta, []);
+  assert.equal(two.mockCount, 2);
+  assert.equal(two.subjectOrders.length, 0);
+  assert.equal(two.bestSubjectOrder, null);
+
+  // With 3 mocks, subject order unlocks and recurring bleeder flags Electrostatics (3 losses)
+  const three = computeCrossMockIntelligence([m1, m2, m3], meta, []);
+  assert.equal(three.mockCount, 3);
+  assert.ok(three.subjectOrders.length >= 2);
+  assert.equal(three.bestSubjectOrder?.sequence, 'Phy → Chem → Maths');
+
+  const radar = computeRecurringBleederRadar([m1, m2, m3], [], meta, 3);
+  assert.ok(radar.some((r) => r.kind === 'chapter' && r.label === 'Electrostatics' && r.losses === 3));
+});

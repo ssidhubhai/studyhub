@@ -117,6 +117,72 @@
         "syncedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["deckId", "masteredIds", "forgotIds", "updatedAt"]
+    },
+    "MistakeVaultRecord": {
+      "title": "MistakeVaultRecord",
+      "description": "Self-contained spaced-repetition mistake snapshot with JEE root-cause tag, personal never-repeat rule, and recall deck bridge flag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "subtopic": { "type": "string" },
+        "qId": { "type": "string" },
+        "number": { "type": "number" },
+        "questionHtml": { "type": "string" },
+        "options": { "type": "array" },
+        "type": { "type": "string" },
+        "userAnswer": { "type": "string" },
+        "correctAnswer": { "type": "string" },
+        "correctOptionIndex": { "type": "number" },
+        "acceptedAnswers": { "type": "array" },
+        "acceptedOptionIndices": { "type": "array" },
+        "solutionHtml": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "trapNote": { "type": "string" },
+        "mistakeTag": {
+          "type": "string",
+          "enum": ["calc_silly", "misread_q", "formula_forgot", "concept_gap", "guess_trap", "time_ego"]
+        },
+        "personalRule": { "type": "string" },
+        "intervalDays": { "type": "number" },
+        "nextDueAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["due", "open", "mastered"] },
+        "inRecallDeck": { "type": "boolean" },
+        "attemptId": { "type": "string" },
+        "reviewCount": { "type": "number" },
+        "lastReviewedAt": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "syncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "testId",
+        "testTitle",
+        "subject",
+        "chapter",
+        "subtopic",
+        "qId",
+        "number",
+        "questionHtml",
+        "options",
+        "type",
+        "userAnswer",
+        "correctAnswer",
+        "solutionHtml",
+        "videoUrl",
+        "trapNote",
+        "mistakeTag",
+        "personalRule",
+        "intervalDays",
+        "nextDueAt",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "auth": {
@@ -142,6 +208,10 @@
     "/users/{userId}/recallProgress/{deckId}": {
       "schema": "RecallProgressRecord",
       "description": "User-owned Recall Deck mastery and loop progress."
+    },
+    "/users/{userId}/mistakeVault/{itemId}": {
+      "schema": "MistakeVaultRecord",
+      "description": "User-owned spaced-repetition Mistake Vault snapshots and personal exam-day rules."
     }
   }
 }

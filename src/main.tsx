@@ -41,14 +41,32 @@ import {
   countMistakeTagsForAttempt,
   loadMistakeTagMap,
   saveMistakeTagMap,
+  migrateLegacyMistakeTag,
+  getMistakeTagLabel,
+  isRecallEligibleMistakeTag,
 } from './lib/mistake-tags';
+import {
+  MISTAKE_RECALL_DECK_ID,
+  buildMistakeVaultId,
+  normalizeMistakeVaultRecord,
+  getEffectiveMistakeStatus,
+  getDueMistakes,
+  estimateMistakeReTestMinutes,
+  advanceMistakeSchedule,
+  buildMistakeSnapshotFromQuestion,
+  getTopPreFlightRules,
+  buildMistakeRecallDeck,
+} from './lib/mistake-vault';
 import type { ExamTimerControllerProps } from './components/ExamTimer';
 import type { ReportSolutionsListProps } from './components/ReportSolutionsList';
+import type { PerformanceReportProps } from './components/PerformanceReport';
 import type { PdfExportStage } from './components/PdfExportModal';
 import type { PdfPrintPayload } from './components/PdfPrintView';
 import type { StudyReaderProps } from './components/StudyReader';
 import type { QuickReviseViewProps } from './components/QuickReviseView';
 import type { RecallViewProps } from './components/RecallView';
+import type { MistakeVaultViewProps } from './components/MistakeVaultView';
+import type { CrossMockIntelligenceProps } from './components/CrossMockIntelligence';
 import { StudyHubCloud } from './lib/cloudSync';
 import {
   resolveVaultSubject,
@@ -137,6 +155,19 @@ import {
   computeAnswerSwitchAudit,
   computeForensicDifficultyChapter,
   buildMistakeLogMarkdown,
+  resolveQuestionSubtopic,
+  computeNetNegatives,
+  computeRecoverableMarks,
+  computeNegativeMarkClassifier,
+  computeWhatIfSimulation,
+  computeSubjectDifficultyHeatmap,
+  computeChapterActionBuckets,
+  computeQuestionSelectionIQ,
+  computeRoundStrategyReplay,
+  computeTiltDominoStreaks,
+  computeAttemptTimelineStrip,
+  computePostMockPrescription,
+  buildDebriefPriorityIds,
 } from './lib/analytics-helpers';
 import './index.css';
 
@@ -146,6 +177,9 @@ const ExamTimer = lazy(() =>
 );
 const ReportSolutionsList = lazy(() =>
   import('./components/ReportSolutionsList').then((m) => ({ default: m.ReportSolutionsList })),
+);
+const PerformanceReport = lazy(() =>
+  import('./components/PerformanceReport').then((m) => ({ default: m.PerformanceReport })),
 );
 const PdfExportModal = lazy(() =>
   import('./components/PdfExportModal').then((m) => ({ default: m.PdfExportModal })),
@@ -162,6 +196,12 @@ const QuickReviseView = lazy(() =>
 const RecallView = lazy(() =>
   import('./components/RecallView').then((m) => ({ default: m.RecallView })),
 );
+const MistakeVaultView = lazy(() =>
+  import('./components/MistakeVaultView').then((m) => ({ default: m.MistakeVaultView })),
+);
+const CrossMockIntelligence = lazy(() =>
+  import('./components/CrossMockIntelligence').then((m) => ({ default: m.CrossMockIntelligence })),
+);
 
 function ViewFallback({ label }: { label: string }) {
   return (
@@ -177,11 +217,14 @@ function ViewFallback({ label }: { label: string }) {
 
 let examTimerRoot: Root | null = null;
 let reportSolutionsRoot: Root | null = null;
+let performanceReportRoot: Root | null = null;
 let pdfModalRoot: Root | null = null;
 let pdfPrintRoot: Root | null = null;
 let studyReaderRoot: Root | null = null;
 let quickReviseRoot: Root | null = null;
 let recallRoot: Root | null = null;
+let mistakeVaultRoot: Root | null = null;
+let crossMockRoot: Root | null = null;
 let cloudAuthRoot: Root | null = null;
 let pwaInstallRoot: Root | null = null;
 let offlineIndicatorRoot: Root | null = null;
@@ -203,12 +246,18 @@ export interface StudyHubReactBridge {
   unmountExamTimer: () => void;
   renderReportSolutions: (mountEl: HTMLElement | null, props: ReportSolutionsListProps) => void;
   unmountReportSolutions: () => void;
+  renderPerformanceReport: (mountEl: HTMLElement | null, props: PerformanceReportProps) => void;
+  unmountPerformanceReport: () => void;
   renderStudyReader: (mountEl: HTMLElement | null, props: StudyReaderProps) => void;
   unmountStudyReader: () => void;
   renderQuickRevise: (mountEl: HTMLElement | null, props: QuickReviseViewProps) => void;
   unmountQuickRevise: () => void;
   renderRecallView: (mountEl: HTMLElement | null, props: RecallViewProps) => void;
   unmountRecallView: () => void;
+  renderMistakeVault: (mountEl: HTMLElement | null, props: MistakeVaultViewProps) => void;
+  unmountMistakeVault: () => void;
+  renderCrossMockIntelligence: (mountEl: HTMLElement | null, props: CrossMockIntelligenceProps) => void;
+  unmountCrossMockIntelligence: () => void;
   renderCloudAuthControl: (mountEl: HTMLElement | null, props?: CloudAuthControlProps) => void;
   unmountCloudAuthControl: () => void;
   openPdfExportPicker: (payload: Omit<PdfPrintPayload, 'mode'>) => void;
@@ -253,6 +302,24 @@ const StudyHubReact: StudyHubReactBridge = {
   unmountReportSolutions() {
     if (reportSolutionsRoot) {
       reportSolutionsRoot.render(null);
+    }
+  },
+
+  renderPerformanceReport(mountEl, props) {
+    if (!mountEl) return;
+    if (!performanceReportRoot) {
+      performanceReportRoot = createRoot(mountEl);
+    }
+    performanceReportRoot.render(
+      <Suspense fallback={<ViewFallback label="Loading Performance Report…" />}>
+        <PerformanceReport {...props} />
+      </Suspense>,
+    );
+  },
+
+  unmountPerformanceReport() {
+    if (performanceReportRoot) {
+      performanceReportRoot.render(null);
     }
   },
 
@@ -313,6 +380,42 @@ const StudyHubReact: StudyHubReactBridge = {
   unmountRecallView() {
     if (recallRoot) {
       recallRoot.render(null);
+    }
+  },
+
+  renderMistakeVault(mountEl, props) {
+    if (!mountEl) return;
+    if (!mistakeVaultRoot) {
+      mistakeVaultRoot = createRoot(mountEl);
+    }
+    mistakeVaultRoot.render(
+      <Suspense fallback={<ViewFallback label="Loading Mistake Vault…" />}>
+        <MistakeVaultView {...props} />
+      </Suspense>,
+    );
+  },
+
+  unmountMistakeVault() {
+    if (mistakeVaultRoot) {
+      mistakeVaultRoot.render(null);
+    }
+  },
+
+  renderCrossMockIntelligence(mountEl, props) {
+    if (!mountEl) return;
+    if (!crossMockRoot) {
+      crossMockRoot = createRoot(mountEl);
+    }
+    crossMockRoot.render(
+      <Suspense fallback={null}>
+        <CrossMockIntelligence {...props} />
+      </Suspense>,
+    );
+  },
+
+  unmountCrossMockIntelligence() {
+    if (crossMockRoot) {
+      crossMockRoot.render(null);
     }
   },
 
@@ -607,12 +710,38 @@ declare global {
       computeAnswerSwitchAudit: typeof computeAnswerSwitchAudit;
       computeForensicDifficultyChapter: typeof computeForensicDifficultyChapter;
       buildMistakeLogMarkdown: typeof buildMistakeLogMarkdown;
+      resolveQuestionSubtopic: typeof resolveQuestionSubtopic;
+      computeNetNegatives: typeof computeNetNegatives;
+      computeRecoverableMarks: typeof computeRecoverableMarks;
+      computeNegativeMarkClassifier: typeof computeNegativeMarkClassifier;
+      computeWhatIfSimulation: typeof computeWhatIfSimulation;
+      computeSubjectDifficultyHeatmap: typeof computeSubjectDifficultyHeatmap;
+      computeChapterActionBuckets: typeof computeChapterActionBuckets;
+      computeQuestionSelectionIQ: typeof computeQuestionSelectionIQ;
+      computeRoundStrategyReplay: typeof computeRoundStrategyReplay;
+      computeTiltDominoStreaks: typeof computeTiltDominoStreaks;
+      computeAttemptTimelineStrip: typeof computeAttemptTimelineStrip;
+      computePostMockPrescription: typeof computePostMockPrescription;
+      buildDebriefPriorityIds: typeof buildDebriefPriorityIds;
       MISTAKE_TAGS: typeof MISTAKE_TAGS;
       buildMistakeTagKey: typeof buildMistakeTagKey;
       toggleMistakeTagInMap: typeof toggleMistakeTagInMap;
       countMistakeTagsForAttempt: typeof countMistakeTagsForAttempt;
       loadMistakeTagMap: typeof loadMistakeTagMap;
       saveMistakeTagMap: typeof saveMistakeTagMap;
+      migrateLegacyMistakeTag: typeof migrateLegacyMistakeTag;
+      getMistakeTagLabel: typeof getMistakeTagLabel;
+      isRecallEligibleMistakeTag: typeof isRecallEligibleMistakeTag;
+      MISTAKE_RECALL_DECK_ID: typeof MISTAKE_RECALL_DECK_ID;
+      buildMistakeVaultId: typeof buildMistakeVaultId;
+      normalizeMistakeVaultRecord: typeof normalizeMistakeVaultRecord;
+      getEffectiveMistakeStatus: typeof getEffectiveMistakeStatus;
+      getDueMistakes: typeof getDueMistakes;
+      estimateMistakeReTestMinutes: typeof estimateMistakeReTestMinutes;
+      advanceMistakeSchedule: typeof advanceMistakeSchedule;
+      buildMistakeSnapshotFromQuestion: typeof buildMistakeSnapshotFromQuestion;
+      getTopPreFlightRules: typeof getTopPreFlightRules;
+      buildMistakeRecallDeck: typeof buildMistakeRecallDeck;
       loadStudyFile: typeof loadStudyFile;
       writeStudyFileCache: typeof writeStudyFileCache;
       evictStudyFileCache: typeof evictStudyFileCache;
@@ -723,12 +852,38 @@ window.StudyHubHelpers = {
   computeAnswerSwitchAudit,
   computeForensicDifficultyChapter,
   buildMistakeLogMarkdown,
+  resolveQuestionSubtopic,
+  computeNetNegatives,
+  computeRecoverableMarks,
+  computeNegativeMarkClassifier,
+  computeWhatIfSimulation,
+  computeSubjectDifficultyHeatmap,
+  computeChapterActionBuckets,
+  computeQuestionSelectionIQ,
+  computeRoundStrategyReplay,
+  computeTiltDominoStreaks,
+  computeAttemptTimelineStrip,
+  computePostMockPrescription,
+  buildDebriefPriorityIds,
   MISTAKE_TAGS,
   buildMistakeTagKey,
   toggleMistakeTagInMap,
   countMistakeTagsForAttempt,
   loadMistakeTagMap,
   saveMistakeTagMap,
+  migrateLegacyMistakeTag,
+  getMistakeTagLabel,
+  isRecallEligibleMistakeTag,
+  MISTAKE_RECALL_DECK_ID,
+  buildMistakeVaultId,
+  normalizeMistakeVaultRecord,
+  getEffectiveMistakeStatus,
+  getDueMistakes,
+  estimateMistakeReTestMinutes,
+  advanceMistakeSchedule,
+  buildMistakeSnapshotFromQuestion,
+  getTopPreFlightRules,
+  buildMistakeRecallDeck,
   loadStudyFile,
   writeStudyFileCache,
   evictStudyFileCache,
