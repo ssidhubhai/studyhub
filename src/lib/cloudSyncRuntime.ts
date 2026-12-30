@@ -8,6 +8,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   limit,
   query,
@@ -48,6 +49,15 @@ import {
   normalizeMistakeVaultRecord,
   type MistakeVaultRecord,
 } from './mistake-vault';
+import {
+  ONBOARDING_PREF_DOC_ID,
+  TOUR_VERSION,
+  buildOnboardingPreferencePayload,
+  getStoredTourSeenVersion,
+  markOnboardingTourSeen,
+  normalizeOnboardingPreference,
+  shouldMirrorOnboardingToCloud,
+} from './onboarding-helpers';
 import type { CloudAuthSnapshot, CloudDataMergedPayload, CloudSyncStatus } from './cloudSync';
 
 const SYNC_QUERY_LIMIT = 500;
@@ -571,6 +581,22 @@ export async function deleteMistakeVaultItemCloud(id: string): Promise<void> {
   }
 }
 
+export async function pushOnboardingSeen(version: string = TOUR_VERSION): Promise<void> {
+  const uid = auth?.currentUser?.uid;
+  if (!db || !uid) return;
+  const clean = buildOnboardingPreferencePayload(version);
+  const path = `users/${uid}/preferences/${ONBOARDING_PREF_DOC_ID}`;
+  try {
+    await setDoc(doc(db, 'users', uid, 'preferences', ONBOARDING_PREF_DOC_ID), {
+      tourSeenVersion: clean.tourSeenVersion,
+      updatedAt: clean.updatedAt,
+      syncedAt: serverTimestamp(),
+    });
+  } catch (err) {
+    handleBackgroundWriteError(err, OperationType.WRITE, path);
+  }
+}
+
 export async function syncNowWithCloud(): Promise<boolean> {
   const user = auth?.currentUser;
   if (!db || !user) return false;
@@ -597,13 +623,14 @@ export async function syncNowWithCloud(): Promise<boolean> {
         StudyHubDB.getAllMistakeVaultItems(),
       ]);
 
-      const [attSnap, bmSnap, rpSnap, rvSnap, rcSnap, mvSnap] = await Promise.all([
+      const [attSnap, bmSnap, rpSnap, rvSnap, rcSnap, mvSnap, prefSnap] = await Promise.all([
         getDocs(query(collection(db!, 'users', uid, 'attempts'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'bookmarks'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'readerProgress'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'revisionVault'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'recallProgress'), limit(SYNC_QUERY_LIMIT))),
         getDocs(query(collection(db!, 'users', uid, 'mistakeVault'), limit(SYNC_QUERY_LIMIT))),
+        getDoc(doc(db!, 'users', uid, 'preferences', ONBOARDING_PREF_DOC_ID)).catch(() => null),
       ]);
 
       const cloudAttempts: AttemptRecord[] = attSnap.docs
@@ -709,11 +736,34 @@ export async function syncNowWithCloud(): Promise<boolean> {
         }
       }
 
+      const cloudOnboardingPref =
+        prefSnap && prefSnap.exists()
+          ? normalizeOnboardingPreference(stripSyncedMeta(prefSnap.data() as Record<string, unknown>))
+          : null;
+      const localTourSeen = getStoredTourSeenVersion();
+      const onboardingSyncAction = shouldMirrorOnboardingToCloud(
+        localTourSeen,
+        cloudOnboardingPref?.tourSeenVersion ?? null,
+      );
+      let onboardingSeenVersion: string | null = null;
+      if (onboardingSyncAction === 'pull' && cloudOnboardingPref) {
+        onboardingSeenVersion = markOnboardingTourSeen(undefined, cloudOnboardingPref.tourSeenVersion);
+      } else if (onboardingSyncAction === 'push') {
+        const cleanPref = buildOnboardingPreferencePayload(TOUR_VERSION);
+        pushTasks.push(
+          setDoc(doc(db!, 'users', uid, 'preferences', ONBOARDING_PREF_DOC_ID), {
+            tourSeenVersion: cleanPref.tourSeenVersion,
+            updatedAt: cleanPref.updatedAt,
+            syncedAt: serverTimestamp(),
+          }).catch(() => undefined),
+        );
+      }
+
       if (pushTasks.length > 0) {
         await Promise.all(pushTasks);
       }
 
-      if (merged.localChanged && onDataMergedCallback) {
+      if ((merged.localChanged || onboardingSeenVersion) && onDataMergedCallback) {
         onDataMergedCallback({
           attempts: merged.attempts,
           bookmarks: merged.bookmarks,
@@ -721,6 +771,7 @@ export async function syncNowWithCloud(): Promise<boolean> {
           revisionVault: merged.revisionVault,
           recallProgress: merged.recallProgress,
           mistakeVault: merged.mistakeVault,
+          onboardingSeenVersion,
           pulledCount: merged.pulledCount,
           pushedCount: merged.pushedCount,
         });

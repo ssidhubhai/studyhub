@@ -82,6 +82,26 @@ import type { QuickReviseViewProps } from './components/QuickReviseView';
 import type { RecallViewProps } from './components/RecallView';
 import type { MistakeVaultViewProps } from './components/MistakeVaultView';
 import type { CrossMockIntelligenceProps } from './components/CrossMockIntelligence';
+import type { OnboardingTourProps } from './components/OnboardingTour';
+import {
+  TOUR_VERSION,
+  TOUR_STORAGE_KEY,
+  ONBOARDING_PREF_DOC_ID,
+  TOUR_SLIDE_COUNT,
+  getStoredTourSeenVersion,
+  hasSeenOnboardingTour,
+  markOnboardingTourSeen,
+  isFocusSafeForOnboarding,
+  shouldShowOnboardingBanner,
+  clampTourSlideIndex,
+  openTourFromBanner,
+  replayTourFromNavbar,
+  dismissOnboardingBanner,
+  closeOnboardingTour,
+  buildOnboardingPreferencePayload,
+  normalizeOnboardingPreference,
+  shouldMirrorOnboardingToCloud,
+} from './lib/onboarding-helpers';
 import { StudyHubCloud } from './lib/cloudSync';
 import {
   resolveVaultSubject,
@@ -217,6 +237,9 @@ const MistakeVaultView = lazy(() =>
 const CrossMockIntelligence = lazy(() =>
   import('./components/CrossMockIntelligence').then((m) => ({ default: m.CrossMockIntelligence })),
 );
+const OnboardingTour = lazy(() =>
+  import('./components/OnboardingTour').then((m) => ({ default: m.OnboardingTour })),
+);
 
 function ViewFallback({ label }: { label: string }) {
   return (
@@ -240,6 +263,7 @@ let quickReviseRoot: Root | null = null;
 let recallRoot: Root | null = null;
 let mistakeVaultRoot: Root | null = null;
 let crossMockRoot: Root | null = null;
+let onboardingTourRoot: Root | null = null;
 let cloudAuthRoot: Root | null = null;
 let pwaInstallRoot: Root | null = null;
 let offlineIndicatorRoot: Root | null = null;
@@ -273,6 +297,8 @@ export interface StudyHubReactBridge {
   unmountMistakeVault: () => void;
   renderCrossMockIntelligence: (mountEl: HTMLElement | null, props: CrossMockIntelligenceProps) => void;
   unmountCrossMockIntelligence: () => void;
+  renderOnboardingTour: (props: OnboardingTourProps) => void;
+  unmountOnboardingTour: () => void;
   renderCloudAuthControl: (mountEl: HTMLElement | null, props?: CloudAuthControlProps) => void;
   unmountCloudAuthControl: () => void;
   openPdfExportPicker: (payload: Omit<PdfPrintPayload, 'mode'>) => void;
@@ -431,6 +457,24 @@ const StudyHubReact: StudyHubReactBridge = {
   unmountCrossMockIntelligence() {
     if (crossMockRoot) {
       crossMockRoot.render(null);
+    }
+  },
+
+  renderOnboardingTour(props) {
+    const host = ensureHostElement('onboardingTourHost');
+    if (!onboardingTourRoot) {
+      onboardingTourRoot = createRoot(host);
+    }
+    onboardingTourRoot.render(
+      <Suspense fallback={null}>
+        <OnboardingTour {...props} />
+      </Suspense>,
+    );
+  },
+
+  unmountOnboardingTour() {
+    if (onboardingTourRoot) {
+      onboardingTourRoot.render(null);
     }
   },
 
@@ -777,6 +821,23 @@ declare global {
       computeManifestItemVersion: typeof computeManifestItemVersion;
       resolveStudyFileKey: typeof resolveStudyFileKey;
       LruCache: typeof LruCache;
+      TOUR_VERSION: typeof TOUR_VERSION;
+      TOUR_STORAGE_KEY: typeof TOUR_STORAGE_KEY;
+      ONBOARDING_PREF_DOC_ID: typeof ONBOARDING_PREF_DOC_ID;
+      TOUR_SLIDE_COUNT: typeof TOUR_SLIDE_COUNT;
+      getStoredTourSeenVersion: typeof getStoredTourSeenVersion;
+      hasSeenOnboardingTour: typeof hasSeenOnboardingTour;
+      markOnboardingTourSeen: typeof markOnboardingTourSeen;
+      isFocusSafeForOnboarding: typeof isFocusSafeForOnboarding;
+      shouldShowOnboardingBanner: typeof shouldShowOnboardingBanner;
+      clampTourSlideIndex: typeof clampTourSlideIndex;
+      openTourFromBanner: typeof openTourFromBanner;
+      replayTourFromNavbar: typeof replayTourFromNavbar;
+      dismissOnboardingBanner: typeof dismissOnboardingBanner;
+      closeOnboardingTour: typeof closeOnboardingTour;
+      buildOnboardingPreferencePayload: typeof buildOnboardingPreferencePayload;
+      normalizeOnboardingPreference: typeof normalizeOnboardingPreference;
+      shouldMirrorOnboardingToCloud: typeof shouldMirrorOnboardingToCloud;
     };
     StudyHubReact?: StudyHubReactBridge;
     __studyhubBoot?: () => void;
@@ -932,6 +993,23 @@ window.StudyHubHelpers = {
   computeManifestItemVersion,
   resolveStudyFileKey,
   LruCache,
+  TOUR_VERSION,
+  TOUR_STORAGE_KEY,
+  ONBOARDING_PREF_DOC_ID,
+  TOUR_SLIDE_COUNT,
+  getStoredTourSeenVersion,
+  hasSeenOnboardingTour,
+  markOnboardingTourSeen,
+  isFocusSafeForOnboarding,
+  shouldShowOnboardingBanner,
+  clampTourSlideIndex,
+  openTourFromBanner,
+  replayTourFromNavbar,
+  dismissOnboardingBanner,
+  closeOnboardingTour,
+  buildOnboardingPreferencePayload,
+  normalizeOnboardingPreference,
+  shouldMirrorOnboardingToCloud,
 };
 window.StudyHubReact = StudyHubReact;
 

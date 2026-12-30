@@ -301,6 +301,16 @@ service cloud.firestore {
         && isValidSyncedAt(data);
     }
 
+    function isValidOnboardingPreference(data, prefId) {
+      let required = ['tourSeenVersion', 'updatedAt', 'syncedAt'];
+      return prefId == 'onboarding'
+        && data.keys().hasAll(required)
+        && data.keys().hasOnly(required)
+        && isNonEmptyBoundedString(data.tourSeenVersion, 32)
+        && isNonEmptyBoundedString(data.updatedAt, 64)
+        && isValidSyncedAt(data);
+    }
+
     match /users/{userId} {
       allow read, write: if false;
 
@@ -385,6 +395,18 @@ service cloud.firestore {
           && request.resource.data.id == resource.data.id
           && request.resource.data.createdAt == resource.data.createdAt;
         allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /preferences/{prefId} {
+        allow get: if isOwner(userId) && isValidId(prefId) && prefId == 'onboarding';
+        allow create: if isOwner(userId)
+          && isValidId(prefId)
+          && isValidOnboardingPreference(request.resource.data, prefId);
+        allow update: if isOwner(userId)
+          && isValidId(prefId)
+          && isValidOnboardingPreference(request.resource.data, prefId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tourSeenVersion', 'updatedAt', 'syncedAt']);
+        allow delete: if isOwner(userId) && isValidId(prefId) && prefId == 'onboarding';
       }
     }
   }

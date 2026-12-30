@@ -4310,6 +4310,13 @@
             <path d="M3 12a9 3 0 0 0 18 0" />
           </svg>
         </button>
+        <button type="button" id="topbarGuideBtn" class="btn topbar-icon-btn" title="Visual Guide" aria-label="Visual Guide" data-testid="navbar-guide-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <path d="M12 17h.01" />
+          </svg>
+        </button>
         <button type="button" id="themeToggleBtn" class="btn topbar-icon-btn" title="Toggle Dark / Light Mode" aria-label="Switch to dark mode">
           <span id="themeIcon" aria-hidden="true"></span>
         </button>
@@ -4436,6 +4443,19 @@
             </button>
           </div>
         </div>
+        <aside id="onboardingHomeBanner" class="ob-home-banner" aria-label="Quick visual guide" hidden data-testid="onboarding-home-banner">
+          <span class="ob-home-banner-text">
+            ✨ New to Study Hub? See a quick 30-second visual guide to sign-in, tests, results &amp; revision.
+          </span>
+          <div class="ob-home-banner-actions">
+            <button type="button" id="onboardingStartBtn" class="ob-home-cta-btn" data-testid="onboarding-start-btn">
+              See How It Works →
+            </button>
+            <button type="button" id="onboardingDismissBtn" class="ob-home-dismiss-btn" aria-label="Dismiss guide" title="Dismiss guide" data-testid="onboarding-dismiss-btn">
+              ×
+            </button>
+          </div>
+        </aside>
         <button type="button" id="wsDueMistakesPill" class="ws-due-mistakes-pill" hidden data-testid="home-due-mistakes-pill">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
@@ -7584,7 +7604,7 @@
             perQuestionLimitSec: 120,
             durationMinutes: 180,
             soundEnabled: true,
-            startingSubject: 'Physics',
+            startingSubject: 'Mathematics',
             isFullMock: false
           },
           exam: {
@@ -7685,12 +7705,16 @@
         mistakeVaultMount: document.getElementById('mistakeVaultMount'),
 
         backupBtn: document.getElementById('backupBtn'),
+        topbarGuideBtn: document.getElementById('topbarGuideBtn'),
         themeToggleBtn: document.getElementById('themeToggleBtn'),
         themeIcon: document.getElementById('themeIcon'),
         themeLabel: document.getElementById('themeLabel'),
         topbarOwnerBtn: document.getElementById('topbarOwnerBtn'),
         topbarOwnerIcon: document.getElementById('topbarOwnerIcon'),
         topbarOwnerLabel: document.getElementById('topbarOwnerLabel'),
+        onboardingHomeBanner: document.getElementById('onboardingHomeBanner'),
+        onboardingStartBtn: document.getElementById('onboardingStartBtn'),
+        onboardingDismissBtn: document.getElementById('onboardingDismissBtn'),
 
         statTotalTests: document.getElementById('statTotalTests'),
         statCompletedAttempts: document.getElementById('statCompletedAttempts'),
@@ -8856,6 +8880,93 @@
         return state.cbt.view === 'exam' || Boolean(state.legacy.activeTest);
       }
 
+      let onboardingTourOpen = false;
+
+      function getTourSeenVersionLocal() {
+        const helpers = global.StudyHubHelpers;
+        if (helpers && typeof helpers.getStoredTourSeenVersion === 'function') {
+          return helpers.getStoredTourSeenVersion();
+        }
+        try {
+          return localStorage.getItem('studyhub_tour_seen');
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function markOnboardingTourSeenAll() {
+        const helpers = global.StudyHubHelpers;
+        const ver = (helpers && helpers.TOUR_VERSION) || 'v1';
+        if (helpers && typeof helpers.markOnboardingTourSeen === 'function') {
+          helpers.markOnboardingTourSeen(undefined, ver);
+        } else {
+          try {
+            localStorage.setItem('studyhub_tour_seen', ver);
+          } catch (e) {}
+        }
+        if (global.StudyHubCloud && typeof global.StudyHubCloud.pushOnboardingSeen === 'function') {
+          Promise.resolve(global.StudyHubCloud.pushOnboardingSeen(ver)).catch(() => {});
+        }
+        updateOnboardingBannerVisibility();
+      }
+
+      function updateOnboardingBannerVisibility() {
+        if (!els.onboardingHomeBanner) return;
+        const helpers = global.StudyHubHelpers;
+        const inFolder = Boolean(state.workspace.subject || state.workspace.virtualFolderId);
+        const focusSurface = getActiveFocusSurface();
+        const show = helpers && typeof helpers.shouldShowOnboardingBanner === 'function'
+          ? helpers.shouldShowOnboardingBanner({
+              tourSeenVersion: getTourSeenVersionLocal(),
+              activeTab: state.activeTab,
+              inFolder,
+              focusSurface,
+              loading: Boolean(state.loading),
+              hasLoadError: Boolean(state.loadError)
+            })
+          : (getTourSeenVersionLocal() !== 'v1' && state.activeTab === 'tests' && !inFolder && focusSurface === 'home' && !state.loading && !state.loadError);
+        els.onboardingHomeBanner.hidden = !show;
+      }
+
+      function closeOnboardingTourOverlay() {
+        if (!onboardingTourOpen) return;
+        onboardingTourOpen = false;
+        if (global.StudyHubReact && typeof global.StudyHubReact.unmountOnboardingTour === 'function') {
+          global.StudyHubReact.unmountOnboardingTour();
+        }
+      }
+
+      function openOnboardingTour() {
+        // Focus-Safe Rule: never render the tour inside a Live Exam, Study Reader, Recall Focus, or Debrief.
+        if (getActiveFocusSurface() !== 'home') {
+          closeOnboardingTourOverlay();
+          return;
+        }
+        if (!global.StudyHubReact || typeof global.StudyHubReact.renderOnboardingTour !== 'function') {
+          return;
+        }
+        onboardingTourOpen = true;
+        global.StudyHubReact.renderOnboardingTour({
+          open: true,
+          initialSlide: 0,
+          onComplete: () => {
+            onboardingTourOpen = false;
+            global.StudyHubReact.unmountOnboardingTour();
+            markOnboardingTourSeenAll();
+          },
+          onSkip: () => {
+            onboardingTourOpen = false;
+            global.StudyHubReact.unmountOnboardingTour();
+            markOnboardingTourSeenAll();
+          },
+          onCloseEscape: () => {
+            onboardingTourOpen = false;
+            global.StudyHubReact.unmountOnboardingTour();
+            updateOnboardingBannerVisibility();
+          }
+        });
+      }
+
       function ensureExamExitGuardPushed() {
         if (state.examGuardPushed) return;
         try {
@@ -9257,7 +9368,7 @@
           const subj = detectQuestionSubjectBucket(q);
           counts.set(subj, (counts.get(subj) || 0) + 1);
         });
-        const preferred = ['Physics', 'Chemistry', 'Mathematics'];
+        const preferred = ['Mathematics', 'Physics', 'Chemistry'];
         const subjects = Array.from(counts.keys()).sort((a, b) => {
           const ia = preferred.indexOf(a);
           const ib = preferred.indexOf(b);
@@ -9267,7 +9378,7 @@
           return a.localeCompare(b);
         });
         if (!subjects.includes(state.cbt.setup.startingSubject)) {
-          state.cbt.setup.startingSubject = subjects[0] || 'Physics';
+          state.cbt.setup.startingSubject = subjects[0] || 'Mathematics';
         }
 
         els.cbtFmSubjectGrid.textContent = '';
@@ -9302,7 +9413,7 @@
           perQuestionLimitSec: testData.config.perQuestionLimitSec || 120,
           durationMinutes: testData.config.defaultDurationMinutes || 180,
           soundEnabled: !isFullMock,
-          startingSubject: 'Physics',
+          startingSubject: 'Mathematics',
           isFullMock
         };
 
@@ -9332,7 +9443,6 @@
           const metaItems = [];
           if (sm && sm.date) metaItems.push(['Shift Date', sm.date]);
           if (sm && sm.shift) metaItems.push(['Shift', sm.shift]);
-          if (sm && sm.difficultyTag) metaItems.push(['Difficulty Tag', sm.difficultyTag]);
           metaItems.push(['Paper Format', `${testData.questions.length} Qs / ${totalMarks} Marks`]);
           metaItems.push(['Duration', `${testData.config.defaultDurationMinutes || 180} Min (Strict)`]);
           metaItems.push(['MCQ & Numerical', formatMarkingLabel(testData.config.marking)]);
@@ -9598,6 +9708,8 @@
       }
 
       function startCbtExam(opts) {
+        closeOnboardingTourOverlay();
+        if (els.onboardingHomeBanner) els.onboardingHomeBanner.hidden = true;
         const testItem = state.cbt.activeTest;
         const testData = state.cbt.testData;
         if (!testItem || !testData) return;
@@ -14430,6 +14542,7 @@
 
         if (els.wsHomeView) els.wsHomeView.hidden = inFolder || Boolean(state.loadError);
         if (els.wsFolderView) els.wsFolderView.hidden = !inFolder || Boolean(state.loadError);
+        updateOnboardingBannerVisibility();
 
         if (state.loading) {
           if (els.wsHomeView) els.wsHomeView.hidden = false;
@@ -15258,6 +15371,8 @@
           .filter((bm) => bm.testId === pack.id)
           .map((bm) => String(bm.qId));
 
+        closeOnboardingTourOverlay();
+        if (els.onboardingHomeBanner) els.onboardingHomeBanner.hidden = true;
         global.StudyHubReact.renderStudyReader(els.studyReaderMount, {
           packId: pack.id,
           packTitle: pack.title || testData.title || 'Study Pack',
@@ -16451,6 +16566,7 @@
         els.starredView.hidden = !isStarred;
         if (els.quickReviseView) els.quickReviseView.hidden = !isQuickRevise;
         if (els.mistakeVaultView) els.mistakeVaultView.hidden = !isMistakeVault;
+        updateOnboardingBannerVisibility();
 
         els.navTestsTabBtn.classList.toggle('is-active', isTests);
         if (els.navReaderTabBtn) els.navReaderTabBtn.classList.toggle('is-active', isReader);
@@ -18105,6 +18221,22 @@
           applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
         });
 
+        if (els.topbarGuideBtn) {
+          els.topbarGuideBtn.addEventListener('click', () => {
+            openOnboardingTour();
+          });
+        }
+        if (els.onboardingStartBtn) {
+          els.onboardingStartBtn.addEventListener('click', () => {
+            openOnboardingTour();
+          });
+        }
+        if (els.onboardingDismissBtn) {
+          els.onboardingDismissBtn.addEventListener('click', () => {
+            markOnboardingTourSeenAll();
+          });
+        }
+
         els.backupBtn.addEventListener('click', openBackupModal);
 
         // Search & Sort
@@ -19114,6 +19246,9 @@
             state.revisionVault = merged.revisionVault || [];
             state.mistakeVault = merged.mistakeVault || [];
             setBookmarksState(merged.bookmarks || []);
+            if (merged.onboardingSeenVersion) {
+              updateOnboardingBannerVisibility();
+            }
             renderQuickReviseCountChrome();
             renderMistakeVaultCountChrome();
             renderRecallCountChrome();

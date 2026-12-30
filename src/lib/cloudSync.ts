@@ -40,6 +40,7 @@ export interface CloudDataMergedPayload {
   revisionVault: RevisionVaultItem[];
   recallProgress: Record<string, RecallProgressRecord>;
   mistakeVault: MistakeVaultRecord[];
+  onboardingSeenVersion?: string | null;
   pulledCount: number;
   pushedCount: number;
 }
@@ -295,6 +296,11 @@ export async function deleteMistakeVaultItemCloud(id: string): Promise<void> {
   return runtimeModule.deleteMistakeVaultItemCloud(id);
 }
 
+export async function pushOnboardingSeen(version: string): Promise<void> {
+  if (!runtimeModule) return;
+  return runtimeModule.pushOnboardingSeen(version);
+}
+
 export const StudyHubCloud = {
   isCloudEnabled,
   CLOUD_SIGNED_IN_KEY,
@@ -315,6 +321,7 @@ export const StudyHubCloud = {
   deleteRecallProgressCloud,
   pushMistakeVaultItem,
   deleteMistakeVaultItemCloud,
+  pushOnboardingSeen,
   setOnCloudDataMerged,
   getCloudAuthSnapshot,
   subscribeCloudAuth,

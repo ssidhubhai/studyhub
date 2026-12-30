@@ -170,6 +170,23 @@ import {
   computeAttemptTimelineStrip,
   computePostMockPrescription,
 } from '../src/lib/analytics-helpers';
+import {
+  TOUR_VERSION,
+  TOUR_STORAGE_KEY,
+  TOUR_SLIDE_COUNT,
+  hasSeenOnboardingTour,
+  markOnboardingTourSeen,
+  shouldShowOnboardingBanner,
+  isFocusSafeForOnboarding,
+  openTourFromBanner,
+  replayTourFromNavbar,
+  dismissOnboardingBanner,
+  closeOnboardingTour,
+  shouldMirrorOnboardingToCloud,
+  buildOnboardingPreferencePayload,
+  normalizeOnboardingPreference,
+  type TourSessionState,
+} from '../src/lib/onboarding-helpers';
 
 function loadStudyHubCore() {
   const htmlPath = path.resolve(process.cwd(), 'index.html');
@@ -4011,3 +4028,141 @@ test('isFullMockTest routes Full Mocks to forensic report and chapter drills / K
   assert.equal(isFullMockTest(undefined), false);
 });
 
+test('onboarding banner shows for first-time users and permanently hides after finishing Slide 6 or clicking × / Skip', () => {
+  const store = new Map<string, string>();
+  const mockStorage = {
+    getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
+    setItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
+  };
+
+  assert.equal(TOUR_VERSION, 'v1');
+  assert.equal(TOUR_STORAGE_KEY, 'studyhub_tour_seen');
+  assert.equal(TOUR_SLIDE_COUNT, 6);
+  assert.equal(hasSeenOnboardingTour(mockStorage), false);
+
+  // First-time user on Home root sees the soft banner
+  assert.equal(
+    shouldShowOnboardingBanner({
+      tourSeenVersion: mockStorage.getItem(TOUR_STORAGE_KEY),
+      activeTab: 'tests',
+      inFolder: false,
+      focusSurface: 'home',
+      loading: false,
+      hasLoadError: false,
+    }),
+    true,
+  );
+
+  // Focus-Safe Rule: never show inside Live Exam, Study Reader, Recall Focus, or Debrief
+  for (const surface of ['full-mock', 'chapter-test', 'study-reader', 'recall-focus', 'debrief', 'mistake-retest']) {
+    assert.equal(isFocusSafeForOnboarding(surface), false);
+    assert.equal(
+      shouldShowOnboardingBanner({
+        tourSeenVersion: null,
+        activeTab: 'tests',
+        inFolder: false,
+        focusSurface: surface,
+      }),
+      false,
+    );
+  }
+
+  // Never show inside subfolders or other tabs
+  assert.equal(
+    shouldShowOnboardingBanner({
+      tourSeenVersion: null,
+      activeTab: 'tests',
+      inFolder: true,
+      focusSurface: 'home',
+    }),
+    false,
+  );
+  assert.equal(
+    shouldShowOnboardingBanner({
+      tourSeenVersion: null,
+      activeTab: 'starred',
+      inFolder: false,
+      focusSurface: 'home',
+    }),
+    false,
+  );
+
+  // Finishing Slide 6 permanently hides banner and persists "v1"
+  const initial: TourSessionState = {
+    isOpen: false,
+    slideIndex: 0,
+    bannerVisible: true,
+    tourSeenVersion: null,
+  };
+  const opened = openTourFromBanner(initial);
+  assert.equal(opened.isOpen, true);
+  assert.equal(opened.slideIndex, 0);
+
+  const completed = closeOnboardingTour({ ...opened, slideIndex: 5 }, 'complete');
+  assert.equal(completed.isOpen, false);
+  assert.equal(completed.bannerVisible, false);
+  assert.equal(completed.tourSeenVersion, 'v1');
+  markOnboardingTourSeen(mockStorage, completed.tourSeenVersion);
+  assert.equal(mockStorage.getItem(TOUR_STORAGE_KEY), 'v1');
+  assert.equal(hasSeenOnboardingTour(mockStorage), true);
+  assert.equal(
+    shouldShowOnboardingBanner({
+      tourSeenVersion: mockStorage.getItem(TOUR_STORAGE_KEY),
+      activeTab: 'tests',
+      inFolder: false,
+      focusSurface: 'home',
+    }),
+    false,
+  );
+
+  // Clicking × on banner permanently hides it
+  const dismissed = dismissOnboardingBanner(initial);
+  assert.equal(dismissed.isOpen, false);
+  assert.equal(dismissed.bannerVisible, false);
+  assert.equal(dismissed.tourSeenVersion, 'v1');
+
+  // Clicking Skip inside the tour permanently hides it
+  const skipped = closeOnboardingTour(opened, 'skip');
+  assert.equal(skipped.isOpen, false);
+  assert.equal(skipped.bannerVisible, false);
+  assert.equal(skipped.tourSeenVersion, 'v1');
+});
+
+test('replaying visual guide via navbar ? works without re-enabling the Home banner', () => {
+  const seenState: TourSessionState = {
+    isOpen: false,
+    slideIndex: 0,
+    bannerVisible: false,
+    tourSeenVersion: 'v1',
+  };
+
+  // Replay opens at Slide 1 and keeps banner hidden
+  const replayed = replayTourFromNavbar(seenState, 'home');
+  assert.equal(replayed.isOpen, true);
+  assert.equal(replayed.slideIndex, 0);
+  assert.equal(replayed.bannerVisible, false);
+  assert.equal(replayed.tourSeenVersion, 'v1');
+
+  // Closing via Escape or Skip keeps banner permanently hidden
+  const closedEsc = closeOnboardingTour(replayed, 'escape');
+  assert.equal(closedEsc.isOpen, false);
+  assert.equal(closedEsc.bannerVisible, false);
+  assert.equal(closedEsc.tourSeenVersion, 'v1');
+
+  // Blocked inside Focus Mode (Study Reader / Live Exam / Recall Focus)
+  const blocked = replayTourFromNavbar(seenState, 'study-reader');
+  assert.equal(blocked.isOpen, false);
+  assert.equal(blocked.bannerVisible, false);
+
+  // Cloud mirroring decisions match local vs Firestore preference
+  assert.equal(shouldMirrorOnboardingToCloud('v1', null), 'push');
+  assert.equal(shouldMirrorOnboardingToCloud(null, 'v1'), 'pull');
+  assert.equal(shouldMirrorOnboardingToCloud('v1', 'v1'), 'none');
+  assert.equal(shouldMirrorOnboardingToCloud(null, null), 'none');
+
+  const payload = buildOnboardingPreferencePayload('v1', '2026-12-30T00:00:00.000Z');
+  assert.deepEqual(normalizeOnboardingPreference({ ...payload }), payload);
+  assert.equal(normalizeOnboardingPreference({ tourSeenVersion: '' }), null);
+});

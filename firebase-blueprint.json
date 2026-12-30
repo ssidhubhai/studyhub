@@ -183,6 +183,17 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "OnboardingPreferenceRecord": {
+      "title": "OnboardingPreferenceRecord",
+      "description": "Per-user onboarding tour completion version synced across devices.",
+      "type": "object",
+      "properties": {
+        "tourSeenVersion": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "syncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tourSeenVersion", "updatedAt"]
     }
   },
   "auth": {
@@ -212,6 +223,10 @@
     "/users/{userId}/mistakeVault/{itemId}": {
       "schema": "MistakeVaultRecord",
       "description": "User-owned spaced-repetition Mistake Vault snapshots and personal exam-day rules."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": "OnboardingPreferenceRecord",
+      "description": "User-owned preferences including onboarding tour completion version."
     }
   }
 }
