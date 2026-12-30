@@ -1,0 +1,819 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "phy12-u6-modern-semiconductors",
+  "title": "Class 12 Physics Unit 6: Modern Physics & Semiconductors",
+  "subject": "Physics",
+  "tags": [
+    "Class 12",
+    "JEE Main",
+    "JEE Adv",
+    "Unit 6",
+    "Dual Nature",
+    "Atoms",
+    "Nuclei",
+    "Semiconductors",
+    "Logic Gates"
+  ],
+  "version": 1,
+  "chapters": [
+    {
+      "id": "dual-nature",
+      "title": "Dual Nature of Radiation & Matter",
+      "subtopics": [
+        "Photon Properties & Radiation Pressure",
+        "Photoelectric Effect & All 4 Graphs",
+        "de Broglie Wavelength & Davisson-Germer"
+      ]
+    },
+    {
+      "id": "atoms-xrays",
+      "title": "Atoms & X-Rays",
+      "subtopics": [
+        "Rutherford Scattering & Bohr Model",
+        "Hydrogen Spectral Series, Collisions & Recoil",
+        "Continuous & Characteristic X-Rays, Moseley's Law"
+      ]
+    },
+    {
+      "id": "nuclei-radioactivity",
+      "title": "Nuclei & Radioactivity",
+      "subtopics": [
+        "Nuclear Radius, Density, Mass Defect & Binding Energy",
+        "Q-Value, Alpha/Beta/Gamma Decay & Fission/Fusion",
+        "Radioactive Decay Law, Half-Life, Parallel & Series Decay"
+      ]
+    },
+    {
+      "id": "semiconductors-logic-gates",
+      "title": "Semiconductors & Logic Gates",
+      "subtopics": [
+        "Energy Bands, Intrinsic & Extrinsic Semiconductors",
+        "p-n Junction, Rectifiers, Zener & Optoelectronic Devices",
+        "Logic Gates, Boolean Algebra & De Morgan's Laws"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "dual-01",
+      "chapterId": "dual-nature",
+      "topic": "Photon Energy, Momentum & Flux",
+      "type": "formula",
+      "prompt": "Photon ki Energy $E$ (in eV shortcut!), Momentum $p$, Rest Mass, aur Power $P$ se per-second Photons $n$?",
+      "hint": "$hc \\approx 12400\\text{ eV}\\cdot\\text{\\AA} = 1240\\text{ eV}\\cdot\\text{nm}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">E = 12400 / λ(Å) eV  |  p = h / λ</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Photons/sec: n = Pλ / hc</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E = hf = \\frac{hc}{\\lambda} = \\frac{12400}{\\lambda(\\text{\\AA})}\\text{ eV}, \\qquad p = \\frac{h}{\\lambda} = \\frac{E}{c}, \\qquad n = \\frac{P\\lambda}{hc}$$</div>",
+      "yaadRakhna": "Photon ka rest mass $m_0 = 0$, charge $= 0 \\implies E$ aur $B$ fields se deflect NAHI hota!"
+    },
+    {
+      "id": "dual-02",
+      "chapterId": "dual-nature",
+      "topic": "Radiation Force — Flat vs Sphere Trap",
+      "type": "formula",
+      "prompt": "Intensity $I$ ka parallel beam Flat plate (Absorbing vs Reflecting) aur Sphere (radius $R$) par gire — Radiation Force $F$?",
+      "hint": "Sphere par Absorbing aur Reflecting DONO ka force SAME ($\\pi R^2 I / c$) hota hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"50\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Flat (Abs / Ref)</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">F = IA/c  |  2IA/c</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"50\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Sphere (Abs OR Ref!)</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">F = I(πR²) / c (SAME!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Flat plate:</strong> $F_{\\text{abs}} = \\frac{IA}{c}$, $F_{\\text{ref}} = \\frac{2IA}{c}$, General: $F = \\frac{(1+R)IA}{c}$.</p><p><strong>• Sphere (radius $R$):</strong> $F_{\\text{abs}} = F_{\\text{ref}} = \\mathbf{\\frac{\\pi R^2 I}{c}}$ (JEE Adv favorite!).</p></div>",
+      "yaadRakhna": "Reflecting sphere par extra normal reflection components cancel ho jate hain, isliye $F = \\pi R^2 I/c$ hi rehta hai!"
+    },
+    {
+      "id": "dual-03",
+      "chapterId": "dual-nature",
+      "topic": "Einstein's Photoelectric Equation",
+      "type": "formula",
+      "prompt": "Einstein's Photoelectric Equation ($K_{\\max}$, Stopping Potential $V_0$, Work Function $\\phi_0$, Threshold $f_0, \\lambda_0$)?",
+      "hint": "$K_{\\max} = eV_0 = hf - \\phi_0$",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"48\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">hf = φ₀ + K_max  = φ₀ + eV₀</text>\n<text x=\"120\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Emission only if f ≥ f₀ (λ ≤ λ₀)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$K_{\\max} = eV_0 = hf - \\phi_0 = hc\\left(\\frac{1}{\\lambda} - \\frac{1}{\\lambda_0}\\right), \\qquad \\phi_0 = hf_0 = \\frac{hc}{\\lambda_0}$$</div>",
+      "yaadRakhna": "Emitted electrons ki KE $0$ se $K_{\\max}$ tak kuch bhi ho sakti hai (sirf surface electrons ko $K_{\\max}$ milta hai!)."
+    },
+    {
+      "id": "dual-04",
+      "chapterId": "dual-nature",
+      "topic": "Photoelectric Graphs 1 & 2 (i vs V)",
+      "type": "formula",
+      "prompt": "Photocurrent $i$ vs Collector Potential $V$ graphs — (1) Different Intensities (same $f$), (2) Different Frequencies (same saturation current)?",
+      "hint": "Intensity $\\to$ $i_{\\text{sat}}$ badalta hai ($V_0$ same); Frequency $\\to$ $V_0$ badalta hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"16\" y1=\"74\" x2=\"114\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"60\" y1=\"12\" x2=\"60\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<path d=\"M 32 74 Q 46 38 110 38\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<path d=\"M 32 74 Q 44 20 110 20\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"32\" y=\"86\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">-V₀</text>\n<text x=\"86\" y=\"16\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">I₂&gt;I₁ (same f)</text>\n\n<line x1=\"134\" y1=\"74\" x2=\"236\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"184\" y1=\"12\" x2=\"184\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<path d=\"M 164 74 Q 176 30 232 30\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<path d=\"M 142 74 Q 168 30 232 30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<text x=\"184\" y=\"86\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">f₂&gt;f₁ (same I_sat)</text>\n</svg></div><p><strong>•</strong> $I_2 > I_1$ (same $f$): same $-V_0$, higher $i_{\\text{sat}}$ | $f_2 > f_1$: more negative $-V_0$.</p>",
+      "yaadRakhna": "Trap: agar Power $P$ same rakhein aur $f$ badhayein, toh $n = P/hf$ GHATTA hai $\\implies i_{\\text{sat}}$ kam ho jayega!"
+    },
+    {
+      "id": "dual-05",
+      "chapterId": "dual-nature",
+      "topic": "Photoelectric Graphs 3 & 4 (V₀ vs f & i vs I)",
+      "type": "formula",
+      "prompt": "$V_0$ vs $f$ graph ka Slope, x-intercept, aur y-intercept kya dete hain? Kya slope metal pe depend karta hai?",
+      "hint": "$V_0 = \\frac{h}{e}f - \\frac{\\phi_0}{e}$ — Slope $= h/e$ UNIVERSAL (sabhi metals ke liye parallel lines)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"68\" x2=\"114\" y2=\"68\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"24\" y1=\"12\" x2=\"24\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"46\" y1=\"68\" x2=\"106\" y2=\"16\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<line x1=\"46\" y1=\"68\" x2=\"24\" y2=\"86\" stroke=\"#1d4ed8\" stroke-dasharray=\"3,2\" stroke-width=\"1.4\"/>\n<text x=\"14\" y=\"20\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">V₀</text>\n<text x=\"78\" y=\"84\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">slope = h/e</text>\n\n<line x1=\"142\" y1=\"74\" x2=\"234\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"146\" y1=\"12\" x2=\"146\" y2=\"78\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"146\" y1=\"74\" x2=\"224\" y2=\"18\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<text x=\"190\" y=\"87\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">i_sat ∝ Intensity</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Slope</strong> $= \\frac{h}{e}$ (same for all metals!) &nbsp;|&nbsp; <strong>x-int</strong> $= f_0$ &nbsp;|&nbsp; <strong>y-int</strong> $= -\\frac{\\phi_0}{e}$</div>",
+      "yaadRakhna": "Agar $K_{\\max}$ vs $f$ graph ho toh slope $= h$ (NOT $h/e$!) — y-axis dhyan se dekhna!"
+    },
+    {
+      "id": "dual-06",
+      "chapterId": "dual-nature",
+      "topic": "Photoelectric Effect Core Traps",
+      "type": "trap",
+      "prompt": "Photoelectric effect ke 3 classic JEE traps (Intensity, Frequency, Time lag)?",
+      "hint": "1 photon $\\to$ 1 electron (quantum nature)!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>1.</strong> Intensity badhane se $K_{\\max}$ ya $V_0$ <strong>NAHI badalta</strong> (sirf $i_{\\text{sat}} \\propto I$).</p><p><strong>2.</strong> $f < f_0$ par chahe kitni hi zyada intensity ho, <strong>0 electrons</strong> nikalenge.</p><p><strong>3.</strong> Process instantaneous ($\\sim 10^{-9}\\text{ s}$) — koi time lag nahi!</p></div>",
+      "yaadRakhna": "Work function $\\phi_0$ sirf metal ki nature aur surface condition pe depend karta hai (Cs lowest $\\approx 2.14\\text{ eV}$, Pt highest $\\approx 5.65\\text{ eV}$)."
+    },
+    {
+      "id": "dual-07",
+      "chapterId": "dual-nature",
+      "topic": "Point Source Distance Change Trap",
+      "type": "process",
+      "prompt": "Point light source ko metal plate se $r$ se $2r$ distance par le gaye — $i_{\\text{sat}}$ aur Stopping Potential $V_0$ par kya asar padega?",
+      "hint": "$I \\propto 1/r^2$, par single photon ki energy $hf$ unchanged!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Source distance r → 2r:</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">i_sat → i_sat / 4  |  V₀ &amp; K_max = SAME!</text>\n</svg></div><p><strong>•</strong> $i_{\\text{sat}} \\propto I \\propto \\frac{1}{r^2} \\implies \\frac{1}{4}$ ho jayega; $V_0$ aur $K_{\\max}$ <strong>UNCHANGED!</strong></p>",
+      "yaadRakhna": "JEE Main ka repeat 4-mark question — $V_0$ kabhi distance pe depend nahi karta!"
+    },
+    {
+      "id": "dual-08",
+      "chapterId": "dual-nature",
+      "topic": "de Broglie Wavelength Shortcuts",
+      "type": "formula",
+      "prompt": "de Broglie wavelength $\\lambda$ ($p, K, V$ forms) aur Electron, Proton, Alpha ke direct $\\text{\\AA}$ shortcuts?",
+      "hint": "Electron: $\\frac{12.27}{\\sqrt{V}}\\text{\\AA}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 102\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"10\" width=\"222\" height=\"58\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"125\" y=\"29\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">λ = h / p = h / √(2mK) = h / √(2mqV)</text>\n<text x=\"125\" y=\"47\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">e⁻: 12.27/√V Å | p: 0.286/√V Å | α: 0.101/√V Å</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\lambda = \\frac{h}{mv} = \\frac{h}{\\sqrt{2mK}} = \\frac{h}{\\sqrt{2mqV}}, \\qquad \\lambda_e = \\frac{12.27}{\\sqrt{V}}\\text{\\AA} \\approx \\sqrt{\\frac{150}{V}}\\text{\\AA}$$</div>",
+      "yaadRakhna": "Same potential $V$ se accelerate hone par $\\lambda \\propto \\frac{1}{\\sqrt{mq}} \\implies \\lambda_p : \\lambda_d : \\lambda_\\alpha = 1 : \\frac{1}{\\sqrt{2}} : \\frac{1}{2\\sqrt{2}}$!"
+    },
+    {
+      "id": "dual-09",
+      "chapterId": "dual-nature",
+      "topic": "de Broglie Wavelength of Gas / Neutron",
+      "type": "formula",
+      "prompt": "Temperature $T$ par thermal gas molecule (ya thermal neutron) ki de Broglie wavelength $\\lambda$?",
+      "hint": "$K = \\frac{3}{2}k_B T \\implies \\sqrt{2mK} = \\sqrt{3mk_B T}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">Thermal Gas: λ = h / √(3 m k_B T)</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Neutron (300K): λ ≈ 1.45 Å (crystal diff!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\lambda = \\frac{h}{\\sqrt{3 m k_B T}} \\propto \\frac{1}{\\sqrt{mT}}$$</div>",
+      "yaadRakhna": "Room temperature ($300\\text{ K}$) par thermal neutron ki $\\lambda \\approx 1.45\\text{\\AA}$ (atomic spacing jitni $\\implies$ crystal diffraction!)."
+    },
+    {
+      "id": "dual-10",
+      "chapterId": "dual-nature",
+      "topic": "Photoelectron in Magnetic Field",
+      "type": "process",
+      "prompt": "Photoelectric plate se nikle electrons $\\perp$ uniform magnetic field $B$ mein enter karein — Max circle radius $R_{\\max}$ se $\\phi_0$ kaise nikalein?",
+      "hint": "$K_{\\max} = \\frac{e^2 B^2 R_{\\max}^2}{2m} = hf - \\phi_0$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">R_max = √(2m K_max) / eB</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\">K_max = e²B²R_max² / 2m</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$K_{\\max} = \\frac{e^2 B^2 R_{\\max}^2}{2m} = \\frac{hc}{\\lambda} - \\phi_0$$</div>",
+      "yaadRakhna": "Fastest electron sabse bada radius $R_{\\max}$ banata hai!"
+    },
+    {
+      "id": "dual-11",
+      "chapterId": "dual-nature",
+      "topic": "Davisson-Germer Experiment",
+      "type": "formula",
+      "prompt": "Davisson-Germer experiment ne kya prove kiya? Exact numbers ($V$, angle $\\phi$, $\\lambda$)?",
+      "hint": "Nickel crystal se electron diffraction — $54\\text{ V}$, $50^\\circ$, $1.67\\text{\\AA}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Davisson-Germer (Ni crystal):</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">V = 54V, φ = 50° ⇒ λ = 1.67 Å (Wave nature!)</text>\n</svg></div><p><strong>•</strong> Proved <strong>wave nature of electrons</strong>; sharp peak at $V = 54\\text{ V}$, $\\phi = 50^\\circ \\implies \\lambda_{\\text{exp}} = 1.65\\text{\\AA} \\approx \\frac{12.27}{\\sqrt{54}} = 1.67\\text{\\AA}$.</p>",
+      "yaadRakhna": "Bragg relation: $2d\\sin\\theta = n\\lambda$ jahan $\\theta = 90^\\circ - \\phi/2 = 65^\\circ$."
+    },
+    {
+      "id": "dual-12",
+      "chapterId": "dual-nature",
+      "topic": "Photon vs Electron — Same λ vs Same E Trap",
+      "type": "trap",
+      "prompt": "Ek Photon aur ek Electron ka (1) Same $\\lambda$ ho toh kiska $E$ zyada? (2) Same $E$ ho toh $\\lambda_{\\text{ph}} / \\lambda_e$?",
+      "hint": "Same $\\lambda \\implies$ SAME momentum $p = h/\\lambda$, par $E_{\\text{ph}} = pc \\gg E_e = p^2/2m$!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>1. Same $\\lambda$:</strong> Same momentum $p$, par $\\frac{E_{\\text{ph}}}{E_e} = \\frac{2mc}{p} = \\frac{2c}{v} \\gg 1$ (Photon energy MUCH larger!).</p><p><strong>2. Same Energy $E$:</strong> $\\frac{\\lambda_{\\text{ph}}}{\\lambda_e} = c\\sqrt{\\frac{2m}{E}} \\gg 1$ (Photon $\\lambda$ MUCH larger!).</p></div>",
+      "yaadRakhna": "Bas $\\lambda_{\\text{ph}} = hc/E$ aur $\\lambda_e = h/\\sqrt{2mE}$ divide karo — 5 second mein exact ratio!"
+    },
+    {
+      "id": "dual-13",
+      "chapterId": "dual-nature",
+      "topic": "Isolated Metal Sphere Under UV Light",
+      "type": "process",
+      "prompt": "Isolated neutral conducting sphere (radius $R$) par UV light ($\\lambda < \\lambda_0$) daali — emission kab rukega aur max charge $Q_{\\max}$?",
+      "hint": "Electrons nikalne se sphere $+V$ charge hota jayega jab tak $V = V_0$ (stopping potential) na ho jaye!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$V_{\\max} = \\frac{k Q_{\\max}}{R} = V_0 = \\frac{hf - \\phi_0}{e} \\implies Q_{\\max} = \\frac{4\\pi\\varepsilon_0 R(hf - \\phi_0)}{e}$$</div>",
+      "yaadRakhna": "Number of electrons emitted before stopping: $N = Q_{\\max} / e$!"
+    },
+    {
+      "id": "dual-14",
+      "chapterId": "dual-nature",
+      "topic": "Quantum Efficiency & Saturation Current",
+      "type": "formula",
+      "prompt": "Agar incident power $P$ (wavelength $\\lambda$) par quantum efficiency $\\eta$ (fraction of photons ejecting $e^-$) ho, toh Saturation Current $i_{\\text{sat}}$?",
+      "hint": "$i_{\\text{sat}} = (\\text{electrons/sec}) \\times e = \\eta \\cdot n_{\\text{ph}} \\cdot e$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$i_{\\text{sat}} = \\eta \\left(\\frac{P\\lambda}{hc}\\right) e$$</div>",
+      "yaadRakhna": "Agar 1 in $10^6$ photons electron nikale $\\implies \\eta = 10^{-6}$!"
+    },
+    {
+      "id": "dual-15",
+      "chapterId": "dual-nature",
+      "topic": "Why Wave Theory Fails Photoelectric Effect",
+      "type": "trap",
+      "prompt": "Classical Wave Theory Photoelectric effect ke kaunse 3 observations explain NAHI kar paati?",
+      "hint": "Threshold $f_0$, $K_{\\max}$ independent of $I$, aur zero time lag!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>1.</strong> Wave theory ke hisaab se kisi bhi $f$ par high intensity se emission hona chahiye (no threshold $f_0$).</p><p><strong>2.</strong> $K_{\\max}$ intensity par depend karna chahiye (actually only on $f$).</p><p><strong>3.</strong> Energy accumulate hone mein hours lagne chahiye (actually instantaneous $10^{-9}\\text{ s}$).</p></div>",
+      "yaadRakhna": "NCERT assertion-reason ka standard question!"
+    },
+    {
+      "id": "atm-01",
+      "chapterId": "atoms-xrays",
+      "topic": "Rutherford Scattering & Closest Approach",
+      "type": "formula",
+      "prompt": "$\\alpha$-particle ($K_\\alpha$) nucleus ($Ze$) ki taraf head-on jaye — Distance of Closest Approach $r_0$, Impact Parameter $b$, aur Scattering $N(\\theta)$?",
+      "hint": "$K_\\alpha = \\frac{k(2e)(Ze)}{r_0}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"176\" cy=\"41\" r=\"10\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n<text x=\"176\" y=\"45\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">+Ze</text>\n<line x1=\"26\" y1=\"41\" x2=\"124\" y2=\"41\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<polygon points=\"126,41 119,38 119,44\" fill=\"#1d4ed8\"/>\n<text x=\"58\" y=\"34\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">α (+2e, K)</text>\n<line x1=\"126\" y1=\"54\" x2=\"166\" y2=\"54\" stroke=\"#15803d\" stroke-width=\"1.5\"/>\n<text x=\"146\" y=\"68\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">r₀</text>\n<text x=\"125\" y=\"16\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">r₀ = 2kZe² / K_α  |  b ∝ cot(θ/2)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$r_0 = \\frac{2kZe^2}{K_\\alpha}, \\qquad b = \\frac{kZe^2\\cot(\\theta/2)}{K_\\alpha}, \\qquad N(\\theta) \\propto \\frac{1}{\\sin^4(\\theta/2)}$$</div>",
+      "yaadRakhna": "Head-on collision mein $b = 0 \\implies \\theta = 180^\\circ$ (turns straight back!)."
+    },
+    {
+      "id": "atm-02",
+      "chapterId": "atoms-xrays",
+      "topic": "Bohr Model — r, v, T, I, B Scaling",
+      "type": "formula",
+      "prompt": "Bohr's quantization postulate aur $n$-th orbit ke Radius $r_n$, Speed $v_n$, Time Period $T_n$ ke exact values?",
+      "hint": "$r_1 = 0.529\\text{\\AA}$, $v_1 = c/137 = 2.18\\times 10^6\\text{ m/s}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"10\" width=\"212\" height=\"56\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"28\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">r_n = 0.529 (n²/Z) Å   |   v_n = (c/137)(Z/n)</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">T ∝ n³/Z²   |   I ∝ Z²/n³   |   B_c ∝ Z³/n⁵</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$L = \\frac{nh}{2\\pi}, \\qquad r_n = 0.529\\,\\frac{n^2}{Z}\\text{\\AA}, \\qquad v_n = 2.18\\times 10^6\\,\\frac{Z}{n}\\text{ m/s}$$</div>",
+      "yaadRakhna": "Fine structure constant $\\alpha = \\frac{v_1}{c} \\approx \\frac{1}{137}$!"
+    },
+    {
+      "id": "atm-03",
+      "chapterId": "atoms-xrays",
+      "topic": "Bohr Energy Levels & Virial Theorem",
+      "type": "formula",
+      "prompt": "$n$-th orbit ki Total Energy $E_n$, Kinetic Energy $K_n$ aur Potential Energy $U_n$ ka relation?",
+      "hint": "Virial theorem: $K = -E$ aur $U = 2E$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 118\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"26\" y1=\"14\" x2=\"132\" y2=\"14\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.3\"/>\n<text x=\"138\" y=\"17\" fill=\"#64748b\" font-size=\"9.5\" font-weight=\"700\">n=∞ (0 eV)</text>\n<line x1=\"26\" y1=\"30\" x2=\"132\" y2=\"30\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<text x=\"138\" y=\"33\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">n=3 (-1.51 eV)</text>\n<line x1=\"26\" y1=\"50\" x2=\"132\" y2=\"50\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<text x=\"138\" y=\"53\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">n=2 (-3.40 eV)</text>\n<line x1=\"26\" y1=\"82\" x2=\"132\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"138\" y=\"85\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">n=1 (-13.6 eV)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$E_n = -13.6\\,\\frac{Z^2}{n^2}\\text{ eV}, \\qquad K_n = -E_n, \\qquad U_n = 2E_n = -2K_n$$</div>",
+      "yaadRakhna": "Orbit $n$ badhne par: $K \\downarrow$, $U \\uparrow$ (less negative), aur Total $E \\uparrow$!"
+    },
+    {
+      "id": "atm-04",
+      "chapterId": "atoms-xrays",
+      "topic": "Hydrogen Spectral Series & Rydberg",
+      "type": "formula",
+      "prompt": "Rydberg formula aur 5 Hydrogen spectral series (Lyman, Balmer, Paschen, Brackett, Pfund) ke $n_1$ aur regions?",
+      "hint": "Lyman = UV, Balmer = Visible, baaki sab = IR!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"10\" width=\"222\" height=\"62\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"125\" y=\"28\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Lyman (n₁=1): UV  |  Balmer (n₁=2): VISIBLE</text>\n<text x=\"125\" y=\"46\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Paschen(3), Brackett(4), Pfund(5): IR</text>\n<text x=\"125\" y=\"64\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">1/λ = R Z² (1/n₁² - 1/n₂²)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{1}{\\lambda} = R Z^2\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right), \\qquad R = 1.097\\times 10^7\\text{ m}^{-1} \\;\\left(\\frac{1}{R} = 911\\text{\\AA}\\right)$$</div>",
+      "yaadRakhna": "$\\frac{1}{R} \\approx 911\\text{\\AA}$ (Lyman series limit!) — yaad rakhoge toh saari wavelengths 5 second mein nikal aayengi!"
+    },
+    {
+      "id": "atm-05",
+      "chapterId": "atoms-xrays",
+      "topic": "Number of Spectral Lines Trap",
+      "type": "formula",
+      "prompt": "Level $n$ se ground state ($1$) tak aane mein — Large sample of atoms vs SINGLE atom kitni max distinct spectral lines emit karega?",
+      "hint": "Sample: $\\frac{n(n-1)}{2}$; Single atom: sirf $(n-1)$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Large Sample (n→1)</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">n(n - 1) / 2</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">SINGLE Atom (max)</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">n - 1 (NOT n(n-1)/2!)</text>\n</svg></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Sample ($n_2 \\to n_1$):</strong> $\\frac{(n_2 - n_1)(n_2 - n_1 + 1)}{2}$ | <strong>Single atom (max):</strong> $n_2 - n_1$!</p></div>",
+      "yaadRakhna": "JEE Adv ka favorite trap: 'a single H-atom in $n=4$' $\\implies$ max $4 - 1 = \\mathbf{3}$ photons (6 nahi)!"
+    },
+    {
+      "id": "atm-06",
+      "chapterId": "atoms-xrays",
+      "topic": "Electron Collision vs Photon Absorption",
+      "type": "process",
+      "prompt": "Ground state H-atom pe $11\\text{ eV}$ ka Photon vs $11\\text{ eV}$ ka Electron strike kare — kya excitation ($n=1 \\to 2$, $\\Delta E = 10.2\\text{ eV}$) hoga?",
+      "hint": "Photon poora absorb hota hai ya bilkul nahi; Electron extra energy ($0.8\\text{ eV}$) le kar chala jata hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Photon Absorption</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">EXACT ΔE needed!</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Electron Collision</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Any K ≥ ΔE works!</text>\n</svg></div><p><strong>• $11\\text{ eV}$ Photon:</strong> <strong>NO excitation</strong> (passes straight through!).</p><p><strong>• $11\\text{ eV}$ Electron:</strong> <strong>YES!</strong> Atom excites to $n=2$, electron leaves with $0.8\\text{ eV}$ KE!</p>",
+      "yaadRakhna": "Collision with another H-atom (equal mass $m$): max KE loss in CM frame $= \\frac{1}{2}K_{\\text{lab}} \\implies$ minimum lab KE needed $= 2\\Delta E = \\mathbf{20.4\\text{ eV}}$!"
+    },
+    {
+      "id": "atm-07",
+      "chapterId": "atoms-xrays",
+      "topic": "Recoil of Atom on Photon Emission",
+      "type": "formula",
+      "prompt": "Free resting atom (mass $M$) photon ($\\Delta E$) emit kare — Atom ki Recoil Speed $v_{\\text{rec}}$ aur Recoil KE $K_{\\text{rec}}$?",
+      "hint": "Momentum conservation: $Mv_{\\text{rec}} = p_{\\text{ph}} = \\Delta E / c$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">p_atom = p_photon = ΔE / c</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">v_rec = ΔE / Mc  |  K_rec = (ΔE)² / 2Mc²</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$v_{\\text{rec}} = \\frac{\\Delta E}{Mc}, \\qquad K_{\\text{rec}} = \\frac{(\\Delta E)^2}{2Mc^2}, \\qquad E_{\\text{photon}} = \\Delta E - K_{\\text{rec}}$$</div>",
+      "yaadRakhna": "Recoil ki wajah se emitted photon ki energy exact $\\Delta E$ se thodi si kam hoti hai!"
+    },
+    {
+      "id": "atm-08",
+      "chapterId": "atoms-xrays",
+      "topic": "Reduced Mass (Positronium / Muonic Atom)",
+      "type": "formula",
+      "prompt": "Positronium ($e^- + e^+$, reduced mass $\\mu = m_e/2$) ke liye Bohr Radius $r_n$ aur Energy $E_n$?",
+      "hint": "$E_n \\propto \\mu$ aur $r_n \\propto 1/\\mu$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\mu = \\frac{m_1 m_2}{m_1 + m_2} \\implies E_n \\propto \\mu, \\quad r_n \\propto \\frac{1}{\\mu} \\implies \\text{Positronium: } E_1 = -6.8\\text{ eV}, \\; r_1 = 1.06\\text{\\AA}$$</div>",
+      "yaadRakhna": "Muonic H-atom ($\\mu \\approx 207 m_e$): Energy $207\\times$ zyada aur radius $207\\times$ chhota!"
+    },
+    {
+      "id": "atm-09",
+      "chapterId": "atoms-xrays",
+      "topic": "de Broglie Standing Wave in Bohr Orbit",
+      "type": "formula",
+      "prompt": "de Broglie ne Bohr ke $mvr = nh/2\\pi$ ko kaise explain kiya? $n$-th orbit mein kitni de Broglie waves fit hoti hain?",
+      "hint": "Circumference = $n$ full wavelengths!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 252 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<circle cx=\"62\" cy=\"41\" r=\"24\" fill=\"none\" stroke=\"#1d4ed8\" stroke-dasharray=\"4,2\" stroke-width=\"2\"/>\n<text x=\"156\" y=\"33\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">2πr = nλ</text>\n<text x=\"156\" y=\"53\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">n = no. of de Broglie waves!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$2\\pi r_n = n\\lambda \\implies 2\\pi r_n = n\\frac{h}{mv} \\implies mvr_n = \\frac{nh}{2\\pi}$$</div>",
+      "yaadRakhna": "3rd orbit mein exact $3$ complete de Broglie waves fit hoti hain ($\\lambda_n = \\frac{2\\pi r_n}{n} \\propto \\frac{n}{Z}$)!"
+    },
+    {
+      "id": "atm-10",
+      "chapterId": "atoms-xrays",
+      "topic": "Continuous X-Rays & Cutoff λ_min",
+      "type": "formula",
+      "prompt": "Coolidge X-ray tube (voltage $V$) se nikalne wali Continuous X-rays ki Cutoff (minimum) Wavelength $\\lambda_{\\min}$?",
+      "hint": "Electron ki 100% KE ($eV$) ek single photon ($hc/\\lambda_{\\min}$) mein convert ho jaye!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"10\" font-weight=\"700\">λ_min = hc / eV = 12400 / V (Å)</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Depends ONLY on V (NOT target Z!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\lambda_{\\min} = \\frac{hc}{eV} = \\frac{12400}{V(\\text{volts})}\\text{\\AA}$$</div>",
+      "yaadRakhna": "$\\lambda_{\\min}$ sirf accelerating voltage $V$ pe depend karta hai — target material ($Z$) badalne se $\\lambda_{\\min}$ NAHI badalta!"
+    },
+    {
+      "id": "atm-11",
+      "chapterId": "atoms-xrays",
+      "topic": "Characteristic X-Rays & Spectrum Graph",
+      "type": "formula",
+      "prompt": "X-ray spectrum mein sharp peaks ($K_\\alpha, K_\\beta$) kaise banti hain, aur $K_\\alpha$ vs $K_\\beta$ mein kiski $\\lambda$ chhoti hoti hai?",
+      "hint": "$K_\\alpha$: $L \\to K$ ($2\\to 1$); $K_\\beta$: $M \\to K$ ($3\\to 1$, higher energy $\\implies$ shorter $\\lambda$!)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 118\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"74\" x2=\"218\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"26\" y1=\"10\" x2=\"26\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<path d=\"M 52 74 Q 70 42 98 44 L 104 16 L 110 46 Q 124 48 134 50 L 140 22 L 146 54 Q 174 64 212 70\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<text x=\"52\" y=\"88\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">λ_min</text>\n<text x=\"104\" y=\"13\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">K_β</text>\n<text x=\"140\" y=\"19\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">K_α</text>\n<text x=\"12\" y=\"18\" fill=\"#1e293b\" font-size=\"9.5\">I</text>\n<text x=\"212\" y=\"88\" fill=\"#1e293b\" font-size=\"9.5\">λ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\lambda_{\\min} < \\lambda_{K_\\beta} < \\lambda_{K_\\alpha}, \\qquad \\frac{1}{\\lambda_{K_\\beta}} = \\frac{1}{\\lambda_{K_\\alpha}} + \\frac{1}{\\lambda_{L_\\alpha}}$$</div>",
+      "yaadRakhna": "Characteristic X-ray peaks sirf target material ($Z$) pe depend karti hain — voltage $V$ badhane par unki $\\lambda$ SHIFT NAHI hoti (sirf $\\lambda_{\\min}$ left shift hota hai)!"
+    },
+    {
+      "id": "atm-12",
+      "chapterId": "atoms-xrays",
+      "topic": "Moseley's Law (Characteristic X-Rays)",
+      "type": "formula",
+      "prompt": "Moseley's Law ka equation aur $K_\\alpha$ line ke liye screening constant $b$ &amp; exact wavelength formula?",
+      "hint": "$\\sqrt{\\nu} = a(Z - b)$; $K_\\alpha$ ke liye $b = 1$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 114\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"72\" x2=\"128\" y2=\"72\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"28\" y1=\"12\" x2=\"28\" y2=\"76\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"42\" y1=\"72\" x2=\"118\" y2=\"16\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<text x=\"42\" y=\"85\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">b</text>\n<text x=\"14\" y=\"20\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">√ν</text>\n<text x=\"184\" y=\"34\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">√ν = a(Z - b)</text>\n<text x=\"184\" y=\"56\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">K_α: b=1 | L_α: b=7.4</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\sqrt{\\nu} = a(Z - b), \\qquad \\text{For } K_\\alpha\\;(b=1): \\frac{1}{\\lambda} = R(Z - 1)^2\\left(1 - \\frac{1}{4}\\right) = \\frac{3}{4}R(Z-1)^2$$</div>",
+      "yaadRakhna": "Moseley ne prove kiya ki atomic number $Z$ (not atomic mass $A$) element ki fundamental property hai!"
+    },
+    {
+      "id": "atm-13",
+      "chapterId": "atoms-xrays",
+      "topic": "X-Ray Tube Controls Trap",
+      "type": "trap",
+      "prompt": "X-ray tube mein (1) Filament current badhane se aur (2) Accelerating voltage $V$ badhane se Intensity &amp; Penetration (Quality) par kya asar padta hai?",
+      "hint": "Filament current $\\to$ sirf Intensity; Voltage $V \\to$ Quality (Hardness) + Intensity dono!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Filament Current $\\uparrow$:</strong> Only <strong>Intensity $\\uparrow$</strong> ($\\lambda_{\\min}$ unchanged!).</p><p><strong>• Voltage $V \\uparrow$:</strong> $\\lambda_{\\min} \\downarrow$ (<strong>Harder / more penetrating</strong> X-rays) + Intensity $\\uparrow$.</p></div>",
+      "yaadRakhna": "Hard X-rays = short $\\lambda$ (high $V$); Soft X-rays = long $\\lambda$ (low $V$)."
+    },
+    {
+      "id": "atm-14",
+      "chapterId": "atoms-xrays",
+      "topic": "Bragg's Law & X-Ray Absorption",
+      "type": "formula",
+      "prompt": "Crystal diffraction ke liye Bragg's Law ($d, \\theta$) aur medium mein X-ray intensity attenuation?",
+      "hint": "$\\theta$ grazing angle hai (crystal plane se, normal se nahi!)!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$2d\\sin\\theta = n\\lambda \\;\\;(\\lambda_{\\max} = 2d), \\qquad I = I_0 e^{-\\mu x}, \\qquad x_{1/2} = \\frac{\\ln 2}{\\mu}$$</div>",
+      "yaadRakhna": "Agar $\\lambda > 2d$ ho toh Bragg diffraction possible NAHI hai ($\\sin\\theta > 1$)!"
+    },
+    {
+      "id": "atm-15",
+      "chapterId": "atoms-xrays",
+      "topic": "Excitation vs Ionization vs Separation Energy",
+      "type": "trap",
+      "prompt": "1st Excitation Energy, Ionization Energy, aur Separation Energy (from $n=2$) — H-atom ke liye exact values?",
+      "hint": "Ionization hamesha $n=1 \\to \\infty$; Separation kisi bhi $n \\to \\infty$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• 1st Excitation ($1\\to 2$):</strong> $10.2\\text{ eV}$ &nbsp;|&nbsp; <strong>Ionization ($1\\to\\infty$):</strong> $13.6\\text{ eV}$ &nbsp;|&nbsp; <strong>Separation (from $n=2$):</strong> $3.4\\text{ eV}$.</p></div>",
+      "yaadRakhna": "Potential (in Volts) numerically Energy (in eV) ke barabar hota hai (e.g. $10.2\\text{ V}$ = 1st excitation potential)!"
+    },
+    {
+      "id": "atm-16",
+      "chapterId": "atoms-xrays",
+      "topic": "H-Atom Key Transition Energies",
+      "type": "formula",
+      "prompt": "H-atom ke 6 most frequent transitions ($2\\to 1, 3\\to 1, 4\\to 1, 3\\to 2, 4\\to 2, 4\\to 3$) ki energies (eV)?",
+      "hint": "Yeh 6 numbers yaad kar lo — 50% Atomic Physics questions bina calculation solve honge!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"10\" width=\"222\" height=\"54\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"125\" y=\"29\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">2→1: 10.2 eV  |  3→1: 12.09 eV  |  4→1: 12.75 eV</text>\n<text x=\"125\" y=\"49\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">3→2: 1.89 eV  |  4→2: 2.55 eV  |  4→3: 0.66 eV</text>\n</svg></div><p><strong>•</strong> $10.2\\text{ eV} \\leftrightarrow 1216\\text{\\AA}$ (Lyman-$\\alpha$); $1.89\\text{ eV} \\leftrightarrow 6563\\text{\\AA}$ ($H_\\alpha$ red).</p>",
+      "yaadRakhna": "$\\text{He}^+$ ($Z=2$) ke liye sabko $4\\times$, $\\text{Li}^{2+}$ ($Z=3$) ke liye $9\\times$ kar do!"
+    },
+    {
+      "id": "atm-17",
+      "chapterId": "atoms-xrays",
+      "topic": "Longest vs Shortest Wavelength in a Series",
+      "type": "process",
+      "prompt": "Kisi bhi series ($n_1$) ki Longest wavelength ($\\lambda_{\\max}$, 1st line) aur Shortest wavelength ($\\lambda_{\\min}$, series limit)?",
+      "hint": "Longest $\\lambda$ = smallest energy jump ($n_1+1 \\to n_1$); Shortest $\\lambda$ = largest jump ($\\infty \\to n_1$)!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• $\\lambda_{\\max}$ (1st line / $\\alpha$-line):</strong> $n_2 = n_1 + 1 \\to n_1$</p><p><strong>• $\\lambda_{\\min}$ (Series limit):</strong> $n_2 = \\infty \\to n_1 \\implies \\lambda_{\\min} = \\frac{n_1^2}{R Z^2}$</p></div>",
+      "yaadRakhna": "Lyman $\\frac{\\lambda_{\\max}}{\\lambda_{\\min}} = \\frac{4}{3}$; Balmer $\\frac{\\lambda_{\\max}}{\\lambda_{\\min}} = \\frac{9}{5}$!"
+    },
+    {
+      "id": "atm-18",
+      "chapterId": "atoms-xrays",
+      "topic": "Limitations of Bohr Model",
+      "type": "trap",
+      "prompt": "Bohr Model kahan FAIL hota hai (3 NCERT points)?",
+      "hint": "Multi-electron atoms, fine structure, Zeeman/Stark effect!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>1.</strong> Valid ONLY for <strong>1-electron species</strong> (H, $\\text{He}^+, \\text{Li}^{2+}$) — fails for He atom!</p><p><strong>2.</strong> Cannot explain relative intensities of spectral lines or fine structure (doublets).</p><p><strong>3.</strong> Cannot explain Zeeman effect ($B$-field splitting) or Stark effect ($E$-field splitting).</p></div>",
+      "yaadRakhna": "Direct NCERT theory MCQ!"
+    },
+    {
+      "id": "atm-19",
+      "chapterId": "atoms-xrays",
+      "topic": "Bohr Scaling Powers (Master Table)",
+      "type": "formula",
+      "prompt": "Bohr orbit mein $r, v, T, f, I, B_{\\text{center}}, M, E$ ki $n$ aur $Z$ ke saath power dependence?",
+      "hint": "Exam mein ratio questions 3 second mein solve karne ka master table!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.86em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Qty</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$\\propto$</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Qty</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$\\propto$</th></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Radius $r$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$n^2/Z$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Current $I$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$Z^2/n^3$</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Speed $v$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$Z/n$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Field $B_c$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$Z^3/n^5$</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Period $T$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$n^3/Z^2$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Mag Mom $M$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$n$ (indep. $Z$!)</td></tr><tr style=\"text-align:center;\"><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Energy $E$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$Z^2/n^2$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Ang Mom $L$</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$n$ (indep. $Z$!)</td></tr></table>",
+      "yaadRakhna": "Notice: $L$ aur $M = n\\mu_B$ dono $Z$ se independent hote hain; $B_c \\propto I/r \\propto Z^3/n^5$!"
+    },
+    {
+      "id": "nuc-01",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Nuclear Radius & Constant Density",
+      "type": "formula",
+      "prompt": "Nuclear Radius $R$, Volume $V$, aur Nuclear Density $\\rho$ ka Mass Number $A$ ke saath relation?",
+      "hint": "Sabhi nuclei ki density EXACT SAME ($\\approx 2.3\\times 10^{17}\\text{ kg/m}^3$) hoti hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">R = R₀ A^(1/3)   (R₀ ≈ 1.2 fm)</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Density ρ = CONST (indep. of A!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$R = R_0 A^{1/3} \\;\\;(R_0 \\approx 1.2\\times 10^{-15}\\text{ m}), \\qquad V \\propto A, \\qquad \\rho \\propto A^0 = \\mathbf{\\text{CONST}}$$</div>",
+      "yaadRakhna": "JEE Main favorite ratio: $A = 27$ vs $A = 125 \\implies R_1/R_2 = 3/5$, par $\\rho_1/\\rho_2 = \\mathbf{1:1}$!"
+    },
+    {
+      "id": "nuc-02",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Mass Defect & Binding Energy Curve",
+      "type": "formula",
+      "prompt": "Mass Defect $\\Delta m$, Binding Energy $BE$, aur $BE/A$ vs $A$ curve ke key landmarks?",
+      "hint": "$1\\text{ amu} \\approx 931.5\\text{ MeV}$; Peak stability at $^{56}\\text{Fe}$ ($8.75\\text{ MeV}$)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 116\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"74\" x2=\"216\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"26\" y1=\"10\" x2=\"26\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<path d=\"M 30 68 Q 48 16 86 16 Q 144 18 210 28\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n<circle cx=\"84\" cy=\"16\" r=\"3.5\" fill=\"#dc2626\"/>\n<text x=\"90\" y=\"13\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Fe-56 (8.75 MeV)</text>\n<text x=\"48\" y=\"64\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Fusion→</text>\n<text x=\"166\" y=\"46\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">←Fission</text>\n<text x=\"210\" y=\"88\" fill=\"#1e293b\" font-size=\"9.5\">A</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\Delta m = [Zm_p + (A-Z)m_n] - M_{\\text{nuc}}, \\qquad BE = \\Delta m \\times 931.5\\text{ MeV}$$</div><p><strong>•</strong> $30 < A < 170$: nearly flat ($\\approx 8\\text{ MeV}$); light nuclei $\\to$ <strong>Fusion</strong>; heavy ($A > 170$) $\\to$ <strong>Fission</strong>.</p>",
+      "yaadRakhna": "Higher $BE/A$ = more stable nucleus! ($^4\\text{He}, ^{12}\\text{C}, ^{16}\\text{O}$ have sharp local peaks!)."
+    },
+    {
+      "id": "nuc-03",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Nuclear Force Properties & U-r Graph",
+      "type": "formula",
+      "prompt": "Nuclear Force ki 4 NCERT properties aur Potential Energy $U(r)$ graph ($r_0 \\approx 0.8\\text{ fm}$)?",
+      "hint": "Short-range, charge-independent ($n$-$n \\approx p$-$p \\approx n$-$p$), saturating, repulsive for $r < 0.8\\text{ fm}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 114\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"42\" x2=\"216\" y2=\"42\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<line x1=\"26\" y1=\"10\" x2=\"26\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n<path d=\"M 46 12 Q 56 76 76 74 Q 112 46 206 42\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"76\" y=\"87\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">r₀ ≈ 0.8 fm (min U)</text>\n<text x=\"150\" y=\"28\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">r&lt;0.8: Repulsive | r&gt;0.8: Attractive</text>\n</svg></div><p><strong>•</strong> Strongest fundamental force, short-range ($\\sim 2\\text{ fm}$), <strong>charge-independent</strong>, non-central, shows saturation (explains flat $BE/A$).</p>",
+      "yaadRakhna": "$r < 0.8\\text{ fm}$ par nuclear force strongly <strong>REPULSIVE</strong> ban jata hai (taaki nucleus collapse na ho)!"
+    },
+    {
+      "id": "nuc-04",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Q-Value of a Nuclear Reaction",
+      "type": "formula",
+      "prompt": "Nuclear reaction ka $Q$-value (Masses, Binding Energies, aur Kinetic Energies ke terms mein)?",
+      "hint": "Mass: Reactant $-$ Product; BE & KE: Product $-$ Reactant!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"10\" width=\"212\" height=\"54\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"29\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Q = (m_R - m_P)c² = BE_P - BE_R</text>\n<text x=\"120\" y=\"49\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Q = K_P - K_R  (Q &gt; 0 Exothermic)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$Q = (m_R - m_P)c^2 = BE_P - BE_R = K_P - K_R$$</div>",
+      "yaadRakhna": "Sign trap mat karna: $m_R - m_P$, par $\\mathbf{BE_P - BE_R}$ (products zyada stable = $BE_P > BE_R \\implies Q > 0$ exothermic!)."
+    },
+    {
+      "id": "nuc-05",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Threshold KE for Endothermic Reaction",
+      "type": "process",
+      "prompt": "Endothermic reaction ($Q < 0$) mein projectile ($m_p$) stationary target ($m_t$) ko hit kare — minimum Threshold KE $K_{\\text{th}}$?",
+      "hint": "Momentum conservation ki wajah se $|Q|$ se zyada energy chahiye!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">Endothermic (Q &lt; 0) Threshold KE:</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">K_th = |Q| (1 + m_proj / m_target)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$K_{\\text{th}} = |Q|\\left(1 + \\frac{m_{\\text{proj}}}{m_{\\text{target}}}\\right)$$</div>",
+      "yaadRakhna": "Check: agar target bahut heavy ($m_t \\gg m_p$) ho toh $K_{\\text{th}} \\to |Q|$."
+    },
+    {
+      "id": "nuc-06",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Alpha Decay — Kinetic Energy Split",
+      "type": "formula",
+      "prompt": "Rest parent nucleus ($A$) $\\alpha$-decay ($^4_2\\text{He}$) kare — $\\alpha$-particle ko $Q$ ka kitna fraction milta hai?",
+      "hint": "Equal & opposite momentum $\\implies K \\propto 1/m$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">α Decay (Rest): K_α = [(A - 4) / A] Q</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Lighter α takes almost ALL energy!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$K_\\alpha = \\left(\\frac{A - 4}{A}\\right)Q, \\qquad K_{\\text{daughter}} = \\left(\\frac{4}{A}\\right)Q$$</div>",
+      "yaadRakhna": "$\\alpha$-decay mein energy discrete (line spectrum) hoti hai kyunki sirf 2 products bante hain!"
+    },
+    {
+      "id": "nuc-07",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "α, β⁻, β⁺, K-Capture & γ Decay Table",
+      "type": "formula",
+      "prompt": "Sabhi 5 nuclear decays mein $Z, A$ ka change aur emitted particles (neutrino / antineutrino)?",
+      "hint": "$\\beta^-$ mein antineutrino $\\bar{\\nu}$; $\\beta^+$ & K-capture mein neutrino $\\nu$!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.84em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Decay</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Change in $(Z, A)$</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Reaction</th></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>$\\alpha$</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$(Z-2, A-4)$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$^4_2\\text{He}$ emitted</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>$\\beta^-$</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$(Z+1, A)$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$n \\to p + e^- + \\bar{\\nu}$</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>$\\beta^+$</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$(Z-1, A)$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$p \\to n + e^+ + \\nu$</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>K-Capture</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$(Z-1, A)$</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$p + e^- \\to n + \\nu$</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>$\\gamma$</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">$(Z, A)$ (no change)</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">Excited $\\to$ Ground + $\\gamma$</td></tr></table>",
+      "yaadRakhna": "$\\beta$-spectrum <strong>continuous</strong> hota hai kyunki 3-body decay mein $Q$ electron aur neutrino ke beech share hota hai!"
+    },
+    {
+      "id": "nuc-08",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "β⁺ Decay Atomic Mass Trap (2m_e!)",
+      "type": "trap",
+      "prompt": "Agar question mein NUCLEAR mass ke bajaye ATOMIC masses ($M_X, M_Y$) diye hon, toh $\\beta^-$ vs $\\beta^+$ decay ka $Q$-value?",
+      "hint": "$\\beta^-$ mein electron masses cancel; $\\beta^+$ mein EXTRA $2m_e$ subtract hota hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• $\\beta^-$ decay:</strong> $Q = (M_X - M_Y)c^2$ ($e^-$ masses cancel!)</p><p><strong>• $\\beta^+$ decay:</strong> $Q = (M_X - M_Y - \\mathbf{2m_e})c^2$ ($2m_e c^2 \\approx 1.02\\text{ MeV}$!)</p></div>",
+      "yaadRakhna": "JEE Adv ka sabse classic trap: atomic mass table use karte waqt $\\beta^+$ mein $-2m_e$ kabhi mat bhoolna!"
+    },
+    {
+      "id": "nuc-09",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Nuclear Fission vs Fusion",
+      "type": "formula",
+      "prompt": "$^{235}\\text{U}$ Fission vs Sun p-p Fusion — per reaction energy aur per nucleon energy comparison?",
+      "hint": "Fission: $200\\text{ MeV}$ total (~$0.85\\text{ MeV/nucleon}$); Fusion: $26.7\\text{ MeV}$ total (~$6.7\\text{ MeV/nucleon}$ — 8× higher!)",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">U-235 Fission</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">~200 MeV / fission</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Sun Fusion (4p→He)</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">26.7 MeV (higher/nucleon)</text>\n</svg></div><p><strong>•</strong> Per reaction: Fission ($200\\text{ MeV}$) $>$ Fusion ($26.7\\text{ MeV}$). Per unit mass / nucleon: <strong>Fusion $\\gg$ Fission!</strong></p>",
+      "yaadRakhna": "Fusion ke liye $\\sim 10^7\\text{ K}$ high temp chahiye (Coulomb repulsion overcome karne ke liye)."
+    },
+    {
+      "id": "nuc-10",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Nuclear Reactor Components (NCERT)",
+      "type": "formula",
+      "prompt": "Nuclear Reactor mein Moderator, Control Rods aur Multiplication Factor $k$ ka role?",
+      "hint": "Moderator = slow down neutrons; Control rods = absorb neutrons!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Moderator:</strong> Heavy water ($\\text{D}_2\\text{O}$), Graphite (slows fast neutrons to thermal neutrons).</p><p><strong>• Control Rods:</strong> Cadmium (Cd) / Boron (B) (absorbs excess neutrons).</p><p><strong>• $k = 1$:</strong> Critical (steady power); $k > 1$: Supercritical (bomb); $k < 1$: Subcritical.</p></div>",
+      "yaadRakhna": "Direct 4-mark NCERT match-the-following question!"
+    },
+    {
+      "id": "nuc-11",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Radioactive Decay Law & Activity Units",
+      "type": "formula",
+      "prompt": "Radioactive Decay Law ($N(t)$), Activity ($A = -dN/dt$), aur Becquerel / Curie / Rutherford units?",
+      "hint": "$1\\text{ Ci} = 3.7\\times 10^{10}\\text{ Bq}$; $1\\text{ Rd} = 10^6\\text{ Bq}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 114\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"22\" y1=\"74\" x2=\"210\" y2=\"74\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<path d=\"M 28 18 Q 74 64 204 71\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"142\" y=\"32\" fill=\"#dc2626\" font-size=\"10\" font-weight=\"700\">N = N₀ e⁻ˡᵗ</text>\n<text x=\"142\" y=\"50\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">A = λN = A₀ e⁻ˡᵗ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$N = N_0 e^{-\\lambda t}, \\qquad A = \\lambda N = A_0 e^{-\\lambda t}, \\qquad 1\\text{ Ci} = 3.7\\times 10^{10}\\text{ Bq}$$</div>",
+      "yaadRakhna": "Activity $A$, mass $m$, aur number of nuclei $N$ — teeno exact same exponential factor $e^{-\\lambda t}$ se ghatte hain!"
+    },
+    {
+      "id": "nuc-12",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Half-Life, Mean Life & n-Half-Lives Trick",
+      "type": "formula",
+      "prompt": "Half-life $T_{1/2}$, Mean life $\\tau$, aur $n = t / T_{1/2}$ half-lives ke baad remaining fraction?",
+      "hint": "$\\tau = 1/\\lambda = 1.44\\,T_{1/2}$ ($\\tau$ hamesha $T_{1/2}$ se BADA hota hai!)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"10\" font-weight=\"700\">T₁/₂ = 0.693 / λ  |  τ = 1 / λ = 1.44 T₁/₂</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">After n half-lives: N = N₀ / 2ⁿ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$T_{1/2} = \\frac{\\ln 2}{\\lambda} = \\frac{0.693}{\\lambda}, \\qquad \\tau = \\frac{1}{\\lambda} = 1.44\\,T_{1/2}, \\qquad \\frac{N}{N_0} = \\left(\\frac{1}{2}\\right)^{t/T_{1/2}}$$</div>",
+      "yaadRakhna": "1 mean life ($t = \\tau$) ke baad remaining $= \\frac{N_0}{e} \\approx 36.8\\%$, decayed $\\approx 63.2\\%$!"
+    },
+    {
+      "id": "nuc-13",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Parallel / Simultaneous Decay",
+      "type": "formula",
+      "prompt": "Agar ek nucleus ek saath 2 channels ($\\lambda_1, \\lambda_2$ ya $T_1, T_2$) se decay kare — effective $\\lambda_{\\text{eff}}$ aur $T_{\\text{eff}}$?",
+      "hint": "$\\lambda$ directly add hota hai $\\implies T_{\\text{eff}}$ parallel resistors jaisa!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">λ_eff = λ₁ + λ₂</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">1/T_eff = 1/T₁ + 1/T₂  (Parallel resistors!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\lambda_{\\text{eff}} = \\lambda_1 + \\lambda_2, \\qquad \\frac{1}{T_{\\text{eff}}} = \\frac{1}{T_1} + \\frac{1}{T_2} \\implies T_{\\text{eff}} = \\frac{T_1 T_2}{T_1 + T_2}$$</div>",
+      "yaadRakhna": "Product ratio at any time $t$: $\\frac{N_B}{N_C} = \\frac{\\lambda_1}{\\lambda_2} = \\frac{T_2}{T_1}$!"
+    },
+    {
+      "id": "nuc-14",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Successive / Series Decay (A → B → C)",
+      "type": "process",
+      "prompt": "Series decay $A \\xrightarrow{\\lambda_1} B \\xrightarrow{\\lambda_2} C$ mein daughter $N_B$ maximum kab hoti hai aur Secular Equilibrium kya hai?",
+      "hint": "$dN_B/dt = \\lambda_1 N_A - \\lambda_2 N_B = 0$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">A →(λ₁) B →(λ₂) C: Max N_B when λ₁N_A = λ₂N_B</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">t_max = ln(λ₂/λ₁) / (λ₂ - λ₁)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\text{Max } N_B: \\;\\; \\lambda_1 N_A = \\lambda_2 N_B \\;\\;(A_A = A_B), \\qquad t_{\\max} = \\frac{\\ln(\\lambda_2/\\lambda_1)}{\\lambda_2 - \\lambda_1}$$</div>",
+      "yaadRakhna": "Secular equilibrium ($\\lambda_1 \\ll \\lambda_2$): $\\frac{N_A}{N_B} = \\frac{\\lambda_2}{\\lambda_1} = \\frac{T_A}{T_B}$!"
+    },
+    {
+      "id": "nuc-15",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Constant Production + Decay",
+      "type": "process",
+      "prompt": "Nuclei constant rate $R$ se produce ho rahe hain aur $\\lambda$ se decay ho rahe hain — $N(t)$ aur steady-state $N_{\\max}$?",
+      "hint": "Exact RC/LR charging curve: $N(t) = N_{\\max}(1 - e^{-\\lambda t})$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Constant Prod R: dN/dt = R - λN</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">N(t) = (R/λ)(1 - e⁻ˡᵗ)  →  N_max = R / λ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$N(t) = \\frac{R}{\\lambda}(1 - e^{-\\lambda t}), \\qquad N_{\\max} = \\frac{R}{\\lambda} \\;\\;(t \\to \\infty)$$</div>",
+      "yaadRakhna": "Steady state mein production rate $R$ = decay rate $\\lambda N_{\\max}$!"
+    },
+    {
+      "id": "nuc-16",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Decay & Survival Probability",
+      "type": "formula",
+      "prompt": "Kisi single radioactive nucleus ke time $t$ mein (1) survive karne aur (2) decay hone ki probability?",
+      "hint": "Radioactivity memoryless process hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$P_{\\text{survive}} = e^{-\\lambda t} = \\left(\\frac{1}{2}\\right)^{t/T_{1/2}}, \\qquad P_{\\text{decay}} = 1 - e^{-\\lambda t}$$</div>",
+      "yaadRakhna": "Agar 1 nucleus 10 half-lives survive kar chuka hai, toh agle 1 half-life mein decay hone ki probability STILL $\\mathbf{1/2}$ hi rahegi!"
+    },
+    {
+      "id": "nuc-17",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Radioactivity Independence Trap",
+      "type": "trap",
+      "prompt": "Kya temperature, pressure, electric/magnetic field ya chemical compound banane se decay constant $\\lambda$ ya $T_{1/2}$ badalta hai?",
+      "hint": "Nuclear phenomenon hai — chemical/physical conditions ka ZERO asar!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>BILKUL NAHI!</strong> $\\lambda$ aur $T_{1/2}$ temperature, pressure, $E/B$ field aur chemical bonding se <strong>100% independent</strong> hote hain!</div>",
+      "yaadRakhna": "Sirf 1 subtle exception (advanced): K-electron capture pe extreme pressure ka negligible asar hota hai — JEE mein always independent!"
+    },
+    {
+      "id": "nuc-18",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Carbon & Rock Dating",
+      "type": "formula",
+      "prompt": "Rock mein parent $N_p$ aur stable daughter $N_d$ ka ratio diya ho (initial $N_d = 0$) — Rock ki age $t$?",
+      "hint": "Total initial parent $N_0 = N_p + N_d$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 96\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"212\" height=\"46\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"120\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Rock Dating (Parent N_p, Daughter N_d):</text>\n<text x=\"120\" y=\"48\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">t = (T₁/₂ / ln2) · ln(1 + N_d / N_p)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\frac{N_0}{N_p} = 1 + \\frac{N_d}{N_p} \\implies t = \\frac{T_{1/2}}{\\ln 2}\\ln\\left(1 + \\frac{N_d}{N_p}\\right)$$</div>",
+      "yaadRakhna": "Example: $N_p : N_d = 1 : 7 \\implies N_0 / N_p = 8 = 2^3 \\implies t = \\mathbf{3\\,T_{1/2}}$ (2 second mein solve)!"
+    },
+    {
+      "id": "nuc-19",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Counting α and β⁻ Decays",
+      "type": "formula",
+      "prompt": "$^{A_1}_{Z_1}X \\to {}^{A_2}_{Z_2}Y$ mein kitne $\\alpha$ aur kitne $\\beta^-$ particles emit hue?",
+      "hint": "Pehle $\\Delta A$ se $n_\\alpha$ nikalo (kyunki $\\beta$ se $A$ nahi badalta!), phir $Z$ balance karo!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$n_\\alpha = \\frac{A_1 - A_2}{4}, \\qquad n_{\\beta^-} = 2n_\\alpha - (Z_1 - Z_2)$$</div>",
+      "yaadRakhna": "Check: $Z_2 = Z_1 - 2n_\\alpha + n_{\\beta^-}$ — 100% foolproof!"
+    },
+    {
+      "id": "nuc-20",
+      "chapterId": "nuclei-radioactivity",
+      "topic": "Isotopes, Isobars, Isotones & Mirror Nuclei",
+      "type": "trap",
+      "prompt": "Isotopes, Isobars, Isotones aur Mirror Nuclei ka 1-line distinction?",
+      "hint": "P = Protons (IsotoPes), N = Neutrons (IsotoNes), A = Isobars!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• IsotoPes:</strong> Same $Z$ (protons) &nbsp;|&nbsp; <strong>Isobars:</strong> Same $A$ &nbsp;|&nbsp; <strong>IsotoNes:</strong> Same $N = A - Z$.</p><p><strong>• Mirror Nuclei:</strong> Same $A$, with $Z$ &amp; $N$ swapped (e.g. $^3_1\\text{H}$ &amp; $^3_2\\text{He}$).</p></div>",
+      "yaadRakhna": "1 $\\alpha$ + 2 $\\beta^-$ decay ke baad parent ka <strong>Isotope</strong> ($Z$ same, $A-4$) banta hai!"
+    },
+    {
+      "id": "sem-01",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Energy Bands — Metals, Semi & Insulators",
+      "type": "formula",
+      "prompt": "Conductors, Semiconductors aur Insulators ka Band Gap $E_g$? Si, Ge aur Diamond ke exact $E_g$?",
+      "hint": "Si = $1.1\\text{ eV}$, Ge = $0.7\\text{ eV}$, Diamond = $5.4\\text{ eV}$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"16\" y=\"16\" width=\"54\" height=\"22\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n<rect x=\"16\" y=\"34\" width=\"54\" height=\"22\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/>\n<text x=\"43\" y=\"72\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Metal (0)</text>\n\n<rect x=\"96\" y=\"12\" width=\"54\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n<rect x=\"96\" y=\"44\" width=\"54\" height=\"20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/>\n<text x=\"123\" y=\"41\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">&lt;3 eV</text>\n<text x=\"123\" y=\"76\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Semi (Si 1.1)</text>\n\n<rect x=\"176\" y=\"8\" width=\"54\" height=\"16\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n<rect x=\"176\" y=\"48\" width=\"54\" height=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.4\"/>\n<text x=\"203\" y=\"40\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">&gt;3 eV</text>\n<text x=\"203\" y=\"76\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Insulator</text>\n</svg></div><p><strong>•</strong> Conductors: $E_g = 0$ (overlap) | Semiconductors: $E_g < 3\\text{ eV}$ (Si $1.1$, Ge $0.7\\text{ eV}$) | Insulators: $E_g > 3\\text{ eV}$.</p>",
+      "yaadRakhna": "$T = 0\\text{ K}$ par pure semiconductor ek <strong>perfect insulator</strong> ki tarah behave karta hai!"
+    },
+    {
+      "id": "sem-02",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Intrinsic vs n-Type vs p-Type (Table)",
+      "type": "formula",
+      "prompt": "Intrinsic, n-type aur p-type semiconductors — Dopants, Majority carriers, aur Mass Action Law?",
+      "hint": "Mass action law $n_e n_h = n_i^2$ sabhi mein thermal equilibrium par valid!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.85em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Type</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Dopant</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Carriers</th></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Intrinsic</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Pure Si / Ge</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$n_e = n_h = n_i$</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>n-type</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Pentavalent (P, As, Sb)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$n_e \\gg n_h$ ($n_e \\approx N_d$)</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>p-type</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Trivalent (B, Al, In)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">$n_h \\gg n_e$ ($n_h \\approx N_a$)</td></tr></table><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Mass Action Law:</strong> $n_e n_h = n_i^2$</div>",
+      "yaadRakhna": "Donor level $E_d$ conduction band ke just niche (~$0.05\\text{ eV}$); Acceptor level $E_a$ valence band ke just upar!"
+    },
+    {
+      "id": "sem-03",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Conductivity & Electrical Neutrality Trap",
+      "type": "formula",
+      "prompt": "Semiconductor ki Conductivity $\\sigma$ ka formula? Kya n-type negatively charged aur p-type positively charged hota hai?",
+      "hint": "Dono n-type aur p-type electrically NEUTRAL hote hain!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$\\sigma = e(n_e \\mu_e + n_h \\mu_h), \\qquad I = I_e + I_h \\quad (\\mu_e > \\mu_h)$$</div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Trap:</strong> Neutral atoms dope kiye hain $\\implies$ dono <strong>n-type aur p-type 100% ELECTRICALLY NEUTRAL</strong> hote hain!</div>",
+      "yaadRakhna": "Electrons ki mobility holes se zyada ($\\mu_e > \\mu_h$) hoti hai $\\implies$ n-type same doping par zyada conductive hota hai!"
+    },
+    {
+      "id": "sem-04",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "p-n Junction — Diffusion, Drift & Barrier",
+      "type": "formula",
+      "prompt": "Unbiased p-n junction mein Diffusion vs Drift current, Depletion layer ions, aur Barrier Electric Field direction?",
+      "hint": "Equilibrium pe $I_{\\text{diffusion}} = I_{\\text{drift}} \\implies I_{\\text{net}} = 0$; $E_{\\text{barrier}}$ is $n \\to p$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 104\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"24\" y=\"18\" width=\"76\" height=\"40\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<rect x=\"100\" y=\"18\" width=\"40\" height=\"40\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n<rect x=\"140\" y=\"18\" width=\"76\" height=\"40\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.6\"/>\n<text x=\"62\" y=\"42\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">p (holes)</text>\n<text x=\"178\" y=\"42\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"10\" font-weight=\"700\">n (e⁻)</text>\n<text x=\"120\" y=\"42\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">- | +</text>\n<text x=\"120\" y=\"73\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">E_barrier: n → p  |  V_b: Si 0.7V, Ge 0.3V</text>\n</svg></div><p><strong>•</strong> Diffusion (majority: $p\\to n$) = Drift (minority: $n\\to p$) at equilibrium. Depletion layer mein sirf <strong>immobile ions</strong> hote hain (free carriers nahi!).</p>",
+      "yaadRakhna": "Barrier potential $V_b$: Si $\\approx 0.7\\text{ V}$, Ge $\\approx 0.3\\text{ V}$; barrier field $E = V_b / w \\sim 10^5\\text{ V/m}$!"
+    },
+    {
+      "id": "sem-05",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Forward Bias vs Reverse Bias & V-I Curve",
+      "type": "formula",
+      "prompt": "Forward Bias ($p$ to $+$) vs Reverse Bias ($p$ to $-$) mein Depletion Width, Barrier Height, Current order &amp; V-I graph?",
+      "hint": "Forward = thin barrier, mA majority current; Reverse = wide barrier, μA minority current!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 118\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"20\" y1=\"54\" x2=\"216\" y2=\"54\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<line x1=\"118\" y1=\"10\" x2=\"118\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n<path d=\"M 118 54 L 146 54 Q 162 52 174 14\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.2\"/>\n<path d=\"M 118 54 L 54 58 L 46 84\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"178\" y=\"24\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Fwd (mA)</text>\n<text x=\"68\" y=\"76\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">V_br (μA)</text>\n<text x=\"146\" y=\"67\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">V_knee</text>\n</svg></div><p><strong>• Forward:</strong> $w \\downarrow$, $V_b \\to V_b - V$, large current (<strong>mA</strong>, majority) after knee voltage.</p><p><strong>• Reverse:</strong> $w \\uparrow$, $V_b \\to V_b + V$, tiny saturation current (<strong>$\\mu$A</strong>, minority) till breakdown $V_{\\text{br}}$.</p>",
+      "yaadRakhna": "Dynamic resistance $r_d = \\frac{\\Delta V}{\\Delta I}$ (Forward: ~10–100 $\\Omega$; Reverse: ~$\\text{M}\\Omega$)."
+    },
+    {
+      "id": "sem-06",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Diode Circuit Analysis (Ideal vs Real)",
+      "type": "process",
+      "prompt": "Multi-diode circuit mein current kaise nikalein (Ideal vs $0.7\\text{ V}$ Silicon diode)?",
+      "hint": "Pehle $V_p$ aur $V_n$ compare karo: $V_p > V_n \\implies$ ON, $V_p < V_n \\implies$ OFF!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Fwd (V_p &gt; V_n)</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Ideal: SHORT wire</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Rev (V_p &lt; V_n)</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">Ideal: OPEN switch</text>\n</svg></div><p><strong>1.</strong> Ideal Forward $\\to$ <strong>Short wire ($R=0$)</strong>; Ideal Reverse $\\to$ <strong>Open switch ($I=0$)</strong>.</p><p><strong>2.</strong> Real Si diode ON $\\to$ replace with <strong>$0.7\\text{ V}$ opposing battery</strong> ($+$ on $p$, $-$ on $n$) + $r_f$.</p>",
+      "yaadRakhna": "Hamesha check karo ki assumption ke baad ON diode mein current $p \\to n$ hi flow ho raha hai!"
+    },
+    {
+      "id": "sem-07",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Half-Wave vs Full-Wave / Bridge Rectifier",
+      "type": "formula",
+      "prompt": "Half-wave vs Center-Tap Full-wave vs Bridge Rectifier — Diodes, Output Ripple Frequency $f_{\\text{out}}$ aur Efficiency?",
+      "hint": "Full-wave ki output frequency input ki DOUBLE ($2f$) hoti hai!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"10\" width=\"106\" height=\"54\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"29\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Half-Wave (1 D)</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">f_out = f | η = 40.6%</text>\n\n<rect x=\"130\" y=\"10\" width=\"106\" height=\"54\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"29\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Full (2 CT / 4 Br)</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">f_out = 2f | η = 81.2%</text>\n</svg></div><p><strong>•</strong> Half-wave: 1 diode, $f_{\\text{out}} = f$, $\\eta = 40.6\\%$ | Full-wave: 2 (center-tap) or 4 (bridge), $f_{\\text{out}} = \\mathbf{2f}$, $\\eta = 81.2\\%$.</p>",
+      "yaadRakhna": "Rectifier AC ko pulsating DC mein badalta hai; pure DC ke liye capacitor filter lagate hain!"
+    },
+    {
+      "id": "sem-08",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Zener Diode as Voltage Regulator",
+      "type": "formula",
+      "prompt": "Zener Voltage Regulator ($V_{\\text{in}}, R_S, V_Z, R_L$) mein Zener current $I_Z$ aur working check?",
+      "hint": "Pehle Zener hata ke $V_L$ check karo: agar $V_L \\ge V_Z$ tabhi Zener ON (breakdown) hoga!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 108\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<line x1=\"16\" y1=\"22\" x2=\"54\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<rect x=\"54\" y=\"14\" width=\"38\" height=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"2\"/>\n<text x=\"73\" y=\"26\" text-anchor=\"middle\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">R_S</text>\n<line x1=\"92\" y1=\"22\" x2=\"196\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<line x1=\"16\" y1=\"62\" x2=\"196\" y2=\"62\" stroke=\"#1e293b\" stroke-width=\"1.6\"/>\n<line x1=\"126\" y1=\"22\" x2=\"126\" y2=\"62\" stroke=\"#dc2626\" stroke-width=\"2.2\"/>\n<text x=\"114\" y=\"45\" text-anchor=\"end\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">V_Z</text>\n<rect x=\"184\" y=\"30\" width=\"24\" height=\"24\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"2\"/>\n<text x=\"196\" y=\"45\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">R_L</text>\n<text x=\"125\" y=\"79\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">I_S = (V_in - V_Z)/R_S = I_Z + I_L</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$I_S = \\frac{V_{\\text{in}} - V_Z}{R_S}, \\qquad I_L = \\frac{V_Z}{R_L}, \\qquad I_Z = I_S - I_L \\quad (\\text{need } I_Z \\ge 0)$$</div>",
+      "yaadRakhna": "Trap: agar Zener open karne par $V_{\\text{open}} = V_{\\text{in}}\\frac{R_L}{R_S+R_L} < V_Z$ aaye, toh Zener <strong>OFF ($I_Z = 0$)</strong> hai!"
+    },
+    {
+      "id": "sem-09",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Photodiode, LED & Solar Cell (Table)",
+      "type": "trap",
+      "prompt": "Photodiode, LED aur Solar Cell — Biasing, V-I Quadrant aur Energy Conversion?",
+      "hint": "LED = Forward; Photodiode = Reverse; Solar Cell = Unbiased (4th quadrant)!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.85em;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Device</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Biasing</th><th style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Key Point</th></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>LED</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Forward (1st Q)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Elec $\\to$ Light (GaAsP, $E_g \\ge 1.8\\text{ eV}$)</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Photodiode</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Reverse (3rd Q)</td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Detects light ($I_{\\text{rev}} \\propto$ Intensity)</td></tr><tr><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Solar Cell</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\"><strong>Unbiased (4th Q)</strong></td><td style=\"padding:3px 5px;border:1px solid #cbd5e1;\">Generates EMF ($E_g \\approx 1.5\\text{ eV}$ ideal: Si/GaAs)</td></tr></table>",
+      "yaadRakhna": "Solar cell <strong>4th quadrant</strong> mein operate hota hai kyunki woh current draw nahi karta, load ko SUPPLY karta hai!"
+    },
+    {
+      "id": "sem-10",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Basic Logic Gates (OR, AND, NOT)",
+      "type": "formula",
+      "prompt": "OR, AND aur NOT gates ke Boolean expressions aur 1-line trigger rules?",
+      "hint": "OR = koi bhi 1 $\\to$ 1; AND = sab 1 $\\to$ 1; NOT = invert!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"12\" y=\"12\" width=\"68\" height=\"50\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"46\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">OR</text>\n<text x=\"46\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Y = A + B</text>\n\n<rect x=\"91\" y=\"12\" width=\"68\" height=\"50\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"125\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"10\" font-weight=\"700\">AND</text>\n<text x=\"125\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Y = A · B</text>\n\n<rect x=\"170\" y=\"12\" width=\"68\" height=\"50\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"204\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"10\" font-weight=\"700\">NOT</text>\n<text x=\"204\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Y = Ā</text>\n</svg></div><p><strong>•</strong> OR ($A+B$): 0 only when $(0,0)$ | AND ($A\\cdot B$): 1 only when $(1,1)$ | NOT ($\\bar{A}$): flips 0 $\\leftrightarrow$ 1.</p>",
+      "yaadRakhna": "Binary rules: $1 + 1 = 1$ (NOT 2!), $1 \\cdot 0 = 0$."
+    },
+    {
+      "id": "sem-11",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Universal Gates (NAND & NOR)",
+      "type": "formula",
+      "prompt": "NAND aur NOR ko Universal Gates kyun kehte hain? Sirf NAND se NOT, AND, OR kaise banate hain?",
+      "hint": "Shorted inputs NAND/NOR = NOT gate!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 102\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"10\" width=\"106\" height=\"56\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"29\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">NAND: (A·B)'</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">0 ONLY if 1,1</text>\n\n<rect x=\"130\" y=\"10\" width=\"106\" height=\"56\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"29\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"10\" font-weight=\"700\">NOR: (A+B)'</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">1 ONLY if 0,0</text>\n</svg></div><p><strong>• Using NAND only:</strong> NOT = 1 NAND (tied inputs) | AND = 2 NANDs | OR = 3 NANDs (invert inputs + NAND).</p><p><strong>• Using NOR only:</strong> NOT = 1 NOR (tied) | OR = 2 NORs | AND = 3 NORs.</p>",
+      "yaadRakhna": "JEE Main ka favorite circuit: 2 tied NANDs (NOT) feeding into 1 NAND = <strong>OR gate</strong>! (De Morgan: $\\overline{\\bar{A}\\cdot\\bar{B}} = A + B$!)."
+    },
+    {
+      "id": "sem-12",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "XOR & XNOR Gates",
+      "type": "formula",
+      "prompt": "XOR ($A\\oplus B$) aur XNOR ($A\\odot B$) ke Boolean expressions aur instant truth rule?",
+      "hint": "XOR = different inputs pe 1; XNOR = same inputs pe 1!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 100\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"10\" width=\"106\" height=\"54\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"29\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"10\" font-weight=\"700\">XOR (A ⊕ B)</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">1 if DIFF (0,1 or 1,0)</text>\n\n<rect x=\"130\" y=\"10\" width=\"106\" height=\"54\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"29\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"10\" font-weight=\"700\">XNOR (A ⊙ B)</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">1 if SAME (0,0 or 1,1)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\">$$A \\oplus B = \\bar{A}B + A\\bar{B}, \\qquad A \\odot B = \\overline{A \\oplus B} = AB + \\bar{A}\\bar{B}$$</div>",
+      "yaadRakhna": "Minimum NAND gates to make XOR = <strong>4</strong>; XNOR = <strong>5</strong>."
+    },
+    {
+      "id": "sem-13",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "De Morgan's Laws & Bubble Pushing",
+      "type": "formula",
+      "prompt": "De Morgan's Laws kya hain, aur unse complex gate circuits ko 5 second mein kaise simplify karein?",
+      "hint": "'Break the bar, change the sign' ($\\overline{A+B} = \\bar{A}\\cdot\\bar{B}$ aur $\\overline{A\\cdot B} = \\bar{A}+\\bar{B}$)!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"10\" width=\"222\" height=\"52\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.5\" rx=\"6\"/>\n<text x=\"125\" y=\"29\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"10\" font-weight=\"700\">De Morgan: (A + B)' = A' · B'   |   (A · B)' = A' + B'</text>\n<text x=\"125\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\" font-weight=\"700\">\"Break the bar, change the sign!\" (Bubble push!)</text>\n</svg></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><strong>Bubble-Pushing Shortcut:</strong> Bubbled-AND ($\\bar{A}\\cdot\\bar{B}$) $\\equiv$ <strong>NOR</strong> &nbsp;|&nbsp; Bubbled-OR ($\\bar{A}+\\bar{B}$) $\\equiv$ <strong>NAND</strong>!</div>",
+      "yaadRakhna": "Do bubbles ek wire par cancel ho jate hain ($\\overline{\\bar{A}} = A$)!"
+    },
+    {
+      "id": "sem-14",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Boolean Algebra Simplification Tricks",
+      "type": "formula",
+      "prompt": "Gate expression simplify karne ke 5 fastest Boolean identities?",
+      "hint": "Absorption $A + AB = A$ aur $A + \\bar{A}B = A + B$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>•</strong> $A + A = A$, &nbsp; $A\\cdot A = A$, &nbsp; $A + \\bar{A} = 1$, &nbsp; $A\\cdot\\bar{A} = 0$</p><p><strong>•</strong> $A + AB = A$, &nbsp; $A(A+B) = A$, &nbsp; $A + \\bar{A}B = \\mathbf{A + B}$</p></div>",
+      "yaadRakhna": "Agar circuit tough lage toh bas 4 inputs $(00, 01, 10, 11)$ daal ke Truth Table check kar lo — 100% foolproof!"
+    },
+    {
+      "id": "sem-15",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Diode-Resistor OR & AND Gate Circuits",
+      "type": "process",
+      "prompt": "2 Diodes + 1 Resistor circuit dekh kar turant kaise pehchanein ki woh OR gate hai ya AND gate?",
+      "hint": "Resistor grounded + diodes forward to output = OR; Resistor to $+5\\text{ V}$ + diodes pointing back = AND!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Diodes → R to GND</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">OR Gate</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Diodes ← R to +V_cc</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"10\" font-weight=\"700\">AND Gate</text>\n</svg></div><p><strong>•</strong> Diodes point toward $Y$ (with $R$ to GND): koi bhi input $5\\text{ V}$ $\\to Y = 5\\text{ V}$ (<strong>OR</strong>).</p><p><strong>•</strong> Diodes point toward inputs (with $R$ to $+5\\text{ V}$): koi bhi input $0\\text{ V}$ $\\to Y = 0\\text{ V}$ (<strong>AND</strong>).</p>",
+      "yaadRakhna": "Bina ratte bhi 2 second mein $(0,0), (0,1), (1,1)$ check kar lo — kabhi galat nahi hoga!"
+    },
+    {
+      "id": "sem-16",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Waveform Timing Diagrams (Logic Gates)",
+      "type": "process",
+      "prompt": "Time-varying square wave inputs $A(t), B(t)$ diye hon toh output waveform $Y(t)$ bina galti kaise nikalein?",
+      "hint": "Har vertical transition line par time slices banao aur $(A, B)$ likh ke $Y$ check karo!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 106\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<polyline points=\"20,24 68,24 68,12 128,12 128,24 188,24 188,12 228,12\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/>\n<text x=\"12\" y=\"22\" text-anchor=\"end\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">A</text>\n<polyline points=\"20,48 98,48 98,36 158,36 158,48 228,48\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.8\"/>\n<text x=\"12\" y=\"46\" text-anchor=\"end\" fill=\"#b45309\" font-size=\"9.5\" font-weight=\"700\">B</text>\n<polyline points=\"20,72 98,72 98,60 128,60 128,72 228,72\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<text x=\"12\" y=\"70\" text-anchor=\"end\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">A·B</text>\n</svg></div><p><strong>1.</strong> Time axis ko $t_1, t_2, t_3\\dots$ intervals mein baanto.</p><p><strong>2.</strong> Har interval mein $(A, B)$ pair read karo (High = 1, Low = 0) aur gate ka output plot kar do.</p>",
+      "yaadRakhna": "Option elimination trick: sirf pehle 2 intervals check karte hi 3 options eliminate ho jate hain!"
+    },
+    {
+      "id": "sem-17",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Depletion Width w — Doping & Bias Trap",
+      "type": "trap",
+      "prompt": "p-n junction ki Depletion Layer Width $w$ — (1) Heavy doping aur (2) Reverse bias se badhti hai ya ghatti hai?",
+      "hint": "Heavy doping $\\implies$ THIN layer (kam width mein hi sufficient ions mil jate hain!)!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Heavy Doping $\\uparrow$:</strong> $w$ <strong>DECREASES</strong> (thin!).</p><p><strong>• Reverse Bias $\\uparrow$:</strong> $w$ <strong>INCREASES</strong> (wide!) | <strong>Forward Bias $\\uparrow$:</strong> $w$ <strong>DECREASES</strong>.</p></div>",
+      "yaadRakhna": "Isliye Zener diode ko heavily dope karte hain taaki $w$ bahut patla ho $\\implies$ high electric field $E = V/w$!"
+    },
+    {
+      "id": "sem-18",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Zener vs Avalanche Breakdown",
+      "type": "formula",
+      "prompt": "Zener Breakdown vs Avalanche Breakdown mein kya difference hai (Doping, Voltage, Mechanism)?",
+      "hint": "Zener: heavy doping, $< 6\\text{ V}$, direct field bond-breaking; Avalanche: light doping, $> 6\\text{ V}$, impact ionization!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 282 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"14\" y=\"12\" width=\"106\" height=\"48\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"67\" y=\"31\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"9.5\" font-weight=\"700\">Zener (&lt;6V)</text>\n<text x=\"67\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Heavy dope, thin w</text>\n\n<rect x=\"130\" y=\"12\" width=\"106\" height=\"48\" fill=\"#fef3c7\" stroke=\"#dc2626\" stroke-width=\"1.5\" rx=\"5\"/>\n<text x=\"183\" y=\"31\" text-anchor=\"middle\" fill=\"#dc2626\" font-size=\"9.5\" font-weight=\"700\">Avalanche (&gt;6V)</text>\n<text x=\"183\" y=\"49\" text-anchor=\"middle\" fill=\"#1e293b\" font-size=\"9.5\">Light dope, collisions</text>\n</svg></div><p><strong>• Zener:</strong> Heavy doping, thin $w$, high $E$ pulls electrons out of covalent bonds ($V_Z < 6\\text{ V}$).</p><p><strong>• Avalanche:</strong> Light doping, wide $w$, accelerated carriers collide &amp; multiply ($V > 6\\text{ V}$).</p>",
+      "yaadRakhna": "Dono breakdowns reversible (non-destructive) hote hain jab tak current series resistor $R_S$ se limit kiya jaye!"
+    },
+    {
+      "id": "sem-19",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Capacitor Filter in Rectifier",
+      "type": "formula",
+      "prompt": "Rectifier output ko smooth DC banane ke liye Capacitor Filter kaise connect karte hain aur $RC$ kaisa hona chahiye?",
+      "hint": "Load $R_L$ ke PARALLEL mein bada capacitor $C$ lagao taaki $R_L C \\gg T$!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:8px auto;max-width:500px;box-shadow:0 1px 2px rgba(15,23,42,0.04);\"><svg viewBox=\"-16 -12 272 98\" style=\"display:block;width:100%;max-width:476px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif;\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M 24 56 Q 48 16 72 56 Q 96 16 120 56 Q 144 16 168 56\" fill=\"none\" stroke=\"#64748b\" stroke-dasharray=\"3,2\" stroke-width=\"1.5\"/>\n<path d=\"M 48 26 L 86 34 L 96 26 L 134 34 L 144 26 L 182 34\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.4\"/>\n<text x=\"120\" y=\"70\" text-anchor=\"middle\" fill=\"#15803d\" font-size=\"9.5\" font-weight=\"700\">Shunt Capacitor Filter (large RC → smooth DC!)</text>\n</svg></div><p><strong>•</strong> Capacitor peak voltage tak charge hota hai aur beech mein slow discharge ($R_L C \\gg T$) hokar AC ripples bypass kar deta hai.</p>",
+      "yaadRakhna": "Capacitor AC ripples ke liye low reactance ($X_C = 1/\\omega C$) aur DC ke liye open ($X_C = \\infty$) hota hai!"
+    },
+    {
+      "id": "sem-20",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "LED Band Gap & Material Trap",
+      "type": "trap",
+      "prompt": "Visible LED banane ke liye Si ($1.1\\text{ eV}$) ya Ge ($0.7\\text{ eV}$) kyun use NAHI karte?",
+      "hint": "Visible light ke liye $E_g \\in [1.8, 3.0]\\text{ eV}$ chahiye — Si/Ge sirf Infrared emit karte hain!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Condition:</strong> Visible light ($4000\\text{--}7000\\text{\\AA}$) ke liye $E_g \\in \\mathbf{[1.8, 3.0]\\text{ eV}}$ chahiye!</p><p><strong>• Material:</strong> Direct band-gap compound semiconductors like <strong>GaAsP</strong> (NOT Si/Ge!).</p></div>",
+      "yaadRakhna": "Formula: $E_g \\approx \\frac{12400}{\\lambda(\\text{\\AA})}\\text{ eV}$ — JEE Main mein LED $\\lambda$ se $E_g$ nikalne ka direct question aata hai!"
+    },
+    {
+      "id": "sem-21",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "Why Photodiode is Used in Reverse Bias",
+      "type": "trap",
+      "prompt": "Photodiode ko Forward bias ki jagah hamesha REVERSE bias mein kyun operate karte hain?",
+      "hint": "Reverse mein dark current ($\\mu$A) bahut chhota hota hai $\\implies$ light padne par FRACTIONAL change bahut bada aur clearly measurable hota hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Reason:</strong> Light se $\\Delta n = \\Delta p$ equal bante hain. Reverse bias mein minority current ($\\mu$A) bahut chhota hota hai $\\implies$ <strong>fractional change $\\frac{\\Delta I}{I}$</strong> forward bias (mA) ke mukable bahut bada hota hai!</p></div>",
+      "yaadRakhna": "NCERT ka sabse famous assertion-reason question!"
+    },
+    {
+      "id": "sem-22",
+      "chapterId": "semiconductors-logic-gates",
+      "topic": "All 7 Logic Gates (Master Truth Table)",
+      "type": "formula",
+      "prompt": "Sabhi 7 Logic Gates (OR, AND, NOR, NAND, XOR, XNOR) ka 1-glance Truth Table for $(00, 01, 10, 11)$?",
+      "hint": "Exam se 2 minute pehle dekhne wala master table!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.84em;text-align:center;\"><tr style=\"background:#e2e8f0;\"><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">A,B</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">OR</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">AND</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">NOR</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">NAND</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">XOR</th><th style=\"padding:2px 4px;border:1px solid #cbd5e1;\">XNOR</th></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>0,0</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;color:#15803d;\"><strong>1</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">1</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">1</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>0,1</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">1</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">1</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;color:#15803d;\"><strong>1</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>1,0</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">1</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">1</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;color:#15803d;\"><strong>1</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td></tr><tr><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\"><strong>1,1</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">1</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;color:#15803d;\"><strong>1</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;color:#dc2626;\"><strong>0</strong></td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">0</td><td style=\"padding:2px 4px;border:1px solid #cbd5e1;\">1</td></tr></table>",
+      "yaadRakhna": "JEE Main mein Logic Gate ka ek 4-mark question lagbhag 100% guaranteed hota hai!"
+    }
+  ]
+}
