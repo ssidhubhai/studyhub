@@ -174,6 +174,9 @@ import {
   TOUR_VERSION,
   TOUR_STORAGE_KEY,
   TOUR_SLIDE_COUNT,
+  GUIDE_PHASES,
+  clampTourSlideIndex,
+  getGuidePhaseForStep,
   hasSeenOnboardingTour,
   markOnboardingTourSeen,
   shouldShowOnboardingBanner,
@@ -4028,7 +4031,7 @@ test('isFullMockTest routes Full Mocks to forensic report and chapter drills / K
   assert.equal(isFullMockTest(undefined), false);
 });
 
-test('onboarding banner shows for first-time users and permanently hides after finishing Slide 6 or clicking × / Skip', () => {
+test('onboarding banner shows for first-time users and permanently hides after finishing final step or clicking × / Skip', () => {
   const store = new Map<string, string>();
   const mockStorage = {
     getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
@@ -4039,7 +4042,7 @@ test('onboarding banner shows for first-time users and permanently hides after f
 
   assert.equal(TOUR_VERSION, 'v1');
   assert.equal(TOUR_STORAGE_KEY, 'studyhub_tour_seen');
-  assert.equal(TOUR_SLIDE_COUNT, 6);
+  assert.equal(TOUR_SLIDE_COUNT, 9);
   assert.equal(hasSeenOnboardingTour(mockStorage), false);
 
   // First-time user on Home root sees the soft banner
@@ -4100,7 +4103,7 @@ test('onboarding banner shows for first-time users and permanently hides after f
   assert.equal(opened.isOpen, true);
   assert.equal(opened.slideIndex, 0);
 
-  const completed = closeOnboardingTour({ ...opened, slideIndex: 5 }, 'complete');
+  const completed = closeOnboardingTour({ ...opened, slideIndex: 8 }, 'complete');
   assert.equal(completed.isOpen, false);
   assert.equal(completed.bannerVisible, false);
   assert.equal(completed.tourSeenVersion, 'v1');
@@ -4165,4 +4168,33 @@ test('replaying visual guide via navbar ? works without re-enabling the Home ban
   const payload = buildOnboardingPreferencePayload('v1', '2026-12-30T00:00:00.000Z');
   assert.deepEqual(normalizeOnboardingPreference({ ...payload }), payload);
   assert.equal(normalizeOnboardingPreference({ tourSeenVersion: '' }), null);
+});
+
+test('pro 9-step Hinglish visual guide maps phases cleanly, clamps 0..8, and uses existing screenshots', () => {
+  assert.equal(TOUR_SLIDE_COUNT, 9);
+  assert.equal(GUIDE_PHASES.length, 3);
+  assert.equal(clampTourSlideIndex(-3), 0);
+  assert.equal(clampTourSlideIndex(0), 0);
+  assert.equal(clampTourSlideIndex(4), 4);
+  assert.equal(clampTourSlideIndex(8), 8);
+  assert.equal(clampTourSlideIndex(99), 8);
+
+  assert.equal(getGuidePhaseForStep(0).id, 'start');
+  assert.equal(getGuidePhaseForStep(2).id, 'start');
+  assert.equal(getGuidePhaseForStep(3).id, 'results');
+  assert.equal(getGuidePhaseForStep(6).id, 'results');
+  assert.equal(getGuidePhaseForStep(7).id, 'revision');
+  assert.equal(getGuidePhaseForStep(8).id, 'revision');
+
+  // Verify every referenced screenshot in OnboardingTour.tsx exists in public/
+  const tourPath = path.resolve(process.cwd(), 'src/components/OnboardingTour.tsx');
+  const tourSource = fs.readFileSync(tourPath, 'utf8');
+  assert.equal(/smart\s+mentor/i.test(tourSource), false, 'OnboardingTour must not mention Smart Mentor');
+
+  const shotMatches = [...tourSource.matchAll(/src:\s*'(\/assets\/guide\/[^']+)'/g)].map((m) => m[1]);
+  assert.ok(shotMatches.length >= 13, `expected >=13 guide screenshots, got ${shotMatches.length}`);
+  for (const shotUrl of shotMatches) {
+    const filePath = path.resolve(process.cwd(), 'public', shotUrl.replace(/^\//, ''));
+    assert.equal(fs.existsSync(filePath), true, `missing guide screenshot: ${shotUrl}`);
+  }
 });

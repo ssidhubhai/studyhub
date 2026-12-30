@@ -1,7 +1,28 @@
 export const TOUR_VERSION = 'v1';
 export const TOUR_STORAGE_KEY = 'studyhub_tour_seen';
 export const ONBOARDING_PREF_DOC_ID = 'onboarding';
-export const TOUR_SLIDE_COUNT = 6;
+export const TOUR_SLIDE_COUNT = 9;
+
+export interface GuidePhaseMeta {
+  id: 'start' | 'results' | 'revision';
+  label: string;
+  startIndex: number;
+  endIndex: number;
+}
+
+export const GUIDE_PHASES: readonly GuidePhaseMeta[] = [
+  { id: 'start', label: '1. Start & Exam', startIndex: 0, endIndex: 2 },
+  { id: 'results', label: '2. Full-Mock Result', startIndex: 3, endIndex: 6 },
+  { id: 'revision', label: '3. Revision Loop', startIndex: 7, endIndex: 8 },
+] as const;
+
+export function getGuidePhaseForStep(index: number): GuidePhaseMeta {
+  const clamped = clampTourSlideIndex(index, TOUR_SLIDE_COUNT);
+  return (
+    GUIDE_PHASES.find((phase) => clamped >= phase.startIndex && clamped <= phase.endIndex) ??
+    GUIDE_PHASES[0]
+  );
+}
 
 export type FocusSurfaceKind =
   | 'home'
