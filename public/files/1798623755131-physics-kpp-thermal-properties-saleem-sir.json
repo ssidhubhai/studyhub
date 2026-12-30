@@ -1,0 +1,844 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "lakshya-jee-2027-kpp-thermal-properties-of-matter-saleem-sir",
+  "title": "Final Revision KPP — Thermal Properties of Matter (Saleem Sir)",
+  "subtitle": "Lakshya JEE 2027 • 53 Qs (45 MCQ + 8 Numerical) • 39 Verified YT Links",
+  "subject": "Physics",
+  "folder": "Physics/KPPs & Drills",
+  "tags": [
+    "Thermal Properties of Matter",
+    "KPP",
+    "Saleem Sir",
+    "Lakshya JEE 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 105,
+    "defaultPerQuestionTimeSec": 120,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Multiple Choice Questions"
+    },
+    {
+      "id": "sec-2",
+      "name": "Numerical Value Questions"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Which of the following figures represents the relation between Celsius ($C$) and Fahrenheit ($F$) temperatures?</p>",
+      "options": [
+        "<img src='data:image/webp;base64,UklGRn4FAABXRUJQVlA4IHIFAAAQJQCdASq2AL8APlUqkkYjoqGhI3VZ+HAKiWlu4XKRG/PDaw/kPCHwg+YfaX1HMYdZv7DfhfyE/Jb8Zdh+1/5eb29Mf/H9zB6Jd6j9uPEA8Sn7F6gH5m/1X3HfEd9C+cH8u/zH/b9wf9Vf+B6pPrB/aL2GP1qHxD7QLlCYrPvKoiFmZmZmWYCTcnL/xEREREOAZ8EgzMyo2gKhXlyKdgyEzMzLPWUbUxeogT8ru7u7tt1XuBzjjf9K7u7gLG8rfPWaoHOSDyScUPQPdNzyXzbzbdnmg3zO8s35yK6hhC8li4BkJfWxXBmT2Q+2VyH6kEx8DGaEgmGs9z3yJhrCUlBknsvitiDL/VbbZw9vikqCvvjyRHk6AnQIk8OoItCkREQ9IEcXF4Sjc7u7u7RbMzMQAAD+/4lp+y15PlXSm8yuEymIE/gjvRvDfpGrkMxZfQcf6A07roVXPmRQ5Re1oNOiN4M/DdQ8ePAZuNJyAXr8P/As365qAA/HR1o628DNG9oQBO+aOFpLc7SZuCz8ybLIaWgAMCXGkHciBIgf/bo0QNfjI//TJ+uDmvAEJ/7Z7+mawl9SZcr8797B1WfVFtIFnaQ2GFAmS8EdYFTGsz9lGV5m3jN80FZMM/x+yXMmb/5+JGuOUm7ym3MN5L3GEITjWaOa40UXa/EEQhW9T6/k0OByyR1TAAQD5ItTpMF70aS7lsTlmChdhX2IiNMXXuwCtAuqG1gAI4NwSWAas8X4IOch/Zw1veNA8w17wJZowF2KINTMLUeZd2SGdLTsqSOt0M6ExfAW2YxlfCQGduav5xhjGN79/3PqktN9amLvSElbChUktQtF1iAV1dof0q5Gxi4rbT5+hS4Fm/JBY/p/S8utnT5GWtVy3CvuGG6yOkymg458+6Au6Tu2t2YPIhTeWboFA5jUKHH4S/4I+etFWrgduPTVaqSgiAUnEJ5kQAzb2fABL3JX8kbZfXUqfoiN8d4PKoLihQMKsm7/0kH1Uc/b0B73QN27fIeLGZHLUa4+Y1fbBhPY6nFuQbtW1vLR3gQ31kcRiHB4jqniqNalkFTxOyebNW3YdpVm6jxLJQiJS9UsxAmNqGIhrp+CfOVRX2v/oQ2iurmfRafrn/+hhEoU2g9g+v32TCkjK91PwX59cEkWxSf5CtZV4HV2fpYwUhTF5WxNDkNQ1os2P0hVPrOcTrt/lx0YpzllAfZq9p9z/5Nm6iNe6IeUFlRCQRVE59J9dTNAVnzkiR5+Sh1sWPpHK/JPbSTSYHMR3zYJmubnlI6RD3oEtBqx6edlpfc550Xlr5t0qpWwFaClfgH/FGnFte8KQPyXpkfJDYNVzzTBSmPuAkNQ00L0puS7/7vTcE5PvXC6qQzus8fgFtexGvybHi7mLJn8lA7p8ebQn3nsSZww2ZdAH9qjaeWN1lwIHcVEKTUX/eNbaAvQ7y6421LlrLZeylCCiuncxkvsaw5kGGdaNxfI63ngJtYzxt0bdv+tJ5R1wwMqGhX5M3eaZpq1HWbpXPW5v3tiSRjvCccZkWQzvvvzRpb2RXxZEalxRQ17kNWJ2l46V7qkdMhaat3IXt7yd1tyTs2GqHTUhA71S05syY3Ti/+o6WxVZRHCXyBAnb/0cUjAprtJz9oL2UKlua8dZ1N0gP5JVowcRpyWJj2LOZgLJvUbDc9H4BX2bWQ4JNp7XatiT4yueEE0fuzjdRLagmliojOTrTYP5XAACZwEmvb47DDdK6yiiLD+ywrNbgdSDl4Pj+I0FWdn/YRGEC4d7ZhZqQ/R/MRj3KE5z8DxZ9W3l71esB0U6PV5QhjgiF71816JMgMkPPh/puRobZ8f/vSOBnU50+QyqkAAAA==' alt='Option diagram' style='max-height:110px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,UklGRqoFAABXRUJQVlA4IJ4FAACwIwCdASqxALoAPlUqkUajoqGhInLqSHAKiWlu4W++AB8AGrmaMv8b1Uuij8yeyecK+w32n8l+QHeG/0b/AflDwIGR+InuV/9d6ofrN4g1AD8q/9j0WP9r/BflL7Pvyf/M/8z3A/5b/TP9r+a/wtetf9mPZC/UUelBwDNP9FYpsYHsYa6dCMUaUblcjBWv5JhmH9mcjXToT5+LrlA/LhLPpDF1WDi/7HP8fiAdtcMhTmrRAb2VdPgn4WZ8KotpHr/mIyPvoeGwJH0o3duY4mXGJvvJi38CSVuJuGrLwA1pg7iWp3OuxX+fGLRR2syow9Ah4JAJHzBae1+7n0GhzwhPV1/JMMqCl7R3ZH9KGoK17qB93FDZ73RymZmZRPmDe7OZ+MBWvaAA/veAKAx5GN1RlZ27drGjZ8V98p8ER4Xh7AQOJBRG5DvA36NT9kcnsc2RNset4KDxOzENnpTwkBBUoNsEBPgBXfhN/Ex+NGEU2OV3KOpaJjqEP38ui9YfvSncu+I3OWn37YePwFEtSyM4pMbVQXmqpB4Ddd9yUrgBGiYi07rvevBVaQAPVQAGW7+JbLA7gGTvNc1szSSE09Rl37gLnyGh+iP3F7B3UptaBvH3tWt96NEzvrvNYgf47bxroMzNkv41wKzFJIkRPw7IL7nIWqKMllp7/kihRWrf1Gfu9d9yPCOjwPPZnsHGAQK5n3nAFRlzJkuUC+gEnec8SM7kR2KhsJXKtF29vTZTZmpelzZ0XC8w/cA+mDI6vO7iWbENtvFagSwy2MrMLgDO6//8Tmljz8n2sAo8xfwUAw/yKfvl3Up84HWpEMWjzLqRiCEJWrCOIumM0IoE+S/8/492EMHR+qEhx/abu5SbsyUX67MSVj6YYEqcn3UwYPmDekZ1NuvH5Nvy0t1bn2wvoWRKV0adNrPGs+KficqZh44CSvEO2+T7bMwl2E1i8X1SwTEGbk7TLdcfmjU8YK034xNxsvpZmqHzcpS6uhYGIi70BmJtQVoSDN2vsqrZGdgvtjr8fDXo18Kq8ZvPa0K0FHd4Abi/+ocsoL6rKjm3u4VU5TTBAoIiP7PbuFt3SeEoUzyQG/PQGPI482KcFjizz/841M9CrGeKBZ5avt7RpnZCu3+8hRc4CrsLoIuMm6J86DYcdk+HvYuLYCCHfG7+2ZAUSUFO285XpJd0IIYvsDJMzXRF7+C99eI1sJKcv1Xv2bwGbKu1LbPXc4SMTrVwR4PJrXBfDxtB15gdUB/c6WCxc+4/nKokbyLBVR0mEHGqyS+xE8dAd2ZASZ+BbnhK/Ccp2x3Qg37av20RWVJ+Ac+xl7xn4EbAVL4/4vCIa3R9WuB1kiE6ZUnreWuxzW/aXwOt0AyKg+B5R0TJXgBVmbGqOpzB+PdW7qYywwGhmI6bA5sPA+jFf9BMC3YjCkNAbqLLWdFy3+fynX+1RYGyvSt8DkFtIY0Kp633bIEJ8heZgaQivAVJg6P+kt9fT/MTsoV9YXf5QN4+IIpMXaWl1AjQZ+YY5p4HocyOJc5t7aJ+pnYlu7WQrhtx6XEVoAsswk/rMQxeYwWjutwLlz3H1SmlT+I/hm+wz6ruD+lL/6cepYDCTv4qHknNoiyTVVCCGZM1B8ZLRXAP6PhUXAx2TetAB4GgHoc1WoJUVOUr6sI7OpHL/+0DRjQLHvlRwECeu4COZoKxpW1zdSQkyvWY1eOa1ubwYt6RTPrLgQfU5Sq6RqH8ab8gKNMzSbI4HcAydqaUjSaYOpGMBAOG0aHWpktsnFUKkT1EtO6PfM/G1qrdsA86/FxzgyDtoRhTg9I/csJ3joGXr0IoRKUnoV25OLABm4OTvSAn23GuibGEPiSGloWhQVvWJ6Vz5XEfReHs+cQ2hyDOsQ1X9PnIs4E4+U0lDIv6QbWjWjwkAAAA' alt='Option diagram' style='max-height:110px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Option diagram' style='max-height:110px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Option diagram' style='max-height:110px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Relating Celsius and Fahrenheit scales:</p>$$\\frac{C}{5} = \\frac{F - 32}{9} \\implies C = \\frac{5}{9}F - \\frac{160}{9}$$<p>This is a straight line with positive slope ($\\frac{5}{9}$) and negative $C$-intercept ($-\\frac{160}{9}$), matching <b>Option B</b>.</p>"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>On the Celsius scale, the temperature of a body increases by $40^\\circ\\text{C}$. The increase in temperature on the Fahrenheit scale is:</p>",
+      "options": [
+        "$70^\\circ\\text{F}$",
+        "$68^\\circ\\text{F}$",
+        "$72^\\circ\\text{F}$",
+        "$75^\\circ\\text{F}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>For temperature intervals:</p>$$\\Delta F = \\frac{9}{5}\\Delta C = \\frac{9}{5} \\times 40 = 72^\\circ\\text{F}$$"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>On a temperature scale &lsquo;X&rsquo;, the boiling point of water is $65^\\circ\\text{X}$ and the freezing point is $-15^\\circ\\text{X}$. Assume that the X scale is linear. The equivalent temperature corresponding to $-95^\\circ\\text{X}$ on the Fahrenheit scale would be:</p>",
+      "options": [
+        "$-63^\\circ\\text{F}$",
+        "$-112^\\circ\\text{F}$",
+        "$-48^\\circ\\text{F}$",
+        "$-148^\\circ\\text{F}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Equating fractional scale readings:</p>$$\\frac{X - \\text{LFP}}{\\text{UFP} - \\text{LFP}} = \\frac{T_F - 32}{212 - 32}$$$$\\frac{-95 - (-15)}{65 - (-15)} = \\frac{T_F - 32}{180} \\implies -1 = \\frac{T_F - 32}{180} \\implies T_F = -148^\\circ\\text{F}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=bk8-StdKCIU"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "<p>A thin rod having a length of $1\\text{ m}$ and area of cross-section $3 \\times 10^{-6}\\text{ m}^2$ is suspended vertically from one end. The rod is cooled from $210^\\circ\\text{C}$ to $160^\\circ\\text{C}$. After cooling, a mass $M$ is attached at the lower end of the rod such that the length of the rod again becomes $1\\text{ m}$. Young's modulus and coefficient of linear expansion of the rod are $2 \\times 10^{11}\\text{ N m}^{-2}$ and $2 \\times 10^{-5}\\text{ K}^{-1}$, respectively. The value of $M$ (in $\\text{kg}$) is ________. (Take $g = 10\\text{ m s}^{-2}$)</p>",
+      "correctAnswer": 60,
+      "tolerance": 0.05,
+      "solutionHtml": "<p>Equating elastic extension under weight $Mg$ to thermal contraction:</p>$$\\frac{MgL}{YA} = L\\alpha\\Delta T \\implies M = \\frac{YA\\alpha\\Delta T}{g}$$$$M = \\frac{2 \\times 10^{11} \\times 3 \\times 10^{-6} \\times 2 \\times 10^{-5} \\times 50}{10} = 60\\text{ kg}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=NlUH1AUo0qo"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The pressure ($P$) and temperature ($T$) relationship of an ideal gas obeys the equation $PT^2 = \\text{constant}$. The volume expansion coefficient of the gas will be:</p>",
+      "options": [
+        "$3T^2$",
+        "$\\dfrac{3}{T^2}$",
+        "$\\dfrac{3}{T^3}$",
+        "$\\dfrac{3}{T}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using $P = nRT/V$ in $PT^2 = \\text{constant}$ gives $V \\propto T^3$:</p>$$\\gamma = \\frac{1}{V}\\frac{dV}{dT} = \\frac{3T^2}{T^3} = \\frac{3}{T}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=X0HjoAYgD6A"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A solid metallic cube having total surface area $24\\text{ m}^2$ is uniformly heated. If its temperature increases by $10^\\circ\\text{C}$, calculate the increase in volume of the cube. (Given: $\\alpha = 5.0 \\times 10^{-4}\\ ^\\circ\\text{C}^{-1}$)</p>",
+      "options": [
+        "$2.4 \\times 10^6\\text{ cm}^3$",
+        "$1.2 \\times 10^5\\text{ cm}^3$",
+        "$6.0 \\times 10^4\\text{ cm}^3$",
+        "$4.8 \\times 10^5\\text{ cm}^3$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>From $6a^2 = 24\\text{ m}^2$, the side length is $a = 2\\text{ m}$ and $V_0 = a^3 = 8\\text{ m}^3$:</p>$$\\Delta V = V_0 (3\\alpha)\\Delta T = 8 \\times (3 \\times 5 \\times 10^{-4}) \\times 10 = 0.12\\text{ m}^3 = 1.2 \\times 10^5\\text{ cm}^3$$",
+      "videoUrl": "https://www.youtube.com/watch?v=IdGT6_ais1A"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "<p>A steel rod with $Y = 2.0 \\times 10^{11}\\text{ N m}^{-2}$ and $\\alpha = 10^{-5}\\ ^\\circ\\text{C}^{-1}$ of length $4\\text{ m}$ and area of cross-section $10\\text{ cm}^2$ is heated from $0^\\circ\\text{C}$ to $400^\\circ\\text{C}$ without being allowed to extend. The tension produced in the rod is $x \\times 10^5\\text{ N}$, where the value of $x$ is ________.</p>",
+      "correctAnswer": 8,
+      "tolerance": 0.05,
+      "solutionHtml": "<p>Thermal force preventing expansion:</p>$$F = Y A \\alpha \\Delta T = (2.0 \\times 10^{11})(10 \\times 10^{-4})(10^{-5})(400) = 8 \\times 10^5\\text{ N}$$<p>Comparing with $x \\times 10^5\\text{ N}$, we get $x = 8$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=86VcRxJNQ4Q"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>An ideal gas is expanding such that $PT^3 = \\text{constant}$. The coefficient of volume expansion of the gas is:</p>",
+      "options": [
+        "$1/T$",
+        "$2/T$",
+        "$4/T$",
+        "$3/T$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Substituting $P = nRT/V$ into $PT^3 = \\text{constant}$ gives $V \\propto T^4$:</p>$$\\gamma = \\frac{1}{V}\\frac{dV}{dT} = \\frac{4}{T}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=mhFgbix5aUo"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "<p>The area of cross-section of a railway track is $0.01\\text{ m}^2$. The temperature variation is $10^\\circ\\text{C}$. Coefficient of linear expansion of material of track is $10^{-5}\\ /^\\circ\\text{C}$. The energy stored per metre in the track is ________ $\\text{J/m}$. (Young's modulus of material of track is $10^{11}\\text{ N m}^{-2}$)</p>",
+      "correctAnswer": 5,
+      "tolerance": 0.05,
+      "solutionHtml": "<p>Elastic potential energy stored per unit length:</p>$$\\frac{U}{L} = \\frac{1}{2}Y(\\alpha\\Delta T)^2 A = \\frac{1}{2}(10^{11})(10^{-5} \\times 10)^2(10^{-2}) = 5\\text{ J/m}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Cr7OVJQ-Zjo"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.</p><p><b>Assertion A:</b> When a rod lying freely is heated, no thermal stress is developed in it.</p><p><b>Reason R:</b> On heating, the length of the rod increases.</p><p>In the light of the above statements, choose the correct answer from the options given below:</p>",
+      "options": [
+        "A is true but R is false",
+        "A is false but R is true",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "Both A and R are true, and R is the correct explanation of A"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>A rod lying freely expands without external constraint, so zero thermal stress develops (A is true). Its length increases on heating (R is true), but the reason stress is zero is the absence of external restraint, not merely that length increases. Hence, both A and R are true, but R is not the correct explanation of A.</p>"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Each side of a box made of metal sheet in cubic shape is $a$ at room temperature $T$, and the coefficient of linear expansion of the metal sheet is $\\alpha$. The metal sheet is heated uniformly by a small temperature $\\Delta T$, so that its new temperature is $T + \\Delta T$. Calculate the increase in the volume of the metal box.</p>",
+      "options": [
+        "$3a^3\\alpha\\Delta T$",
+        "$4a^3\\alpha\\Delta T$",
+        "$3\\pi a^3\\alpha\\Delta T$",
+        "$\\dfrac{4}{3}\\pi a^3\\alpha\\Delta T$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>With $V = a^3$ and $\\gamma = 3\\alpha$:</p>$$\\Delta V = V\\gamma\\Delta T = 3a^3\\alpha\\Delta T$$"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Two different wires having lengths $L_1$ and $L_2$, and respective temperature coefficients of linear expansion $\\alpha_1$ and $\\alpha_2$, are joined end-to-end. Then the effective temperature coefficient of linear expansion is:</p>",
+      "options": [
+        "$\\dfrac{\\alpha_1 L_1 + \\alpha_2 L_2}{L_1 + L_2}$",
+        "$2\\sqrt{\\alpha_1\\alpha_2}$",
+        "$\\dfrac{\\alpha_1 + \\alpha_2}{2}$",
+        "$4\\dfrac{\\alpha_1\\alpha_2}{\\alpha_1+\\alpha_2}\\dfrac{L_2 L_1}{(L_2+L_1)^2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Total expansion equals the sum of individual expansions:</p>$$(L_1 + L_2)\\alpha_{\\text{eff}}\\Delta T = (L_1\\alpha_1 + L_2\\alpha_2)\\Delta T \\implies \\alpha_{\\text{eff}} = \\frac{\\alpha_1 L_1 + \\alpha_2 L_2}{L_1 + L_2}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=SXL6eZPLcKw"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>At $40^\\circ\\text{C}$, a brass wire of $1\\text{ mm}$ radius is hung from the ceiling. A small mass $M$ is hung from the free end of the wire. When the wire is cooled down from $40^\\circ\\text{C}$ to $20^\\circ\\text{C}$, it regains its original length of $0.2\\text{ m}$. The value of $M$ is close to: (Coefficient of linear expansion and Young's modulus of brass are $10^{-5}\\ ^\\circ\\text{C}^{-1}$ and $10^{11}\\text{ N/m}^2$, respectively; $g = 10\\text{ m s}^{-2}$)</p>",
+      "options": [
+        "$6.3\\text{ kg}$",
+        "$0.5\\text{ kg}$",
+        "$1.5\\text{ kg}$",
+        "$0.9\\text{ kg}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Equating elastic elongation to thermal contraction with $A = \\pi r^2 = \\pi \\times 10^{-6}\\text{ m}^2$:</p>$$\\frac{MgL}{AY} = L\\alpha\\Delta T \\implies M = \\frac{AY\\alpha\\Delta T}{g} = \\frac{(\\pi \\times 10^{-6})(10^{11})(10^{-5})(20)}{10} = 2\\pi \\approx 6.28\\text{ kg}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=UCFwZHi3hUc"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Two rods $A$ and $B$ of identical dimensions are at temperature $30^\\circ\\text{C}$. If $A$ is heated up to $180^\\circ\\text{C}$ and $B$ up to $T^\\circ\\text{C}$, then the new lengths are the same. If the ratio of the coefficients of linear expansion of $A$ and $B$ is $4 : 3$, then the value of $T$ is:</p>",
+      "options": [
+        "$230^\\circ\\text{C}$",
+        "$270^\\circ\\text{C}$",
+        "$200^\\circ\\text{C}$",
+        "$250^\\circ\\text{C}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Since $\\Delta L_A = \\Delta L_B$ and initial lengths are equal:</p>$$\\alpha_A(180 - 30) = \\alpha_B(T - 30) \\implies T - 30 = \\frac{4}{3}(150) = 200 \\implies T = 230^\\circ\\text{C}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=uOQHp2O7jss"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A rod of length $L$ at room temperature and uniform area of cross-section $A$ is made of a metal having coefficient of linear expansion $\\alpha\\ ^\\circ\\text{C}^{-1}$. It is observed that an external compressive force $F$, applied on each of its ends, prevents any change in the length of the rod when its temperature rises by $\\Delta T\\text{ K}$. Young's modulus $Y$ for this metal is:</p>",
+      "options": [
+        "$\\dfrac{F}{A\\alpha\\Delta T}$",
+        "$\\dfrac{F}{A\\alpha(\\Delta T - 273)}$",
+        "$\\dfrac{F}{2A\\alpha\\Delta T}$",
+        "$\\dfrac{2F}{A\\alpha\\Delta T}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Thermal strain $\\Delta L/L = \\alpha\\Delta T$ is compensated by compressive stress $F/A$:</p>$$Y = \\frac{\\text{Stress}}{\\text{Strain}} = \\frac{F/A}{\\alpha\\Delta T} = \\frac{F}{A\\alpha\\Delta T}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=VMfsoi6Thps"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A wooden wheel of radius $R$ is made of two semicircular parts (see figure). The two parts are held together by a ring made of a metal strip of cross-sectional area $S$ and length $L$ ($L$ is slightly less than $2\\pi R$). To fit the ring on the wheel, it is heated so that its temperature rises by $\\Delta T$ and it just steps over the wheel. As it cools down to surrounding temperature, it presses the semicircular parts together. If the coefficient of linear expansion of the metal is $\\alpha$ and its Young's modulus is $Y$, the force that one part of the wheel applies on the other part is:</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$2\\pi SY\\alpha\\Delta T$",
+        "$SY\\alpha\\Delta T$",
+        "$\\pi SY\\alpha\\Delta T$",
+        "$2SY\\alpha\\Delta T$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Tension developed in the cooled ring is $T = YS\\alpha\\Delta T$. Considering the equilibrium of one semicircular half, the ring pulls it at both ends of the diameter with force $T$ each:</p>$$F_{\\text{contact}} = 2T = 2SY\\alpha\\Delta T$$",
+      "videoUrl": "https://www.youtube.com/watch?v=7AbzSEusCR4"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Water falls from a height of $200\\text{ m}$ into a pool. Calculate the rise in temperature of the water assuming no heat dissipation from the water in the pool. (Take $g = 10\\text{ m/s}^2$, specific heat of water $= 4200\\text{ J/(kg K)}$)</p>",
+      "options": [
+        "$0.23\\text{ K}$",
+        "$0.36\\text{ K}$",
+        "$0.14\\text{ K}$",
+        "$0.48\\text{ K}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Equating gravitational potential energy loss to thermal energy gain ($mgh = ms\\Delta T$):</p>$$\\Delta T = \\frac{gh}{s} = \\frac{10 \\times 200}{4200} = \\frac{10}{21} \\approx 0.48\\text{ K}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=xmHfzQnEkis"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A gun fires a lead bullet of temperature $300\\text{ K}$ into a wooden block. The bullet having melting temperature of $600\\text{ K}$ penetrates into the block and melts down. If the total heat required for the process is $625\\text{ J}$, then the mass of the bullet in grams is: (Latent heat of fusion of lead $= 2.5 \\times 10^4\\text{ J kg}^{-1}$ and specific heat capacity of lead $= 125\\text{ J kg}^{-1}\\text{ K}^{-1}$)</p>",
+      "options": [
+        "$20$",
+        "$15$",
+        "$10$",
+        "$5$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Total heat required to warm the bullet from $300\\text{ K}$ to $600\\text{ K}$ and melt it:</p>$$Q = m(s\\Delta T + L) \\implies 625 = m(125 \\times 300 + 2.5 \\times 10^4) = 62500m$$$$m = \\frac{625}{62500} = 0.01\\text{ kg} = 10\\text{ g}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=kh5ZBiSKO7A"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A lead bullet penetrates into a solid object and melts. Assuming that $40\\%$ of its kinetic energy is used to heat it, the initial speed of the bullet is: (Given: initial temperature $= 127^\\circ\\text{C}$, melting point $= 327^\\circ\\text{C}$, latent heat of fusion $= 2.5 \\times 10^4\\text{ J kg}^{-1}$, specific heat capacity $= 125\\text{ J/(kg K)}$)</p>",
+      "options": [
+        "$125\\text{ m s}^{-1}$",
+        "$500\\text{ m s}^{-1}$",
+        "$250\\text{ m s}^{-1}$",
+        "$600\\text{ m s}^{-1}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Equating $40\\%$ of initial kinetic energy to the heat needed for heating ($\\Delta T = 200\\text{ K}$) and melting:</p>$$0.40 \\times \\frac{1}{2}mv^2 = m(s\\Delta T + L_f)$$$$0.2 v^2 = 125 \\times 200 + 2.5 \\times 10^4 = 50000 \\implies v^2 = 250000 \\implies v = 500\\text{ m s}^{-1}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=69Sv3cPcems"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "<p>A geyser heats water flowing at a rate of $2.0\\text{ kg}$ per minute from $30^\\circ\\text{C}$ to $70^\\circ\\text{C}$. If the geyser operates on a gas burner, the rate of combustion of fuel (in $\\text{g/min}$) will be ________. (Heat of combustion $= 8 \\times 10^3\\text{ J g}^{-1}$, specific heat of water $= 4.2\\text{ J g}^{-1}\\ ^\\circ\\text{C}^{-1}$)</p>",
+      "correctAnswer": 42,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Heat absorbed by water per minute:</p>$$Q = m s \\Delta T = 2000 \\times 4.2 \\times (70 - 30) = 3.36 \\times 10^5\\text{ J/min}$$<p>Rate of fuel combustion:</p>$$\\frac{dm_{\\text{fuel}}}{dt} = \\frac{3.36 \\times 10^5}{8 \\times 10^3} = 42\\text{ g/min}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=0n2E6wICe1Y"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A copper block of mass $5.0\\text{ kg}$ is heated to a temperature of $500^\\circ\\text{C}$ and is placed on a large ice block at $0^\\circ\\text{C}$. What is the maximum amount of ice that can melt? (Specific heat of copper $= 0.39\\text{ J g}^{-1}\\ ^\\circ\\text{C}^{-1}$, latent heat of fusion of ice $= 335\\text{ J g}^{-1}$)</p>",
+      "options": [
+        "$1.5\\text{ kg}$",
+        "$5.8\\text{ kg}$",
+        "$2.9\\text{ kg}$",
+        "$3.8\\text{ kg}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Equating heat lost by the copper block to heat absorbed by melting ice:</p>$$m_{\\text{ice}} = \\frac{m_{\\text{Cu}} s_{\\text{Cu}} \\Delta T}{L_f} = \\frac{5 \\times 390 \\times 500}{335 \\times 10^3} \\approx 2.9\\text{ kg}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KTrR612rMM0"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A $100\\text{ g}$ iron nail is hit by a $1.5\\text{ kg}$ hammer striking at a velocity of $60\\text{ m s}^{-1}$. What will be the rise in the temperature of the nail if one-fourth of the hammer's kinetic energy goes into heating the nail? (Specific heat capacity of iron $= 0.42\\text{ J g}^{-1}\\ ^\\circ\\text{C}^{-1}$)</p>",
+      "options": [
+        "$675^\\circ\\text{C}$",
+        "$1600^\\circ\\text{C}$",
+        "$16.07^\\circ\\text{C}$",
+        "$6.75^\\circ\\text{C}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Equating one-fourth of the hammer's kinetic energy to heat absorbed by the nail:</p>$$\\frac{1}{4}\\left(\\frac{1}{2}m_h v_h^2\\right) = m_n s_n \\Delta T$$$$\\Delta T = \\frac{1.5 \\times 60^2}{8 \\times 0.1 \\times 420} = 16.07^\\circ\\text{C}$$"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A bullet of mass $5\\text{ g}$, travelling with a speed of $210\\text{ m/s}$, strikes a fixed wooden target. One half of its kinetic energy is converted into heat in the bullet while the other half is converted into heat in the wood. The rise of temperature of the bullet, if the specific heat of its material is $0.030\\text{ cal/(g }^\\circ\\text{C)}$ ($1\\text{ cal} = 4.2 \\times 10^7\\text{ ergs}$), is close to:</p>",
+      "options": [
+        "$87.5^\\circ\\text{C}$",
+        "$83.3^\\circ\\text{C}$",
+        "$119.2^\\circ\\text{C}$",
+        "$38.4^\\circ\\text{C}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>With $s = 0.030 \\times 4.2 \\times 10^3 = 126\\text{ J/(kg }^\\circ\\text{C)}$:</p>$$\\frac{1}{2}\\left(\\frac{1}{2}mv^2\\right) = ms\\Delta T \\implies \\Delta T = \\frac{v^2}{4s} = \\frac{210^2}{4 \\times 126} = 87.5^\\circ\\text{C}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=RSLEbXt5pw4"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The specific heat of water $= 4200\\text{ J kg}^{-1}\\text{ K}^{-1}$ and the latent heat of ice $= 3.4 \\times 10^5\\text{ J kg}^{-1}$. $100\\text{ g}$ of ice at $0^\\circ\\text{C}$ is placed in $200\\text{ g}$ of water at $25^\\circ\\text{C}$. The amount of ice that will melt as the temperature of water reaches $0^\\circ\\text{C}$ is close to (in grams):</p>",
+      "options": [
+        "$61.7$",
+        "$63.8$",
+        "$69.3$",
+        "$64.6$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Heat released by $200\\text{ g}$ of water cooling from $25^\\circ\\text{C}$ to $0^\\circ\\text{C}$ melts mass $m_{\\text{ice}}$:</p>$$m_{\\text{ice}} = \\frac{m_w s_w \\Delta T}{L_f} = \\frac{0.2 \\times 4200 \\times 25}{3.4 \\times 10^5} = 0.0617\\text{ kg} = 61.7\\text{ g}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Jtq3RToV9ic"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 9 April 2019 (II)",
+      "questionHtml": "<p>A massless spring ($K = 800\\text{ N/m}$), attached with a mass ($500\\text{ g}$), is completely immersed in $1\\text{ kg}$ of water. The spring is stretched by $2\\text{ cm}$ and released so that it starts vibrating. What would be the order of magnitude of the change in the temperature of water when the vibrations stop completely? (Assume that the water container and spring receive negligible heat; specific heat of mass $= 400\\text{ J/(kg K)}$, specific heat of water $= 4184\\text{ J/(kg K)}$)</p>",
+      "options": [
+        "$10^{-4}\\text{ K}$",
+        "$10^{-5}\\text{ K}$",
+        "$10^{-1}\\text{ K}$",
+        "$10^{-3}\\text{ K}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Initial elastic potential energy dissipates as heat into both the mass and water:</p>$$\\frac{1}{2}Kx^2 = (m_m c_m + m_w c_w)\\Delta T$$$$\\frac{1}{2}(800)(0.02)^2 = (0.5 \\times 400 + 1 \\times 4184)\\Delta T \\implies 0.16 = 4384\\Delta T$$$$\\Delta T \\approx 3.6 \\times 10^{-5}\\text{ K} \\sim 10^{-5}\\text{ K}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=tVfYYbiTD60"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Water of volume $2\\text{ L}$ in a closed container is heated with a coil of $1\\text{ kW}$. While water is heated, the container loses energy at a rate of $160\\text{ J/s}$. In how much time will the temperature of water rise from $27^\\circ\\text{C}$ to $77^\\circ\\text{C}$? (Specific heat of water $= 4.2\\text{ kJ/(kg K)}$; heat capacity of container is negligible.)</p>",
+      "options": [
+        "$8\\text{ min }20\\text{ s}$",
+        "$6\\text{ min }2\\text{ s}$",
+        "$7\\text{ min}$",
+        "$14\\text{ min}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Net rate of heat gain by water is $P_{\\text{net}} = 1000 - 160 = 840\\text{ J/s}$:</p>$$t = \\frac{m s \\Delta T}{P_{\\text{net}}} = \\frac{2 \\times 4200 \\times 50}{840} = 500\\text{ s} = 8\\text{ min }20\\text{ s}$$"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>$100\\text{ g}$ of water is heated from $30^\\circ\\text{C}$ to $50^\\circ\\text{C}$. Ignoring the slight expansion of the water, the change in its internal energy is: (specific heat of water $= 4184\\text{ J/(kg K)}$)</p>",
+      "options": [
+        "$8.4\\text{ kJ}$",
+        "$84\\text{ kJ}$",
+        "$2.1\\text{ kJ}$",
+        "$4.2\\text{ kJ}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>With negligible work done ($\\Delta W \\approx 0$):</p>$$\\Delta U = \\Delta Q = m s \\Delta T = 0.1 \\times 4184 \\times (50 - 30) = 8368\\text{ J} \\approx 8.4\\text{ kJ}$$"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>An amount of ice of mass $10^{-3}\\text{ kg}$ and temperature $-10^\\circ\\text{C}$ is transformed to vapour of temperature $110^\\circ\\text{C}$ by applying heat. The total amount of heat required for this conversion is: (Take $s_{\\text{ice}} = 2100\\text{ J kg}^{-1}\\text{ K}^{-1}$, $s_{\\text{water}} = 4180\\text{ J kg}^{-1}\\text{ K}^{-1}$, $s_{\\text{steam}} = 1920\\text{ J kg}^{-1}\\text{ K}^{-1}$, $L_{\\text{ice}} = 3.35 \\times 10^5\\text{ J kg}^{-1}$, $L_{\\text{steam}} = 2.25 \\times 10^6\\text{ J kg}^{-1}$)</p>",
+      "options": [
+        "$3022\\text{ J}$",
+        "$3043\\text{ J}$",
+        "$3003\\text{ J}$",
+        "$3024\\text{ J}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Summing all five thermal stages for $m = 10^{-3}\\text{ kg}$:</p>$$Q = 10^{-3}\\left[2100(10) + 3.35\\times 10^5 + 4180(100) + 2.25\\times 10^6 + 1920(10)\\right]$$$$Q = 21 + 335 + 418 + 2250 + 19.2 = 3043.2\\text{ J} \\approx 3043\\text{ J}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Qh2k3uAzz50"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A block of ice at $-10^\\circ\\text{C}$ is slowly heated and converted to steam at $100^\\circ\\text{C}$. Which of the following curves represents the phenomenon qualitatively?</p>",
+      "options": [
+        "<img src='data:image/webp;base64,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' alt='Option diagram' style='max-height:110px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,UklGRuAMAABXRUJQVlA4INQMAACwQgCdASreAMQAPlUmkUYjoiGhJ9LqQHAKiWlu4XExG/OZ8T/1zs7/of41eef4n8o/VPxl/ejnWxKfin1l+v/179pfzY+L/61+RnmT8Vf2r1Avxj+N/2P8mfyv45kAH5r/PP8f/dP3a/rHoD/pfoX9dv8b+Kv0Afxv+a/478sP3/+kO99+xf7b2Av49/Rv9r/k/yt+lr99/2/+O/L/2s/mn9//5n+T+AX+Sf0f/Vf4P98P8v/////913sH/a///+5j+vf/0KrQoHftbHu5bO4hZ55I6YXeFIkapR+p8BErHlVomcr1q7wpWQb4pp9UcbzH+wsBo+NEBdTvClYxQSqAiq0x8O5+DQEBdTu7VCl+AbjbNF+pUDMZ+rb5PEXKyDfEnN0dGBI21Q5SU28eNIboAi40wu7iQVw7/0iH0nyqR82GVw6rbGAuVkG3I4hfrO1ZBFZTcYRo6jl9lNOpKuuKFZl0xJmAN9HDC1b8qkpYVm3qx62GSUHflSohoC+REx6jphdgLZFRDrbghQ1B/J/nYrP4kkOjJ1VQ9Z8m9QqBw8eIllwoukDAxZ8JLcC1EfLJzaZC1K1YCfvkJuQhkkqmYh4nyip5+TANrlGfybC21pX17cbel0YYE/AyRzaxYwFDjRxgHP9wiQB+UCch4KcnawO5cftEDzAFKBAgB8oMH4lJtC9SzRil+L4AmT6fUFWp1xq5I+TAc0MTnCcOIAD+9iDdHsWxeGtf1QDgmC5drwQCNVi+f5GHiYdw+X+Q3bWgmPJLkulYhabWxRIA2KTGa+jDafOboVaKdepEEc9KaHDNMP3BDz5Ce3y2VGtlKEDf99r1UrdbeT81p//4WfHye1UyjBH1CDqX6wTBWqW6timmS/SVliP0fN3E+lDc1sPA6PbDjTpqqKTIM89M655OTOGS9PTi/uNEBEOHFTdYAesVPp+fq9ju1z+u1LMrZ0Rp/+KYdpHybHipFk7n6uiB+kn730MvZWpHQxmzjgCTXjdw4phUx4x9hLvpUi8D9NVd08geeGpfThTneHwN/5mZdBJEUizHJ+TX17XxVsLHqJ6U/XqAW+BsIyINyEa/aWEavmiYYlgoiJg8+wRbwRI1wHxj9s3OQZTirAR3urHYOrSqHYtWR0+HkLMAfODN63GgbboKGwwjxLXp/49uRMvvX+BuDznnlJSJUgyVMWLnJwITIY7/yQzApYeieeTplu8xPO5Jw8Zc8Yo5UYHKHdpO/OgFx+0UQ09nu69KIjLRGn9Gz860XStOZNafoj0k7gdkPztwM4Lpnv/KCsxIJicgECgQueFXLYhRSPHD1W7w1mOLiGnCxJysyYd2HMpzLKXqnqKhnCLkHoyz+2ts/2FLxcVeSEBXaWmoAqGwx9g+x0hJAo7JawPcFqQvzFgqUwZ0ImYB9wlNZTk7S7Eq80OHpYef0gOkifWlJ3gvEYqOBdqmH9SnN/W6vtrA0UjhJO5mySqK67yRjU8xOaTMM2q45osVuQzLYh58VLh9Yab7oQ9Ha/fQwoOsvbGDUnz+DnPIFYeX56dbyPm/mCUP0ePACfI3jWbEGxXbWP9h1jLLwI4kn39RA96cO0KpoND//qPDFp4xv4JucDhl6koutWDjUWR/+XXVM26TvDamYW7x0MI0jGItrSaFbzY4p2ZYEDeaj9dAiz12ZpG9iQCXEcIOJ3BeJ/szaNXnP0hsPticht8hN45RYoaqLcc1j3jrSHXDas0tFOAPkxnRMNgzWgVxBLqf2I1e51ZGysKnl/XXW4SRiJNiEnrM0I66mIDEQbUNDyoRAz2d6u79DsbzUBbtApprETUyzuE31laeIlNPC+dLwI11ra9VcHcWaIOgxVhND3nmLlO+MycnYgqURm3i+ZC3ZLyIRjbKqzbvaPB9mE69TIHHVwWfPYGE8Vh1n+C7Hk39WotOUGJWgdOdQQTyIHnU7t/pLUDWP3MNS2LPQtlhbi5vN618aZtoAH6SJipq8Jk3c5oa1LYwE85uA1en4ZArufksk/RTKywvMRa0pqAM0BZfssVLfwFJwaNxuUXM0+FTglS/f5rgfXBnC6A6iSUH9X6ZrgRhsiBeb96H+fWfm8CCt1TiZQsgg0pLkP+6gI+KtzyiijAf3UeTIQhWDjW9S/5HBDEoJv8bGH2k/C5VMgBnSA6n5auI/hJuPb+Kn/L8l6eZFjxWOs8gHM7ANtUqvvgVlHINDSZ8MPAFXazih8oa6Qc0IwMqDu8u/92p4Tq8bubAdThPPTGASqcUSFQBpgBD9586oz+PVHkO09f665dYQOFJMF8946Dnv3O2eaf/hdTmCQoOyppB9lFlL1J+E06inYOeir+J8so8B6Y9V8sL0VlXqP3bTd/Lc1TtIFcMXnIRODV6Su/hC5SHrXatY/i02Y+YSexUPRcuYSOBxb54XqL8cotB7/c3iyXWV2TAnTqa8O50wQ0oJqRsPASa5QvuechMMzTrqjcSCpyRJ+HvimSTHu9BLeg9uyA5sUm8Hc60h9z16gMb3RL8HbN4ERYmzDeYXwkK4OL/et1YVyURSbwdEGuMCRu4q3AdkVxsfOcJ1Z9O/VXh7GQmRfqy5QcbrZXPy4gBJX3TEPN90FuCohutKEmm0aZnyj/kikzcps0vnr4qTyqcH1fXbb0aEmAf2ZOnQiLjqfRoo/VUPYTLylyzVqS/DptyBsx9mqWJVGTJ9uQiebryy+OhUndCblepLgre2yMtwM4WCZk0kSQgCvfSxy6Z+tX+TDrC+CQSeDbadhGL69M+qYgXc4loT9kdamH4WAPIXXeCtgTNCr5lup7E8IrNmubOnrmakb6+AYAvkKdR+UvyzXKdSd6hS2EkbW80oHmY8CZPAVD8SY0fP2M2jE2rnwIaaZsREA1yr8SN5PDug3+RrT72XuBgCdrujhrwak7NbDSiNyt2LVpWXI9urz9fVbGahfhLh7rGKAmvrFfP7jqKPZbJyi1y9ZiVg+p6mVAQXxcCq8QEmRxXmBQIc9fH0L/GW5T7tsAgaLp2WRHKLjXWM+mEEnBZsUZWTo+x3yD40QH5ShyYfKpy+vDD6EKbvD/PdqD9k1nzpdv//0Nkwlw1ZtS3dPzrXzWzEVs94xmV8GeRA7avIosZIzCAeUDH5wv1J3QHFzSWJ8qMEdvJjlRdrPvxxQQWMQuL018ZMcTlJdk41eQE493hlv1WLi0vvbLWdPB2KUZYnsCUZVKZKRBKNylq17sYYTmicV2JgZz0MawBEbavBMAFtqVErwrkE5711wjdT8dIIMKuj2eQ4MhdWBF32E7YHScJu2/PrVDGjO2eVnAhWYCvffv2IVxMfZmx/cZqwsA5nzsPEVo3iXTfSt48X8C9w0QmSijfonGd9S6dEwjRReBbLkWz3SNswDTBvBPcyMg+H+RTMB3tFK2/4w9PAHZ/BIQ6pjRLA9slUIrSoztrjQax4keFsnFdfSEolnxRwsJq36+JolDiqoZ0RMm4cqi2WidffPsJD9KfKJmoBJHZuFDD23ZZYKpTvsXcOBu/6bXcLDb0LoE7LEqSsdSDSJdG2BTDYWL9+zz4MhtE0+Blr/97d6MlvmYUNEaTG93sk2bwVzUB6T8pr+W37v6RCFPf/KHasJW5LfGqxWqPHjrsZ1gR1uYFtgDeB6pNFCQrTRXTXeeKfVRSpgWE/yB2LigTU35Be2ueWs9F5S4w/bOeQlgQeJpLHsjeBIyKDWdLRs1UTAIRoWD+9DdcRk+5huYqbaO90JPsnYkPoTOYiCwkkzMd98QW2ZhKTI9dF6WlN/BV1XEWa+I6xZZDjbn8Zd1A0o4MiGeXSX2c6q9dbgxnZn7mxTdugW+EL9CR6Rr+69Y3xLbtKocJhgfD8/1KYqQM8Rezpf9hLnP9d+MHRIqwrUBVGPVLgJn9B0eKkGLTz5IsOxT1C47HuOiHaLIWWvXnPRw4mcxkXVkcWep29YsEdaFnWS31oZGQbl+X+qj7HHoQ9p7nvASXmse2k6vxFHOa1fNUE7QROi+T1PT63wXw6z5lHRKBC5SMe9gUyQ1tFDfl4zFE4ahVc7e7vlXklbaEdWULFoxA8Z/IImxTJzLywYPwuxCVw8Hme3RevEShk5jryMMxn2dwBYIH52hJIltCUgK+sZOJSMJm/YZ+HfSlab2fmV3+4zN6bF+U+4HY8fNkmnRAsuAxhAPzccvA9lc7r8ugTOScvyRM3zbjjj7Xxew4MuvyN6k0YZ4fLVz3TPN68aEqlXNd1c00bOdqrNIc8CySUsTpXzVmGIatZj3PLHMW3no7CciJx/U0aSVPlrEfMi7Xva/PMMSsZRgVG8tFYIYvYrhL6yRP9dnIck12CA2WMKhytLWxJlRXd1K0qskFN8OU+DpqgUtQWZGfSzAAAA==' alt='Option diagram' style='max-height:110px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Option diagram' style='max-height:110px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;' loading='lazy' decoding='async' />",
+        "<img src='data:image/webp;base64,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' alt='Option diagram' style='max-height:110px;max-width:100%;height:auto;display:inline-block;vertical-align:middle;' loading='lazy' decoding='async' />"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Temperature rises linearly from $-10^\\circ\\text{C}$ to $0^\\circ\\text{C}$, stays constant during melting (first horizontal plateau), rises linearly from $0^\\circ\\text{C}$ to $100^\\circ\\text{C}$, and stays constant during vaporization (second horizontal plateau at $100^\\circ\\text{C}$). This matches <b>Option D</b>.</p>"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "<p>A block of ice of mass $120\\text{ g}$ at temperature $0^\\circ\\text{C}$ is put in $300\\text{ g}$ of water at $25^\\circ\\text{C}$. The mass $x\\text{ g}$ of ice melts as the temperature of the water reaches $0^\\circ\\text{C}$. The value of $x$ is ________. (Use: specific heat capacity of water $= 4200\\text{ J kg}^{-1}\\text{ K}^{-1}$, latent heat of ice $= 3.5 \\times 10^5\\text{ J kg}^{-1}$)</p>",
+      "correctAnswer": 90,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Heat released by $300\\text{ g}$ of water cooling from $25^\\circ\\text{C}$ to $0^\\circ\\text{C}$:</p>$$Q = 0.3 \\times 4200 \\times 25 = 31500\\text{ J}$$$$m_{\\text{ice}} = \\frac{31500}{3.5 \\times 10^5} = 0.09\\text{ kg} = 90\\text{ g} \\implies x = 90$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Qp8Mk0tGO0c"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A calorimeter of water equivalent $20\\text{ g}$ contains $180\\text{ g}$ of water at $25^\\circ\\text{C}$. &lsquo;$m$&rsquo; grams of steam at $100^\\circ\\text{C}$ is mixed in it till the temperature of the mixture is $31^\\circ\\text{C}$. The value of $m$ is close to: (Latent heat of steam $= 540\\text{ cal g}^{-1}$, specific heat of water $= 1\\text{ cal g}^{-1}\\ ^\\circ\\text{C}^{-1}$)</p>",
+      "options": [
+        "$2$",
+        "$4$",
+        "$3.2$",
+        "$2.6$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>By the principle of calorimetry (heat lost by steam = heat gained by water and calorimeter):</p>$$m\\left[540 + 1 \\times (100 - 31)\\right] = (180 + 20) \\times 1 \\times (31 - 25)$$$$609m = 1200 \\implies m \\approx 1.97 \\approx 2\\text{ g}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=8wM2WB6mPOw"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Ice at $-20^\\circ\\text{C}$ is added to $50\\text{ g}$ of water at $40^\\circ\\text{C}$. When the temperature of the mixture reaches $0^\\circ\\text{C}$, it is found that $20\\text{ g}$ of ice is still unmelted. The amount of ice added to the water was close to: (Specific heat of water $= 4.2\\text{ J/(g }^\\circ\\text{C)}$, specific heat of ice $= 2.1\\text{ J/(g }^\\circ\\text{C)}$, heat of fusion of ice at $0^\\circ\\text{C} = 334\\text{ J/g}$)</p>",
+      "options": [
+        "$50\\text{ g}$",
+        "$100\\text{ g}$",
+        "$60\\text{ g}$",
+        "$40\\text{ g}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Let $m\\text{ g}$ be the total ice added; then $(m - 20)\\text{ g}$ melts while all $m\\text{ g}$ warms from $-20^\\circ\\text{C}$ to $0^\\circ\\text{C}$:</p>$$m(2.1)(20) + (m - 20)(334) = 50(4.2)(40)$$$$376m = 8400 + 6680 = 15080 \\implies m \\approx 40.1\\text{ g} \\approx 40\\text{ g}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=TYAzte12dHg"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>When $100\\text{ g}$ of a liquid $A$ at $100^\\circ\\text{C}$ is added to $50\\text{ g}$ of a liquid $B$ at temperature $75^\\circ\\text{C}$, the temperature of the mixture becomes $90^\\circ\\text{C}$. The temperature of the mixture, if $100\\text{ g}$ of liquid $A$ at $100^\\circ\\text{C}$ is added to $50\\text{ g}$ of liquid $B$ at $50^\\circ\\text{C}$, will be:</p>",
+      "options": [
+        "$85^\\circ\\text{C}$",
+        "$60^\\circ\\text{C}$",
+        "$80^\\circ\\text{C}$",
+        "$70^\\circ\\text{C}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>From the first mixture:</p>$$100 s_A (100 - 90) = 50 s_B (90 - 75) \\implies \\frac{s_A}{s_B} = \\frac{3}{4}$$<p>For the second mixture at final temperature $\\theta$:</p>$$100 s_A (100 - \\theta) = 50 s_B (\\theta - 50) \\implies 2\\left(\\frac{3}{4}\\right)(100 - \\theta) = \\theta - 50$$$$300 - 3\\theta = 2\\theta - 100 \\implies \\theta = 80^\\circ\\text{C}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=nV512Qiv9YQ"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A mass of $50\\text{ g}$ of water in a closed vessel, with surroundings at a constant temperature, takes $2\\text{ minutes}$ to cool from $30^\\circ\\text{C}$ to $25^\\circ\\text{C}$. A mass of $100\\text{ g}$ of another liquid in an identical vessel with identical surroundings takes the same time to cool from $30^\\circ\\text{C}$ to $25^\\circ\\text{C}$. The specific heat of the liquid is: (The water equivalent of the vessel is $30\\text{ g}$.) </p>",
+      "options": [
+        "$2.0\\text{ kcal/(kg }^\\circ\\text{C)}$",
+        "$7\\text{ kcal/(kg }^\\circ\\text{C)}$",
+        "$3\\text{ kcal/(kg }^\\circ\\text{C)}$",
+        "$0.5\\text{ kcal/(kg }^\\circ\\text{C)}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Identical cooling times over the same temperature drop in identical vessels imply equal total heat capacities:</p>$$m_w c_w + W = m_l c_l + W \\implies m_l c_l = m_w c_w$$$$c_l = \\frac{50 \\times 1}{100} = 0.5\\text{ kcal/(kg }^\\circ\\text{C)}$$"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "<p>Two cylindrical rods $A$ and $B$ made of different materials are joined in a straight line. The ratios of lengths, radii, and thermal conductivities of these rods are $\\dfrac{L_A}{L_B} = \\dfrac{1}{2}$, $\\dfrac{r_A}{r_B} = 2$, and $\\dfrac{K_A}{K_B} = \\dfrac{1}{2}$. The free ends of rods $A$ and $B$ are maintained at $400\\text{ K}$ and $200\\text{ K}$, respectively. The temperature of the rod interface is ________ $\\text{K}$ when steady-state equilibrium is established.</p>",
+      "correctAnswer": 360,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>Ratio of thermal resistances $R = \\frac{L}{KA} = \\frac{L}{K\\pi r^2}$:</p>$$\\frac{R_A}{R_B} = \\left(\\frac{L_A}{L_B}\\right)\\left(\\frac{K_B}{K_A}\\right)\\left(\\frac{r_B}{r_A}\\right)^2 = \\frac{1}{2} \\times 2 \\times \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$$<p>In steady state, $\\frac{400 - T_C}{R_A} = \\frac{T_C - 200}{R_B}$:</p>$$\\frac{400 - T_C}{T_C - 200} = \\frac{1}{4} \\implies 1600 - 4T_C = T_C - 200 \\implies T_C = 360\\text{ K}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=9VJsOqOM4DY"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "<p>Three conductors of the same length having thermal conductivities $k_1, k_2,$ and $k_3$ are connected as shown in the figure. The cross-sections of the 1st and 2nd conductors are the same, and for the 3rd conductor it is double that of the 1st conductor. In steady-state condition, the value of $\\theta$ is ________ $^\\circ\\text{C}$. (Given: $k_1 = 60$, $k_2 = 120$, $k_3 = 135\\text{ J s}^{-1}\\text{ m}^{-1}\\text{ K}^{-1}$)</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 40,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Conductors 1 and 2 are in parallel (each of area $A$), in series with conductor 3 (area $2A$). Equating heat currents at junction $\\theta$:</p>$$\\frac{(k_1 + k_2)A(100 - \\theta)}{L} = \\frac{k_3(2A)(\\theta - 0)}{L}$$$$(60 + 120)(100 - \\theta) = 2(135)\\theta \\implies 180(100 - \\theta) = 270\\theta \\implies 2(100 - \\theta) = 3\\theta \\implies \\theta = 40^\\circ\\text{C}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=YIA_uR44OT0"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>If $K_1$ and $K_2$ are the thermal conductivities, $L_1$ and $L_2$ are the lengths, and $A_1$ and $A_2$ are the cross-section areas of steel and copper rods respectively such that $\\dfrac{K_2}{K_1} = 9$, $\\dfrac{A_1}{A_2} = 2$, $\\dfrac{L_1}{L_2} = 2$. Then, for the arrangement shown in the figure, the value of temperature $T$ of the steel–copper junction in steady state will be:</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$18^\\circ\\text{C}$",
+        "$14^\\circ\\text{C}$",
+        "$45^\\circ\\text{C}$",
+        "$150^\\circ\\text{C}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Equating steady-state heat current through steel (1) and copper (2):</p>$$\\frac{K_1 A_1 (450 - T)}{L_1} = \\frac{K_2 A_2 (T - 0)}{L_2}$$$$\\frac{450 - T}{T} = \\left(\\frac{K_2}{K_1}\\right)\\left(\\frac{A_2}{A_1}\\right)\\left(\\frac{L_1}{L_2}\\right) = 9 \\times \\frac{1}{2} \\times 2 = 9$$$$450 - T = 9T \\implies T = 45^\\circ\\text{C}$$"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-2",
+      "type": "numerical",
+      "questionHtml": "<p>As per the given figure, two plates $A$ and $B$ of thermal conductivities $K$ and $2K$ are joined together in series to form a compound plate. The thicknesses of the plates are $4.0\\text{ cm}$ and $2.5\\text{ cm}$ respectively and the area of cross-section is $120\\text{ cm}^2$ for each plate. If the equivalent thermal conductivity of the compound plate is $\\left(1 + \\dfrac{5}{\\alpha}\\right)K$, then the value of $\\alpha$ will be ________.</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "correctAnswer": 21,
+      "tolerance": 0.05,
+      "solutionHtml": "<p>In series, $R_{\\text{eq}} = R_1 + R_2$ gives:</p>$$\\frac{4.0 + 2.5}{K_{\\text{eq}}} = \\frac{4.0}{K} + \\frac{2.5}{2K} = \\frac{10.5}{2K}$$$$K_{\\text{eq}} = \\frac{13}{10.5}K = \\frac{26}{21}K = \\left(1 + \\frac{5}{21}\\right)K \\implies \\alpha = 21$$",
+      "videoUrl": "https://www.youtube.com/watch?v=ZsGLsphjios"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Two metallic blocks $M_1$ and $M_2$ of the same area of cross-section are connected to each other in series (as shown in the figure). If the thermal conductivity of $M_2$ is $K$, then the thermal conductivity of $M_1$ will be (assume steady-state heat conduction):</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$10K$",
+        "$8K$",
+        "$12.5K$",
+        "$2K$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Equating steady-state heat flux through $M_1$ ($16\\text{ cm}$, $\\Delta T = 20^\\circ\\text{C}$) and $M_2$ ($8\\text{ cm}$, $\\Delta T = 80^\\circ\\text{C}$):</p>$$\\frac{K_1(100 - 80)}{16} = \\frac{K(80 - 0)}{8} \\implies \\frac{20 K_1}{16} = 10K \\implies K_1 = 8K$$"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Two identical metal wires of thermal conductivities $K_1$ and $K_2$ respectively are connected in series. The effective thermal conductivity of the combination is:</p>",
+      "options": [
+        "$\\dfrac{2K_1 K_2}{K_1 + K_2}$",
+        "$\\dfrac{K_1 K_2}{2K_1 K_2}$",
+        "$\\dfrac{K_1 + K_2}{K_1 K_2}$",
+        "$\\dfrac{K_1 K_2}{K_1 + K_2}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For two identical wires (same $L$ and $A$) in series:</p>$$\\frac{2L}{K_{\\text{eq}}A} = \\frac{L}{K_1 A} + \\frac{L}{K_2 A} \\implies K_{\\text{eq}} = \\frac{2K_1 K_2}{K_1 + K_2}$$"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "JM 9 April 2019 (II)",
+      "questionHtml": "<p>Two materials having coefficients of thermal conductivity $3K$ and $K$ and thicknesses $d$ and $3d$, respectively, are joined to form a slab as shown in the figure. The temperatures of the outer surfaces are $\\theta_2$ and $\\theta_1$ respectively ($\\theta_2 > \\theta_1$). The temperature at the interface is:</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$\\dfrac{\\theta_1}{10} + \\dfrac{9\\theta_2}{10}$",
+        "$\\dfrac{\\theta_2 + \\theta_1}{2}$",
+        "$\\dfrac{\\theta_1}{6} + \\dfrac{5\\theta_2}{6}$",
+        "$\\dfrac{\\theta_1}{3} + \\dfrac{2\\theta_2}{3}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Equating heat currents across both slabs in steady state:</p>$$\\frac{3K(\\theta_2 - \\theta)}{d} = \\frac{K(\\theta - \\theta_1)}{3d} \\implies 9(\\theta_2 - \\theta) = \\theta - \\theta_1$$$$\\theta = \\frac{\\theta_1 + 9\\theta_2}{10} = \\frac{\\theta_1}{10} + \\frac{9\\theta_2}{10}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=1bVuiGxbTHQ"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A cylinder of radius $R$ is surrounded by a cylindrical shell of inner radius $R$ and outer radius $2R$. The thermal conductivity of the material of the inner cylinder is $K_1$ and that of the outer cylinder is $K_2$. Assuming no loss of heat, the effective thermal conductivity of the system for heat flowing along the length of the cylinder is:</p>",
+      "options": [
+        "$\\dfrac{K_1 + K_2}{2}$",
+        "$K_1 + K_2$",
+        "$\\dfrac{2K_1 + 2K_2}{5}$",
+        "$\\dfrac{K_1 + 3K_2}{4}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>For axial heat flow, the inner cylinder ($A_1 = \\pi R^2$) and outer shell ($A_2 = \\pi(2R)^2 - \\pi R^2 = 3\\pi R^2$) are in parallel:</p>$$K_{\\text{eff}} = \\frac{K_1 A_1 + K_2 A_2}{A_1 + A_2} = \\frac{K_1(\\pi R^2) + K_2(3\\pi R^2)}{4\\pi R^2} = \\frac{K_1 + 3K_2}{4}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=kq0uA6hwMvk"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A temperature difference of $120^\\circ\\text{C}$ is maintained between two ends of a uniform rod $AB$ of length $2L$. Another bent rod $PQ$, of the same cross-section as $AB$ and total length $\\dfrac{3L}{2}$, is connected across $AB$ (see figure). In steady state, the temperature difference between $P$ and $Q$ will be close to:</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$45^\\circ\\text{C}$",
+        "$75^\\circ\\text{C}$",
+        "$60^\\circ\\text{C}$",
+        "$35^\\circ\\text{C}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Let $R$ be the thermal resistance of length $L$. Segments $AP$ and $QB$ each have resistance $R/2$; between $P$ and $Q$, length $L$ ($R$) is in parallel with bent rod $PQ$ of length $3L/2$ ($3R/2$):</p>$$R_{PQ} = \\frac{R \\cdot \\frac{3}{2}R}{R + \\frac{3}{2}R} = \\frac{3}{5}R, \\qquad R_{AB} = \\frac{R}{2} + \\frac{3}{5}R + \\frac{R}{2} = \\frac{8}{5}R$$$$\\Delta T_{PQ} = 120^\\circ\\text{C} \\times \\frac{R_{PQ}}{R_{AB}} = 120 \\times \\frac{3/5}{8/5} = 45^\\circ\\text{C}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=wO3eBNDRqTs"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>One end of a thermally insulated rod is kept at a temperature $T_1$ and the other at $T_2$. The rod is composed of two sections of lengths $l_1$ and $l_2$ and thermal conductivities $K_1$ and $K_2$ respectively. The temperature at the interface of the two sections is:</p><img src='data:image/webp;base64,UklGRuIGAABXRUJQVlA4INYGAADQMQCdASoDAb0APlUmkUajoaGhIpIKuHAKiWlu/HyYo8Ae3LRkpLeM/832j/0f8aOt570qCnxv6ifc/yi9Lf654A7Tv9y3m0AH4l/Kv7V+Sf9j51vrd5nH+e/Irm5vEvYA/nH9u/4P3HfSt+9/9v/Rflp7U/zP++f9D3B/5R/Q/9r9yPfk/W32Ov2oBWv4jaTmZAb7lsOz8UZdlC7cKzl6cuLTFjh+hfiQdfY2LJcURjtAneLy2DeuIHOTu8/svEloBav3O3F7PuSp6KD1PCh0UW8LlQ/4BZk5baoRzIzG4QJ5T/KcszIhR25rkWL0eOcuu3GFk77RhIItpxRRMty19e7x2BP9Wd0UBOoODfz4kXCCBGVBkwgWJM79uKsNOJFQYa2lR9blCmBUWW5F+34hxP1RZeIcKhwbo5vB1P4/X6UqiH1JQRVcCnMAlaGEPp7Pv3WKgzZzxNmsJUGAS8kihe0M7kJdQc6WgZ8ZM5J7deCCBNTuXV2QQOIXpC26oPCnw+eTiPoue4A3oT1JkwHVGu/M+JcgAAD++ABiT9+msq3dUNniQHFKdQyG3txxHvuzRvmL9Z/0IAloBJevJ33Vijdfy93Xm1FazAUK2/SJ///XqwIR43e1uLa4/kKs5CanLDoEpq//qUy0Ej551TAdbYweTS8H72VIbWy1dMCYXRUSQKrxFofz0Fsx//7vmRf/pS9ECU/Z4HgAdjuqXZpzcBpQ6Kmd0MSX2/6pwyV9o+Qhv+nX+cDob5GWIH//uj3H/+lKXiancOZDqYbavFFgRONrLKjcDHe/cvwYlNSrCq1WzMd8A1imn3EwCy/46jscSPoKsf6+2w9O+CqZXVWZ/1/zFHpS/+uImQb4GmXarx/L25UEa6Tjr1frf05+mMfTm6k6kbIH85wHuy37wSYz8H7g3BDFICx47tiRU7Qk3jK1kmhiuN/z8V+EWiDpkgzTqZYrIKobbPQt5VyQYvSUqBX78EEWVR291YGBv50gaeeo7uxWBcrpv4udm4DBvDfpeZ/spJ4q92hrnsjTMnvc+u0O8xpW847WSat6+e2BCLojN/878LBtPZ7LyX86Byyek0pBbZJaBNxu7R9qxwE8nddsSfymwZawzyEXWPBUy29auYKQeWFzYacUbf5VnCa6U3fPk7ab7LEJXJdkmfi/1og3NGJ1nUqdxvJDJosS/CyBQPtz+JecZLU6Q+//bAzh278bDol7n2utWMhI420RRG5PTKn4gI4T7FLMgl1JWf96lF1PD3+TcNcNsofrj4Y1jfnaAZ7i3V2SA/t9MEmclfTexDaihh68xxt+ZJYGCdz/UfW//CK3l+teHrmn40xdvm80wOjbk+qCrJe2+tuK21Awr98WYPpEpO4DHR6fjOJsxoTcO5IbDHrXP+Mx05Gx39oMD/k0f6IWhPO+4PULDbHsq0ZOvqyf1TIeYfg0TShQwGPV2jQCPU+rfBPX7n0zYh4vJ2JRhsP4FEJn34BeK/vDG6z3X7DUZw2d69+N0czFoguDCNHpAUQleaBmQW/L8+w5NSSU0ab6usHszakGvDDsHGsfczd90wkocvJRgtzZdo4ABKaMCT0i2X6IsJ+muoPsO79aiQyNZ3JvEEJxNTBriL2daSnsNq27TOBAC7SMCU+FL7EdUZ0SCYdfMwmYY5r3IuWd6Anduy7C2ehY2S3Wvp+r6Myh0W/v1FD1BurRjt2Kli27+GnBVxxM7VJWiBbeMkzHK6pEyF3Jmk2qVD69aIzejv5AvSfurA3BuGE8gkwg9nEftX28zF9mcN/Eu8eCC0tiCRyBcaFwsSu0K8Y+Dv4tL6a5crN774JWd0PYx11QMwvZdtkhL5IsZrSwrZesR1G+caPoammugN0GXuBkZsVdqkK2eTVBY6/2HJJr/2DVD34PzdXUfmElZ5EPHHm/cwGdVAHgqoCbjAo1nxeeAYrjjdwGH7fJjCI7VqJj9vDmySYtyGV1dy/4UfMHw0a+2VsGRgMEfFiuomwRpswB/ho9oTDRO72dcQIZtBBk/4UQ69nUabw5HiNIF6lT/AF86wL9T49ew4aO9aS1vUU+UcRByWfo6bF5/L/vYv9A+PrblziP2IqnNZ8KwZUtYzgGLwoXfURGJmNl8lLrEoxaYsGFt+IY1WTXo8m9q2ADMHwsWf7KFkC/iAPSGXF54oouRn3UIRsegCZmm78WHELLc1I5GNStox7WZN/cLUFvM0nMVK+N/8lo5NPrZ2j2Z3JoE4WEaeAfr9JOtU7uubD4eR6uLa4lx0NZpYb7uMimck3apTPq4G08hyHRfjqCWqN6X5v/tisW2rb1xxgAXNHkAAAA' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$\\dfrac{K_1 l_1 T_1 + K_2 l_2 T_2}{K_1 l_1 + K_2 l_2}$",
+        "$\\dfrac{K_2 l_2 T_1 + K_1 l_1 T_2}{K_1 l_1 + K_2 l_2}$",
+        "$\\dfrac{K_2 l_1 T_1 + K_1 l_2 T_2}{K_2 l_1 + K_1 l_2}$",
+        "$\\dfrac{K_1 l_2 T_1 + K_2 l_1 T_2}{K_1 l_2 + K_2 l_1}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Equating steady-state heat currents across the interface at temperature $T$:</p>$$\\frac{K_1 A(T_1 - T)}{l_1} = \\frac{K_2 A(T - T_2)}{l_2} \\implies T = \\frac{K_1 l_2 T_1 + K_2 l_1 T_2}{K_1 l_2 + K_2 l_1}$$"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>If the temperature of the Sun were to increase from $T$ to $2T$ and its radius from $R$ to $2R$, then the ratio of the radiant energy received on Earth to what it was previously will be:</p>",
+      "options": [
+        "$32$",
+        "$16$",
+        "$4$",
+        "$64$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>By Stefan–Boltzmann's law, radiated power $P = 4\\pi R^2 \\sigma T^4 \\propto R^2 T^4$:</p>$$\\frac{P_2}{P_1} = \\left(\\frac{2R}{R}\\right)^2 \\left(\\frac{2T}{T}\\right)^4 = 4 \\times 16 = 64$$",
+      "videoUrl": "https://www.youtube.com/watch?v=8Qu0m5yseYw"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Which of the following is closest to an ideal black body (among typical laboratory/everyday surfaces)?</p>",
+      "options": [
+        "Blackboard paint",
+        "Green leaves",
+        "Black holes",
+        "Red roses"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Among common laboratory absorbers (as keyed in standard JEE problems), matte blackboard paint (lampblack/carbon black) absorbs nearly all incident thermal radiation and approximates a black body.</p>"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Two spheres of the same material have radii $1\\text{ m}$ and $4\\text{ m}$ and temperatures $4000\\text{ K}$ and $2000\\text{ K}$ respectively. The ratio of the energy radiated per second by the first sphere to that by the second is:</p>",
+      "options": [
+        "$1 : 1$",
+        "$16 : 1$",
+        "$4 : 1$",
+        "$1 : 9$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Using Stefan–Boltzmann's law $P = e\\sigma (4\\pi r^2) T^4$:</p>$$\\frac{P_1}{P_2} = \\left(\\frac{r_1}{r_2}\\right)^2 \\left(\\frac{T_1}{T_2}\\right)^4 = \\left(\\frac{1}{4}\\right)^2 \\left(\\frac{4000}{2000}\\right)^4 = \\frac{1}{16} \\times 16 = 1 : 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=g6BAXc36_jQ"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "IIT-JEE 2005",
+      "questionHtml": "<p>Calorie is defined as the amount of heat required to raise the temperature of $1\\text{ g}$ of water by $1^\\circ\\text{C}$, and it is defined under which of the following conditions?</p>",
+      "options": [
+        "From $14.5^\\circ\\text{C}$ to $15.5^\\circ\\text{C}$ at $760\\text{ mm}$ of Hg",
+        "From $98.5^\\circ\\text{C}$ to $99.5^\\circ\\text{C}$ at $760\\text{ mm}$ of Hg",
+        "From $13.5^\\circ\\text{C}$ to $14.5^\\circ\\text{C}$ at $76\\text{ mm}$ of Hg",
+        "From $3.5^\\circ\\text{C}$ to $4.5^\\circ\\text{C}$ at $76\\text{ mm}$ of Hg"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>By standard definition, $1\\text{ calorie}$ is the heat required to raise the temperature of $1\\text{ g}$ of pure water from $14.5^\\circ\\text{C}$ to $15.5^\\circ\\text{C}$ at standard atmospheric pressure ($760\\text{ mm}$ of Hg).</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=xFYmkgOYLuM"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "IIT-JEE 2005",
+      "questionHtml": "<p>In which of the following processes does convection <b>not</b> take place primarily?</p>",
+      "options": [
+        "Sea and land breeze",
+        "Boiling of water",
+        "Warming of glass bulb due to filament",
+        "Heating air around a furnace"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>An incandescent bulb is evacuated or filled with low-pressure inert gas, and heat travels from the hot filament to the glass envelope primarily by <b>thermal radiation</b>, not convection.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=y0R-Bs4W3uM"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "IIT-JEE 2006",
+      "questionHtml": "<p>A black body of temperature $T$ is inside a chamber of temperature $T_0$. Now the closed chamber is slightly opened to the Sun such that the temperature of the black body ($T$) and chamber ($T_0$) remains constant. Then:</p><img src='data:image/webp;base64,UklGRiwEAABXRUJQVlA4ICAEAAAwIACdASoHAXcAPlUmkUUjoiISew5AOAVEtLdwuUiN+dv48/nfal/Uef08XJE/tD96/JzkR2tP8FvBFyfdHehfbQ8eHHh6Df/D5ofpj/xe4P+tH+gCsvbPIlbkEGAGAMAYAvywjyA6Jf+f7dmaPRpBAAaspKmA4hhhUpSvcd52zmZEjwow0gTAR94Yo+NLeqRmLYf87+SLl+t9og+WyNfEd0Ob+Fy7zsgX5FQrXf+FJr5sPMlTyi32hUXAncou20lMz03x/tJ7UKFmkHDjQ9zR6695MCWwDtM20lM0egGXVItsVQptYrc+ZcSRo6sw+eAGAMAYAXhW6Q33u1lVcAYAwBgDAGALehAAAAD+9tt/6xQfkUNe+93EmLtQ/BGyhaWJz8//fdEfs7/wjbXgz770CLaSx0ULBe5iBfuda6hxcxOmdoGZ3izWcScjv9hrOaTEctjxM/eSojZrEO0BPhh6/OWcPs533/DRdA6XNsRQ4G+v96Xf65yPmVEJXKxzIyoJgL/biTqaqjgK99B75gt2MicCS+YVAM0O0/TGz5LthOmWCOhn/DIwshxX1/tshLeLT63otLliElTybM6jDBdTAyNEj+qgDmu3CvlNo3RDJT95MXzzCXY49fqtUsMLvwFHo+XdmTPttBvj2StcA7zEgN8D3+h5HjkDgQIqdA9h3YXZpa1xa8jh8n6d8mdY4QYdX3gUnLBtLoq/Pnk88fLSE3eS2uz52qzNOzsMSBuA/iK4b+PLkznsqMcYmh53mHHiXndgx1mFLdjCLsyg/3/+TeE8UjEmk8Jxal8r95yFMlRVteQWx4tjogVl0Cxeys3bqksv3GSVLTdDUsbPPPTSE0pA9P6otIZglASJNaG3fv21Qrf/syEJCBTdCI+FF7q8dmvt1xm0AxwetlZIvyGdfAWUuz7HoE1Y6ye6LVe8PqX+bC8BNa4tf0P+c573WqQ33Avzz9/7vVBdaDjbHfFrrP4pKBpJ3EAqVxVpN+GM44TaApGnCR7Bk1iz+J+omC9sR/9/KvBSyWmI4yWlVgGGgXwNcApmsEl5qFIJGyJtU4f/51nTfh0LNO5WeqxagbLZ/c1Ad1LijV7SjayaT//CmgKP12fGTbfmAlrN7G+aU2e/xs4iSE6Koe4UJtCHpsXFk1Wf+QKL1fhXpPwf61y9Iu6EQoCKquc7KVP7fENoTsQcHJ3kxz8Sbns3KvarNXEV2LD9MjbL5vqMAx2yJ4jSJ481bie0IvMW0BxFQOx+fdqN5YXjPXreBPrEPE+AL/jvNqrVU+jfHzZRnHc5ZXHK4Wi+HVMC0YHJLPf716o0dQVUISuiVxo3LXQJEZKGDVje/mhcCH/Yf2Vyj1KP5kRdvZjVJgu6aiiJoy3AeaugTiM8gaNVGXXYuPrfz6AAAAA=' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "Black body will absorb more radiation",
+        "Black body will absorb less radiation",
+        "Black body will emit more energy",
+        "Black body will emit energy equal to energy absorbed by it"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Since the temperature $T$ of the black body remains constant, its internal energy does not change; therefore, the rate of energy emitted by it must equal the rate of energy absorbed by it.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=iokIgaAxLds"
+    },
+    {
+      "id": "q51",
+      "number": 51,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "IIT-JEE 2005",
+      "questionHtml": "<p>A body with area $A$, temperature $T$, and emissivity $e = 0.6$ is kept inside a spherical black body. What will be the maximum energy radiated per second by the body?</p>",
+      "options": [
+        "$0.6\\,e\\sigma A T^4$",
+        "$0.8\\,e\\sigma A T^4$",
+        "$1.0\\,e\\sigma A T^4$",
+        "$0.4\\,e\\sigma A T^4$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By Stefan–Boltzmann's law, the radiant power emitted by a body of emissivity $e$, area $A$, and temperature $T$ is $1.0\\,e\\sigma A T^4$, independent of its surroundings.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=ovmo8MuVgY8"
+    },
+    {
+      "id": "q52",
+      "number": 52,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "IIT-JEE 2005",
+      "questionHtml": "<p>Variation of radiant energy emitted by the Sun, filament of a tungsten lamp, and a welding arc as a function of wavelength is shown in the figure. Which of the following options is the correct match?</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "Sun–$T_1$, tungsten filament–$T_2$, welding arc–$T_3$",
+        "Sun–$T_2$, tungsten filament–$T_1$, welding arc–$T_3$",
+        "Sun–$T_3$, tungsten filament–$T_1$, welding arc–$T_2$",
+        "Sun–$T_1$, tungsten filament–$T_3$, welding arc–$T_2$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>By Stefan's law and Wien's law, higher temperature gives a taller curve with its peak shifted to shorter wavelength ($T_3 > T_2 > T_1$). Since $T_{\\text{Sun}} > T_{\\text{welding arc}} > T_{\\text{tungsten filament}}$, we get Sun–$T_3$, welding arc–$T_2$, and tungsten filament–$T_1$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=eUSltDkLesY"
+    },
+    {
+      "id": "q53",
+      "number": 53,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "pyqTag": "IIT-JEE 2005",
+      "questionHtml": "<p>Water of volume $2\\text{ L}$ in a container is heated with a coil of $1\\text{ kW}$ at $27^\\circ\\text{C}$. The lid of the container is open and energy dissipates at a rate of $160\\text{ J/s}$. In how much time will the temperature rise from $27^\\circ\\text{C}$ to $77^\\circ\\text{C}$? (Specific heat of water $= 4.2\\text{ kJ/(kg K)}$)</p>",
+      "options": [
+        "$8\\text{ min }20\\text{ s}$",
+        "$6\\text{ min }2\\text{ s}$",
+        "$7\\text{ min}$",
+        "$14\\text{ min}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Net heating power $= 1000 - 160 = 840\\text{ J/s}$:</p>$$t = \\frac{m s \\Delta\\theta}{840} = \\frac{2 \\times 4200 \\times 50}{840} = 500\\text{ s} = 8\\text{ min }20\\text{ s}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=grJrb-WryLI"
+    }
+  ]
+}
