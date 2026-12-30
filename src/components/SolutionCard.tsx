@@ -69,6 +69,7 @@ export interface SolutionCardProps {
   testSubject?: string;
   onDiagramClick?: (target: HTMLElement) => void;
   activeRecallReveal?: boolean;
+  simplePracticeMode?: boolean;
   isTiltQuestion?: boolean;
 }
 
@@ -122,6 +123,7 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
   testSubject,
   onDiagramClick,
   activeRecallReveal = false,
+  simplePracticeMode = false,
   isTiltQuestion = false,
 }) => {
   const cardRef = useRef<HTMLElement | null>(null);
@@ -136,9 +138,10 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
 
   const [activeMethodIdx, setActiveMethodIdx] = useState<number>(0);
 
-  // 2-Step Active Recall Solution Reveal state (Step 1: hint+retry, Step 2: full reveal)
-  const useTwoStep = Boolean(activeRecallReveal);
+  // 2-Step Active Recall Solution Reveal state (Full Mock Deep Review only)
+  const useTwoStep = !simplePracticeMode && Boolean(activeRecallReveal);
   const [step, setStep] = useState<'retry' | 'revealed'>(useTwoStep ? 'retry' : 'revealed');
+  const [practiceSolOpen, setPracticeSolOpen] = useState<boolean>(false);
   const [retryMcqPick, setRetryMcqPick] = useState<string>('');
   const [retryNumInput, setRetryNumInput] = useState<string>('');
   const [retryStatus, setRetryStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
@@ -182,6 +185,7 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
   // Reset reveal/retry when question identity changes
   useEffect(() => {
     setStep(useTwoStep ? 'retry' : 'revealed');
+    setPracticeSolOpen(false);
     setRetryMcqPick('');
     setRetryNumInput('');
     setRetryStatus('idle');
@@ -221,10 +225,11 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
   }, [question.id]);
 
   // Re-run KaTeX on solution body when revealed or switching solution methods
+  const solutionVisible = simplePracticeMode ? practiceSolOpen : !useTwoStep || step === 'revealed';
   useEffect(() => {
-    if (step !== 'revealed' || !solutionBodyRef.current) return;
+    if (!solutionVisible || !solutionBodyRef.current) return;
     renderKaTeXInElement(solutionBodyRef.current);
-  }, [question.id, safeMethodIdx, step]);
+  }, [question.id, safeMethodIdx, solutionVisible]);
 
   // Render KaTeX on trap note if present
   useEffect(() => {
@@ -342,13 +347,13 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
               : `· ${question.section || ''}`}
           </span>
           <span className={`cbt-rev-status ${isDropped ? 'dropped' : statusClass}`}>{statusLabel}</span>
-          {diffLabel ? (
+          {!simplePracticeMode && diffLabel ? (
             <span className={`cbt-forensic-chip is-diff-${diffLabel.toLowerCase()}`}>{diffLabel}</span>
           ) : null}
-          {chapterBreadcrumb ? (
+          {!simplePracticeMode && chapterBreadcrumb ? (
             <span className="cbt-forensic-chip is-chapter">{chapterBreadcrumb}</span>
           ) : null}
-          {question.switchTag ? (
+          {!simplePracticeMode && question.switchTag ? (
             <span
               className={`cbt-forensic-chip is-switch-${question.switchTag === 'R→W' ? 'rw' : question.switchTag === 'W→R' ? 'wr' : 'ww'}`}
               title="Answer switched during exam"
@@ -356,16 +361,16 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
               {`Switched ${question.switchTag}`}
             </span>
           ) : null}
-          {isTiltQuestion ? (
+          {!simplePracticeMode && isTiltQuestion ? (
             <span className="cbt-forensic-chip is-tilt" title="Part of a 3+ consecutive wrong streak">
               Tilt Streak
             </span>
           ) : null}
-          {question.markedForReview ? (
+          {!simplePracticeMode && question.markedForReview ? (
             <span className="cbt-forensic-chip is-marked">Marked</span>
           ) : null}
           {question.pyqTag ? <span className="cbt-q-pyq">{question.pyqTag}</span> : null}
-          {question.overtime ? <span className="cbt-q-overtime-flag">OVERTIME</span> : null}
+          {!simplePracticeMode && question.overtime ? <span className="cbt-q-overtime-flag">OVERTIME</span> : null}
         </div>
         <div className="cbt-review-q-meta qv-anchor-wrap">
           <span className="cbt-review-score-meta tabular-nums">{marksText}</span>
@@ -549,7 +554,68 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           </div>
         ) : null}
 
-        {hasSolutionOrVideo && useTwoStep && step === 'retry' ? (
+        {simplePracticeMode && hasSolutionOrVideo ? (
+          <div className="cbt-practice-sol-wrap">
+            <div className="cbt-practice-sol-bar">
+              {methods.length > 0 ? (
+                <button
+                  type="button"
+                  className={`btn btn-sm cbt-practice-sol-toggle${practiceSolOpen ? ' is-open' : ''}`}
+                  aria-expanded={practiceSolOpen}
+                  onClick={() => setPracticeSolOpen((prev) => !prev)}
+                  data-testid={`toggle-solution-${question.id}`}
+                >
+                  {practiceSolOpen ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
+                  <span>{practiceSolOpen ? 'Hide Solution' : 'Show Solution'}</span>
+                </button>
+              ) : null}
+              {safeVideoUrl ? (
+                <a
+                  href={safeVideoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sh-video-btn"
+                  data-testid={`report-watch-video-${question.id}`}
+                >
+                  <Play size={12} fill="currentColor" aria-hidden="true" />
+                  <span>Watch Video</span>
+                </a>
+              ) : null}
+            </div>
+            {practiceSolOpen && methods.length > 0 ? (
+              <div className="cbt-solution-box" data-testid={`solution-box-${question.id}`}>
+                {showMethodTabs ? (
+                  <div className="cbt-solution-head-row">
+                    <div className="sp-method-tabs" role="tablist" aria-label="Solution methods">
+                      {methods.map((m, idx) => (
+                        <button
+                          key={`${m.label}-${idx}`}
+                          type="button"
+                          role="tab"
+                          aria-selected={idx === safeMethodIdx}
+                          className={`sp-method-tab${idx === safeMethodIdx ? ' is-active' : ''}`}
+                          onClick={() => setActiveMethodIdx(idx)}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+                {activeMethod ? (
+                  <div
+                    key={`${question.id}::${safeMethodIdx}`}
+                    ref={solutionBodyRef}
+                    className="solution-body"
+                    dangerouslySetInnerHTML={{ __html: sanitizedSolutionHtml }}
+                  />
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {!simplePracticeMode && hasSolutionOrVideo && useTwoStep && step === 'retry' ? (
           <div className="cbt-recall-gate" data-testid={`recall-gate-${question.id}`}>
             <div className="cbt-recall-gate-head">
               <div>
@@ -631,7 +697,7 @@ const SolutionCardInner: React.FC<SolutionCardProps> = ({
           </div>
         ) : null}
 
-        {hasSolutionOrVideo && (!useTwoStep || step === 'revealed') ? (
+        {!simplePracticeMode && hasSolutionOrVideo && (!useTwoStep || step === 'revealed') ? (
           <div className="cbt-solution-box" data-testid={`solution-box-${question.id}`}>
             <div className="cbt-solution-head-row">
               <div className="cbt-solution-head-left">
@@ -711,6 +777,7 @@ export const SolutionCard = React.memo(SolutionCardInner, (prev, next) => {
     prev.inRecallDeck === next.inRecallDeck &&
     prev.onSendToRecall === next.onSendToRecall &&
     prev.activeRecallReveal === next.activeRecallReveal &&
+    prev.simplePracticeMode === next.simplePracticeMode &&
     prev.isTiltQuestion === next.isTiltQuestion &&
     prev.onToggleMistakeTag === next.onToggleMistakeTag &&
     prev.question.status === next.question.status &&

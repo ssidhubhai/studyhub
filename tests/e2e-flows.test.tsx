@@ -921,10 +921,37 @@ describe('Journey 7 — Validator, Auto-Repair, IndexedDB Backup Round-Trip & St
         })}
       />,
     );
-    expect(screen.getByTestId('pinned-kpi-deck').textContent).toContain('2026 Shift %ile—');
-    expect(screen.getByTestId('pinned-kpi-deck').textContent).toContain('Est. CRL—');
-    fireEvent.click(screen.getByTestId('report-tab-btn-review'));
-    fireEvent.click(screen.getByTestId('reveal-solution-lq1'));
+    // Simple Practice Result View (no Full-Mock forensic report chrome)
+    expect(screen.queryByTestId('pinned-kpi-deck')).toBeNull();
+    expect(screen.queryByTestId('report-tab-btn-verdict')).toBeNull();
+    expect(screen.queryByTestId('report-tab-btn-matrix')).toBeNull();
+    expect(screen.queryByTestId('report-tab-btn-forensics')).toBeNull();
+    expect(screen.queryByTestId('start-debrief-btn')).toBeNull();
+    expect(screen.queryByTestId('debrief-clean-badge')).toBeNull();
+    const summaryText = screen.getByTestId('practice-summary-card').textContent || '';
+    expect(summaryText).toContain('-1 / 4');
+    expect(summaryText).toContain('0%');
+    expect(summaryText).not.toContain('2026 Shift %ile');
+    expect(summaryText).not.toContain('Est. CRL');
+    expect(summaryText).not.toContain('Recoverable Marks');
+
+    // Simple filter pills exist
+    expect(screen.getByTestId('practice-filter-all')).toBeTruthy();
+    expect(screen.getByTestId('practice-filter-wrong')).toBeTruthy();
+    expect(screen.getByTestId('practice-filter-unattempted')).toBeTruthy();
+    expect(screen.getByTestId('practice-filter-correct')).toBeTruthy();
+    expect(screen.getByTestId('practice-filter-starred')).toBeTruthy();
+
+    // Clean Show Solution / Hide Solution toggle (no forced 2-step retry gate)
+    expect(screen.queryByTestId('recall-gate-lq1')).toBeNull();
+    expect(screen.queryByTestId('solution-box-lq1')).toBeNull();
+    const toggleBtn = screen.getByTestId('toggle-solution-lq1');
+    expect(toggleBtn.textContent).toContain('Show Solution');
+    fireEvent.click(toggleBtn);
+    expect(screen.getByTestId('solution-box-lq1').textContent).toContain('Legacy sol');
+    expect(toggleBtn.textContent).toContain('Hide Solution');
+    fireEvent.click(toggleBtn);
+    expect(screen.queryByTestId('solution-box-lq1')).toBeNull();
     expect(screen.queryByTestId('report-watch-video-lq1')).toBeNull();
     expect(screen.queryByTestId('trap-note-lq1')).toBeNull();
   });

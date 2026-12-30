@@ -679,10 +679,17 @@ export interface ForensicQuestionLike extends EvaluatedQuestionAnalyticsLike {
 }
 
 export function isFullMockTest(
-  testData: { examMode?: string; config?: { strictTimer?: boolean } } | null | undefined,
+  testData: {
+    examMode?: unknown;
+    shiftMeta?: unknown;
+    subject?: string;
+    config?: { strictTimer?: boolean };
+  } | null | undefined,
 ): boolean {
   if (!testData || typeof testData !== 'object') return false;
   if (String(testData.examMode || '').trim().toLowerCase() === 'full-mock') return true;
+  if (Boolean(testData.shiftMeta)) return true;
+  if (String(testData.subject || '').trim().toLowerCase() === 'full mock') return true;
   if (testData.config && testData.config.strictTimer === true) return true;
   return false;
 }

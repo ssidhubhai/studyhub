@@ -7675,26 +7675,96 @@ html.dark .upload-dest-badge.is-create {
   color: var(--ink-secondary);
 }
 
-/* Pinned 6-KPI Bar + 4 Frosted-Glass Tabs */
+/* 6-KPI Summary Bar + 4 Frosted-Glass Tabs (scrolls naturally with page) */
 .pr-sticky-deck {
-  position: sticky;
-  top: 0;
-  z-index: 30;
+  position: static;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px 0 10px;
-  margin: 0 -4px;
-  padding-left: 4px;
-  padding-right: 4px;
-  background: linear-gradient(180deg, rgba(244, 247, 252, 0.94) 0%, rgba(244, 247, 252, 0.84) 85%, rgba(244, 247, 252, 0) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
-[data-theme="dark"] .pr-sticky-deck,
-html.dark .pr-sticky-deck {
-  background: linear-gradient(180deg, rgba(11, 17, 30, 0.94) 0%, rgba(11, 17, 30, 0.84) 85%, rgba(11, 17, 30, 0) 100%);
+.pr-practice-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(191, 219, 254, 0.82);
+  box-shadow: 0 8px 24px -10px rgba(30, 64, 175, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .pr-practice-stats,
+html.dark .pr-practice-stats {
+  background: rgba(15, 23, 42, 0.82);
+  border-color: rgba(96, 165, 250, 0.24);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+.pr-cws-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pr-cws-val .is-c { color: var(--success); }
+.pr-cws-val .is-w { color: var(--danger); }
+.pr-cws-val .is-u { color: var(--ink-muted); }
+.pr-cws-val .is-sep { color: var(--ink-muted); opacity: 0.65; font-weight: 500; }
+
+.pr-time-val {
+  font-size: 0.96rem;
+}
+
+.cbt-practice-sol-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cbt-practice-sol-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cbt-practice-sol-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  border-color: rgba(147, 197, 253, 0.72);
+  background: rgba(239, 246, 255, 0.78);
+  color: #1d4ed8;
+}
+
+.cbt-practice-sol-toggle:hover,
+.cbt-practice-sol-toggle.is-open {
+  background: rgba(219, 234, 254, 0.92);
+  border-color: rgba(59, 130, 246, 0.58);
+}
+
+[data-theme="dark"] .cbt-practice-sol-toggle,
+html.dark .cbt-practice-sol-toggle {
+  background: rgba(30, 58, 138, 0.28);
+  border-color: rgba(96, 165, 250, 0.36);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .cbt-practice-sol-toggle:hover,
+[data-theme="dark"] .cbt-practice-sol-toggle.is-open,
+html.dark .cbt-practice-sol-toggle:hover,
+html.dark .cbt-practice-sol-toggle.is-open {
+  background: rgba(37, 99, 235, 0.34);
+  border-color: rgba(96, 165, 250, 0.55);
 }
 
 .pr-kpi-bar {
@@ -8829,11 +8899,16 @@ html.dark .cbt-recall-gate {
   .pr-topbar-left { flex: 1 1 100%; }
   .pr-topbar-right { width: 100%; max-width: 100%; flex-shrink: 1; gap: 5px; }
   .pr-topbar-right .btn { padding: 5px 9px; font-size: 0.74rem; }
-  .pr-sticky-deck { gap: 4px; padding: 4px 0 6px; }
+  .pr-practice-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 10px; }
+  .pr-practice-stats .pr-kpi-cell:nth-child(n+3) { border-top: 1px solid rgba(191, 219, 254, 0.58); }
+  [data-theme="dark"] .pr-practice-stats .pr-kpi-cell:nth-child(n+3),
+  html.dark .pr-practice-stats .pr-kpi-cell:nth-child(n+3) { border-top-color: rgba(96, 165, 250, 0.16); }
+  .pr-sticky-deck { gap: 6px; padding: 0; }
   .pr-kpi-bar { border-radius: 10px; }
   .pr-kpi-cell { padding: 4px 7px; gap: 0; }
   .pr-kpi-label { font-size: 0.58rem; line-height: 1.15; }
   .pr-kpi-value { font-size: 0.8rem; line-height: 1.25; }
+  .pr-time-val { font-size: 0.78rem; }
   .pr-tabs-bar { padding: 3px; gap: 4px; border-radius: 10px; }
   .pr-tabs-list { display: flex; flex: 1 1 auto; min-width: 0; gap: 2px; }
   .pr-tab-btn { flex: 1 1 auto; padding: 5px 5px; font-size: 0.68rem; min-height: 28px; white-space: nowrap; }
@@ -8851,7 +8926,7 @@ html.dark .cbt-recall-gate {
 }
 
 #cbtReportView {
-  scroll-padding-top: 148px;
+  scroll-padding-top: 24px;
 }
 
 /* ==========================================================================

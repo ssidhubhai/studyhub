@@ -3992,3 +3992,22 @@ test('cross-mock intelligence computes recurring bleeders and unlocks best subje
   const radar = computeRecurringBleederRadar([m1, m2, m3], [], meta, 3);
   assert.ok(radar.some((r) => r.kind === 'chapter' && r.label === 'Electrostatics' && r.losses === 3));
 });
+
+test('isFullMockTest routes Full Mocks to forensic report and chapter drills / KPPs to simple practice report', () => {
+  // Full Mock indicators -> true
+  assert.equal(isFullMockTest({ examMode: 'full-mock', subject: 'Physics' }), true);
+  assert.equal(isFullMockTest({ examMode: 'FULL-MOCK' }), true);
+  assert.equal(isFullMockTest({ shiftMeta: { date: '21 Jan 2026', shift: 'Shift 1', percentileCurve: [[150, 96]] } }), true);
+  assert.equal(isFullMockTest({ subject: 'Full Mock' }), true);
+  assert.equal(isFullMockTest({ subject: 'full mock' }), true);
+  assert.equal(isFullMockTest({ config: { strictTimer: true } }), true);
+
+  // Practice tests, KPPs, chapter drills -> false
+  assert.equal(isFullMockTest({ subject: 'Physics' }), false);
+  assert.equal(isFullMockTest({ subject: 'Mathematics', examMode: true }), false);
+  assert.equal(isFullMockTest({ subject: 'Organic Chemistry', config: { strictTimer: false } }), false);
+  assert.equal(isFullMockTest({ subject: 'Physical & Inorganic' }), false);
+  assert.equal(isFullMockTest(null), false);
+  assert.equal(isFullMockTest(undefined), false);
+});
+

@@ -33,16 +33,28 @@ import {
   computeTiltDominoStreaks,
   computeWhatIfSimulation,
   interpolateShiftMetaPercentile,
+  isFullMockTest,
   type ForensicQuestionLike,
   type WhatIfToggles,
 } from '../lib/analytics-helpers';
 import { formatClock } from '../lib/render-utils';
 import type { SolutionQuestionData } from './SolutionCard';
+import { ReportSolutionsList } from './ReportSolutionsList';
 import { VerdictTab } from './report/VerdictTab';
 import { MatrixTab } from './report/MatrixTab';
 import { ForensicsTab } from './report/ForensicsTab';
 import { ReviewTab } from './report/ReviewTab';
 import { DebriefPlayer } from './DebriefPlayer';
+
+function formatCompactDuration(totalSec: number): string {
+  const safe = Math.max(0, Math.round(Number(totalSec) || 0));
+  const hrs = Math.floor(safe / 3600);
+  const mins = Math.floor((safe % 3600) / 60);
+  const secs = safe % 60;
+  if (hrs > 0) return `${hrs}h ${mins}m ${secs}s`;
+  if (mins > 0) return `${mins}m ${secs}s`;
+  return `${secs}s`;
+}
 
 type ReportTabId = 'verdict' | 'matrix' | 'forensics' | 'review';
 
@@ -109,11 +121,14 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
   score,
   maxScore,
   accuracy,
+  correct,
+  wrong,
+  unattempted,
   timeSpentSeconds,
   totalDurationSec,
   perQuestionLimitSec,
   isVirtual,
-  isFullMock = false,
+  isFullMock,
   isNonStandard = false,
   focusLossCount = 0,
   canCompare,
@@ -148,6 +163,7 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<ReportTabId>('verdict');
   const [reviewFilter, setReviewFilter] = useState<string>('all');
+  const [practiceFilter, setPracticeFilter] = useState<string>('all');
   const [subjectFilter, setSubjectFilter] = useState<string>('all');
   const [chapterFilter, setChapterFilter] = useState<string>('');
   const [notesDraft, setNotesDraft] = useState<string>(notesValue || '');
@@ -173,6 +189,7 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
   useEffect(() => {
     setActiveTab('verdict');
     setReviewFilter('all');
+    setPracticeFilter('all');
     setSubjectFilter('all');
     setChapterFilter('');
     setDebriefActive(false);
@@ -197,7 +214,52 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
     return () => window.clearInterval(id);
   }, [debriefActive, debriefPaused, debriefRemainingSec]);
 
+  const effectiveIsFullMock = useMemo(() => {
+    if (isVirtual) return false;
+    if (typeof isFullMock === 'boolean') return isFullMock;
+    return isFullMockTest({ shiftMeta, subject: testSubject });
+  }, [isVirtual, isFullMock, shiftMeta, testSubject]);
+
   const forensicQs = questions as unknown as ForensicQuestionLike[];
+
+  const practiceStats = useMemo(() => {
+    const totalQ = questions.length;
+    const avgSec = totalQ > 0 ? Math.round((Number(timeSpentSeconds) || 0) / totalQ) : 0;
+    const starredSet = new Set(starredIds);
+    let starred = 0;
+    let wrongCnt = 0;
+    let unattemptedCnt = 0;
+    let correctCnt = 0;
+    for (const q of questions) {
+      if (q.status === 'correct') correctCnt++;
+      else if (q.status === 'wrong') wrongCnt++;
+      else if (q.status === 'unattempted') unattemptedCnt++;
+      if (starredSet.has(String(q.id)) || starredSet.has(`${q._sourceTestId || ''}__${q._sourceQId || q.id}`)) {
+        starred++;
+      }
+    }
+    return {
+      totalQ,
+      avgSec,
+      correctCnt,
+      wrongCnt,
+      unattemptedCnt,
+      starred,
+    };
+  }, [questions, starredIds, timeSpentSeconds]);
+
+  const practiceFilteredQuestions = useMemo(() => {
+    const starredSet = new Set(starredIds);
+    return questions.filter((q) => {
+      if (practiceFilter === 'wrong') return q.status === 'wrong';
+      if (practiceFilter === 'unattempted') return q.status === 'unattempted';
+      if (practiceFilter === 'correct') return q.status === 'correct';
+      if (practiceFilter === 'starred') {
+        return starredSet.has(String(q.id)) || starredSet.has(`${q._sourceTestId || ''}__${q._sourceQId || q.id}`);
+      }
+      return true;
+    });
+  }, [questions, starredIds, practiceFilter]);
 
   const scoreboard = useMemo(
     () =>
@@ -379,6 +441,152 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
     { id: 'review', label: `Deep Review (${questions.length})`, shortLabel: 'Review' },
   ];
 
+  if (!effectiveIsFullMock) {
+    const practicePills = [
+      { id: 'all', label: 'All', count: questions.length },
+      { id: 'wrong', label: 'Wrong', count: practiceStats.wrongCnt },
+      { id: 'unattempted', label: 'Unattempted', count: practiceStats.unattemptedCnt },
+      { id: 'correct', label: 'Correct', count: practiceStats.correctCnt },
+      { id: 'starred', label: 'Starred', count: practiceStats.starred },
+    ];
+
+    return (
+      <div className="pr-shell pr-shell-practice" data-testid="performance-report-shell">
+        <div className="pr-topbar-actions">
+          <div className="pr-topbar-left">
+            <button type="button" className="btn btn-sm" onClick={onBack}>
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>Back</span>
+            </button>
+            <div className="pr-title-block">
+              <div className="pr-meta-line">
+                <span>{attemptMetaText}</span>
+                {isNonStandard || focusLossCount > 0 ? (
+                  <span
+                    className={`cbt-integrity-badge ${isNonStandard ? 'is-nonstandard' : 'is-standard'}`}
+                    style={{ marginLeft: 8 }}
+                    data-testid="report-integrity-badge"
+                  >
+                    {isNonStandard ? 'Interrupted / Resumed' : 'Standard Attempt'}
+                    {focusLossCount > 0 ? ` · Focus Loss: ${focusLossCount}` : ''}
+                  </span>
+                ) : null}
+              </div>
+              <h1 className="pr-test-title">{testTitle}</h1>
+            </div>
+          </div>
+          <div className="pr-topbar-right">
+            {onSavePdf ? (
+              <button type="button" className="btn btn-sm" onClick={onSavePdf} data-testid="practice-export-pdf-btn">
+                <FileDown size={14} aria-hidden="true" />
+                <span>Export PDF</span>
+              </button>
+            ) : null}
+            {canCompare && onCompare ? (
+              <button type="button" className="btn btn-sm" onClick={onCompare}>
+                <GitCompare size={14} aria-hidden="true" />
+                <span className="pr-hide-sm">Compare</span>
+              </button>
+            ) : null}
+            {wrongSkippedCount > 0 && onRedoWrongSkipped ? (
+              <button
+                type="button"
+                className="btn btn-sm btn-warning"
+                onClick={onRedoWrongSkipped}
+                data-testid="practice-retry-ws-btn"
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>{`Attempt Wrong & Skipped (${wrongSkippedCount})`}</span>
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="btn btn-sm btn-primary"
+              onClick={onReattempt}
+              data-testid="practice-reattempt-full-btn"
+            >
+              <Play size={13} aria-hidden="true" />
+              <span>{isVirtual ? 'Reattempt' : 'Reattempt Full'}</span>
+            </button>
+          </div>
+        </div>
+        <p className="pr-subtitle">{subtitleText}</p>
+
+        {/* Compact 4-Stat Header Card (scrolls naturally) */}
+        <section
+          className="pr-practice-stats"
+          role="region"
+          aria-label="Practice Result Summary"
+          data-testid="practice-summary-card"
+        >
+          <div className="pr-kpi-cell is-primary">
+            <span className="pr-kpi-label">Score / Max</span>
+            <span className="pr-kpi-value tabular-nums">{`${score} / ${maxScore}`}</span>
+          </div>
+          <div className="pr-kpi-cell">
+            <span className="pr-kpi-label">Accuracy</span>
+            <span className="pr-kpi-value tabular-nums">{`${accuracy}%`}</span>
+          </div>
+          <div className="pr-kpi-cell">
+            <span className="pr-kpi-label">Correct / Wrong / Skipped</span>
+            <span className="pr-kpi-value pr-cws-val tabular-nums">
+              <span className="is-c">{correct}</span>
+              <span className="is-sep">/</span>
+              <span className="is-w">{wrong}</span>
+              <span className="is-sep">/</span>
+              <span className="is-u">{unattempted}</span>
+            </span>
+          </div>
+          <div className="pr-kpi-cell">
+            <span className="pr-kpi-label">Total Time / Avg per Q</span>
+            <span className="pr-kpi-value pr-time-val tabular-nums">
+              {`${formatCompactDuration(timeSpentSeconds)} · ${formatClock(practiceStats.avgSec)} / Q`}
+            </span>
+          </div>
+        </section>
+
+        {/* Direct Question & Solution Review */}
+        <section className="pr-glass-card" data-testid="practice-review-section">
+          <div className="pr-review-toolbar">
+            <div className="pr-pills-row" role="group" aria-label="Question review filters">
+              {practicePills.map((pill) => (
+                <button
+                  key={pill.id}
+                  type="button"
+                  className={`pr-filter-pill${practiceFilter === pill.id ? ' is-active' : ''}`}
+                  aria-pressed={practiceFilter === pill.id}
+                  onClick={() => setPracticeFilter(pill.id)}
+                  data-testid={`practice-filter-${pill.id}`}
+                >
+                  <span>{pill.label}</span>
+                  <span className="pr-pill-count tabular-nums">{pill.count}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <ReportSolutionsList
+            questions={practiceFilteredQuestions}
+            filterKey={`practice::${attemptId}::${practiceFilter}`}
+            starredIds={starredIds}
+            mistakeTagByQuestionId={mistakeTagByQuestionId}
+            inRecallDeckByQuestionId={inRecallDeckByQuestionId}
+            activeRecallReveal={false}
+            simplePracticeMode={true}
+            scrollRoot={scrollRoot}
+            testTitle={testTitle}
+            testSubject={testSubject}
+            onToggleStar={onToggleStar}
+            onToggleMistakeTag={onToggleMistakeTag}
+            onSendToRecall={onSendQuestionToRecall}
+            onSaveConcept={onSaveConcept}
+            onDiagramClick={onDiagramClick}
+          />
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="pr-shell" data-testid="performance-report-shell">
       {/* Compact Top Navigation + Actions Strip */}
@@ -391,16 +599,14 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
           <div className="pr-title-block">
             <div className="pr-meta-line">
               <span>{attemptMetaText}</span>
-              {(isFullMock || isNonStandard || focusLossCount > 0) ? (
-                <span
-                  className={`cbt-integrity-badge ${isNonStandard ? 'is-nonstandard' : 'is-standard'}`}
-                  style={{ marginLeft: 8 }}
-                  data-testid="report-integrity-badge"
-                >
-                  {isNonStandard ? 'Interrupted / Resumed' : 'Standard Attempt'}
-                  {focusLossCount > 0 ? ` · Focus Loss: ${focusLossCount}` : ''}
-                </span>
-              ) : null}
+              <span
+                className={`cbt-integrity-badge ${isNonStandard ? 'is-nonstandard' : 'is-standard'}`}
+                style={{ marginLeft: 8 }}
+                data-testid="report-integrity-badge"
+              >
+                {isNonStandard ? 'Interrupted / Resumed' : 'Standard Attempt'}
+                {focusLossCount > 0 ? ` · Focus Loss: ${focusLossCount}` : ''}
+              </span>
             </div>
             <h1 className="pr-test-title">{testTitle}</h1>
           </div>
@@ -437,7 +643,7 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
       </div>
       <p className="pr-subtitle">{subtitleText}</p>
 
-      {/* Pinned 6-KPI Bar + 4 Frosted-Glass Tabs (Sticky below viewport top inside report scroller) */}
+      {/* 6-KPI Summary Bar + 4 Frosted-Glass Tabs (Scrolls naturally) */}
       <div className="pr-sticky-deck" data-testid="pinned-kpi-deck">
         <div className="pr-kpi-bar" role="region" aria-label="Key Performance Metrics">
           {kpiItems.map((item) => (

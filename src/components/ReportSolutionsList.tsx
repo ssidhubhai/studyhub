@@ -14,6 +14,7 @@ export interface ReportSolutionsListProps {
   inRecallDeckByQuestionId?: Record<string, boolean>;
   tiltQuestionIds?: string[];
   activeRecallReveal?: boolean;
+  simplePracticeMode?: boolean;
   scrollRoot: HTMLElement | null;
   testTitle?: string;
   testSubject?: string;
@@ -32,6 +33,7 @@ export const ReportSolutionsList: React.FC<ReportSolutionsListProps> = ({
   inRecallDeckByQuestionId,
   tiltQuestionIds,
   activeRecallReveal = false,
+  simplePracticeMode = false,
   scrollRoot,
   testTitle,
   testSubject,
@@ -101,6 +103,7 @@ export const ReportSolutionsList: React.FC<ReportSolutionsListProps> = ({
               inRecallDeck={Boolean(inRecallDeckByQuestionId?.[String(q.id)])}
               isTiltQuestion={isTilt}
               activeRecallReveal={activeRecallReveal}
+              simplePracticeMode={simplePracticeMode}
               testTitle={testTitle}
               testSubject={testSubject}
               onToggleStar={onToggleStar}

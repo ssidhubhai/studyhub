@@ -10608,9 +10608,16 @@
               : list.filter((q) => isQuestionBookmarked(q, testItem)).map((q) => String(q.id));
 
             const reportIsFullMock = Boolean(
-              attempt.examMode === 'full-mock' ||
-              (testData && testData.examMode === 'full-mock') ||
-              (testData && testData.config && testData.config.strictTimer === true)
+              !isVirtual &&
+              !attempt.redoMode &&
+              (
+                attempt.examMode === 'full-mock' ||
+                (testData && testData.examMode === 'full-mock') ||
+                (testData && Boolean(testData.shiftMeta)) ||
+                (testData && String(testData.subject || '').trim().toLowerCase() === 'full mock') ||
+                (testItem && String(testItem.subject || '').trim().toLowerCase() === 'full mock') ||
+                (testData && testData.config && testData.config.strictTimer === true)
+              )
             );
             global.StudyHubReact.renderPerformanceReport(els.cbtReportReactMount, {
               testId: (testItem && testItem.id) || attempt.testId || '',
@@ -10932,8 +10939,11 @@
         const questions = (evalResult && evalResult.evaluatedQuestions) || [];
         const defaultLimit = (evalResult && evalResult.perQuestionLimitSec) || (testData && testData.config && testData.config.perQuestionLimitSec) || 120;
         const isFullMock = Boolean(
-          (attempt && attempt.examMode === 'full-mock')
-          || (typeof helpers.isFullMockTest === 'function' && helpers.isFullMockTest(testData))
+          !(attempt && attempt.redoMode) &&
+          (
+            (attempt && attempt.examMode === 'full-mock')
+            || (typeof helpers.isFullMockTest === 'function' && helpers.isFullMockTest(testData))
+          )
         );
         const tol = (testData && testData.config && testData.config.numericalTolerance) || 1e-4;
 
