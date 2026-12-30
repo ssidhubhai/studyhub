@@ -50,9 +50,107 @@
       "name": "JEE Main 2026 Jan",
       "parentId": "fld-full-mocks",
       "parentSubject": "Full Mock"
+    },
+    {
+      "id": "fld-organic-chemistry-organic-tests-by-p",
+      "name": "Organic Tests by Pankaj Sir",
+      "parentId": "fld-organic-chemistry",
+      "parentSubject": "Organic"
     }
   ],
   "items": [
+    {
+      "id": "test-8ffdbf75-6474-4f99-871f-bf5fbddf5e51",
+      "title": "Physics Test Paper 10 — Saleem Sir",
+      "subject": "Physics",
+      "type": "Native CBT",
+      "format": "cbt-v1",
+      "questionCount": 30,
+      "filename": "physics-test-paper-10-saleem-sir.json",
+      "path": "files/1798623759335-physics-test-paper-10-saleem-sir.json",
+      "size": 96385,
+      "createdAt": "2026-12-30T09:42:41.461Z",
+      "tags": [
+        "Test Paper 10",
+        "Saleem Sir",
+        "Lakshya JEE 2027"
+      ]
+    },
+    {
+      "id": "test-e687350a-0017-4c4c-92bf-5c1c1c40b447",
+      "title": "Physics Test Paper 09 — Saleem Sir",
+      "subject": "Physics",
+      "type": "Native CBT",
+      "format": "cbt-v1",
+      "questionCount": 30,
+      "filename": "physics-test-paper-09-saleem-sir.json",
+      "path": "files/1798623757307-physics-test-paper-09-saleem-sir.json",
+      "size": 77206,
+      "createdAt": "2026-12-30T09:42:39.318Z",
+      "tags": [
+        "Test Paper 09",
+        "Saleem Sir",
+        "Lakshya JEE 2027"
+      ]
+    },
+    {
+      "id": "test-b42f6fdd-7089-42c7-a94c-855d4a9e5518",
+      "title": "Final Revision KPP — Thermal Properties of Matter (Saleem Sir)",
+      "subject": "Physics",
+      "type": "Native CBT",
+      "format": "cbt-v1",
+      "questionCount": 53,
+      "filename": "physics-kpp-thermal-properties-saleem-sir.json",
+      "path": "files/1798623755131-physics-kpp-thermal-properties-saleem-sir.json",
+      "size": 158437,
+      "createdAt": "2026-12-30T09:42:37.291Z",
+      "tags": [
+        "Thermal Properties of Matter",
+        "KPP",
+        "Saleem Sir",
+        "Lakshya JEE 2027"
+      ]
+    },
+    {
+      "id": "test-7529b02d-e3f7-4889-b9a4-e976d908e8a1",
+      "title": "Complete Organic Chemistry — Test 01 (Pankaj Sir)",
+      "subject": "Organic",
+      "type": "Native CBT",
+      "format": "cbt-v1",
+      "questionCount": 25,
+      "folderPath": "Organic Chemistry/Organic Tests by Pankaj Sir",
+      "filename": "organic-test-01-pankaj-sir.json",
+      "path": "files/1798623752832-organic-test-01-pankaj-sir.json",
+      "size": 124862,
+      "createdAt": "2026-12-30T09:42:35.106Z",
+      "tags": [
+        "Complete Organic",
+        "Test 01",
+        "Pankaj Sir",
+        "Lakshya JEE 2027"
+      ],
+      "folderId": "fld-organic-chemistry-organic-tests-by-p"
+    },
+    {
+      "id": "test-d739d1c2-2245-48c9-880f-57200ea30ee2",
+      "title": "Hydrocarbons — Important Topics JEE Main & Adv PYQs (Pankaj Sir)",
+      "subject": "Organic",
+      "type": "Native CBT",
+      "format": "cbt-v1",
+      "questionCount": 42,
+      "folderPath": "Organic Chemistry/Pyqs and HW by Pankaj Sir",
+      "filename": "hydrocarbons-pyqs-pankaj-sir.json",
+      "path": "files/1798623748744-hydrocarbons-pyqs-pankaj-sir.json",
+      "size": 454786,
+      "createdAt": "2026-12-30T09:42:32.819Z",
+      "tags": [
+        "Hydrocarbons",
+        "PYQ",
+        "Pankaj Sir",
+        "Lakshya JEE 2027"
+      ],
+      "folderId": "fld-organic-chemistry-lakshya-revision-h"
+    },
     {
       "id": "recall-05433f5a-e44d-4eeb-851b-bafcdb2758c0",
       "title": "Class 12 Physics Unit 4: EMI, AC & EM Waves",
