@@ -24,6 +24,7 @@ export interface RecallCard {
   hint?: string;
   answerHtml: string;
   yaadRakhna?: string;
+  sourceMistakeId?: string;
   order?: number;
 }
 
@@ -332,6 +333,9 @@ export function normalizeRecallDeck(raw: Record<string, unknown>, fallbackTitle 
           if (typeof card.hint === 'string' && card.hint.trim()) out.hint = card.hint.trim();
           if (typeof card.yaadRakhna === 'string' && card.yaadRakhna.trim()) {
             out.yaadRakhna = card.yaadRakhna.trim();
+          }
+          if (typeof card.sourceMistakeId === 'string' && card.sourceMistakeId.trim()) {
+            out.sourceMistakeId = card.sourceMistakeId.trim();
           }
           if (Number.isFinite(Number(card.order))) out.order = Number(card.order);
           return out;

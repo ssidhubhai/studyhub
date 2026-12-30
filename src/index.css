@@ -9130,7 +9130,10 @@ html.dark .cbt-recall-gate {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid rgba(191, 219, 254, 0.5);
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 [data-theme="dark"] .mv-tabs-row { border-top-color: rgba(96, 165, 250, 0.16); }
 .mv-tab-btn {
@@ -9206,6 +9209,8 @@ html.dark .cbt-recall-gate {
 }
 .mv-group-switcher {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   padding: 3px;
   border-radius: 10px;
   background: var(--surface-subtle);
@@ -9812,6 +9817,8 @@ html.dark .cbt-recall-gate {
 @media (max-width: 640px) {
   .mv-header-card { padding: 14px; }
   .mv-hide-xs { display: none; }
+  .mv-group-switcher { width: 100%; }
+  .mv-seg-btn { flex: 1 1 auto; padding: 5px 8px; font-size: 0.72rem; text-align: center; }
   .mv-card-rule-row { padding-left: 14px; }
   .mv-ladder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dbp-stage { padding: 10px 10px 12px; gap: 8px; }
@@ -9820,4 +9827,40 @@ html.dark .cbt-recall-gate {
   .dbp-tag-btn { padding: 6px 8px; font-size: 0.74rem; }
   .ws-due-mistakes-pill { width: 100%; justify-content: center; }
 }
+
+.pr-clean-debrief-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+[data-theme="dark"] .pr-clean-debrief-badge {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+.dbp-saved-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+[data-theme="dark"] .dbp-saved-pill {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
 

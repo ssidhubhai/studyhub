@@ -7,6 +7,9 @@ import {
   pauseTimestampTimer,
   resumeTimestampTimer,
   switchQuestionTimer,
+  computeExamEndTimestamp,
+  evaluateFullMockReopen,
+  shouldRecordFocusLoss,
 } from './lib/timer';
 import {
   extractTargetedReattemptIds,
@@ -47,16 +50,28 @@ import {
 } from './lib/mistake-tags';
 import {
   MISTAKE_RECALL_DECK_ID,
+  DEBRIEF_SESSION_STORAGE_PREFIX,
   buildMistakeVaultId,
   normalizeMistakeVaultRecord,
   getEffectiveMistakeStatus,
   getDueMistakes,
   estimateMistakeReTestMinutes,
   advanceMistakeSchedule,
+  applyMistakeReTestOutcome,
   buildMistakeSnapshotFromQuestion,
   getTopPreFlightRules,
   buildMistakeRecallDeck,
+  loadDebriefSession,
+  saveDebriefSession,
+  clearDebriefSession,
+  getDebriefRemainingCount,
+  getNextDebriefCardIndex,
 } from './lib/mistake-vault';
+import {
+  shouldSuppressMentorCheckIn,
+  evaluateSprintExit,
+  filterAvailableSprintItems,
+} from './lib/mentor-sprint';
 import type { ExamTimerControllerProps } from './components/ExamTimer';
 import type { ReportSolutionsListProps } from './components/ReportSolutionsList';
 import type { PerformanceReportProps } from './components/PerformanceReport';
@@ -621,6 +636,9 @@ declare global {
       pauseTimestampTimer: typeof pauseTimestampTimer;
       resumeTimestampTimer: typeof resumeTimestampTimer;
       switchQuestionTimer: typeof switchQuestionTimer;
+      computeExamEndTimestamp: typeof computeExamEndTimestamp;
+      evaluateFullMockReopen: typeof evaluateFullMockReopen;
+      shouldRecordFocusLoss: typeof shouldRecordFocusLoss;
       extractTargetedReattemptIds: typeof extractTargetedReattemptIds;
       extractQuestionSnippet: typeof extractQuestionSnippet;
       buildBookmarkId: typeof buildBookmarkId;
@@ -733,15 +751,25 @@ declare global {
       getMistakeTagLabel: typeof getMistakeTagLabel;
       isRecallEligibleMistakeTag: typeof isRecallEligibleMistakeTag;
       MISTAKE_RECALL_DECK_ID: typeof MISTAKE_RECALL_DECK_ID;
+      DEBRIEF_SESSION_STORAGE_PREFIX: typeof DEBRIEF_SESSION_STORAGE_PREFIX;
       buildMistakeVaultId: typeof buildMistakeVaultId;
       normalizeMistakeVaultRecord: typeof normalizeMistakeVaultRecord;
       getEffectiveMistakeStatus: typeof getEffectiveMistakeStatus;
       getDueMistakes: typeof getDueMistakes;
       estimateMistakeReTestMinutes: typeof estimateMistakeReTestMinutes;
       advanceMistakeSchedule: typeof advanceMistakeSchedule;
+      applyMistakeReTestOutcome: typeof applyMistakeReTestOutcome;
       buildMistakeSnapshotFromQuestion: typeof buildMistakeSnapshotFromQuestion;
       getTopPreFlightRules: typeof getTopPreFlightRules;
       buildMistakeRecallDeck: typeof buildMistakeRecallDeck;
+      loadDebriefSession: typeof loadDebriefSession;
+      saveDebriefSession: typeof saveDebriefSession;
+      clearDebriefSession: typeof clearDebriefSession;
+      getDebriefRemainingCount: typeof getDebriefRemainingCount;
+      getNextDebriefCardIndex: typeof getNextDebriefCardIndex;
+      shouldSuppressMentorCheckIn: typeof shouldSuppressMentorCheckIn;
+      evaluateSprintExit: typeof evaluateSprintExit;
+      filterAvailableSprintItems: typeof filterAvailableSprintItems;
       loadStudyFile: typeof loadStudyFile;
       writeStudyFileCache: typeof writeStudyFileCache;
       evictStudyFileCache: typeof evictStudyFileCache;
@@ -763,6 +791,9 @@ window.StudyHubHelpers = {
   pauseTimestampTimer,
   resumeTimestampTimer,
   switchQuestionTimer,
+  computeExamEndTimestamp,
+  evaluateFullMockReopen,
+  shouldRecordFocusLoss,
   extractTargetedReattemptIds,
   extractQuestionSnippet,
   buildBookmarkId,
@@ -875,15 +906,25 @@ window.StudyHubHelpers = {
   getMistakeTagLabel,
   isRecallEligibleMistakeTag,
   MISTAKE_RECALL_DECK_ID,
+  DEBRIEF_SESSION_STORAGE_PREFIX,
   buildMistakeVaultId,
   normalizeMistakeVaultRecord,
   getEffectiveMistakeStatus,
   getDueMistakes,
   estimateMistakeReTestMinutes,
   advanceMistakeSchedule,
+  applyMistakeReTestOutcome,
   buildMistakeSnapshotFromQuestion,
   getTopPreFlightRules,
   buildMistakeRecallDeck,
+  loadDebriefSession,
+  saveDebriefSession,
+  clearDebriefSession,
+  getDebriefRemainingCount,
+  getNextDebriefCardIndex,
+  shouldSuppressMentorCheckIn,
+  evaluateSprintExit,
+  filterAvailableSprintItems,
   loadStudyFile,
   writeStudyFileCache,
   evictStudyFileCache,

@@ -19,6 +19,10 @@ import {
 } from '../lib/mistake-tags';
 import {
   buildMistakeSnapshotFromQuestion,
+  clearDebriefSession,
+  getNextDebriefCardIndex,
+  saveDebriefSession,
+  type DebriefSessionRecord,
   type MistakeVaultRecord,
 } from '../lib/mistake-vault';
 import { resolveSolutionMethods } from '../lib/reader-helpers';
@@ -38,6 +42,8 @@ export interface DebriefPlayerProps {
   questions: SolutionQuestionData[];
   existingByQuestionId: Record<string, MistakeVaultRecord>;
   initialTagByQuestionId?: Record<string, MistakeTag>;
+  initialSession?: DebriefSessionRecord | null;
+  onSessionProgress?: (session: DebriefSessionRecord | null) => void;
   onSaveMistakeRecord: (record: MistakeVaultRecord) => Promise<void> | void;
   onSendToRecall: (record: MistakeVaultRecord) => Promise<void> | void;
   onClose: () => void;
@@ -53,6 +59,8 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
   questions,
   existingByQuestionId,
   initialTagByQuestionId = {},
+  initialSession = null,
+  onSessionProgress,
   onSaveMistakeRecord,
   onSendToRecall,
   onClose,
@@ -61,21 +69,62 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const solRef = useRef<HTMLDivElement | null>(null);
   const ruleInputRef = useRef<HTMLInputElement | null>(null);
+  const savedLocalRef = useRef<Record<string, MistakeVaultRecord>>({});
 
-  const [index, setIndex] = useState(0);
+  const queueQIds = useMemo(() => questions.map((q) => String(q.id)), [questions]);
+
+  const [index, setIndex] = useState(() =>
+    getNextDebriefCardIndex(initialSession, questions.map((q) => String(q.id))),
+  );
+  const [completedQIds, setCompletedQIds] = useState<string[]>(
+    () => (initialSession?.completedQIds || []).map(String),
+  );
+  const [skippedQIds, setSkippedQIds] = useState<string[]>(
+    () => (initialSession?.skippedQIds || []).map(String),
+  );
   const [revealed, setRevealed] = useState(false);
   const [selectedTag, setSelectedTag] = useState<MistakeTag>('concept_gap');
   const [ruleDraft, setRuleDraft] = useState('');
   const [remainingSec, setRemainingSec] = useState(DEBRIEF_SECONDS);
   const [done, setDone] = useState(false);
-  const [savedCount, setSavedCount] = useState(0);
+  const [savedCount, setSavedCount] = useState(
+    () => (initialSession?.completedQIds || []).length,
+  );
   const [recallSentIds, setRecallSentIds] = useState<Record<string, boolean>>({});
-  const [savedTagsCount, setSavedTagsCount] = useState<Record<string, number>>({});
+  const [savedTagsByQId, setSavedTagsByQId] = useState<Record<string, MistakeTag>>({});
   const [saving, setSaving] = useState(false);
+  const [instantSavedPulse, setInstantSavedPulse] = useState(false);
 
   const total = questions.length;
   const currentQ = total > 0 && index < total ? questions[index] : null;
-  const existingRecord = currentQ ? existingByQuestionId[String(currentQ.id)] || null : null;
+  const currentQId = currentQ ? String(currentQ.id) : '';
+  const existingRecord = currentQ
+    ? savedLocalRef.current[currentQId] || existingByQuestionId[currentQId] || null
+    : null;
+
+  const persistProgressSnapshot = (
+    nextCompleted: string[],
+    nextSkipped: string[],
+    nextIndex: number,
+    isFinished: boolean,
+  ) => {
+    if (!attemptId || queueQIds.length === 0) return;
+    const allCompleted = queueQIds.every((id) => nextCompleted.includes(id));
+    if (isFinished && allCompleted) {
+      clearDebriefSession(attemptId);
+      onSessionProgress?.(null);
+      return;
+    }
+    const nextSession = saveDebriefSession({
+      attemptId,
+      queueQIds,
+      completedQIds: nextCompleted,
+      skippedQIds: nextSkipped,
+      currentIndex: Math.max(0, Math.min(Math.max(0, queueQIds.length - 1), nextIndex)),
+      updatedAt: new Date().toISOString(),
+    });
+    onSessionProgress?.(nextSession);
+  };
 
   // Countdown timer
   useEffect(() => {
@@ -90,12 +139,14 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
   useEffect(() => {
     if (!currentQ) return;
     setRevealed(false);
+    setInstantSavedPulse(false);
+    const rec = savedLocalRef.current[String(currentQ.id)] || existingByQuestionId[String(currentQ.id)] || null;
     const defaultTag =
-      existingRecord?.mistakeTag ||
+      rec?.mistakeTag ||
       initialTagByQuestionId[String(currentQ.id)] ||
       (currentQ.overtime ? 'time_ego' : currentQ.status === 'unattempted' ? 'formula_forgot' : 'calc_silly');
     setSelectedTag(defaultTag);
-    setRuleDraft(existingRecord?.personalRule || '');
+    setRuleDraft(rec?.personalRule || '');
   }, [index, currentQ?.id]);
 
   // Lock page scroll while open
@@ -150,12 +201,17 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
   }, [revealed, activeSolHtml, currentQ?.id]);
 
   const isInRecall = Boolean(
-    currentQ && (recallSentIds[String(currentQ.id)] || existingRecord?.inRecallDeck),
+    currentQ && (recallSentIds[currentQId] || existingRecord?.inRecallDeck),
   );
   const recallEligible = isRecallEligibleMistakeTag(selectedTag);
 
-  const buildCurrentSnapshot = (forceRecall?: boolean): MistakeVaultRecord | null => {
+  const buildCurrentSnapshot = (
+    overrideTag?: MistakeTag,
+    forceRecall?: boolean,
+  ): MistakeVaultRecord | null => {
     if (!currentQ) return null;
+    const latestExisting = savedLocalRef.current[currentQId] || existingByQuestionId[currentQId] || null;
+    const tagToUse = overrideTag || selectedTag;
     return buildMistakeSnapshotFromQuestion({
       testId: currentQ._sourceTestId || testId,
       testTitle: currentQ._sourceTestTitle || testTitle,
@@ -181,11 +237,34 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
         videoUrl: safeVideoUrl || currentQ.videoUrl || currentQ.youtubeUrl,
         trapNote: currentQ.trapNote,
       },
-      mistakeTag: selectedTag,
+      mistakeTag: tagToUse,
       personalRule: ruleDraft.trim(),
-      existing: existingRecord,
-      inRecallDeck: forceRecall ? true : existingRecord?.inRecallDeck || isInRecall,
+      existing: latestExisting,
+      inRecallDeck: forceRecall ? true : latestExisting?.inRecallDeck || isInRecall,
     });
+  };
+
+  /**
+   * Immediately persists the current card to Mistake Vault on tag selection (1-6)
+   * so mid-debrief close or reload never loses tagged cards.
+   */
+  const persistCurrentCardImmediately = async (tag: MistakeTag) => {
+    if (!currentQ) return;
+    setSelectedTag(tag);
+    const snap = buildCurrentSnapshot(tag);
+    if (!snap) return;
+    savedLocalRef.current[currentQId] = snap;
+    setSavedTagsByQId((prev) => ({ ...prev, [currentQId]: tag }));
+    const nextCompleted = completedQIds.includes(currentQId)
+      ? completedQIds
+      : [...completedQIds, currentQId];
+    const nextSkipped = skippedQIds.filter((id) => id !== currentQId);
+    setCompletedQIds(nextCompleted);
+    setSkippedQIds(nextSkipped);
+    setSavedCount(nextCompleted.length);
+    setInstantSavedPulse(true);
+    persistProgressSnapshot(nextCompleted, nextSkipped, index, false);
+    await onSaveMistakeRecord(snap);
   };
 
   const handleSaveAndNext = async () => {
@@ -193,15 +272,31 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
     setSaving(true);
     try {
       const snap = buildCurrentSnapshot();
+      const nextCompleted = completedQIds.includes(currentQId)
+        ? completedQIds
+        : [...completedQIds, currentQId];
+      const nextSkipped = skippedQIds.filter((id) => id !== currentQId);
+      const prevSaved = savedLocalRef.current[currentQId];
+      const isDuplicateNoOp = Boolean(
+        snap &&
+          prevSaved &&
+          prevSaved.mistakeTag === snap.mistakeTag &&
+          (prevSaved.personalRule || '') === (snap.personalRule || '') &&
+          Boolean(prevSaved.inRecallDeck) === Boolean(snap.inRecallDeck),
+      );
       if (snap) {
-        await onSaveMistakeRecord(snap);
-        setSavedCount((c) => c + 1);
-        setSavedTagsCount((prev) => ({
-          ...prev,
-          [selectedTag]: (prev[selectedTag] || 0) + 1,
-        }));
+        savedLocalRef.current[currentQId] = snap;
+        setSavedTagsByQId((prev) => ({ ...prev, [currentQId]: selectedTag }));
+        setCompletedQIds(nextCompleted);
+        setSkippedQIds(nextSkipped);
+        setSavedCount(nextCompleted.length);
+        if (!isDuplicateNoOp) {
+          await onSaveMistakeRecord(snap);
+        }
       }
-      if (index + 1 >= total) {
+      const isLast = index + 1 >= total;
+      persistProgressSnapshot(nextCompleted, nextSkipped, isLast ? index : index + 1, isLast);
+      if (isLast) {
         setDone(true);
       } else {
         setIndex((i) => i + 1);
@@ -213,26 +308,49 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
 
   const handleSendCurrentToRecall = async () => {
     if (!currentQ || isInRecall) return;
-    const snap = buildCurrentSnapshot(true);
+    const snap = buildCurrentSnapshot(selectedTag, true);
     if (!snap) return;
+    savedLocalRef.current[currentQId] = snap;
+    const nextCompleted = completedQIds.includes(currentQId)
+      ? completedQIds
+      : [...completedQIds, currentQId];
+    const nextSkipped = skippedQIds.filter((id) => id !== currentQId);
+    setCompletedQIds(nextCompleted);
+    setSkippedQIds(nextSkipped);
+    setSavedCount(nextCompleted.length);
+    persistProgressSnapshot(nextCompleted, nextSkipped, index, false);
     await onSendToRecall(snap);
-    setRecallSentIds((prev) => ({ ...prev, [String(currentQ.id)]: true }));
+    setRecallSentIds((prev) => ({ ...prev, [currentQId]: true }));
   };
 
   const handleSkip = () => {
-    if (index + 1 >= total) {
+    if (!currentQ) return;
+    const nextSkipped = completedQIds.includes(currentQId) || skippedQIds.includes(currentQId)
+      ? skippedQIds
+      : [...skippedQIds, currentQId];
+    setSkippedQIds(nextSkipped);
+    const isLast = index + 1 >= total;
+    persistProgressSnapshot(completedQIds, nextSkipped, isLast ? index : index + 1, false);
+    if (isLast) {
       setDone(true);
     } else {
       setIndex((i) => i + 1);
     }
   };
 
-  // Global keyboard shortcuts: Space (reveal), 1-6 (tag), Enter (save & advance), Escape (close)
+  const handleExit = () => {
+    if (!done && total > 0) {
+      persistProgressSnapshot(completedQIds, skippedQIds, index, false);
+    }
+    onClose();
+  };
+
+  // Global keyboard shortcuts: Space (reveal), 1-6 (instant tag save), S (skip), Enter (save & advance), Escape (close)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        handleExit();
         return;
       }
       if (done || !currentQ) return;
@@ -256,12 +374,18 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
         return;
       }
 
+      if (e.key === 's' || e.key === 'S') {
+        e.preventDefault();
+        handleSkip();
+        return;
+      }
+
       if (e.key >= '1' && e.key <= '6') {
         const idx = Number(e.key) - 1;
         const meta = MISTAKE_TAGS[idx];
         if (meta) {
           e.preventDefault();
-          setSelectedTag(meta.id);
+          void persistCurrentCardImmediately(meta.id);
         }
       }
     };
@@ -269,6 +393,14 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   });
+
+  const savedTagsCount = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const tag of Object.values(savedTagsByQId)) {
+      counts[tag] = (counts[tag] || 0) + 1;
+    }
+    return counts;
+  }, [savedTagsByQId]);
 
   const progressPct = total > 0 ? Math.round(((done ? total : index + 1) / total) * 100) : 0;
 
@@ -290,6 +422,9 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
             <span className="dbp-progress-label tabular-nums" data-testid="debrief-progress-label">
               {done ? `Completed · ${total} / ${total}` : `Card ${index + 1} / ${total}`}
             </span>
+            {instantSavedPulse && !done ? (
+              <span className="dbp-saved-pill" data-testid="debrief-saved-pill">Saved</span>
+            ) : null}
           </div>
 
           <div className="dbp-topbar-right">
@@ -299,7 +434,7 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
             <button
               type="button"
               className="btn btn-sm"
-              onClick={onClose}
+              onClick={handleExit}
               aria-label="Close Debrief Player"
               data-testid="debrief-close-btn"
             >
@@ -319,12 +454,12 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
               <CheckCircle2 size={34} aria-hidden="true" />
             </div>
             <h2 className="dbp-summary-title">
-              {total === 0 ? 'Nothing Urgent to Debrief' : 'Debrief Complete'}
+              {total === 0 ? 'Clean Attempt — Nothing Urgent to Debrief' : 'Debrief Complete'}
             </h2>
             <p className="dbp-summary-sub">
               {total === 0
                 ? 'Zero wrong, unattempted easy, or time-trap questions were flagged in this attempt.'
-                : `Saved ${savedCount} mistake${savedCount === 1 ? '' : 's'} into your Spaced-Repetition Vault (Day 1 → 3 → 7 → 15).`}
+                : `Saved ${savedCount} mistake${savedCount === 1 ? '' : 's'} into your Spaced-Repetition Vault (Day 1 → 3 → 7 → 15).${skippedQIds.length > 0 ? ` ${skippedQIds.length} skipped for later.` : ''}`}
             </p>
             {Object.keys(savedTagsCount).length > 0 ? (
               <div className="dbp-summary-tags">
@@ -342,7 +477,7 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
                   <span>Open Mistake Vault</span>
                 </button>
               ) : null}
-              <button type="button" className="btn" onClick={onClose}>
+              <button type="button" className="btn" onClick={handleExit}>
                 <span>Back to Report</span>
               </button>
             </div>
@@ -470,7 +605,7 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
             {/* Bottom Triage Controls */}
             <div className="dbp-controls">
               <div className="dbp-tags-label-row">
-                <span className="dbp-controls-kicker">Root Cause (press 1–6)</span>
+                <span className="dbp-controls-kicker">Root Cause (press 1–6 · saves immediately)</span>
                 {recallEligible ? (
                   <button
                     type="button"
@@ -503,7 +638,7 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
                       type="button"
                       className={`dbp-tag-btn is-${t.id}${active ? ' is-active' : ''}`}
                       aria-pressed={active}
-                      onClick={() => setSelectedTag(t.id)}
+                      onClick={() => void persistCurrentCardImmediately(t.id)}
                       data-testid={`debrief-tag-${t.shortcutKey}`}
                     >
                       <kbd className="dbp-kbd">{t.shortcutKey}</kbd>
@@ -537,8 +672,13 @@ export const DebriefPlayer: React.FC<DebriefPlayerProps> = ({
                   <span>Prev</span>
                 </button>
                 <div className="dbp-nav-right">
-                  <button type="button" className="btn btn-sm btn-ghost" onClick={handleSkip}>
-                    <span>Skip</span>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    onClick={handleSkip}
+                    data-testid="debrief-skip-btn"
+                  >
+                    <span>Skip for now (S)</span>
                     <ChevronRight size={14} aria-hidden="true" />
                   </button>
                   <button

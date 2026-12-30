@@ -141,3 +141,70 @@ export function switchQuestionTimer(
     questionStartedAtMs: isActive && state.runStartedAtMs !== null ? nowMs : null,
   };
 }
+
+export function computeExamEndTimestamp(
+  totalDurationSec: number,
+  nowMs: number = Date.now(),
+): number {
+  const safeDurationMs = Math.max(1000, Math.round((Number(totalDurationSec) || 10800) * 1000));
+  const safeNow = Number.isFinite(nowMs) ? nowMs : Date.now();
+  return safeNow + safeDurationMs;
+}
+
+export interface FullMockReopenEvaluation {
+  expired: boolean;
+  remainingSec: number;
+  elapsedSec: number;
+  examEndTimestamp: number;
+}
+
+export function evaluateFullMockReopen(
+  opts: {
+    examEndTimestamp?: number | null;
+    totalDurationSec: number;
+    fallbackRemainingSec?: number;
+    nowMs?: number;
+  },
+): FullMockReopenEvaluation {
+  const nowMs = typeof opts.nowMs === 'number' && Number.isFinite(opts.nowMs) ? opts.nowMs : Date.now();
+  const totalSec = Math.max(1, Math.round(Number(opts.totalDurationSec) || 10800));
+  const rawEnd = Number(opts.examEndTimestamp);
+
+  if (Number.isFinite(rawEnd) && rawEnd > 0) {
+    const remainingMs = Math.max(0, rawEnd - nowMs);
+    const remainingSec = Math.ceil(remainingMs / 1000);
+    const expired = remainingMs <= 0;
+    const elapsedSec = expired
+      ? totalSec
+      : Math.max(0, Math.min(totalSec, totalSec - remainingSec));
+    return {
+      expired,
+      remainingSec,
+      elapsedSec,
+      examEndTimestamp: rawEnd,
+    };
+  }
+
+  const fallbackRem =
+    typeof opts.fallbackRemainingSec === 'number' && Number.isFinite(opts.fallbackRemainingSec)
+      ? Math.max(0, Math.round(opts.fallbackRemainingSec))
+      : totalSec;
+  const expired = fallbackRem <= 0;
+  return {
+    expired,
+    remainingSec: fallbackRem,
+    elapsedSec: Math.max(0, totalSec - fallbackRem),
+    examEndTimestamp: nowMs + fallbackRem * 1000,
+  };
+}
+
+export function shouldRecordFocusLoss(
+  lastRecordedAtMs: number | undefined | null,
+  nowMs: number = Date.now(),
+  debounceMs: number = 500,
+): boolean {
+  const last = Number(lastRecordedAtMs) || 0;
+  if (last <= 0) return true;
+  return nowMs - last >= Math.max(0, debounceMs);
+}
+

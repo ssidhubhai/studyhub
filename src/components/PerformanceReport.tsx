@@ -9,7 +9,13 @@ import {
 } from 'lucide-react';
 import type { RevisionVaultItem } from '../lib/db';
 import type { MistakeTag } from '../lib/mistake-tags';
-import { buildMistakeVaultId, type MistakeVaultRecord } from '../lib/mistake-vault';
+import {
+  buildMistakeVaultId,
+  getDebriefRemainingCount,
+  loadDebriefSession,
+  type DebriefSessionRecord,
+  type MistakeVaultRecord,
+} from '../lib/mistake-vault';
 import {
   buildDebriefPriorityIds,
   computeAnswerSwitchAudit,
@@ -57,6 +63,9 @@ export interface PerformanceReportProps {
   totalDurationSec?: number;
   perQuestionLimitSec: number;
   isVirtual: boolean;
+  isFullMock?: boolean;
+  isNonStandard?: boolean;
+  focusLossCount?: number;
   canCompare: boolean;
   wrongSkippedCount: number;
   wrongOnlyCount: number;
@@ -80,6 +89,8 @@ export interface PerformanceReportProps {
   onSaveMistakeRecord?: (record: MistakeVaultRecord) => Promise<void> | void;
   onSendToRecall?: (record: MistakeVaultRecord) => Promise<void> | void;
   onSendQuestionToRecall?: (question: SolutionQuestionData, tag: MistakeTag) => Promise<void> | void;
+  initialDebriefSession?: DebriefSessionRecord | null;
+  onDebriefSessionChange?: (session: DebriefSessionRecord | null) => void;
   onOpenMistakeVault?: () => void;
   onSaveConcept?: (item: RevisionVaultItem) => Promise<void> | void;
   onExportMistakeLog?: () => void;
@@ -102,6 +113,9 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
   totalDurationSec,
   perQuestionLimitSec,
   isVirtual,
+  isFullMock = false,
+  isNonStandard = false,
+  focusLossCount = 0,
   canCompare,
   wrongSkippedCount,
   wrongOnlyCount,
@@ -125,6 +139,8 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
   onSaveMistakeRecord,
   onSendToRecall,
   onSendQuestionToRecall,
+  initialDebriefSession,
+  onDebriefSessionChange,
   onOpenMistakeVault,
   onSaveConcept,
   onExportMistakeLog,
@@ -146,6 +162,9 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
   const [debriefPaused, setDebriefPaused] = useState<boolean>(false);
   const [debriefRemainingSec, setDebriefRemainingSec] = useState<number>(DEBRIEF_DURATION_SEC);
   const [debriefOverlayOpen, setDebriefOverlayOpen] = useState<boolean>(false);
+  const [debriefSession, setDebriefSession] = useState<DebriefSessionRecord | null>(
+    () => initialDebriefSession ?? loadDebriefSession(attemptId),
+  );
 
   useEffect(() => {
     setNotesDraft(notesValue || '');
@@ -160,8 +179,9 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
     setDebriefPaused(false);
     setDebriefOverlayOpen(false);
     setDebriefRemainingSec(DEBRIEF_DURATION_SEC);
+    setDebriefSession(initialDebriefSession ?? loadDebriefSession(attemptId));
     setWhatIfToggles({ fixSillyPct: 0, dropWildGuesses: false, captureUnattemptedEasyPct: 0 });
-  }, [attemptId]);
+  }, [attemptId, initialDebriefSession]);
 
   useEffect(() => {
     if (!debriefActive || debriefPaused || debriefRemainingSec <= 0) return;
@@ -280,15 +300,30 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
   }, [existingByQuestionId]);
 
   const debriefQueueQuestions = useMemo(() => {
-    const idSet = new Set(debriefPriorityIds);
+    if (debriefPriorityIds.length === 0) return [];
     const ordered = debriefPriorityIds
       .map((id) => questions.find((q) => String(q.id) === id))
       .filter((q): q is SolutionQuestionData => Boolean(q));
-    if (ordered.length > 0) return ordered;
-    return questions.filter((q) => idSet.has(String(q.id)) || q.status === 'wrong');
+    return ordered;
   }, [questions, debriefPriorityIds]);
 
+  const debriefQueueIds = useMemo(
+    () => debriefQueueQuestions.map((q) => String(q.id)),
+    [debriefQueueQuestions],
+  );
+  const debriefRemainingCount = useMemo(
+    () => getDebriefRemainingCount(debriefSession, debriefQueueIds),
+    [debriefSession, debriefQueueIds],
+  );
+  const canResumeDebrief = Boolean(
+    debriefQueueQuestions.length > 0 &&
+      debriefSession &&
+      (debriefSession.completedQIds.length > 0 || debriefSession.skippedQIds.length > 0) &&
+      debriefRemainingCount > 0,
+  );
+
   const handleStartDebrief = () => {
+    if (debriefQueueQuestions.length === 0) return;
     if (onSaveMistakeRecord) {
       setDebriefOverlayOpen(true);
       return;
@@ -354,7 +389,19 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
             <span>Back</span>
           </button>
           <div className="pr-title-block">
-            <div className="pr-meta-line">{attemptMetaText}</div>
+            <div className="pr-meta-line">
+              <span>{attemptMetaText}</span>
+              {(isFullMock || isNonStandard || focusLossCount > 0) ? (
+                <span
+                  className={`cbt-integrity-badge ${isNonStandard ? 'is-nonstandard' : 'is-standard'}`}
+                  style={{ marginLeft: 8 }}
+                  data-testid="report-integrity-badge"
+                >
+                  {isNonStandard ? 'Interrupted / Resumed' : 'Standard Attempt'}
+                  {focusLossCount > 0 ? ` · Focus Loss: ${focusLossCount}` : ''}
+                </span>
+              ) : null}
+            </div>
             <h1 className="pr-test-title">{testTitle}</h1>
           </div>
         </div>
@@ -419,27 +466,38 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
             ))}
           </div>
 
-          <button
-            type="button"
-            className={`pr-debrief-btn${debriefActive ? ' is-running' : ''}`}
-            onClick={handleStartDebrief}
-            data-testid="start-debrief-btn"
-          >
-            <Zap size={14} aria-hidden="true" />
-            <span className="tabular-nums">
-              {debriefActive ? (
-                <>
-                  <span className="pr-debrief-full">{`Debrief ${formatClock(debriefRemainingSec)}`}</span>
-                  <span className="pr-debrief-short">{formatClock(debriefRemainingSec)}</span>
-                </>
-              ) : (
-                <>
-                  <span className="pr-debrief-full">Start 15-Min Debrief</span>
-                  <span className="pr-debrief-short">15m</span>
-                </>
-              )}
+          {debriefQueueQuestions.length === 0 ? (
+            <span className="pr-clean-debrief-badge" data-testid="debrief-clean-badge">
+              ✓ Clean Attempt — Nothing to Debrief
             </span>
-          </button>
+          ) : (
+            <button
+              type="button"
+              className={`pr-debrief-btn${debriefActive ? ' is-running' : ''}`}
+              onClick={handleStartDebrief}
+              data-testid="start-debrief-btn"
+            >
+              <Zap size={14} aria-hidden="true" />
+              <span className="tabular-nums">
+                {debriefActive ? (
+                  <>
+                    <span className="pr-debrief-full">{`Debrief ${formatClock(debriefRemainingSec)}`}</span>
+                    <span className="pr-debrief-short">{formatClock(debriefRemainingSec)}</span>
+                  </>
+                ) : canResumeDebrief ? (
+                  <>
+                    <span className="pr-debrief-full">{`Resume Debrief (${debriefRemainingCount} / ${debriefQueueQuestions.length} left)`}</span>
+                    <span className="pr-debrief-short">{`Resume (${debriefRemainingCount}/${debriefQueueQuestions.length})`}</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="pr-debrief-full">Start 15-Min Debrief</span>
+                    <span className="pr-debrief-short">15m</span>
+                  </>
+                )}
+              </span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -521,7 +579,7 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
         ) : null}
       </div>
 
-      {debriefOverlayOpen && onSaveMistakeRecord ? (
+      {debriefOverlayOpen && onSaveMistakeRecord && debriefQueueQuestions.length > 0 ? (
         <DebriefPlayer
           testId={testId || attemptId}
           testTitle={testTitle}
@@ -529,6 +587,11 @@ export const PerformanceReport: React.FC<PerformanceReportProps> = ({
           questions={debriefQueueQuestions}
           existingByQuestionId={existingByQuestionId}
           initialTagByQuestionId={mistakeTagByQuestionId}
+          initialSession={debriefSession}
+          onSessionProgress={(nextSess) => {
+            setDebriefSession(nextSess);
+            onDebriefSessionChange?.(nextSess);
+          }}
           onSaveMistakeRecord={onSaveMistakeRecord}
           onSendToRecall={onSendToRecall || onSaveMistakeRecord}
           onClose={() => setDebriefOverlayOpen(false)}

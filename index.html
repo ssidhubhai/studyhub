@@ -6919,11 +6919,15 @@
           visited: raw.visited && typeof raw.visited === 'object' ? { ...raw.visited } : {},
           perQuestionTimeSec: raw.perQuestionTimeSec && typeof raw.perQuestionTimeSec === 'object' ? { ...raw.perQuestionTimeSec } : {},
           visitCount: raw.visitCount && typeof raw.visitCount === 'object' ? { ...raw.visitCount } : {},
+          firstVisitAtSec: raw.firstVisitAtSec && typeof raw.firstVisitAtSec === 'object' ? { ...raw.firstVisitAtSec } : {},
           answeredAtElapsedSec: raw.answeredAtElapsedSec && typeof raw.answeredAtElapsedSec === 'object' ? { ...raw.answeredAtElapsedSec } : {},
           optionHistory: raw.optionHistory && typeof raw.optionHistory === 'object' ? { ...raw.optionHistory } : {},
           focusLossCount: Math.max(0, Math.floor(Number(raw.focusLossCount) || 0)),
           isFullMock: Boolean(raw.isFullMock),
           isNonStandard: Boolean(raw.isNonStandard),
+          ...(Number.isFinite(Number(raw.examEndTimestamp)) && Number(raw.examEndTimestamp) > 0
+            ? { examEndTimestamp: Number(raw.examEndTimestamp) }
+            : {}),
           warn75Shown: raw.warn75Shown && typeof raw.warn75Shown === 'object' ? { ...raw.warn75Shown } : {},
           overtimeWarned: raw.overtimeWarned && typeof raw.overtimeWarned === 'object' ? { ...raw.overtimeWarned } : {},
           remainingTimeSec: Math.max(0, Math.floor(Number(raw.remainingTimeSec) || 0)),
@@ -8012,6 +8016,9 @@
         const parsed = deserializeSession(serialized);
         if (!parsed) return;
         state.sessions[parsed.testId] = parsed;
+        if (parsed.testId === MISTAKE_RETEST_SESSION_ID) {
+          renderMistakeVaultCountChrome();
+        }
         if (global.StudyHubDB && typeof global.StudyHubDB.saveSession === 'function') {
           global.StudyHubDB.saveSession(parsed).catch(() => {});
         }
@@ -8020,6 +8027,9 @@
       function removeSessionFromStorage(testId) {
         if (!testId) return;
         delete state.sessions[testId];
+        if (testId === MISTAKE_RETEST_SESSION_ID) {
+          renderMistakeVaultCountChrome();
+        }
         if (global.StudyHubDB && typeof global.StudyHubDB.deleteSession === 'function') {
           global.StudyHubDB.deleteSession(testId).catch(() => {});
         }
@@ -8108,15 +8118,27 @@
         state.readerProgress = {};
         state.recallProgress = {};
         state.revisionVault = [];
+        state.mistakeVault = [];
         setBookmarksState([]);
         renderQuickReviseCountChrome();
+        renderMistakeVaultCountChrome();
         state.starredFilter.expandedIds.clear();
         state.starredFilter.collapsedGroupIds.clear();
+        try {
+          const prefix = (global.StudyHubHelpers && global.StudyHubHelpers.DEBRIEF_SESSION_STORAGE_PREFIX) || 'studyhub_debrief_session_v1::';
+          const keysToRemove = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(prefix)) keysToRemove.push(k);
+          }
+          keysToRemove.forEach((k) => localStorage.removeItem(k));
+        } catch (e) {}
         if (global.StudyHubDB && typeof global.StudyHubDB.clearAllStores === 'function') {
           await global.StudyHubDB.clearAllStores();
         }
         if (state.activeTab === 'quick-revise') renderQuickReviseView();
         if (state.activeTab === 'recall') renderRecallView();
+        if (state.activeTab === 'mistake-vault') renderMistakeVaultView();
       }
 
       function getQuestionBookmarkId(testId, qId) {
@@ -8806,6 +8828,30 @@
         } catch (e) {}
       }
 
+      const MISTAKE_RETEST_SESSION_ID = 'mistake-retest-active';
+
+      function getActiveFocusSurface() {
+        if (els.studyReaderHost && els.studyReaderHost.querySelector('.reader-overlay')) return 'study-reader';
+        if (state.activeTab === 'recall' && document.querySelector('.recall-focus-overlay, .rc-focus-backdrop')) return 'recall-focus';
+        if (document.querySelector('[data-testid="debrief-player-overlay"]')) return 'debrief';
+        if (state.cbt.view === 'exam') {
+          if (state.cbt.activeTest && state.cbt.activeTest.isVirtualMistakeDrill) return 'mistake-retest';
+          if (state.cbt.exam && state.cbt.exam.isFullMock) return 'full-mock';
+          return 'chapter-test';
+        }
+        if (state.legacy.activeTest) return 'chapter-test';
+        return 'home';
+      }
+
+      function isMentorCheckInBlocked() {
+        const helpers = global.StudyHubHelpers;
+        const surface = getActiveFocusSurface();
+        if (helpers && typeof helpers.shouldSuppressMentorCheckIn === 'function') {
+          return helpers.shouldSuppressMentorCheckIn(surface);
+        }
+        return surface !== 'home';
+      }
+
       function isLiveExamActive() {
         return state.cbt.view === 'exam' || Boolean(state.legacy.activeTest);
       }
@@ -9104,6 +9150,14 @@
           if (!state.cbt.activeTest || state.cbt.activeTest.id !== testItem.id) return;
           state.cbt.testData = testData;
 
+          if (savedSession && savedSession.cbtState && savedSession.cbtState.isFullMock) {
+            const clock = resolveSessionRemainingClock(savedSession);
+            if (clock.expired) {
+              autoSubmitExpiredFullMockSession(testItem, testData, savedSession);
+              return;
+            }
+          }
+
           if (mode === 'resume' && savedSession && savedSession.cbtState) {
             resumeCbtExamFromSession(testItem, testData, savedSession);
           } else {
@@ -9113,6 +9167,79 @@
           els.cbtLoadingTitle.textContent = 'Unable to open test';
           els.cbtLoadingSub.textContent = err && err.message ? err.message : 'Failed to load CBT test JSON.';
         }
+      }
+
+      function resolveSessionRemainingClock(savedSession) {
+        const st = savedSession && savedSession.cbtState;
+        if (!st) {
+          return { expired: false, remainingSec: 0, elapsedSec: 0, examEndTimestamp: undefined };
+        }
+        const totalSec = Math.max(1, Number(st.totalDurationSec) || 10800);
+        if (st.isFullMock && global.StudyHubHelpers && typeof global.StudyHubHelpers.evaluateFullMockReopen === 'function') {
+          return global.StudyHubHelpers.evaluateFullMockReopen({
+            examEndTimestamp: st.examEndTimestamp,
+            totalDurationSec: totalSec,
+            fallbackRemainingSec: Number(st.remainingTimeSec),
+            nowMs: Date.now()
+          });
+        }
+        const rem = Math.max(0, Math.round(Number(st.remainingTimeSec) || totalSec));
+        return {
+          expired: false,
+          remainingSec: rem,
+          elapsedSec: Math.max(0, Number(savedSession.elapsedSeconds) || Math.max(0, totalSec - rem)),
+          examEndTimestamp: undefined
+        };
+      }
+
+      function autoSubmitExpiredFullMockSession(testItem, testData, savedSession) {
+        if (!testItem || !testData || !savedSession || !savedSession.cbtState) return;
+        const st = savedSession.cbtState;
+        const totalDurationSec = Math.max(1, Number(st.totalDurationSec) || 10800);
+        const evalResult = evaluateCbtExam(testData, {
+          questionIds: st.questionIds,
+          answers: st.answers || {},
+          markedForReview: st.markedForReview || {},
+          perQuestionTimeSec: st.perQuestionTimeSec || {},
+          visitCount: st.visitCount || {},
+          firstVisitAtSec: st.firstVisitAtSec || {},
+          answeredAtElapsedSec: st.answeredAtElapsedSec || {},
+          optionHistory: st.optionHistory || {},
+          perQuestionLimitSec: Number(st.perQuestionLimitSec) || 120,
+          elapsedSeconds: totalDurationSec
+        });
+        const existingList = Array.isArray(state.attempts[testItem.id]) ? state.attempts[testItem.id] : [];
+        const attempt = buildAttemptRecord({
+          testId: testItem.id,
+          attemptNumber: Number(savedSession.attemptNumber) || (existingList.length + 1),
+          engine: 'cbt-v1',
+          examMode: 'full-mock',
+          isNonStandard: true,
+          focusLossCount: Math.max(0, Number(st.focusLossCount) || 0),
+          droppedCount: evalResult.droppedCount,
+          negativeMarksLost: evalResult.negativeMarksLost,
+          redoMode: Boolean(st.redoMode),
+          redoLabel: st.redoLabel || undefined,
+          score: evalResult.score,
+          maxScore: evalResult.maxScore,
+          correct: evalResult.correct,
+          wrong: evalResult.wrong,
+          unattempted: evalResult.unattempted,
+          accuracy: evalResult.accuracy,
+          timeSpentSeconds: totalDurationSec,
+          perQuestionLimitSec: evalResult.perQuestionLimitSec,
+          overtimeCount: evalResult.overtimeCount,
+          sectionStats: evalResult.sectionStats,
+          speedQuadrants: evalResult.speedQuadrants,
+          questionBreakdown: evalResult.questionBreakdown
+        }, existingList);
+        state.attempts[testItem.id] = [...existingList, attempt];
+        persistAttemptRecordToDb(attempt);
+        removeSessionFromStorage(testItem.id);
+        if (window.location.hash.startsWith('#cbt=')) setActiveCbtHash(null);
+        openCbtReportView(testItem, testData, attempt, evalResult);
+        requestAnimationFrame(() => renderAll());
+        showToast('Full-Mock timer expired while away — saved answers auto-submitted.');
       }
 
       function detectQuestionSubjectBucket(q) {
@@ -9264,12 +9391,19 @@
 
         if (savedSession && savedSession.cbtState) {
           const st = savedSession.cbtState;
+          const clock = resolveSessionRemainingClock(savedSession);
+          if (st.isFullMock && clock.expired) {
+            autoSubmitExpiredFullMockSession(testItem, testData, savedSession);
+            return;
+          }
           const qCount = st.questionIds && st.questionIds.length ? st.questionIds.length : testData.questions.length;
           const answeredCount = Object.values(st.answers || {}).filter((v) => String(v || '').trim() !== '').length;
           els.cbtSetupResumeBanner.hidden = false;
-          els.cbtSetupResumeMeta.textContent = `Question ${Math.min(qCount, st.currentQuestionIndex + 1)} of ${qCount} · ${answeredCount} answered · ${formatClock(st.remainingTimeSec)} left`;
+          els.cbtSetupResumeMeta.textContent = `${st.isFullMock ? 'Full Mock · ' : ''}Question ${Math.min(qCount, st.currentQuestionIndex + 1)} of ${qCount} · ${answeredCount} answered · ${formatClock(clock.remainingSec)} left`;
+          els.cbtSetupResumeBtn.textContent = st.isFullMock ? `Resume Full Mock (${formatClock(clock.remainingSec)} left)` : 'Resume Exam';
         } else {
           els.cbtSetupResumeBanner.hidden = true;
+          els.cbtSetupResumeBtn.textContent = 'Resume Exam';
         }
 
         if (!isFullMock) {
@@ -9399,6 +9533,9 @@
         if (!test || test.isVirtualStarredDrill || state.cbt.view !== 'exam' || ex.questions.length === 0) return;
         syncExamTimersFromClock();
         const paused = typeof forcePausedFlag === 'boolean' ? forcePausedFlag : Boolean(ex.paused);
+        const customState = test.isVirtualMistakeDrill
+          ? { virtualTestItem: test, virtualTestData: state.cbt.testData }
+          : null;
         saveSessionToStorage({
           testId: test.id,
           engine: 'cbt-v1',
@@ -9406,6 +9543,7 @@
           elapsedSeconds: ex.elapsedSeconds,
           paused,
           updatedAt: new Date().toISOString(),
+          customState,
           cbtState: {
             currentQuestionIndex: ex.currentQuestionIndex,
             answers: ex.answers,
@@ -9419,6 +9557,7 @@
             focusLossCount: Number(ex.focusLossCount) || 0,
             isFullMock: Boolean(ex.isFullMock),
             isNonStandard: Boolean(ex.isNonStandard),
+            ...(ex.isFullMock && ex.examEndTimestamp ? { examEndTimestamp: ex.examEndTimestamp } : {}),
             warn75Shown: ex.warn75Shown,
             overtimeWarned: ex.overtimeWarned,
             remainingTimeSec: ex.remainingTimeSec,
@@ -9499,6 +9638,12 @@
         const activeSectionIds = Array.from(new Set(questions.map((q) => q.sectionId)));
         const firstQ = questions[startIdx];
 
+        const nowMs = Date.now();
+        const examEndTimestamp = isFullMock
+          ? (helpers && typeof helpers.computeExamEndTimestamp === 'function'
+            ? helpers.computeExamEndTimestamp(totalDurationSec, nowMs)
+            : (nowMs + totalDurationSec * 1000))
+          : undefined;
         stopCbtLoops();
         const timerState = global.StudyHubHelpers
           ? global.StudyHubHelpers.createTimestampTimerState({
@@ -9506,7 +9651,7 @@
               initialElapsedSec: 0,
               initialPerQuestionTimeSec: {},
               activeQuestionId: String(firstQ.id),
-              nowMs: Date.now(),
+              nowMs,
               startRunning: true
             })
           : null;
@@ -9528,6 +9673,7 @@
           lastFocusLossAtMs: 0,
           isFullMock,
           isNonStandard: false,
+          examEndTimestamp,
           warn75Shown: {},
           overtimeWarned: {},
           remainingTimeSec: totalDurationSec,
@@ -9573,14 +9719,22 @@
         visitCount[curQ.id] = (Number(visitCount[curQ.id]) || 0) + 1;
         const firstVisitAtSec = { ...(st.firstVisitAtSec || {}) };
         const totalDurationSec = Math.max(1, Number(st.totalDurationSec) || 10800);
-        const remainingTimeSec = Math.max(1, Number(st.remainingTimeSec) || totalDurationSec);
-        const initialElapsedSec = Math.max(0, Number(savedSession.elapsedSeconds) || Math.max(0, totalDurationSec - remainingTimeSec));
-        if (firstVisitAtSec[curQ.id] === undefined) firstVisitAtSec[curQ.id] = Math.max(0, Math.round(initialElapsedSec));
-        const perQuestionTimeSec = { ...(st.perQuestionTimeSec || {}) };
         const helpers = global.StudyHubHelpers;
         const isFullMock = !st.redoMode && Boolean(
           st.isFullMock || (helpers && typeof helpers.isFullMockTest === 'function' ? helpers.isFullMockTest(testData) : (testData.examMode === 'full-mock' || (testData.config && testData.config.strictTimer === true)))
         );
+        const clock = resolveSessionRemainingClock({
+          ...savedSession,
+          cbtState: { ...st, isFullMock, totalDurationSec }
+        });
+        if (isFullMock && clock.expired) {
+          autoSubmitExpiredFullMockSession(testItem, testData, savedSession);
+          return;
+        }
+        const remainingTimeSec = Math.max(1, Number(clock.remainingSec) || totalDurationSec);
+        const initialElapsedSec = Math.max(0, Number(clock.elapsedSec) || Math.max(0, totalDurationSec - remainingTimeSec));
+        if (firstVisitAtSec[curQ.id] === undefined) firstVisitAtSec[curQ.id] = Math.max(0, Math.round(initialElapsedSec));
+        const perQuestionTimeSec = { ...(st.perQuestionTimeSec || {}) };
 
         stopCbtLoops();
         const timerState = global.StudyHubHelpers
@@ -9611,6 +9765,7 @@
           lastFocusLossAtMs: 0,
           isFullMock,
           isNonStandard: Boolean(st.isNonStandard || isFullMock),
+          examEndTimestamp: isFullMock ? clock.examEndTimestamp : undefined,
           warn75Shown: { ...(st.warn75Shown || {}) },
           overtimeWarned: { ...(st.overtimeWarned || {}) },
           remainingTimeSec,
@@ -10040,9 +10195,16 @@
         if (!state.cbt.activeTest || state.cbt.view !== 'exam') return;
         pauseCbtExamTimers();
         persistCbtSession(true);
-        const isVirtual = Boolean(state.cbt.activeTest.isVirtualStarredDrill);
+        const isStarred = Boolean(state.cbt.activeTest.isVirtualStarredDrill);
+        const isMistake = Boolean(state.cbt.activeTest.isVirtualMistakeDrill);
         closeCbtOverlay();
-        showToast(isVirtual ? 'Starred drill closed' : 'Exam progress saved — resume anytime from the dashboard');
+        showToast(
+          isStarred
+            ? 'Starred drill closed'
+            : isMistake
+              ? 'Mistake Re-Test paused — resume anytime from Home or Mistake Vault'
+              : 'Exam progress saved — resume anytime from the dashboard'
+        );
       }
 
       function openCbtSubmitModal() {
@@ -10168,26 +10330,50 @@
           persistAttemptRecordToDb(attempt);
           removeSessionFromStorage(testItem.id);
           if (window.location.hash.startsWith('#cbt=')) setActiveCbtHash(null);
+        } else if (isVirtualMistake) {
+          removeSessionFromStorage(MISTAKE_RETEST_SESSION_ID);
+          if (testItem.id && testItem.id !== MISTAKE_RETEST_SESSION_ID) removeSessionFromStorage(testItem.id);
+          if (window.location.hash.startsWith('#cbt=')) setActiveCbtHash(null);
         }
 
-        if (isVirtualMistake && global.StudyHubHelpers && typeof global.StudyHubHelpers.advanceMistakeSchedule === 'function') {
+        if (isVirtualMistake && global.StudyHubHelpers) {
           const evaluatedQs = Array.isArray(evalResult.evaluatedQuestions) ? evalResult.evaluatedQuestions : [];
           const nowIso = new Date().toISOString();
           let advancedCount = 0;
           let resetCount = 0;
-          const updates = [];
-          evaluatedQs.forEach((eq) => {
-            const mvId = eq._mistakeVaultId || (eq.id && String(eq.id).startsWith('mv_') ? String(eq.id) : null);
-            if (!mvId) return;
-            const prev = (state.mistakeVault || []).find((r) => r.id === mvId);
-            if (!prev) return;
-            if (eq.status === 'unattempted') return;
-            const solvedCorrectly = eq.status === 'correct';
-            const nextRec = global.StudyHubHelpers.advanceMistakeSchedule(prev, solvedCorrectly, nowIso);
-            updates.push(nextRec);
-            if (solvedCorrectly) advancedCount++;
-            else resetCount++;
-          });
+          let untouchedCount = 0;
+          let updates = [];
+
+          if (typeof global.StudyHubHelpers.applyMistakeReTestOutcome === 'function') {
+            const outcomesById = {};
+            evaluatedQs.forEach((eq) => {
+              const mvId = eq._mistakeVaultId || (eq.id && String(eq.id).startsWith('mv_') ? String(eq.id) : null);
+              if (!mvId) return;
+              outcomesById[mvId] = eq.status === 'correct' ? 'correct' : eq.status === 'wrong' ? 'wrong' : 'unattempted';
+            });
+            const outcomeRes = global.StudyHubHelpers.applyMistakeReTestOutcome(state.mistakeVault || [], outcomesById, nowIso);
+            updates = outcomeRes.updatedRecords || [];
+            advancedCount = outcomeRes.advancedCount || 0;
+            resetCount = outcomeRes.resetCount || 0;
+            untouchedCount = outcomeRes.untouchedCount || 0;
+          } else if (typeof global.StudyHubHelpers.advanceMistakeSchedule === 'function') {
+            evaluatedQs.forEach((eq) => {
+              const mvId = eq._mistakeVaultId || (eq.id && String(eq.id).startsWith('mv_') ? String(eq.id) : null);
+              if (!mvId) return;
+              const prev = (state.mistakeVault || []).find((r) => r.id === mvId);
+              if (!prev) return;
+              if (eq.status === 'unattempted') {
+                untouchedCount++;
+                return;
+              }
+              const solvedCorrectly = eq.status === 'correct';
+              const nextRec = global.StudyHubHelpers.advanceMistakeSchedule(prev, solvedCorrectly, nowIso);
+              updates.push(nextRec);
+              if (solvedCorrectly) advancedCount++;
+              else resetCount++;
+            });
+          }
+
           if (updates.length > 0) {
             updates.forEach((u) => {
               persistMistakeVaultItem(u).catch(() => {});
@@ -10196,7 +10382,7 @@
           openCbtReportView(testItem, testData, attempt, evalResult);
           requestAnimationFrame(() => renderAll());
           showToast(
-            `Re-Test Done: ${advancedCount} advanced, ${resetCount} reset to Day 1`
+            `Re-Test Done: ${advancedCount} advanced, ${resetCount} reset to Day 1${untouchedCount > 0 ? ` (${untouchedCount} skipped unchanged)` : ''}`
           );
           return;
         }
@@ -10421,6 +10607,11 @@
               ? Array.from(state.bookmarkMap.keys())
               : list.filter((q) => isQuestionBookmarked(q, testItem)).map((q) => String(q.id));
 
+            const reportIsFullMock = Boolean(
+              attempt.examMode === 'full-mock' ||
+              (testData && testData.examMode === 'full-mock') ||
+              (testData && testData.config && testData.config.strictTimer === true)
+            );
             global.StudyHubReact.renderPerformanceReport(els.cbtReportReactMount, {
               testId: (testItem && testItem.id) || attempt.testId || '',
               testTitle: testTitleStr,
@@ -10440,6 +10631,9 @@
                 : attempt.timeSpentSeconds,
               perQuestionLimitSec: evalResult.perQuestionLimitSec || (testData && testData.config && testData.config.perQuestionLimitSec) || 120,
               isVirtual,
+              isFullMock: reportIsFullMock,
+              isNonStandard: Boolean(attempt.isNonStandard),
+              focusLossCount: Number(attempt.focusLossCount) || 0,
               canCompare: attemptsForTest.length >= 2,
               wrongSkippedCount: wrongSkippedIds.length,
               wrongOnlyCount: wrongOnlyIds.length,
@@ -10452,6 +10646,9 @@
               notesValue: attempt.notes || '',
               scrollRoot: els.cbtReportView,
               onBack: closeCbtOverlay,
+              onDebriefSessionChange: () => {
+                renderMistakeVaultCountChrome();
+              },
               onSavePdf: () => {
                 if (!global.StudyHubReact || typeof global.StudyHubReact.openPdfExportPicker !== 'function') return;
                 const attemptLabel = isVirtual
@@ -12180,6 +12377,23 @@
         if (!hash.startsWith('#cbt=')) return;
         const testId = decodeURIComponent(hash.slice(5));
         if (!testId) return;
+        if (testId === MISTAKE_RETEST_SESSION_ID) {
+          const retestSess = state.sessions[MISTAKE_RETEST_SESSION_ID];
+          if (retestSess && retestSess.cbtState && retestSess.customState && retestSess.customState.virtualTestData) {
+            state.cbt.activeTest = retestSess.customState.virtualTestItem || {
+              id: MISTAKE_RETEST_SESSION_ID,
+              title: 'Due Mistakes Re-Test',
+              subject: 'Full Mock',
+              type: 'Native CBT',
+              format: 'cbt-v1',
+              isVirtualMistakeDrill: true
+            };
+            state.cbt.testData = retestSess.customState.virtualTestData;
+            state.cbt.attemptNumber = 1;
+            resumeCbtExamFromSession(state.cbt.activeTest, state.cbt.testData, retestSess);
+          }
+          return;
+        }
         const item = getMockTestItems().find((it) => it.id === testId);
         const session = item ? state.sessions[item.id] : null;
         if (item && isNativeCbtItem(item) && session && session.cbtState) {
@@ -12243,15 +12457,21 @@
           els.activeSessionBanner.hidden = false;
           els.resumeBannerTitle.textContent = test ? test.title : 'Paused Test';
           if (latestSession.cbtState) {
+            const clock = resolveSessionRemainingClock(latestSession);
             const qCount = (latestSession.cbtState.questionIds && latestSession.cbtState.questionIds.length)
               || (test && test.questionCount)
               || '?';
             const qNum = Number.isFinite(Number(qCount))
               ? Math.min(Number(qCount), (latestSession.cbtState.currentQuestionIndex || 0) + 1)
               : ((latestSession.cbtState.currentQuestionIndex || 0) + 1);
-            els.resumeBannerMeta.textContent = `Attempt #${latestSession.attemptNumber} · Question ${qNum}/${qCount} · ${formatClock(latestSession.cbtState.remainingTimeSec)} left · Saved ${formatDate(latestSession.updatedAt, true)}`;
+            const clockLabel = clock.expired ? 'Timer expired (Submit Saved)' : `${formatClock(clock.remainingSec)} left`;
+            els.resumeBannerMeta.textContent = `Attempt #${latestSession.attemptNumber} · Question ${qNum}/${qCount} · ${clockLabel} · Saved ${formatDate(latestSession.updatedAt, true)}`;
+            els.resumeBannerBtn.textContent = latestSession.cbtState.isFullMock
+              ? (clock.expired ? 'Submit Saved Full Mock' : `Resume Full Mock (${formatClock(clock.remainingSec)} left)`)
+              : 'Resume Exam';
           } else {
             els.resumeBannerMeta.textContent = `Attempt #${latestSession.attemptNumber} · Elapsed ${formatDuration(latestSession.elapsedSeconds)} · Saved ${formatDate(latestSession.updatedAt, true)}`;
+            els.resumeBannerBtn.textContent = 'Resume Exam';
           }
           els.resumeBannerBtn.onclick = () => launchTestRunner(test, 'resume');
         } else {
@@ -12508,9 +12728,17 @@
           resumeBtn.type = 'button';
           resumeBtn.className = 'btn btn-sm btn-primary';
           resumeBtn.setAttribute('aria-label', `Resume ${itemTitle}`);
-          const resumeLabel = session.cbtState
-            ? `Resume (${formatClock(session.cbtState.remainingTimeSec)} left)`
-            : `Resume (${formatDuration(session.elapsedSeconds)})`;
+          let resumeLabel = `Resume (${formatDuration(session.elapsedSeconds)})`;
+          if (session.cbtState) {
+            const clock = resolveSessionRemainingClock(session);
+            if (session.cbtState.isFullMock) {
+              resumeLabel = clock.expired
+                ? 'Submit Saved Full Mock'
+                : `Resume Full Mock (${formatClock(clock.remainingSec)} left)`;
+            } else {
+              resumeLabel = `Resume (${formatClock(clock.remainingSec)} left)`;
+            }
+          }
           resumeBtn.innerHTML = ICONS.play + `<span>${resumeLabel}</span>`;
           resumeBtn.addEventListener('click', () => launchTestRunner(item, 'resume'));
           primaryActions.appendChild(resumeBtn);
@@ -13740,9 +13968,11 @@
             ? 'Starred'
             : tab === 'quick-revise'
               ? 'Quick Revise'
-              : tab === 'reader'
-                ? 'Study Reader'
-                : 'Recall Decks';
+              : tab === 'mistake-vault'
+                ? 'Mistake Vault'
+                : tab === 'reader'
+                  ? 'Study Reader'
+                  : 'Recall Decks';
           crumbs.push({ label: tabLabel, onClick: null });
         }
 
@@ -15776,8 +16006,15 @@
           els.navMistakeVaultCount.classList.toggle('is-due', dueCount > 0);
         }
 
+        const activeRetest = state.sessions && state.sessions[MISTAKE_RETEST_SESSION_ID];
         if (els.wsDueMistakesPill && els.wsDueMistakesText) {
-          if (dueCount > 0) {
+          if (activeRetest && activeRetest.cbtState) {
+            const st = activeRetest.cbtState;
+            const totalQs = (st.questionIds && st.questionIds.length) || dueCount || 1;
+            const answeredQs = Object.values(st.answers || {}).filter((v) => String(v || '').trim() !== '').length;
+            els.wsDueMistakesText.textContent = `Resume Mistake Re-Test (${answeredQs}/${totalQs} answered)`;
+            els.wsDueMistakesPill.hidden = false;
+          } else if (dueCount > 0) {
             const estMin = helpers && typeof helpers.estimateMistakeReTestMinutes === 'function'
               ? helpers.estimateMistakeReTestMinutes(dueCount)
               : Math.max(2, Math.round(dueCount * 1.75));
@@ -15838,8 +16075,29 @@
         showToast('Added to Mistake Recall Deck');
       }
 
-      function launchDueMistakesExam(overrideRecords) {
+      function launchDueMistakesExam(overrideRecords, opts) {
         const helpers = global.StudyHubHelpers;
+        const existingRetest = state.sessions && state.sessions[MISTAKE_RETEST_SESSION_ID];
+        if (existingRetest && existingRetest.cbtState && existingRetest.customState && existingRetest.customState.virtualTestData) {
+          const savedItem = existingRetest.customState.virtualTestItem || {
+            id: MISTAKE_RETEST_SESSION_ID,
+            title: 'Due Mistakes Re-Test',
+            subject: 'Full Mock',
+            type: 'Native CBT',
+            format: 'cbt-v1',
+            isVirtualMistakeDrill: true
+          };
+          const savedData = existingRetest.customState.virtualTestData;
+          state.cbt.activeTest = savedItem;
+          state.cbt.testData = savedData;
+          state.cbt.attemptNumber = 1;
+          if (opts && opts.resumeDirectly) {
+            resumeCbtExamFromSession(savedItem, savedData, existingRetest);
+          } else {
+            openCbtSetupView(savedItem, savedData, existingRetest);
+          }
+          return;
+        }
         const dueRecords = Array.isArray(overrideRecords) && overrideRecords.length > 0
           ? overrideRecords
           : (helpers && typeof helpers.getDueMistakes === 'function'
@@ -15881,7 +16139,7 @@
             marking: { correct: 4, incorrect: -1, unattempted: 0 }
           };
         });
-        const virtualTestId = 'mistake-retest-' + Date.now();
+        const virtualTestId = MISTAKE_RETEST_SESSION_ID;
         const virtualItem = {
           id: virtualTestId,
           title: `Due Mistakes Re-Test (${drillQuestions.length} Qs)`,
@@ -15916,12 +16174,20 @@
         if (!els.mistakeVaultMount || !global.StudyHubReact || typeof global.StudyHubReact.renderMistakeVault !== 'function') {
           return;
         }
+        const activeRetest = state.sessions && state.sessions[MISTAKE_RETEST_SESSION_ID];
+        const activeReTestSession = activeRetest && activeRetest.cbtState
+          ? {
+              answered: Object.values(activeRetest.cbtState.answers || {}).filter((v) => String(v || '').trim() !== '').length,
+              total: (activeRetest.cbtState.questionIds && activeRetest.cbtState.questionIds.length) || 0
+            }
+          : null;
         global.StudyHubReact.renderMistakeVault(els.mistakeVaultMount, {
           records: state.mistakeVault || [],
           onSaveRecord: persistMistakeVaultItem,
           onDeleteRecord: deleteMistakeVaultItem,
           onSendToRecall: sendMistakeToRecall,
           onStartDueReTest: (due) => launchDueMistakesExam(due),
+          activeReTestSession,
           onOpenRecallDeck: () => {
             const deckId = (global.StudyHubHelpers && global.StudyHubHelpers.MISTAKE_RECALL_DECK_ID) || 'mistake-recall-deck';
             state.workspace.recallLaunchDeckId = deckId;
@@ -17111,6 +17377,7 @@
         renderBookmarkCountChrome();
         renderReaderCountChrome();
         renderRecallCountChrome();
+        renderMistakeVaultCountChrome();
         renderPerformanceStrip();
         renderOwnerChrome();
         renderSummaryMeta();
@@ -17122,6 +17389,7 @@
         renderUploadQueue();
         if (state.activeTab === 'starred') renderStarredView();
         if (state.activeTab === 'recall') renderRecallView();
+        if (state.activeTab === 'mistake-vault') renderMistakeVaultView();
       }
 
       /* ======================================================================
@@ -17762,7 +18030,10 @@
           els.navMistakeVaultTabBtn.addEventListener('click', () => setActiveTopNavTab('mistake-vault'));
         }
         if (els.wsDueMistakesPill) {
-          els.wsDueMistakesPill.addEventListener('click', () => launchDueMistakesExam());
+          els.wsDueMistakesPill.addEventListener('click', () => {
+            const activeRetest = state.sessions && state.sessions[MISTAKE_RETEST_SESSION_ID];
+            launchDueMistakesExam(undefined, { resumeDirectly: Boolean(activeRetest && activeRetest.cbtState) });
+          });
         }
         if (els.readerUploadBtn) {
           els.readerUploadBtn.addEventListener('click', () => {
@@ -18355,7 +18626,10 @@
           const ex = state.cbt.exam;
           if (state.cbt.view !== 'exam' || !ex || !ex.isFullMock || ex.paused || ex.submitModalOpen) return;
           const now = Date.now();
-          if (now - (Number(ex.lastFocusLossAtMs) || 0) < 500) return;
+          const allowRecord = global.StudyHubHelpers && typeof global.StudyHubHelpers.shouldRecordFocusLoss === 'function'
+            ? global.StudyHubHelpers.shouldRecordFocusLoss(ex.lastFocusLossAtMs, now, 500)
+            : (now - (Number(ex.lastFocusLossAtMs) || 0) >= 500);
+          if (!allowRecord) return;
           ex.lastFocusLossAtMs = now;
           ex.focusLossCount = (Number(ex.focusLossCount) || 0) + 1;
           persistCbtSession();

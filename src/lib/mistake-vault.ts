@@ -44,6 +44,7 @@ export interface MistakeVaultRecord {
   inRecallDeck?: boolean;
   attemptId?: string;
   reviewCount?: number;
+  lapses?: number;
   lastReviewedAt?: string;
   createdAt: string;
   updatedAt: string;
@@ -182,6 +183,7 @@ export function normalizeMistakeVaultRecord(raw: unknown): MistakeVaultRecord | 
     ...(r.inRecallDeck ? { inRecallDeck: true } : {}),
     ...(typeof r.attemptId === 'string' && r.attemptId.trim() ? { attemptId: r.attemptId.trim().slice(0, 140) } : {}),
     ...(Number.isFinite(Number(r.reviewCount)) ? { reviewCount: Math.max(0, Math.min(500, Math.floor(Number(r.reviewCount)))) } : {}),
+    ...(Number.isFinite(Number(r.lapses)) ? { lapses: Math.max(0, Math.min(500, Math.floor(Number(r.lapses)))) } : {}),
     ...(typeof r.lastReviewedAt === 'string' && r.lastReviewedAt && Number.isFinite(Date.parse(r.lastReviewedAt))
       ? { lastReviewedAt: r.lastReviewedAt.slice(0, 64) }
       : {}),
@@ -265,6 +267,73 @@ export function advanceMistakeSchedule(
     reviewCount,
     lastReviewedAt: safeNow,
     updatedAt: safeNow,
+  };
+}
+
+export type MistakeReTestOutcome = 'correct' | 'wrong' | 'unattempted' | 'skipped';
+
+export interface MistakeReTestOutcomeResult {
+  nextRecords: MistakeVaultRecord[];
+  updatedRecords: MistakeVaultRecord[];
+  advancedCount: number;
+  resetCount: number;
+  untouchedCount: number;
+}
+
+/**
+ * Applies partial/full Mistake Re-Test (Mini-CBT) outcomes:
+ * - correct: advances 1 -> 3 -> 7 -> 15 -> mastered
+ * - wrong: resets interval to Day 1, marks status='due', increments lapses
+ * - unattempted / skipped / absent: leaves interval, nextDueAt, status & lapses UNCHANGED
+ */
+export function applyMistakeReTestOutcome(
+  records: MistakeVaultRecord[],
+  outcomesById: Record<string, MistakeReTestOutcome>,
+  nowIso: string = new Date().toISOString(),
+): MistakeReTestOutcomeResult {
+  const nowMs = Number.isFinite(Date.parse(nowIso)) ? Date.parse(nowIso) : Date.now();
+  const safeNow = new Date(nowMs).toISOString();
+  const updatedRecords: MistakeVaultRecord[] = [];
+  let advancedCount = 0;
+  let resetCount = 0;
+  let untouchedCount = 0;
+
+  const nextRecords = (records || []).map((rec) => {
+    const outcome = outcomesById[rec.id];
+    if (!outcome || outcome === 'unattempted' || outcome === 'skipped') {
+      if (outcome) untouchedCount++;
+      return rec;
+    }
+
+    if (outcome === 'correct') {
+      const advanced = advanceMistakeSchedule(rec, true, safeNow);
+      updatedRecords.push(advanced);
+      advancedCount++;
+      return advanced;
+    }
+
+    // Wrong in Mistake Re-Test: reset to Day 1, status='due', increment lapses
+    const resetRec: MistakeVaultRecord = {
+      ...rec,
+      intervalDays: 1,
+      status: 'due',
+      nextDueAt: new Date(nowMs + 1 * MISTAKE_VAULT_DAY_MS).toISOString(),
+      reviewCount: (rec.reviewCount || 0) + 1,
+      lapses: (rec.lapses || 0) + 1,
+      lastReviewedAt: safeNow,
+      updatedAt: safeNow,
+    };
+    updatedRecords.push(resetRec);
+    resetCount++;
+    return resetRec;
+  });
+
+  return {
+    nextRecords,
+    updatedRecords,
+    advancedCount,
+    resetCount,
+    untouchedCount,
   };
 }
 
@@ -371,6 +440,7 @@ export function buildMistakeSnapshotFromQuestion(input: CreateMistakeSnapshotInp
       ? { attemptId: input.attemptId || existing?.attemptId }
       : {}),
     ...(existing?.reviewCount !== undefined ? { reviewCount: existing.reviewCount } : {}),
+    ...(existing?.lapses !== undefined ? { lapses: existing.lapses } : {}),
     ...(existing?.lastReviewedAt ? { lastReviewedAt: existing.lastReviewedAt } : {}),
     createdAt: existing?.createdAt || nowIso,
     updatedAt: nowIso,
@@ -615,6 +685,7 @@ export function buildMistakeRecallCard(record: MistakeVaultRecord): RecallCard {
     ...(record.chapter || record.subtopic ? { hint: `${record.subject} · ${topicLabel}`.slice(0, 140) } : {}),
     answerHtml: parts.join('\n'),
     ...(record.personalRule ? { yaadRakhna: record.personalRule } : {}),
+    sourceMistakeId: record.id,
   };
 }
 
@@ -622,6 +693,8 @@ export function buildMistakeRecallDeck(records: MistakeVaultRecord[]): RecallDec
   const recallRecords = (records || []).filter((r) => Boolean(r && r.inRecallDeck));
   const chaptersMap = new Map<string, RecallChapter>();
   const cards: RecallCard[] = [];
+  const seenSourceIds = new Set<string>();
+  const seenCardIds = new Set<string>();
 
   const order = ['Physics', 'Chemistry', 'Maths', 'Other'];
   const sorted = recallRecords.slice().sort((a, b) => {
@@ -632,6 +705,12 @@ export function buildMistakeRecallDeck(records: MistakeVaultRecord[]): RecallDec
   });
 
   for (const r of sorted) {
+    if (seenSourceIds.has(r.id)) continue;
+    const card = buildMistakeRecallCard(r);
+    if (seenCardIds.has(card.id)) continue;
+    seenSourceIds.add(r.id);
+    seenCardIds.add(card.id);
+
     const sub = normalizeMistakeSubject(r.subject, 'Other');
     const chId = `mr-ch-${sanitizeVaultIdSegment(sub.toLowerCase(), 32)}`;
     if (!chaptersMap.has(chId)) {
@@ -641,7 +720,7 @@ export function buildMistakeRecallDeck(records: MistakeVaultRecord[]): RecallDec
         order: order.indexOf(sub) >= 0 ? order.indexOf(sub) : 99,
       });
     }
-    cards.push(buildMistakeRecallCard(r));
+    cards.push(card);
   }
 
   return {
@@ -737,4 +816,108 @@ export function groupMistakesByTag(
   })).filter((g) => g.items.length > 0);
 }
 
+export interface DebriefSessionRecord {
+  attemptId: string;
+  queueQIds: string[];
+  completedQIds: string[];
+  skippedQIds: string[];
+  currentIndex: number;
+  updatedAt: string;
+}
+
+export const DEBRIEF_SESSION_STORAGE_PREFIX = 'studyhub_debrief_session_v1::';
+
+export function getDebriefSessionStorageKey(attemptId: string): string {
+  return `${DEBRIEF_SESSION_STORAGE_PREFIX}${String(attemptId || '').trim()}`;
+}
+
+export function normalizeDebriefSession(raw: unknown): DebriefSessionRecord | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  const attemptId = String(r.attemptId || '').trim();
+  if (!attemptId) return null;
+  const uniq = (arr: unknown): string[] => {
+    if (!Array.isArray(arr)) return [];
+    const seen = new Set<string>();
+    const out: string[] = [];
+    for (const item of arr) {
+      const s = String(item ?? '').trim();
+      if (s && !seen.has(s)) {
+        seen.add(s);
+        out.push(s);
+      }
+    }
+    return out;
+  };
+  const queueQIds = uniq(r.queueQIds);
+  const completedQIds = uniq(r.completedQIds);
+  const skippedQIds = uniq(r.skippedQIds);
+  const rawIdx = Number(r.currentIndex);
+  const currentIndex = Number.isFinite(rawIdx) ? Math.max(0, Math.floor(rawIdx)) : 0;
+  return {
+    attemptId,
+    queueQIds,
+    completedQIds,
+    skippedQIds,
+    currentIndex: queueQIds.length > 0 ? Math.min(currentIndex, queueQIds.length - 1) : 0,
+    updatedAt: typeof r.updatedAt === 'string' && r.updatedAt ? r.updatedAt : new Date().toISOString(),
+  };
+}
+
+export function loadDebriefSession(attemptId: string): DebriefSessionRecord | null {
+  if (!attemptId || typeof localStorage === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(getDebriefSessionStorageKey(attemptId));
+    if (!raw) return null;
+    return normalizeDebriefSession(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
+export function saveDebriefSession(session: DebriefSessionRecord): DebriefSessionRecord {
+  const norm = normalizeDebriefSession(session) || session;
+  try {
+    if (typeof localStorage !== 'undefined' && norm.attemptId) {
+      localStorage.setItem(getDebriefSessionStorageKey(norm.attemptId), JSON.stringify(norm));
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+  return norm;
+}
+
+export function clearDebriefSession(attemptId: string): void {
+  if (!attemptId || typeof localStorage === 'undefined') return;
+  try {
+    localStorage.removeItem(getDebriefSessionStorageKey(attemptId));
+  } catch {
+    // Ignore
+  }
+}
+
+export function getDebriefRemainingCount(
+  session: DebriefSessionRecord | null | undefined,
+  queueQIds: string[],
+): number {
+  if (!session || queueQIds.length === 0) return queueQIds.length;
+  const completedSet = new Set(session.completedQIds || []);
+  return queueQIds.filter((qid) => !completedSet.has(String(qid))).length;
+}
+
+export function getNextDebriefCardIndex(
+  session: DebriefSessionRecord | null | undefined,
+  queueQIds: string[],
+): number {
+  if (!session || queueQIds.length === 0) return 0;
+  const completedSet = new Set(session.completedQIds || []);
+  const curId = queueQIds[session.currentIndex];
+  if (curId && !completedSet.has(String(curId))) {
+    return session.currentIndex;
+  }
+  const firstUncompleted = queueQIds.findIndex((qid) => !completedSet.has(String(qid)));
+  return firstUncompleted >= 0 ? firstUncompleted : 0;
+}
+
 export { isRecallEligibleMistakeTag, getMistakeTagLabel };
+

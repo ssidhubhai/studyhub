@@ -546,8 +546,14 @@ test('public/data/manifest.json has valid schema and every referenced file exist
   const manifestAbs = path.resolve(process.cwd(), 'public/data/manifest.json');
   assert.ok(fs.existsSync(manifestAbs), 'public/data/manifest.json must exist');
   const raw = fs.readFileSync(manifestAbs, 'utf8');
-  const items = JSON.parse(raw);
-  assert.ok(Array.isArray(items), 'manifest.json must be a JSON array');
+  const parsed = JSON.parse(raw);
+  const normalized = normalizeManifestDocument(parsed);
+  assert.ok(
+    Array.isArray(parsed) || (parsed && typeof parsed === 'object' && parsed.version === 2 && Array.isArray(parsed.items)),
+    'manifest.json must be a v1 JSON array or a v2 manifest object with items[]',
+  );
+  const items = normalized.items;
+  assert.ok(items.length > 0, 'manifest.json must contain at least one item');
 
   const requiredKeys = ['id', 'title', 'subject', 'type', 'filename', 'path', 'size', 'createdAt', 'tags'];
   for (const item of items) {

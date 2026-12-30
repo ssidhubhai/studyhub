@@ -50,6 +50,7 @@ export interface MistakeVaultViewProps {
   onOpenRecallDeck?: () => void;
   onNotify?: (message: string, tone?: 'info' | 'success' | 'error') => void;
   initialTab?: MistakeVaultTabId;
+  activeReTestSession?: { answered: number; total: number } | null;
 }
 
 function formatDueBadge(record: MistakeVaultRecord, nowMs: number): string {
@@ -378,6 +379,7 @@ export const MistakeVaultView: React.FC<MistakeVaultViewProps> = ({
   onOpenRecallDeck,
   onNotify,
   initialTab = 'mistakes',
+  activeReTestSession = null,
 }) => {
   const [activeTab, setActiveTab] = useState<MistakeVaultTabId>(initialTab);
   const [groupMode, setGroupMode] = useState<MistakeGroupMode>('taxonomy');
@@ -450,7 +452,17 @@ export const MistakeVaultView: React.FC<MistakeVaultViewProps> = ({
             </p>
           </div>
           <div className="mv-header-actions">
-            {dueRecords.length > 0 ? (
+            {activeReTestSession ? (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => onStartDueReTest(dueRecords)}
+                data-testid="mv-start-retest-btn"
+              >
+                <Play size={14} aria-hidden="true" />
+                <span className="tabular-nums">{`Resume Mistake Re-Test (${activeReTestSession.answered}/${activeReTestSession.total} answered)`}</span>
+              </button>
+            ) : dueRecords.length > 0 ? (
               <button
                 type="button"
                 className="btn btn-primary"
@@ -793,7 +805,18 @@ export const MistakeVaultView: React.FC<MistakeVaultViewProps> = ({
                   <span className="mv-ladder-count tabular-nums">{stats.mastered}</span>
                 </div>
               </div>
-              {dueRecords.length > 0 ? (
+              {activeReTestSession ? (
+                <div style={{ marginTop: 14 }}>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => onStartDueReTest(dueRecords)}
+                  >
+                    <Play size={14} aria-hidden="true" />
+                    <span className="tabular-nums">{`Resume Mistake Re-Test (${activeReTestSession.answered}/${activeReTestSession.total} answered)`}</span>
+                  </button>
+                </div>
+              ) : dueRecords.length > 0 ? (
                 <div style={{ marginTop: 14 }}>
                   <button
                     type="button"
