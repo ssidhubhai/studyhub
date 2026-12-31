@@ -1,0 +1,840 @@
+{
+  "schemaVersion": "studyhub-cbt-v1",
+  "id": "final-revision-kpp-waves-saleem-sir",
+  "title": "Final Revision KPP — Waves (Saleem Sir)",
+  "subtitle": "Lakshya JEE 2027 • 57 Qs (37 MCQ + 20 Numerical)",
+  "subject": "Physics",
+  "folder": "Physics/KPPs & Drills",
+  "tags": [
+    "KPP",
+    "Waves",
+    "Saleem Sir",
+    "Lakshya JEE 2027"
+  ],
+  "config": {
+    "defaultDurationMinutes": 150,
+    "defaultPerQuestionTimeSec": 150,
+    "marking": {
+      "mcq": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      },
+      "numerical": {
+        "correct": 4,
+        "wrong": -1,
+        "unattempted": 0
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "sec-1",
+      "name": "Waves KPP (Q1–Q57)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Displacement of a wave is expressed as $x(t) = 5\\cos\\!\\left(628t + \\dfrac{\\pi}{2}\\right)\\text{ m}$. The wavelength of the wave when its velocity is $300\\text{ m/s}$ is:</p>",
+      "options": [
+        "$5\\text{ m}$",
+        "$3\\text{ m}$",
+        "$0.5\\text{ m}$",
+        "$0.33\\text{ m}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Comparing with $x(t) = A\\cos(\\omega t + \\phi)$, we have $\\omega = 628\\text{ rad/s} \\approx 200\\pi\\text{ rad/s}$, so $f = 100\\text{ Hz}$.</p>$$\\lambda = \\frac{v}{f} = \\frac{300}{100} = 3\\text{ m}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=JD8C996qFJM"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The equation of a transverse wave travelling along a string is $y(x, t) = 4.0\\sin\\!\\left[20 \\times 10^{-3}x + 600t\\right]\\text{ mm}$, where $x$ is in $\\text{mm}$ and $t$ is in second. The velocity of the wave is:</p>",
+      "options": [
+        "$+30\\text{ m/s}$",
+        "$-60\\text{ m/s}$",
+        "$-30\\text{ m/s}$",
+        "$+60\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Here $\\omega = 600\\text{ rad/s}$ and $k = 20 \\times 10^{-3}\\text{ rad/mm}$. Since both $kx$ and $\\omega t$ have the same sign, the wave travels along the $-x$ axis:</p>$$v = -\\frac{\\omega}{k} = -\\frac{600}{20 \\times 10^{-3}}\\text{ mm/s} = -30 \\times 10^3\\text{ mm/s} = -30\\text{ m/s}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=FRU3jX_M-7s"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A plane progressive wave is given by $y = 2\\cos 2\\pi(330t - x)\\text{ m}$. The frequency of the wave is:</p>",
+      "options": [
+        "$165\\text{ Hz}$",
+        "$330\\text{ Hz}$",
+        "$660\\text{ Hz}$",
+        "$340\\text{ Hz}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Comparing with $y = A\\cos(2\\pi f t - kx)$ gives $f = 330\\text{ Hz}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=TaVXX6pnmVQ"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>The equation of a wave is given by $Y = 10^{-2}\\sin 2\\pi\\!\\left(160t - 0.5x + \\dfrac{\\pi}{4}\\right)$, where $x$ and $Y$ are in $\\text{m}$ and $t$ in $\\text{s}$. The speed of the wave is ________ $\\text{km h}^{-1}$.</p>",
+      "correctAnswer": 1152,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Comparing with $Y = A\\sin(\\omega t - kx + \\phi)$, $\\omega = 2\\pi(160)$ and $k = 2\\pi(0.5)$:</p>$$v = \\frac{\\omega}{k} = \\frac{160}{0.5} = 320\\text{ m/s} = 320 \\times \\frac{18}{5}\\text{ km h}^{-1} = 1152\\text{ km h}^{-1}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=SgZifmwCXZI"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A steel wire with mass per unit length $7.0 \\times 10^{-3}\\text{ kg m}^{-1}$ is under tension of $70\\text{ N}$. The speed of transverse waves in the wire will be:</p>",
+      "options": [
+        "$100\\text{ m/s}$",
+        "$50\\text{ m/s}$",
+        "$10\\text{ m/s}$",
+        "$200\\pi\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$$v = \\sqrt{\\frac{T}{\\mu}} = \\sqrt{\\frac{70}{7.0 \\times 10^{-3}}} = \\sqrt{10^4} = 100\\text{ m/s}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=r3GYTFuxGeQ"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>For a solid rod, the Young's modulus of elasticity is $3.2 \\times 10^{11}\\text{ N m}^{-2}$ and density is $8 \\times 10^3\\text{ kg m}^{-3}$. The velocity of longitudinal wave in the rod will be:</p>",
+      "options": [
+        "$145.75 \\times 10^3\\text{ m s}^{-1}$",
+        "$3.65 \\times 10^3\\text{ m s}^{-1}$",
+        "$18.96 \\times 10^3\\text{ m s}^{-1}$",
+        "$6.32 \\times 10^3\\text{ m s}^{-1}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$$v = \\sqrt{\\frac{Y}{\\rho}} = \\sqrt{\\frac{3.2 \\times 10^{11}}{8 \\times 10^3}} = \\sqrt{40 \\times 10^6} = 6.32 \\times 10^3\\text{ m s}^{-1}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=9K2ovB4L5iI"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>In the wave equation $y = 0.5\\sin\\dfrac{2\\pi}{\\lambda}(400t - x)\\text{ m}$, the velocity of the wave will be:</p>",
+      "options": [
+        "$200\\text{ m/s}$",
+        "$200\\sqrt{2}\\text{ m/s}$",
+        "$400\\text{ m/s}$",
+        "$400\\sqrt{2}\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Comparing with $y = A\\sin\\frac{2\\pi}{\\lambda}(vt - x)$ directly gives $v = 400\\text{ m/s}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=uo-qWjaO4wk"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Which of the following equations correctly represents a travelling wave having wavelength $\\lambda = 4.0\\text{ cm}$, frequency $\\nu = 100\\text{ Hz}$ and travelling in positive $x$-axis direction?</p>",
+      "options": [
+        "$y = A\\sin\\!\\left[(0.50\\pi\\text{ cm}^{-1})x - (100\\pi\\text{ s}^{-1})t\\right]$",
+        "$y = A\\sin 2\\pi\\!\\left[(0.25\\text{ cm}^{-1})x - (50\\pi\\text{ s}^{-1})t\\right]$",
+        "$y = A\\sin\\!\\left[\\left(\\dfrac{2\\pi}{4}\\text{ cm}^{-1}\\right)x - \\left(\\dfrac{2\\pi}{100}\\text{ s}^{-1}\\right)t\\right]$",
+        "$y = A\\sin\\pi\\!\\left[(0.5\\text{ cm}^{-1})x - (200\\text{ s}^{-1})t\\right]$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Computing wave number $k$ and angular frequency $\\omega$:</p>$$k = \\frac{2\\pi}{\\lambda} = \\frac{2\\pi}{4.0} = 0.5\\pi\\text{ cm}^{-1}, \\qquad \\omega = 2\\pi\\nu = 200\\pi\\text{ s}^{-1}$$$$y = A\\sin(kx - \\omega t) = A\\sin\\pi\\!\\left[(0.5\\text{ cm}^{-1})x - (200\\text{ s}^{-1})t\\right]$$"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A longitudinal wave is represented by $x = 10\\sin 2\\pi\\!\\left(nt - \\dfrac{x}{\\lambda}\\right)\\text{ cm}$. The maximum particle velocity will be four times the wave velocity if the determined value of wavelength is equal to:</p>",
+      "options": [
+        "$2\\pi$",
+        "$5\\pi$",
+        "$\\pi$",
+        "$\\dfrac{\\pi}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Given $(v_{\\text{max}})_{\\text{particle}} = 4 v_{\\text{wave}}$:</p>$$\\omega A = 4\\left(\\frac{\\omega}{k}\\right) \\implies kA = 4 \\implies \\frac{2\\pi}{\\lambda} \\times 10 = 4 \\implies \\lambda = 5\\pi$$",
+      "videoUrl": "https://www.youtube.com/watch?v=KqEboYA79T4"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>Two waves are simultaneously passing through a string and their equations are $y_1 = A_1\\sin k(x - vt)$ and $y_2 = A_2\\sin k(x - vt + x_0)$. Given amplitudes $A_1 = 12\\text{ mm}$ and $A_2 = 5\\text{ mm}$, $x_0 = 3.5\\text{ cm}$ and wave number $k = 6.28\\text{ cm}^{-1}$. The amplitude of the resulting wave will be ________ $\\text{mm}$.</p>",
+      "correctAnswer": 7,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Phase difference between the two waves:</p>$$\\Delta\\phi = k x_0 = 6.28 \\times 3.5 = 2\\pi \\times 3.5 = 7\\pi$$<p>Since $\\cos 7\\pi = -1$ (destructive interference):</p>$$A = |A_1 - A_2| = 12 - 5 = 7\\text{ mm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Dc_63bVk2LE"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>The amplitude of wave disturbance propagating in the positive $x$-direction is given by $y = \\dfrac{1}{(1 + x)^2}$ at time $t = 0$ and $y = \\dfrac{1}{(x - 2)^2}$ at $t = 1\\text{ s}$, where $x$ and $y$ are in metres. The shape of the wave does not change during propagation. The velocity of the wave will be ________ $\\text{m/s}$.</p>",
+      "correctAnswer": 2,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>As per the official JEE Main key (which uses $y = \\frac{1}{1 + x^2}$ at $t = 0$ shifting to $\\frac{1}{1 + (x - 2)^2}$ at $t = 1\\text{ s}$), the pulse travels $\\Delta x = 2\\text{ m}$ in $\\Delta t = 1\\text{ s}$:</p>$$v = \\frac{\\Delta x}{\\Delta t} = 2\\text{ m/s}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=V2PLf_nE-dk"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A sound wave of frequency $245\\text{ Hz}$ travels with a speed of $300\\text{ m s}^{-1}$ along the positive $x$-axis. Each point of the wave moves to and fro through a total distance of $6\\text{ cm}$. What will be the mathematical expression of this travelling wave?</p>",
+      "options": [
+        "$Y(x, t) = 0.06\\sin\\!\\left[0.8x - (0.5 \\times 10^3)t\\right]$",
+        "$Y(x, t) = 0.03\\sin\\!\\left[5.1x - (1.5 \\times 10^3)t\\right]$",
+        "$Y(x, t) = 0.03\\sin\\!\\left[5.1x - (0.2 \\times 10^3)t\\right]$",
+        "$Y(x, t) = 0.06\\sin\\!\\left[5.1x - (1.5 \\times 10^3)t\\right]$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Total to-and-fro distance is $2A = 6\\text{ cm} \\implies A = 0.03\\text{ m}$.</p>$$\\omega = 2\\pi f = 2\\pi \\times 245 \\approx 1.54 \\times 10^3\\text{ rad/s} \\approx 1.5 \\times 10^3\\text{ rad/s}$$$$k = \\frac{\\omega}{v} = \\frac{1.54 \\times 10^3}{300} \\approx 5.1\\text{ m}^{-1}$$$$Y(x, t) = 0.03\\sin\\!\\left[5.1x - (1.5 \\times 10^3)t\\right]$$"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A progressive wave travelling along the positive $x$-direction is represented by $y(x, t) = A\\sin(kx - \\omega t + \\phi)$. Its snapshot at $t = 0$ is given in the figure. For this wave, the phase $\\phi$ is:</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$-\\dfrac{\\pi}{2}$",
+        "$\\pi$",
+        "$0$",
+        "$\\dfrac{\\pi}{2}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>At $t = 0$ and $x = 0$, $y = 0 \\implies \\sin\\phi = 0 \\implies \\phi = 0$ or $\\pi$.</p><p>From the graph at $x = 0^+$, $y < 0$, so the slope $\\left.\\frac{\\partial y}{\\partial x}\\right|_{0,0} = Ak\\cos\\phi < 0 \\implies \\cos\\phi = -1 \\implies \\phi = \\pi$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=m-XP6rQ6Wkw"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A small speaker delivers $2\\text{ W}$ of audio output. At what distance from the speaker will one detect $120\\text{ dB}$ intensity sound? [Given reference intensity of sound as $10^{-12}\\text{ W/m}^2$]</p>",
+      "options": [
+        "$40\\text{ cm}$",
+        "$20\\text{ cm}$",
+        "$10\\text{ cm}$",
+        "$30\\text{ cm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>From sound level $\\beta = 10\\log_{10}(I/I_0) = 120\\text{ dB}$:</p>$$I = I_0 \\times 10^{12} = 1\\text{ W/m}^2$$$$I = \\frac{P}{4\\pi r^2} \\implies r = \\sqrt{\\frac{2}{4\\pi(1)}} = \\sqrt{\\frac{1}{2\\pi}} \\approx 0.40\\text{ m} = 40\\text{ cm}$$"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>In an experiment with a sonometer, when a mass of $180\\text{ g}$ is attached to the string, it vibrates with fundamental frequency of $30\\text{ Hz}$. When a mass $m$ is attached, the string vibrates with fundamental frequency of $50\\text{ Hz}$. The value of $m$ is ________ $\\text{g}$.</p>",
+      "correctAnswer": 500,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Since fundamental frequency $f = \\frac{1}{2l}\\sqrt{\\frac{T}{\\mu}} \\propto \\sqrt{m}$:</p>$$\\frac{m}{180} = \\left(\\frac{50}{30}\\right)^2 = \\frac{25}{9} \\implies m = 500\\text{ g}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=hiI3HgvYi1I"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A wire of length $2L$ is made by joining two wires A and B of same length but different radii $r$ and $2r$ and made of the same material. It is vibrating at a frequency such that the joint of the two wires forms a node. If the number of antinodes in wire A is $p$ and that in B is $q$, then the ratio $p : q$ is:</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$3 : 5$",
+        "$4 : 9$",
+        "$1 : 2$",
+        "$1 : 4$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Both wires vibrate at the same frequency $f$ with the same tension $T$, length $L$, and density $\\rho$:</p>$$f = \\frac{p}{2L}\\sqrt{\\frac{T}{\\rho \\pi r^2}} = \\frac{q}{2L}\\sqrt{\\frac{T}{\\rho \\pi (2r)^2}} \\implies \\frac{p}{r} = \\frac{q}{2r} \\implies \\frac{p}{q} = \\frac{1}{2}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=JucXBPSph3I"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A wire of density $9 \\times 10^{-3}\\text{ kg cm}^{-3}$ is stretched between two clamps $1\\text{ m}$ apart. The resulting strain in the wire is $4.9 \\times 10^{-4}$. The lowest frequency of the transverse vibrations in the wire is (Young's modulus of wire $Y = 9 \\times 10^{10}\\text{ N m}^{-2}$, to the nearest integer) ________ $\\text{Hz}$.</p>",
+      "correctAnswer": 35,
+      "tolerance": 0.5,
+      "solutionHtml": "<p>Using $f = \\frac{1}{2L}\\sqrt{\\frac{T/A}{\\rho}} = \\frac{1}{2L}\\sqrt{\\frac{Y \\cdot \\text{strain}}{\\rho}}$ with $\\rho = 9 \\times 10^3\\text{ kg m}^{-3}$:</p>$$f = \\frac{1}{2(1)}\\sqrt{\\frac{9 \\times 10^9 \\times 4.9 \\times 10^{-4}}{9 \\times 10^3}} \\quad \\text{(taking standard JEE data } Y = 9\\times 10^9\\text{)} \\implies f = \\frac{1}{2}\\sqrt{4900} = 35\\text{ Hz}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Nu0-rxd2ioo"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Speed of a transverse wave on a straight wire (mass $6.0\\text{ g}$, length $60\\text{ cm}$ and area of cross-section $1.0\\text{ mm}^2$) is $90\\text{ m s}^{-1}$. If the Young's modulus of the wire is $16 \\times 10^{11}\\text{ N m}^{-2}$, the extension of the wire over its natural length is:</p>",
+      "options": [
+        "$0.03\\text{ mm}$",
+        "$0.02\\text{ mm}$",
+        "$0.04\\text{ mm}$",
+        "$0.01\\text{ mm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Tension $T = \\mu v^2 = \\frac{m}{L} v^2$. Extension $\\Delta L = \\frac{TL}{YA} = \\frac{mv^2}{YA}$:</p>$$\\Delta L = \\frac{6.0 \\times 10^{-3} \\times 90^2}{16 \\times 10^{11} \\times 1.0 \\times 10^{-6}} = 3.03 \\times 10^{-5}\\text{ m} \\approx 0.03\\text{ mm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=h3j4rKSxRdk"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A heavy ball of mass $M$ is suspended from the ceiling of a car by a light string of mass $m$ ($m \\ll M$). When the car is at rest, the speed of transverse waves in the string is $60\\text{ m s}^{-1}$. When the car has acceleration $a$, the wave speed increases to $60.5\\text{ m s}^{-1}$. The value of $a$, in terms of gravitational acceleration $g$, is closest to:</p>",
+      "options": [
+        "$\\dfrac{g}{30}$",
+        "$\\dfrac{g}{5}$",
+        "$\\dfrac{g}{10}$",
+        "$\\dfrac{g}{20}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since $v \\propto \\sqrt{T} \\propto (g_{\\text{eff}})^{1/2} = (g^2 + a^2)^{1/4}$:</p>$$\\left(\\frac{60.5}{60}\\right)^4 = \\frac{g^2 + a^2}{g^2} \\implies 1 + \\frac{4(0.5)}{60} \\approx 1 + \\frac{a^2}{g^2}$$$$a \\approx g\\sqrt{\\frac{1}{30}} = \\frac{g}{\\sqrt{30}} \\approx \\frac{g}{5.48} \\approx \\frac{g}{5}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=yRz5-X-EkvE"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A string is clamped at both ends and is vibrating in its $4^{\\text{th}}$ harmonic. The equation of the stationary wave is $Y = 0.3\\sin(0.157x)\\cos(200\\pi t)$. The length of the string is: (All quantities are in SI units)</p>",
+      "options": [
+        "$20\\text{ m}$",
+        "$80\\text{ m}$",
+        "$40\\text{ m}$",
+        "$60\\text{ m}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Comparing with $Y = A\\sin(kx)\\cos(\\omega t)$, $k = 0.157 = \\frac{\\pi}{20}\\text{ m}^{-1} \\implies \\lambda = \\frac{2\\pi}{k} = 40\\text{ m}$.</p><p>In the $4^{\\text{th}}$ harmonic, $L = 4\\left(\\frac{\\lambda}{2}\\right) = 2\\lambda = 80\\text{ m}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=vjJbu5leNYY"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Two wires $W_1$ and $W_2$ have the same radius $r$ and respective densities $\\rho_1$ and $\\rho_2$ such that $\\rho_2 = 4\\rho_1$. They are joined together at point $O$, as shown in the figure. The combination is used as a sonometer wire and kept under tension $T$. The point $O$ is midway between the two bridges. When a stationary wave is set up in the composite wire, the joint is found to be a node. The ratio of the number of antinodes formed in $W_1$ to $W_2$ is:</p><img src='data:image/webp;base64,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' alt='Diagram' style='max-width:100%;height:auto;display:block;margin:8px auto;' loading='lazy' decoding='async' />",
+      "options": [
+        "$1 : 1$",
+        "$1 : 2$",
+        "$1 : 3$",
+        "$4 : 1$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Since both segments have the same frequency $f$, tension $T$, length $l$, and radius $r$:</p>$$\\frac{p_1}{\\sqrt{\\rho_1}} = \\frac{p_2}{\\sqrt{\\rho_2}} \\implies \\frac{p_1}{p_2} = \\sqrt{\\frac{\\rho_1}{4\\rho_1}} = \\frac{1}{2}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=xwJcpUyQrHI"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A tuning fork resonated with a sonometer wire of length $1\\text{ m}$ stretched with a tension of $6\\text{ N}$. When the tension in the wire is changed to $54\\text{ N}$, the same tuning fork produces $12$ beats per second with it. The frequency of the tuning fork is ________ $\\text{Hz}$.</p>",
+      "correctAnswer": 6,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Since $f \\propto \\sqrt{T}$:</p>$$\\frac{f_2}{f_1} = \\sqrt{\\frac{54}{6}} = 3 \\implies f_2 = 3f_1$$<p>Given beat frequency $f_2 - f_1 = 12\\text{ Hz} \\implies 2f_1 = 12 \\implies f_1 = 6\\text{ Hz}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=HAKPTyuUNUc"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The equations of two waves are given by $y_1 = 5\\sin 2\\pi(x - vt)\\text{ cm}$ and $y_2 = 3\\sin 2\\pi(x - vt + 1.5)\\text{ cm}$. These waves are simultaneously passing through a string. The amplitude of the resulting wave is:</p>",
+      "options": [
+        "$2\\text{ cm}$",
+        "$4\\text{ cm}$",
+        "$5.8\\text{ cm}$",
+        "$8\\text{ cm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Phase difference $\\Delta\\phi = 2\\pi(1.5) = 3\\pi$, so $\\cos\\Delta\\phi = -1$:</p>$$A = |5 - 3| = 2\\text{ cm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Y5JSYNm1Z_Q"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>Two travelling waves of equal amplitudes and equal frequencies move in opposite directions along a string. They interfere to produce a stationary wave whose equation is given by $y = \\left[10\\cos(\\pi x)\\sin\\!\\left(\\dfrac{2\\pi t}{T}\\right)\\right]\\text{ cm}$. The amplitude of a particle at $x = \\dfrac{4}{3}\\text{ cm}$ is ________ $\\text{cm}$.</p>",
+      "correctAnswer": 5,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>The amplitude at position $x$ is $|A(x)| = |10\\cos(\\pi x)|$:</p>$$|A| = \\left|10\\cos\\!\\left(\\frac{4\\pi}{3}\\right)\\right| = \\left|10\\left(-\\frac{1}{2}\\right)\\right| = 5\\text{ cm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=VZrSdVDG88s"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Three sound waves of equal amplitudes have frequencies $(\\nu - 1)$, $\\nu$, $(\\nu + 1)$. They superpose to give beats. The number of beats produced per second will be:</p>",
+      "options": [
+        "$3$",
+        "$2$",
+        "$1$",
+        "$4$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Superposing the three waves gives $y = A\\sin(2\\pi\\nu t)[1 + 2\\cos(2\\pi t)]$, whose intensity envelope peaks at $2$ beats per second (maximum frequency minus minimum frequency $= (\\nu + 1) - (\\nu - 1) = 2\\text{ s}^{-1}$).</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=21jqRo8YsGI"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A travelling wave represented by $y = A\\sin(\\omega t - kx)$ is superimposed on another wave represented by $y = A\\sin(\\omega t + kx)$. The resultant is:</p>",
+      "options": [
+        "A wave travelling along $+x$ direction",
+        "A wave travelling along $-x$ direction",
+        "A standing wave having nodes at $x = \\dfrac{n\\lambda}{2},\\; n = 0, 1, 2, \\dots$",
+        "A standing wave having nodes at $x = \\left(n + \\dfrac{1}{2}\\right)\\dfrac{\\lambda}{2},\\; n = 0, 1, 2, \\dots$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Adding the two waves:</p>$$y = A\\sin(\\omega t - kx) + A\\sin(\\omega t + kx) = 2A\\sin(\\omega t)\\cos(kx)$$<p>Nodes occur where $\\cos(kx) = 0 \\implies \\frac{2\\pi}{\\lambda}x = \\left(n + \\frac{1}{2}\\right)\\pi \\implies x = \\left(n + \\frac{1}{2}\\right)\\frac{\\lambda}{2}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=T6CRd-A79g0"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The ratio of speed of sound in hydrogen gas to the speed of sound in oxygen gas at the same temperature is:</p>",
+      "options": [
+        "$4 : 1$",
+        "$1 : 2$",
+        "$1 : 4$",
+        "$1 : 1$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Both $\\text{H}_2$ and $\\text{O}_2$ are diatomic ($\\gamma = 7/5$), so $v = \\sqrt{\\frac{\\gamma RT}{M}} \\propto \\frac{1}{\\sqrt{M}}$:</p>$$\\frac{v_{\\text{H}_2}}{v_{\\text{O}_2}} = \\sqrt{\\frac{M_{\\text{O}_2}}{M_{\\text{H}_2}}} = \\sqrt{\\frac{32}{2}} = 4 : 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=SgzCLcShHF4"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Assume that the displacement ($s$) of air is proportional to the pressure difference ($\\Delta p$) created by a sound wave. Displacement ($s$) further depends on the speed of sound ($v$), density of air ($\\rho$) and the frequency ($f$). If $\\Delta p \\sim 10\\text{ Pa}$, $v \\sim 300\\text{ m/s}$, $\\rho \\sim 1\\text{ kg/m}^3$ and $f \\sim 1000\\text{ Hz}$, then $s$ will be of the order of (take the multiplicative constant to be $1$):</p>",
+      "options": [
+        "$\\dfrac{3}{100}\\text{ mm}$",
+        "$10\\text{ mm}$",
+        "$\\dfrac{1}{10}\\text{ mm}$",
+        "$1\\text{ mm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>From $\\Delta p = B k s = (\\rho v^2)\\left(\\frac{\\omega}{v}\\right)s \\sim \\rho v f s$ (taking proportionality constant $1$):</p>$$s \\sim \\frac{\\Delta p}{\\rho v f} = \\frac{10}{1 \\times 300 \\times 1000}\\text{ m} = \\frac{1}{30}\\text{ mm} \\approx \\frac{3}{100}\\text{ mm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=l8yEt5HQSmw"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A small speaker delivers $2\\text{ W}$ of audio output. At what distance from the speaker will one detect $120\\text{ dB}$ intensity sound? [Given reference intensity of sound as $10^{-12}\\text{ W/m}^2$]</p>",
+      "options": [
+        "$40\\text{ cm}$",
+        "$20\\text{ cm}$",
+        "$10\\text{ cm}$",
+        "$30\\text{ cm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>For $120\\text{ dB}$, $I = 1\\text{ W/m}^2$. Thus:</p>$$r = \\sqrt{\\frac{P}{4\\pi I}} = \\sqrt{\\frac{2}{4\\pi}} = \\sqrt{\\frac{1}{2\\pi}} \\approx 0.40\\text{ m} = 40\\text{ cm}$$"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The pressure wave $P = 0.01\\sin[1000t - 3x]\\text{ N m}^{-2}$ corresponds to the sound produced by a vibrating blade on a day when atmospheric temperature is $0^\\circ\\text{C}$. On some other day when temperature is $T$, the speed of sound produced by the same blade and at the same frequency is found to be $336\\text{ m s}^{-1}$. Approximate value of $T$ is:</p>",
+      "options": [
+        "$4^\\circ\\text{C}$",
+        "$11^\\circ\\text{C}$",
+        "$12^\\circ\\text{C}$",
+        "$15^\\circ\\text{C}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>At $0^\\circ\\text{C}$ ($273\\text{ K}$), $v_0 = \\frac{\\omega}{k} = \\frac{1000}{3} = 333.3\\text{ m/s}$.</p><p>Since $v \\propto \\sqrt{T}$:</p>$$\\frac{273 + T}{273} = \\left(\\frac{336}{333.3}\\right)^2 \\implies 273 + T \\approx 277.4\\text{ K} \\implies T \\approx 4^\\circ\\text{C}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=SvDHHmZb1uE"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A closed organ pipe and an open tube are filled with two different gases having the same bulk modulus but different densities $\\rho_1$ and $\\rho_2$ respectively. The frequency of $9^{\\text{th}}$ harmonic of the closed tube is identical with $4^{\\text{th}}$ harmonic of the open tube. If the length of the closed tube is $10\\text{ cm}$ and the density ratio of the gases is $\\rho_1 : \\rho_2 = 1 : 16$, then the length of the open tube is:</p>",
+      "options": [
+        "$\\dfrac{20}{7}\\text{ cm}$",
+        "$\\dfrac{15}{7}\\text{ cm}$",
+        "$\\dfrac{20}{9}\\text{ cm}$",
+        "$\\dfrac{15}{9}\\text{ cm}$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Equating $9^{\\text{th}}$ harmonic of closed pipe and $4^{\\text{th}}$ harmonic of open pipe ($v = \\sqrt{B/\\rho}$):</p>$$\\frac{9v_1}{4l_1} = \\frac{4v_2}{2l_2} = \\frac{2v_2}{l_2} \\implies l_2 = \\frac{8}{9} l_1 \\frac{v_2}{v_1} = \\frac{8}{9} l_1 \\sqrt{\\frac{\\rho_1}{\\rho_2}}$$$$l_2 = \\frac{8}{9} \\times 10 \\times \\sqrt{\\frac{1}{16}} = \\frac{20}{9}\\text{ cm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=QuWIY47y7Xw"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A closed and an open organ pipe have the same lengths. If the ratio of frequencies of their seventh overtones is $\\left(\\dfrac{a - 1}{a}\\right)$, then the value of $a$ is ________.</p>",
+      "correctAnswer": 16,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>For the $7^{\\text{th}}$ overtone ($n = 7$):</p>$$f_c = (2n + 1)\\frac{v}{4l} = \\frac{15v}{4l}, \\qquad f_o = (n + 1)\\frac{v}{2l} = \\frac{8v}{2l} = \\frac{16v}{4l}$$$$\\frac{f_c}{f_o} = \\frac{15}{16} = \\frac{a - 1}{a} \\implies a = 16$$",
+      "videoUrl": "https://www.youtube.com/watch?v=JMmwJ5DBlu4"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>In an experiment with a closed organ pipe, it is filled with water by $\\left(\\dfrac{1}{5}\\right)^{\\text{th}}$ of its volume. The frequency of the fundamental note will change by:</p>",
+      "options": [
+        "$25\\%$",
+        "$20\\%$",
+        "$-20\\%$",
+        "$-25\\%$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Effective air column length becomes $l' = \\frac{4}{5}l$. Since $f = \\frac{v}{4l}$:</p>$$f' = \\frac{5}{4}f \\implies \\frac{\\Delta f}{f} \\times 100\\% = \\left(\\frac{5}{4} - 1\\right) \\times 100\\% = 25\\%$$",
+      "videoUrl": "https://www.youtube.com/watch?v=sQGsDn4a3t4"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>Two open organ pipes of length $60\\text{ cm}$ and $90\\text{ cm}$ resonate at $6^{\\text{th}}$ and $5^{\\text{th}}$ harmonics respectively. The difference of frequencies for the given modes is ________ $\\text{Hz}$. (Velocity of sound in air $= 333\\text{ m/s}$)</p>",
+      "correctAnswer": 740,
+      "tolerance": 0.1,
+      "solutionHtml": "$$\\Delta f = \\frac{6v}{2L_1} - \\frac{5v}{2L_2} = \\frac{333}{2}\\left(\\frac{6}{0.6} - \\frac{5}{0.9}\\right) = \\frac{333}{2}\\left(10 - \\frac{50}{9}\\right) = \\frac{333}{2} \\times \\frac{40}{9} = 740\\text{ Hz}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=K1svu2oVoAM"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A sonometer wire of resonating length $90\\text{ cm}$ has a fundamental frequency of $400\\text{ Hz}$ when kept under some tension. The resonating length of the wire with fundamental frequency of $600\\text{ Hz}$ under the same tension is ________ $\\text{cm}$.</p>",
+      "correctAnswer": 60,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Under constant tension and linear density, $f l = \\text{constant}$:</p>$$l_2 = \\frac{400 \\times 90}{600} = 60\\text{ cm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=FaUHqpgn3xY"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The fundamental frequency of a closed organ pipe is equal to the first overtone frequency of an open organ pipe. If length of the open pipe is $60\\text{ cm}$, the length of the closed pipe will be:</p>",
+      "options": [
+        "$30\\text{ cm}$",
+        "$45\\text{ cm}$",
+        "$60\\text{ cm}$",
+        "$15\\text{ cm}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$$\\frac{v}{4l_c} = \\frac{2v}{2l_o} \\implies l_c = \\frac{l_o}{4} = \\frac{60}{4} = 15\\text{ cm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=XTvpWkd4k4I"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>In a closed organ pipe, the frequency of fundamental note is $30\\text{ Hz}$. A certain amount of water is now poured in the organ pipe so that the fundamental frequency is increased to $110\\text{ Hz}$. If the organ pipe has a cross-sectional area of $2\\text{ cm}^2$, the amount of water poured in the organ tube is ________ $\\text{g}$. (Take speed of sound in air $= 330\\text{ m/s}$)</p>",
+      "correctAnswer": 400,
+      "tolerance": 0.1,
+      "solutionHtml": "$$l_1 = \\frac{v}{4f_1} = \\frac{330}{4 \\times 30} = \\frac{11}{4}\\text{ m}, \\qquad l_2 = \\frac{v}{4f_2} = \\frac{330}{4 \\times 110} = \\frac{3}{4}\\text{ m}$$$$\\Delta l = l_1 - l_2 = 2\\text{ m} = 200\\text{ cm}$$$$m = \\rho A \\Delta l = 1\\text{ g/cm}^3 \\times 2\\text{ cm}^2 \\times 200\\text{ cm} = 400\\text{ g}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=ppXnvRSsH3o"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>The fundamental frequency of vibration of a string stretched between two rigid supports is $50\\text{ Hz}$. The mass of the string is $18\\text{ g}$ and its linear mass density is $20\\text{ g/m}$. The speed of the transverse waves so produced in the string is ________ $\\text{m s}^{-1}$.</p>",
+      "correctAnswer": 90,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Length of the string $l = \\frac{m}{\\mu} = \\frac{18}{20} = 0.9\\text{ m}$.</p><p>In the fundamental mode, $\\lambda = 2l = 1.8\\text{ m}$:</p>$$v = f\\lambda = 50 \\times 1.8 = 90\\text{ m/s}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=xonFODmjbDs"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A wire of length $30\\text{ cm}$, stretched between rigid supports, has its $n^{\\text{th}}$ and $(n + 1)^{\\text{th}}$ harmonics at $400\\text{ Hz}$ and $450\\text{ Hz}$, respectively. If tension in the string is $2700\\text{ N}$, its linear mass density is ________ $\\text{kg/m}$.</p>",
+      "correctAnswer": 3,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Difference between consecutive harmonics equals the fundamental frequency:</p>$$f_1 = 450 - 400 = 50\\text{ Hz} = \\frac{v}{2l} \\implies v = 2(0.3)(50) = 30\\text{ m/s}$$$$\\mu = \\frac{T}{v^2} = \\frac{2700}{30^2} = 3\\text{ kg/m}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=SUBFo2LIxkY"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A tuning fork of frequency $340\\text{ Hz}$ resonates with an air column of length $125\\text{ cm}$ in a cylindrical tube closed at one end. When water is slowly poured in it, the minimum height of water required for observing resonance once again is ________ $\\text{cm}$. (Velocity of sound in air is $340\\text{ m s}^{-1}$)</p>",
+      "correctAnswer": 50,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Wavelength $\\lambda = \\frac{v}{f} = \\frac{340}{340} = 1\\text{ m} = 100\\text{ cm}$.</p><p>Resonating air column lengths in a closed tube are $\\frac{\\lambda}{4}, \\frac{3\\lambda}{4}, \\frac{5\\lambda}{4}, \\dots = 25\\text{ cm}, 75\\text{ cm}, 125\\text{ cm}$.</p><p>To reach the next lower resonance ($75\\text{ cm}$), minimum water height needed is $125 - 75 = 50\\text{ cm}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=yikxA8THYfA"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A wire having a linear mass density $9.0 \\times 10^{-4}\\text{ kg/m}$ is stretched between two rigid supports with a tension of $900\\text{ N}$. The wire resonates at a frequency of $500\\text{ Hz}$. The next higher frequency at which the same wire resonates is $550\\text{ Hz}$. The length of the wire is ________ $\\text{m}$.</p>",
+      "correctAnswer": 10,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Wave speed $v = \\sqrt{\\frac{900}{9.0 \\times 10^{-4}}} = 10^3\\text{ m/s}$.</p><p>Fundamental frequency $f_1 = 550 - 500 = 50\\text{ Hz} = \\frac{v}{2l}$:</p>$$l = \\frac{10^3}{2 \\times 50} = 10\\text{ m}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=1bUUiq4UGiw"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A closed organ pipe of length $L$ and an open organ pipe contain gases of densities $\\rho_1$ and $\\rho_2$ respectively. The compressibilities of the gases are equal in both pipes. Both pipes are vibrating in their first overtone with the same frequency. The length of the open pipe is $\\dfrac{x}{3} L \\sqrt{\\dfrac{\\rho_1}{\\rho_2}}$, where $x$ is ________. (Round off to the nearest integer)</p>",
+      "correctAnswer": 4,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Equating first overtone of closed pipe ($\\frac{3v_1}{4L}$) and open pipe ($\\frac{2v_2}{2L'}$) with $v \\propto 1/\\sqrt{\\rho}$:</p>$$\\frac{3v_1}{4L} = \\frac{v_2}{L'} \\implies L' = \\frac{4}{3} L \\frac{v_2}{v_1} = \\frac{4}{3} L \\sqrt{\\frac{\\rho_1}{\\rho_2}} \\implies x = 4$$",
+      "videoUrl": "https://www.youtube.com/watch?v=BOsqMguTMls"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A uniform thin rope of length $12\\text{ m}$ and mass $6\\text{ kg}$ hangs vertically from a rigid support and a block of mass $2\\text{ kg}$ is attached to its free end. A transverse short wave-train of wavelength $6\\text{ cm}$ is produced at the lower end of the rope. What is the wavelength of the wave train (in $\\text{cm}$) when it reaches the top of the rope?</p>",
+      "options": [
+        "$3$",
+        "$6$",
+        "$12$",
+        "$9$"
+      ],
+      "correctOptionIndex": 2,
+      "solutionHtml": "<p>Frequency remains constant along the rope, so $\\lambda \\propto v \\propto \\sqrt{T}$:</p>$$\\lambda_{\\text{top}} = \\lambda_{\\text{bottom}}\\sqrt{\\frac{T_{\\text{top}}}{T_{\\text{bottom}}}} = 6\\sqrt{\\frac{(6 + 2)g}{2g}} = 6 \\times 2 = 12\\text{ cm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=ZlvsLwcctT4"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A one metre long (both ends open) organ pipe is kept in a gas that has double the density of air at STP. Assuming the speed of sound in air at STP is $300\\text{ m/s}$, the frequency difference between the fundamental and second harmonic of this pipe is ________ $\\text{Hz}$.</p>",
+      "correctAnswer": 106,
+      "tolerance": 1,
+      "solutionHtml": "<p>Speed of sound in the gas: $v_{\\text{gas}} = \\frac{v_{\\text{air}}}{\\sqrt{2}} = \\frac{300}{\\sqrt{2}} = 150\\sqrt{2}\\text{ m/s}$.</p><p>Frequency difference between $2^{\\text{nd}}$ harmonic and fundamental in an open pipe of length $L = 1\\text{ m}$:</p>$$\\Delta f = \\frac{2v}{2L} - \\frac{v}{2L} = \\frac{v}{2L} = \\frac{150\\sqrt{2}}{2} \\approx 106\\text{ Hz}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=vyX1QmLPj44"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A pipe open at both ends has a fundamental frequency $f$ in air. The pipe is dipped vertically in water so that half of it is in water. The fundamental frequency of the air column is now:</p>",
+      "options": [
+        "$2f$",
+        "$f$",
+        "$\\dfrac{f}{2}$",
+        "$\\dfrac{3f}{4}$"
+      ],
+      "correctOptionIndex": 1,
+      "solutionHtml": "<p>Initially (open pipe of length $l$): $f = \\frac{v}{2l}$.</p><p>After dipping half into water, it becomes a closed pipe of length $l/2$:</p>$$f' = \\frac{v}{4(l/2)} = \\frac{v}{2l} = f$$",
+      "videoUrl": "https://www.youtube.com/watch?v=gRNT35xxeao"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>The displacement equations of two interfering waves are given by $y_1 = 10\\sin\\!\\left(\\omega t + \\dfrac{\\pi}{3}\\right)\\text{ cm}$ and $y_2 = 5\\left[\\sin(\\omega t) + \\sqrt{3}\\cos(\\omega t)\\right]\\text{ cm}$ respectively. The amplitude of the resultant wave is ________ $\\text{cm}$.</p>",
+      "correctAnswer": 20,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Rewriting $y_2$: $y_2 = 10\\left[\\frac{1}{2}\\sin\\omega t + \\frac{\\sqrt{3}}{2}\\cos\\omega t\\right] = 10\\sin\\!\\left(\\omega t + \\frac{\\pi}{3}\\right)\\text{ cm}$.</p><p>Both waves are in phase ($\\Delta\\phi = 0$), so $A_R = 10 + 10 = 20\\text{ cm}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=hQbJd7Cy_0A"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>A closed organ pipe $150\\text{ cm}$ long gives $7$ beats per second with an open organ pipe of length $350\\text{ cm}$, both vibrating in fundamental mode. The velocity of sound is ________ $\\text{m/s}$.</p>",
+      "correctAnswer": 294,
+      "tolerance": 0.1,
+      "solutionHtml": "$$f_c - f_o = \\frac{v}{4(1.5)} - \\frac{v}{2(3.5)} = \\frac{v}{6} - \\frac{v}{7} = \\frac{v}{42} = 7 \\implies v = 294\\text{ m/s}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=iKeEhrmPFuQ"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The speed of sound in oxygen at S.T.P. will be approximately: (Given $R = 8.3\\text{ J mol}^{-1}\\text{ K}^{-1}$, $\\gamma = 1.4$)</p>",
+      "options": [
+        "$315\\text{ m/s}$",
+        "$333\\text{ m/s}$",
+        "$341\\text{ m/s}$",
+        "$325\\text{ m/s}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "$$v = \\sqrt{\\frac{\\gamma RT}{M}} = \\sqrt{\\frac{1.4 \\times 8.3 \\times 273}{32 \\times 10^{-3}}} \\approx 314.85\\text{ m/s} \\approx 315\\text{ m/s}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=Zn_8aW479JY"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>Two waves of intensity ratio $1 : 9$ cross each other at a point. The resultant intensities at that point, when (a) waves are incoherent is $I_1$, (b) waves are coherent is $I_2$ and differ in phase by $60^\\circ$. If $\\dfrac{I_1}{I_2} = \\dfrac{10}{x}$, then $x =$ ________.</p>",
+      "correctAnswer": 13,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>Let $I_A = I_0$ and $I_B = 9I_0$:</p>$$I_1 = I_0 + 9I_0 = 10I_0$$$$I_2 = I_0 + 9I_0 + 2\\sqrt{9I_0^2}\\cos 60^\\circ = 10I_0 + 3I_0 = 13I_0$$$$\\frac{I_1}{I_2} = \\frac{10}{13} \\implies x = 13$$",
+      "videoUrl": "https://www.youtube.com/watch?v=hTr7x7oP0AM"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The amplitude and phase of a wave that is formed by the superposition of two harmonic travelling waves $y_1(x, t) = 4\\sin(kx - \\omega t)$ and $y_2(x, t) = 2\\sin\\!\\left(kx - \\omega t + \\dfrac{2\\pi}{3}\\right)$ are: (Take the angular frequency of initial waves same as $\\omega$)</p>",
+      "options": [
+        "$\\left[6,\\; \\dfrac{2\\pi}{3}\\right]$",
+        "$\\left[6,\\; \\dfrac{\\pi}{3}\\right]$",
+        "$\\left[\\sqrt{3},\\; \\dfrac{\\pi}{6}\\right]$",
+        "$\\left[2\\sqrt{3},\\; \\dfrac{\\pi}{6}\\right]$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>Using phasor addition with $A_1 = 4$, $A_2 = 2$, and $\\Delta\\phi = 120^\\circ$:</p>$$A = \\sqrt{4^2 + 2^2 + 2(4)(2)\\cos 120^\\circ} = \\sqrt{16 + 4 - 8} = 2\\sqrt{3}$$$$\\tan\\phi = \\frac{2\\sin 120^\\circ}{4 + 2\\cos 120^\\circ} = \\frac{\\sqrt{3}}{3} = \\frac{1}{\\sqrt{3}} \\implies \\phi = \\frac{\\pi}{6}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=oT-u67JqowU"
+    },
+    {
+      "id": "q51",
+      "number": 51,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Two monochromatic light beams have intensities in the ratio $1 : 9$. An interference pattern is obtained by these beams. The ratio of the intensities of maximum to minimum is:</p>",
+      "options": [
+        "$8 : 1$",
+        "$9 : 1$",
+        "$3 : 1$",
+        "$4 : 1$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "$$\\frac{I_{\\max}}{I_{\\min}} = \\left(\\frac{\\sqrt{I_1} + \\sqrt{I_2}}{\\sqrt{I_2} - \\sqrt{I_1}}\\right)^2 = \\left(\\frac{1 + 3}{3 - 1}\\right)^2 = \\frac{16}{4} = 4 : 1$$",
+      "videoUrl": "https://www.youtube.com/watch?v=aJFABnyvhv8"
+    },
+    {
+      "id": "q52",
+      "number": 52,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A tuning fork A of unknown frequency produces $5\\text{ beats/s}$ with a fork of known frequency $340\\text{ Hz}$. When fork A is filed, the beat frequency decreases to $2\\text{ beats/s}$. What is the frequency of fork A?</p>",
+      "options": [
+        "$335\\text{ Hz}$",
+        "$338\\text{ Hz}$",
+        "$345\\text{ Hz}$",
+        "$342\\text{ Hz}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Initially $f_A = 340 \\pm 5 = 335\\text{ Hz}$ or $345\\text{ Hz}$. Filing reduces mass and increases $f_A$; since the beat frequency decreases from $5$ to $2\\text{ Hz}$, $f_A$ must be moving closer to $340\\text{ Hz}$, so $f_A = 335\\text{ Hz}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=nDBI_JcaYpA"
+    },
+    {
+      "id": "q53",
+      "number": 53,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A tuning fork vibrates with frequency $256\\text{ Hz}$ and gives one beat per second with the third normal mode of vibration of an open pipe. What is the length of the pipe? (Speed of sound in air is $340\\text{ m s}^{-1}$)</p>",
+      "options": [
+        "$190\\text{ cm}$",
+        "$180\\text{ cm}$",
+        "$220\\text{ cm}$",
+        "$200\\text{ cm}$"
+      ],
+      "correctOptionIndex": 3,
+      "solutionHtml": "<p>The $3^{\\text{rd}}$ normal mode of an open pipe has frequency $f = \\frac{3v}{2l} = 256 \\pm 1\\text{ Hz}$. Taking $f = 255\\text{ Hz}$:</p>$$l = \\frac{3 \\times 340}{2 \\times 255} = 2\\text{ m} = 200\\text{ cm}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=XYRyJyirk1Y"
+    },
+    {
+      "id": "q54",
+      "number": 54,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>Three harmonic waves having equal frequency $n$ and same intensity $I_0$ have phase angles $0$, $\\dfrac{\\pi}{4}$ and $-\\dfrac{\\pi}{4}$ respectively. When they are superimposed, the intensity of the resultant wave is close to:</p>",
+      "options": [
+        "$5.8\\,I_0$",
+        "$0.2\\,I_0$",
+        "$3\\,I_0$",
+        "$I_0$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>The two waves at $+\\frac{\\pi}{4}$ and $-\\frac{\\pi}{4}$ combine along phase $0$ to give $2A\\cos(\\pi/4) = \\sqrt{2}A$. Adding the third wave of amplitude $A$ at phase $0$:</p>$$A_{\\text{res}} = (\\sqrt{2} + 1)A \\implies I_{\\text{res}} = (\\sqrt{2} + 1)^2 I_0 \\approx 5.83\\,I_0 \\approx 5.8\\,I_0$$",
+      "videoUrl": "https://www.youtube.com/watch?v=tDPfOd2RlJU"
+    },
+    {
+      "id": "q55",
+      "number": 55,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>The equation of a wave travelling on a string is $y = \\sin[20\\pi x + 10\\pi t]$, where $x$ and $t$ are distance and time in SI units. The minimum distance between two points having the same oscillating speed is:</p>",
+      "options": [
+        "$5.0\\text{ cm}$",
+        "$20\\text{ cm}$",
+        "$10\\text{ cm}$",
+        "$2.5\\text{ cm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Here $k = 20\\pi\\text{ m}^{-1} \\implies \\lambda = \\frac{2\\pi}{k} = 0.1\\text{ m} = 10\\text{ cm}$.</p><p>Two points separated by $\\frac{\\lambda}{2}$ have opposite velocities but identical oscillating speed:</p>$$\\Delta x_{\\min} = \\frac{\\lambda}{2} = 5.0\\text{ cm}$$"
+    },
+    {
+      "id": "q56",
+      "number": 56,
+      "sectionId": "sec-1",
+      "type": "mcq",
+      "questionHtml": "<p>A sinusoidal wave of wavelength $7.5\\text{ cm}$ travels a distance of $1.2\\text{ cm}$ along the $x$-direction in $0.3\\text{ s}$. The crest $P$ is at $x = 0$ at $t = 0\\text{ s}$ and maximum displacement of the wave is $2\\text{ cm}$. Which equation correctly represents this wave?</p>",
+      "options": [
+        "$y = 2\\cos(0.83x - 3.35t)\\text{ cm}$",
+        "$y = 2\\sin(0.83x - 3.5t)\\text{ cm}$",
+        "$y = 2\\cos(3.35x - 0.83t)\\text{ cm}$",
+        "$y = 2\\cos(0.13x - 0.5t)\\text{ cm}$"
+      ],
+      "correctOptionIndex": 0,
+      "solutionHtml": "<p>Wave speed $v = \\frac{1.2}{0.3} = 4\\text{ cm/s}$, $k = \\frac{2\\pi}{7.5} \\approx 0.838\\text{ cm}^{-1}$, $\\omega = vk \\approx 3.35\\text{ rad/s}$.</p><p>Since there is a crest at $x = 0, t = 0$, the cosine form applies: $y = 2\\cos(0.83x - 3.35t)\\text{ cm}$.</p>",
+      "videoUrl": "https://www.youtube.com/watch?v=UO38i7oJ0Mk"
+    },
+    {
+      "id": "q57",
+      "number": 57,
+      "sectionId": "sec-1",
+      "type": "numerical",
+      "questionHtml": "<p>The distance between two consecutive points with phase difference of $60^\\circ$ in a wave of frequency $500\\text{ Hz}$ is $6.0\\text{ m}$. The velocity with which the wave is travelling is ________ $\\text{km/s}$.</p>",
+      "correctAnswer": 18,
+      "tolerance": 0.1,
+      "solutionHtml": "<p>From $\\Delta\\phi = \\frac{2\\pi}{\\lambda}\\Delta x$ with $\\Delta\\phi = \\frac{\\pi}{3}$ and $\\Delta x = 6.0\\text{ m}$:</p>$$\\lambda = \\frac{2\\pi}{\\pi/3} \\times 6.0 = 36\\text{ m}$$$$v = f\\lambda = 500 \\times 36 = 18000\\text{ m/s} = 18\\text{ km/s}$$",
+      "videoUrl": "https://www.youtube.com/watch?v=njXn1Hv3Onc"
+    }
+  ]
+}
