@@ -4463,6 +4463,7 @@
           <span id="wsDueMistakesText" class="tabular-nums">0 Mistakes Due Today</span>
           <span class="ws-due-cta">Start Re-Test →</span>
         </button>
+        <div id="wsProgressStripMount" class="ws-progress-strip-mount" data-testid="home-progress-strip-mount"></div>
         <div id="wsSubjectFoldersGrid" class="ws-folders-grid" data-testid="subject-folders-grid"></div>
       </section>
 
@@ -6747,6 +6748,7 @@
             label: 'Q' + q.num,
             sectionId: q.sectionId,
             section: q.section,
+            subject: detectQuestionSubjectBucket(q),
             type: q.type,
             status,
             userAnswer,
@@ -7090,6 +7092,7 @@
               label: q.label ? String(q.label) : ('Q' + (q.num !== undefined ? q.num : q.id !== undefined ? q.id : (idx + 1))),
               ...(q.sectionId ? { sectionId: String(q.sectionId) } : {}),
               ...(q.section ? { section: String(q.section) } : {}),
+              ...(q.subject ? { subject: String(q.subject).slice(0, 60) } : {}),
               ...(q.type ? { type: String(q.type) } : {}),
               status: q.status === 'correct' || q.status === 'wrong' || q.status === 'unattempted' || q.status === 'unverified' || q.status === 'dropped'
                 ? q.status
@@ -7769,6 +7772,7 @@
         wsViewGridBtn: document.getElementById('wsViewGridBtn'),
         wsViewListBtn: document.getElementById('wsViewListBtn'),
         wsHomeView: document.getElementById('wsHomeView'),
+        wsProgressStripMount: document.getElementById('wsProgressStripMount'),
         wsContinueSection: document.getElementById('wsContinueSection'),
         wsContinueGrid: document.getElementById('wsContinueGrid'),
         wsQuietStats: document.getElementById('wsQuietStats'),
@@ -8967,6 +8971,55 @@
         });
       }
 
+      let progressReportOpen = false;
+
+      function closeProgressReportModal() {
+        if (!progressReportOpen) return;
+        progressReportOpen = false;
+        if (global.StudyHubReact && typeof global.StudyHubReact.unmountProgressReportModal === 'function') {
+          global.StudyHubReact.unmountProgressReportModal();
+        }
+      }
+
+      function openProgressReportModal(initialRange) {
+        if (!global.StudyHubReact || typeof global.StudyHubReact.renderProgressReportModal !== 'function') {
+          return;
+        }
+        progressReportOpen = true;
+        global.StudyHubReact.renderProgressReportModal({
+          open: true,
+          attempts: state.attempts || {},
+          manifestItems: Array.isArray(state.items) ? state.items : [],
+          initialRange: initialRange || '7d',
+          onClose: () => {
+            closeProgressReportModal();
+          }
+        });
+      }
+
+      function renderHomeProgressStrip() {
+        const mountEl = els.wsProgressStripMount || document.getElementById('wsProgressStripMount');
+        const helpers = global.StudyHubHelpers;
+        if (!mountEl || !global.StudyHubReact || typeof global.StudyHubReact.renderHomeProgressStrip !== 'function' || !helpers || typeof helpers.computeStudentProgress !== 'function') {
+          return;
+        }
+        const report = helpers.computeStudentProgress(state.attempts || {}, Array.isArray(state.items) ? state.items : []);
+        global.StudyHubReact.renderHomeProgressStrip(mountEl, {
+          report,
+          onOpenReport: () => openProgressReportModal('7d')
+        });
+        if (progressReportOpen && typeof global.StudyHubReact.renderProgressReportModal === 'function') {
+          global.StudyHubReact.renderProgressReportModal({
+            open: true,
+            attempts: state.attempts || {},
+            manifestItems: Array.isArray(state.items) ? state.items : [],
+            onClose: () => {
+              closeProgressReportModal();
+            }
+          });
+        }
+      }
+
       function ensureExamExitGuardPushed() {
         if (state.examGuardPushed) return;
         try {
@@ -9709,6 +9762,7 @@
 
       function startCbtExam(opts) {
         closeOnboardingTourOverlay();
+        closeProgressReportModal();
         if (els.onboardingHomeBanner) els.onboardingHomeBanner.hidden = true;
         const testItem = state.cbt.activeTest;
         const testData = state.cbt.testData;
@@ -10440,6 +10494,7 @@
         if (!isVirtual) {
           state.attempts[testItem.id] = [...existingList, attempt];
           persistAttemptRecordToDb(attempt);
+          renderHomeProgressStrip();
           removeSessionFromStorage(testItem.id);
           if (window.location.hash.startsWith('#cbt=')) setActiveCbtHash(null);
         } else if (isVirtualMistake) {
@@ -10836,6 +10891,9 @@
                     attemptId: attemptIdKey,
                     question: q,
                     mistakeTag: activeTag,
+                    attemptOutcome: typeof helpers.resolveOutcomeFromQuestionStatus === 'function'
+                      ? helpers.resolveOutcomeFromQuestionStatus(q.status, Boolean(q.overtime), q.userAnswer)
+                      : undefined,
                     existing
                   });
                   persistMistakeVaultItem(snap).then(() => {
@@ -10872,6 +10930,9 @@
                   attemptId: attemptIdKey,
                   question: q,
                   mistakeTag: tag,
+                  attemptOutcome: typeof helpers.resolveOutcomeFromQuestionStatus === 'function'
+                    ? helpers.resolveOutcomeFromQuestionStatus(q.status, Boolean(q.overtime), q.userAnswer)
+                    : undefined,
                   existing,
                   inRecallDeck: true
                 });
@@ -17504,6 +17565,7 @@
         renderReaderCountChrome();
         renderRecallCountChrome();
         renderMistakeVaultCountChrome();
+        renderHomeProgressStrip();
         renderPerformanceStrip();
         renderOwnerChrome();
         renderSummaryMeta();
@@ -19252,6 +19314,7 @@
             renderQuickReviseCountChrome();
             renderMistakeVaultCountChrome();
             renderRecallCountChrome();
+            renderHomeProgressStrip();
             renderAll();
             if (state.activeTab === 'quick-revise') renderQuickReviseView();
             if (state.activeTab === 'mistake-vault') renderMistakeVaultView();

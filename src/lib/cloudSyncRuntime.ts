@@ -222,6 +222,7 @@ function sanitizeMistakeVaultPayload(
     videoUrl: norm.videoUrl.slice(0, 600),
     trapNote: norm.trapNote.slice(0, 2000),
     mistakeTag: norm.mistakeTag,
+    attemptOutcome: norm.attemptOutcome,
     personalRule: norm.personalRule.slice(0, 400),
     intervalDays: Math.max(1, Math.min(15, Math.round(norm.intervalDays))),
     nextDueAt: norm.nextDueAt.slice(0, 64),

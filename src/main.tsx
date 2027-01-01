@@ -54,6 +54,8 @@ import {
   buildMistakeVaultId,
   normalizeMistakeVaultRecord,
   getEffectiveMistakeStatus,
+  getMistakeOutcome,
+  resolveOutcomeFromQuestionStatus,
   getDueMistakes,
   estimateMistakeReTestMinutes,
   advanceMistakeSchedule,
@@ -67,6 +69,11 @@ import {
   getDebriefRemainingCount,
   getNextDebriefCardIndex,
 } from './lib/mistake-vault';
+import {
+  computeStudentProgress,
+  computeProgressRangeSummary,
+  formatTrackerDuration,
+} from './lib/progressTracker';
 import {
   shouldSuppressMentorCheckIn,
   evaluateSprintExit,
@@ -83,6 +90,8 @@ import type { RecallViewProps } from './components/RecallView';
 import type { MistakeVaultViewProps } from './components/MistakeVaultView';
 import type { CrossMockIntelligenceProps } from './components/CrossMockIntelligence';
 import type { OnboardingTourProps } from './components/OnboardingTour';
+import { HomeProgressStrip, type HomeProgressStripProps } from './components/HomeProgressStrip';
+import type { ProgressReportModalProps } from './components/ProgressReportModal';
 import {
   TOUR_VERSION,
   TOUR_STORAGE_KEY,
@@ -240,6 +249,9 @@ const CrossMockIntelligence = lazy(() =>
 const OnboardingTour = lazy(() =>
   import('./components/OnboardingTour').then((m) => ({ default: m.OnboardingTour })),
 );
+const ProgressReportModal = lazy(() =>
+  import('./components/ProgressReportModal').then((m) => ({ default: m.ProgressReportModal })),
+);
 
 function ViewFallback({ label }: { label: string }) {
   return (
@@ -264,6 +276,8 @@ let recallRoot: Root | null = null;
 let mistakeVaultRoot: Root | null = null;
 let crossMockRoot: Root | null = null;
 let onboardingTourRoot: Root | null = null;
+let homeProgressStripRoot: Root | null = null;
+let progressReportRoot: Root | null = null;
 let cloudAuthRoot: Root | null = null;
 let pwaInstallRoot: Root | null = null;
 let offlineIndicatorRoot: Root | null = null;
@@ -299,6 +313,10 @@ export interface StudyHubReactBridge {
   unmountCrossMockIntelligence: () => void;
   renderOnboardingTour: (props: OnboardingTourProps) => void;
   unmountOnboardingTour: () => void;
+  renderHomeProgressStrip: (mountEl: HTMLElement | null, props: HomeProgressStripProps) => void;
+  unmountHomeProgressStrip: () => void;
+  renderProgressReportModal: (props: ProgressReportModalProps) => void;
+  unmountProgressReportModal: () => void;
   renderCloudAuthControl: (mountEl: HTMLElement | null, props?: CloudAuthControlProps) => void;
   unmountCloudAuthControl: () => void;
   openPdfExportPicker: (payload: Omit<PdfPrintPayload, 'mode'>) => void;
@@ -475,6 +493,38 @@ const StudyHubReact: StudyHubReactBridge = {
   unmountOnboardingTour() {
     if (onboardingTourRoot) {
       onboardingTourRoot.render(null);
+    }
+  },
+
+  renderHomeProgressStrip(mountEl, props) {
+    if (!mountEl) return;
+    if (!homeProgressStripRoot) {
+      homeProgressStripRoot = createRoot(mountEl);
+    }
+    homeProgressStripRoot.render(<HomeProgressStrip {...props} />);
+  },
+
+  unmountHomeProgressStrip() {
+    if (homeProgressStripRoot) {
+      homeProgressStripRoot.render(null);
+    }
+  },
+
+  renderProgressReportModal(props) {
+    const host = ensureHostElement('progressReportHost');
+    if (!progressReportRoot) {
+      progressReportRoot = createRoot(host);
+    }
+    progressReportRoot.render(
+      <Suspense fallback={null}>
+        <ProgressReportModal {...props} />
+      </Suspense>,
+    );
+  },
+
+  unmountProgressReportModal() {
+    if (progressReportRoot) {
+      progressReportRoot.render(null);
     }
   },
 
@@ -799,6 +849,8 @@ declare global {
       buildMistakeVaultId: typeof buildMistakeVaultId;
       normalizeMistakeVaultRecord: typeof normalizeMistakeVaultRecord;
       getEffectiveMistakeStatus: typeof getEffectiveMistakeStatus;
+      getMistakeOutcome: typeof getMistakeOutcome;
+      resolveOutcomeFromQuestionStatus: typeof resolveOutcomeFromQuestionStatus;
       getDueMistakes: typeof getDueMistakes;
       estimateMistakeReTestMinutes: typeof estimateMistakeReTestMinutes;
       advanceMistakeSchedule: typeof advanceMistakeSchedule;
@@ -811,6 +863,9 @@ declare global {
       clearDebriefSession: typeof clearDebriefSession;
       getDebriefRemainingCount: typeof getDebriefRemainingCount;
       getNextDebriefCardIndex: typeof getNextDebriefCardIndex;
+      computeStudentProgress: typeof computeStudentProgress;
+      computeProgressRangeSummary: typeof computeProgressRangeSummary;
+      formatTrackerDuration: typeof formatTrackerDuration;
       shouldSuppressMentorCheckIn: typeof shouldSuppressMentorCheckIn;
       evaluateSprintExit: typeof evaluateSprintExit;
       filterAvailableSprintItems: typeof filterAvailableSprintItems;
@@ -971,6 +1026,8 @@ window.StudyHubHelpers = {
   buildMistakeVaultId,
   normalizeMistakeVaultRecord,
   getEffectiveMistakeStatus,
+  getMistakeOutcome,
+  resolveOutcomeFromQuestionStatus,
   getDueMistakes,
   estimateMistakeReTestMinutes,
   advanceMistakeSchedule,
@@ -983,6 +1040,9 @@ window.StudyHubHelpers = {
   clearDebriefSession,
   getDebriefRemainingCount,
   getNextDebriefCardIndex,
+  computeStudentProgress,
+  computeProgressRangeSummary,
+  formatTrackerDuration,
   shouldSuppressMentorCheckIn,
   evaluateSprintExit,
   filterAvailableSprintItems,

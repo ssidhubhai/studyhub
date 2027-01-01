@@ -9,6 +9,7 @@ import type { RecallCard, RecallDeck, RecallChapter } from './recall-helpers';
 import { RECALL_SCHEMA_VERSION } from './recall-helpers';
 
 export type MistakeStatus = 'due' | 'open' | 'mastered';
+export type MistakeAttemptOutcome = 'wrong' | 'unattempted' | 'overtime';
 
 export interface MistakeOptionSnapshot {
   id: string;
@@ -37,6 +38,7 @@ export interface MistakeVaultRecord {
   videoUrl: string;
   trapNote: string;
   mistakeTag: MistakeTag;
+  attemptOutcome?: MistakeAttemptOutcome;
   personalRule: string;
   intervalDays: number;
   nextDueAt: string;
@@ -48,6 +50,39 @@ export interface MistakeVaultRecord {
   lastReviewedAt?: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export function getMistakeOutcome(
+  entry: Pick<MistakeVaultRecord, 'attemptOutcome' | 'userAnswer'> | null | undefined,
+): MistakeAttemptOutcome {
+  if (!entry) return 'wrong';
+  if (
+    entry.attemptOutcome === 'wrong' ||
+    entry.attemptOutcome === 'unattempted' ||
+    entry.attemptOutcome === 'overtime'
+  ) {
+    return entry.attemptOutcome;
+  }
+  const ans = entry.userAnswer;
+  if (ans === null || ans === undefined || String(ans).trim() === '') {
+    return 'unattempted';
+  }
+  return 'wrong';
+}
+
+export function resolveOutcomeFromQuestionStatus(
+  status?: string | null,
+  overtime?: boolean,
+  userAnswer?: string | null,
+): MistakeAttemptOutcome {
+  const st = String(status || '').trim().toLowerCase();
+  if (st === 'unattempted' || st === 'skipped') return 'unattempted';
+  if (st === 'correct' && overtime) return 'overtime';
+  if (st === 'wrong') return 'wrong';
+  if (userAnswer === null || userAnswer === undefined || String(userAnswer).trim() === '') {
+    return 'unattempted';
+  }
+  return 'wrong';
 }
 
 export const MISTAKE_INTERVAL_STEPS = [1, 3, 7, 15] as const;
@@ -176,6 +211,9 @@ export function normalizeMistakeVaultRecord(raw: unknown): MistakeVaultRecord | 
       : '',
     trapNote: String(r.trapNote || '').trim().slice(0, 2000),
     mistakeTag: tag,
+    ...(r.attemptOutcome === 'wrong' || r.attemptOutcome === 'unattempted' || r.attemptOutcome === 'overtime'
+      ? { attemptOutcome: r.attemptOutcome }
+      : {}),
     personalRule: String(r.personalRule || '').trim().slice(0, 400),
     intervalDays,
     nextDueAt,
@@ -356,6 +394,8 @@ export interface CreateMistakeSnapshotInput {
     options?: Array<{ id: string; label?: string; html: string }>;
     type?: string;
     userAnswer?: string;
+    status?: string;
+    overtime?: boolean;
     correctAnswer?: string;
     correctOptionIndex?: number | null;
     acceptedAnswers?: number[];
@@ -366,6 +406,7 @@ export interface CreateMistakeSnapshotInput {
     trapNote?: string;
   };
   mistakeTag: MistakeTag;
+  attemptOutcome?: MistakeAttemptOutcome;
   personalRule?: string;
   existing?: MistakeVaultRecord | null;
   inRecallDeck?: boolean;
@@ -424,6 +465,16 @@ export function buildMistakeSnapshotFromQuestion(input: CreateMistakeSnapshotInp
     videoUrl: String(question.videoUrl || question.youtubeUrl || existing?.videoUrl || ''),
     trapNote: String(question.trapNote || existing?.trapNote || ''),
     mistakeTag: normTag,
+    attemptOutcome:
+      input.attemptOutcome === 'wrong' ||
+      input.attemptOutcome === 'unattempted' ||
+      input.attemptOutcome === 'overtime'
+        ? input.attemptOutcome
+        : resolveOutcomeFromQuestionStatus(
+            question.status,
+            question.overtime,
+            question.userAnswer ?? existing?.userAnswer,
+          ),
     personalRule:
       input.personalRule !== undefined
         ? String(input.personalRule).trim().slice(0, 400)
@@ -458,6 +509,7 @@ export interface MistakeVaultStats {
   recallCardsCount: number;
   byTag: Record<MistakeTag, number>;
   bySubject: Record<string, number>;
+  byOutcome: Record<MistakeAttemptOutcome, number>;
 }
 
 export function computeMistakeVaultStats(
@@ -473,6 +525,11 @@ export function computeMistakeVaultStats(
     time_ego: 0,
   };
   const bySubject: Record<string, number> = {};
+  const byOutcome: Record<MistakeAttemptOutcome, number> = {
+    wrong: 0,
+    unattempted: 0,
+    overtime: 0,
+  };
   let due = 0;
   let open = 0;
   let mastered = 0;
@@ -487,6 +544,8 @@ export function computeMistakeVaultStats(
     byTag[r.mistakeTag] = (byTag[r.mistakeTag] || 0) + 1;
     const sub = normalizeMistakeSubject(r.subject, 'Other');
     bySubject[sub] = (bySubject[sub] || 0) + 1;
+    const outcome = getMistakeOutcome(r);
+    byOutcome[outcome] = (byOutcome[outcome] || 0) + 1;
     if (r.personalRule && r.personalRule.trim()) rulesCount++;
     if (r.inRecallDeck) recallCardsCount++;
   }
@@ -500,6 +559,7 @@ export function computeMistakeVaultStats(
     recallCardsCount,
     byTag,
     bySubject,
+    byOutcome,
   };
 }
 

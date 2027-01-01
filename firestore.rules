@@ -253,6 +253,7 @@ service cloud.firestore {
         'videoUrl',
         'trapNote',
         'mistakeTag',
+        'attemptOutcome',
         'personalRule',
         'intervalDays',
         'nextDueAt',
@@ -288,6 +289,7 @@ service cloud.firestore {
         && isBoundedString(data.videoUrl, 600)
         && isBoundedString(data.trapNote, 2000)
         && data.mistakeTag in ['calc_silly', 'misread_q', 'formula_forgot', 'concept_gap', 'guess_trap', 'time_ego']
+        && (!('attemptOutcome' in data) || data.attemptOutcome in ['wrong', 'unattempted', 'overtime'])
         && isBoundedString(data.personalRule, 400)
         && data.intervalDays is number && data.intervalDays >= 1 && data.intervalDays <= 15
         && isNonEmptyBoundedString(data.nextDueAt, 64)

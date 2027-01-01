@@ -30,8 +30,10 @@ import {
   estimateMistakeReTestMinutes,
   getDueMistakes,
   getEffectiveMistakeStatus,
+  getMistakeOutcome,
   groupMistakesByTag,
   groupMistakesByTaxonomy,
+  type MistakeAttemptOutcome,
   type MistakeStatus,
   type MistakeVaultRecord,
 } from '../lib/mistake-vault';
@@ -89,6 +91,7 @@ const MistakeSnapshotCard: React.FC<MistakeSnapshotCardProps> = ({
   }, [record.id, record.personalRule]);
 
   const effStatus = getEffectiveMistakeStatus(record, nowMs);
+  const outcome = getMistakeOutcome(record);
   const tagMeta = getMistakeTagMeta(record.mistakeTag);
   const recallEligible = isRecallEligibleMistakeTag(record.mistakeTag);
 
@@ -199,6 +202,16 @@ const MistakeSnapshotCard: React.FC<MistakeSnapshotCardProps> = ({
         </button>
 
         <div className="mv-card-head-actions">
+          <span
+            className={`mv-outcome-pill is-${outcome}`}
+            data-testid={`mv-outcome-${record.id}`}
+          >
+            {outcome === 'unattempted'
+              ? '○ Unattempted'
+              : outcome === 'overtime'
+                ? '⏱ Overtime'
+                : '✕ Wrong'}
+          </span>
           <span className={`mv-tag-indicator is-tone-${tagMeta?.tone || 'slate'}`}>
             {tagMeta?.label || getMistakeTagLabel(record.mistakeTag)}
           </span>
@@ -304,9 +317,15 @@ const MistakeSnapshotCard: React.FC<MistakeSnapshotCardProps> = ({
           ) : null}
 
           <div className="cbt-review-ans-row">
-            <span>
-              Your Answer: <strong className="mv-ans-bad">{record.userAnswer || '—'}</strong>
-            </span>
+            {outcome === 'unattempted' ? (
+              <span>
+                Status: <strong className="mv-ans-unattempted">Left Unattempted</strong>
+              </span>
+            ) : (
+              <span>
+                Your Answer: <strong className="mv-ans-bad">{record.userAnswer || '—'}</strong>
+              </span>
+            )}
             <span>
               Correct Answer:{' '}
               {solutionRevealed ? (
@@ -384,6 +403,7 @@ export const MistakeVaultView: React.FC<MistakeVaultViewProps> = ({
   const [activeTab, setActiveTab] = useState<MistakeVaultTabId>(initialTab);
   const [groupMode, setGroupMode] = useState<MistakeGroupMode>('taxonomy');
   const [statusFilter, setStatusFilter] = useState<'all' | MistakeStatus>('all');
+  const [outcomeFilter, setOutcomeFilter] = useState<'all' | MistakeAttemptOutcome>('all');
   const [tagFilter, setTagFilter] = useState<'all' | MistakeTag>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -398,6 +418,7 @@ export const MistakeVaultView: React.FC<MistakeVaultViewProps> = ({
     return (records || []).filter((r) => {
       const eff = getEffectiveMistakeStatus(r, nowMs);
       if (statusFilter !== 'all' && eff !== statusFilter) return false;
+      if (outcomeFilter !== 'all' && getMistakeOutcome(r) !== outcomeFilter) return false;
       if (tagFilter !== 'all' && r.mistakeTag !== tagFilter) return false;
       if (q) {
         const hay = `${r.subject} ${r.chapter} ${r.subtopic} ${r.testTitle} ${r.personalRule} ${r.questionHtml} ${getMistakeTagLabel(r.mistakeTag)}`.toLowerCase();
@@ -405,7 +426,7 @@ export const MistakeVaultView: React.FC<MistakeVaultViewProps> = ({
       }
       return true;
     });
-  }, [records, statusFilter, tagFilter, searchQuery, nowMs]);
+  }, [records, statusFilter, outcomeFilter, tagFilter, searchQuery, nowMs]);
 
   const taxonomyGroups = useMemo(() => groupMistakesByTaxonomy(filteredRecords), [filteredRecords]);
   const tagGroups = useMemo(() => groupMistakesByTag(filteredRecords), [filteredRecords]);
@@ -605,6 +626,28 @@ export const MistakeVaultView: React.FC<MistakeVaultViewProps> = ({
                     <span className="pr-pill-count tabular-nums">
                       {st === 'all' ? stats.total : stats[st]}
                     </span>
+                  </button>
+                ))}
+              </div>
+              <div className="mv-pill-group" role="group" aria-label="Filter by attempt outcome">
+                {([
+                  { id: 'all' as const, label: 'All Outcomes', count: stats.total },
+                  { id: 'wrong' as const, label: 'Wrong', count: stats.byOutcome.wrong },
+                  { id: 'unattempted' as const, label: 'Unattempted', count: stats.byOutcome.unattempted },
+                  ...(stats.byOutcome.overtime > 0
+                    ? [{ id: 'overtime' as const, label: 'Overtime', count: stats.byOutcome.overtime }]
+                    : []),
+                ]).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={`pr-filter-pill mv-outcome-filter-${opt.id}${outcomeFilter === opt.id ? ' is-active' : ''}`}
+                    aria-pressed={outcomeFilter === opt.id}
+                    onClick={() => setOutcomeFilter(opt.id)}
+                    data-testid={`mv-outcome-filter-${opt.id}`}
+                  >
+                    <span>{opt.label}</span>
+                    <span className="pr-pill-count tabular-nums">{opt.count}</span>
                   </button>
                 ))}
               </div>

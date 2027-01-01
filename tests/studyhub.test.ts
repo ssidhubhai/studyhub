@@ -24,6 +24,7 @@ import {
   normalizeBookmarkRecord,
   normalizeRevisionVaultItem,
   sanitizeAttemptForStorage,
+  type AttemptRecord,
   type RevisionVaultItem,
 } from '../src/lib/db';
 import {
@@ -70,10 +71,20 @@ import {
   buildMistakeRecallDeck,
   buildMistakeSnapshotFromQuestion,
   compilePersonalRulebook,
+  computeMistakeVaultStats,
   estimateMistakeReTestMinutes,
   getDueMistakes,
+  getMistakeOutcome,
   getTopPreFlightRules,
+  normalizeMistakeVaultRecord,
+  resolveOutcomeFromQuestionStatus,
 } from '../src/lib/mistake-vault';
+import {
+  computeProgressRangeSummary,
+  computeStudentProgress,
+  formatTrackerDuration,
+  toLocalDateKey,
+} from '../src/lib/progressTracker';
 import {
   computeCrossMockIntelligence,
   computeRecurringBleederRadar,
@@ -4197,4 +4208,219 @@ test('pro 9-step Hinglish visual guide maps phases cleanly, clamps 0..8, and use
     const filePath = path.resolve(process.cwd(), 'public', shotUrl.replace(/^\//, ''));
     assert.equal(fs.existsSync(filePath), true, `missing guide screenshot: ${shotUrl}`);
   }
+});
+
+test('progressTracker computes daily KPIs, uniqueSolved, manifest fallback, Chemistry sub-rows, and Full Mock splitting', () => {
+  const now = new Date(2026, 11, 31, 14, 30, 0); // Dec 31, 2026 local
+  const todayIso = new Date(2026, 11, 31, 9, 15, 0).toISOString();
+  const threeDaysAgoIso = new Date(2026, 11, 28, 18, 0, 0).toISOString();
+  const fortyDaysAgoIso = new Date(2026, 10, 21, 10, 0, 0).toISOString();
+
+  const manifest = [
+    { id: 'org-01', subject: 'Organic', title: 'Hydrocarbons Drill' },
+    { id: 'pi-01', subject: 'Physical & Inorganic', title: 'Equilibrium Test' },
+    { id: 'fm-legacy', subject: 'Full Mock', title: 'Old Full Mock' },
+    { id: 'fm-new', subject: 'Full Mock', title: '2026 Shift 2 Mock' },
+  ];
+
+  const attempts: Record<string, AttemptRecord[]> = {
+    'org-01': [
+      {
+        attemptId: 'a1',
+        testId: 'org-01',
+        attemptNumber: 1,
+        timestamp: todayIso,
+        score: 7,
+        maxScore: 12,
+        correct: 2,
+        wrong: 1,
+        unattempted: 0,
+        accuracy: 66.7,
+        timeSpentSeconds: 300,
+        notes: '',
+        questionBreakdown: [
+          { id: 'q1', num: 1, label: 'Q1', status: 'correct', userAnswer: 'A', correctAnswer: 'A', timeSpentSec: 90 },
+          { id: 'q2', num: 2, label: 'Q2', status: 'correct', userAnswer: 'B', correctAnswer: 'B', timeSpentSec: 110 },
+          { id: 'q3', num: 3, label: 'Q3', status: 'wrong', userAnswer: 'C', correctAnswer: 'D', timeSpentSec: 100 },
+        ],
+      },
+      // Re-attempt same questions to verify uniqueSolved dedup
+      {
+        attemptId: 'a2',
+        testId: 'org-01',
+        attemptNumber: 2,
+        timestamp: todayIso,
+        score: 12,
+        maxScore: 12,
+        correct: 3,
+        wrong: 0,
+        unattempted: 0,
+        accuracy: 100,
+        timeSpentSeconds: 240,
+        notes: '',
+        questionBreakdown: [
+          { id: 'q1', num: 1, label: 'Q1', status: 'correct', userAnswer: 'A', correctAnswer: 'A', timeSpentSec: 80 },
+          { id: 'q2', num: 2, label: 'Q2', status: 'correct', userAnswer: 'B', correctAnswer: 'B', timeSpentSec: 80 },
+          { id: 'q3', num: 3, label: 'Q3', status: 'correct', userAnswer: 'D', correctAnswer: 'D', timeSpentSec: 80 },
+        ],
+      },
+    ],
+    'pi-01': [
+      {
+        attemptId: 'a3',
+        testId: 'pi-01',
+        attemptNumber: 1,
+        timestamp: threeDaysAgoIso,
+        score: 3,
+        maxScore: 8,
+        correct: 1,
+        wrong: 1,
+        unattempted: 1,
+        accuracy: 50,
+        timeSpentSeconds: 180,
+        notes: '',
+      },
+    ],
+    'fm-new': [
+      {
+        attemptId: 'a4',
+        testId: 'fm-new',
+        attemptNumber: 1,
+        timestamp: todayIso,
+        score: 11,
+        maxScore: 16,
+        correct: 3,
+        wrong: 1,
+        unattempted: 1,
+        accuracy: 75,
+        timeSpentSeconds: 600,
+        notes: '',
+        examMode: 'full-mock',
+        questionBreakdown: [
+          { id: 'm1', num: 1, label: 'Q1', subject: 'Mathematics', status: 'correct', userAnswer: '1', correctAnswer: '1', marks: 4, timeSpentSec: 150 },
+          { id: 'p1', num: 2, label: 'Q2', subject: 'Physics', status: 'correct', userAnswer: 'A', correctAnswer: 'A', marks: 4, timeSpentSec: 120 },
+          { id: 'p2', num: 3, label: 'Q3', subject: 'Physics', status: 'wrong', userAnswer: 'B', correctAnswer: 'C', marks: -1, timeSpentSec: 180 },
+          { id: 'c1', num: 4, label: 'Q4', subject: 'Chemistry', status: 'correct', userAnswer: 'D', correctAnswer: 'D', marks: 4, timeSpentSec: 100 },
+          { id: 'c2', num: 5, label: 'Q5', subject: 'Chemistry', status: 'unattempted', userAnswer: '', correctAnswer: 'A', marks: 0, timeSpentSec: 50 },
+        ],
+      },
+    ],
+    'fm-legacy': [
+      {
+        attemptId: 'a5',
+        testId: 'fm-legacy',
+        attemptNumber: 1,
+        timestamp: fortyDaysAgoIso,
+        score: 15,
+        maxScore: 24,
+        correct: 4,
+        wrong: 1,
+        unattempted: 1,
+        accuracy: 80,
+        timeSpentSeconds: 900,
+        notes: '',
+        examMode: 'full-mock',
+        // No per-question subject metadata — must NOT drop questions!
+        questionBreakdown: [
+          { id: 'l1', num: 1, label: 'Q1', status: 'correct', userAnswer: 'A', correctAnswer: 'A', marks: 4 },
+        ],
+      },
+    ],
+  };
+
+  const report = computeStudentProgress(attempts, manifest, { now });
+  assert.equal(report.todayKey, toLocalDateKey(now));
+  assert.equal(report.todaySolved, 3 + 3 + 4); // a1 (3) + a2 (3) + a4 (4)
+  assert.equal(report.todayEncountered, 10 + 1); // +1 unattempted in a4
+  assert.equal(report.totalSolved, 3 + 3 + 2 + 4 + 5); // 17
+  assert.equal(report.totalCorrect, 2 + 3 + 1 + 3 + 4); // 13
+  assert.equal(report.totalWrong, 1 + 0 + 1 + 1 + 1); // 4
+  assert.equal(report.totalUnattempted, 3);
+  assert.equal(report.uniqueSolved, 3 + 4 + 1); // org-01 (3 unique) + fm-new (4) + fm-legacy (1)
+  assert.equal(report.last7Days.length, 7);
+  assert.equal(report.last30Days.length, 30);
+
+  const byKey = new Map(report.subjectRows.map((r) => [r.key, r]));
+  assert.equal(byKey.get('Physics')?.solved, 2);
+  assert.equal(byKey.get('Physics')?.correct, 1);
+  assert.equal(byKey.get('Physics')?.wrong, 1);
+  assert.equal(byKey.get('Mathematics')?.solved, 1);
+  assert.equal(byKey.get('Chemistry')?.solved, 9); // org-01 (6) + pi-01 (2) + fm-new c1 (1)
+  assert.equal(byKey.get('Organic Chemistry')?.isSubRow, true);
+  assert.equal(byKey.get('Organic Chemistry')?.solved, 6);
+  assert.equal(byKey.get('Physical & Inorganic')?.isSubRow, true);
+  assert.equal(byKey.get('Physical & Inorganic')?.solved, 2);
+  assert.equal(byKey.get('Full Mock (Past)')?.isPastFallback, true);
+  assert.equal(byKey.get('Full Mock (Past)')?.solved, 5); // zero dropped questions from legacy Full Mock!
+
+  const r7 = computeProgressRangeSummary(attempts, manifest, '7d', { now });
+  assert.equal(r7.solved, 12); // excludes 40-days-ago fm-legacy (5)
+  const rToday = computeProgressRangeSummary(attempts, manifest, 'today', { now });
+  assert.equal(rToday.solved, 10);
+  const rAll = computeProgressRangeSummary(attempts, manifest, 'all', { now });
+  assert.equal(rAll.solved, 17);
+
+  assert.equal(formatTrackerDuration(0), '0m');
+  assert.equal(formatTrackerDuration(45), '45s');
+  assert.equal(formatTrackerDuration(3660), '1h 1m');
+});
+
+test('sanitizeAttemptForStorage preserves per-question subject inside questionBreakdown', () => {
+  const clean = sanitizeAttemptForStorage({
+    attemptId: 'att-subj-1',
+    testId: 'mock-2026',
+    attemptNumber: 1,
+    timestamp: '2026-12-31T10:00:00.000Z',
+    score: 4,
+    maxScore: 4,
+    correct: 1,
+    wrong: 0,
+    unattempted: 0,
+    accuracy: 100,
+    timeSpentSeconds: 60,
+    notes: '',
+    questionBreakdown: [
+      { id: 'q1', num: 1, label: 'Q1', subject: 'Physics', section: 'Physics A', status: 'correct', userAnswer: 'A', correctAnswer: 'A' },
+    ],
+  });
+  assert.equal(clean.questionBreakdown?.[0]?.subject, 'Physics');
+});
+
+test('Mistake Vault outcome helpers distinguish Wrong, Unattempted, and Overtime with backward compatibility', () => {
+  assert.equal(getMistakeOutcome({ attemptOutcome: 'unattempted', userAnswer: 'B' }), 'unattempted');
+  assert.equal(getMistakeOutcome({ attemptOutcome: 'wrong', userAnswer: '' }), 'wrong');
+  assert.equal(getMistakeOutcome({ attemptOutcome: 'overtime', userAnswer: 'C' }), 'overtime');
+  // Legacy records without attemptOutcome
+  assert.equal(getMistakeOutcome({ userAnswer: '' }), 'unattempted');
+  assert.equal(getMistakeOutcome({ userAnswer: '   ' }), 'unattempted');
+  assert.equal(getMistakeOutcome({ userAnswer: 'A' }), 'wrong');
+
+  assert.equal(resolveOutcomeFromQuestionStatus('unattempted', false, 'A'), 'unattempted');
+  assert.equal(resolveOutcomeFromQuestionStatus('correct', true, 'A'), 'overtime');
+  assert.equal(resolveOutcomeFromQuestionStatus('wrong', false, 'B'), 'wrong');
+  assert.equal(resolveOutcomeFromQuestionStatus(undefined, false, ''), 'unattempted');
+
+  const unattSnap = buildMistakeSnapshotFromQuestion({
+    testId: 't1',
+    testTitle: 'Mock 1',
+    question: { id: 'q1', num: 1, status: 'unattempted', userAnswer: '', correctAnswer: 'A', questionHtml: 'Q?' },
+    mistakeTag: 'time_ego',
+  });
+  assert.equal(unattSnap.attemptOutcome, 'unattempted');
+
+  const wrongSnap = buildMistakeSnapshotFromQuestion({
+    testId: 't1',
+    testTitle: 'Mock 1',
+    question: { id: 'q2', num: 2, status: 'wrong', userAnswer: 'B', correctAnswer: 'C', questionHtml: 'Q2?' },
+    mistakeTag: 'calc_silly',
+  });
+  assert.equal(wrongSnap.attemptOutcome, 'wrong');
+
+  const norm = normalizeMistakeVaultRecord({ ...unattSnap });
+  assert.equal(norm?.attemptOutcome, 'unattempted');
+
+  const stats = computeMistakeVaultStats([unattSnap, wrongSnap]);
+  assert.equal(stats.byOutcome.unattempted, 1);
+  assert.equal(stats.byOutcome.wrong, 1);
+  assert.equal(stats.byOutcome.overtime, 0);
 });

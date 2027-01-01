@@ -16,6 +16,7 @@ export interface AttemptBreakdownEntry {
   label?: string;
   sectionId?: string;
   section?: string;
+  subject?: string;
   type?: string;
   status: 'correct' | 'wrong' | 'unattempted' | 'unverified' | 'dropped' | string;
   userAnswer?: string;
@@ -38,6 +39,7 @@ export interface AttemptRecord {
   attemptNumber: number;
   timestamp: string;
   engine?: string;
+  subject?: string;
   examMode?: 'full-mock' | 'chapter-drill' | string;
   isNonStandard?: boolean;
   focusLossCount?: number;
@@ -205,6 +207,7 @@ export function sanitizeAttemptForStorage(raw: AttemptRecord): AttemptRecord {
         if (q.label) entry.label = String(q.label);
         if (q.sectionId) entry.sectionId = String(q.sectionId);
         if (q.section) entry.section = String(q.section);
+        if (q.subject) entry.subject = String(q.subject).slice(0, 60);
         if (q.type) entry.type = String(q.type);
         const ua = stripImg(q.userAnswer, 500);
         if (ua !== undefined) entry.userAnswer = ua;
