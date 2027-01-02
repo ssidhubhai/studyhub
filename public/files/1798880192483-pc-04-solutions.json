@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "id": "pc-04-solutions",
+  "deckId": "pc-04-solutions",
+  "title": "04. Solutions - PC Recall Master",
+  "subject": "Physical & Inorganic",
+  "folder": "Physical & Inorganic/PC Recall Master",
+  "version": 1,
+  "chapters": [
+    {
+      "id": "concentration-terms",
+      "title": "Concentration Terms & Water Density"
+    },
+    {
+      "id": "henry-raoult",
+      "title": "Henry's Law, Raoult's Law & VLE"
+    },
+    {
+      "id": "ideal-nonideal",
+      "title": "Ideal, Non-Ideal & Azeotropes"
+    },
+    {
+      "id": "colligative-props",
+      "title": "Colligative Properties & Bridges"
+    },
+    {
+      "id": "vant-hoff-abnormal",
+      "title": "van 't Hoff Factor & Ice Separation"
+    }
+  ],
+  "cards": [
+    {
+      "id": "sol-01",
+      "chapterId": "concentration-terms",
+      "type": "Formula",
+      "topic": "Master Concentration Bridge: M, m, χ, %w/w & Density [🔥 5+ PYQs]",
+      "prompt": "Molarity ($M$), Molality ($m$), Mole Fraction ($\\chi_B$), $\\%w/w$ aur density ($d$) ko aapas mein jodne wale 3 master conversion formulas kya hain?",
+      "hint": "$d$ g/mL mein rakhna, aur aqueous solvent ke liye $1000/M_{\\text{solvent}} = 55.55$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• M &#8596; m (via density $d$ in g/mL):</strong></p><p>$$m = \\frac{1000\\,M}{1000\\,d - M \\cdot M_{\\text{solute}}}$$</p></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• $\\%w/w$ &#8596; Molarity ($M$):</strong></p><p>$$M = \\frac{10 \\cdot d \\cdot (\\%w/w)}{M_{\\text{solute}}}, \\quad N = \\frac{10 \\cdot d \\cdot (\\%w/w)}{E_{\\text{solute}}}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Molality ($m$) &#8596; Mole Fraction ($\\chi_B$):</strong></p><p>$$\\chi_B = \\frac{m}{m + \\frac{1000}{M_{\\text{solvent}}}} \\xrightarrow{\\text{water}} \\frac{m}{m + 55.55}$$</p></div><p><strong>Unit Lock:</strong> $d$ hamesha <strong>g/mL</strong> (= g/cm&#179;) mein put karo; agar kg/m&#179; mein diya ho to $1000$ se divide karo. $M_{\\text{solvent}}$ g/mol mein.</p>",
+      "yaadRakhna": "Aqueous ke liye $1000/M_{\\text{solvent}} = 55.55$! Ye 3 conversion formulas pure Solutions + Mole ka foundation hain."
+    },
+    {
+      "id": "sol-02",
+      "chapterId": "concentration-terms",
+      "type": "Trap",
+      "topic": "Temperature Dependence & Water Anomalous Expansion (Apr 2025) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Kaunse concentration terms temperature-dependent hain aur kaunse independent? Paani ko $1^\\circ\\text{C}$ se $4^\\circ\\text{C}$ garam karne par Molarity ($M$) ka kya hota hai?",
+      "hint": "Jisme Volume ($V$) aata hai wo $T$-dependent; aur paani ki density $4^\\circ\\text{C}$ pe maximum hoti hai!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;\"><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">T-Dependent (Volume &#10003;)</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">T-Independent (Mass only)</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Molarity ($M$), Normality ($N$), Formality ($F$), $\\%v/v$, $\\%w/v$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Molality ($m$), Mole fraction ($\\chi$), $\\%w/w$, ppm (w/w)</td></tr></table><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Apr 2025 Sniper — Water Anomalous Expansion:</strong></p><p><strong>1.</strong> $0^\\circ\\text{C} \\to 4^\\circ\\text{C}$: Paani sikudta hai &#8658; $V \\downarrow$, density $d \\uparrow$ &#8658; <strong>Molarity ($M$) INCREASES</strong> aur <strong>$4^\\circ\\text{C}$ pe MAXIMUM</strong> hoti hai.</p><p><strong>2.</strong> $4^\\circ\\text{C}$ ke upar: Thermal expansion &#8658; $V \\uparrow$, $d \\downarrow$ &#8658; <strong>$M$ decreases</strong>.</p></div>",
+      "yaadRakhna": "Volume wale T-dependent, mass wale T-independent! $1^\\circ\\text{C}\\to 4^\\circ\\text{C}$ paani sikudta hai ($d \\uparrow$) &#8658; Molarity $4^\\circ\\text{C}$ pe MAXIMUM!"
+    },
+    {
+      "id": "sol-03",
+      "chapterId": "concentration-terms",
+      "type": "Formula",
+      "topic": "Equal Mole-Fraction Glucose + Water Shortcut (Jan 2025 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Agar aqueous glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$) solution mein $\\chi_{\\text{glucose}} = \\chi_{\\text{water}} = 0.5$ ho, to glucose ka $\\%w/w$ kya hoga?",
+      "hint": "1 mol glucose = 180 g aur 1 mol water = 18 g leke turant ratio nikal lo!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Jan 2025 Direct Shortcut:</strong></p><p>Let $n_{\\text{glucose}} = 1\\text{ mol} \\;(180\\text{ g})$ and $n_{\\text{water}} = 1\\text{ mol} \\;(18\\text{ g})$.</p><p>$$\\%w/w = \\frac{180}{180 + 18} \\times 100 = \\frac{180}{198} \\times 100 = \\frac{10}{11} \\times 100 = \\mathbf{90.9\\%}$$</p></div><p><strong>General Check:</strong> Koi bhi solute agar $\\chi_B = 0.5$ ho to $\\%w/w = \\frac{M_B}{M_B + M_A} \\times 100$ aur molality $m = \\frac{1000}{M_A} = 55.55\\text{ m}$ (water ke liye)!</p>",
+      "yaadRakhna": "1 mol glucose (180 g) + 1 mol water (18 g) = 198 g total &#8594; $180/198 = 10/11 = 90.9\\%$! Direct Jan 2025 hit."
+    },
+    {
+      "id": "sol-04",
+      "chapterId": "concentration-terms",
+      "type": "Formula",
+      "topic": "Mixing, Dilution & Molarity-Normality Relations [⚡ 2-4 PYQs]",
+      "prompt": "Dilution, same-nature mixing, acid-base mixing, aur Molarity-Normality ($M$-$N$) bridge ke exact formulas likho.",
+      "hint": "Acid + Base mix ho to equivalents subtract hote hain (limiting decide karta hai nature)!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Dilution (moles conserved):</strong> $M_1 V_1 = M_2 V_2 \\quad \\text{and} \\quad N_1 V_1 = N_2 V_2$</p><p><strong>• Same-Nature Mixing:</strong> $M_{\\text{mix}} = \\frac{M_1 V_1 + M_2 V_2}{V_1 + V_2}$</p><p><strong>• Molarity &#8596; Normality:</strong> $N = M \\times n_f \\quad (n_f = \\text{valency factor})$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Acid + Base Mixing:</strong></p><p>$$N_{\\text{mix}} = \\frac{|N_1 V_1 - N_2 V_2|}{V_1 + V_2}$$</p><p>Jiska $N V$ bada, solution ka final nature (acidic/basic) wahi hoga. $V_1, V_2$ dono same unit (mL ya L) mein rakho!</p></div>",
+      "yaadRakhna": "Acid + Base mix ho toh $|N_1V_1 - N_2V_2| / (V_1+V_2)$ lagao, same nature ho toh add karo!"
+    },
+    {
+      "id": "sol-05",
+      "chapterId": "henry-raoult",
+      "type": "Formula",
+      "topic": "Henry's Law & Gas Solubility Trends [🔥 5+ PYQs]",
+      "prompt": "Henry's Law formula likho aur batao $K_H$ aur Temperature ($T$) badhne par gas ki solubility par kya asar padta hai?",
+      "hint": "Same pressure $p$ pe agar $K_H$ bada hoga to $\\chi_{\\text{gas}}$ ko chhota hona padega!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Henry's Law:</strong></p><p>$$p = K_H \\cdot \\chi_{\\text{gas}} \\implies \\chi_{\\text{gas}} = \\frac{p}{K_H}$$</p></div><p><strong>1.</strong> Fixed $p$ par: $\\text{Higher } K_H \\implies \\mathbf{\\text{Lower solubility}}$.</p><p><strong>2.</strong> Temperature trend: $T \\uparrow \\implies K_H \\uparrow \\implies \\mathbf{\\text{Solubility } \\downarrow}$ (exothermic dissolution, Le Chatelier).</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>NCERT Examples:</strong> Soft-drink sealing (high $p$), Scuba divers' <strong>bends</strong> ($\\text{N}_2$ bubbles, He-diluted air use), aur high-altitude <strong>anoxia</strong> (low $p_{\\text{O}_2}$).</p></div>",
+      "yaadRakhna": "Cold water me $\\text{O}_2$ zyada ghulta hai (machhliyaan khush)! Soda bottle, scuba bends aur anoxia Henry ke NCERT examples."
+    },
+    {
+      "id": "sol-06",
+      "chapterId": "henry-raoult",
+      "type": "Formula",
+      "topic": "Henry's Law Plot: p vs χ_gas [⚡ 2-4 PYQs]",
+      "prompt": "Constant temperature par $p$ vs $\\chi_{\\text{gas}}$ graph kaisa dikhta hai aur uska slope kya batata hai?",
+      "hint": "Origin se nikalne wali straight line — steep slope matlab kam soluble gas!",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrH\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#1e293b\"/></marker></defs><line x1=\"65\" y1=\"180\" x2=\"365\" y2=\"180\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#arrH)\"/><line x1=\"65\" y1=\"180\" x2=\"65\" y2=\"25\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#arrH)\"/><text x=\"372\" y=\"184\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">&#967; (gas)</text><text x=\"16\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">p (atm/bar)</text><text x=\"54\" y=\"194\" font-size=\"10\" fill=\"#475569\">0</text><line x1=\"65\" y1=\"180\" x2=\"215\" y2=\"38\" stroke=\"#dc2626\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\"/><text x=\"165\" y=\"34\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\">High K_H (Low sol., e.g. He/N&#8322;)</text><line x1=\"65\" y1=\"180\" x2=\"335\" y2=\"62\" stroke=\"#1d4ed8\" stroke-width=\"2.6\"/><text x=\"275\" y=\"56\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">p = K_H &#183; &#967;</text><line x1=\"175\" y1=\"132\" x2=\"255\" y2=\"132\" stroke=\"#15803d\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/><line x1=\"255\" y1=\"132\" x2=\"255\" y2=\"97\" stroke=\"#15803d\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/><text x=\"200\" y=\"147\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#15803d\">&#916;&#967;</text><text x=\"261\" y=\"119\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#15803d\">&#916;p</text><text x=\"235\" y=\"170\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">Slope = &#916;p/&#916;&#967; = K_H</text><line x1=\"65\" y1=\"180\" x2=\"345\" y2=\"135\" stroke=\"#64748b\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/><text x=\"268\" y=\"156\" font-size=\"10\" fill=\"#475569\">Low K_H (High sol., T &#8595;)</text><text x=\"210\" y=\"208\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Henry's Law: Straight Line Through Origin (Constant T)</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Graph Key:</strong> $p = K_H \\chi_{\\text{gas}}$ &#8658; straight line through origin $(0,0)$ with <strong>Slope $= K_H$</strong> (units = pressure: atm, bar, kbar).</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Unit Trap:</strong> NCERT tables mein $K_H$ aksar <strong>kbar</strong> mein diya hota hai! Put karne se pehle $1\\text{ kbar} = 1000\\text{ bar}$ match karo.</p></div>",
+      "yaadRakhna": "Watch $K_H$ unit! $K_H$ kbar me ho toh pressure ko bar/atm se match karo. Slope steep = kam soluble gas."
+    },
+    {
+      "id": "sol-07",
+      "chapterId": "henry-raoult",
+      "type": "Formula",
+      "topic": "Raoult's Law for Volatile Binary Liquids [🔥 5+ PYQs]",
+      "prompt": "Do volatile liquids (1 aur 2) ke ideal binary mixture ke liye $p_1, p_2$ aur $P_{\\text{total}}$ in terms of $\\chi_1$ likho.",
+      "hint": "$\\chi_2 = 1 - \\chi_1$ put karo aur linear $y = mx + c$ form nikal lo!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Raoult's Law (Volatile Binary):</strong></p><p>$$p_1 = P_1^\\circ \\chi_1, \\quad p_2 = P_2^\\circ \\chi_2$$</p><p>$$P_{\\text{total}} = P_1^\\circ \\chi_1 + P_2^\\circ \\chi_2 = P_2^\\circ + (P_1^\\circ - P_2^\\circ)\\chi_1$$</p></div><p><strong>•</strong> $\\chi_1 = 0 \\implies P_{\\text{total}} = P_2^\\circ$ (pure liquid 2).</p><p><strong>•</strong> $\\chi_1 = 1 \\implies P_{\\text{total}} = P_1^\\circ$ (pure liquid 1).</p><p><strong>•</strong> Slope of $P_{\\text{total}}$ vs $\\chi_1$ = $(P_1^\\circ - P_2^\\circ)$; Intercept = $P_2^\\circ$.</p>",
+      "yaadRakhna": "Graph $P_{\\text{total}}$ vs $\\chi_1$ ek straight line hai jo $P_2^\\circ$ ($\\chi_1=0$) aur $P_1^\\circ$ ($\\chi_1=1$) ko jodti hai."
+    },
+    {
+      "id": "sol-08",
+      "chapterId": "henry-raoult",
+      "type": "Formula",
+      "topic": "Ideal Binary Mixture Plot: P vs χ [🔥 5+ PYQs]",
+      "prompt": "Ideal binary mixture ($P_1^\\circ > P_2^\\circ$) ka complete $P$ vs $\\chi$ diagram draw/visualize karo — teeno lines kaisi hoti hain?",
+      "hint": "$p_1, p_2$ aur $P_{\\text{total}}$ teeno strictly linear hoti hain!",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"65\" y1=\"178\" x2=\"355\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"65\" y1=\"178\" x2=\"65\" y2=\"28\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"355\" y1=\"178\" x2=\"355\" y2=\"28\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"65\" y1=\"112\" x2=\"355\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"2.6\"/><line x1=\"65\" y1=\"178\" x2=\"355\" y2=\"48\" stroke=\"#1d4ed8\" stroke-width=\"2.1\" stroke-dasharray=\"6,3\"/><line x1=\"65\" y1=\"112\" x2=\"355\" y2=\"178\" stroke=\"#dc2626\" stroke-width=\"2.1\" stroke-dasharray=\"6,3\"/><circle cx=\"65\" cy=\"112\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"355\" cy=\"48\" r=\"4\" fill=\"#1d4ed8\"/><text x=\"58\" y=\"116\" text-anchor=\"end\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">P&#8322;&#176;</text><text x=\"362\" y=\"52\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">P&#8321;&#176;</text><text x=\"195\" y=\"68\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\" transform=\"rotate(-12.5 195 68)\">P_total = p&#8321; + p&#8322;</text><text x=\"242\" y=\"114\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1d4ed8\" transform=\"rotate(-24 242 114)\">p&#8321; = P&#8321;&#176;&#967;&#8321;</text><text x=\"155\" y=\"148\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\" transform=\"rotate(13 155 148)\">p&#8322; = P&#8322;&#176;&#967;&#8322;</text><text x=\"65\" y=\"194\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">&#967;&#8321;=0, &#967;&#8322;=1</text><text x=\"210\" y=\"194\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#475569\">Mole Fraction &#8594;</text><text x=\"355\" y=\"194\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">&#967;&#8321;=1, &#967;&#8322;=0</text><text x=\"210\" y=\"20\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">Ideal Solution (P&#8321;&#176; &gt; P&#8322;&#176;): &#916;H_mix = 0, &#916;V_mix = 0</text><text x=\"210\" y=\"211\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Y-axis: Vapour Pressure (P)  |  All 3 lines strictly linear</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Ideal Conditions:</strong> $\\Delta H_{\\text{mix}} = 0$, $\\Delta V_{\\text{mix}} = 0$, aur <strong>A&#8211;B interaction = A&#8211;A, B&#8211;B</strong>.</p></div><p><strong>•</strong> Always remember: $P_{\\text{total}}$ ki line hamesha $P_2^\\circ$ aur $P_1^\\circ$ ke beech mein hi lie karegi (no max/min).</p>",
+      "yaadRakhna": "Sabse clean ideal graph: $\\Delta H_{\\text{mix}} = 0$, $\\Delta V_{\\text{mix}} = 0$, A-B interaction = A-A, B-B."
+    },
+    {
+      "id": "sol-09",
+      "chapterId": "henry-raoult",
+      "type": "Formula",
+      "topic": "Vapour Phase Mole Fraction (y1, y2) & Dalton Bridge [🔥 5+ PYQs]",
+      "prompt": "Liquid mole fraction ($\\chi_1, \\chi_2$) se vapour mole fraction ($y_1, y_2$) aur direct $P_{\\text{total}}$ in terms of $y$ kaise nikalte hain?",
+      "hint": "Dalton's law: $p_1 = y_1 P_{\\text{total}}$, phir $\\chi_1 + \\chi_2 = 1$ lagao!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Vapour Mole Fraction:</strong></p><p>$$y_1 = \\frac{p_1}{P_{\\text{total}}} = \\frac{P_1^\\circ \\chi_1}{P_1^\\circ \\chi_1 + P_2^\\circ \\chi_2}, \\quad y_2 = 1 - y_1$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Super-Fast $1/P_{\\text{total}}$ Bridge (given $y_1, y_2$):</strong></p><p>$$\\frac{1}{P_{\\text{total}}} = \\frac{y_1}{P_1^\\circ} + \\frac{y_2}{P_2^\\circ}$$</p></div><p><strong>• Rule:</strong> More volatile component hamesha vapour phase mein rich hota hai ($P_1^\\circ > P_2^\\circ \\implies y_1 > \\chi_1$).</p>",
+      "yaadRakhna": "More volatile component hamesha vapour phase me rich hota hai ($y_1 > \\chi_1$ if $P_1^\\circ > P_2^\\circ$). $1/P_{\\text{total}}$ formula super fast!"
+    },
+    {
+      "id": "sol-10",
+      "chapterId": "henry-raoult",
+      "type": "Formula",
+      "topic": "Linear Plot 1/χ1 vs 1/y1 (Jan 2025 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "$1/y_1$ vs $1/\\chi_1$ (ya $1/\\chi_1$ vs $1/y_1$) straight line plot ka slope aur intercept kya hota hai?",
+      "hint": "$y_1 = \\frac{P_1^\\circ \\chi_1}{P_2^\\circ + (P_1^\\circ - P_2^\\circ)\\chi_1}$ ka reciprocal leke simplify karo!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Form 1 — $1/y_1$ (Y-axis) vs $1/\\chi_1$ (X-axis):</strong></p><p>$$\\frac{1}{y_1} = \\left(\\frac{P_2^\\circ}{P_1^\\circ}\\right)\\frac{1}{\\chi_1} + \\frac{P_1^\\circ - P_2^\\circ}{P_1^\\circ}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Form 2 — $1/\\chi_1$ (Y-axis) vs $1/y_1$ (X-axis) [Jan 2025]:</strong></p><p>$$\\frac{1}{\\chi_1} = \\left(\\frac{P_1^\\circ}{P_2^\\circ}\\right)\\frac{1}{y_1} + \\frac{P_2^\\circ - P_1^\\circ}{P_2^\\circ}$$</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Exam Check:</strong> Axes flip karte hi slope reciprocal ho jata hai! Note: At $\\chi_1 = 1 \\implies y_1 = 1$ (so both lines always pass through $(1,1)$).</p></div>",
+      "yaadRakhna": "Jan 2025 direct hit! $1/\\chi_1$ vs $1/y_1$ plot ka slope = $P_1^\\circ/P_2^\\circ$, intercept = $(P_2^\\circ - P_1^\\circ)/P_2^\\circ$. Axes kaunse hain pehle check karo!"
+    },
+    {
+      "id": "sol-11",
+      "chapterId": "ideal-nonideal",
+      "type": "Formula",
+      "topic": "Ideal vs Positive vs Negative Deviation Conditions [🔥 5+ PYQs]",
+      "prompt": "Ideal, Positive deviation, aur Negative deviation solutions ka $\\Delta H_{\\text{mix}}, \\Delta V_{\\text{mix}}, \\Delta S_{\\text{mix}}, \\Delta G_{\\text{mix}}$ aur A&#8211;B interaction table batao.",
+      "hint": "Spontaneous mixing ke liye $\\Delta S_{\\text{mix}}$ aur $\\Delta G_{\\text{mix}}$ ka sign teeno mein same rehta hai!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;\"><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Property</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Ideal</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">+ve Dev</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">&#8722;ve Dev</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>$\\Delta H_{\\text{mix}}$</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$= 0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$&gt; 0$ (endo)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$&lt; 0$ (exo)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>$\\Delta V_{\\text{mix}}$</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$= 0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$&gt; 0$ (expand)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$&lt; 0$ (contract)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>A&#8211;B force</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">= A&#8211;A, B&#8211;B</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Weaker</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Stronger</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Vap. Press.</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$= P_{\\text{ideal}}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$&gt; P_{\\text{ideal}}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$&lt; P_{\\text{ideal}}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Azeotrope</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">None</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Min-boiling</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Max-boiling</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>$\\Delta S, \\Delta G$</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\Delta S&gt;0, \\Delta G&lt;0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\Delta S&gt;0, \\Delta G&lt;0$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\Delta S&gt;0, \\Delta G&lt;0$</td></tr></table>",
+      "yaadRakhna": "Chahe koi bhi solution bane, $\\Delta S_{\\text{mix}} > 0$ aur $\\Delta G_{\\text{mix}} < 0$ HAMESHA! Sirf $\\Delta H$ aur $\\Delta V$ sign badalte hain."
+    },
+    {
+      "id": "sol-12",
+      "chapterId": "ideal-nonideal",
+      "type": "Formula",
+      "topic": "Positive & Negative Deviation Plots + Azeotropes [🔥 5+ PYQs]",
+      "prompt": "Positive aur Negative deviation ke $P$ vs $\\chi$ graphs kaise hote hain aur unse kaunse Azeotropes bante hain?",
+      "hint": "Max vapour pressure matlab boiling point sabse kam (min-boiling)!",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"111\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">(a) +ve Dev: Min-Boiling Azeotrope</text><line x1=\"30\" y1=\"168\" x2=\"192\" y2=\"168\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"168\" x2=\"30\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"192\" y1=\"168\" x2=\"192\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"108\" x2=\"192\" y2=\"68\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"30\" y1=\"168\" x2=\"192\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"30\" y1=\"108\" x2=\"192\" y2=\"168\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><path d=\"M30,108 Q128,16 192,68\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><path d=\"M30,168 Q105,86 192,68\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><path d=\"M30,108 Q96,120 192,168\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"168\" x2=\"132\" y2=\"42\" stroke=\"#b45309\" stroke-width=\"1.5\" stroke-dasharray=\"5,2\"/><text x=\"88\" y=\"54\" font-size=\"10\" font-weight=\"bold\" fill=\"#b45309\">Henry tan.</text><circle cx=\"122\" cy=\"52\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"122\" y=\"42\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Max P</text><text x=\"26\" y=\"112\" text-anchor=\"end\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">P&#8322;&#176;</text><text x=\"195\" y=\"72\" text-anchor=\"start\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">P&#8321;&#176;</text><text x=\"30\" y=\"182\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e293b\">&#967;&#8321;=0</text><text x=\"192\" y=\"182\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e293b\">&#967;&#8321;=1</text><text x=\"111\" y=\"198\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">EtOH+H&#8322;O (95.5%)</text><line x1=\"216\" y1=\"22\" x2=\"216\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><text x=\"320\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">(b) -ve Dev: Max-Boiling Azeotrope</text><line x1=\"240\" y1=\"168\" x2=\"400\" y2=\"168\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"168\" x2=\"240\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"400\" y1=\"168\" x2=\"400\" y2=\"32\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"90\" x2=\"400\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"240\" y1=\"168\" x2=\"400\" y2=\"62\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"240\" y1=\"90\" x2=\"400\" y2=\"168\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><path d=\"M240,90 Q320,162 400,62\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><path d=\"M240,168 Q336,144 400,62\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><path d=\"M240,90 Q296,146 400,168\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.4\"/><circle cx=\"318\" cy=\"120\" r=\"3.5\" fill=\"#1d4ed8\"/><text x=\"318\" y=\"136\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">Min P</text><text x=\"236\" y=\"94\" text-anchor=\"end\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">P&#8322;&#176;</text><text x=\"403\" y=\"66\" text-anchor=\"start\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">P&#8321;&#176;</text><text x=\"240\" y=\"182\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e293b\">&#967;&#8321;=0</text><text x=\"400\" y=\"182\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e293b\">&#967;&#8321;=1</text><text x=\"320\" y=\"198\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">HNO&#8323;+H&#8322;O (68%), CHCl&#8323;+Ace</text><text x=\"210\" y=\"213\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Dashed grey = Raoult (ideal)  |  Solid curve = Actual P_total</text></svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• +ve Deviation &#8594; Min-boiling Azeotrope:</strong> Max $P \\implies$ boils lower than both pure liquids (e.g., <strong>EtOH + H&#8322;O, 95.5%</strong> by vol).</p><p><strong>• &#8722;ve Deviation &#8594; Max-boiling Azeotrope:</strong> Min $P \\implies$ boils higher than both pure liquids (e.g., <strong>HNO&#8323; + H&#8322;O, 68%</strong> by mass).</p></div>",
+      "yaadRakhna": "EtOH + H2O (95.5%) = min-boiling (+ve dev). HNO3 + H2O (68%) & CHCl3 + acetone = max-boiling (-ve dev)."
+    },
+    {
+      "id": "sol-13",
+      "chapterId": "ideal-nonideal",
+      "type": "Trap",
+      "topic": "Positive Deviation Curve Between Raoult & Henry Tangent (Jan 2026) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Positive deviation mein component $i$ ka actual partial pressure curve ($p_i$) Raoult line aur Henry tangent ke relative kahan lie karta hai?",
+      "hint": "$\\chi_i \\to 0$ pe curve Henry line ko touch karta hai, aur $\\chi_i \\to 1$ pe Raoult line ko!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Jan 2026 Conceptual Sniper:</strong></p><p>$$\\text{Raoult Line (lower)} \\;&lt;\\; p_i^{\\text{actual}} \\;&lt;\\; \\text{Henry Tangent (upper)}$$</p></div><p><strong>1.</strong> Dilute limit ($\\chi_i \\to 0$): Actual curve Henry's law tangent ko touch karta hai (slope $= K_H &gt; P_i^\\circ$).</p><p><strong>2.</strong> Concentrated limit ($\\chi_i \\to 1$): Actual curve Raoult's law line ko touch karta hai (slope $= P_i^\\circ$).</p><p><strong>3.</strong> Reverse for &#8722;ve deviation: Henry tangent ($K_H &lt; P_i^\\circ$) sits <strong>BELOW</strong> Raoult line.</p>",
+      "yaadRakhna": "Jan 2026 conceptual sniper! Positive deviation ka partial pressure Raoult line ke UPAR par Henry tangent ke NEECHE rehta hai!"
+    },
+    {
+      "id": "sol-14",
+      "chapterId": "ideal-nonideal",
+      "type": "Process",
+      "topic": "NCERT Binary Examples Memory Lock [⚡ 2-4 PYQs]",
+      "prompt": "Exam mein koi binary mixture diya ho to bina soche kaise pehchanenge ki Ideal hai, +ve deviation hai ya &#8722;ve deviation?",
+      "hint": "H-bond toote to +ve deviation, naya H-bond bane to &#8722;ve deviation!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Decision Flowchain:</strong> [Mix liquids] &#8594; [Check H-bond / polarity] &#8594; [Sign Lock]</p></div><p><strong>1. Ideal (same family/size):</strong> n-hexane + n-heptane, bromoethane + chloroethane, benzene + toluene, PhCl + PhBr.</p><p><strong>2. +ve Dev (H-bond BREAKS / polarity mismatch):</strong> EtOH + H&#8322;O, EtOH + acetone, EtOH + cyclohexane, CS&#8322; + acetone, CCl&#8324; + CHCl&#8323;.</p><p><strong>3. &#8722;ve Dev (NEW H-bond / acid+H&#8322;O forms):</strong> <strong>CHCl&#8323; + acetone</strong> ($\\text{C=O}\\cdots\\text{H-CCl}_3$), phenol + aniline, HCl + H&#8322;O, HNO&#8323; + H&#8322;O, acetic acid + pyridine.</p>",
+      "yaadRakhna": "H-bond toote toh +ve (EtOH+cyclohexane). Naya H-bond bane toh -ve (CHCl3 + acetone &#8594; C=O&#183;&#183;&#183;H-CCl3)!"
+    },
+    {
+      "id": "sol-15",
+      "chapterId": "colligative-props",
+      "type": "Formula",
+      "topic": "Relative Lowering of Vapour Pressure (RLVP): Exact vs Approx [🔥 5+ PYQs]",
+      "prompt": "Non-volatile solute ke liye RLVP ka exact formula (denominator mein $P^\\circ$ vs $P_s$) kya hota hai, aur approximation kab fail hota hai?",
+      "hint": "Denominator mein $P_s$ lete hi bina kisi approximation ke exact $i n_B / n_A$ milta hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Exact Form 1 (wrt $P^\\circ$):</strong></p><p>$$\\frac{P^\\circ - P_s}{P^\\circ} = \\frac{i \\cdot n_B}{n_A + i \\cdot n_B}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Exact Form 2 (Zero-Approx Trick, wrt $P_s$):</strong></p><p>$$\\frac{P^\\circ - P_s}{P_s} = \\frac{i \\cdot n_B}{n_A} = \\frac{i \\cdot m \\cdot M_A}{1000}$$</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> $\\frac{P^\\circ - P_s}{P^\\circ} \\approx \\frac{i \\cdot n_B}{n_A}$ sirf <strong>dilute (&lt; 5%)</strong> solution mein valid hai! Concentrated solution mein hamesha $P_s$ wala exact formula use karo.</p></div>",
+      "yaadRakhna": "Jab solute > 5% (concentrated) ho toh denominator me $n_B$ mat chhodo! $(P^\\circ-P_s)/P_s = i\\cdot n_B/n_A$ exact hai—no approx needed!"
+    },
+    {
+      "id": "sol-16",
+      "chapterId": "colligative-props",
+      "type": "Formula",
+      "topic": "ΔT_b ↔ Exact RLVP Bridge Eliminating i (Jan/Apr 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Agar question mein van 't Hoff factor $i$ nahi diya ho aur $\\Delta T_b$ se exact RLVP $(P^\\circ - P_s)/P_s$ nikalna ho to seedha bridge formula kya hai?",
+      "hint": "Dono formulas mein $i \\cdot m$ common hai — divide karke cancel maar do!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Jan/Apr 2026 Sniper Bridge:</strong></p><p>$$\\Delta T_b = i K_b m \\implies i \\cdot m = \\frac{\\Delta T_b}{K_b}$$</p><p>$$\\frac{P^\\circ - P_s}{P_s} = \\frac{i \\cdot m \\cdot M_A}{1000} = \\mathbf{\\left(\\frac{\\Delta T_b}{K_b}\\right) \\times \\frac{M_A}{1000}}$$</p></div><p><strong>Same for $\\Delta T_f$:</strong> $\\frac{P^\\circ - P_s}{P_s} = \\left(\\frac{\\Delta T_f}{K_f}\\right) \\times \\frac{M_A}{1000}$. Note: $M_A$ = molar mass of <strong>solvent</strong> (g/mol), water ke liye $18$.</p>",
+      "yaadRakhna": "Jan/Apr 2026 sniper! Agar $i$ nahi diya toh tension mat lo—$\\Delta T_b = iK_b m$ aur $(P^\\circ-P_s)/P_s = i\\cdot n_B/n_A$ dono me $i\\cdot m$ cancel!"
+    },
+    {
+      "id": "sol-17",
+      "chapterId": "colligative-props",
+      "type": "Formula",
+      "topic": "Elevation of Boiling Point (ΔT_b) & K_b Formula [🔥 5+ PYQs]",
+      "prompt": "$\\Delta T_b$ aur Ebullioscopic constant $K_b$ (in terms of $\\Delta_{\\text{vap}} H$) ka exact formula, sign convention aur water value kya hai?",
+      "hint": "$K_b$ formula mein $T_b^\\circ$ hamesha <strong>Kelvin</strong> mein rakhna (373 K for water)!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Boiling Point Elevation:</strong></p><p>$$\\Delta T_b = T_{b,s} - T_b^\\circ = i \\cdot K_b \\cdot m$$</p><p>$$K_b = \\frac{R \\cdot M_A \\cdot (T_b^\\circ)^2}{1000 \\cdot \\Delta_{\\text{vap}} H} = \\frac{R \\cdot (T_b^\\circ)^2}{1000 \\cdot \\ell_{\\text{vap}}}$$</p></div><p><strong>• Water Lock:</strong> $K_b = \\mathbf{0.52\\text{ K}\\cdot\\text{kg/mol}}$, $T_b^\\circ = 373.15\\text{ K}$.</p><p><strong>• Unit Lock:</strong> $R$ aur $\\Delta_{\\text{vap}} H$ same energy unit (dono J/mol ya dono cal/mol); $\\ell_{\\text{vap}}$ latent heat per gram.</p>",
+      "yaadRakhna": "Water $K_b = 0.52$ K&#183;kg/mol; $\\Delta T_b > 0$ matlab solution ka BP solvent se UPAR jaata hai ($T_{b,s} = 100 + \\Delta T_b$ &#176;C)."
+    },
+    {
+      "id": "sol-18",
+      "chapterId": "colligative-props",
+      "type": "Formula",
+      "topic": "Depression of Freezing Point (ΔT_f) & K_f Formula [🔥 5+ PYQs]",
+      "prompt": "$\\Delta T_f$ aur Cryoscopic constant $K_f$ (in terms of $\\Delta_{\\text{fus}} H$) ka exact formula aur sign convention batao.",
+      "hint": "$\\Delta T_f$ positive number hota hai, isliye final FP = $T_f^\\circ - \\Delta T_f$!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Freezing Point Depression:</strong></p><p>$$\\Delta T_f = T_f^\\circ - T_{f,s} = i \\cdot K_f \\cdot m$$</p><p>$$K_f = \\frac{R \\cdot M_A \\cdot (T_f^\\circ)^2}{1000 \\cdot \\Delta_{\\text{fus}} H} = \\frac{R \\cdot (T_f^\\circ)^2}{1000 \\cdot \\ell_{\\text{fus}}}$$</p></div><p><strong>• Water Lock:</strong> $K_f = \\mathbf{1.86\\text{ K}\\cdot\\text{kg/mol}}$, $T_f^\\circ = 273.15\\text{ K}$.</p><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Sign Watch:</strong> Final freezing point solvent se <strong>neeche</strong> girta hai: $T_{f,s} = 0^\\circ\\text{C} - \\Delta T_f$ (e.g., $-1.86^\\circ\\text{C}$).</p></div>",
+      "yaadRakhna": "Water $K_f = 1.86$ K&#183;kg/mol; Freezing point GHATTA hai ($T_{f,s} = 0 - \\Delta T_f$ &#176;C). Watch sign!"
+    },
+    {
+      "id": "sol-19",
+      "chapterId": "colligative-props",
+      "type": "Formula",
+      "topic": "Vapour Pressure vs Temperature Plot (ΔT_b & ΔT_f) [⚡ 2-4 PYQs]",
+      "prompt": "Vapour Pressure vs Temperature graph pe pure solvent ke mukable non-volatile solute solution ka curve kahan hota hai aur $\\Delta T_b, \\Delta T_f$ kaise dikhte hain?",
+      "hint": "Solution ka curve hamesha neeche — FP left mein aur BP right mein shift!",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrT\" markerWidth=\"7\" markerHeight=\"7\" refX=\"5\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#1e293b\"/></marker></defs><line x1=\"55\" y1=\"175\" x2=\"385\" y2=\"175\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#arrT)\"/><line x1=\"55\" y1=\"175\" x2=\"55\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.8\" marker-end=\"url(#arrT)\"/><text x=\"390\" y=\"179\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1e293b\">T (K)</text><text x=\"14\" y=\"32\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">V.P.</text><line x1=\"55\" y1=\"62\" x2=\"365\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.4\" stroke-dasharray=\"5,3\"/><text x=\"60\" y=\"56\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#475569\">1 atm (760 mmHg)</text><path d=\"M72,168 Q108,142 136,104\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><text x=\"64\" y=\"135\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">Frozen</text><text x=\"64\" y=\"146\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">solvent</text><path d=\"M136,104 Q225,90 296,36\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><text x=\"220\" y=\"45\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1d4ed8\">Pure solvent</text><path d=\"M108,136 Q236,118 334,42\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><text x=\"276\" y=\"114\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\">Solution</text><line x1=\"108\" y1=\"136\" x2=\"108\" y2=\"175\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/><line x1=\"136\" y1=\"104\" x2=\"136\" y2=\"175\" stroke=\"#1d4ed8\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/><circle cx=\"108\" cy=\"136\" r=\"3.2\" fill=\"#dc2626\"/><circle cx=\"136\" cy=\"104\" r=\"3.2\" fill=\"#1d4ed8\"/><text x=\"103\" y=\"191\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">T_f,s</text><text x=\"140\" y=\"191\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">T_f&#176;</text><text x=\"122\" y=\"164\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#15803d\">&#916;T_f</text><line x1=\"109\" y1=\"168\" x2=\"135\" y2=\"168\" stroke=\"#15803d\" stroke-width=\"1.8\"/><line x1=\"268\" y1=\"62\" x2=\"268\" y2=\"175\" stroke=\"#1d4ed8\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/><line x1=\"312\" y1=\"62\" x2=\"312\" y2=\"175\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"3,2\"/><circle cx=\"268\" cy=\"62\" r=\"3.2\" fill=\"#1d4ed8\"/><circle cx=\"312\" cy=\"62\" r=\"3.2\" fill=\"#dc2626\"/><text x=\"268\" y=\"191\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">T_b&#176;</text><text x=\"314\" y=\"191\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">T_b,s</text><text x=\"290\" y=\"164\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#b45309\">&#916;T_b</text><line x1=\"269\" y1=\"168\" x2=\"311\" y2=\"168\" stroke=\"#b45309\" stroke-width=\"1.8\"/><text x=\"210\" y=\"210\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">Lowered V.P. &#8658; FP shifts LEFT (-&#916;T_f), BP shifts RIGHT (+&#916;T_b)</text></svg></div><p><strong>1. Boiling Point:</strong> Jahan curve $P = 1\\text{ atm}$ ko kaate &#8594; right shift ($T_{b,s} &gt; T_b^\\circ$).</p><p><strong>2. Freezing Point:</strong> Jahan curve frozen solid line ko kaate &#8594; left shift ($T_{f,s} &lt; T_f^\\circ$).</p><p><strong>Note:</strong> Usually $\\Delta T_f &gt; \\Delta T_b$ (for water, $K_f = 1.86$ vs $K_b = 0.52$).</p>",
+      "yaadRakhna": "BP jahan $P = 1$ atm ko kaate (right shift = $+\\Delta T_b$). FP jahan solid curve ko kaate (left shift = $-\\Delta T_f$)."
+    },
+    {
+      "id": "sol-20",
+      "chapterId": "colligative-props",
+      "type": "Formula",
+      "topic": "Osmotic Pressure (π), Isotonic & Reverse Osmosis [🔥 5+ PYQs]",
+      "prompt": "Osmotic pressure ($\\pi$), Isotonic condition, aur macromolecules (proteins/polymers) ke molar mass ke liye $\\pi$ kyun best colligative property hai?",
+      "hint": "$\\pi = iCRT$ mein $R$ ki unit pressure ke hisaab se choose karo!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Osmotic Pressure & Isotonic:</strong></p><p>$$\\pi = i \\cdot C \\cdot R \\cdot T = i \\left(\\frac{w}{M_B \\cdot V}\\right) R T \\quad \\Big|\\quad \\text{Isotonic: } i_1 C_1 = i_2 C_2$$</p></div><p><strong>• Unit Lock:</strong> $R = 0.0821\\text{ L}\\cdot\\text{atm/(mol}\\cdot\\text{K)}$ vs $R = 0.08314\\text{ L}\\cdot\\text{bar/(mol}\\cdot\\text{K)}$. $V$ in L, $T$ in K.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Why Best for Proteins/Polymers?</strong> (1) Measured at <strong>room temperature</strong> (no denaturation/stability issue); (2) Even very dilute solutions give measurable pressure (large value vs tiny $\\Delta T_b / \\Delta T_f$).</p></div>",
+      "yaadRakhna": "Macromolecules (proteins/polymers) ka MM hamesha $\\pi$ se naapte hain (room T pe accurate reading milti hai, no denaturation)."
+    },
+    {
+      "id": "sol-21",
+      "chapterId": "colligative-props",
+      "type": "Trap",
+      "topic": "Hypertonic, Hypotonic & RBC Shrink/Burst Rule [⚡ 2-4 PYQs]",
+      "prompt": "RBC ko hypertonic vs hypotonic solution mein daalne par kya hoga? Normal saline ki concentration aur Reverse Osmosis ki condition kya hai?",
+      "hint": "Solvent (water) hamesha low $\\pi$ (dilute) se high $\\pi$ (concentrated) taraf bhagta hai!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;\"><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Outside Solution</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Water Flow</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Effect on RBC</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Hypertonic</strong> ($\\pi_{\\text{out}} &gt; \\pi_{\\text{in}}$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Exosmosis (out)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Shrink</strong> (crenate)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Hypotonic</strong> ($\\pi_{\\text{out}} &lt; \\pi_{\\text{in}}$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Endosmosis (in)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Swell / Burst</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Isotonic</strong> ($0.9\\%\\text{ w/v NaCl}$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">No net flow</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">No change</td></tr></table><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Reverse Osmosis (RO):</strong> Solution side par external pressure <strong>$P_{\\text{ext}} &gt; \\pi$</strong> lagao to solvent ulta (conc &#8594; dilute) nikalta hai (desalination).</p></div>",
+      "yaadRakhna": "Solvent hamesha dilute &#8594; concentrated (low $\\pi$ &#8594; high $\\pi$) move karta hai! Pressure $> \\pi$ lagao = Reverse Osmosis."
+    },
+    {
+      "id": "sol-22",
+      "chapterId": "colligative-props",
+      "type": "Formula",
+      "topic": "Mixed Non-Reacting Solutes Total Osmotic Pressure [⚡ 2-4 PYQs]",
+      "prompt": "Do ya zyada non-reacting solutions ko mix karne par total osmotic pressure ($\\pi_{\\text{total}}$) kaise nikalte hain?",
+      "hint": "Direct average kabhi mat lena — total moles of particles divided by total volume!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Additive Rule (Non-Reacting Solutes):</strong></p><p>$$\\pi_{\\text{total}} = \\frac{\\sum (i_k \\cdot n_k)}{V_{\\text{total}}} \\cdot R \\cdot T = \\frac{i_1 C_1 V_1 + i_2 C_2 V_2}{V_1 + V_2} \\cdot R \\cdot T$$</p></div><p><strong>• Same Rule for $\\Delta T_b, \\Delta T_f$:</strong> Use total effective molality $m_{\\text{eff}} = \\frac{\\sum (i_k \\cdot n_k)}{w_{\\text{solvent (kg)}}}$.</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Agar solutes aapas mein <strong>react</strong> karein (like $\\text{HgI}_2 + 2\\text{KI}$ ya acid-base), to pehle reaction complete karke final particles count karo!</p></div>",
+      "yaadRakhna": "Do non-reacting solutions mix hon toh total osmolarity $\\sum(i\\cdot n)/V_{\\text{total}}$ lo, average nahi!"
+    },
+    {
+      "id": "sol-23",
+      "chapterId": "vant-hoff-abnormal",
+      "type": "Formula",
+      "topic": "van 't Hoff Factor (i): Definition & Abnormal MM [🔥 5+ PYQs]",
+      "prompt": "van 't Hoff factor ($i$) ki 3 standard definitions likho aur dissociation vs association mein $M_{\\text{obs}}$ kaise badalta hai?",
+      "hint": "Colligative property $\\propto 1/M$, isliye $i$ ke formula mein $M_{\\text{normal}}$ upar aata hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>van 't Hoff Factor ($i$):</strong></p><p>$$i = \\frac{\\text{Observed colligative prop.}}{\\text{Calculated (normal) colligative prop.}} = \\frac{M_{\\text{normal}}}{M_{\\text{observed}}} = \\frac{n_{\\text{total after}}}{n_{\\text{initial}}}$$</p></div><p><strong>• Dissociation ($i &gt; 1$):</strong> Particles badhte hain &#8658; <strong>$M_{\\text{obs}} &lt; M_{\\text{normal}}$</strong> (e.g., NaCl in water).</p><p><strong>• Association ($i &lt; 1$):</strong> Particles ghatte hain &#8658; <strong>$M_{\\text{obs}} &gt; M_{\\text{normal}}$</strong> (e.g., benzoic/acetic acid dimer in benzene &#8658; $M_{\\text{obs}} = 2M$).</p>",
+      "yaadRakhna": "Dissociation ($i > 1$) &#8658; $M_{\\text{obs}} < M_{\\text{normal}}$; Association ($i < 1$) &#8658; $M_{\\text{obs}} > M_{\\text{normal}}$ (e.g. dimer = 2&#215;)."
+    },
+    {
+      "id": "sol-24",
+      "chapterId": "vant-hoff-abnormal",
+      "type": "Formula",
+      "topic": "Dissociation (α) & Association (α_assoc) Formulas [🔥 5+ PYQs]",
+      "prompt": "Dissociation aur Association ke liye $i$ in terms of $\\alpha$ aur ulta ($\\alpha$ in terms of $i$) formulas kya hain?",
+      "hint": "Dissociation mein $n$ ions bante hain; association mein $n$ molecules judkar 1 banate hain!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Dissociation ($A \\to n$ ions):</strong></p><p>$$i = 1 + (n - 1)\\alpha \\iff \\alpha = \\frac{i - 1}{n - 1}$$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Association ($nA \\to A_n$):</strong></p><p>$$i = 1 - \\alpha\\left(1 - \\frac{1}{n}\\right) \\iff \\alpha = \\frac{(1 - i) \\cdot n}{n - 1}$$</p></div><p><strong>Quick Checks:</strong> Dimer in benzene ($n=2$): $i = 1 - \\alpha/2$ (100% &#8658; $i=0.5$). Trimer ($n=3$): $i = 1 - 2\\alpha/3$. NaCl ($n=2$): $i = 1+\\alpha$. $\\text{K}_4[\\text{Fe(CN)}_6]$ ($n=5$): $i = 1+4\\alpha$.</p>",
+      "yaadRakhna": "Dimer (benzoic acid in benzene, $n=2$): $i = 1 - \\alpha/2$. NaCl ($n=2$): $i = 1+\\alpha$. $\\text{K}_4[\\text{Fe(CN)}_6]$ ($n=5$): $i = 1+4\\alpha$."
+    },
+    {
+      "id": "sol-25",
+      "chapterId": "vant-hoff-abnormal",
+      "type": "Trap",
+      "topic": "Weak Acid Ostwald Bridge in Solutions (K_a via i) [⚡ 2-4 PYQs]",
+      "prompt": "Weak monoprotic acid ($\\text{HA}$) ka $\\Delta T_f$ (ya $\\Delta T_b, \\pi$) dekar acid dissociation constant $K_a$ kaise nikalte hain?",
+      "hint": "Monoprotic acid ke liye $n = 2$, isliye $\\alpha = i - 1$ seedha Ostwald formula mein!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Triple Bridge (Solutions &#8594; Electrochem &#8594; Ionic):</strong></p><p><strong>1.</strong> Colligative data se $i$ nikalo: $i = \\frac{\\Delta T_f}{K_f \\cdot m}$.</p><p><strong>2.</strong> Monoprotic weak acid ($n=2$): $\\alpha = i - 1$.</p><p><strong>3.</strong> Ostwald Dilution Law: $$K_a = \\frac{C \\cdot \\alpha^2}{1 - \\alpha}$$</p></div><p><strong>Check:</strong> $5\\%$ rule ($\\alpha \\le 0.05$) tabhi lagao jab $\\alpha$ chhota ho; agar $\\alpha &gt; 0.05$ ho to denominator mein $(1 - \\alpha)$ mat chhodo!</p>",
+      "yaadRakhna": "Freezing point depression se $i$ nikalo, phir $\\alpha = i - 1$, aur seedha Ostwald $K_a$! Electrochem-Solutions-Ionic triple bridge."
+    },
+    {
+      "id": "sol-26",
+      "chapterId": "vant-hoff-abnormal",
+      "type": "Formula",
+      "topic": "Coordination Complex i Count (Primary vs Secondary Valency) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Coordination complexes ka 100% dissociation hone par theoretical $i$ kaise count karte hain?",
+      "hint": "Square bracket ke andar wale ligands kabhi nahi tootte — sirf counter-ions + 1 complex ion!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;\"><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Complex Formula</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Ions in Water</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">$i$</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$[\\text{Co(NH}_3)_6]\\text{Cl}_3$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">1 complex + 3 $\\text{Cl}^-$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>4</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$[\\text{Co(NH}_3)_5\\text{Cl}]\\text{Cl}_2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">1 complex + 2 $\\text{Cl}^-$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>3</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$[\\text{Co(NH}_3)_4\\text{Cl}_2]\\text{Cl}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">1 complex + 1 $\\text{Cl}^-$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>2</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\text{K}_4[\\text{Fe(CN)}_6]$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">4 $\\text{K}^+$ + 1 complex</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>5</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$[\\text{Co(NH}_3)_3\\text{Cl}_3]$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Non-electrolyte</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>1</strong></td></tr></table><p><strong>Double Salt Exception:</strong> Mohr's salt $\\text{FeSO}_4\\cdot(\\text{NH}_4)_2\\text{SO}_4\\cdot 6\\text{H}_2\\text{O}$ poora toot jaata hai &#8658; $i = 5$ (1+2+2).</p>",
+      "yaadRakhna": "Square bracket ke andar wale ions nahi tootte—sirf counter-ions + 1 complex ion count karo!"
+    },
+    {
+      "id": "sol-27",
+      "chapterId": "vant-hoff-abnormal",
+      "type": "Trap",
+      "topic": "HgI2 + 2KI → K2[HgI4] Freezing Point RISE Exception [📌 2027 Sniper / Edge Case]",
+      "prompt": "Aqueous $\\text{KI}$ solution mein $\\text{HgI}_2$ add karne par freezing point badhta hai ya ghatta hai, aur kyun?",
+      "hint": "Complex banta hai! Reaction se pehle aur baad ke total ions count karo!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Classic Exception — Freezing Point RISES!</strong></p><p>$$\\text{HgI}_2 \\text{ (insoluble)} + 2\\text{KI} \\longrightarrow \\text{K}_2[\\text{HgI}_4]$$</p></div><p><strong>• Before:</strong> $2\\,\\text{KI} \\to 2\\text{K}^+ + 2\\text{I}^-$ = <strong>4 ions</strong>.</p><p><strong>• After:</strong> $\\text{K}_2[\\text{HgI}_4] \\to 2\\text{K}^+ + [\\text{HgI}_4]^{2-}$ = <strong>3 ions</strong>.</p><p><strong>• Result:</strong> Particles $\\downarrow$ (4 &#8594; 3) &#8658; $\\Delta T_f \\downarrow$ &#8658; <strong>Freezing Point UPAR uthta hai</strong> (and BP decreases slightly)!</p>",
+      "yaadRakhna": "Classic trap: $\\text{HgI}_2$ add karne pe complex ban ke ions 4 se 3 reh jaate hain, isliye freezing point UPAR uthta hai!"
+    },
+    {
+      "id": "sol-28",
+      "chapterId": "vant-hoff-abnormal",
+      "type": "Process",
+      "topic": "Ice Separated at T < 0°C (3-Step Workflow) [⚡ 2-4 PYQs]",
+      "prompt": "Aqueous solution ko $T &lt; 0^\\circ\\text{C}$ tak thanda karne par kitna mass of ice ($w_{\\text{ice}}$) separate hoga — exact 3-step method kya hai?",
+      "hint": "Ice sirf pure solvent (water) hota hai; solute moles remaining liquid mein fixed rehte hain!",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Flowchain:</strong> [Fix solute $i \\cdot n$] &#8594; [Find $w_{\\text{rem}}$] &#8594; [Subtract from $w_{\\text{init}}$]</p></div><p><strong>1.</strong> Target depression set karo: $\\Delta T_f = 0 - T_{\\text{final}}$ (in &#176;C).</p><p><strong>2.</strong> Required liquid solvent mass ($w_{\\text{rem}}$ in grams):</p><p>$$w_{\\text{rem}} = \\frac{i \\cdot n_{\\text{solute}} \\cdot K_f \\cdot 1000}{\\Delta T_f}$$</p><p><strong>3.</strong> Separated ice mass: $\\mathbf{w_{\\text{ice}} = w_{\\text{initial}} - w_{\\text{rem}}}$.</p>",
+      "yaadRakhna": "Solute amount fix rehta hai, bas paani ice ban ke nikal jaata hai. Seedha formula: $w_{\\text{ice}} = w_{\\text{init}} - (i\\cdot n\\cdot K_f\\cdot 1000/\\Delta T_f)$!"
+    },
+    {
+      "id": "sol-29",
+      "chapterId": "vant-hoff-abnormal",
+      "type": "Formula",
+      "topic": "Degree of Ionization vs Concentration Trend [⚡ 2-4 PYQs]",
+      "prompt": "Concentration badhane/ghatane par weak aur strong electrolytes ke $\\alpha$ aur $i_{\\text{obs}}$ par kya asar padta hai?",
+      "hint": "Infinite dilution ($C \\to 0$) par ion pairing khatam ho jaati hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Dilution & Inter-Ionic Trend:</strong></p><p><strong>• Weak Electrolytes:</strong> Dilution $\\uparrow$ ($C \\downarrow$) &#8658; $\\alpha \\uparrow$ &#8658; $i \\to n$ (Ostwald law).</p><p><strong>• Strong Electrolytes:</strong> High $C$ par inter-ionic attraction (Debye&#8211;H&#252;ckel ion pairing) &#8658; <strong>$i_{\\text{obs}} &lt; n$</strong> (theoretical max).</p></div><p><strong>Note:</strong> Infinite dilution ($C \\to 0$) par $i_{\\text{obs}} \\to n$ exactly (e.g., $\\text{K}_2\\text{SO}_4 \\to 3$, $\\text{NaCl} \\to 2$).</p>",
+      "yaadRakhna": "As concentration increases, inter-ionic attraction pulls $i$ slightly BELOW theoretical $n$ (Debye-H&#252;ckel ion pairing)."
+    }
+  ]
+}
