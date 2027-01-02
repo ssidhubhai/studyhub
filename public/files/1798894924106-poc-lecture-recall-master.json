@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "id": "poc-lecture-master",
+  "title": "Practical Organic Chemistry - Complete Notes Recall",
+  "subject": "Organic",
+  "folder": "Organic/Lecture Notes Master",
+  "version": 1,
+  "chapters": [
+    {
+      "id": "ch-qualitative",
+      "name": "Qualitative Analysis (C, H & Lassaigne)"
+    },
+    {
+      "id": "ch-quantitative",
+      "name": "Quantitative Analysis (Liebig, Carius, Dumas, Kjeldahl)"
+    },
+    {
+      "id": "ch-functional",
+      "name": "Functional Group Detection Tests"
+    },
+    {
+      "id": "ch-biomolecules",
+      "name": "Biomolecules & Amino Acid Tests"
+    },
+    {
+      "id": "ch-purification",
+      "name": "Purification & Chromatography"
+    }
+  ],
+  "cards": [
+    {
+      "id": "poc-01",
+      "chapterId": "ch-qualitative",
+      "topic": "Detection of Carbon and Hydrogen",
+      "type": "formula",
+      "prompt": "Organic compound mein Carbon aur Hydrogen kaise detect karte hain? Reagent aur confirmatory observation batao.",
+      "hint": "CuO oxidation + lime water + anhydrous CuSO4",
+      "answerHtml": "<p>Organic compound ko dry <strong>$\\ce{CuO}$</strong> (cupric oxide) ke saath heat karte hain (Liebig principle):</p><ul><li><strong>Carbon:</strong> $\\ce{C + 2CuO ->[\\Delta] 2Cu + CO2}$ &rarr; $\\ce{CO2}$ lime water ($\\ce{Ca(OH)2}$) ko <strong>milky</strong> ($\\ce{CaCO3}$) kar deta hai. Excess $\\ce{CO2}$ par milkiness disappear ($\\ce{Ca(HCO3)2}$ soluble).</li><li><strong>Hydrogen:</strong> $\\ce{2H + CuO ->[\\Delta] Cu + H2O}$ &rarr; $\\ce{H2O}$ white <strong>anhydrous $\\ce{CuSO4}$</strong> ko <strong>blue</strong> ($\\ce{CuSO4.5H2O}$, Blue Vitriol) kar deta hai.</li></ul>",
+      "yaadRakhna": "⚡ CuO oxidising agent hai; white anhydrous CuSO4 -> blue pentahydrate confirm karta hai H ko."
+    },
+    {
+      "id": "poc-02",
+      "chapterId": "ch-qualitative",
+      "topic": "Lassaigne Test - Principle and Extracts",
+      "type": "formula",
+      "prompt": "Lassaigne's test kin elements ke liye hota hai, kaunsa metal fuse karte hain, aur har element ka Sodium Fusion Extract (SFE) kya banta hai?",
+      "hint": "Pankaj Sir Nikle Holiday Par + Na metal (NOT Mg!)",
+      "answerHtml": "<p><strong>Elements:</strong> $\\ce{P, S, N, X}$ (<em>Pankaj Sir Nikle Holiday Par</em>). Covalent organic compound ko <strong>Sodium ($\\ce{Na}$) metal</strong> ke saath fuse karke <strong>ionic</strong> banate hain taaki aqueous reactions fast hon:</p><table><thead><tr><th>Element</th><th>Lassaigne Extract (SFE)</th></tr></thead><tbody><tr><td>Nitrogen ($\\ce{N}$)</td><td>$\\ce{Na + C + N -> NaCN}$</td></tr><tr><td>Sulphur ($\\ce{S}$)</td><td>$\\ce{2Na + S -> Na2S}$</td></tr><tr><td>Halogens ($\\ce{Cl, Br, I}$)</td><td>$\\ce{Na + X -> NaX}$</td></tr><tr><td>Both $\\ce{N + S}$</td><td>$\\ce{Na + C + N + S -> NaSCN}$</td></tr><tr><td>Phosphorus ($\\ce{P}$)</td><td>Oxidised with $\\ce{Na2O2}$ &rarr; $\\ce{Na3PO4}$</td></tr></tbody></table><svg viewBox=\"0 0 620 210\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:620px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0;\"><style>text{font-family:sans-serif;fill:#0f172a;font-size:12px;font-weight:600;}.sub{font-size:10.5px;font-weight:500;fill:#334155;}.box{fill:#f8fafc;stroke:#1e293b;stroke-width:1.5;rx:6;}.hl{fill:#eff6ff;stroke:#1d4ed8;stroke-width:1.6;rx:6;}.arr{stroke:#1e293b;stroke-width:1.5;fill:none;marker-end:url(#a);}</style><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1e293b\"/></marker></defs><rect x=\"15\" y=\"75\" width=\"125\" height=\"58\" class=\"hl\"/><text x=\"77\" y=\"99\" text-anchor=\"middle\">Org. Compound</text><text x=\"77\" y=\"117\" text-anchor=\"middle\" class=\"sub\">+ Na (Fuse) -> SFE</text><line x1=\"140\" y1=\"88\" x2=\"195\" y2=\"36\" class=\"arr\"/><line x1=\"140\" y1=\"100\" x2=\"195\" y2=\"84\" class=\"arr\"/><line x1=\"140\" y1=\"112\" x2=\"195\" y2=\"132\" class=\"arr\"/><line x1=\"140\" y1=\"124\" x2=\"195\" y2=\"178\" class=\"arr\"/><rect x=\"200\" y=\"14\" width=\"145\" height=\"38\" class=\"box\"/><text x=\"272\" y=\"31\" text-anchor=\"middle\">N -> NaCN</text><text x=\"272\" y=\"45\" text-anchor=\"middle\" class=\"sub\">FeSO4 + H2SO4</text><rect x=\"200\" y=\"62\" width=\"145\" height=\"38\" class=\"box\"/><text x=\"272\" y=\"79\" text-anchor=\"middle\">S -> Na2S</text><text x=\"272\" y=\"93\" text-anchor=\"middle\" class=\"sub\">Nitroprusside / Pb(OAc)2</text><rect x=\"200\" y=\"110\" width=\"145\" height=\"38\" class=\"box\"/><text x=\"272\" y=\"127\" text-anchor=\"middle\">N + S -> NaSCN</text><text x=\"272\" y=\"141\" text-anchor=\"middle\" class=\"sub\">+ Fe3+ (normal Na)</text><rect x=\"200\" y=\"158\" width=\"145\" height=\"38\" class=\"box\"/><text x=\"272\" y=\"175\" text-anchor=\"middle\">X -> NaX (Cl/Br/I)</text><text x=\"272\" y=\"189\" text-anchor=\"middle\" class=\"sub\">Boil HNO3 -> AgNO3</text><line x1=\"345\" y1=\"33\" x2=\"395\" y2=\"33\" class=\"arr\"/><line x1=\"345\" y1=\"81\" x2=\"395\" y2=\"81\" class=\"arr\"/><line x1=\"345\" y1=\"129\" x2=\"395\" y2=\"129\" class=\"arr\"/><line x1=\"345\" y1=\"177\" x2=\"395\" y2=\"177\" class=\"arr\"/><rect x=\"400\" y=\"14\" width=\"205\" height=\"38\" class=\"box\"/><text x=\"502\" y=\"31\" text-anchor=\"middle\">Prussian Blue</text><text x=\"502\" y=\"45\" text-anchor=\"middle\" class=\"sub\">Fe4[Fe(CN)6]3.xH2O</text><rect x=\"400\" y=\"62\" width=\"205\" height=\"38\" class=\"box\"/><text x=\"502\" y=\"79\" text-anchor=\"middle\">Violet / Black PbS</text><text x=\"502\" y=\"93\" text-anchor=\"middle\" class=\"sub\">[Fe(CN)5NOS]4- / PbS</text><rect x=\"400\" y=\"110\" width=\"205\" height=\"38\" class=\"box\"/><text x=\"502\" y=\"127\" text-anchor=\"middle\">Blood Red [Fe(SCN)]2+</text><text x=\"502\" y=\"141\" text-anchor=\"middle\" class=\"sub\">Excess Na -> NaCN + Na2S</text><rect x=\"400\" y=\"158\" width=\"205\" height=\"38\" class=\"box\"/><text x=\"502\" y=\"175\" text-anchor=\"middle\">White / Pale Y / Dark Y</text><text x=\"502\" y=\"189\" text-anchor=\"middle\" class=\"sub\">AgCl / AgBr / AgI</text></svg>",
+      "yaadRakhna": "🔥 JM 2025 trap: Fusion hamesha Sodium (Na) se hota hai, Magnesium (Mg) se nahi!"
+    },
+    {
+      "id": "poc-03",
+      "chapterId": "ch-qualitative",
+      "topic": "Lassaigne Test - Nitrogen (Prussian Blue)",
+      "type": "formula",
+      "prompt": "Lassaigne extract se Nitrogen kaise confirm karte hain? Final Prussian blue complex ka formula aur dono Fe ke oxidation states batao.",
+      "hint": "Fresh FeSO4 + conc. H2SO4 -> Ferriferrocyanide",
+      "answerHtml": "<p>SFE ($\\ce{NaCN}$) ko <strong>freshly prepared $\\ce{FeSO4}$</strong> ke saath boil karke <strong>conc. $\\ce{H2SO4}$</strong> se acidify karte hain:</p><ol><li>$\\ce{6CN- + Fe^{2+} -> [Fe(CN)6]^{4-}}$ (Sodium hexacyanoferrate(II))</li><li>Conc. $\\ce{H2SO4}$ kuch $\\ce{Fe^{2+}}$ ko $\\ce{Fe^{3+}}$ mein oxidise karta hai.</li><li>$\\ce{3[Fe(CN)6]^{4-} + 4Fe^{3+} ->[xH2O] Fe4[Fe(CN)6]3.xH2O}$ &rarr; <strong>Prussian Blue</strong>.</li></ol><p><strong>Name:</strong> Iron(III) hexacyanoferrate(II) / Ferriferrocyanide. <strong>Bahar Fe = $+3$, andar Fe = $+2$.</strong></p>",
+      "yaadRakhna": "🔥 Bahar +3, andar +2 (Ferri-ferro). Agar N bahut kam ho toh colloidal Prussian blue solution GREEN dikhta hai."
+    },
+    {
+      "id": "poc-04",
+      "chapterId": "ch-qualitative",
+      "topic": "Lassaigne Test - Nitrogen Exceptions",
+      "type": "trap",
+      "prompt": "Kaunse nitrogen-containing compounds Lassaigne's test for Nitrogen FAIL kar dete hain aur kyun?",
+      "hint": "Carbon missing ya N2 gas udd jaati hai",
+      "answerHtml": "<ul><li><strong>Hydrazine ($\\ce{NH2-NH2}$), $\\ce{NH2OH}$, $\\ce{NH4Cl}$:</strong> Inmein <strong>Carbon nahi hota</strong>, isliye $\\ce{NaCN}$ ban hi nahi sakta &rarr; <strong>Negative test</strong>. (Agar thoda carbon/charcoal add kar dein toh positive de dega.)</li><li><strong>Diazonium salts ($\\ce{Ar-N2+Cl-}$):</strong> Heating par fusion se pehle hi <strong>$\\ce{N2}$ gas</strong> bankar udd jaate hain &rarr; <strong>Negative test</strong>.</li></ul>",
+      "yaadRakhna": "🔥 Classic NTA trap: Hydrazine mein N hai par C nahi; Diazonium mein N2 gas lose ho jaati hai!"
+    },
+    {
+      "id": "poc-05",
+      "chapterId": "ch-qualitative",
+      "topic": "Lassaigne Test - Sulphur",
+      "type": "formula",
+      "prompt": "Lassaigne extract ($\\ce{Na2S}$) se Sulphur confirm karne ke dono tests, reagents, complexes aur colours batao.",
+      "hint": "Lead acetate (black) + Sodium nitroprusside (NO -> NOS violet)",
+      "answerHtml": "<ol><li><strong>Lead Acetate Test:</strong> SFE ko acetic acid se acidify karke $\\ce{(CH3COO)2Pb}$ daalte hain:<br/>$\\ce{S^{2-} + Pb^{2+} -> PbS v}$ (<strong>Black ppt</strong>).</li><li><strong>Sodium Nitroprusside Test:</strong> Fresh $\\ce{Na2[Fe(CN)5NO]}$ add karte hain:<br/>$\\ce{S^{2-} + [Fe(CN)5NO]^{2-} -> [Fe(CN)5NOS]^{4-}}$ (<strong>Violet / Purple colour</strong>).</li></ol><p><strong>Trick:</strong> Nitroprusside ke <code>NO</code> mein <code>S</code> jod do &rarr; <code>NOS</code> ($\\ce{Na4[Fe(CN)5NOS]}$).</p>",
+      "yaadRakhna": "🔥 Sodium nitroprusside mein Fe(+2) aur NO+ hota hai; S2- add hokar [Fe(CN)5NOS]4- (Violet) banata hai."
+    },
+    {
+      "id": "poc-06",
+      "chapterId": "ch-qualitative",
+      "topic": "Lassaigne Test - Nitrogen and Sulphur Together",
+      "type": "trap",
+      "prompt": "Agar compound mein N aur S dono saath hon, toh Fe3+ daalne par kya colour aata hai aur EXCESS Na daalne par kya badal jaata hai?",
+      "hint": "Blood-red thiocyanate vs excess Na cleavage",
+      "answerHtml": "<p><strong>Normal Na fusion:</strong> $\\ce{Na + C + N + S -> NaSCN}$ (sodium thiocyanate).<br/>$\\ce{Fe^{3+} + SCN- -> [Fe(SCN)]^{2+}}$ (ya $\\ce{Fe(SCN)3}$) &rarr; <strong>Blood-red (khooni laal)</strong> colour. Prussian blue NAHI banta!</p><p><strong>Excess Na fusion:</strong> $\\ce{NaSCN + 2Na -> NaCN + Na2S}$. Thiocyanate toot jaata hai, isliye ab blood-red NAHI aata — balki N (Prussian blue) aur S (violet) ke <strong>alag-alag normal tests</strong> milte hain.</p>",
+      "yaadRakhna": "🔥 JM 2025 direct trap: N+S saath hon toh Prussian blue nahi, BLOOD RED [Fe(SCN)]2+ aata hai; excess Na use karne par NaSCN toot jaata hai."
+    },
+    {
+      "id": "poc-07",
+      "chapterId": "ch-qualitative",
+      "topic": "Lassaigne Test - Halogens and HNO3 Boiling",
+      "type": "trap",
+      "prompt": "Halogen test mein AgNO3 daalne se PEHLE SFE ko HNO3 ke saath kyun boil karte hain? AgCl, AgBr, AgI ke colour, aq. NH3 solubility aur AgF ka kya hota hai?",
+      "hint": "Interfering AgCN / Ag2S removal + Ksp order",
+      "answerHtml": "<p><strong>HNO3 Boiling:</strong> Agar N ya S present ho toh $\\ce{NaCN}$ aur $\\ce{Na2S}$ ko udaane ke liye pehle $\\ce{HNO3}$ ke saath boil karte hain:<br/>$\\ce{NaCN + HNO3 -> NaNO3 + HCN ^}$ &nbsp;|&nbsp; $\\ce{Na2S + 2HNO3 -> 2NaNO3 + H2S ^}$.<br/>Warna $\\ce{AgNO3}$ ke saath <strong>$\\ce{AgCN}$ (white ppt)</strong> aur <strong>$\\ce{Ag2S}$ (black ppt)</strong> ban kar interfere karenge!</p><table><thead><tr><th>Halide</th><th>Colour</th><th>Aq. $\\ce{NH3}$ Solubility</th><th>Approx. $K_{sp}$</th></tr></thead><tbody><tr><td>$\\ce{AgCl}$</td><td>Curdy White</td><td>Soluble ($\\ce{[Ag(NH3)2]+}$)</td><td>$\\sim 10^{-10}$</td></tr><tr><td>$\\ce{AgBr}$</td><td>Pale Yellow</td><td>Partially / Sparingly soluble</td><td>$\\sim 10^{-13}$</td></tr><tr><td>$\\ce{AgI}$</td><td>Dark Yellow</td><td>Insoluble</td><td>$\\sim 10^{-17}$</td></tr></tbody></table><p><strong>Fluorine ($\\ce{F}$):</strong> Lassaigne + $\\ce{AgNO3}$ se detect NAHI hota kyunki <strong>$\\ce{AgF}$ water-soluble</strong> hai (koi ppt nahi).</p>",
+      "yaadRakhna": "🔥 Boiling with HNO3 decomposes NaCN & Na2S. AgF soluble hone ki wajah se detect nahi hota!"
+    },
+    {
+      "id": "poc-08",
+      "chapterId": "ch-qualitative",
+      "topic": "Layer Test for Bromine and Iodine",
+      "type": "formula",
+      "prompt": "Sodium fusion extract + Cl2 water + CHCl3 (ya CS2/CCl4) daalne par Br- aur I- organic layer ko kaunsa colour dete hain?",
+      "hint": "Cl2 oxidises Br- and I- to Br2 and I2",
+      "answerHtml": "<p>Acidified SFE mein <strong>$\\ce{Cl2}$ water</strong> + <strong>$\\ce{CHCl3}$ / $\\ce{CCl4}$ / $\\ce{CS2}$</strong> daalkar shake karte hain:</p><ul><li><strong>$\\ce{Br-}$ present:</strong> $\\ce{Cl2 + 2Br- -> 2Cl- + Br2}$ &rarr; Organic layer becomes <strong>Orange / Brown</strong>.</li><li><strong>$\\ce{I-}$ present:</strong> $\\ce{Cl2 + 2I- -> 2Cl- + I2}$ &rarr; Organic layer becomes <strong>Violet / Purple</strong>.</li></ul>",
+      "yaadRakhna": "🔥 JM 22 Jan 2026 combo: Violet CHCl3 layer -> confirm Iodine -> Carius mein AgI (M = 235) use karo!"
+    },
+    {
+      "id": "poc-09",
+      "chapterId": "ch-qualitative",
+      "topic": "Lassaigne Test - Phosphorus",
+      "type": "formula",
+      "prompt": "Organic compound mein Phosphorus kaise detect karte hain? Canary yellow precipitate ka exact formula aur Mo ka oxidation state batao.",
+      "hint": "Na2O2 fusion -> HNO3 -> Ammonium molybdate -> 3-4-12-3",
+      "answerHtml": "<p>Compound ko oxidising agent <strong>$\\ce{Na2O2}$</strong> ke saath heat karke phosphate ($\\ce{Na3PO4}$) banate hain, phir $\\ce{HNO3}$ ke saath boil karke <strong>ammonium molybdate</strong> ($\\ce{(NH4)2MoO4}$) daalte hain:</p><p>$\\ce{Na3PO4 + 3HNO3 -> H3PO4 + 3NaNO3}$<br/>$\\ce{H3PO4 + 12(NH4)2MoO4 + 21HNO3 -> (NH4)3PO4.12MoO3 v + 21NH4NO3 + 12H2O}$</p><p><strong>Precipitate:</strong> <strong>Canary yellow</strong> ammonium phosphomolybdate, $\\ce{(NH4)3PO4.12MoO3}$ (Molar mass = <strong>1877</strong>; <strong>Mo = $+6$</strong>).</p><p><strong>Formula Trick:</strong> <code>3 - 4 - 12 - 3</code> &rarr; $3 \\times 4 = 12$, shuru 3 se, end 3 par.</p>",
+      "yaadRakhna": "⚡ Canary yellow = (NH4)3PO4.12MoO3 (M = 1877, Mo oxidation state = +6)."
+    },
+    {
+      "id": "poc-10",
+      "chapterId": "ch-quantitative",
+      "topic": "Liebig Method - Carbon, Hydrogen and Oxygen Estimation",
+      "type": "formula",
+      "prompt": "Liebig combustion method mein H2O aur CO2 kaun absorb karta hai? %C, %H aur %O ke exact formulas batao.",
+      "hint": "Anhydrous CaCl2 for H2O, KOH for CO2, %O by difference",
+      "answerHtml": "<p>Known mass $m$ (g) of organic compound ko $\\ce{CuO}$ + dry $\\ce{O2}$ mein burn karte hain. <strong>Anhydrous $\\ce{CaCl2}$</strong> U-tube $\\ce{H2O}$ ($m_1$) absorb karta hai aur <strong>conc. $\\ce{KOH}$</strong> tube $\\ce{CO2}$ ($m_2$) absorb karta hai:</p><p>$$\\text{\\% C} = \\frac{12}{44} \\times \\frac{m_{\\ce{CO2}}}{m} \\times 100 \\qquad \\text{\\% H} = \\frac{2}{18} \\times \\frac{m_{\\ce{H2O}}}{m} \\times 100$$</p><p>$$\\text{\\% O} = 100 - (\\text{\\% C} + \\text{\\% H} + \\text{other elements})$$</p>",
+      "yaadRakhna": "🔥 JM 2026 fav: Tube order yaad rakho — pehle CaCl2 (H2O), baad mein KOH (CO2). %O hamesha 100 se minus karke nikalta hai!"
+    },
+    {
+      "id": "poc-11",
+      "chapterId": "ch-quantitative",
+      "topic": "Carius Method - Halogens",
+      "type": "formula",
+      "prompt": "Carius method se Cl, Br, I ka percentage kaise nikalte hain? Reagent aur AgCl, AgBr, AgI ke molar masses batao.",
+      "hint": "Fuming HNO3 + AgNO3 in Carius tube",
+      "answerHtml": "<p>Organic compound ($m$ g) ko sealed Carius tube mein <strong>fuming $\\ce{HNO3}$ + $\\ce{AgNO3}$</strong> ke saath heat karte hain &rarr; $\\ce{AgX}$ ppt ($m_1$ g):</p><p>$$\\text{\\% X} = \\frac{\\text{Atomic mass of X}}{M(\\ce{AgX})} \\times \\frac{m_{\\ce{AgX}}}{m} \\times 100$$</p><ul><li><strong>Cl:</strong> $\\frac{35.5}{143.5}$ ($\\ce{Ag}=108, \\ce{Cl}=35.5$)</li><li><strong>Br:</strong> $\\frac{80}{188}$ ($\\ce{Br}=80$)</li><li><strong>I:</strong> $\\frac{127}{235}$ ($\\ce{I}=127$)</li></ul>",
+      "yaadRakhna": "🔥 JM 2025/2026 numericals: AgCl=143.5, AgBr=188, AgI=235 rat lo! Output unit (x 10^-1 %) dhyan se padhna."
+    },
+    {
+      "id": "poc-12",
+      "chapterId": "ch-quantitative",
+      "topic": "Carius Method - Sulphur",
+      "type": "formula",
+      "prompt": "Carius method se Sulphur estimate karne ka reagent, precipitate aur exact %S formula batao.",
+      "hint": "Fuming HNO3 -> H2SO4 + BaCl2 -> BaSO4 (233)",
+      "answerHtml": "<p>Compound ($m$ g) ko <strong>fuming $\\ce{HNO3}$</strong> (ya $\\ce{Na2O2}$) ke saath heat karke $\\ce{H2SO4}$ banate hain, phir excess <strong>$\\ce{BaCl2}$</strong> daalte hain &rarr; white <strong>$\\ce{BaSO4}$</strong> ppt ($m_1$ g):</p><p>$$\\text{\\% S} = \\frac{32}{233} \\times \\frac{m_{\\ce{BaSO4}}}{m} \\times 100$$</p><p>($\\ce{Ba}=137, \\ce{S}=32, \\ce{O4}=64 \\Rightarrow M(\\ce{BaSO4}) = 233$)</p>",
+      "yaadRakhna": "🔥 JM 5 Apr 2026 trap: Agar question khud M(BaSO4) = 231 de de, toh 233 ki jagah given value (231) hi use karo!"
+    },
+    {
+      "id": "poc-13",
+      "chapterId": "ch-quantitative",
+      "topic": "Carius Method - Phosphorus",
+      "type": "formula",
+      "prompt": "Phosphorus estimation ke dono Carius formulas batao — Mg2P2O7 (magnesium pyrophosphate) aur ammonium phosphomolybdate dono ke liye.",
+      "hint": "62/222 vs 31/1877",
+      "answerHtml": "<p>Fuming $\\ce{HNO3}$ se P ko $\\ce{H3PO4}$ mein oxidise karte hain, phir 2 tareeke hain:</p><ol><li><strong>Magnesia mixture ($\\ce{MgSO4 + NH4Cl + NH4OH}$) + ignition &rarr; $\\ce{Mg2P2O7}$ ($M = 222$, 2 P = 62):</strong>$$\\text{\\% P} = \\frac{62}{222} \\times \\frac{m_{\\ce{Mg2P2O7}}}{m} \\times 100$$</li><li><strong>Ammonium molybdate &rarr; $\\ce{(NH4)3PO4.12MoO3}$ ($M = 1877$, 1 P = 31):</strong>$$\\text{\\% P} = \\frac{31}{1877} \\times \\frac{m_{\\text{ppt}}}{m} \\times 100$$</li></ol>",
+      "yaadRakhna": "🔥 JM 21 Jan 2026 direct Q: Mg2P2O7 mein 2 P atoms hote hain (62/222), 31/222 mat kar dena!"
+    },
+    {
+      "id": "poc-14",
+      "chapterId": "ch-quantitative",
+      "topic": "Dumas Method - Nitrogen Estimation",
+      "type": "process",
+      "prompt": "Dumas method mein N2 gas kaise collect hoti hai, KOH ka kya role hai, aur moist N2 se %N nikalne ka 2-step pipeline batao.",
+      "hint": "CuO -> CO2 absorbed by KOH -> P_dry = P - aq. tension -> V_STP",
+      "answerHtml": "<p>Compound + $\\ce{CuO}$ (in $\\ce{CO2}$ atmosphere) &rarr; $\\ce{CO2 + H2O + N2}$ (traces of $\\ce{NO_x}$ reduced to $\\ce{N2}$ by copper gauze). Mixture ko <strong>aq. $\\ce{KOH}$</strong> ke upar collect karte hain jo $\\ce{CO2}$ absorb kar leta hai &rarr; upar <strong>moist $\\ce{N2}$</strong> collect hoti hai.</p><p><strong>Step 1 (Dry pressure &amp; STP volume):</strong></p><p>$$P_1 = P_{\\text{total}} - \\text{Aqueous Tension}, \\qquad V_{\\text{STP}} = \\frac{P_1 V_1 \\times 273}{760 \\times T_1}$$</p><p><strong>Step 2 (Percentage of N):</strong></p><p>$$\\text{\\% N} = \\frac{28}{22400} \\times \\frac{V_{\\text{STP}}\\text{ (mL)}}{m} \\times 100 = \\frac{28 \\times V_{\\text{STP}}}{224 \\times m}$$</p>",
+      "yaadRakhna": "🔥 2025-26 ka #1 numerical! Aqueous tension (usually 15 mm Hg) minus karna bhool gaye toh -1 pakka."
+    },
+    {
+      "id": "poc-15",
+      "chapterId": "ch-quantitative",
+      "topic": "Kjeldahl Method - Principle and Formula",
+      "type": "process",
+      "prompt": "Kjeldahl method ka catalyst kaunsa hai, N kis compound mein convert hota hai, aur direct + back-titration %N formulas kya hain?",
+      "hint": "Conc. H2SO4 + CuSO4 catalyst -> (NH4)2SO4 -> NH3 -> 1.4*N*V/m",
+      "answerHtml": "<p>Organic compound ($m$ g) + <strong>conc. $\\ce{H2SO4}$</strong> + <strong>$\\ce{CuSO4}$ catalyst</strong> (with $\\ce{K2SO4}$ to raise b.p.) &rarr; <strong>$\\ce{(NH4)2SO4}$</strong>. Phir excess $\\ce{NaOH}$ daalkar $\\ce{NH3}$ gas liberate karke standard $\\ce{H2SO4}$ mein absorb karte hain.</p><p><strong>Direct neutralization (when acid consumed = $V$ mL of normality $N$):</strong></p><p>$$\\text{\\% N} = \\frac{1.4 \\times N_{\\text{acid}} \\times V_{\\text{mL}}}{m} = \\frac{1.4 \\times (M \\times n_f) \\times V_{\\text{mL}}}{m}$$</p><p><strong>Back-titration (NCERT exact):</strong> $V$ mL of $M$ molar $\\ce{H2SO4}$ taken, excess neutralized by $V_1$ mL of $M$ molar $\\ce{NaOH}$:</p><p>$$\\text{\\% N} = \\frac{1.4 \\times M \\times 2\\left(V - \\frac{V_1}{2}\\right)}{m}$$</p>",
+      "yaadRakhna": "🔥 Sabse bada -1 trap: H2SO4 dibasic hai (n_f = 2)! 1 M H2SO4 = 2 N H2SO4. Molarity seedha mat daal dena!"
+    },
+    {
+      "id": "poc-16",
+      "chapterId": "ch-quantitative",
+      "topic": "Kjeldahl Method - Exceptions and Dumas Comparison",
+      "type": "trap",
+      "prompt": "Kaunse compounds Kjeldahl's method se estimate NAHI ho sakte, aur Dumas vs Kjeldahl mein NTA kaunsa Statement trap maarta hai?",
+      "hint": "Nitro, nitroso, azo, azoxy, pyridine/quinoline (ring N)",
+      "answerHtml": "<p><strong>Kjeldahl NOT applicable to:</strong></p><ul><li><strong>Nitro ($\\ce{-NO2}$)</strong> &amp; <strong>Nitroso ($\\ce{-NO}$)</strong> compounds</li><li><strong>Azo ($\\ce{-N=N-}$)</strong> &amp; <strong>Azoxy</strong> compounds</li><li><strong>Nitrogen present in a ring</strong> (e.g., <strong>Pyridine, Quinoline</strong>)</li></ul><p><strong>Reason:</strong> Inka N conc. $\\ce{H2SO4}$ digestion se $\\ce{(NH4)2SO4}$ mein convert nahi hota. (Dumas method <strong>sabhi</strong> N-compounds par kaam karta hai.)</p><p><strong>Dumas vs Kjeldahl Trap:</strong> $\\ce{(NH4)2SO4}$ banana <strong>Kjeldahl</strong> hai; $\\ce{N2}$ gas collect karna <strong>Dumas</strong> hai.</p>",
+      "yaadRakhna": "🔥 JM 24 Jan 2025 trap: Dumas converts N -> N2 gas; Kjeldahl converts N -> (NH4)2SO4 (fails for nitro, azo, ring-N)."
+    },
+    {
+      "id": "poc-17",
+      "chapterId": "ch-functional",
+      "topic": "Victor Meyer Test (Alcohols)",
+      "type": "process",
+      "prompt": "Victor Meyer test ka exact 4-reagent sequence, 1 deg / 2 deg / 3 deg intermediates ke naam aur final colours (RBC) batao.",
+      "hint": "Red P+I2 -> AgNO2 -> HNO2 -> Alkali; Nitrolic acid / Pseudonitrol",
+      "answerHtml": "<p>1&deg;, 2&deg;, 3&deg; <strong>alcohols</strong> (and alkyl iodides / nitroalkanes) ko distinguish karta hai:</p><svg viewBox=\"0 0 600 175\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:600px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0;\"><style>text{font-family:sans-serif;fill:#0f172a;font-size:11.5px;font-weight:600;}.sub{font-size:10px;font-weight:500;fill:#334155;}.b{fill:#f8fafc;stroke:#1e293b;stroke-width:1.4;rx:5;}.r{fill:#fee2e2;stroke:#b91c1c;stroke-width:1.5;rx:5;}.bl{fill:#dbeafe;stroke:#1d4ed8;stroke-width:1.5;rx:5;}.c{fill:#f1f5f9;stroke:#475569;stroke-width:1.5;rx:5;}</style><text x=\"300\" y=\"20\" text-anchor=\"middle\">Victor Meyer Sequence: Red P+I2 -> AgNO2 -> HNO2 -> Alkali (RBC 1-2-3)</text><rect x=\"15\" y=\"34\" width=\"90\" height=\"36\" class=\"b\"/><text x=\"60\" y=\"56\" text-anchor=\"middle\">1 deg ROH</text><rect x=\"125\" y=\"34\" width=\"110\" height=\"36\" class=\"b\"/><text x=\"180\" y=\"56\" text-anchor=\"middle\">RCH2NO2</text><rect x=\"255\" y=\"34\" width=\"150\" height=\"36\" class=\"b\"/><text x=\"330\" y=\"50\" text-anchor=\"middle\">Nitrolic Acid</text><text x=\"330\" y=\"64\" text-anchor=\"middle\" class=\"sub\">RC(NO2)=NOH</text><rect x=\"425\" y=\"34\" width=\"160\" height=\"36\" class=\"r\"/><text x=\"505\" y=\"56\" text-anchor=\"middle\">RED (Alk. salt)</text><rect x=\"15\" y=\"80\" width=\"90\" height=\"36\" class=\"b\"/><text x=\"60\" y=\"102\" text-anchor=\"middle\">2 deg ROH</text><rect x=\"125\" y=\"80\" width=\"110\" height=\"36\" class=\"b\"/><text x=\"180\" y=\"102\" text-anchor=\"middle\">R2CHNO2</text><rect x=\"255\" y=\"80\" width=\"150\" height=\"36\" class=\"b\"/><text x=\"330\" y=\"96\" text-anchor=\"middle\">Pseudonitrol</text><text x=\"330\" y=\"110\" text-anchor=\"middle\" class=\"sub\">R2C(NO2)(NO)</text><rect x=\"425\" y=\"80\" width=\"160\" height=\"36\" class=\"bl\"/><text x=\"505\" y=\"102\" text-anchor=\"middle\">BLUE (No H for base)</text><rect x=\"15\" y=\"126\" width=\"90\" height=\"36\" class=\"b\"/><text x=\"60\" y=\"148\" text-anchor=\"middle\">3 deg ROH</text><rect x=\"125\" y=\"126\" width=\"110\" height=\"36\" class=\"b\"/><text x=\"180\" y=\"148\" text-anchor=\"middle\">R3C-NO2</text><rect x=\"255\" y=\"126\" width=\"150\" height=\"36\" class=\"b\"/><text x=\"330\" y=\"148\" text-anchor=\"middle\">No alpha-H -> No Rxn</text><rect x=\"425\" y=\"126\" width=\"160\" height=\"36\" class=\"c\"/><text x=\"505\" y=\"148\" text-anchor=\"middle\">COLOURLESS</text></svg><ul><li><strong>1&deg; Alcohol:</strong> $\\ce{RCH2NO2}$ + $\\ce{HNO2}$ &rarr; <strong>Nitrolic acid</strong> ($\\ce{RC(NO2)=NOH}$) + Alkali &rarr; <strong>Red</strong> (acidic $\\ce{-OH}$ salt).</li><li><strong>2&deg; Alcohol:</strong> $\\ce{R2CHNO2}$ + $\\ce{HNO2}$ &rarr; <strong>Pseudonitrol</strong> ($\\ce{R2C(NO)(NO2)}$) &rarr; <strong>Blue</strong> (insoluble in alkali, no acidic H).</li><li><strong>3&deg; Alcohol:</strong> $\\ce{R3C-NO2}$ has no $\\alpha$-H &rarr; No reaction with $\\ce{HNO2}$ &rarr; <strong>Colourless</strong>.</li></ul>",
+      "yaadRakhna": "🔥 Mnemonic: RBC 1-2-3 (1° Red, 2° Blue, 3° Colourless). 1° = Nitrolic acid, 2° = Pseudonitrol!"
+    },
+    {
+      "id": "poc-18",
+      "chapterId": "ch-functional",
+      "topic": "Lucas Test and Ceric Ammonium Nitrate (CAN) Test",
+      "type": "formula",
+      "prompt": "Alcohols ke liye Lucas reagent aur Ceric Ammonium Nitrate (CAN) test ka reagent, complex aur observation batao.",
+      "hint": "Conc. HCl + anhyd. ZnCl2 vs (NH4)2[Ce(NO3)6]",
+      "answerHtml": "<ul><li><strong>Lucas Test</strong> (conc. $\\ce{HCl}$ + anhyd. $\\ce{ZnCl2}$): Carbocation stability ($\\ce{S_N1}$) par based:<br/><strong>3&deg; / Benzyl / Allyl alcohol:</strong> Immediate turbidity &nbsp;|&nbsp; <strong>2&deg;:</strong> 5&ndash;10 min &nbsp;|&nbsp; <strong>1&deg;:</strong> No turbidity at room temp (only on heating).</li><li><strong>CAN Test</strong> (Ceric Ammonium Nitrate, $\\ce{(NH4)2[Ce(NO3)6]}$):<br/>Alcoholic $\\ce{-OH}$ (including Serine) ke saath <strong>Red / Wine-red colour</strong> deta hai:<br/>$\\ce{(NH4)2[Ce(NO3)6] + 3ROH -> [Ce(NO3)4(ROH)3] (Red) + 2NH4NO3}$</li></ul>",
+      "yaadRakhna": "🔥 JM 2026: CAN test = Red colour for alcohols (Serine positive, Tyrosine phenolic OH -> neutral FeCl3)."
+    },
+    {
+      "id": "poc-19",
+      "chapterId": "ch-functional",
+      "topic": "Neutral FeCl3 Test (Phenols and Enols)",
+      "type": "formula",
+      "prompt": "Neutral FeCl3 test kaunse functional groups dete hain aur kya complex/colour banta hai?",
+      "hint": "Phenolic -OH (and enols) -> [Fe(OPh)6]3- Violet",
+      "answerHtml": "<p><strong>Positive for:</strong> Phenols (e.g., phenol, catechol, <strong>Tyrosine</strong>) aur enols (e.g., acetylacetone).</p><p>$\\ce{6PhOH + FeCl3 -> [Fe(OPh)6]^{3-} (Violet) + 3H+ + 3HCl}$</p><p>Aliphatic alcohols (like ethanol, serine) yeh test <strong>NAHI</strong> dete.</p>",
+      "yaadRakhna": "🔥 JM 6 & 8 Apr 2026: Tyrosine (phenolic -OH) gives violet complex with neutral FeCl3; ethanol/serine do NOT."
+    },
+    {
+      "id": "poc-20",
+      "chapterId": "ch-functional",
+      "topic": "Phthalein Dye Test (Phenolphthalein)",
+      "type": "trap",
+      "prompt": "Phthalein dye test mein phenol + phthalic anhydride se kya banta hai, aur thoda NaOH vs EXCESS NaOH daalne par colour kaise badalta hai?",
+      "hint": "Colourless -> Pink (little NaOH) -> Colourless (excess NaOH!)",
+      "answerHtml": "<p>2 mol Phenol + Phthalic anhydride $\\xrightarrow{\\text{conc. }\\ce{H2SO4},\\,\\Delta}$ <strong>Phenolphthalein</strong> (<strong>Colourless</strong> lactone form).</p><ul><li><strong>Little dil. $\\ce{NaOH}$:</strong> Ring opens to quinonoid dianion &rarr; <strong>Pink / Deep red</strong> colour.</li><li><strong>Excess strong $\\ce{NaOH}$:</strong> $\\ce{OH-}$ attacks central carbon (loss of quinonoid conjugation) &rarr; becomes <strong>Colourless again</strong>!</li></ul>",
+      "yaadRakhna": "🔥 4 Apr 2026 live PYQ trap: Phenolphthalein = Colourless -> little NaOH (Pink) -> EXCESS NaOH (Colourless again)!"
+    },
+    {
+      "id": "poc-21",
+      "chapterId": "ch-functional",
+      "topic": "Liebermann Nitroso Test (Phenols)",
+      "type": "process",
+      "prompt": "Liebermann's nitroso test kaunse phenols dete hain, reagent kya hai, aur exact colour progression (acid -> water -> NaOH) kya hota hai?",
+      "hint": "Free para position + NaNO2/conc. H2SO4 -> Deep blue -> Red -> Deep blue",
+      "answerHtml": "<p><strong>Condition:</strong> Phenols with a <strong>free para position</strong> (e.g., phenol, o-cresol; <em>p-cresol fails</em>).</p><p><strong>Reagent:</strong> $\\ce{NaNO2 + conc. H2SO4}$ (generates $\\ce{NO+}$).</p><ol><li>Phenol + $\\ce{NO+}$ &rarr; <em>p</em>-nitrosophenol $\\rightleftharpoons$ <strong>yellow</strong> quinone monoxime (tautomer).</li><li>Condenses with 2nd phenol in conc. $\\ce{H2SO4}$ &rarr; <strong>Deep Blue / Green</strong> indophenol.</li><li><strong>Dilute with water:</strong> Turns <strong>Red</strong>.</li><li><strong>Add aq. $\\ce{NaOH}$:</strong> Turns back to <strong>Deep Blue</strong> (sodium salt of indophenol).</li></ol>",
+      "yaadRakhna": "⚡ Sequence yaad rakho: Deep Blue (H2SO4) -> Red (H2O) -> Deep Blue (NaOH). Free para position mandatory!"
+    },
+    {
+      "id": "poc-22",
+      "chapterId": "ch-functional",
+      "topic": "Tests for Unsaturation (Baeyer and Bromine Water)",
+      "type": "formula",
+      "prompt": "Unsaturation (alkene/alkyne) detect karne ke liye Baeyer's test aur Bromine water test mein kya observations aate hain? Phenol ka Br2 water exception kya hai?",
+      "hint": "Cold dil. alk. KMnO4 vs Br2/H2O (cinnamic vs benzoic acid)",
+      "answerHtml": "<ul><li><strong>Baeyer's Test (cold, dil. alkaline $\\ce{KMnO4}$):</strong> Pink/purple colour <strong>discharges</strong> (forms brown $\\ce{MnO2}$ ppt + vicinal diol). Benzene ring does NOT give it.</li><li><strong>Bromine Water ($\\ce{Br2/H2O}$ or $\\ce{Br2/CCl4}$):</strong> Reddish-brown colour <strong>decolourises</strong> for alkenes/alkynes (e.g., <strong>Cinnamic acid</strong> positive, <strong>Benzoic acid</strong> negative).</li><li><strong>Phenol &amp; Aniline with $\\ce{Br2/H2O}$:</strong> Give <strong>white precipitate</strong> of 2,4,6-tribromophenol / 2,4,6-tribromoaniline.</li></ul>",
+      "yaadRakhna": "🔥 Cinnamic acid (Ph-CH=CH-COOH) vs Benzoic acid -> Br2 water / Baeyer's test se distinguish hota hai!"
+    },
+    {
+      "id": "poc-23",
+      "chapterId": "ch-functional",
+      "topic": "Tollens Test and Cyclic Hemiacetal Trap",
+      "type": "trap",
+      "prompt": "Tollens' reagent kya hota hai, kaunse compounds silver mirror dete hain, aur 2-hydroxytetrahydrofuran positive kyun deta hai?",
+      "hint": "Ammoniacal AgNO3 -> Aldehydes, HCOOH, alpha-hydroxy ketones, hemiacetals",
+      "answerHtml": "<p><strong>Reagent:</strong> Ammoniacal $\\ce{AgNO3}$, i.e., $\\ce{[Ag(NH3)2]+ OH-}$ &rarr; oxidises $\\ce{-CHO}$ to $\\ce{-COO-}$ and deposits <strong>Silver Mirror ($\\ce{Ag v}$)</strong>.</p><p><strong>Positive:</strong> All aliphatic &amp; aromatic aldehydes, <strong>formic acid ($\\ce{HCOOH}$)</strong>, $\\alpha$-hydroxy ketones (like fructose via enediol tautomerism), terminal alkynes (white ppt, NOT silver mirror), and <strong>cyclic hemiacetals</strong>.</p><p><strong>JM 2026 Trap:</strong> <strong>2-hydroxytetrahydrofuran</strong> ek cyclic hemiacetal hai jo water mein khul kar open-chain 4-hydroxybutanal (aldehyde) banata hai &rarr; <strong>Positive Tollens!</strong> (2-methoxy-THF acetal hai &rarr; Negative.)</p>",
+      "yaadRakhna": "🔥 JM 24 Jan 2026: 2-hydroxytetrahydrofuran (hemiacetal) = Positive Tollens; acetal/ether = Negative!"
+    },
+    {
+      "id": "poc-24",
+      "chapterId": "ch-functional",
+      "topic": "Fehling, Benedict, Schiff and 2,4-DNP Tests",
+      "type": "formula",
+      "prompt": "Carbonyls ke liye 2,4-DNP, Schiff, Fehling aur Benedict tests ka exact reagent, colour aur aromatic aldehyde exception batao.",
+      "hint": "Fehling = Rochelle salt (aliphatic only); Benedict = sodium citrate; 2,4-DNP = all aldehydes & ketones",
+      "answerHtml": "<table><thead><tr><th>Test</th><th>Reagent</th><th>Positive For</th><th>Observation</th></tr></thead><tbody><tr><td><strong>2,4-DNP (Brady)</strong></td><td>2,4-dinitrophenylhydrazine</td><td>ALL aldehydes &amp; ketones</td><td>Yellow / Orange / Red ppt</td></tr><tr><td><strong>Fehling's</strong></td><td>A: aq. $\\ce{CuSO4}$ + B: alk. <strong>Rochelle salt</strong> (Na-K tartrate)</td><td>Aliphatic aldehydes &amp; reducing sugars (<strong>NOT benzaldehyde!</strong>)</td><td>Reddish-brown ppt ($\\ce{Cu2O}$)</td></tr><tr><td><strong>Benedict's</strong></td><td>$\\ce{CuSO4}$ + $\\ce{Na2CO3}$ + <strong>Sodium citrate</strong></td><td>Aliphatic aldehydes &amp; reducing sugars (NOT aromatic)</td><td>Red / Orange-red ppt ($\\ce{Cu2O}$)</td></tr><tr><td><strong>Schiff's</strong></td><td>Rosaniline HCl decolourised by $\\ce{SO2}$</td><td>Aldehydes</td><td>Pink / Magenta colour restored</td></tr></tbody></table>",
+      "yaadRakhna": "🔥 Benzaldehyde Tollens deta hai, par Fehling/Benedict NAHI deta! Fehling = Rochelle salt, Benedict = Sodium citrate."
+    },
+    {
+      "id": "poc-25",
+      "chapterId": "ch-functional",
+      "topic": "Iodoform Test (Haloform)",
+      "type": "formula",
+      "prompt": "Iodoform test ($\\ce{I2 + NaOH}$) kaunse structural units dete hain aur kya observation aata hai?",
+      "hint": "CH3-CO- or CH3-CH(OH)- -> Yellow ppt of CHI3",
+      "answerHtml": "<p><strong>Reagent:</strong> $\\ce{I2 + NaOH}$ (or $\\ce{NaOI}$) &rarr; <strong>Yellow ppt of $\\ce{CHI3}$</strong> (antiseptic smell).</p><p><strong>Positive units:</strong></p><ul><li>Methyl ketones ($\\ce{CH3-CO-R}$) &amp; Acetaldehyde ($\\ce{CH3CHO}$).</li><li>Secondary alcohols with $\\ce{CH3-CH(OH)-R}$ &amp; Ethanol ($\\ce{CH3CH2OH}$).</li></ul><p><strong>Trap:</strong> Esters/acids/amides like $\\ce{CH3COOH}$, $\\ce{CH3COOC2H5}$ (acid part) do NOT give iodoform because leaving group prevents enolate halogenation (note: ethyl ester hydrolyses to ethanol which can react on strong heating, but pure $\\ce{CH3COCl}$/$\\ce{CH3COOH}$ fail).</p>",
+      "yaadRakhna": "🔥 JM 28 Jan 2026: Ph-CH2-CO-CH3 positive iodoform; Ph-CO-CH2-CH3 negative!"
+    },
+    {
+      "id": "poc-26",
+      "chapterId": "ch-functional",
+      "topic": "Sodium Bicarbonate (NaHCO3) Test",
+      "type": "formula",
+      "prompt": "NaHCO3 test mein kaunse compounds brisk effervescence dete hain? Phenol vs Picric acid ka kya scene hai?",
+      "hint": "Stronger acid than H2CO3 -> CO2 gas",
+      "answerHtml": "<p>Woh acids jo $\\ce{H2CO3}$ ($pK_a \\approx 6.3$) se <strong>stronger</strong> hain, aq. $\\ce{NaHCO3}$ ke saath <strong>brisk effervescence of $\\ce{CO2}$</strong> dete hain:</p><ul><li><strong>Positive:</strong> All carboxylic acids ($\\ce{RCOOH}$), sulphonic acids ($\\ce{RSO3H}$), 2,4-dinitrophenol, <strong>Picric acid</strong> (2,4,6-trinitrophenol), squaric acid.</li><li><strong>Negative:</strong> Simple <strong>Phenol</strong> ($pK_a \\approx 10$), alcohols, nitrophenol (mono).</li></ul>",
+      "yaadRakhna": "⚡ Carboxylic acid vs Phenol separate karna ho toh aq. NaHCO3 best reagent hai (only RCOOH dissolves & fizzes)."
+    },
+    {
+      "id": "poc-27",
+      "chapterId": "ch-functional",
+      "topic": "Hinsberg Test (1, 2, 3 Degree Amines)",
+      "type": "process",
+      "prompt": "Hinsberg reagent ka formula kya hai, aur 1 deg, 2 deg, 3 deg amines ko alkali solubility se kaise distinguish karte hain?",
+      "hint": "PhSO2Cl -> 1 deg soluble in KOH, 2 deg insoluble ppt, 3 deg no rxn",
+      "answerHtml": "<p><strong>Hinsberg Reagent:</strong> Benzenesulphonyl chloride ($\\ce{C6H5SO2Cl}$).</p><ul><li><strong>1&deg; Amine ($\\ce{RNH2}$):</strong> Forms $\\ce{C6H5SO2-NH-R}$ (has strongly acidic N&ndash;H) &rarr; <strong>Soluble in aq. $\\ce{KOH}$</strong>.</li><li><strong>2&deg; Amine ($\\ce{R2NH}$):</strong> Forms $\\ce{C6H5SO2-NR2}$ (no N&ndash;H) &rarr; <strong>Insoluble ppt in aq. $\\ce{KOH}$</strong>.</li><li><strong>3&deg; Amine ($\\ce{R3N}$):</strong> <strong>No reaction</strong> with $\\ce{PhSO2Cl}$ (remains unreacted; dissolves on adding dil. $\\ce{HCl}$).</li></ul>",
+      "yaadRakhna": "🔥 1° = soluble in KOH, 2° = insoluble in KOH, 3° = no rxn. Lysine (side-chain 1° -NH2) gives Hinsberg!"
+    },
+    {
+      "id": "poc-28",
+      "chapterId": "ch-functional",
+      "topic": "Carbylamine Test (Isocyanide Test)",
+      "type": "formula",
+      "prompt": "Carbylamine test ka reagent, product aur kaunse amines yeh test dete hain?",
+      "hint": "CHCl3 + alc. KOH -> foul-smelling R-NC (1 deg only)",
+      "answerHtml": "<p><strong>Reagent:</strong> $\\ce{CHCl3 + alc. KOH}$ (on heating) &rarr; <strong>Foul-smelling isocyanide ($\\ce{R-NC}$)</strong>.</p><p>$$\\ce{R-NH2 + CHCl3 + 3KOH ->[\\Delta] R-NC + 3KCl + 3H2O}$$</p><p><strong>Positive ONLY for:</strong> <strong>Primary ($1^\\circ$) amines</strong> (both aliphatic like ethylamine AND aromatic like aniline). $2^\\circ$ (e.g., diethylamine, N-methylaniline) and $3^\\circ$ amines fail.</p>",
+      "yaadRakhna": "🔥 JM 7 Apr 2025: Aliphatic + Aromatic dono 1° amines positive dete hain; 2° aur 3° bilkul nahi!"
+    },
+    {
+      "id": "poc-29",
+      "chapterId": "ch-functional",
+      "topic": "Amino Acid Side-Chain Functional Tests",
+      "type": "trap",
+      "prompt": "JM 2026 ke famous amino acid side-chain match-list tests yaad karao: Glutamine, Lysine, Tyrosine, Serine kaunse tests dete hain?",
+      "hint": "Amide -> Hoffmann; 1 deg NH2 -> Hinsberg; Phenolic OH -> FeCl3; Alcoholic OH -> CAN",
+      "answerHtml": "<table><thead><tr><th>Amino Acid</th><th>Side-Chain Group</th><th>Signature Test</th></tr></thead><tbody><tr><td><strong>Glutamine</strong></td><td>$\\ce{-CONH2}$ (Amide)</td><td><strong>Hoffmann bromamide</strong></td></tr><tr><td><strong>Lysine</strong></td><td>$\\ce{-(CH2)4-NH2}$ (1&deg; Amine)</td><td><strong>Hinsberg test</strong></td></tr><tr><td><strong>Tyrosine</strong></td><td>Phenolic $\\ce{-OH}$</td><td><strong>Neutral $\\ce{FeCl3}$</strong> (Violet)</td></tr><tr><td><strong>Serine</strong></td><td>$\\ce{-CH2OH}$ (Alcoholic OH)</td><td><strong>CAN test</strong> (Red)</td></tr></tbody></table>",
+      "yaadRakhna": "🔥 JM 6 & 8 Apr 2026 exact Q! Single-matching mein side-chain functional group dekho, alpha-NH2 nahi!"
+    },
+    {
+      "id": "poc-30",
+      "chapterId": "ch-biomolecules",
+      "topic": "Molisch Test (Carbohydrates)",
+      "type": "formula",
+      "prompt": "Molisch's test kis cheez ka general test hai, reagent kya hai, aur monosaccharide vs di/polysaccharide ki speed kaise differ karti hai?",
+      "hint": "5% alpha-naphthol in ethanol + conc. H2SO4 -> Purple ring",
+      "answerHtml": "<p><strong>General test for ALL carbohydrates.</strong></p><p><strong>Reagent:</strong> <strong>5% $\\alpha$-naphthol in ethanol</strong> (Molisch reagent) + <strong>conc. $\\ce{H2SO4}$</strong> poured slowly along test-tube wall.</p><p><strong>Observation:</strong> <strong>Purple / Violet ring</strong> at the junction of the two liquid layers.</p><ul><li><strong>Monosaccharides:</strong> Fast reaction (immediate purple ring).</li><li><strong>Di- &amp; Polysaccharides:</strong> Slow reaction (need hydrolysis first).</li></ul>",
+      "yaadRakhna": "⚡ Molisch = alpha-naphthol + conc. H2SO4 -> Purple ring at junction (Mono fast, Di/Poly slow)."
+    },
+    {
+      "id": "poc-31",
+      "chapterId": "ch-biomolecules",
+      "topic": "Seliwanoff Test (Ketoses vs Aldoses)",
+      "type": "process",
+      "prompt": "Seliwanoff's test kisse distinguish karta hai, reagent kya hai, aur 2 minute vs 5 minute boiling ka kya rule hai?",
+      "hint": "Resorcinol + conc. HCl -> Fructose (cherry red < 2 min) vs Glucose (slow)",
+      "answerHtml": "<p>Distinguishes <strong>Ketoses (Fructose)</strong> from <strong>Aldoses (Glucose)</strong> (sample should first be reducing for Benedict/Fehling).</p><p><strong>Reagent:</strong> <strong>Resorcinol</strong> (benzene-1,3-diol) in conc. $\\ce{HCl}$.</p><ul><li><strong>Ketose (Fructose):</strong> Boiling within <strong>2 minutes</strong> gives deep <strong>Cherry Red / Red-Orange</strong> colour.</li><li><strong>Aldose (Glucose):</strong> No colour in 2 min; prolonged boiling (<strong>5+ min</strong>) gives faint orange or no colour.</li></ul>",
+      "yaadRakhna": "⚡ Seliwanoff = Resorcinol + HCl -> Ketose (Fructose) fast red (< 2 min)."
+    },
+    {
+      "id": "poc-32",
+      "chapterId": "ch-biomolecules",
+      "topic": "Barfoed Test and Reducing Sugars Trap",
+      "type": "trap",
+      "prompt": "Barfoed's test kiske liye specific hai, aur Benedict/Fehling/Tollens kaunse sugars NAHI dete (non-reducing count trap)?",
+      "hint": "Barfoed = Monosaccharides; Non-reducing = Sucrose, Amylose/Starch, Cellulose",
+      "answerHtml": "<ul><li><strong>Barfoed's Test:</strong> Copper(II) acetate in acetic acid ($\\ce{Cu^{2+} -> Cu2O}$ red ppt) &rarr; distinguishes <strong>Monosaccharides</strong> (fast red ppt) from disaccharides.</li><li><strong>Reducing Sugars (Positive Benedict/Fehling/Tollens):</strong> All monosaccharides (glucose, fructose, ribose, 2-deoxyribose) + disaccharides with free hemiacetal (<strong>Maltose, Lactose</strong>).</li><li><strong>Non-Reducing (Negative):</strong> <strong>Sucrose</strong> (C1&ndash;C2 glycosidic lock), <strong>Amylose / Starch / Cellulose</strong>.</li></ul>",
+      "yaadRakhna": "🔥 Lecture PYQ: Glucose, Maltose, Ribose, 2-Deoxyribose, Lactose = positive Benedict; Sucrose & Amylose = NEGATIVE (count = 2)!"
+    },
+    {
+      "id": "poc-33",
+      "chapterId": "ch-biomolecules",
+      "topic": "Iodine Test for Starch",
+      "type": "formula",
+      "prompt": "Starch iodine ke saath kaunsa colour deta hai aur iska physical reason kya hai?",
+      "hint": "Blue-black due to adsorption/inclusion in amylose helix",
+      "answerHtml": "<p>Starch + $\\ce{I2}$ solution &rarr; <strong>Blue-black colouration</strong>.</p><p><strong>Reason:</strong> Physical <strong>adsorption / trapping of $\\ce{I2}$</strong> molecules inside the helical coil of amylose (not a covalent reaction; colour disappears on heating and reappears on cooling).</p>",
+      "yaadRakhna": "📌 Starch + I2 = Blue-black (adsorption phenomenon)."
+    },
+    {
+      "id": "poc-34",
+      "chapterId": "ch-biomolecules",
+      "topic": "Biuret Test (Peptide Bonds)",
+      "type": "trap",
+      "prompt": "Biuret test ka minimum structural requirement kya hai, reagent/colour kya hai, aur excess CuSO4 kyun nahi daalte?",
+      "hint": "At least TWO -CONH- linkages (Tripeptide / Biuret) -> Violet with NaOH + dil. CuSO4",
+      "answerHtml": "<p><strong>Reagent:</strong> $\\ce{NaOH}$ + 1&ndash;2 drops of dil. <strong>$\\ce{CuSO4}$</strong> &rarr; <strong>Violet / Purple complex</strong> with $\\ce{Cu^{2+}}$.</p><p><strong>Minimum Requirement:</strong> At least <strong>TWO peptide ($\\ce{-CO-NH-}$) linkages</strong>.</p><ul><li><strong>Positive:</strong> Biuret ($\\ce{H2N-CO-NH-CO-NH2}$), <strong>Tripeptides</strong>, Polypeptides, Proteins.</li><li><strong>Negative:</strong> Free amino acids (Glycine), <strong>Dipeptides</strong> (Glycylalanine has only 1 peptide bond!).</li></ul><p><strong>Care:</strong> Excess $\\ce{CuSO4}$ mat daalo, warna blue colour violet ko mask kar dega.</p>",
+      "yaadRakhna": "🔥 Classic count trap: Dipeptide (1 peptide bond) = NEGATIVE Biuret! Tripeptide (2 bonds) & Biuret = POSITIVE."
+    },
+    {
+      "id": "poc-35",
+      "chapterId": "ch-biomolecules",
+      "topic": "Xanthoproteic Test (Aromatic Amino Acids)",
+      "type": "process",
+      "prompt": "Xanthoproteic test kaunse amino acids dete hain, aur conc. HNO3 -> boiling -> cooling + NaOH ka exact 3-colour sequence batao.",
+      "hint": "Aromatic amino acids (Tyrosine, Trp, Phe) -> White -> Yellow -> Orange",
+      "answerHtml": "<p><strong>Specific for:</strong> Proteins containing <strong>aromatic amino acids</strong> (especially <strong>Tyrosine</strong>, Tryptophan, Phenylalanine) via electrophilic nitration ($\\ce{NO2+}$).</p><ol><li>Protein + <strong>conc. $\\ce{HNO3}$</strong> &rarr; <strong>White ppt</strong>.</li><li><strong>Boil</strong> the solution &rarr; turns <strong>Yellow</strong> (nitrated aromatic ring).</li><li><strong>Cool &amp; add alkali ($\\ce{NaOH}$ / $\\ce{NH4OH}$)</strong> &rarr; turns <strong>Orange</strong>.</li></ol>",
+      "yaadRakhna": "⚡ Xanthoproteic colour ladder: White (HNO3) -> Yellow (Boil) -> Orange (Alkali). Only aromatic amino acids!"
+    },
+    {
+      "id": "poc-36",
+      "chapterId": "ch-biomolecules",
+      "topic": "Ninhydrin Test and Proline Exception",
+      "type": "trap",
+      "prompt": "Ninhydrin test kis cheez ke liye hota hai, Ruhemann's purple kya hai, aur Proline ka famous colour exception kya hai?",
+      "hint": "Proteins/alpha-amino acids -> Violet (Ruhemann's purple); Proline (2 deg amine) -> Yellow-Orange",
+      "answerHtml": "<p><strong>Test for:</strong> Proteins &amp; $\\alpha$-amino acids (e.g., <strong>Egg albumin</strong> gives positive; cellulose/starch/PVC negative).</p><ul><li><strong>All 1&deg; $\\alpha$-amino acids &amp; proteins:</strong> Boiled with dil. ninhydrin &rarr; <strong>Violet / Deep blue-purple</strong> (<strong>Ruhemann's purple</strong>).</li><li><strong>Exception &mdash; Proline (and Hydroxyproline):</strong> Has a <strong>2&deg; cyclic amine</strong> group &rarr; gives <strong>Yellow / Yellow-Orange</strong> colour instead of violet!</li></ul>",
+      "yaadRakhna": "🔥 JM 2024: Egg albumin positive Ninhydrin. Sniper trap: Proline (2° amine) gives YELLOW-ORANGE, not violet!"
+    },
+    {
+      "id": "poc-37",
+      "chapterId": "ch-biomolecules",
+      "topic": "Millon Test (Phenolic Proteins)",
+      "type": "formula",
+      "prompt": "Millon's reagent ka exact composition kya hai aur protein solution (tyrosine) ke saath kya colour deta hai?",
+      "hint": "Hg(NO3)2 + Hg2(NO3)2 in HNO3/HNO2 -> Pink/Red",
+      "answerHtml": "<p><strong>Millon's Reagent:</strong> Mixture of <strong>mercuric nitrate $\\ce{Hg(NO3)2}$</strong> ($\\ce{Hg^{2+}}$) + <strong>mercurous nitrate $\\ce{Hg2(NO3)2}$</strong> ($\\ce{Hg+}$) with traces of $\\ce{HNO3}$ &amp; $\\ce{HNO2}$.</p><p><strong>Observation:</strong> Protein containing phenolic group (<strong>Tyrosine</strong>) gives white ppt turning <strong>Pink / Brick-red</strong> on warming.</p>",
+      "yaadRakhna": "📌 Millon's = Hg(NO3)2 + Hg2(NO3)2 -> Pink/Red with phenolic proteins (Tyrosine)."
+    },
+    {
+      "id": "poc-38",
+      "chapterId": "ch-purification",
+      "topic": "Sublimation and Crystallisation",
+      "type": "formula",
+      "prompt": "Solids ke purification ke liye Sublimation aur Crystallisation ka principle aur NCERT examples batao.",
+      "hint": "Solid -> Vapour direct vs differential solubility at hot/room temp",
+      "answerHtml": "<ul><li><strong>Sublimation:</strong> Solid directly vapour mein convert hota hai (no liquid phase). <strong>Examples:</strong> Camphor, Naphthalene, Iodine, $\\ce{NH4Cl}$, Benzoic acid, Anthracene.</li><li><strong>Crystallisation:</strong> Based on <strong>difference in solubilities</strong> of compound and impurity in a suitable solvent (sparingly soluble at room temp, appreciably soluble at high temp).<br/><strong>Examples:</strong> Purification of sugar, potash alum, separating <strong>Sugar + $\\ce{NaCl}$</strong> (dissolve sugar in ethanol; NaCl stays insoluble).</li></ul>",
+      "yaadRakhna": "⚡ Sugar + NaCl -> Ethanol mein crystallisation/differential solubility (like dissolves like)."
+    },
+    {
+      "id": "poc-39",
+      "chapterId": "ch-purification",
+      "topic": "Distillation Types - Master Selection Tree",
+      "type": "process",
+      "prompt": "Simple, Fractional, Reduced-Pressure aur Steam Distillation kab use karte hain? Har ek ka NCERT example aur boiling point rule batao.",
+      "hint": "CHCl3-Aniline, Crude oil, Glycerol-spent lye, Aniline-water",
+      "answerHtml": "<svg viewBox=\"0 0 600 185\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:600px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0;\"><style>text{font-family:sans-serif;fill:#0f172a;font-size:11.5px;font-weight:600;}.sub{font-size:10px;font-weight:500;fill:#334155;}.b{fill:#f8fafc;stroke:#1e293b;stroke-width:1.4;rx:6;}</style><text x=\"300\" y=\"20\" text-anchor=\"middle\">Distillation Decision Tree (NCERT + JEE Main)</text><rect x=\"14\" y=\"34\" width=\"278\" height=\"62\" class=\"b\"/><text x=\"153\" y=\"53\" text-anchor=\"middle\">Simple Distillation (Delta BP &gt; 20-25 C)</text><text x=\"153\" y=\"70\" text-anchor=\"middle\" class=\"sub\">CHCl3 (334 K) + Aniline (457 K)</text><text x=\"153\" y=\"85\" text-anchor=\"middle\" class=\"sub\">Lower BP evaporates &amp; collects first</text><rect x=\"308\" y=\"34\" width=\"278\" height=\"62\" class=\"b\"/><text x=\"447\" y=\"53\" text-anchor=\"middle\">Fractional Distillation (Close BP, &lt; 20 C)</text><text x=\"447\" y=\"70\" text-anchor=\"middle\" class=\"sub\">Crude oil fractions (petrol, diesel)</text><text x=\"447\" y=\"85\" text-anchor=\"middle\" class=\"sub\">Rising vapour richer in LOWER-BP liquid</text><rect x=\"14\" y=\"108\" width=\"278\" height=\"62\" class=\"b\"/><text x=\"153\" y=\"127\" text-anchor=\"middle\">Reduced Pressure (Vacuum)</text><text x=\"153\" y=\"144\" text-anchor=\"middle\" class=\"sub\">High BP + decomposes before/at BP</text><text x=\"153\" y=\"159\" text-anchor=\"middle\" class=\"sub\">Glycerol from spent-lye (soap industry)</text><rect x=\"308\" y=\"108\" width=\"278\" height=\"62\" class=\"b\"/><text x=\"447\" y=\"127\" text-anchor=\"middle\">Steam Distillation</text><text x=\"447\" y=\"144\" text-anchor=\"middle\" class=\"sub\">Steam volatile + IMMISCIBLE in H2O</text><text x=\"447\" y=\"159\" text-anchor=\"middle\" class=\"sub\">Aniline-water, o- vs p-nitrophenol, rose oil</text></svg><ul><li><strong>Simple Distillation:</strong> Sufficient BP difference ($> 20&ndash;25^\\circ\\text{C}$). Example: <strong>Chloroform (334 K) + Aniline (457 K)</strong>.</li><li><strong>Fractional Distillation:</strong> Close BPs ($< 20^\\circ\\text{C}$), uses fractionating column. Example: <strong>Crude oil fractions</strong> (petrol, diesel, kerosene).</li><li><strong>Reduced-Pressure (Vacuum) Distillation:</strong> High-BP liquids that <strong>decompose at or below BP</strong>. Example: <strong>Glycerol from spent-lye</strong> in soap industry.</li><li><strong>Steam Distillation:</strong> <strong>Steam-volatile + water-immiscible</strong> substances. Example: <strong>Aniline&ndash;water</strong>, <em>o</em>-nitrophenol vs <em>p</em>-nitrophenol (intra-H-bonding), rose essence.</li></ul>",
+      "yaadRakhna": "🔥 JM 2024/2025/2026 ka sabse repeated Match List! Charon examples aur 334 K / 457 K rat lo."
+    },
+    {
+      "id": "poc-40",
+      "chapterId": "ch-purification",
+      "topic": "Fractional Distillation - Vapour Enrichment Trap",
+      "type": "trap",
+      "prompt": "Fractional distillation column mein upar uthne wali vapours kis component mein richer hoti hain, aur pehle kaun condense hota hai?",
+      "hint": "Higher BP condenses first; rising vapours richer in LOWER BP",
+      "answerHtml": "<ul><li><strong>Condensation:</strong> Vapours of the <strong>higher-boiling (less volatile)</strong> liquid condense <strong>first</strong> on the fractionating column plates.</li><li><strong>Rising Vapours:</strong> Vapours rising up to the top of the column become progressively richer in the <strong>LOWER-boiling (more volatile)</strong> component!</li></ul>",
+      "yaadRakhna": "🔥 JM 8 Apr 2026 Statement trap: Rising vapours = richer in LOWER-BP component (high-BP bol kar trap karte hain)."
+    },
+    {
+      "id": "poc-41",
+      "chapterId": "ch-purification",
+      "topic": "Steam Distillation - Mechanism and o/p-Nitrophenol",
+      "type": "process",
+      "prompt": "Steam distillation mein mixture 100 C se kam par kyun boil hota hai, aur o-nitrophenol steam-volatile kyun hai?",
+      "hint": "P_total = P1 + P2 = P_atm; intramolecular H-bonding",
+      "answerHtml": "<p>Mixture boils when $P_{\\text{water}} + P_{\\text{organic}} = P_{\\text{atm}}$. Kyunki $P_{\\text{water}} < P_{\\text{atm}}$, organic liquid apne normal BP aur $100^\\circ\\text{C}$ dono se <strong>kam temperature par</strong> boil ho jaata hai.</p><p><strong><em>o</em>-Nitrophenol vs <em>p</em>-Nitrophenol:</strong> <em>o</em>-nitrophenol mein <strong>intramolecular H-bonding</strong> hoti hai (discrete molecules, lower BP &rarr; <strong>steam volatile</strong>), jabki <em>p</em>-nitrophenol mein <strong>intermolecular H-bonding</strong> hoti hai (associated, less volatile).</p>",
+      "yaadRakhna": "⚡ Intra-H-bonding = steam volatile (o-nitrophenol, o-salicylaldehyde); Inter-H-bonding = non-steam-volatile (para)."
+    },
+    {
+      "id": "poc-42",
+      "chapterId": "ch-purification",
+      "topic": "Differential Extraction (Separating Funnel)",
+      "type": "process",
+      "prompt": "Differential extraction ka principle kya hai, aur Chlorobenzene + Aniline + Benzoic acid mixture ko aq. NaOH se shake karne par organic layer mein kya bachta hai?",
+      "hint": "Acid -> water-soluble Na salt; neutral & basic stay in organic layer",
+      "answerHtml": "<p><strong>Principle:</strong> Organic compound aqueous medium mein hai toh use aise <strong>immiscible organic solvent</strong> ke saath shake karte hain jismein compound <strong>zyada soluble</strong> ho.</p><p><strong>Chemically Active Extraction (JM 7 Apr 2025):</strong> Mixture of Chlorobenzene (neutral) + Aniline (basic) + Benzoic acid (acidic) in ethyl acetate, shaken with <strong>aq. $\\ce{NaOH}$</strong>:<br/>Benzoic acid $\\xrightarrow{\\ce{NaOH}}$ $\\ce{PhCOONa}$ (water-soluble &rarr; <strong>aqueous layer</strong>).<br/><strong>Organic layer mein bachta hai:</strong> <strong>Chlorobenzene + Aniline</strong>.</p><p><em>Tip:</em> Benzoic acid + Phenol separate karna ho toh <strong>aq. $\\ce{NaHCO3}$</strong> use karo (only benzoic acid goes to aqueous layer).</p>",
+      "yaadRakhna": "🔥 JM 7 Apr 2025: NaOH sirf acid (benzoic acid) ko aqueous layer mein khinchta hai; neutral + base organic layer mein rehte hain!"
+    },
+    {
+      "id": "poc-43",
+      "chapterId": "ch-purification",
+      "topic": "Chromatography - Classification and Phases",
+      "type": "trap",
+      "prompt": "Adsorption vs Partition chromatography mein Stationary aur Mobile phases kya hote hain? Paper chromatography ka stationary phase trap kya hai?",
+      "hint": "TLC/Column = solid silica/alumina; Paper = WATER trapped in cellulose (NOT paper!)",
+      "answerHtml": "<table><thead><tr><th>Type</th><th>Examples</th><th>Stationary Phase</th><th>Mobile Phase</th></tr></thead><tbody><tr><td><strong>Adsorption</strong></td><td>Column, TLC</td><td><strong>Solid</strong> (Silica gel $\\ce{SiO2}$ or Alumina $\\ce{Al2O3}$)</td><td>Liquid (or gas)</td></tr><tr><td><strong>Partition</strong></td><td>Paper chromatography</td><td><strong>Liquid (Water trapped in cellulose paper)</strong></td><td>Liquid (solvent / mixture)</td></tr></tbody></table>",
+      "yaadRakhna": "🔥 Massive Statement Trap: Paper chromatography ka stationary phase 'paper' NAHI, 'WATER trapped in cellulose paper' hai! TLC ka stationary phase solid silica gel hai, liquid NAHI!"
+    },
+    {
+      "id": "poc-44",
+      "chapterId": "ch-purification",
+      "topic": "Column Chromatography - Adsorption and Elution Order",
+      "type": "process",
+      "prompt": "Column chromatography mein A (top), B (middle), C (bottom) bands bane hain. Adsorption order, elution order aur polarity order batao.",
+      "hint": "Top band = most strongly adsorbed = elutes LAST",
+      "answerHtml": "<svg viewBox=\"0 0 600 205\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:600px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0;\"><style>text{font-family:sans-serif;fill:#0f172a;font-size:11.5px;font-weight:600;}.sub{font-size:10px;font-weight:500;fill:#334155;}</style><text x=\"145\" y=\"20\" text-anchor=\"middle\">Column Chromatography</text><rect x=\"115\" y=\"32\" width=\"60\" height=\"145\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><rect x=\"117\" y=\"45\" width=\"56\" height=\"22\" fill=\"#fca5a5\"/><text x=\"145\" y=\"60\" text-anchor=\"middle\">A (Top)</text><rect x=\"117\" y=\"88\" width=\"56\" height=\"22\" fill=\"#fde68a\"/><text x=\"145\" y=\"103\" text-anchor=\"middle\">B (Mid)</text><rect x=\"117\" y=\"132\" width=\"56\" height=\"22\" fill=\"#93c5fd\"/><text x=\"145\" y=\"147\" text-anchor=\"middle\">C (Bot)</text><text x=\"185\" y=\"60\" class=\"sub\">Max adsorption -> Elutes LAST</text><text x=\"185\" y=\"103\" class=\"sub\">Medium adsorption</text><text x=\"185\" y=\"147\" class=\"sub\">Min adsorption -> Elutes FIRST</text><text x=\"145\" y=\"193\" text-anchor=\"middle\" class=\"sub\">Adsorption order: A &gt; B &gt; C</text><line x1=\"345\" y1=\"20\" x2=\"345\" y2=\"190\" stroke=\"#cbd5e1\" stroke-dasharray=\"4,3\"/><text x=\"475\" y=\"20\" text-anchor=\"middle\">TLC Plate (Rf = x / y)</text><rect x=\"410\" y=\"32\" width=\"100\" height=\"145\" fill=\"#f8fafc\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><line x1=\"410\" y1=\"48\" x2=\"510\" y2=\"48\" stroke=\"#1d4ed8\" stroke-dasharray=\"4,2\" stroke-width=\"1.4\"/><text x=\"516\" y=\"52\" class=\"sub\">Solvent front (y)</text><circle cx=\"460\" cy=\"82\" r=\"7\" fill=\"#2563eb\"/><text x=\"516\" y=\"86\" class=\"sub\">Less polar (High Rf)</text><circle cx=\"460\" cy=\"130\" r=\"7\" fill=\"#dc2626\"/><text x=\"516\" y=\"134\" class=\"sub\">More polar (Low Rf)</text><line x1=\"410\" y1=\"160\" x2=\"510\" y2=\"160\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><text x=\"516\" y=\"164\" class=\"sub\">Baseline (0)</text><text x=\"460\" y=\"193\" text-anchor=\"middle\" class=\"sub\">0 &lt;= Rf &lt;= 1 (always &lt; 1)</text></svg><ul><li><strong>Degree of Adsorption:</strong> $\\mathbf{A > B > C}$ (A sabse pehle top par chipak gaya).</li><li><strong>Elution Order (kaun pehle bahar aayega):</strong> $\\mathbf{C \\text{ first} > B > A \\text{ last}}$ (A ka elution time max).</li><li><strong>Polarity (polar silica/alumina column par):</strong> More polar compound adsorbs more strongly &rarr; $\\mathbf{A > B > C}$.</li></ul>",
+      "yaadRakhna": "🔥 JM 2023/2025 lock: Stronger adsorption -> stays near TOP -> elutes LAST -> LOWER Rf!"
+    },
+    {
+      "id": "poc-45",
+      "chapterId": "ch-purification",
+      "topic": "Thin Layer Chromatography (TLC) and Rf Value",
+      "type": "formula",
+      "prompt": "TLC mein Retardation Factor ($R_f$) ka formula, range, aur compound ki polarity badhne par $R_f$ par kya asar padta hai?",
+      "hint": "Rf = x/y <= 1; More polar -> stronger binding to SiO2 -> LOWER Rf",
+      "answerHtml": "<p>$$R_f = \\frac{\\text{Distance moved by substance from baseline }(x)}{\\text{Distance moved by solvent front from baseline }(y)}$$</p><ul><li><strong>Range:</strong> Always $0 \\le R_f \\le 1$ (practically $< 1$ because $x < y$).</li><li><strong>Polarity Rule (JM 6 Apr 2026):</strong> Polar stationary phase ($\\ce{SiO2}$) par <strong>zyada polar</strong> product (e.g., alkene $\\to$ alcohol) zyada strongly adsorb hota hai &rarr; kam chalta hai &rarr; <strong>$R_f$ DECREASES</strong>!</li><li><strong>Visualising colourless spots:</strong> UV light, $\\ce{I2}$ chamber (brown spots), or Ninhydrin spray (for amino acids).</li></ul>",
+      "yaadRakhna": "🔥 JM 6 Apr 2026: 2-methylpropene (Rf = 0.42) + dil. H2SO4 -> tert-butyl alcohol (more polar) -> Rf drops to 0.12!"
+    },
+    {
+      "id": "poc-46",
+      "chapterId": "ch-purification",
+      "topic": "Distinguishing Classic Organic Pairs",
+      "type": "process",
+      "prompt": "Exam ke 4 classic pairs ko ek-ek single test se kaise distinguish karoge: (1) 1 deg vs 2 deg amine, (2) Aldehyde vs Ketone, (3) Ethanol vs Phenol, (4) Benzoic vs Cinnamic acid?",
+      "hint": "Carbylamine, Tollens, Neutral FeCl3, Br2 water",
+      "answerHtml": "<ul><li><strong>Ethylamine ($1^\\circ$) vs Diethylamine ($2^\\circ$):</strong> <strong>Carbylamine test</strong> ($\\ce{CHCl3 + KOH}$) &rarr; only $1^\\circ$ gives foul smell.</li><li><strong>Acetaldehyde vs Acetone:</strong> <strong>Tollens' test</strong> (ammoniacal $\\ce{AgNO3}$) &rarr; only aldehyde gives silver mirror.</li><li><strong>Ethanol vs Phenol:</strong> <strong>Neutral $\\ce{FeCl3}$</strong> &rarr; only phenol gives violet colour.</li><li><strong>Benzoic acid vs Cinnamic acid ($\\ce{PhCH=CHCOOH}$):</strong> <strong>$\\ce{Br2}$ water</strong> (or Baeyer's test) &rarr; only cinnamic acid decolourises it.</li></ul>",
+      "yaadRakhna": "🔥 Single-matching rule: Agar Phenol + Cinnamic dono options mein hon toh Br2 water Cinnamic ko aur FeCl3 Phenol ko do!"
+    }
+  ]
+}
