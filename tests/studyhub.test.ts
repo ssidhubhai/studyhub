@@ -4365,12 +4365,13 @@ test('progressTracker computes daily KPIs, uniqueSolved, manifest fallback, Chem
   assert.equal(formatTrackerDuration(3660), '1h 1m');
 });
 
-test('sanitizeAttemptForStorage preserves per-question subject inside questionBreakdown', () => {
+test('sanitizeAttemptForStorage preserves top-level and per-question subject inside questionBreakdown', () => {
   const clean = sanitizeAttemptForStorage({
     attemptId: 'att-subj-1',
     testId: 'mock-2026',
     attemptNumber: 1,
     timestamp: '2026-12-31T10:00:00.000Z',
+    subject: 'Organic',
     score: 4,
     maxScore: 4,
     correct: 1,
@@ -4383,6 +4384,7 @@ test('sanitizeAttemptForStorage preserves per-question subject inside questionBr
       { id: 'q1', num: 1, label: 'Q1', subject: 'Physics', section: 'Physics A', status: 'correct', userAnswer: 'A', correctAnswer: 'A' },
     ],
   });
+  assert.equal(clean.subject, 'Organic');
   assert.equal(clean.questionBreakdown?.[0]?.subject, 'Physics');
 });
 

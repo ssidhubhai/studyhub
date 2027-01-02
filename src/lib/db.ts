@@ -247,6 +247,7 @@ export function sanitizeAttemptForStorage(raw: AttemptRecord): AttemptRecord {
     attemptNumber: Math.max(1, Number(raw.attemptNumber) || 1),
     timestamp: raw.timestamp || new Date().toISOString(),
     ...(raw.engine ? { engine: String(raw.engine) } : {}),
+    ...(raw.subject ? { subject: String(raw.subject).slice(0, 60) } : {}),
     ...(raw.examMode ? { examMode: String(raw.examMode) } : {}),
     ...(raw.isNonStandard ? { isNonStandard: true } : {}),
     ...(Number.isFinite(Number(raw.focusLossCount)) ? { focusLossCount: Math.max(0, Math.round(Number(raw.focusLossCount))) } : {}),
