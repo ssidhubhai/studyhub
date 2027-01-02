@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "mode": "quick-revise",
+  "deckId": "pc-03-chemical-kinetics",
+  "title": "03. Chemical Kinetics - PC Recall Master",
+  "subject": "Physical & Inorganic",
+  "folder": "Physical & Inorganic/PC Recall Master",
+  "version": 1,
+  "chapters": [
+    {
+      "id": "rate-order",
+      "title": "Rate Law, Order & Units"
+    },
+    {
+      "id": "integrated-laws",
+      "title": "Integrated Laws, Half-Life & Plots"
+    },
+    {
+      "id": "gas-monitoring",
+      "title": "Gas-Phase (P∞), Optical & Titration Kinetics"
+    },
+    {
+      "id": "complex-parallel",
+      "title": "Parallel, Sequential & Multi-Step Kinetics"
+    },
+    {
+      "id": "arrhenius-collision",
+      "title": "Arrhenius, Catalyst & Collision Theory"
+    }
+  ],
+  "cards": [
+    {
+      "id": "kin-01",
+      "chapterId": "rate-order",
+      "type": "Formula",
+      "topic": "Average vs Instantaneous Rate & Stoichiometry [🔥 5+ PYQs]",
+      "prompt": "Reaction $aA + bB \\rightarrow cC + dD$ ke liye Rate of Reaction (ROR) vs Rate of Appearance/Disappearance kaise likhte hain?",
+      "hint": "ROR me stoichiometric coefficient se divide karte hain; individual species ke rate me nahi.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Core Rate Relation (always $>0$):</strong></p><p>$$r = -\\frac{1}{a}\\frac{d[A]}{dt} = -\\frac{1}{b}\\frac{d[B]}{dt} = +\\frac{1}{c}\\frac{d[C]}{dt} = +\\frac{1}{d}\\frac{d[D]}{dt}$$</p></div><p><strong>1.</strong> <strong>Average rate:</strong> $r_{\\text{avg}} = -\\frac{1}{a}\\frac{\\Delta[A]}{\\Delta t}$ (finite interval $\\Delta t$).</p><p><strong>2.</strong> <strong>Instantaneous rate:</strong> Tangent slope at time $t$ on $[A]$ vs $t$ curve.</p><p><strong>3.</strong> <strong>Units:</strong> $\\text{mol L}^{-1}\\text{s}^{-1}$ (or $\\text{atm s}^{-1}$ for gases).</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Rate of disappearance of $A = -\\frac{d[A]}{dt}$ (no $1/a$!). Divide by $a$ ONLY for overall Rate of Reaction.</p></div>",
+      "yaadRakhna": "Rate of reaction hamesha positive! Appearance/disappearance rate me stoichiometric coefficient se divide MAT karna."
+    },
+    {
+      "id": "kin-02",
+      "chapterId": "rate-order",
+      "type": "Formula",
+      "topic": "Rate Law, Order, Molecularity & Unit of k [🔥 5+ PYQs]",
+      "prompt": "Order vs Molecularity ka main farq aur $n$-th order rate constant $k$ ki general unit kya hoti hai?",
+      "hint": "Unit formula $(\\text{conc})^{1-n}\\cdot\\text{time}^{-1}$ yaad rakho — seedha order mil jayega.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>General Unit of $k$ ($n$-th order):</strong></p><p>$$\\text{Unit of } k = \\left(\\text{mol L}^{-1}\\right)^{1-n}\\text{time}^{-1} = \\text{mol}^{1-n}\\,\\text{L}^{n-1}\\,\\text{s}^{-1}$$</p></div><p><strong>•</strong> $n=0$: $\\text{mol L}^{-1}\\text{s}^{-1}$ &nbsp;|&nbsp; $n=1$: $\\text{s}^{-1}$ &nbsp;|&nbsp; $n=2$: $\\text{L mol}^{-1}\\text{s}^{-1}$</p><p><strong>•</strong> <strong>Gas phase ($P$):</strong> $\\text{atm}^{1-n}\\text{s}^{-1}$ (e.g., 1st order = $\\text{s}^{-1}$).</p><table style=\"width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;\"><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Point</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Order ($n$)</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Molecularity</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Nature</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Experimental</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Theoretical (elementary step)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Values</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">0, +ve, -ve, fractional</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Only 1, 2, 3 (whole no.)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Complex rxn</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Defined (overall)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">Not defined (only per step)</td></tr></table><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Shortcut:</strong> Question me sirf $k$ ki unit dekh ke 2 second me order $n$ confirm kar lo!</p></div>",
+      "yaadRakhna": "Unit dekh ke order pakdo! Order fractional/zero/negative ho sakta hai (exp); molecularity sirf 1, 2, 3 whole number (elementary)."
+    },
+    {
+      "id": "kin-03",
+      "chapterId": "rate-order",
+      "type": "Trap",
+      "topic": "Volume-Invariance / Dilution Trap in 1st Order (Jan 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Do flasks hain: $1\\text{ L}$ aur $10\\text{ L}$. Dono me same 1st-order reactant ki molarity $[A]$ identical hai. Initial rate aur $t_{1/2}$ ka ratio kya hoga?",
+      "hint": "Rate equation me Volume $V$ aata hai ya Concentration $[A]$?",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>First-Order Rate &amp; Half-Life:</strong></p><p>$$\\text{Rate} = k[A], \\qquad t_{1/2} = \\frac{0.693}{k}$$</p></div><p><strong>1.</strong> Agar molarity $[A]$ dono containers me same hai, toh $\\text{Rate}_1 = \\text{Rate}_2$ (ratio $1:1$).</p><p><strong>2.</strong> Amount (moles $n = M \\cdot V$) alag hoga ($10\\times$), isliye <strong>moles/sec</strong> ($-\\frac{dn}{dt} = k n$) alag hoga, par <strong>rate of reaction</strong> ($\\text{mol L}^{-1}\\text{s}^{-1}$) same rahega!</p><p><strong>3.</strong> $t_{1/2}$ strictly independent of both $V$ and $[A]_0$.</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Jan 2026 Trap:</strong> Dilution karne par $[A]$ ghatta hai, tab rate ghatta hai; par agar dono flasks me pehle se same $[A]$ diya hai toh volume se multiply MAT karo!</p></div>",
+      "yaadRakhna": "Equal molarity [A] ⇒ equal initial rate & equal t_1/2 regardless of total volume—volume se multiply mat karo!"
+    },
+    {
+      "id": "kin-04",
+      "chapterId": "integrated-laws",
+      "type": "Formula",
+      "topic": "Zero-Order Integrated Rate Law & Completion Time [🔥 5+ PYQs]",
+      "prompt": "Zero-order reaction ke liye $[A]_t$, $t_{1/2}$, aur $100\\%$ completion time ($t_{100\\%}$) kya hote hain? Classic NCERT examples batao.",
+      "hint": "Rate constant $k$ ke barabar hota hai, concentration par depend nahi karta.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Zero-Order Equations ($\\text{Rate} = k$):</strong></p><p>$$[A]_t = [A]_0 - kt, \\qquad t_{1/2} = \\frac{[A]_0}{2k}, \\qquad t_{100\\%} = \\frac{[A]_0}{k} = 2\\,t_{1/2}$$</p></div><p><strong>1.</strong> <strong>Units:</strong> $[k] = \\text{mol L}^{-1}\\text{s}^{-1}$.</p><p><strong>2.</strong> <strong>Completion:</strong> Zero-order finite time me $100\\%$ khatam ho jata hai ($t_{75\\%} = 1.5\\,t_{1/2}$).</p><p><strong>3.</strong> <strong>NCERT Classic Examples:</strong> Thermal decomposition of $\\text{HI}$ on $\\text{Au}$, $\\text{NH}_3$ on $\\text{Pt}$ (1130 K), enzyme-catalyzed reactions at high $[S]$.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Shortcut:</strong> Har $50\\%$ fall ke liye time aadha hota jata hai (AP nahi, geometric halving of time interval!).</p></div>",
+      "yaadRakhna": "Zero order finite time me 100% khatam hota hai: t_100% = 2 × t_1/2. Enzyme saturation & HI/Au, NH3/Pt yaad rakho."
+    },
+    {
+      "id": "kin-05",
+      "chapterId": "integrated-laws",
+      "type": "Formula",
+      "topic": "First-Order Integrated Rate Law & % Completion Shortcuts [🔥 5+ PYQs]",
+      "prompt": "First-order integrated rate law aur golden $\\%$ completion ratios ($t_{75\\%}, t_{87.5\\%}, t_{90\\%}, t_{99\\%}, t_{99.9\\%}$) seedha batao!",
+      "hint": "$\\log 2 = 0.3010$ aur $t_{90\\%} = \\frac{2.303}{k} \\approx 3.32\\,t_{1/2}$.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>First-Order Core ($\\text{Unit of } k = \\text{s}^{-1}$):</strong></p><p>$$k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]} = \\frac{1}{t}\\ln\\frac{[A]_0}{[A]}, \\qquad t_{1/2} = \\frac{0.693}{k}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Golden 1st-Order Ratios (Direct PYQ Hits):</strong></p><p><strong>•</strong> $t_{75\\%} = 2\\,t_{1/2}$ &nbsp;|&nbsp; $t_{87.5\\%} = 3\\,t_{1/2}$ &nbsp;|&nbsp; $t_{93.75\\%} = 4\\,t_{1/2}$</p><p><strong>•</strong> $t_{90\\%} = 3.32\\,t_{1/2}$ &nbsp;|&nbsp; $t_{99\\%} = 2\\,t_{90\\%} = 6.64\\,t_{1/2}$</p><p><strong>•</strong> $t_{99.9\\%} = 3\\,t_{90\\%} \\approx 10\\,t_{1/2}$ &nbsp;|&nbsp; $t_{100\\%} = \\infty$</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> $\\ln$ aur $\\log_{10}$ mix mat karo! $\\ln$ me $2.303$ nahi aata; $\\log_{10}$ me $2.303$ zaroor aata hai.</p></div>",
+      "yaadRakhna": "Memorize: t_75% = 2 t_1/2, t_87.5% = 3 t_1/2, t_90% = 3.32 t_1/2, t_99% = 2 t_90% = 6.64 t_1/2, t_99.9% = 3 t_90% = 10 t_1/2."
+    },
+    {
+      "id": "kin-06",
+      "chapterId": "integrated-laws",
+      "type": "Formula",
+      "topic": "Second-Order & General nth-Order Rate Law [⚡ 2-4 PYQs]",
+      "prompt": "Second-order aur general $n$-th order ($n \\neq 1$) ke integrated forms + $t_{1/2}$ scaling ratio likho, aur 0/1/2 order compare karo.",
+      "hint": "$t_{1/2}$ always scales as $[A]_0^{1-n}$ for ALL orders $n$.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>General $n$-th Order ($n \\neq 1$) &amp; Half-Life Scaling:</strong></p><p>$$kt = \\frac{1}{n-1}\\left(\\frac{1}{[A]^{n-1}} - \\frac{1}{[A]_0^{n-1}}\\right), \\qquad t_{1/2} \\propto [A]_0^{1-n}$$</p></div><table style=\"width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;\"><tr><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">Property</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">0th Order</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">1st Order</th><th style=\"border:1px solid #cbd5e1;background:#f1f5f9;padding:4px 6px;text-align:left;color:#0f172a;\">2nd Order</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Rate Law</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$k$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$k[A]$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$k[A]^2$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Integrated</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$[A]=[A]_0-kt$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\ln\\frac{[A]_0}{[A]}=kt$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\frac{1}{[A]}-\\frac{1}{[A]_0}=kt$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Half-life $t_{1/2}$</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\frac{[A]_0}{2k}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\frac{0.693}{k}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\frac{1}{k[A]_0}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Unit of $k$</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\text{mol L}^{-1}\\text{s}^{-1}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\text{s}^{-1}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\text{L mol}^{-1}\\text{s}^{-1}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\"><strong>Linear Plot</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$[A]$ vs $t$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$\\ln[A]$ vs $t$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;color:#1e293b;\">$1/[A]$ vs $t$</td></tr></table><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>2-Second Order Finder Ratio:</strong> $\\frac{(t_{1/2})_1}{(t_{1/2})_2} = \\left(\\frac{[A]_{0,1}}{[A]_{0,2}}\\right)^{1-n}$ — $\\log$ leke slope se seedha $n$ nikalo!</p></div>",
+      "yaadRakhna": "Ratio trick: (t_1/2)1 / (t_1/2)2 = ([A]0,1 / [A]0,2)^(1-n). Isse 0, 1, 2 ya fractional order 10 sec me nikalta hai!"
+    },
+    {
+      "id": "kin-07",
+      "chapterId": "integrated-laws",
+      "type": "Formula",
+      "topic": "Pseudo First-Order Reaction (Hydrolysis / Inversion) [⚡ 2-4 PYQs]",
+      "prompt": "Pseudo 1st-order reaction kab hoti hai? Apparent rate constant $k'$ aur true rate constant $k$ me kya relation hai?",
+      "hint": "Solvent ($\\text{H}_2\\text{O}$) excess me ho toh uski concentration practically constant maano.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Pseudo 1st-Order Condition ($[B]_0 \\gg [A]_0$):</strong></p><p>$$\\text{Rate} = k[A][B] \\approx k'[A], \\qquad k' = k[B]_0$$</p></div><p><strong>1.</strong> <strong>Examples:</strong> Acid hydrolysis of ethyl acetate ($\\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{H}_2\\text{O}$), inversion of cane sugar (sucrose).</p><p><strong>2.</strong> <strong>Unit check:</strong> $k'$ has unit $\\text{s}^{-1}$, while true $k$ has unit $\\text{L mol}^{-1}\\text{s}^{-1}$ (2nd order).</p><p><strong>3.</strong> <strong>Manipulation:</strong> Agar excess reactant $[B]_0$ double kar dein, toh $k'$ double ho jayega aur $t_{1/2}$ aadha!</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Reaction ka true order 2 hai; pseudo-order 1 sirf tab tak jab $[B]_0 \\gg [A]_0$.</p></div>",
+      "yaadRakhna": "Ester hydrolysis aur sucrose inversion me H2O excess me hota hai → k' = k[H2O] constant. [B] double ⇒ k' double."
+    },
+    {
+      "id": "kin-08",
+      "chapterId": "integrated-laws",
+      "type": "Formula",
+      "topic": "Concentration vs Time Plot: [A] vs t (0th vs 1st) [🔥 5+ PYQs]",
+      "prompt": "$[A]$ vs $t$ graph dekh ke 0th order aur 1st order kaise pehchanoge? Slope aur x-intercept kya batate hain?",
+      "hint": "Seedhi line matlab rate constant hai; curved exponential matlab 1st order.",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arrK8\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <!-- Gridlines -->\n  <line x1=\"60\" y1=\"80\" x2=\"380\" y2=\"80\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"60\" y1=\"130\" x2=\"380\" y2=\"130\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <!-- Axes -->\n  <line x1=\"60\" y1=\"185\" x2=\"395\" y2=\"185\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK8)\"/>\n  <line x1=\"60\" y1=\"185\" x2=\"60\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK8)\"/>\n  <!-- Zero order line -->\n  <line x1=\"60\" y1=\"40\" x2=\"250\" y2=\"185\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <!-- First order exponential curve -->\n  <path d=\"M 60 40 Q 130 138, 220 163 T 375 180\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <!-- Intercept & t_100% -->\n  <circle cx=\"60\" cy=\"40\" r=\"3.5\" fill=\"#1e293b\"/>\n  <text x=\"52\" y=\"44\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">[A]₀</text>\n  <circle cx=\"250\" cy=\"185\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"250\" y=\"202\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">t₁₀₀% = [A]₀/k</text>\n  <!-- Axis labels -->\n  <text x=\"400\" y=\"190\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">t</text>\n  <text x=\"50\" y=\"18\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">[A]</text>\n  <!-- Curve labels -->\n  <text x=\"155\" y=\"94\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">0th Order</text>\n  <text x=\"155\" y=\"108\" font-size=\"10\" fill=\"#b91c1c\">Slope = −k</text>\n  <text x=\"262\" y=\"152\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\">1st Order (Exp decay)</text>\n  <text x=\"262\" y=\"166\" font-size=\"10\" fill=\"#1d4ed8\">Asymptotic → t₁₀₀% = ∞</text>\n  <!-- Title -->\n  <text x=\"225\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">[A] vs t : Zero Order vs First Order</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Graph Readout:</strong></p><p><strong>•</strong> <strong>0th Order:</strong> Straight line descending to x-axis; slope $= -k$, x-intercept $= t_{100\\%} = [A]_0/k$.</p><p><strong>•</strong> <strong>1st Order:</strong> Exponential decay $[A] = [A]_0 e^{-kt}$; approaches zero asymptotically ($t_{100\\%} = \\infty$).</p></div>",
+      "yaadRakhna": "Seedhi line matlab 0th order (slope = -k), curved decay matlab 1st/2nd order."
+    },
+    {
+      "id": "kin-09",
+      "chapterId": "integrated-laws",
+      "type": "Formula",
+      "topic": "Logarithmic Plot: ln[A] vs t & log[A] vs t [🔥 5+ PYQs]",
+      "prompt": "1st order ke $\\ln[A]$ vs $t$ aur $\\log_{10}[A]$ vs $t$ plots ke slope aur y-intercept me kya difference hai?",
+      "hint": "Base-$e$ vs base-$10$ me hamesha $2.303$ ka factor aata hai!",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arrK9\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <!-- Axes -->\n  <line x1=\"65\" y1=\"185\" x2=\"395\" y2=\"185\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK9)\"/>\n  <line x1=\"65\" y1=\"185\" x2=\"65\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK9)\"/>\n  <!-- ln[A] line -->\n  <line x1=\"65\" y1=\"45\" x2=\"355\" y2=\"170\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <!-- log10[A] dashed reference -->\n  <line x1=\"65\" y1=\"100\" x2=\"355\" y2=\"155\" stroke=\"#15803d\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <!-- Intercept dots -->\n  <circle cx=\"65\" cy=\"45\" r=\"3.5\" fill=\"#1d4ed8\"/>\n  <text x=\"58\" y=\"48\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">ln[A]₀</text>\n  <circle cx=\"65\" cy=\"100\" r=\"3.5\" fill=\"#15803d\"/>\n  <text x=\"58\" y=\"104\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#15803d\">log[A]₀</text>\n  <!-- Slope triangle for ln[A] -->\n  <line x1=\"180\" y1=\"95\" x2=\"270\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>\n  <line x1=\"270\" y1=\"95\" x2=\"270\" y2=\"133\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,2\"/>\n  <text x=\"275\" y=\"116\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">Slope = −k</text>\n  <!-- Label for log10 -->\n  <text x=\"200\" y=\"156\" font-size=\"10.5\" font-weight=\"700\" fill=\"#15803d\">log₁₀[A]: Slope = −k / 2.303</text>\n  <!-- Axis labels -->\n  <text x=\"400\" y=\"190\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">t</text>\n  <text x=\"56\" y=\"18\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">ln[A]</text>\n  <!-- Title -->\n  <text x=\"230\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">1st Order Linear Plots: ln[A] vs log₁₀[A]</text>\n  <text x=\"230\" y=\"206\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#b45309\">Axis check: log₁₀ graph se k = 2.303 × |slope|</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Exact Slopes &amp; Intercepts:</strong></p><p><strong>•</strong> $\\ln[A] = \\ln[A]_0 - kt \\implies$ slope $= -k$, intercept $= \\ln[A]_0$.</p><p><strong>•</strong> $\\log_{10}[A] = \\log_{10}[A]_0 - \\frac{k}{2.303}t \\implies$ slope $= -\\frac{k}{2.303}$, intercept $= \\log_{10}[A]_0$.</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Exam me axis pe $\\log_{10}$ likha ho aur log slope ko seedha $-k$ maan lete hain. Hamesha check: $k = 2.303 \\times |\\text{slope}|$!</p></div>",
+      "yaadRakhna": "Axis pe ln hai ya log10—yeh check karna! log10 ho toh slope ko 2.303 se multiply karke k nikaalo."
+    },
+    {
+      "id": "kin-10",
+      "chapterId": "integrated-laws",
+      "type": "Formula",
+      "topic": "Half-Life Plot: t_1/2 vs [A]0 (0th, 1st & 2nd Order) [🔥 5+ PYQs]",
+      "prompt": "$t_{1/2}$ vs $[A]_0$ graph me 0th, 1st aur 2nd order ke curves kaisi shape ke hote hain?",
+      "hint": "$t_{1/2} \\propto [A]_0^{1-n}$ me $n=0, 1, 2$ daal ke dekho.",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arrK10\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <!-- Axes -->\n  <line x1=\"60\" y1=\"185\" x2=\"395\" y2=\"185\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK10)\"/>\n  <line x1=\"60\" y1=\"185\" x2=\"60\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK10)\"/>\n  <!-- 0th order: linear through origin -->\n  <line x1=\"60\" y1=\"185\" x2=\"320\" y2=\"42\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <!-- 1st order: flat horizontal -->\n  <line x1=\"60\" y1=\"115\" x2=\"375\" y2=\"115\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <!-- 2nd order: rectangular hyperbola -->\n  <path d=\"M 88 38 Q 108 110, 165 142 T 375 174\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.5\"/>\n  <!-- Labels -->\n  <text x=\"278\" y=\"45\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">0th: [A]₀ / 2k</text>\n  <text x=\"278\" y=\"59\" font-size=\"10\" fill=\"#b91c1c\">(Slope = 1/2k)</text>\n  <text x=\"285\" y=\"108\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\">1st: 0.693 / k</text>\n  <text x=\"255\" y=\"164\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\">2nd: 1 / (k[A]₀)</text>\n  <!-- Axis labels -->\n  <text x=\"398\" y=\"190\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">[A]₀</text>\n  <text x=\"52\" y=\"20\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">t₁/₂</text>\n  <text x=\"225\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">t₁/₂ vs [A]₀ : 0th, 1st &amp; 2nd Order</text>\n  <text x=\"225\" y=\"206\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#475569\">General rule: t₁/₂ ∝ [A]₀¹⁻ⁿ</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>3 Shapes to Lock In:</strong></p><p><strong>•</strong> <strong>0th Order:</strong> Straight line through origin, slope $= \\frac{1}{2k}$.</p><p><strong>•</strong> <strong>1st Order:</strong> Horizontal line parallel to x-axis ($t_{1/2} = \\frac{0.693}{k}$).</p><p><strong>•</strong> <strong>2nd Order:</strong> Rectangular hyperbola ($t_{1/2} = \\frac{1}{k[A]_0}$).</p></div>",
+      "yaadRakhna": "Horizontal t_1/2 dekhte hi 1st order! Proportional to [A]0 = 0th, inversely proportional = 2nd."
+    },
+    {
+      "id": "kin-11",
+      "chapterId": "integrated-laws",
+      "type": "Formula",
+      "topic": "Equal Time Interval (AP/GP) First-Order Test [⚡ 2-4 PYQs]",
+      "prompt": "Agar equal time intervals $\\Delta t$ ke baad $[A]$ measure karein, toh 0th aur 1st order ka progression (AP vs GP) kya hota hai?",
+      "hint": "1st order me constant fraction react hota hai, isliye ratio constant rehta hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Equal Time Interval ($\\Delta t$) Signature:</strong></p><p><strong>•</strong> <strong>0th Order $\\implies$ AP:</strong> $[A]_0, [A]_0 - d, [A]_0 - 2d, \\dots$ (common diff $d = k\\Delta t$).</p><p><strong>•</strong> <strong>1st Order $\\implies$ GP:</strong> $[A]_n = [A]_0 \\cdot r^n$ where ratio $r = \\frac{[A]_1}{[A]_0} = e^{-k\\Delta t}$.</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Shortcut:</strong> Agar total time $t = m \\times t_{1/2}$ ho, toh remaining $[A]_t = \\frac{[A]_0}{2^m}$ (and reacted fraction $= 1 - \\frac{1}{2^m}$).</p></div>",
+      "yaadRakhna": "0th order AP me ghatta hai, 1st order GP me ghatta hai! Total time = m × t_1/2 ⇒ remaining = [A]0 / 2^m."
+    },
+    {
+      "id": "kin-12",
+      "chapterId": "gas-monitoring",
+      "type": "Formula",
+      "topic": "Gas-Phase 1st Order via Total Pressure (P0 & P_t) [🔥 5+ PYQs]",
+      "prompt": "Gas-phase 1st-order decomposition $A(g) \\rightarrow nB(g)$ ($n \\neq 1$) me initial pressure $P_0$ aur total pressure $P_t$ de rakha ho toh $k$ ka formula?",
+      "hint": "$P_t = (P_0 - x) + nx = P_0 + (n-1)x$ se $x$ nikaalo aur $P_0/(P_0 - x)$ me rakho.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Universal $(P_0, P_t)$ Formula for $A(g) \\rightarrow nB(g)$:</strong></p><p>$$k = \\frac{2.303}{t}\\log_{10}\\!\\left[\\frac{(n-1)P_0}{nP_0 - P_t}\\right]$$</p></div><p><strong>1.</strong> For $A \\rightarrow B + C$ ($n=2$): $k = \\frac{2.303}{t}\\log_{10}\\!\\left(\\frac{P_0}{2P_0 - P_t}\\right)$.</p><p><strong>2.</strong> For $A \\rightarrow 2B + C$ ($n=3$): $k = \\frac{2.303}{t}\\log_{10}\\!\\left(\\frac{2P_0}{3P_0 - P_t}\\right)$.</p><p><strong>3.</strong> <strong>Check:</strong> Always plug $P_0$ and $P_t$ in the <strong>same pressure unit</strong> (atm, bar, or mmHg).</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Agar $P_t$ sirf <em>product</em> ka pressure hai (not total), toh $P_A = P_0 - P_{\\text{prod}}$ alag se check karna!</p></div>",
+      "yaadRakhna": "For A→B+C (n=2): log[P0/(2P0-Pt)]. For A→2B+C (n=3): log[2P0/(3P0-Pt)]. Deriving via P0-x takes 10 sec."
+    },
+    {
+      "id": "kin-13",
+      "chapterId": "gas-monitoring",
+      "type": "Formula",
+      "topic": "P_∞-Based Gas-Phase Kinetics (Apr 2025/2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Agar question me initial pressure $P_0$ na dekar $P_t$ aur final pressure $P_\\infty$ diya ho, toh universal 1st-order formula kya hai?",
+      "hint": "$P_\\infty - P_0$ proportional hai $[A]_0$ ke, aur $P_\\infty - P_t$ proportional hai $[A]_t$ ke.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Universal $P_\\infty$ Formula (Works for ANY Stoichiometry!):</strong></p><p>$$k = \\frac{2.303}{t}\\log_{10}\\!\\left(\\frac{P_\\infty - P_0}{P_\\infty - P_t}\\right)$$</p></div><p><strong>•</strong> For $A \\rightarrow B + C$ ($n=2$): $P_\\infty = 2P_0 \\implies P_i = P_\\infty / 2$.</p><p><strong>•</strong> For $A \\rightarrow 2B + C$ ($n=3$): $P_\\infty = 3P_0 \\implies P_i = P_\\infty / 3$.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Apr 2025/2026 Sniper:</strong> Agar sirf $P_t$ aur $P_\\infty$ diya ho (no $P_0$), pehle stoich se $P_0 = P_\\infty / n$ nikaalo, phir $(P_\\infty - P_0)/(P_\\infty - P_t)$ me plug karo!</p></div>",
+      "yaadRakhna": "Master universal formula! Chahe koi bhi gas stoich ho, (P_∞ - P0)/(P_∞ - P_t) hamesha kaam karta hai!"
+    },
+    {
+      "id": "kin-14",
+      "chapterId": "gas-monitoring",
+      "type": "Formula",
+      "topic": "Optical Rotation Monitoring (Sucrose Inversion) [⚡ 2-4 PYQs]",
+      "prompt": "Sucrose inversion polarimeter se monitor karte waqt optical rotations $r_0, r_t, r_\\infty$ ke terms me 1st-order formula kya hota hai?",
+      "hint": "Sucrose dextrorotatory $(+)$ se invert sugar levorotatory $(-)$ banta hai — signs carefully rakhna!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Optical Rotation 1st-Order Formula:</strong></p><p>$$k = \\frac{2.303}{t}\\log_{10}\\!\\left(\\frac{r_0 - r_\\infty}{r_t - r_\\infty}\\right)$$</p></div><p><strong>1.</strong> Here $r_0$ = initial rotation, $r_t$ = rotation at time $t$, $r_\\infty$ = final rotation at completion.</p><p><strong>2.</strong> Inversion time (when net rotation $= 0$) satisfies $r_t = 0$: $\\log\\left(\\frac{r_0 - r_\\infty}{-r_\\infty}\\right)$.</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Sign Trap:</strong> $r_\\infty$ usually <strong>negative</strong> hota hai (e.g., $-10^\\circ$). So $r_0 - r_\\infty = (+30^\\circ) - (-10^\\circ) = +40^\\circ$! Minus-minus plus mat bhoolna.</p></div>",
+      "yaadRakhna": "Sucrose (+) se invert sugar (-) banta hai—r_∞ negative hota hai, isliye minus minus plus!"
+    },
+    {
+      "id": "kin-15",
+      "chapterId": "gas-monitoring",
+      "type": "Formula",
+      "topic": "Titration Volume Monitoring (H2O2 & Ester Hydrolysis) [⚡ 2-4 PYQs]",
+      "prompt": "Titration volumes $V_0, V_t, V_\\infty$ de rakhe hon toh $\\text{H}_2\\text{O}_2$ decomposition vs Acid-catalyzed ester hydrolysis me kaunsa formula lagega?",
+      "hint": "Burette reagent reactant ko titrate kar raha hai ya product ko?",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Two Titration Cases:</strong></p><p><strong>1.</strong> <strong>Reactant titrated</strong> (e.g., $\\text{H}_2\\text{O}_2$ vs $\\text{KMnO}_4$): $V \\propto [\\text{H}_2\\text{O}_2]$</p><p>$$k = \\frac{2.303}{t}\\log_{10}\\!\\left(\\frac{V_0}{V_t}\\right)$$</p><p><strong>2.</strong> <strong>Product titrated</strong> (e.g., Ester hydrolysis acid vs $\\text{NaOH}$): $(V_\\infty - V_t) \\propto [\\text{Ester}]_t$</p><p>$$k = \\frac{2.303}{t}\\log_{10}\\!\\left(\\frac{V_\\infty - V_0}{V_\\infty - V_t}\\right)$$</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Ester hydrolysis me $V_0 \\neq 0$ hota hai kyunki acid catalyst pehle se present hai — $V_\\infty - V_0$ lena, sirf $V_\\infty$ nahi!</p></div>",
+      "yaadRakhna": "Pehle dekho burette reagent reactant ko naap raha hai (log V0/Vt) ya product ko (log (V∞-V0)/(V∞-Vt))!"
+    },
+    {
+      "id": "kin-16",
+      "chapterId": "complex-parallel",
+      "type": "Formula",
+      "topic": "Parallel (Competing) 1st-Order Reactions [⚡ 2-4 PYQs]",
+      "prompt": "Parallel 1st-order reaction $A \\xrightarrow{k_1} B$ and $A \\xrightarrow{k_2} C$ ke liye $k_{\\text{eff}}$, $t_{1/2,\\text{eff}}$, $\\%$ yield of $B$, aur $E_{a,\\text{eff}}$ likho.",
+      "hint": "Rate constants add hote hain; $E_{a,\\text{eff}}$ weighted average hota hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Parallel 1st-Order Master Results:</strong></p><p>$$k_{\\text{eff}} = k_1 + k_2, \\qquad \\frac{1}{t_{1/2,\\text{eff}}} = \\frac{1}{t_1} + \\frac{1}{t_2}$$</p><p>$$\\%B = \\frac{k_1}{k_1 + k_2}\\times 100, \\qquad E_{a,\\text{eff}} = \\frac{k_1 E_{a1} + k_2 E_{a2}}{k_1 + k_2}$$</p></div><p><strong>•</strong> <strong>Product ratio:</strong> $\\frac{[B]_t}{[C]_t} = \\frac{k_1}{k_2}$ (independent of time $t$!).</p><p><strong>•</strong> <strong>Note:</strong> Agar stoich ho $A \\xrightarrow{k_1} 2B$, then $[B]/[C] = 2k_1/k_2$, par $k_{\\text{eff}}$ still $k_1 + k_2$.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Shortcut:</strong> Half-lives add like parallel resistors: $t_{1/2,\\text{eff}} = \\frac{t_1 t_2}{t_1 + t_2}$.</p></div>",
+      "yaadRakhna": "Parallel me k add hote hain, t_1/2 harmonic add (1/t_eff = 1/t1 + 1/t2). E_a,eff = k-weighted average!"
+    },
+    {
+      "id": "kin-17",
+      "chapterId": "complex-parallel",
+      "type": "Trap",
+      "topic": "Parallel 1st-Order E_a2 = E_a1/2 Temp Jump (Jan 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Parallel pathways me $E_{a2} = E_{a1}/2$ diya ho aur temperature $T_1 \\rightarrow T_2$ badha dein, toh product ratio $k_2/k_1$ kaise change hota hai?",
+      "hint": "Dono pathways ke Arrhenius equations ko divide karke $\\ln(k_2/k_1)$ lo.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Ratio Shift With Temperature:</strong></p><p>$$\\ln\\left(\\frac{k_2}{k_1}\\right)_{T_2} - \\ln\\left(\\frac{k_2}{k_1}\\right)_{T_1} = \\frac{E_{a2} - E_{a1}}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right) = \\frac{E_{a1} - E_{a2}}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)$$</p></div><p><strong>1.</strong> Check from Arrhenius: $\\ln(k_2/k_1) = \\ln(A_2/A_1) + \\frac{E_{a1} - E_{a2}}{RT}$.</p><p><strong>2.</strong> Since $E_{a2} = E_{a1}/2 < E_{a1}$ and $T_2 > T_1$, we have $\\frac{1}{T_2} - \\frac{1}{T_1} < 0$, so $k_2/k_1$ <strong>decreases</strong> (equivalently $k_1/k_2$ increases).</p><p><strong>3.</strong> Magnitude check: $k_1/k_2$ jumps by factor $\\exp\\!\\left[\\frac{E_{a1}-E_{a2}}{R}\\left(\\frac{1}{T_1}-\\frac{1}{T_2}\\right)\\right]$.</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Jan 2026 Sign Lock:</strong> Higher $T$ hamesha <strong>higher $E_a$</strong> wale pathway ($k_1$) ko zyada boost karta hai! So ratio $k_1/k_2 \\uparrow$ even when $A_1 = A_2$.</p></div>",
+      "yaadRakhna": "Temp badhane pe zyada E_a wala pathway zyada tezi se badhta hai! Ratio k1/k2 badlega even if A1 = A2."
+    },
+    {
+      "id": "kin-18",
+      "chapterId": "complex-parallel",
+      "type": "Formula",
+      "topic": "Sequential / Consecutive Reaction & Max Intermediate [⚡ 2-4 PYQs]",
+      "prompt": "Sequential reaction $A \\xrightarrow{k_1} B \\xrightarrow{k_2} C$ me intermediate $[B]$ kab maximum hota hai ($t_{\\max}$)? Special case $k_1 = k_2$ bhi batao.",
+      "hint": "Maximum ke liye $\\frac{d[B]}{dt} = 0 \\implies k_1[A] = k_2[B]$.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Consecutive 1st-Order Peak Time:</strong></p><p>$$t_{\\max}([B]) = \\frac{1}{k_2 - k_1}\\ln\\left(\\frac{k_2}{k_1}\\right) = \\frac{2.303}{k_2 - k_1}\\log_{10}\\!\\left(\\frac{k_2}{k_1}\\right)$$</p></div><p><strong>1.</strong> <strong>At $t_{\\max}$:</strong> $\\frac{d[B]}{dt} = 0 \\implies k_1[A] = k_2[B]$.</p><p><strong>2.</strong> <strong>Special case $k_1 = k_2 = k$:</strong> $t_{\\max} = \\frac{1}{k}$ (and $[B]_{\\max} = [A]_0 / e$).</p><p><strong>3.</strong> <strong>Concentration of $B$:</strong> $[B]_t = \\frac{k_1[A]_0}{k_2 - k_1}\\left(e^{-k_1 t} - e^{-k_2 t}\\right)$.</p>",
+      "yaadRakhna": "At t_max, d[B]/dt = 0 ⇒ k1[A] = k2[B]. Agar k1 = k2 ho toh seedha t_max = 1/k!"
+    },
+    {
+      "id": "kin-19",
+      "chapterId": "complex-parallel",
+      "type": "Formula",
+      "topic": "Multi-Step Mechanism: Pre-Equilibrium & k_eff (Jan 2025 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Agar multi-step mechanism ka effective rate constant $k_{\\text{eff}} = \\left(\\frac{k_1 k_3}{k_2}\\right)^{1/2}$ ho, toh $E_{a,\\text{eff}}$ aur $A_{\\text{eff}}$ kya honge?",
+      "hint": "Dono side $\\ln$ lo aur Arrhenius equation $k_i = A_i e^{-E_{ai}/RT}$ substitute karo.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>General Power-Law Rule for $k_{\\text{eff}} = k_1^{a} k_2^{b} k_3^{c}$:</strong></p><p>$$E_{a,\\text{eff}} = a E_{a1} + b E_{a2} + c E_{a3}, \\qquad A_{\\text{eff}} = A_1^{a} A_2^{b} A_3^{c}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Jan 2025 Sniper ($k_{\\text{eff}} = (k_1 k_3 / k_2)^{1/2}$):</strong></p><p>$$E_{a,\\text{eff}} = \\frac{E_{a1} + E_{a3} - E_{a2}}{2}, \\qquad A_{\\text{eff}} = \\left(\\frac{A_1 A_3}{A_2}\\right)^{1/2}$$</p></div><p><strong>•</strong> Note: $E_{a,\\text{eff}}$ can even be <strong>negative</strong> if $E_{a2} > E_{a1} + E_{a3}$ (rate decreases as $T$ rises!).</p>",
+      "yaadRakhna": "Numerator ke E_a ADD karo, denominator ke SUBTRACT karo, aur overall power se MULTIPLY karo! Jan 2025 direct hit."
+    },
+    {
+      "id": "kin-20",
+      "chapterId": "complex-parallel",
+      "type": "Process",
+      "topic": "Rate-Determining Step (RDS) & Steady-State Approx (SSA) [⚡ 2-4 PYQs]",
+      "prompt": "Complex multi-step reaction ka overall rate law kaise nikaalte hain jab RDS me koi reactive intermediate $I$ aa jaye?",
+      "hint": "Final rate law me kabhi bhi intermediate nahi bachta — usse replace karna zaroori hai.",
+      "answerHtml": "<div style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;margin:6px 0;font-size:12px;color:#0f172a;\"><strong>[1. Write RDS rate]</strong> → <strong>[2. Spot Intermediate I]</strong> → <strong>[3. Eliminate I via Pre-Eq or SSA]</strong> → <strong>[4. Clean Rate Law]</strong></div><p><strong>1.</strong> <strong>Slowest step = RDS:</strong> Rate law sirf RDS ke reactants pe likho.</p><p><strong>2.</strong> <strong>Case A — Fast Pre-Equilibrium:</strong> $K_{\\text{eq}} = \\frac{k_f}{k_b} = \\frac{[I]}{[\\text{reactants}]} \\implies [I]$ solve karke RDS me daalo.</p><p><strong>3.</strong> <strong>Case B — Steady-State Approx (SSA):</strong> Set $\\frac{d[I]}{dt} = 0$ (Rate of formation = Rate of consumption) and solve for $[I]$.</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Final answer me kabhi bhi reactive intermediate $[I]$ mat chhodna!</p></div>",
+      "yaadRakhna": "Final rate law me intermediate kabhi nahi bachta! RDS ke aage fast equilibrium K_eq = kf/kb ya SSA (d[I]/dt = 0) lagao."
+    },
+    {
+      "id": "kin-21",
+      "chapterId": "arrhenius-collision",
+      "type": "Formula",
+      "topic": "Arrhenius Equation (Exponential & Two-Temp Form) [🔥 5+ PYQs]",
+      "prompt": "Arrhenius equation ka exponential form aur two-temperature form ($T_1 \\rightarrow T_2$) exact unit locks ke saath batao.",
+      "hint": "$E_a$ aur $R$ ki unit EXACT match honi chahiye; $T$ sirf Kelvin me!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Arrhenius Exponential &amp; Two-Temp Forms:</strong></p><p>$$k = A\\,e^{-E_a/(RT)}, \\qquad \\log_{10}\\!\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{2.303\\,R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)$$</p></div><p><strong>•</strong> <strong>$\\ln$ form:</strong> $\\ln\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$.</p><p><strong>•</strong> <strong>Unit Lock:</strong> If $R = 8.314\\text{ J mol}^{-1}\\text{K}^{-1}$, put $E_a$ in <strong>J/mol</strong> (multiply kJ by $1000$!). If $R = 2\\text{ cal mol}^{-1}\\text{K}^{-1}$, put $E_a$ in cal/mol.</p><p><strong>•</strong> At $T \\rightarrow \\infty$, $k \\rightarrow A$ (max possible rate constant).</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> $E_a$ kJ/mol me diya aur $R = 8.314$ rakh diya bina $\\times 1000$ kiye = guaranteed wrong answer! $T$ hamesha Kelvin me.</p></div>",
+      "yaadRakhna": "Unit trap: E_a kJ/mol me diya toh ×1000! T in Kelvin ONLY. log10 vs ln me 2.303 factor check karo."
+    },
+    {
+      "id": "kin-22",
+      "chapterId": "arrhenius-collision",
+      "type": "Formula",
+      "topic": "Arrhenius Graphical Plots: ln k & log k vs 1/T [🔥 5+ PYQs]",
+      "prompt": "Arrhenius plots ($\\ln k$ vs $1/T$ and $\\log_{10} k$ vs $1/T$) ke slope aur y-intercept kya hote hain? $10^3/T$ x-axis trap batao.",
+      "hint": "$y = c + mx$ format se compare karo: $m = -E_a/R$ (for $\\ln$) or $-E_a/2.303R$ (for $\\log_{10}$).",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arrK22\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <!-- Axes -->\n  <line x1=\"65\" y1=\"182\" x2=\"395\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK22)\"/>\n  <line x1=\"65\" y1=\"182\" x2=\"65\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK22)\"/>\n  <!-- ln k line -->\n  <line x1=\"65\" y1=\"42\" x2=\"345\" y2=\"168\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <!-- log k line (shallower slope) -->\n  <line x1=\"65\" y1=\"92\" x2=\"345\" y2=\"147\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/>\n  <!-- Intercept dots -->\n  <circle cx=\"65\" cy=\"42\" r=\"3.5\" fill=\"#1d4ed8\"/>\n  <text x=\"58\" y=\"46\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">ln A</text>\n  <circle cx=\"65\" cy=\"92\" r=\"3.5\" fill=\"#dc2626\"/>\n  <text x=\"58\" y=\"96\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">log A</text>\n  <!-- Slope labels -->\n  <text x=\"200\" y=\"90\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">ln k : Slope = −Eₐ / R</text>\n  <text x=\"200\" y=\"156\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">log k : Slope = −Eₐ / (2.303R)</text>\n  <!-- Angle arc -->\n  <path d=\"M 315 182 A 30 30 0 0 0 322 158\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <text x=\"302\" y=\"174\" font-size=\"10\" fill=\"#475569\">θ</text>\n  <!-- Axis labels -->\n  <text x=\"398\" y=\"196\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">1/T (K⁻¹)</text>\n  <text x=\"56\" y=\"18\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">ln k</text>\n  <!-- Title -->\n  <text x=\"230\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">Arrhenius Plot: ln k &amp; log k vs 1/T</text>\n  <text x=\"230\" y=\"208\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#b45309\">Watch x-axis: if 10³/T, multiply slope by 1000!</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Plot Parameters:</strong></p><p><strong>•</strong> $\\ln k$ vs $1/T$: slope $= -\\frac{E_a}{R}$, intercept $= \\ln A$.</p><p><strong>•</strong> $\\log_{10} k$ vs $1/T$: slope $= -\\frac{E_a}{2.303R}$, intercept $= \\log_{10} A$.</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Axis Trap:</strong> Agar x-axis $\\frac{10^3}{T}$ ho, toh $E_a = |\\text{slope}| \\times R \\times 1000$ (ya $\\times 2.303R \\times 1000$ for $\\log_{10}$) — yani $E_a$ direct <strong>kJ/mol</strong> me $|\\text{slope}| \\times R$ se!</p></div>",
+      "yaadRakhna": "Graph se E_a nikalte waqt check karo: y-axis ln k hai ya log k, aur x-axis 1/T ya 10^3/T (×1000 factor!)."
+    },
+    {
+      "id": "kin-23",
+      "chapterId": "arrhenius-collision",
+      "type": "Formula",
+      "topic": "Temperature Coefficient & van't Hoff 12.6 kcal/mol Rule (Apr 2026) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Temperature coefficient $\\mu$ kya hota hai? $298\\text{ K} \\rightarrow 308\\text{ K}$ pe $k$ double hone ke liye $E_a$ ka standard value kya hai?",
+      "hint": "Har $10^\\circ\\text{C}$ rise par rate roughly $2\\text{–}3\\times$ ho jata hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Temperature Coefficient ($\\mu$):</strong></p><p>$$\\mu = \\frac{k_{T+10}}{k_T} \\approx 2\\text{ to }3, \\qquad \\frac{\\text{Rate}_2}{\\text{Rate}_1} = \\mu^{\\Delta T / 10}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Apr 2026 Shortcut (Doubling at 298 K → 308 K):</strong></p><p>If $\\mu = 2$ for $T = 298\\text{ K} \\rightarrow 308\\text{ K}$, then $E_a \\approx \\mathbf{52.7\\text{ kJ/mol}} \\approx \\mathbf{12.6\\text{ kcal/mol}}$.</p></div><p><strong>•</strong> Example: If $\\Delta T = 50^\\circ\\text{C}$ and $\\mu = 2$, rate becomes $2^5 = 32$ times!</p>",
+      "yaadRakhna": "10°C badhne pe k double! 298 → 308 K doubling ke liye seedha E_a ≈ 52.7 kJ/mol ya 12.6 kcal/mol yaad rakho."
+    },
+    {
+      "id": "kin-24",
+      "chapterId": "arrhenius-collision",
+      "type": "Formula",
+      "topic": "Maxwell-Boltzmann Energy Distribution (T2 > T1) [⚡ 2-4 PYQs]",
+      "prompt": "Maxwell-Boltzmann KE distribution curve me temperature $T_1 \\rightarrow T_2$ ($T_2 > T_1$) badhane par peak, area, aur $E_a$ fraction par kya asar padta hai?",
+      "hint": "Peak neeche + right shift hota hai; total area always $= 1$.",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arrK24\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <!-- Shaded area beyond Ea for T2 (higher) -->\n  <path d=\"M 275 182 L 275 130 Q 315 152, 375 178 L 375 182 Z\" fill=\"#fecaca\" opacity=\"0.85\"/>\n  <!-- Shaded area beyond Ea for T1 (lower) -->\n  <path d=\"M 275 182 L 275 158 Q 315 174, 375 181 L 375 182 Z\" fill=\"#bfdbfe\" opacity=\"0.9\"/>\n  <!-- Axes -->\n  <line x1=\"50\" y1=\"182\" x2=\"395\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK24)\"/>\n  <line x1=\"50\" y1=\"182\" x2=\"50\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK24)\"/>\n  <!-- T1 curve (higher, left peak) -->\n  <path d=\"M 50 182 Q 95 160, 128 60 Q 150 28, 172 62 Q 212 135, 275 158 Q 315 174, 375 181\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <!-- T2 > T1 curve (lower, right-shifted peak) -->\n  <path d=\"M 50 182 Q 112 168, 165 95 Q 198 62, 228 96 Q 252 118, 275 130 Q 315 152, 375 178\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <!-- Ea vertical line -->\n  <line x1=\"275\" y1=\"182\" x2=\"275\" y2=\"48\" stroke=\"#15803d\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <text x=\"275\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\">Eₐ (Threshold)</text>\n  <!-- Labels -->\n  <text x=\"150\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\">T₁</text>\n  <text x=\"206\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">T₂ &gt; T₁</text>\n  <text x=\"330\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">Extra fraction</text>\n  <text x=\"330\" y=\"150\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">at T₂ (≈2×–3×)</text>\n  <!-- Axis labels -->\n  <text x=\"395\" y=\"198\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">Kinetic Energy (KE)</text>\n  <text x=\"42\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e293b\" transform=\"rotate(-90, 42, 102)\">Fraction of molecules</text>\n  <text x=\"225\" y=\"20\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">Maxwell-Boltzmann Curve (Area = 1 constant)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Key Changes when $T_2 > T_1$:</strong></p><p><strong>1.</strong> Peak shifts <strong>RIGHT</strong> (higher most-probable KE) and becomes <strong>LOWER / broader</strong>.</p><p><strong>2.</strong> Total area under curve $= 1$ (remains <strong>constant</strong>).</p><p><strong>3.</strong> Shaded area beyond $E_a$ (fraction $e^{-E_a/RT}$) increases sharply ($\\approx 2\\times$–$3\\times$ for $+10\\text{ K}$) — main reason rate shoots up with $T$!</p></div>",
+      "yaadRakhna": "Higher T pe peak neeche aur right shift hota hai, total area = 1 constant rehta hai, shaded area beyond E_a bada hota hai!"
+    },
+    {
+      "id": "kin-25",
+      "chapterId": "arrhenius-collision",
+      "type": "Formula",
+      "topic": "Catalyst Effect & ΔH_rxn Invariance [🔥 5+ PYQs]",
+      "prompt": "Positive catalyst add karne par $k_{\\text{cat}}/k_{\\text{uncat}}$ ka ratio kya hota hai? Kaunsi thermodynamic quantities UNCHANGED rehti hain?",
+      "hint": "Catalyst sirf kinetics (path) badalta hai, thermodynamics (start/end state) nahi.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Catalyst Rate-Constant Boost (same $T$ &amp; $A$):</strong></p><p>$$\\frac{k_{\\text{cat}}}{k_{\\text{uncat}}} = e^{\\frac{E_a - E_{a,\\text{cat}}}{RT}} = e^{\\frac{\\Delta E_a}{RT}}$$</p></div><p><strong>•</strong> <strong>Changed:</strong> $E_{a,f}\\downarrow$, $E_{a,b}\\downarrow$ (by exact same $\\Delta E_a$), $k_f\\uparrow$, $k_b\\uparrow$, time to reach equilibrium $\\downarrow$.</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>STRICTLY UNCHANGED:</strong> $\\Delta H$, $\\Delta G$, $\\Delta S$, $K_{\\text{eq}}$, and equilibrium yield! (Catalyst speeds up forward &amp; reverse equally.)</p></div>",
+      "yaadRakhna": "Catalyst sirf lower-E_a path deta hai—ΔH, ΔG, K_eq aur yield ko haath tak nahi lagata! Forward & reverse equally fast."
+    },
+    {
+      "id": "kin-26",
+      "chapterId": "arrhenius-collision",
+      "type": "Formula",
+      "topic": "Potential Energy Profile: Catalyzed vs Uncatalyzed [🔥 5+ PYQs]",
+      "prompt": "Exothermic vs Endothermic potential energy profile me $E_{a,f}$, $E_{a,b}$, aur $\\Delta H$ ka exact relation aur catalyst effect draw karo.",
+      "hint": "$\\Delta H$ always equals forward barrier minus backward barrier.",
+      "answerHtml": "<div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arrK26\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#1e293b\"/>\n    </marker>\n    <marker id=\"arrBoth\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#475569\"/>\n    </marker>\n  </defs>\n  <!-- Axes -->\n  <line x1=\"55\" y1=\"186\" x2=\"395\" y2=\"186\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK26)\"/>\n  <line x1=\"55\" y1=\"186\" x2=\"55\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\" marker-end=\"url(#arrK26)\"/>\n  <!-- Horizontal reference lines for R and P -->\n  <line x1=\"55\" y1=\"120\" x2=\"375\" y2=\"120\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <line x1=\"275\" y1=\"158\" x2=\"375\" y2=\"158\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/>\n  <!-- Uncatalyzed curve -->\n  <path d=\"M 70 120 Q 130 120, 165 65 Q 198 20, 232 68 Q 268 158, 360 158\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n  <!-- Catalyzed curve -->\n  <path d=\"M 70 120 Q 135 120, 168 92 Q 198 66, 228 96 Q 268 158, 360 158\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"2.5\" stroke-dasharray=\"6,3\"/>\n  <!-- Reactant/Product labels -->\n  <text x=\"82\" y=\"114\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">R</text>\n  <text x=\"342\" y=\"152\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">P (Exo)</text>\n  <!-- TS labels -->\n  <text x=\"198\" y=\"34\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#dc2626\">TS (Uncat)</text>\n  <text x=\"198\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#15803d\">TS (Cat)</text>\n  <!-- E_a,f arrow -->\n  <line x1=\"125\" y1=\"118\" x2=\"125\" y2=\"45\" stroke=\"#dc2626\" stroke-width=\"1.4\" marker-end=\"url(#arrBoth)\"/>\n  <text x=\"120\" y=\"84\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">Eₐ,f</text>\n  <!-- E_a,b arrow -->\n  <line x1=\"255\" y1=\"156\" x2=\"255\" y2=\"45\" stroke=\"#1d4ed8\" stroke-width=\"1.4\" marker-end=\"url(#arrBoth)\"/>\n  <text x=\"260\" y=\"96\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">Eₐ,b</text>\n  <!-- ΔH arrow -->\n  <line x1=\"305\" y1=\"122\" x2=\"305\" y2=\"156\" stroke=\"#b45309\" stroke-width=\"1.6\" marker-end=\"url(#arrBoth)\"/>\n  <text x=\"312\" y=\"142\" font-size=\"10\" font-weight=\"700\" fill=\"#b45309\">ΔH &lt; 0</text>\n  <!-- Axis labels -->\n  <text x=\"395\" y=\"202\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">Reaction Coordinate</text>\n  <text x=\"44\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e293b\" transform=\"rotate(-90, 44, 102)\">Potential Energy</text>\n  <text x=\"225\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">Energy Profile: ΔH = Eₐ,f − Eₐ,b (Fixed!)</text>\n</svg></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Energy Barrier Relation:</strong></p><p>$$\\Delta H = E_{a,f} - E_{a,b}$$</p><p><strong>•</strong> <strong>Exothermic ($\\Delta H < 0$):</strong> $E_{a,f} < E_{a,b}$.</p><p><strong>•</strong> <strong>Endothermic ($\\Delta H > 0$):</strong> $E_{a,f} > E_{a,b}$ &nbsp;|&nbsp; Note: $E_{a,f} \\ge \\Delta H$ always!</p></div>",
+      "yaadRakhna": "Transition state peak neeche aata hai catalyst se; reactants aur products ke energy levels bilkul fixed rehte hain."
+    },
+    {
+      "id": "kin-27",
+      "chapterId": "arrhenius-collision",
+      "type": "Formula",
+      "topic": "Collision Theory: Z_AB, Steric Factor P & Threshold [⚡ 2-4 PYQs]",
+      "prompt": "Collision theory ke according rate constant $k$ aur activation energy $E_a$ (threshold ke terms me) kya hote hain?",
+      "hint": "Saare collisions effective nahi hote — energy aur orientation dono chahiye!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Modified Arrhenius (Collision Theory):</strong></p><p>$$k = P \\cdot Z_{AB} \\cdot e^{-E_a/(RT)}, \\qquad E_a = E_{\\text{threshold}} - E_{\\text{avg}}$$</p></div><p><strong>1.</strong> $Z_{AB}$: Collision frequency (number of collisions per sec per unit volume).</p><p><strong>2.</strong> $P$: Probability / steric (orientation) factor ($0 < P \\le 1$; for complex molecules $P \\ll 1$).</p><p><strong>3.</strong> Comparing with $k = A e^{-E_a/RT}$, we get $A = P \\cdot Z_{AB}$.</p>",
+      "yaadRakhna": "P (orientation/steric factor) batata hai kitne collisions sahi angle pe hue. Large complex molecules me P << 1."
+    },
+    {
+      "id": "kin-28",
+      "chapterId": "arrhenius-collision",
+      "type": "Trap",
+      "topic": "Radioactive Decay Kinetics (Nuclear 1st-Order Bridge) [⚡ 2-4 PYQs]",
+      "prompt": "Radioactive decay me decay constant $\\lambda$, Activity $A$, aur Mean life ($t_{\\text{avg}}$) ke formulas kya hain? Temperature/catalyst ka kya asar padta hai?",
+      "hint": "Nuclear decay 1st-order kinetics follow karta hai, par yeh chemical reaction nahi hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Radioactive Decay (Strictly 1st Order):</strong></p><p>$$\\lambda = \\frac{0.693}{t_{1/2}}, \\qquad A = -\\frac{dN}{dt} = \\lambda N, \\qquad t_{\\text{avg}} = \\frac{1}{\\lambda} = 1.44\\,t_{1/2}$$</p></div><p><strong>•</strong> $N_t = N_0 e^{-\\lambda t} \\implies t = \\frac{2.303}{\\lambda}\\log_{10}\\!\\left(\\frac{N_0}{N_t}\\right) = \\frac{2.303}{\\lambda}\\log_{10}\\!\\left(\\frac{A_0}{A_t}\\right)$.</p><p><strong>•</strong> <strong>Activity units:</strong> $1\\text{ Ci} = 3.7 \\times 10^{10}\\text{ dps (Bq)}$; $1\\text{ Rd} = 10^6\\text{ dps}$.</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Radioactive decay <strong>temperature, pressure, catalyst, aur chemical state se bilkul independent</strong> hota hai! Never apply Arrhenius equation to nuclear decay.</p></div>",
+      "yaadRakhna": "Radioactivity strictly 1st order hai par temperature/catalyst se bilkul independent! Mean life = 1.44 × t_1/2."
+    }
+  ]
+}
