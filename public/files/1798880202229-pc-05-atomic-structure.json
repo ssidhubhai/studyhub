@@ -1,0 +1,507 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "version": 1,
+  "mode": "quick-revise",
+  "subject": "Physical & Inorganic",
+  "folder": "Physical & Inorganic/PC Recall Master",
+  "deckId": "pc-05-atomic-structure",
+  "title": "Atomic Structure",
+  "subtitle": "JEE Main 2027 PC Recall Master • 211 PYQs Scanned (JM 2019–2024 + JA + 2025–2026 Shifts) • 29 High-Yield Cards",
+  "chapters": [
+    {
+      "id": "planck-photoelectric",
+      "title": "EM Waves, Blackbody & Photoelectric"
+    },
+    {
+      "id": "bohr-model",
+      "title": "Bohr Model, Energy & Flame Colors"
+    },
+    {
+      "id": "hydrogen-spectra",
+      "title": "Hydrogen Spectra & Ratios"
+    },
+    {
+      "id": "debroglie-heisenberg",
+      "title": "de Broglie & Heisenberg"
+    },
+    {
+      "id": "quantum-orbitals",
+      "title": "Quantum Numbers, Nodes & Aufbau"
+    }
+  ],
+  "cards": [
+    {
+      "id": "atom-01",
+      "chapterId": "planck-photoelectric",
+      "type": "Formula",
+      "topic": "EM Wave Relations & Spectral Order [⚡ 2-4 PYQs]",
+      "pyqBadge": "⚡ 2-4 PYQs",
+      "tags": [
+        "em-waves",
+        "spectrum",
+        "units"
+      ],
+      "prompt": "EM wave ke basic relations ($c, \\nu, \\lambda, \\bar{\\nu}$), wavelength unit conversions ($\\text{Å, nm, pm}$) aur decreasing Energy/Frequency ka poora EM spectrum order batao!",
+      "hint": "$c = \\nu\\lambda$; Cosmic se Radio tak energy girta hai, wavelength badhta hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$c = \\nu \\lambda = 3.0 \\times 10^8\\text{ m s}^{-1}, \\qquad \\bar{\\nu} = \\frac{1}{\\lambda}\\text{ (m}^{-1}\\text{ or cm}^{-1}\\text{)}$$</p></div><p><strong>• Unit Lock:</strong> $1\\text{ Å} = 10^{-10}\\text{ m} = 0.1\\text{ nm} = 100\\text{ pm}$ &nbsp;|&nbsp; $1\\text{ nm} = 10^{-9}\\text{ m} = 10\\text{ Å}$ &nbsp;|&nbsp; $1\\text{ pm} = 10^{-12}\\text{ m}$</p><div style=\"background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;margin:6px 0;text-align:center;font-size:13px;\"><strong>E &amp; ν ↓ (λ ↑):</strong> Cosmic &gt; γ-rays &gt; X-rays &gt; UV &gt; <strong>Visible (VIBGYOR)</strong> &gt; IR &gt; Microwave &gt; Radio</div><p><strong>• Visible Range:</strong> $400\\text{ nm}$ (Violet, high $E$) to $750\\text{ nm}$ (Red, low $E$).</p>",
+      "yaadRakhna": "Wavenumber $\\bar{\\nu} = 1/\\lambda$ hota hai (SI: $\\text{m}^{-1}$, spectral: $\\text{cm}^{-1}$). Frequency $\\nu$ medium badalne par nahi badalti!"
+    },
+    {
+      "id": "atom-02",
+      "chapterId": "planck-photoelectric",
+      "type": "Formula",
+      "topic": "Planck Quantum Energy & eV-nm Shortcut [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "planck",
+        "photon-energy",
+        "shortcut",
+        "bridge-thermo-spectroscopy"
+      ],
+      "prompt": "Planck's photon energy formula, power $P$ se photon count/sec kaise nikalte hain, aur $E(\\text{eV})$ ka fast $\\lambda(\\text{nm/Å})$ shortcut kya hai? (Thermo bond-energy bridge bhi lock karo!)",
+      "hint": "$hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$; Power = Energy / time.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$E = h\\nu = \\frac{hc}{\\lambda} = hc\\bar{\\nu}, \\qquad P = \\frac{E_{\\text{total}}}{t} = \\frac{n}{t} \\cdot \\frac{hc}{\\lambda}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>2-Sec Shortcut:</strong> $$E(\\text{eV}) \\approx \\frac{1240}{\\lambda(\\text{nm})} = \\frac{12400}{\\lambda(\\text{Å})}$$ &nbsp;|&nbsp; $1\\text{ eV} = 1.6 \\times 10^{-19}\\text{ J}$ &nbsp;|&nbsp; $h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Cross-Chapter Bridge (Thermo ↔ Atomic):</strong> Bond dissociation energy $D_{\\text{bond}}$ ko break karne wali max $\\lambda$: $$\\lambda = \\frac{N_A hc}{D_{\\text{bond}}\\text{ (J mol}^{-1}\\text{)}}, \\qquad N_A hc \\approx 0.1196\\text{ J m mol}^{-1}$$</p></div>",
+      "yaadRakhna": "$\\lambda$ nm mein ho toh seedha $1240/\\lambda$, Å mein ho toh $12400/\\lambda$ se eV milta hai. Thermo ke $D_{\\text{bond}}$ ko kJ/mol se $\\times 1000$ karke J/mol mein zaroor badalna!"
+    },
+    {
+      "id": "atom-03",
+      "chapterId": "planck-photoelectric",
+      "type": "Formula",
+      "topic": "Blackbody Radiation Plot: Intensity vs λ [⚡ 2-4 PYQs]",
+      "pyqBadge": "⚡ 2-4 PYQs",
+      "tags": [
+        "blackbody",
+        "wien-law",
+        "graph"
+      ],
+      "prompt": "Blackbody radiation ke Intensity ($I$) vs Wavelength ($\\lambda$) graph mein temperature $T_2 > T_1$ karne par peak kahan shift hota hai, aur Wien's law kya bolta hai?",
+      "hint": "Hotter body = shorter wavelength (Blue/White hot).",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><line x1=\"52\" y1=\"184\" x2=\"395\" y2=\"184\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"52\" y1=\"184\" x2=\"52\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"395,184 388,180 388,188\" fill=\"#1e293b\"/><polygon points=\"52,22 48,29 56,29\" fill=\"#1e293b\"/><text x=\"398\" y=\"188\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">λ</text><text x=\"200\" y=\"207\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" fill=\"#1e293b\">Wavelength (λ) →</text><text x=\"18\" y=\"106\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" fill=\"#1e293b\" transform=\"rotate(-90 18 106)\">Intensity (I) →</text><path d=\"M 60 183 C 76 178, 92 105, 118 42 C 136 16, 158 58, 196 112 C 242 158, 305 174, 380 181\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.3\"/><path d=\"M 68 183 C 96 180, 134 150, 184 114 C 216 96, 248 118, 290 148 C 325 168, 355 177, 384 182\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><line x1=\"128\" y1=\"35\" x2=\"128\" y2=\"184\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"212\" y1=\"106\" x2=\"212\" y2=\"184\" stroke=\"#1d4ed8\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/><line x1=\"208\" y1=\"62\" x2=\"136\" y2=\"62\" stroke=\"#15803d\" stroke-width=\"1.6\"/><polygon points=\"133,62 141,58 141,66\" fill=\"#15803d\"/><text x=\"172\" y=\"56\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#15803d\">Peak shifts LEFT</text><text x=\"148\" y=\"34\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\">T₂ &gt; T₁</text><text x=\"242\" y=\"106\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1d4ed8\">T₁</text><text x=\"128\" y=\"196\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#dc2626\">λₘₐₓ(T₂)</text><text x=\"212\" y=\"196\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#1d4ed8\">λₘₐₓ(T₁)</text><rect x=\"268\" y=\"26\" width=\"136\" height=\"46\" rx=\"5\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1\"/><text x=\"336\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#1e293b\">Wien&apos;s Law:</text><text x=\"336\" y=\"55\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" fill=\"#1d4ed8\">λₘₐₓ · T = const</text><text x=\"336\" y=\"67\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9\" fill=\"#475569\">Area ∝ T⁴ (Stefan)</text></svg><div style=\"font-size:11px;color:#475569;text-align:center;margin-top:4px;\">Intensity vs Wavelength λ at two temperatures (T₂ > T₁)</div></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Wien's Displacement Law:</strong> $\\lambda_{\\max} \\cdot T = b = 2.898 \\times 10^{-3}\\text{ m}\\cdot\\text{K}$ (const)</p></div><p><strong>• Shift Rule ($T_2 > T_1$):</strong> Peak <strong>UP</strong> (taller) aur <strong>LEFT</strong> (smaller $\\lambda_{\\max}$, higher $\\nu$) shift hota hai.</p><p><strong>• Stefan-Boltzmann Link:</strong> Total area under curve $\\propto T^4$.</p>",
+      "yaadRakhna": "Taap badhao toh colour Red → Yellow → Blue-White shift hota hai — yaani peak LEFT aur UP! Classical physics ise (UV catastrophe) explain nahi kar paya tha."
+    },
+    {
+      "id": "atom-04",
+      "chapterId": "planck-photoelectric",
+      "type": "Formula",
+      "topic": "Photoelectric Effect & Stopping Potential (V_0) [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "photoelectric",
+        "work-function",
+        "stopping-potential"
+      ],
+      "prompt": "Einstein's photoelectric equation ($\\text{KE}_{\\max}$ aur stopping potential $V_0$ ke terms mein) likho aur batao intensity badhane vs frequency badhane ka alag-alag asar kya hai?",
+      "hint": "Work function $\\Phi = h\\nu_0$; Intensity = photon count, Frequency = photon energy.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$h\\nu = h\\nu_0 + \\text{KE}_{\\max} = \\Phi + eV_0 \\implies \\text{KE}_{\\max} = hc\\left(\\frac{1}{\\lambda} - \\frac{1}{\\lambda_0}\\right)$$</p></div><table style=\"width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;\"><tr style=\"background:#eff6ff;\"><th style=\"border:1px solid #cbd5e1;padding:4px 6px;text-align:left;\">Change (at $\\nu &gt; \\nu_0$)</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;text-align:left;\">Photocurrent</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;text-align:left;\">$\\text{KE}_{\\max}$ &amp; $V_0$</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Intensity ↑ (same $\\nu$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Increases ↑</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">No change</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Frequency $\\nu$ ↑ (same $I$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Same (sat.)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Increases ↑</strong></td></tr></table><p><strong>• Condition:</strong> Emission sirf tab hoga jab $\\nu \\ge \\nu_0$ (ya $\\lambda \\le \\lambda_0$). Zero time lag ($10^{-9}\\text{ s}$).</p>",
+      "yaadRakhna": "Intensity badhane se sirf photocurrent badhta hai, $\\text{KE}_{\\max}$ NAHI! Agar $\\nu < \\nu_0$ hai toh kitni bhi high intensity daalo, ek bhi $e^-$ nahi niklega."
+    },
+    {
+      "id": "atom-05",
+      "chapterId": "planck-photoelectric",
+      "type": "Formula",
+      "topic": "Photoelectric Plot: KE_max vs Frequency (ν) [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "photoelectric",
+        "graph",
+        "slope"
+      ],
+      "prompt": "$\\text{KE}_{\\max}$ vs frequency ($\\nu$) ke graph mein slope, x-intercept, y-intercept kya dete hain — aur $V_0$ vs $\\nu$ plot ka slope kya hota hai?",
+      "hint": "$y = mx + c$ compare karo $\\text{KE}_{\\max} = h\\nu - \\Phi$ se.",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><line x1=\"62\" y1=\"126\" x2=\"392\" y2=\"126\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"62\" y1=\"205\" x2=\"62\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"392,126 385,122 385,130\" fill=\"#1e293b\"/><polygon points=\"62,20 58,27 66,27\" fill=\"#1e293b\"/><text x=\"396\" y=\"130\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">ν</text><text x=\"34\" y=\"28\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">KE</text><text x=\"38\" y=\"39\" font-family=\"sans-serif\" font-size=\"8.5\" fill=\"#1e293b\">max</text><line x1=\"62\" y1=\"166\" x2=\"150\" y2=\"126\" stroke=\"#1d4ed8\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/><line x1=\"150\" y1=\"126\" x2=\"328\" y2=\"45\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><line x1=\"62\" y1=\"194\" x2=\"210\" y2=\"126\" stroke=\"#dc2626\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\"/><line x1=\"210\" y1=\"126\" x2=\"375\" y2=\"51\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><circle cx=\"150\" cy=\"126\" r=\"3.5\" fill=\"#1d4ed8\"/><circle cx=\"210\" cy=\"126\" r=\"3.5\" fill=\"#dc2626\"/><circle cx=\"62\" cy=\"166\" r=\"3.2\" fill=\"#1d4ed8\"/><circle cx=\"62\" cy=\"194\" r=\"3.2\" fill=\"#dc2626\"/><text x=\"150\" y=\"141\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">ν₀₁</text><text x=\"210\" y=\"141\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">ν₀₂</text><text x=\"56\" y=\"169\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">-Φ₁</text><text x=\"56\" y=\"197\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">-Φ₂</text><text x=\"290\" y=\"42\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">Metal 1 (Φ₁)</text><text x=\"315\" y=\"79\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Metal 2 (Φ₂)</text><rect x=\"78\" y=\"34\" width=\"146\" height=\"40\" rx=\"5\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"1\"/><text x=\"151\" y=\"50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#15803d\">Parallel: same slope = h</text><text x=\"151\" y=\"65\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" fill=\"#1e293b\">V₀ vs ν ⇒ slope = h/e</text><text x=\"298\" y=\"198\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#1e293b\">KEₘₐₓ = hν − Φ (y = mx + c)</text></svg><div style=\"font-size:11px;color:#475569;text-align:center;margin-top:4px;\">KE_max vs ν for two metals — parallel lines with universal slope h</div></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• $\\text{KE}_{\\max}$ vs $\\nu$:</strong> Slope $= h$ (universal const) &nbsp;|&nbsp; x-int $= \\nu_0$ &nbsp;|&nbsp; y-int $= -\\Phi = -h\\nu_0$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• $V_0$ vs $\\nu$:</strong> Divide by $e$ ⇒ Slope $= \\frac{h}{e}$ &nbsp;|&nbsp; x-int $= \\nu_0$ &nbsp;|&nbsp; y-int $= -\\frac{\\Phi}{e}$</p></div>",
+      "yaadRakhna": "Saare metals ki lines hamesha PARALLEL hoti hain kyunki slope $h$ (ya $h/e$) metal ke nature pe depend nahi karta! Bigger x-intercept ($\\nu_0$) = higher work function $\\Phi$."
+    },
+    {
+      "id": "atom-06",
+      "chapterId": "bohr-model",
+      "type": "Formula",
+      "topic": "Bohr Model: Radius, Velocity & Time Period [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "bohr",
+        "radius",
+        "velocity",
+        "time-period"
+      ],
+      "prompt": "1-electron species ke liye Bohr radius ($r_n$), velocity ($v_n$), time period ($T_n$) aur revolution frequency ($f_n$) ke exact formulas + $n, Z$ scaling batao!",
+      "hint": "$r \\propto n^2/Z$, $v \\propto Z/n$, aur $T = 2\\pi r / v$.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$r_n = 0.529 \\cdot \\frac{n^2}{Z}\\text{ Å} = 52.9 \\cdot \\frac{n^2}{Z}\\text{ pm}$$</p><p>$$v_n = 2.18 \\times 10^6 \\cdot \\frac{Z}{n}\\text{ m s}^{-1} \\approx \\frac{c}{137} \\cdot \\frac{Z}{n}$$</p></div><table style=\"width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;\"><tr style=\"background:#eff6ff;\"><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Quantity</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Proportionality</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">H ($n=1, Z=1$)</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$r_n$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$n^2 / Z$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$0.529\\text{ Å}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$v_n$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$Z / n$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$2.18\\times 10^6\\text{ m/s}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$T_n = 2\\pi r_n / v_n$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$n^3 / Z^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$1.52\\times 10^{-16}\\text{ s}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$f_n = 1/T_n$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$Z^2 / n^3$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$6.57\\times 10^{15}\\text{ Hz}$</td></tr></table>",
+      "yaadRakhna": "Order yaad rakho: $r \\propto n^2/Z$, $v \\propto Z/n$, $T \\propto n^3/Z^2$, $f \\propto Z^2/n^3$. Speed check: $v = (c/137)\\cdot(Z/n)$ se seconds mein ratio match hota hai!"
+    },
+    {
+      "id": "atom-07",
+      "chapterId": "bohr-model",
+      "type": "Formula",
+      "topic": "Bohr Energy, KE, PE & Ionization Energy [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "bohr",
+        "energy",
+        "ionization",
+        "virial"
+      ],
+      "prompt": "Bohr total energy $E_n$ (eV/atom aur kJ/mol mein), KE vs PE relation, aur Ionization Energy (IE) ka formula likho. Ye model kin species pe valid hai?",
+      "hint": "$E_n = -13.6 Z^2/n^2\\text{ eV}$; $\\text{PE} = 2E$ aur $\\text{KE} = -E$.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$E_n = -13.6 \\frac{Z^2}{n^2}\\text{ eV/atom} = -2.18\\times 10^{-18} \\frac{Z^2}{n^2}\\text{ J/atom} = -1312 \\frac{Z^2}{n^2}\\text{ kJ mol}^{-1}$$</p></div><p><strong>• Virial Lock:</strong> $\\text{KE} = +\\frac{13.6 Z^2}{n^2} = -E_n$ &nbsp;|&nbsp; $\\text{PE} = -\\frac{27.2 Z^2}{n^2} = 2E_n$ &nbsp;|&nbsp; $|\\text{PE}| = 2\\,\\text{KE}$</p><p><strong>• H-Atom Ladder (eV):</strong> $n=1: -13.6$, &nbsp;$n=2: -3.4$, &nbsp;$n=3: -1.51$, &nbsp;$n=4: -0.85$, &nbsp;$n=\\infty: 0$</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Ionization Energy (ground state $n=1 \\to \\infty$):</strong> $\\text{IE} = +13.6\\,Z^2\\text{ eV/atom}$ &nbsp;(e.g. $\\text{He}^+ = 54.4\\text{ eV}$, $\\text{Li}^{2+} = 122.4\\text{ eV}$).</p></div>",
+      "yaadRakhna": "Sirf 1-$e^-$ species ($\\text{H, He}^+, \\text{Li}^{2+}, \\text{Be}^{3+}$) pe valid! $n$ badhne par $\\text{KE}$ ghatta hai, par $\\text{PE}$ aur Total $E$ badhte (less negative) hain."
+    },
+    {
+      "id": "atom-08",
+      "chapterId": "bohr-model",
+      "type": "Trap",
+      "topic": "Rydberg Constant R_H in ergs vs Joules (Jan 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "pyqBadge": "📌 Jan 2026 Sniper",
+      "tags": [
+        "rydberg",
+        "units",
+        "ergs",
+        "trap"
+      ],
+      "prompt": "Exam mein $R_H$ kabhi $\\text{m}^{-1}$, kabhi $\\text{J/atom}$, kabhi $\\text{erg/atom}$, aur kabhi $\\text{eV}$ mein diya hota hai. Exact conversion chain batao!",
+      "hint": "$1\\text{ J} = 10^7\\text{ erg}$! Power-of-10 slip hi Jan 2026 ka main trap tha.",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>UNIT TRAP (Jan 2026):</strong></p><p><strong>• Wavenumber:</strong> $R_H = 1.097 \\times 10^7\\text{ m}^{-1} = 1.097 \\times 10^5\\text{ cm}^{-1}$</p><p><strong>• Energy/atom (SI):</strong> $R_H = 2.18 \\times 10^{-18}\\text{ J atom}^{-1}$</p><p><strong>• Energy/atom (CGS):</strong> $R_H = 2.18 \\times 10^{-11}\\text{ erg atom}^{-1}$ &nbsp;($1\\text{ J} = 10^7\\text{ erg}$)</p><p><strong>• Energy (eV &amp; Molar):</strong> $R_H = 13.6\\text{ eV atom}^{-1} = 1312\\text{ kJ mol}^{-1}$</p></div><p><strong>• Quick Convert:</strong> $\\text{erg/atom} \\xrightarrow{\\times 10^{-7}} \\text{J/atom} \\xrightarrow{\\times N_A} \\text{J/mol} \\xrightarrow{\\div 1000} \\text{kJ/mol}$.</p>",
+      "yaadRakhna": "Question mein ergs dekhte hi pehle alert! $2.18 \\times 10^{-11}\\text{ erg} = 2.18 \\times 10^{-18}\\text{ J}$. Also $R_H(\\text{m}^{-1}) = \\frac{2.18\\times 10^{-18}}{hc}$."
+    },
+    {
+      "id": "atom-09",
+      "chapterId": "bohr-model",
+      "type": "Formula",
+      "topic": "Orbital Angular Momentum (Bohr vs Quantum) [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "angular-momentum",
+        "bohr",
+        "quantum"
+      ],
+      "prompt": "Bohr 'orbit' angular momentum, Quantum 'orbital' angular momentum, aur Spin angular momentum — teeno ke exact formulas likho!",
+      "hint": "Orbit → $n$; Orbital → $\\sqrt{l(l+1)}$; Spin → $\\sqrt{s(s+1)}$.",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;\"><tr style=\"background:#eff6ff;\"><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Type</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Formula ($\\hbar = h/2\\pi$)</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Quick Value</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Bohr Orbit</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$L = n\\dfrac{h}{2\\pi} = n\\hbar$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$n=1 \\Rightarrow \\hbar$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Orbital (QM)</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$L = \\sqrt{l(l+1)}\\dfrac{h}{2\\pi}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$s:0,\\ p:\\sqrt{2}\\hbar,\\ d:\\sqrt{6}\\hbar,\\ f:\\sqrt{12}\\hbar$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Spin (1 $e^-$)</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$S = \\sqrt{s(s+1)}\\dfrac{h}{2\\pi}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$s=\\tfrac{1}{2} \\Rightarrow \\dfrac{\\sqrt{3}}{2}\\hbar$</td></tr></table><p><strong>• Note:</strong> $s$-orbital ($l=0$) ka orbital angular momentum <strong>ZERO</strong> hota hai, chahe $n=1,2,3\\dots$ kuch bhi ho!</p>",
+      "yaadRakhna": "NTA ka classic wording trap: 'orbit' likha ho toh $nh/2\\pi$, 'orbital' likha ho toh $\\sqrt{l(l+1)}\\,h/2\\pi$! Also $s, p, d, f$ ke liye $\\sqrt{0}, \\sqrt{2}, \\sqrt{6}, \\sqrt{12}$ rat lo."
+    },
+    {
+      "id": "atom-10",
+      "chapterId": "bohr-model",
+      "type": "Trap",
+      "topic": "Alkali Metal Flame Test Wavelengths (NCERT Fact) [📌 2027 Sniper / Edge Case]",
+      "pyqBadge": "📌 NCERT Edge Case",
+      "tags": [
+        "flame-test",
+        "ncert",
+        "alkali-metals"
+      ],
+      "prompt": "NCERT ke according Alkali Metals ($\\text{Li, Na, K, Rb, Cs}$) ke flame test colours aur characteristic emission wavelengths ($\\lambda$) batao!",
+      "hint": "Li = crimson red (~671 nm), Na = yellow (~589 nm), Cs = blue (~456 nm).",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;\"><tr style=\"background:#fffbeb;\"><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Metal</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Flame Colour</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$\\lambda$ (nm)</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Li</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Crimson Red</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$670.8$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Na</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Yellow</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$589.2$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>K</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Violet / Lilac</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$766.5$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Rb</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Red Violet</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$780.0$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Cs</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Blue</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$455.5$</td></tr></table><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Energy / Frequency Order (Li, Na, Cs):</strong> $\\text{Cs (455.5 nm)} &gt; \\text{Na (589.2 nm)} &gt; \\text{Li (670.8 nm)}$.</p></div>",
+      "yaadRakhna": "Direct NCERT s-block/atomic crossover! Sabse chhoti $\\lambda$ (highest frequency/energy) Cs ($455.5\\text{ nm}$, Blue) ki hai; $\\text{K}$ aur $\\text{Rb}$ IR border ($766.5, 780\\text{ nm}$) pe hote hain."
+    },
+    {
+      "id": "atom-11",
+      "chapterId": "hydrogen-spectra",
+      "type": "Formula",
+      "topic": "Rydberg Transition Formula & Spectral Series Table [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "rydberg",
+        "hydrogen-spectrum",
+        "balmer",
+        "lyman"
+      ],
+      "prompt": "Hydrogen-like spectra ke liye Rydberg formula likho aur 5 spectral series ($n_1$ aur EM region) + shortest vs longest $\\lambda$ ka rule batao!",
+      "hint": "Lyman ($n_1=1$) UV, Balmer ($n_1=2$) Visible, baaki sab IR.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$\\bar{\\nu} = \\frac{1}{\\lambda} = R_H Z^2 \\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right) \\qquad (R_H = 1.097 \\times 10^7\\text{ m}^{-1},\\ n_2 &gt; n_1)$$</p></div><table style=\"width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;\"><tr style=\"background:#eff6ff;\"><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Series</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$n_1$</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$n_2$</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Region (H-atom)</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Lyman</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$1$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$2,3,\\dots$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">UV</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Balmer</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$3,4,\\dots$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Visible</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Paschen</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$3$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$4,5,\\dots$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">IR</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Brackett</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$4$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$5,6,\\dots$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">IR</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Pfund</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$5$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$6,7,\\dots$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">IR</td></tr></table><p><strong>• Limits:</strong> Shortest $\\lambda$ (series limit / max $E$): $n_2 = \\infty$ &nbsp;|&nbsp; Longest $\\lambda$ (1st line / min $E$): $n_2 = n_1 + 1$.</p>",
+      "yaadRakhna": "H-atom mein sirf Balmer visible hai! (Humphrey $n_1=6$ bhi far IR.) Formula mein $n_2 = \\infty$ se $\\lambda_{\\min} = \\frac{n_1^2}{R_H Z^2}$ seedha milta hai."
+    },
+    {
+      "id": "atom-12",
+      "chapterId": "hydrogen-spectra",
+      "type": "Formula",
+      "topic": "Spectral Ratio Shortcuts (Jan/Apr 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "pyqBadge": "📌 Jan/Apr 2026",
+      "tags": [
+        "spectral-ratios",
+        "shortcut",
+        "2026-pyq"
+      ],
+      "prompt": "Lyman 1st line ($L_1$), Balmer 1st line ($B_1$), Balmer 2nd line ($B_2$) aur $\\lambda_{\\min}(L, \\text{H})/\\lambda_{\\max}(B, \\text{He}^+)$ ke exact pre-computed ratios batao!",
+      "hint": "$1/\\lambda_{L1} = 3R/4$, $1/\\lambda_{B1} = 5R/36$, $1/\\lambda_{B2} = 3R/16$.",
+      "answerHtml": "<div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• $L_1$ vs $B_1$ (H-atom):</strong> $\\dfrac{1}{\\lambda_{L1}} = \\dfrac{3R}{4}$, &nbsp;$\\dfrac{1}{\\lambda_{B1}} = \\dfrac{5R}{36}$ $\\implies \\dfrac{\\lambda_{B1}}{\\lambda_{L1}} = \\dfrac{27}{5} = \\mathbf{5.4}$ &nbsp;$\\left(\\dfrac{\\nu_{B1}}{\\nu_{L1}} = \\dfrac{5}{27}\\right)$</p><p><strong>• $B_2$ vs $B_1$ (H-atom):</strong> $\\dfrac{\\nu_{B2}}{\\nu_{B1}} = \\dfrac{\\lambda_{B1}}{\\lambda_{B2}} = \\dfrac{3/16}{5/36} = \\dfrac{27}{20} = \\mathbf{1.35}$</p><p><strong>• Cross-Ion Ratio:</strong> $\\dfrac{\\lambda_{\\min}(L,\\text{H})}{\\lambda_{\\max}(B,\\text{He}^+)} = \\dfrac{1/R}{1/(R\\cdot 4 \\cdot \\frac{5}{36})} = \\dfrac{5}{9}$</p></div><p><strong>• Quick Base Fractions ($\\frac{1}{n_1^2} - \\frac{1}{n_2^2}$):</strong> $2\\to 1 = \\frac{3}{4}$; &nbsp;$3\\to 1 = \\frac{8}{9}$; &nbsp;$3\\to 2 = \\frac{5}{36}$; &nbsp;$4\\to 2 = \\frac{3}{16}$.</p>",
+      "yaadRakhna": "Ye fractions rat loge toh $R_H$ cancel hoke 10 second mein answer nikalega! Note: $\\lambda \\propto 1/(Z^2 \\times \\text{fraction})$, isliye inverse ratio mein dhyan rakhna."
+    },
+    {
+      "id": "atom-13",
+      "chapterId": "hydrogen-spectra",
+      "type": "Formula",
+      "topic": "Max Spectral Lines Count Formulas [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "spectral-lines",
+        "combinatorics"
+      ],
+      "prompt": "$n_2 \\to n_1$ transition mein max kitni emission spectral lines milengi: (a) ek **sample** of many atoms mein, aur (b) ek **single** H-atom mein?",
+      "hint": "Sample ke liye $\\binom{\\Delta n + 1}{2}$, single atom step-by-step descend karta hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>1. Sample (large no. of atoms):</strong> $$\\text{Max Lines} = \\frac{\\Delta n(\\Delta n + 1)}{2}, \\qquad \\Delta n = n_2 - n_1$$</p><p><strong>2. Single H-atom ($n_2 \\to n_1$):</strong> $$\\text{Max Lines} = n_2 - n_1 = \\Delta n$$</p></div><p><strong>• Example ($n_2=4 \\to n_1=1$):</strong> $\\Delta n = 3$ ⇒ Sample: $\\frac{3\\times 4}{2} = \\mathbf{6}$ lines &nbsp;|&nbsp; Single atom: max $\\mathbf{3}$ lines ($4\\to 3\\to 2\\to 1$).</p><p><strong>• Series-specific count in sample ($n_2 \\to n_1 = 1$, ground state):</strong> Lyman: $n_2-1$, Balmer: $n_2-2$, Paschen: $n_2-3$ &nbsp;(in general for series $k$: $n_2 - k$ if $n_1 \\le k$, else $0$).</p>",
+      "yaadRakhna": "Question mein 'sample' vs 'one atom' underline karo! 'One atom' mein $n_2=4 \\to 1$ ke liye 6 tick karke -1 mat kara dena."
+    },
+    {
+      "id": "atom-14",
+      "chapterId": "hydrogen-spectra",
+      "type": "Trap",
+      "topic": "Degenerate Transition Emits NO Spectral Line (Jan 2025 Sniper) [📌 2027 Sniper / Edge Case]",
+      "pyqBadge": "📌 Jan 2025 Sniper",
+      "tags": [
+        "degenerate",
+        "trap",
+        "hydrogen-spectrum"
+      ],
+      "prompt": "H-atom mein agar electron $2p_x \\to 2p_y$ ya $3s \\to 3p$ transition kare toh kitni spectral lines emit hongi aur kyun?",
+      "hint": "H-atom mein orbital energy sirf $n$ pe depend karti hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>TRAP (Jan 2025 Sniper):</strong> H-atom (ya kisi bhi 1-$e^-$ ion) mein same shell $n$ ke saare subshells/orbitals <strong>degenerate</strong> hote hain:</p><p>$$E_{2s} = E_{2p_x} = E_{2p_y} = E_{2p_z} \\implies \\Delta E = 0 \\implies \\mathbf{NO\\ photon\\ emitted!}$$</p></div><p><strong>• Check:</strong> Spectral line ke liye $\\Delta E = E_{\\text{high}} - E_{\\text{low}} &gt; 0$ hona zaroori hai (i.e. H-atom mein $n_2 \\neq n_1$).</p>",
+      "yaadRakhna": "Jan 2025 ka exact tricky MCQ: $2p_x \\to 2p_y$ ya $3s \\to 3p$ in H-atom gives ZERO spectral lines because $\\Delta E = 0$."
+    },
+    {
+      "id": "atom-15",
+      "chapterId": "hydrogen-spectra",
+      "type": "Formula",
+      "topic": "Minimum Speed / Recoil Velocity of H-Atom on Emission [⚡ 2-4 PYQs]",
+      "pyqBadge": "⚡ 2-4 PYQs",
+      "tags": [
+        "recoil",
+        "momentum-conservation",
+        "photon"
+      ],
+      "prompt": "Jab ek excited stationary H-atom photon emit karke lower level pe aata hai, toh atom ki recoil velocity ($v$) kaise nikalte hain?",
+      "hint": "Linear momentum conserved: $p_{\\text{atom}} = p_{\\text{photon}}$.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$p_{\\text{atom}} = p_{\\text{photon}} \\implies m_{\\text{atom}} \\cdot v = \\frac{h}{\\lambda} = \\frac{\\Delta E}{c} \\implies v = \\frac{h}{m_{\\text{atom}}\\,\\lambda} = \\frac{\\Delta E}{m_{\\text{atom}}\\,c}$$</p></div><p><strong>• Quick Steps:</strong></p><p><strong>1.</strong> $\\Delta E$ nikalo (in Joules! $1\\text{ eV} = 1.6\\times 10^{-19}\\text{ J}$) ya $1/\\lambda = R_H Z^2(1/n_1^2 - 1/n_2^2)$.</p><p><strong>2.</strong> $m_{\\text{H}} \\approx 1.67 \\times 10^{-27}\\text{ kg}$ (use $\\frac{1}{N_A}\\text{ g} = \\frac{10^{-3}}{N_A}\\text{ kg}$ for exact ion mass $M$).</p>",
+      "yaadRakhna": "Units SI mein lock rakho: $\\Delta E$ (J), $c$ (m/s), $m_{\\text{atom}}$ (kg)! Atomic mass $M$ (g/mol) diya ho toh $m_{\\text{atom}} = M \\times 10^{-3} / N_A\\text{ kg}$."
+    },
+    {
+      "id": "atom-16",
+      "chapterId": "debroglie-heisenberg",
+      "type": "Formula",
+      "topic": "de Broglie Wavelength: Mass, KE, Voltage & Bohr Link [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "de-broglie",
+        "voltage-shortcut",
+        "bohr-quantization"
+      ],
+      "prompt": "de Broglie wavelength ($\\lambda$) ke saare forms ($p, mv, \\text{KE}, qV$), electron ke liye $V$-shortcut, aur Bohr circumference ka quantization link batao!",
+      "hint": "$e^-$ ke liye $\\lambda \\approx 12.27/\\sqrt{V}\\text{ Å}$; circumference $= n\\lambda$.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$\\lambda = \\frac{h}{p} = \\frac{h}{mv} = \\frac{h}{\\sqrt{2m\\,\\text{KE}}} = \\frac{h}{\\sqrt{2mqV}}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Electron ($e^-$) Shortcut:</strong> $\\lambda \\approx \\dfrac{12.27}{\\sqrt{V}}\\text{ Å} = \\dfrac{1.227}{\\sqrt{V}}\\text{ nm}$</p><p><strong>• Other particles:</strong> Proton: $\\frac{0.286}{\\sqrt{V}}\\text{ Å}$ &nbsp;|&nbsp; $\\alpha$-particle: $\\frac{0.101}{\\sqrt{V}}\\text{ Å}$</p></div><p><strong>• Bohr Quantization Proof:</strong> Standing wave condition: $2\\pi r_n = n\\lambda \\implies mvr_n = \\frac{nh}{2\\pi}$. (Number of de Broglie waves in $n^{\\text{th}}$ orbit = <strong>$n$</strong>!)</p>",
+      "yaadRakhna": "Same KE hone par $\\lambda \\propto 1/\\sqrt{m}$ (heavier particle → shorter $\\lambda$). Same $V$ hone par $\\lambda \\propto 1/\\sqrt{mq}$. $n^{\\text{th}}$ orbit mein exactly $n$ complete waves banti hain!"
+    },
+    {
+      "id": "atom-17",
+      "chapterId": "debroglie-heisenberg",
+      "type": "Formula",
+      "topic": "de Broglie Graphical Plots: λ vs p & λ vs 1/p [⚡ 2-4 PYQs]",
+      "pyqBadge": "⚡ 2-4 PYQs",
+      "tags": [
+        "de-broglie",
+        "graph",
+        "hyperbola"
+      ],
+      "prompt": "de Broglie equation ke (a) $\\lambda$ vs $p$ aur (b) $\\lambda$ vs $1/p$ graphs ka shape aur slope kya hota hai?",
+      "hint": "$\\lambda p = h$ (hyperbola) aur $\\lambda = h \\cdot (1/p)$ (straight line).",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><line x1=\"210\" y1=\"16\" x2=\"210\" y2=\"206\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><text x=\"108\" y=\"24\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">(a) λ vs p (Hyperbola)</text><line x1=\"36\" y1=\"180\" x2=\"190\" y2=\"180\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><line x1=\"36\" y1=\"180\" x2=\"36\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><polygon points=\"190,180 183,176 183,184\" fill=\"#1e293b\"/><polygon points=\"36,38 32,45 40,45\" fill=\"#1e293b\"/><text x=\"192\" y=\"184\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">p</text><text x=\"24\" y=\"45\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">λ</text><path d=\"M 46 46 Q 58 120, 92 146 Q 128 166, 182 172\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><text x=\"128\" y=\"106\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">λ · p = h</text><text x=\"128\" y=\"121\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9\" fill=\"#475569\">Rectangular hyperbola</text><text x=\"108\" y=\"200\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" fill=\"#475569\">p ↑ ⇒ λ ↓ (never zero)</text><text x=\"315\" y=\"24\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">(b) λ vs 1/p (Straight Line)</text><line x1=\"242\" y1=\"180\" x2=\"396\" y2=\"180\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><line x1=\"242\" y1=\"180\" x2=\"242\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><polygon points=\"396,180 389,176 389,184\" fill=\"#1e293b\"/><polygon points=\"242,38 238,45 246,45\" fill=\"#1e293b\"/><text x=\"386\" y=\"196\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">1/p</text><text x=\"230\" y=\"45\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">λ</text><line x1=\"242\" y1=\"180\" x2=\"378\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><circle cx=\"242\" cy=\"180\" r=\"3\" fill=\"#dc2626\"/><path d=\"M 274 180 A 32 32 0 0 0 266 158\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text x=\"280\" y=\"170\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#15803d\">θ</text><text x=\"330\" y=\"138\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#15803d\">slope = tan θ = h</text><text x=\"315\" y=\"200\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" fill=\"#475569\">Passes through origin (0, 0)</text></svg><div style=\"font-size:11px;color:#475569;text-align:center;margin-top:4px;\">de Broglie wavelength vs momentum (a) and inverse momentum (b)</div></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• $\\lambda$ vs $p$:</strong> Rectangular hyperbola ($\\lambda p = h$, never touches axes).</p><p><strong>• $\\lambda$ vs $1/p$:</strong> Straight line passing through origin $(0,0)$, <strong>slope $= h$</strong>.</p></div><p><strong>• Extra Graph:</strong> $\\log \\lambda$ vs $\\log p$ ⇒ straight line with <strong>slope $= -1$</strong>, y-intercept $= \\log h$.</p>",
+      "yaadRakhna": "Hyperbola $p$ pe, straight line $1/p$ pe! Dono mein universal constant $h$ hi slope/area control karta hai."
+    },
+    {
+      "id": "atom-18",
+      "chapterId": "debroglie-heisenberg",
+      "type": "Formula",
+      "topic": "Heisenberg Uncertainty Principle [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "heisenberg",
+        "uncertainty",
+        "units"
+      ],
+      "prompt": "Heisenberg uncertainty principle ke teeno forms ($\\Delta x \\cdot \\Delta p$, $\\Delta x \\cdot \\Delta v$, $\\Delta E \\cdot \\Delta t$) aur $h/4\\pi$ ki numerical value likho!",
+      "hint": "Denominator mein $4\\pi$ hai, $2\\pi$ nahi!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$\\Delta x \\cdot \\Delta p \\ge \\frac{h}{4\\pi}, \\qquad \\Delta x \\cdot \\Delta v \\ge \\frac{h}{4\\pi m}, \\qquad \\Delta E \\cdot \\Delta t \\ge \\frac{h}{4\\pi}$$</p></div><p><strong>• Exact Constant:</strong> $\\dfrac{h}{4\\pi} = \\dfrac{\\hbar}{2} = 5.27 \\times 10^{-35}\\text{ J}\\cdot\\text{s}$ &nbsp;($\\text{kg m}^2\\text{ s}^{-1}$).</p><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• % Accuracy Trick:</strong> Agar velocity $v$ mein accuracy $p\\%$ di ho toh $\\Delta v = \\dfrac{p}{100} \\times v$ (SI: m/s), phir $\\Delta x_{\\min} = \\dfrac{h}{4\\pi m \\Delta v}$.</p></div>",
+      "yaadRakhna": "Classic trap: $\\frac{h}{4\\pi}$ hai, $\\frac{h}{2\\pi}$ nahi! Agar question bole 'minimum uncertainty in position', toh inequality ko '$=$' maan ke solve karo. $m$ ko kg mein zaroor daalna."
+    },
+    {
+      "id": "atom-19",
+      "chapterId": "quantum-orbitals",
+      "type": "Formula",
+      "topic": "Four Quantum Numbers: Ranges & Physical Meaning [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "quantum-numbers",
+        "orbitals",
+        "capacity"
+      ],
+      "prompt": "Chaaron quantum numbers ($n, l, m_l, m_s$) ki allowed ranges, kya determine karte hain, aur shell/subshell/orbital max electron counts batao!",
+      "hint": "$l \\le n-1$, $|m_l| \\le l$, shell capacity $= 2n^2$.",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;\"><tr style=\"background:#eff6ff;\"><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">QN</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Allowed Values</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Decides</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>$n$</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$1, 2, 3, \\dots$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Size &amp; Energy (shell)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>$l$</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$0$ to $n-1$ ($s=0,p=1,d=2,f=3$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Shape (subshell)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>$m_l$</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$-l$ to $+l$ (total $2l+1$)</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Orientation (orbital)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>$m_s$</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$+\\tfrac{1}{2},\\ -\\tfrac{1}{2}$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Electron spin</td></tr></table><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Capacity Lock:</strong> Shell $n$: $n^2$ orbitals, <strong>$2n^2$ $e^-$</strong> &nbsp;|&nbsp; Subshell $l$: $(2l+1)$ orbitals, <strong>$2(2l+1)$ $e^-$</strong> &nbsp;|&nbsp; 1 orbital: <strong>2 $e^-$</strong>.</p></div>",
+      "yaadRakhna": "Valid set check: hamesha $n \\ge 1$, $0 \\le l < n$, $|m_l| \\le l$ verify karo. Note: $m_s$ Schrödinger wave equation se nahi aata (Dirac/Stern-Gerlach se aaya)!"
+    },
+    {
+      "id": "atom-20",
+      "chapterId": "quantum-orbitals",
+      "type": "Trap",
+      "topic": "Max e⁻ with Given (n, m_l) Shortcut (Jan 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "pyqBadge": "📌 Jan 2026 Sniper",
+      "tags": [
+        "quantum-numbers",
+        "shortcut",
+        "trap",
+        "2026-pyq"
+      ],
+      "prompt": "Agar question mein $(n, m_l)$ diya ho (jaise $n=5, m_l=-1$), toh max kitne electrons possible hain? Direct 2-second formula kya hai?",
+      "hint": "Allowed $l$ goes from $|m_l|$ to $n-1$. Har valid $l$ mein 1 orbital aur 2 $e^-$.",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>DIRECT SHORTCUT (Jan 2026 Sniper):</strong></p><p>$$\\text{Total Orbitals} = n - |m_l|, \\qquad \\text{Max } e^- = \\mathbf{2(n - |m_l|)}$$</p></div><p><strong>• Example ($n=5, m_l=-1$):</strong> Valid $l$ are $1, 2, 3, 4$ (i.e. $5p, 5d, 5f, 5g$ ⇒ 4 subshells/orbitals) ⇒ Max $e^- = 2 \\times (5 - 1) = \\mathbf{8}$.</p><p><strong>• If $m_s$ is also fixed</strong> (e.g. $m_s = +\\frac{1}{2}$): Sirf half count ⇒ <strong>$n - |m_l|$</strong> $e^-$!</p>",
+      "yaadRakhna": "Count karne se time waste hota hai aur $l=0$ ($s$-orbital) bhoolne/extra lene ka error hota hai! Seedha $2(n - |m_l|)$ (aur $m_s$ fixed ho toh $n - |m_l|$) lagao."
+    },
+    {
+      "id": "atom-21",
+      "chapterId": "quantum-orbitals",
+      "type": "Formula",
+      "topic": "Nodes Formulas: Radial, Angular & Total Nodes [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "nodes",
+        "radial-nodes",
+        "angular-nodes",
+        "dz2"
+      ],
+      "prompt": "Kisi bhi orbital $(n, l)$ ke liye Radial (spherical) nodes, Angular (nodal planes) nodes, aur Total nodes ke formulas + $d_{z^2}$ exception batao!",
+      "hint": "Sum of radial + angular = $n - 1$.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Radial (Spherical) Nodes:</strong> $n - l - 1$</p><p><strong>• Angular Nodes:</strong> $l$</p><p><strong>• Total Nodes:</strong> $(n - l - 1) + l = \\mathbf{n - 1}$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Famous Exception ($d_{z^2}$):</strong> Angular nodes = $l = 2$, lekin <strong>0 nodal planes</strong>! Iske paas <strong>2 conical nodal surfaces</strong> hoti hain.</p></div><p><strong>• Quick Check:</strong> $3s \\to (2\\text{ rad}, 0\\text{ ang})$ &nbsp;|&nbsp; $3p \\to (1\\text{ rad}, 1\\text{ ang})$ &nbsp;|&nbsp; $3d \\to (0\\text{ rad}, 2\\text{ ang})$ — sabka total $= 2$!</p>",
+      "yaadRakhna": "Total nodes sirf $n$ pe depend karta hai ($n-1$). Question mein 'nodal planes' bole toh $d_{z^2}$ ko 0 count karna, 'angular nodes' bole toh 2!"
+    },
+    {
+      "id": "atom-22",
+      "chapterId": "quantum-orbitals",
+      "type": "Formula",
+      "topic": "Radial Wavefunction R(r) & R²(r) Plots (1s, 2s, 2p) [⚡ 2-4 PYQs]",
+      "pyqBadge": "⚡ 2-4 PYQs",
+      "tags": [
+        "wavefunction",
+        "radial-plot",
+        "graph"
+      ],
+      "prompt": "$1s, 2s,$ aur $2p$ orbitals ke $R(r)$ vs $r$ aur $R^2(r)$ vs $r$ graphs mein nucleus ($r=0$) pe value aur node crossings kaise pehchante hain?",
+      "hint": "Sirf $s$-orbitals nucleus pe non-zero hote hain; $R^2(r) \\ge 0$ always.",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><line x1=\"95\" y1=\"16\" x2=\"117\" y2=\"16\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><text x=\"122\" y=\"20\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#1d4ed8\">R(r) [can be −]</text><line x1=\"228\" y1=\"16\" x2=\"250\" y2=\"16\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,2\"/><text x=\"255\" y=\"20\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#dc2626\">R²(r) [always ≥ 0]</text><line x1=\"140\" y1=\"30\" x2=\"140\" y2=\"205\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"280\" y1=\"30\" x2=\"280\" y2=\"205\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"72\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">1s (0 nodes)</text><line x1=\"18\" y1=\"150\" x2=\"128\" y2=\"150\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"190\" x2=\"18\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"129\" y=\"153\" font-family=\"sans-serif\" font-size=\"9\" fill=\"#1e293b\">r</text><path d=\"M 18 70 Q 42 128, 122 148\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.1\"/><path d=\"M 18 58 Q 36 138, 122 149\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,2\"/><text x=\"72\" y=\"198\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9\" fill=\"#475569\">Non-zero at r = 0</text><text x=\"210\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">2s (1 radial node)</text><line x1=\"156\" y1=\"140\" x2=\"268\" y2=\"140\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"156\" y1=\"190\" x2=\"156\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"269\" y=\"143\" font-family=\"sans-serif\" font-size=\"9\" fill=\"#1e293b\">r</text><path d=\"M 156 64 C 170 95, 182 122, 196 140 C 208 158, 224 166, 262 143\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.1\"/><path d=\"M 156 58 C 166 105, 180 132, 196 140 C 210 130, 224 128, 262 139\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,2\"/><circle cx=\"196\" cy=\"140\" r=\"3\" fill=\"#15803d\"/><text x=\"196\" y=\"178\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#15803d\">Node (2a₀)</text><text x=\"210\" y=\"198\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9\" fill=\"#475569\">Crosses x-axis once</text><text x=\"350\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">2p (0 radial nodes)</text><line x1=\"296\" y1=\"150\" x2=\"404\" y2=\"150\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><line x1=\"296\" y1=\"190\" x2=\"296\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"1.4\"/><text x=\"405\" y=\"153\" font-family=\"sans-serif\" font-size=\"9\" fill=\"#1e293b\">r</text><path d=\"M 296 150 C 312 86, 338 66, 366 106 C 380 128, 392 142, 402 148\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.1\"/><path d=\"M 296 150 C 312 104, 338 92, 364 126 C 378 140, 390 146, 402 149\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,2\"/><text x=\"350\" y=\"198\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9\" fill=\"#475569\">Starts at ZERO (r = 0)</text></svg><div style=\"font-size:11px;color:#475569;text-align:center;margin-top:4px;\">R(r) [solid blue] and R²(r) [dashed red] vs r for 1s, 2s, and 2p</div></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• At $r = 0$ (nucleus):</strong> $s$-orbitals start <strong>NON-zero</strong>; &nbsp;$p, d, f$ orbitals start at <strong>ZERO</strong>.</p><p><strong>• Sign &amp; Nodes:</strong> $R(r)$ crosses x-axis $(n-l-1)$ times (sign flip $+ \\to -$). $R^2(r)$ is <strong>always $\\ge 0$</strong> (touches x-axis at nodes).</p></div>",
+      "yaadRakhna": "Exam mein graph matching aaye toh 2 check karo: (1) $r=0$ pe non-zero? Toh $s$-orbital! (2) X-axis kitni baar cross/touch hua? $= n - l - 1$ radial nodes!"
+    },
+    {
+      "id": "atom-23",
+      "chapterId": "quantum-orbitals",
+      "type": "Formula",
+      "topic": "Radial Probability Distribution: 4πr²R²(r) vs r [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "rdf",
+        "radial-probability",
+        "graph"
+      ],
+      "prompt": "$4\\pi r^2 R^2(r)$ vs $r$ graph mein peaks kitne hote hain, radial nodes kahan hote hain, aur $1s, 2s, 2p, 3s$ curves kaise alag dikhte hain?",
+      "hint": "Sab orbitals $r=0$ pe zero se start hote hain; peaks $= n - l$.",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><line x1=\"48\" y1=\"184\" x2=\"396\" y2=\"184\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"48\" y1=\"184\" x2=\"48\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"396,184 389,180 389,188\" fill=\"#1e293b\"/><polygon points=\"48,20 44,27 52,27\" fill=\"#1e293b\"/><text x=\"398\" y=\"188\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">r</text><text x=\"16\" y=\"102\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\" transform=\"rotate(-90 16 102)\">4πr²R²(r)</text><path d=\"M 48 184 C 60 120, 74 44, 88 44 C 102 44, 118 148, 152 184\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><text x=\"88\" y=\"37\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#1d4ed8\">1s (a₀)</text><path d=\"M 48 184 C 95 182, 140 98, 178 96 C 216 94, 248 164, 290 183\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.9\" stroke-dasharray=\"5,3\"/><text x=\"178\" y=\"88\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#15803d\">2p (1 pk)</text><path d=\"M 48 184 C 60 162, 72 146, 84 146 C 96 146, 108 184, 116 184 C 134 184, 172 68, 212 68 C 252 68, 286 160, 326 183\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"214\" y=\"61\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#dc2626\">2s (2 pks)</text><path d=\"M 48 184 C 58 172, 68 166, 76 166 C 84 166, 94 184, 104 184 C 122 184, 138 140, 154 140 C 170 140, 184 184, 196 184 C 224 184, 274 102, 316 102 C 348 102, 372 160, 388 181\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"2.0\"/><text x=\"320\" y=\"94\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#b45309\">3s (3 pks, 2 nodes)</text><circle cx=\"116\" cy=\"184\" r=\"3\" fill=\"#dc2626\"/><circle cx=\"104\" cy=\"184\" r=\"2.8\" fill=\"#b45309\"/><circle cx=\"196\" cy=\"184\" r=\"2.8\" fill=\"#b45309\"/><text x=\"220\" y=\"204\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#1e293b\">Peaks = n − l  |  Radial Nodes (zeros) = n − l − 1  |  Starts at 0 for ALL orbitals</text></svg><div style=\"font-size:11px;color:#475569;text-align:center;margin-top:4px;\">Radial probability distribution curves: 1s, 2p, 2s, and 3s</div></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Starts at $0$:</strong> $r=0$ par $4\\pi r^2 = 0$, isliye <strong>ALL</strong> orbitals (even $s$!) start at origin $(0,0)$.</p><p><strong>• Count Lock:</strong> Number of peaks $= \\mathbf{n - l}$ &nbsp;|&nbsp; Zero troughs (radial nodes) $= \\mathbf{n - l - 1}$.</p></div><p><strong>• Curves:</strong> $1s$: 1 peak (at $a_0 = 0.529\\text{ Å}$) &nbsp;|&nbsp; $2p$: 1 peak (at $4a_0$) &nbsp;|&nbsp; $2s$: 2 peaks (1 node) &nbsp;|&nbsp; $3s$: 3 peaks (2 nodes). Outermost peak is tallest!</p>",
+      "yaadRakhna": "Is plot ko $R^2(r)$ se confuse mat karna! Yahan $1s$ bhi $0$ se shuru hota hai, aur max probability radius ($r_{\\max}$) for $1s$ exactly Bohr radius $a_0 = 0.529\\text{ Å}$ hota hai."
+    },
+    {
+      "id": "atom-24",
+      "chapterId": "quantum-orbitals",
+      "type": "Formula",
+      "topic": "Aufbau (n+l) Rule, Hund's Rule & Pauli Exclusion [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "aufbau",
+        "hund",
+        "pauli",
+        "electronic-config"
+      ],
+      "prompt": "Electronic configuration ke 3 pillars — Aufbau $(n+l)$ rule, Hund's rule of max multiplicity, aur Pauli Exclusion Principle — ek-ek line mein recall karo!",
+      "hint": "Tie in $(n+l)$? Lower $n$ wins!",
+      "answerHtml": "<p><strong>1. Aufbau $(n+l)$ Rule:</strong> Lower $(n+l)$ subshell pehle bharta hai. <strong>Tie ho toh</strong> lower $n$ pehle bharta hai (e.g. $3d$ [5] before $4p$ [5]; $4s$ [4] before $3d$ [5]).</p><p><strong>2. Hund's Rule:</strong> Degenerate orbitals mein pairing tab tak nahi hoti jab tak sab singly filled (parallel spins, max multiplicity) na ho jayein.</p><p><strong>3. Pauli Exclusion Principle:</strong> Ek atom ke koi bhi 2 electrons ke <strong>chaaron quantum numbers</strong> $(n, l, m_l, m_s)$ same nahi ho sakte. (Max $2e^-$ per orbital with opposite spins.)</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Filling Order:</strong> $1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s &lt; 3d &lt; 4p &lt; 5s &lt; 4d &lt; 5p &lt; 6s &lt; 4f &lt; 5d &lt; 6p$</p></div>",
+      "yaadRakhna": "Electrons bharne ke liye $(n+l)$ rule ($4s$ before $3d$), lekin cation banate waqt electron nikalne ke liye highest $n$ ($4s$ first, NOT $3d$!) se nikalte hain!"
+    },
+    {
+      "id": "atom-25",
+      "chapterId": "quantum-orbitals",
+      "type": "Trap",
+      "topic": "19th Electron of Cr by Aufbau Rule (Apr 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "pyqBadge": "📌 Apr 2026 Sniper",
+      "tags": [
+        "aufbau",
+        "chromium",
+        "quantum-numbers",
+        "2026-pyq"
+      ],
+      "prompt": "Cr ($Z=24$) ki config $[\\text{Ar}]\\,3d^5 4s^1$ hai. Phir Cr ke **19th electron** ke quantum numbers $(n, l, m_l, m_s)$ kya honge?",
+      "hint": "19th electron $1s^2\\dots 3p^6$ ke baad Aufbau order mein kahan jaata hai?",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>TRAP (Apr 2026 Sniper):</strong></p><p>18 electrons fill $1s^2 2s^2 2p^6 3s^2 3p^6 = [\\text{Ar}]$.</p><p><strong>19th electron</strong> Aufbau $(n+l)$ rule se <strong>$4s$</strong> ($n+l=4$) mein jaata hai, $3d$ ($n+l=5$) mein NAHI!</p><p>$$(n, l, m_l, m_s) = \\mathbf{(4,\\ 0,\\ 0,\\ +\\tfrac{1}{2})}\\ \\text{ or }\\ (4,0,0,-\\tfrac{1}{2})$$</p></div>",
+      "yaadRakhna": "Final ground state of Cr mein $4s^1 3d^5$ hota hai, par '19th electron' hamesha Aufbau filling ke hisaab se $4s$ orbital ka hi maan-na! ($3d$ wala 20th nahi, 21st–24th hain.)"
+    },
+    {
+      "id": "atom-26",
+      "chapterId": "quantum-orbitals",
+      "type": "Formula",
+      "topic": "Cr, Cu & d-Block Half/Full-Filled Exceptions [⚡ 2-4 PYQs]",
+      "pyqBadge": "⚡ 2-4 PYQs",
+      "tags": [
+        "exceptions",
+        "chromium",
+        "copper",
+        "palladium"
+      ],
+      "prompt": "Half-filled aur full-filled stability ke kaaran famous d-block configuration exceptions ($\\text{Cr, Cu, Mo, Ag, Pd}$) batao!",
+      "hint": "Pd(46) mein ZERO $5s$ electrons hote hain!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;\"><tr style=\"background:#eff6ff;\"><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Element ($Z$)</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Expected</th><th style=\"border:1px solid #cbd5e1;padding:4px 6px;\">Actual Config</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Cr ($24$)</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$[\\text{Ar}]\\,3d^4 4s^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>$[\\text{Ar}]\\,3d^5 4s^1$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Cu ($29$)</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$[\\text{Ar}]\\,3d^9 4s^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>$[\\text{Ar}]\\,3d^{10} 4s^1$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Mo ($42$)</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$[\\text{Kr}]\\,4d^4 5s^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>$[\\text{Kr}]\\,4d^5 5s^1$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Pd ($46$)</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$[\\text{Kr}]\\,4d^8 5s^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>$[\\text{Kr}]\\,4d^{10} 5s^0$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>Ag ($47$)</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\">$[\\text{Kr}]\\,4d^9 5s^2$</td><td style=\"border:1px solid #cbd5e1;padding:4px 6px;\"><strong>$[\\text{Kr}]\\,4d^{10} 5s^1$</strong></td></tr></table><p><strong>• Reason:</strong> (1) Symmetrical electron distribution &amp; (2) Higher <strong>exchange energy</strong> (No. of exchanges $= \\frac{n(n-1)}{2}$ for parallel spins).</p>",
+      "yaadRakhna": "Pd(46) sabse zyada poocha jaane wala odd exception hai: $4d^{10} 5s^0$ (diamagnetic!). Cr/Cu mein exchange energy aur symmetry dono extra stability dete hain."
+    },
+    {
+      "id": "atom-27",
+      "chapterId": "quantum-orbitals",
+      "type": "Formula",
+      "topic": "Spin-Only Magnetic Moment (μ) & Unpaired e⁻ [🔥 5+ PYQs]",
+      "pyqBadge": "🔥 5+ PYQs",
+      "tags": [
+        "magnetic-moment",
+        "unpaired-electrons",
+        "paramagnetic"
+      ],
+      "prompt": "Spin-only magnetic moment ($\\mu$) ka formula aur $n = 1$ se $5$ unpaired electrons ki direct BM values (plus shortcut) batao!",
+      "hint": "Integer part of $\\mu$ hi unpaired $e^-$ ($n$) hota hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p>$$\\mu = \\sqrt{n(n+2)}\\text{ BM} \\qquad (n = \\text{no. of unpaired electrons})$$</p></div><table style=\"width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;text-align:center;\"><tr style=\"background:#eff6ff;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">$n$</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">$0$</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">$1$</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">$2$</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">$3$</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">$4$</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">$5$</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\"><strong>$\\mu$ (BM)</strong></td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$0$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$1.73$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$2.83$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$3.87$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$4.90$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$5.92$</td></tr></table><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>2-Sec Shortcut:</strong> $\\mu \\approx n + 0.85\\text{ BM}$ &nbsp;|&nbsp; $n &gt; 0$: <strong>Paramagnetic</strong> &nbsp;|&nbsp; $n = 0$: <strong>Diamagnetic</strong>.</p></div>",
+      "yaadRakhna": "Kisi question mein $\\mu = 3.87\\text{ BM}$ diya ho toh square root solve mat karo — integer part dekho ($3$) ⇒ $n = 3$ unpaired $e^-$!"
+    },
+    {
+      "id": "atom-28",
+      "chapterId": "quantum-orbitals",
+      "type": "Trap",
+      "topic": "Energy Ordering Trap: H-Atom vs Multi-Electron [⚡ 2-4 PYQs]",
+      "pyqBadge": "⚡ 2-4 PYQs",
+      "tags": [
+        "energy-ordering",
+        "shielding",
+        "trap"
+      ],
+      "prompt": "$2s, 2p, 3s, 3p, 3d, 4s$ ka energy order H-atom (1-$e^-$) vs Multi-electron atom mein kya hota hai?",
+      "hint": "H-atom mein shielding nahi hoti, isliye sirf $n$ dekho!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>1. Single-Electron (H, He⁺, Li²⁺):</strong> Depends <strong>ONLY on $n$</strong> (no $e^--e^-$ repulsion):</p><p>$$1s &lt; 2s = 2p &lt; 3s = 3p = 3d &lt; 4s = 4p = 4d = 4f$$</p><p><strong>2. Multi-Electron Atoms:</strong> Depends on <strong>$(n + l)$</strong> (shielding &amp; penetration):</p><p>$$1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s &lt; 3d &lt; 4p$$</p></div>",
+      "yaadRakhna": "Bohot common statement trap: H-atom mein $3s = 3p = 3d &lt; 4s$ (equal energy!), jabki multi-$e^-$ mein $3s &lt; 3p &lt; 4s &lt; 3d$."
+    },
+    {
+      "id": "atom-29",
+      "chapterId": "quantum-orbitals",
+      "type": "Formula",
+      "topic": "Isoelectronic Species & d-Orbital Shapes [⚡ 2-4 PYQs]",
+      "pyqBadge": "⚡ 2-4 PYQs",
+      "tags": [
+        "d-orbitals",
+        "isoelectronic",
+        "shapes"
+      ],
+      "prompt": "5 $d$-orbitals ko 'between axes' ($t_{2g}$) vs 'along axes' ($e_g$) mein split karo, aur isoelectronic species ka check batao!",
+      "hint": "$d_{xy}, d_{yz}, d_{zx}$ axes ke beech hote hain; $d_{x^2-y^2}, d_{z^2}$ axes ke upar.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:6px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Between Axes ($t_{2g}$, 3 orbitals):</strong> $d_{xy},\\ d_{yz},\\ d_{zx}$ &nbsp;(lobes at $45^\\circ$ to axes, 2 nodal planes each).</p><p><strong>• Along Axes ($e_g$, 2 orbitals):</strong> $d_{x^2-y^2}$ (lobes along $x,y$) &amp; $d_{z^2}$ (lobes along $z$ + doughnut ring in $xy$-plane, <strong>2 conical nodes</strong>).</p></div><p><strong>• Isoelectronic Species:</strong> Same total electron count (e.g. $\\text{N}^{3-}, \\text{O}^{2-}, \\text{F}^-, \\text{Na}^+, \\text{Mg}^{2+}, \\text{Al}^{3+}$ all have $10\\,e^-$). Higher $Z$ ⇒ smaller ionic radius!</p>",
+      "yaadRakhna": "Coordination Chemistry aur Chemical Bonding dono mein kaam aata hai: $t_{2g}$ between axes, $e_g$ along axes! Aur $d_{z^2}$ mein ring $xy$-plane mein hoti hai."
+    }
+  ]
+}
