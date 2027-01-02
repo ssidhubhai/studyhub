@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "version": 1,
+  "mode": "quick-revise",
+  "subject": "Physical & Inorganic",
+  "folder": "Physical & Inorganic/PC Recall Master",
+  "deckId": "pc-06-mole-redox",
+  "title": "Mole Concept & Redox Reactions",
+  "subtitle": "JEE Main 2027 PYQ-Calibrated • 237 PYQs Audited (Mole JM 101 + JA 53, Redox JM 64 + JA 19 + 2025–26 Web)",
+  "chapters": [
+    {
+      "id": "units-sigfigs-laws",
+      "title": "SI Units, Sig Figs & Laws"
+    },
+    {
+      "id": "stoichiometry-lr",
+      "title": "Stoichiometry, LR & Non-Stoich Oxides"
+    },
+    {
+      "id": "eudiometry-estimation",
+      "title": "Eudiometry, Estimation & Special Strength"
+    },
+    {
+      "id": "redox-os-exceptions",
+      "title": "Oxidation States & Balancing"
+    },
+    {
+      "id": "equivalents-titration",
+      "title": "n-Factor, Equivalents & Titrations"
+    }
+  ],
+  "cards": [
+    {
+      "id": "mole-01",
+      "chapterId": "units-sigfigs-laws",
+      "type": "Formula",
+      "topic": "SI Base Units & Candela Definition (2025/2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "7 SI base units kaunse hain aur NCERT Table 1.1 wali exact **Candela (cd)** definition kya hai?",
+      "hint": "Luminous intensity = monochromatic $540\\times 10^{12}$ Hz, $1/683$ W·sr⁻¹.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\"><strong>Candela (1 cd) Definition:</strong> Luminous intensity of a source emitting monochromatic radiation of frequency $$\\nu = 540 \\times 10^{12}\\text{ Hz}$$ with radiant intensity $$\\frac{1}{683}\\text{ W}\\cdot\\text{sr}^{-1}$$</div><table style=\"width:100%;border-collapse:collapse;font-size:0.9em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">Quantity</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Unit (Symbol)</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Key Constant</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Length / Mass / Time</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">m / kg / s</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$c$, $h$, $\\Delta\\nu_{Cs}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Current / Temp</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">A / K</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$e$, $k_B$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Amount / Luminous Int.</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">mol / cd</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$N_A$, $K_{cd}=683$</td></tr></table><p style=\"margin-top:6px;\"><strong>•</strong> Temperature lock: $K = {}^\\circ\\text{C} + 273.15$; ${}^\\circ\\text{F} = \\frac{9}{5}({}^\\circ\\text{C}) + 32$.</p>",
+      "yaadRakhna": "NCERT Table 1.1 direct hit! Exact numbers rat lo: $\\nu = 540\\times 10^{12}$ Hz aur intensity $= 1/683$ W/sr."
+    },
+    {
+      "id": "mole-02",
+      "chapterId": "units-sigfigs-laws",
+      "type": "Trap",
+      "topic": "Significant Figures, Rounding & Concordant Burette Readings [⚡ 2-4 PYQs]",
+      "prompt": "Sig figs ke $+/−$ vs $\\times/\\div$ rules, rounding-off at **5**, aur concordant burette reading limit kya hoti hai?",
+      "hint": "$+/-$ me decimal places, $\\times/\\div$ me sig figs; $5$ pe even rule.",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:8px 10px;border-radius:4px;margin-bottom:8px;\"><strong>Operation Lock:</strong><br><strong>• Add / Subtract:</strong> Final answer keeps <strong>least decimal places</strong>.<br><strong>• Multiply / Divide:</strong> Final answer keeps <strong>least significant figures</strong>.<br><strong>• Exact numbers</strong> (e.g., 2 atoms, $20$ balls) have $\\infty$ sig figs.</div><p><strong>1.</strong> <strong>Zeros rule:</strong> Leading zeros NOT sig ($0.0200 \\to 3$ sig figs); trailing zeros after decimal ARE sig; terminal zeros without decimal are ambiguous unless written in scientific notation ($1.00\\times 10^2 \\to 3$).</p><p><strong>2.</strong> <strong>Rounding 5:</strong> Preceding digit odd $\\to$ +1; even $\\to$ unchanged ($6.35 \\to 6.4$, $6.25 \\to 6.2$).</p><p><strong>3.</strong> <strong>Concordant readings:</strong> Burette titrations me readings within $\\pm 0.05\\text{ mL}$ (usually two/three matching) average ki jaati hain.</p>",
+      "yaadRakhna": "Trailing zeros decimal ke baad significant hote hain ($0.0200 \\to 3$ sig figs). Concordant readings within $\\pm 0.05$ mL!"
+    },
+    {
+      "id": "mole-03",
+      "chapterId": "units-sigfigs-laws",
+      "type": "Formula",
+      "topic": "Laws of Chemical Combination & Multiple Proportions [⚡ 2-4 PYQs]",
+      "prompt": "Laws of Chemical Combination aur **Law of Multiple Proportions** kab lagta hai? Quick distinction batao.",
+      "hint": "Same 2 elements jab alag-alag compounds banayein (CO vs CO2).",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.89em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">Law</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Core Statement</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Example</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Conservation of Mass</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$\\sum m_R = \\sum m_P$ (not nuclear)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$C+O_2 \\to CO_2$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Definite Proportions</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Fixed mass ratio regardless of source</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$H_2O$ = 1:8 always</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Multiple Proportions</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Fixed mass of A combines w/ B in small whole-no. ratio</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$CO$ vs $CO_2$ (O = 1:2)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Gay-Lussac / Avogadro</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">At same $T,P$: $V \\propto n$ (gases)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$2H_2+O_2\\to 2H_2O$</td></tr></table><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin-top:8px;\"><strong>Trap:</strong> Isotopes (e.g., $^{12}CO_2$ vs $^{14}CO_2$) violate Definite Proportions if mass ratio is compared without specifying isotope.</div>",
+      "yaadRakhna": "Multiple proportions sirf tab lagao jab SAME 2 elements alag compounds banayein ($CO/CO_2$; $NO, N_2O, NO_2$)."
+    },
+    {
+      "id": "mole-04",
+      "chapterId": "units-sigfigs-laws",
+      "type": "Formula",
+      "topic": "Master Mole Triangle & STP Molar Volume Trap [🔥 5+ PYQs]",
+      "prompt": "Master Mole conversion triangle aur **STP 22.4 L vs 22.7 L (IUPAC)** trap kya hai?",
+      "hint": "Old STP = 1 atm; Modern IUPAC STP = 1 bar.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$n = \\frac{w}{M} = \\frac{N}{N_A} = \\frac{V_{\\text{gas (1 atm, 273 K)}}}{22.4\\text{ L}} = \\frac{V_{\\text{gas (1 bar, 273.15 K)}}}{22.7\\text{ L}}$$</div><p><strong>•</strong> $N_A = 6.022 \\times 10^{23}\\text{ mol}^{-1}$; $1\\text{ amu (u)} = \\frac{1}{N_A}\\text{ g} = 1.66 \\times 10^{-24}\\text{ g}$.</p><p><strong>•</strong> <strong>Ideal gas shortcut:</strong> $n = \\frac{PV}{RT}$ (when $P, V, T$ are non-STP).</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin-top:6px;\"><strong>STP Trap:</strong> Modern IUPAC STP is <strong>1 bar, 273.15 K $\\implies V_m = 22.7\\text{ L}$</strong>. Old NTP/STP is <strong>1 atm, 273 K $\\implies 22.4\\text{ L}$</strong>. Gases only — never apply to liquids/solids!</div>",
+      "yaadRakhna": "Exam option me 22.4 vs 22.7 check karo: 1 bar diya ho toh 22.7 L, 1 atm ya old STP pe 22.4 L!"
+    },
+    {
+      "id": "mole-05",
+      "chapterId": "units-sigfigs-laws",
+      "type": "Formula",
+      "topic": "Mole–Molarity–Molality–χ Bridge (Synced w/ Solutions) [🔥 5+ PYQs]",
+      "prompt": "Molarity ($M$), Molality ($m$), $\\%w/w$ aur mole fraction ($\\chi_B$) ke golden interconversion + dilution/mixing formulas kya hain?",
+      "hint": "Bridge synced with pc-04-solutions (sol-01, sol-02); density $d$ in g/mL!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$m = \\frac{1000\\,M}{1000\\,d - M \\cdot M_B} \\qquad M = \\frac{10\\,d\\,(\\%w/w)}{M_B} \\qquad \\chi_B = \\frac{m}{m + \\frac{1000}{M_A}}$$</div><p><strong>1.</strong> <strong>Aqueous water shortcut:</strong> $1000/M_A = 1000/18 = 55.55 \\implies \\chi_B = \\dfrac{m}{m + 55.55}$.</p><p><strong>2.</strong> <strong>Dilution & Mixing:</strong> $M_1V_1 = M_2V_2$ (dilution); $M_1V_1 + M_2V_2 = M_f(V_1 + V_2)$ (same non-reacting solute).</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin-top:6px;\"><strong>T-Dependence Lock:</strong> $M$ & $N$ depend on $T$ (volume changes; water $M$ peaks at $4^\\circ\\text{C}$). $m$, $\\chi$, $\\%w/w$, ppm are <strong>T-independent</strong>!</div>",
+      "yaadRakhna": "Pure Mole aur Solutions dono me same golden formulas! Density $d$ hamesha g/mL me daalo."
+    },
+    {
+      "id": "mole-06",
+      "chapterId": "stoichiometry-lr",
+      "type": "Formula",
+      "topic": "Empirical Formula (EF) & Molecular Formula (MF) Workflow [🔥 5+ PYQs]",
+      "prompt": "Empirical Formula se Molecular Formula kaise nikalte hain aur combustion analysis ($C_xH_yO_z$) me $C, H, O$ mass kaise milta hai?",
+      "hint": "$M = 2 \\times VD$ aur $MF = (EF)_n$.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$MF = (EF)_n, \\qquad n = \\frac{\\text{MF mass}}{\\text{EF mass}}, \\qquad M = 2 \\times \\text{VD}$$</div><p><strong>1.</strong> Divide each element's $\\%$ mass by its atomic mass $\\to$ mole ratio.</p><p><strong>2.</strong> Divide all ratios by the smallest ratio $\\to$ round to simplest whole numbers (multiply by 2 or 3 if $.5$ or $.33$).</p><p><strong>3.</strong> <strong>Combustion analysis ($C_xH_yO_z$):</strong></p><p><strong>•</strong> $\\%C = \\frac{12}{44}\\frac{w_{CO_2}}{w_{\\text{org}}}\\times 100$ &nbsp;|&nbsp; $\\%H = \\frac{2}{18}\\frac{w_{H_2O}}{w_{\\text{org}}}\\times 100$ &nbsp;|&nbsp; $\\%O = 100 - (\\%C + \\%H)$.</p>",
+      "yaadRakhna": "% ko atomic mass se divide karo $\\to$ smallest se divide $\\to$ whole number. VD diya ho toh $\\times 2 = M$!"
+    },
+    {
+      "id": "mole-07",
+      "chapterId": "stoichiometry-lr",
+      "type": "Formula",
+      "topic": "Limiting Reagent (LR) & Excess Remaining Rule [🔥 5+ PYQs]",
+      "prompt": "Multiple reactants diye hon toh **Limiting Reagent (LR)** aur excess reactant remaining kaise nikalte hain?",
+      "hint": "Moles divided by stoichiometric coefficient compare karo.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$\\text{For } aA + bB \\to cC: \\quad \\text{Compare } \\frac{n_A}{a} \\text{ vs } \\frac{n_B}{b} \\implies \\min\\left(\\frac{n_{\\text{given}}}{\\nu_i}\\right) = \\text{LR}$$</div><p><strong>1.</strong> Convert given mass / volume / $M\\cdot V$ into <strong>moles</strong> first (never compare grams directly!).</p><p><strong>2.</strong> Product formed $= \\nu_P \\times \\left(\\dfrac{n_{\\text{LR}}}{\\nu_{\\text{LR}}}\\right)$.</p><p><strong>3.</strong> Excess left $= n_{\\text{given}} - \\nu_{\\text{excess}} \\times \\left(\\dfrac{n_{\\text{LR}}}{\\nu_{\\text{LR}}}\\right)$.</p>",
+      "yaadRakhna": "Sabse chhota (moles / coeff) ratio hi LR hai! Saara product sirf LR control karega."
+    },
+    {
+      "id": "mole-08",
+      "chapterId": "stoichiometry-lr",
+      "type": "Formula",
+      "topic": "Limiting Reagent Mole-Ratio Kink Chart [⚡ 2-4 PYQs]",
+      "prompt": "Fixed $n_A$ me reactant $B$ add karte jao ($aA + bB \\to cC$): product vs $n_B$ graph kaisa dikhta hai aur kink point kya batata hai?",
+      "hint": "Linear rise till exact stoichiometric ratio, phir flat plateau!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><text x=\"210\" y=\"18\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">Limiting Reagent (LR) Kink Plot: Fixed A + Added B</text><rect x=\"52\" y=\"34\" width=\"168\" height=\"148\" fill=\"#dbeafe\" opacity=\"0.45\"/><rect x=\"220\" y=\"34\" width=\"168\" height=\"148\" fill=\"#fef3c7\" opacity=\"0.5\"/><line x1=\"52\" y1=\"68\" x2=\"388\" y2=\"68\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"220\" y1=\"34\" x2=\"220\" y2=\"182\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/><line x1=\"52\" y1=\"182\" x2=\"394\" y2=\"182\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"52\" y1=\"182\" x2=\"52\" y2=\"28\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><polygon points=\"396,182 389,178 389,186\" fill=\"#1e293b\"/><polygon points=\"52,26 48,33 56,33\" fill=\"#1e293b\"/><polyline points=\"52,182 220,68 382,68\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><circle cx=\"220\" cy=\"68\" r=\"5\" fill=\"#dc2626\" stroke=\"#ffffff\" stroke-width=\"1.5\"/><text x=\"136\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">B is Limiting (LR)</text><text x=\"136\" y=\"65\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">A in excess; slope = c/b</text><text x=\"304\" y=\"52\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b45309\">A is Limiting (LR)</text><text x=\"304\" y=\"65\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">B in excess; plateau</text><text x=\"220\" y=\"92\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\">Kink = Exact Stoich</text><text x=\"220\" y=\"104\" text-anchor=\"middle\" font-size=\"9\" fill=\"#475569\">n_B / b = n_A / a</text><text x=\"304\" y=\"83\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"600\" fill=\"#15803d\">Max product = (c/a)n_A</text><text x=\"18\" y=\"108\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e293b\" transform=\"rotate(-90 18 108)\">Moles of Product (C)</text><text x=\"46\" y=\"72\" text-anchor=\"end\" font-size=\"9.5\" font-weight=\"600\" fill=\"#1e293b\">n_max</text><text x=\"220\" y=\"196\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\">n_B = (b/a)n_A</text><text x=\"220\" y=\"212\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e293b\">Moles of Reactant B Added (fixed n_A)</text></svg></div><p style=\"margin-top:6px;\"><strong>• Before kink:</strong> $B$ is LR; product increases linearly with slope $= c/b$.</p><p><strong>• At kink:</strong> Exact stoichiometric point $\\frac{n_A}{a} = \\frac{n_B}{b}$ — both consumed completely.</p><p><strong>• After kink:</strong> $A$ becomes LR; plateau at $n_{\\max} = \\frac{c}{a}n_A$ (adding more $B$ does nothing).</p>",
+      "yaadRakhna": "Kink point = exact stoichiometric ratio! Left side me B limiting, right side me A limiting."
+    },
+    {
+      "id": "mole-09",
+      "chapterId": "stoichiometry-lr",
+      "type": "Formula",
+      "topic": "Percentage Yield, Purity & Sequential Reactions (POAC) [🔥 5+ PYQs]",
+      "prompt": "Multi-step reactions ka overall $\\%$ yield, sample $\\%$ purity, aur **POAC** shortcut kya hai?",
+      "hint": "POAC me equation balance kiye bina atom conserve karte hain.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$\\%\\text{Yield} = \\frac{n_{\\text{actual}}}{n_{\\text{theoretical}}} \\times 100 \\qquad \\text{Overall Yield} = \\prod_i \\left(\\frac{\\%\\text{yield}_i}{100}\\right) \\times 100$$</div><p><strong>1.</strong> <strong>% Purity:</strong> Pure mass $= w_{\\text{impure}} \\times \\frac{\\%\\text{purity}}{100}$ (sirf pure part react karega).</p><p><strong>2.</strong> <strong>POAC (Principle of Atom Conservation):</strong> Moles of conserved atom in reactant $=$ moles in product.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin-top:6px;\"><strong>Example ($FeS_2 \\to Fe_2O_3$):</strong> POAC on Fe $\\implies 1 \\times n_{FeS_2} = 2 \\times n_{Fe_2O_3}$ (zero balancing needed!).</div>",
+      "yaadRakhna": "Jab reaction balance karne me time lage toh seedha POAC lagao (C, Fe, S, P atoms conserve karo!)."
+    },
+    {
+      "id": "mole-10",
+      "chapterId": "stoichiometry-lr",
+      "type": "Formula",
+      "topic": "Average Molar Mass & Gas Mixture Composition [⚡ 2-4 PYQs]",
+      "prompt": "Gas mixture ka $M_{\\text{avg}}$ mole fraction diya ho vs mass fraction diya ho toh kaise nikalte hain?",
+      "hint": "Mole fraction = weighted avg; mass fraction = harmonic avg.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$M_{\\text{avg}} = \\frac{\\sum n_i M_i}{\\sum n_i} = \\sum \\chi_i M_i \\qquad \\frac{1}{M_{\\text{avg}}} = \\sum \\frac{w_i / w_{\\text{tot}}}{M_i}$$</div><p><strong>•</strong> <strong>Vapour density link:</strong> $M_{\\text{avg}} = 2 \\times \\text{VD}_{\\text{mix}}$.</p><p><strong>•</strong> <strong>Ideal gas density:</strong> $d_{\\text{mix}} = \\dfrac{P\\,M_{\\text{avg}}}{RT}$.</p><p><strong>•</strong> <strong>2-gas shortcut:</strong> $M_{\\text{avg}} = \\chi_1 M_1 + (1-\\chi_1)M_2 \\implies \\chi_1 = \\dfrac{M_{\\text{avg}} - M_2}{M_1 - M_2}$.</p>",
+      "yaadRakhna": "Mole % diya ho toh weighted average; mass % diya ho toh harmonic average $1/M_{\\text{avg}} = \\sum (w_i/M_i)$!"
+    },
+    {
+      "id": "mole-11",
+      "chapterId": "stoichiometry-lr",
+      "type": "Formula",
+      "topic": "Non-Stoichiometric Oxide Charge Balance (M_0.83 O_1.00) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Non-stoichiometric oxide $M_{0.83}O_{1.00}$ (or $Fe_{0.95}O$) me $\\% M^{3+}$ aur $\\% M^{2+}$ kaise nikalte hain?",
+      "hint": "Total +ve charge = total -ve charge = 2.00.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">Let $M^{3+} = x$, then $M^{2+} = (0.83 - x)$. Charge neutrality:<br>$$3x + 2(0.83 - x) = 2(1.00) \\implies x = 0.34$$</div><p><strong>•</strong> Fraction of $M^{3+} = \\dfrac{0.34}{0.83} \\approx 0.4096 \\implies 40.96\\%$.</p><p><strong>•</strong> Fraction of $M^{2+} = \\dfrac{0.83 - 0.34}{0.83} = \\dfrac{0.49}{0.83} \\approx 59.04\\%$.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin-top:6px;\"><strong>2-Sec Shortcut for $M_{1-y}O$:</strong> $n(M^{3+}) = 2y$, $n(M^{2+}) = 1 - 3y$. Example: $Fe_{0.95}O$ ($y=0.05$) $\\implies Fe^{3+} = 0.10$ ($10.5\\%$).</div>",
+      "yaadRakhna": "Seedha charge neutrality: $3x + 2(0.83-x) = 2$. Denominator me **0.83** rakhna mat bhoolna (1.00 nahi)!"
+    },
+    {
+      "id": "mole-12",
+      "chapterId": "eudiometry-estimation",
+      "type": "Formula",
+      "topic": "Eudiometry Hydrocarbon Combustion + KOH (Jan 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Hydrocarbon $C_xH_y$ combustion me contraction formulas aur common **gas absorbents** kaunse hain?",
+      "hint": "KOH absorbs CO2; alkaline pyrogallol absorbs O2; H2O(l) vol ≈ 0.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$C_xH_y(g) + \\left(x + \\frac{y}{4}\\right)O_2(g) \\longrightarrow x\\,CO_2(g) + \\frac{y}{2}H_2O(l)$$</div><p><strong>1.</strong> <strong>1st Contraction (cooling to room T):</strong> $\\Delta V_1 = V_{HC}\\left(1 + \\dfrac{y}{4}\\right)$ (since $V_{H_2O(l)} \\approx 0$).</p><p><strong>2.</strong> <strong>2nd Contraction (passing through KOH):</strong> $\\Delta V_{\\text{KOH}} = V_{CO_2} = x\\,V_{HC}$.</p><table style=\"width:100%;border-collapse:collapse;font-size:0.88em;margin-top:6px;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:3px;\">Absorbent</th><th style=\"border:1px solid #cbd5e1;padding:3px;\">Gas Absorbed</th><th style=\"border:1px solid #cbd5e1;padding:3px;\">Absorbent</th><th style=\"border:1px solid #cbd5e1;padding:3px;\">Gas Absorbed</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:3px;\">KOH / NaOH</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$CO_2, SO_2, Cl_2$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">Alk. Pyrogallol</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$O_2$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:3px;\">Turpentine Oil</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$O_3$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">Anhy. $CaCl_2$ / $P_4O_{10}$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$H_2O(g)$</td></tr></table>",
+      "yaadRakhna": "KOH sirf $CO_2$ absorb karta hai, alk. pyrogallol $O_2$. Cooling pe $H_2O(l)$ ka volume zero maano!"
+    },
+    {
+      "id": "mole-13",
+      "chapterId": "eudiometry-estimation",
+      "type": "Formula",
+      "topic": "Dumas Nitrogen Estimation w/ Aqueous Tension (Apr 2025) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Dumas method me $\\%N$ formula kya hai aur wet $N_2$ collect hone par kaunsa correction mandatory hai?",
+      "hint": "P_dry = P_atm - aqueous tension!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$P_{\\text{dry}} = P_{\\text{atm}} - P_{\\text{aq. tension}} \\qquad \\frac{P_{\\text{dry}}\\,V}{T} = \\frac{760\\,V_{\\text{STP}}}{273}$$$$\\%N = \\frac{28}{22400} \\times \\frac{V_{\\text{STP (mL)}}}{w_{\\text{org (g)}}} \\times 100$$</div><p><strong>•</strong> Direct molar route: $n_{N_2} = \\dfrac{P_{\\text{dry}} V}{RT} \\implies \\%N = \\dfrac{n_{N_2} \\times 28}{w_{\\text{org}}} \\times 100$.</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin-top:6px;\"><strong>Trap:</strong> Use $P_{\\text{dry}}$ in gas law! Never plug $P_{\\text{atm}}$ directly when $N_2$ is collected over water.</div>",
+      "yaadRakhna": "Aqueous tension subtract karna bhoolna matlab -1 guaranteed! Dry $N_2$ pressure hi ideal gas law me daalo."
+    },
+    {
+      "id": "mole-14",
+      "chapterId": "eudiometry-estimation",
+      "type": "Formula",
+      "topic": "Kjeldahl Estimation (%N) & Exceptions [📌 2027 Sniper / Edge Case]",
+      "prompt": "Kjeldahl method ka direct $\\%N$ formula aur kaunse 3 N-groups isme **FAIL** hote hain?",
+      "hint": "Nitro, azo, aur ring nitrogen (pyridine) NH3 nahi banate.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$\\%N = \\frac{1.4 \\times N_{\\text{acid}} \\times V_{\\text{acid used (mL)}}}{w_{\\text{org (g)}}}$$<p style=\"margin:4px 0 0;font-size:0.92em;\">For $H_2SO_4$ ($M$ given): $N_{\\text{acid}} = 2M$. If back-titrated with $NaOH$: $V_{\\text{used}}\\,N_{\\text{acid}} = N_a V_a - N_b V_b$.</p></div><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;\"><strong>3 Mandatory Exceptions (Method FAILS):</strong><br><strong>•</strong> Nitro group ($-NO_2$, e.g., nitrobenzene)<br><strong>•</strong> Azo group ($-N=N-$, e.g., azobenzene)<br><strong>•</strong> Nitrogen inside aromatic ring (e.g., pyridine, quinoline)</div>",
+      "yaadRakhna": "Formula lock: $\\%N = 1.4 \\times N \\times V / w$. Nitro, azo aur ring N kabhi $NH_3$ me convert nahi hote!"
+    },
+    {
+      "id": "mole-15",
+      "chapterId": "eudiometry-estimation",
+      "type": "Formula",
+      "topic": "Carius Estimation: Halogens, Sulphur & Phosphorus [⚡ 2-4 PYQs]",
+      "prompt": "Carius estimation me $\\%Cl, \\%Br, \\%I, \\%S$ aur $\\%P$ ke precipitate molar masses & formulas batao.",
+      "hint": "AgCl=143.5, AgBr=188, AgI=235, BaSO4=233, Mg2P2O7=222.",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.89em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">Element</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Weighed ppt (M)</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Formula ($\\times \\frac{w_{\\text{ppt}}}{w_{\\text{org}}}\\times 100$)</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Cl</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$AgCl$ ($143.5$)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$35.5 / 143.5$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Br</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$AgBr$ ($188$)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$80 / 188$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">I</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$AgI$ ($235$)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$127 / 235$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">S</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$BaSO_4$ ($233$)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$32 / 233$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">P</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Mg_2P_2O_7$ ($222$)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$62 / 222$</td></tr></table><p style=\"margin-top:6px;\"><strong>•</strong> Note: In $Mg_2P_2O_7$, there are <strong>2 P atoms</strong> $\\implies 2\\times 31 = 62$ in numerator!</p>",
+      "yaadRakhna": "Molar masses yaad rakho: AgCl=143.5, AgBr=188, AgI=235, BaSO4=233, Mg2P2O7=222 (P ke liye 62!)."
+    },
+    {
+      "id": "mole-16",
+      "chapterId": "eudiometry-estimation",
+      "type": "Formula",
+      "topic": "H2O2 Volume Strength & Mixing Shortcut [🔥 5+ PYQs]",
+      "prompt": "$H_2O_2$ ki **Volume Strength ($V$)** ka $M$, $N$, g/L aur $\\%w/v$ se relation kya hai (1 atm vs 1 bar)?",
+      "hint": "2H2O2 -> 2H2O + O2; V = 11.2 M = 5.6 N at 1 atm.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$V = 11.2 \\times M = 5.6 \\times N \\quad \\text{(at 1 atm, 22.4 L)} \\qquad V = 11.35 \\times M \\quad \\text{(at 1 bar, 22.7 L)}$$</div><p><strong>1.</strong> <strong>Strength (g/L):</strong> $S = M \\times 34 = \\dfrac{34\\,V}{11.2} \\approx 3.036\\,V$.</p><p><strong>2.</strong> <strong>% (w/v):</strong> $\\%w/v = \\dfrac{S}{10} = \\dfrac{17\\,V}{56} \\approx \\dfrac{V}{3.29}$.</p><p><strong>3.</strong> <strong>Mixing formula:</strong> $V_{\\text{mix}} = \\dfrac{V_1\\,\\text{Vol}_1 + V_2\\,\\text{Vol}_2}{\\text{Vol}_1 + \\text{Vol}_2}$.</p><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin-top:6px;\"><strong>Quick Check:</strong> $10\\text{ V } H_2O_2 = 0.89\\text{ M} = 1.79\\text{ N} = 30.36\\text{ g/L} \\approx 3.04\\%\\text{ w/v}$.</div>",
+      "yaadRakhna": "Seedha lock karo: $V = 11.2 M = 5.6 N$ (1 atm STP). Agar question 1 bar likhe toh $11.35 M$ lagao!"
+    },
+    {
+      "id": "mole-17",
+      "chapterId": "eudiometry-estimation",
+      "type": "Formula",
+      "topic": "Oleum Labelling (100 + x)% & % Free SO3 [⚡ 2-4 PYQs]",
+      "prompt": "**$(100 + x)\\%$ oleum** ka matlab kya hota hai aur usme **% free $SO_3$** kaise nikalte hain?",
+      "hint": "SO3 + H2O -> H2SO4: 18 g H2O reacts with 80 g SO3!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$SO_3 + H_2O \\longrightarrow H_2SO_4 \\quad (80\\text{ g } SO_3 + 18\\text{ g } H_2O \\to 98\\text{ g } H_2SO_4)$$$$\\%\\text{ free } SO_3 = \\frac{80}{18} \\times x = \\frac{40}{9}\\,x \\approx 4.44\\,x$$</div><p><strong>1.</strong> <strong>Meaning:</strong> $100\\text{ g}$ oleum requires $x\\text{ g } H_2O$ for complete conversion into $(100+x)\\text{ g}$ pure $H_2SO_4$.</p><p><strong>2.</strong> <strong>Worked Example:</strong> $109\\%$ oleum $\\implies x = 9\\text{ g } H_2O \\implies$ free $SO_3 = \\frac{40}{9}\\times 9 = \\mathbf{40\\%}$.</p><p><strong>3.</strong> <strong>Maximum possible label:</strong> $100\\%$ pure $SO_3 \\implies x = \\frac{18}{80}\\times 100 = 22.5 \\implies \\mathbf{122.5\\%}$.</p>",
+      "yaadRakhna": "$18\\text{ g } H_2O = 80\\text{ g } SO_3$! Har $1\\%$ extra label ($x=1$) matlab $\\frac{40}{9}\\%$ free $SO_3$. $109\\%$ oleum = $40\\%$ free $SO_3$!"
+    },
+    {
+      "id": "mole-18",
+      "chapterId": "eudiometry-estimation",
+      "type": "Formula",
+      "topic": "Hardness of Water (ppm CaCO3) [⚡ 2-4 PYQs]",
+      "prompt": "Hardness of water ko **ppm of $CaCO_3$** me kaise express karte hain aur key salt equivalents kya hain?",
+      "hint": "100 g CaCO3 = 95 g MgCl2 = 120 g MgSO4 = 162 g Ca(HCO3)2.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$\\text{Hardness (ppm } CaCO_3) = \\frac{\\left(\\dfrac{w_{\\text{salt}}}{M_{\\text{salt}}}\\right) \\times 100}{w_{\\text{water (g)}}} \\times 10^6$$</div><table style=\"width:100%;border-collapse:collapse;font-size:0.89em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:3px;\">Salt</th><th style=\"border:1px solid #cbd5e1;padding:3px;\">M (g/mol)</th><th style=\"border:1px solid #cbd5e1;padding:3px;\">Salt</th><th style=\"border:1px solid #cbd5e1;padding:3px;\">M (g/mol)</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:3px;\">$CaCO_3$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$100$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$MgCl_2$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$95$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:3px;\">$CaCl_2$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$111$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$MgSO_4$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$120$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:3px;\">$CaSO_4$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$136$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$Ca(HCO_3)_2$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$162$</td></tr></table><p style=\"margin-top:6px;\"><strong>•</strong> Note: $Mg(HCO_3)_2 = 146$. For 1 L water, $w_{\\text{water}} \\approx 1000\\text{ g}$, so $\\text{ppm} \\approx \\text{mg of } CaCO_3 / \\text{L}$.</p>",
+      "yaadRakhna": "$CaCO_3$ ka $M = 100$ sabse easy base hai — moles of salt $\\times 100$ = equivalent g of $CaCO_3$!"
+    },
+    {
+      "id": "mole-19",
+      "chapterId": "redox-os-exceptions",
+      "type": "Formula",
+      "topic": "Oxidation State Rules & Max/Min Bounds [🔥 5+ PYQs]",
+      "prompt": "Oxidation State (OS) ke exception cases ($O, H, F$) aur **max/min OS bounds** rule kya hai?",
+      "hint": "F = -1 always; Group number se zyada OS possible nahi!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.89em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">Element</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Usual OS</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Exceptions</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">F</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$-1$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Always $-1$ (except $0$ in $F_2$)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">O</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$-2$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Peroxides $-1$, Superoxides $-\\frac{1}{2}$, $OF_2: +2$, $O_2F_2: +1$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">H</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$+1$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Metal hydrides ($NaH, CaH_2$): $-1$</td></tr></table><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin-top:8px;\"><strong>Group Max Bound Rule:</strong> Max OS $\\le$ valence electrons (e.g., S $\\le +6$, Cr $\\le +6$, N $\\le +5$). If algebraic OS exceeds max, <strong>peroxide bond ($-O-O-$)</strong> is present!</div>",
+      "yaadRakhna": "Algebraic average agar group max se zyada aaye toh samajh jao structure me PEROXIDE bond chhupa hai!"
+    },
+    {
+      "id": "mole-20",
+      "chapterId": "redox-os-exceptions",
+      "type": "Formula",
+      "topic": "Peroxide-Bond & Exceptional OS Structures (CrO5, S4O6²⁻, C3O2) [🔥 5+ PYQs]",
+      "prompt": "$CrO_5$, $H_2SO_5$, $H_2S_2O_8$, $S_4O_6^{2-}$, $C_3O_2$, $Br_3O_8$ ke **actual oxidation states** structure se kya aate hain?",
+      "hint": "Butterfly CrO5, Caro's, Marshall's, Tetrathionate, Carbon suboxide!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><line x1=\"142\" y1=\"12\" x2=\"142\" y2=\"208\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"286\" y1=\"12\" x2=\"286\" y2=\"208\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><text x=\"71\" y=\"22\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f172a\">(a) CrO5 (Butterfly)</text><line x1=\"68\" y1=\"98\" x2=\"68\" y2=\"56\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"74\" y1=\"98\" x2=\"74\" y2=\"56\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"71\" y1=\"108\" x2=\"26\" y2=\"86\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><line x1=\"71\" y1=\"108\" x2=\"26\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><line x1=\"26\" y1=\"86\" x2=\"26\" y2=\"132\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><line x1=\"71\" y1=\"108\" x2=\"116\" y2=\"86\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><line x1=\"71\" y1=\"108\" x2=\"116\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"1.6\"/><line x1=\"116\" y1=\"86\" x2=\"116\" y2=\"132\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><circle cx=\"71\" cy=\"108\" r=\"12\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/><text x=\"71\" y=\"112\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">Cr</text><circle cx=\"71\" cy=\"48\" r=\"9\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"71\" y=\"52\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"90\" y=\"52\" font-size=\"9\" font-weight=\"700\" fill=\"#334155\">(-2)</text><circle cx=\"26\" cy=\"86\" r=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><text x=\"26\" y=\"89.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#dc2626\">O</text><circle cx=\"26\" cy=\"132\" r=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><text x=\"26\" y=\"135.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#dc2626\">O</text><circle cx=\"116\" cy=\"86\" r=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><text x=\"116\" y=\"89.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#dc2626\">O</text><circle cx=\"116\" cy=\"132\" r=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.2\"/><text x=\"116\" y=\"135.5\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#dc2626\">O</text><text x=\"71\" y=\"164\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\">2 Peroxo (-O-O-)</text><text x=\"71\" y=\"179\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">4 O(-1) + 1 O(-2)</text><text x=\"71\" y=\"196\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">Cr = +6 (not +10)</text><text x=\"214\" y=\"22\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f172a\">(b) S4O6^2- (Tetrathionate)</text><line x1=\"168\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"198\" y1=\"108\" x2=\"230\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"230\" y1=\"108\" x2=\"260\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"168\" y1=\"98\" x2=\"168\" y2=\"66\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"168\" y1=\"118\" x2=\"168\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"108\" x2=\"152\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"150\" y=\"111\" text-anchor=\"end\" font-size=\"8.5\" font-weight=\"700\" fill=\"#1e293b\">O⁻</text><line x1=\"260\" y1=\"98\" x2=\"260\" y2=\"66\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"260\" y1=\"118\" x2=\"260\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><line x1=\"268\" y1=\"108\" x2=\"275\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"1.5\"/><text x=\"277\" y=\"111\" text-anchor=\"start\" font-size=\"8.5\" font-weight=\"700\" fill=\"#1e293b\">O⁻</text><text x=\"168\" y=\"61\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"168\" y=\"159\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"260\" y=\"61\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\">O</text><text x=\"260\" y=\"159\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e293b\">O</text><circle cx=\"168\" cy=\"108\" r=\"9.5\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.2\"/><text x=\"168\" y=\"111.5\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d4ed8\">S</text><circle cx=\"198\" cy=\"108\" r=\"9.5\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"1.2\"/><text x=\"198\" y=\"111.5\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#334155\">S</text><circle cx=\"230\" cy=\"108\" r=\"9.5\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"1.2\"/><text x=\"230\" y=\"111.5\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#334155\">S</text><circle cx=\"260\" cy=\"108\" r=\"9.5\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.2\"/><text x=\"260\" y=\"111.5\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d4ed8\">S</text><text x=\"168\" y=\"131\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d4ed8\">+5</text><text x=\"198\" y=\"131\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">0</text><text x=\"230\" y=\"131\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">0</text><text x=\"260\" y=\"131\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1d4ed8\">+5</text><text x=\"214\" y=\"179\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">OS: +5, 0, 0, +5</text><text x=\"214\" y=\"196\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">Avg OS = +2.5</text><text x=\"353\" y=\"22\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f172a\">(c) C3O2 (Suboxide)</text><text x=\"353\" y=\"72\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Linear Molecule</text><text x=\"353\" y=\"109\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e293b\">O=C=C=C=O</text><text x=\"328\" y=\"128\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#15803d\">+2</text><text x=\"353\" y=\"128\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#475569\">0</text><text x=\"378\" y=\"128\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#15803d\">+2</text><text x=\"353\" y=\"156\" text-anchor=\"middle\" font-size=\"9.2\" fill=\"#334155\">Middle C bonded to C,C</text><text x=\"353\" y=\"179\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">OS: +2, 0, +2</text><text x=\"353\" y=\"196\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#15803d\">Avg OS = +4/3</text></svg></div><table style=\"width:100%;border-collapse:collapse;font-size:0.87em;margin-top:6px;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:3px;\">Species</th><th style=\"border:1px solid #cbd5e1;padding:3px;\">Key Bond</th><th style=\"border:1px solid #cbd5e1;padding:3px;\">True OS</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:3px;\">$CrO_5$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">2 peroxo rings</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$Cr = +6$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:3px;\">$H_2SO_5$ (Caro's)</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">1 peroxo ($-O-O-$)</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$S = +6$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:3px;\">$H_2S_2O_8$ (Marshall's)</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">1 peroxo ($-S-O-O-S-$)</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$S = +6, +6$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:3px;\">$Br_3O_8$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$BrO_3-BrO_2-BrO_3$</td><td style=\"border:1px solid #cbd5e1;padding:3px;\">$+6, +4, +6$ (avg $+16/3$)</td></tr></table>",
+      "yaadRakhna": "$CrO_5$ me direct formula se +10 aata hai jo galat hai — butterfly structure me 2 peroxo rings se Cr = +6!"
+    },
+    {
+      "id": "mole-21",
+      "chapterId": "redox-os-exceptions",
+      "type": "Trap",
+      "topic": "Fe3O4, Pb3O4, Bleaching Powder & NaN3 OS Traps [⚡ 2-4 PYQs]",
+      "prompt": "$Fe_3O_4$, $Pb_3O_4$, bleaching powder ($CaOCl_2$) aur $NaN_3$ me individual vs average OS kya hote hain?",
+      "hint": "Mixed oxides aur Ca(OCl)Cl split karke dekho!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.89em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">Compound</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Actual Composition</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Individual OS</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Avg OS</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Fe_3O_4$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$FeO \\cdot Fe_2O_3$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$+2, +3, +3$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$+8/3$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Pb_3O_4$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$2PbO \\cdot PbO_2$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$+2, +2, +4$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$+8/3$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$CaOCl_2$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Ca(OCl)Cl$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Cl = -1, +1$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$0$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$NaN_3$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Na^+[N_3]^-$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$N_3^- = -1$ total</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$-1/3$</td></tr></table><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin-top:8px;\"><strong>Also Watch:</strong> $NH_4NO_3 \\implies N = -3$ (in $NH_4^+$) and $+5$ (in $NO_3^-$); avg $= +1$.</div>",
+      "yaadRakhna": "Question me **individual** pucha hai ya **average** OS — ye dhyan se padho! $CaOCl_2$ me Cl $(-1)$ aur $(+1)$ hota hai."
+    },
+    {
+      "id": "mole-22",
+      "chapterId": "redox-os-exceptions",
+      "type": "Process",
+      "topic": "Balancing Redox: Half-Reaction (Ion-Electron) Method [⚡ 2-4 PYQs]",
+      "prompt": "Ion-Electron (Half-Reaction) method se **acidic** vs **basic** medium me redox equation kaise balance karte hain?",
+      "hint": "Acidic: H2O for O, H+ for H. Basic: add equal OH- to both sides.",
+      "answerHtml": "<div style=\"display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:0.84em;margin-bottom:8px;\"><span style=\"background:#dbeafe;color:#1d4ed8;padding:3px 7px;border-radius:4px;font-weight:700;\">1. Split Ox/Red</span> → <span style=\"background:#dbeafe;color:#1d4ed8;padding:3px 7px;border-radius:4px;font-weight:700;\">2. Balance non-O/H</span> → <span style=\"background:#fef3c7;color:#b45309;padding:3px 7px;border-radius:4px;font-weight:700;\">3. O (H₂O) &amp; H (H⁺)</span> → <span style=\"background:#f0fdf4;color:#15803d;padding:3px 7px;border-radius:4px;font-weight:700;\">4. e⁻ &amp; Add</span></div><p><strong>1.</strong> <strong>Charge balance:</strong> Add $e^-$ to the more positive side of each half-reaction.</p><p><strong>2.</strong> <strong>Equalize $e^-$:</strong> Cross-multiply both half-reactions so $e^-$ cancel on addition.</p><p><strong>3.</strong> <strong>Basic medium conversion:</strong> Add the same number of $OH^-$ as $H^+$ to <strong>both sides</strong>, combine $H^+ + OH^- \\to H_2O$, and cancel excess $H_2O$.</p><p><strong>4.</strong> <strong>Final lock:</strong> Always verify total net charge LHS $=$ RHS.</p>",
+      "yaadRakhna": "Basic medium me pehle acidic ki tarah balance karo, phir jitne $H^+$ utne $OH^-$ dono side add karke combine karo!"
+    },
+    {
+      "id": "mole-23",
+      "chapterId": "redox-os-exceptions",
+      "type": "Formula",
+      "topic": "Disproportionation & Comproportionation Check [🔥 5+ PYQs]",
+      "prompt": "Koi species **disproportionation** kab show kar sakti hai aur kaunse classic examples nahi karte?",
+      "hint": "Element intermediate OS me hona chahiye (neither max nor min).",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\"><strong>Condition:</strong> Same element must be in an <strong>intermediate OS</strong> (strictly between min and max) to simultaneously oxidize AND reduce:<br>$$2H_2O_2(-1) \\to 2H_2O(-2) + O_2(0)$$</div><p><strong>• Shows disproportionation:</strong> $Cl_2, Br_2, I_2$ (in base), $P_4, S_8$ (in base), $H_2O_2, Cu^+, MnO_4^{2-}$ ($+6 \\to +7, +4$), $NO_2, ClO^-, ClO_2^-, ClO_3^-$.</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin-top:6px;\"><strong>NEVER Disproportionates:</strong> $F_2$ (only $0, -1$), $MnO_4^-$ ($+7$ max), $Cr_2O_7^{2-}$ ($+6$ max), $ClO_4^-$ ($+7$ max), $SO_4^{2-}$ ($+6$ max), $NO_3^-$ ($+5$ max).</div>",
+      "yaadRakhna": "$F_2$ kabhi disproportionate nahi karta! $MnO_4^-$ (+7 max) nahi karta, par $MnO_4^{2-}$ (+6) karta hai!"
+    },
+    {
+      "id": "mole-24",
+      "chapterId": "equivalents-titration",
+      "type": "Formula",
+      "topic": "Law of Chemical Equivalence & n-Factor Basics [🔥 5+ PYQs]",
+      "prompt": "**Law of Chemical Equivalence** ke master formulas aur **intramolecular redox** $n$-factor kaise nikalte hain?",
+      "hint": "Eq = n × n_f = w/E = N·V(L); balancing ki zaroorat nahi!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$\\text{Eq} = n \\times n_f = \\frac{w}{E} = N \\cdot V(\\text{L}) \\qquad E = \\frac{M}{n_f} \\qquad N = M \\times n_f$$$$\\text{At equivalence: } \\quad N_1 V_1 = N_2 V_2 \\iff n_1\\,n_{f1} = n_2\\,n_{f2}$$</div><p><strong>•</strong> <strong>$n$-factor basics:</strong> Acids = basicity (replaceable $H^+$); Bases = acidity ($OH^-$); Salts = total +ve or -ve charge; Redox = total $e^-$ lost/gained per molecule.</p><p><strong>•</strong> <strong>Intramolecular redox:</strong> Take total $e^-$ transferred per molecule (either oxidation OR reduction side, not sum!). Example: $2KClO_3 \\to 2KCl + 3O_2$: $Cl(+5\\to -1) \\implies n_f = \\mathbf{6}$.</p>",
+      "yaadRakhna": "Equivalent concept me equation balance karne ki zaroorat hi nahi! Bass dono species ka $n_f$ sahi pakdo."
+    },
+    {
+      "id": "mole-25",
+      "chapterId": "equivalents-titration",
+      "type": "Formula",
+      "topic": "KMnO4 Medium-Dependent n-Factor Map [🔥 5+ PYQs]",
+      "prompt": "$KMnO_4$ ka **acidic, neutral/weakly basic, aur strongly basic** medium me product, colour change aur $n$-factor kya hai?",
+      "hint": "Famous 5-3-1 code! K2Cr2O7 sirf acidic medium me kaam karta hai.",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><text x=\"210\" y=\"20\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">KMnO4 Medium-Dependent n-Factor Map (5 - 3 - 1 Rule)</text><rect x=\"14\" y=\"82\" width=\"102\" height=\"58\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\"/><text x=\"65\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#5b21b6\">MnO4-</text><text x=\"65\" y=\"122\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#4c1d95\">OS: +7</text><text x=\"65\" y=\"134\" text-anchor=\"middle\" font-size=\"9\" fill=\"#4c1d95\">(Purple)</text><line x1=\"116\" y1=\"95\" x2=\"210\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"214,52 206,52 210,59\" fill=\"#dc2626\"/><line x1=\"116\" y1=\"111\" x2=\"210\" y2=\"111\" stroke=\"#b45309\" stroke-width=\"2\"/><polygon points=\"214,111 207,107 207,115\" fill=\"#b45309\"/><line x1=\"116\" y1=\"127\" x2=\"210\" y2=\"168\" stroke=\"#15803d\" stroke-width=\"2\"/><polygon points=\"214,170 210,163 206,170\" fill=\"#15803d\"/><text x=\"155\" y=\"64\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#dc2626\">Acidic (H+)</text><text x=\"163\" y=\"104\" text-anchor=\"middle\" font-size=\"9.2\" font-weight=\"700\" fill=\"#b45309\">Neutral / Weak Base</text><text x=\"156\" y=\"162\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#15803d\">Strong Base (OH-)</text><rect x=\"216\" y=\"32\" width=\"190\" height=\"46\" rx=\"7\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><text x=\"228\" y=\"51\" font-size=\"11\" font-weight=\"700\" fill=\"#991b1b\">Mn^2+ (OS: +2, Colourless)</text><text x=\"228\" y=\"67\" font-size=\"9.8\" font-weight=\"700\" fill=\"#dc2626\">n_f = 5  |  E = M / 5 = 31.6</text><rect x=\"216\" y=\"88\" width=\"190\" height=\"46\" rx=\"7\" fill=\"#fffbeb\" stroke=\"#b45309\" stroke-width=\"1.5\"/><text x=\"228\" y=\"107\" font-size=\"11\" font-weight=\"700\" fill=\"#92400e\">MnO2 (OS: +4, Brown ppt)</text><text x=\"228\" y=\"123\" font-size=\"9.8\" font-weight=\"700\" fill=\"#b45309\">n_f = 3  |  E = M / 3 = 52.7</text><rect x=\"216\" y=\"144\" width=\"190\" height=\"46\" rx=\"7\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text x=\"228\" y=\"163\" font-size=\"11\" font-weight=\"700\" fill=\"#166534\">MnO4^2- (OS: +6, Green)</text><text x=\"228\" y=\"179\" font-size=\"9.8\" font-weight=\"700\" fill=\"#15803d\">n_f = 1  |  E = M / 1 = 158</text><text x=\"210\" y=\"208\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"600\" fill=\"#334155\">M(KMnO4) = 158 g/mol  |  Compare: K2Cr2O7 (acidic only): Cr2O7^2- (+6) -> 2Cr^3+ (+3), n_f = 6</text></svg></div><p style=\"margin-top:6px;\"><strong>•</strong> <strong>Self-indicator:</strong> $KMnO_4$ needs NO external indicator (last drop turns colourless $\\to$ faint pink).</p><p><strong>•</strong> <strong>$K_2Cr_2O_7$ (acidic only):</strong> $Cr_2O_7^{2-} + 14H^+ + 6e^- \\to 2Cr^{3+} + 7H_2O \\implies n_f = \\mathbf{6}$ ($E = M/6$).</p>",
+      "yaadRakhna": "$KMnO_4$ ka golden code: Acidic = 5, Neutral = 3, Strong Base = 1! $K_2Cr_2O_7$ ka acidic me $n_f = 6$."
+    },
+    {
+      "id": "mole-26",
+      "chapterId": "equivalents-titration",
+      "type": "Trap",
+      "topic": "Thiosulphate (S2O3²⁻) Dual n-Factor & Iodometry [📌 2027 Sniper / Edge Case]",
+      "prompt": "Sodium thiosulphate ($Na_2S_2O_3$, hypo) ka $n$-factor **$I_2$ ke saath** vs **$Cl_2/Br_2$ water ke saath** kitna hota hai?",
+      "hint": "I2 -> S4O6^2- (mild); Cl2/Br2 -> SO4^2- (strong)!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.89em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">Oxidizing Agent</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Product Formed</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">OS Change (per S)</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">$n_f$ (per $S_2O_3^{2-}$)</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$I_2$ (mild/neutral)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$S_4O_6^{2-}$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$+2 \\to +2.5$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\"><strong>$1$</strong> ($2\\times 0.5$)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Cl_2 / Br_2$ water (strong)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$SO_4^{2-}$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$+2 \\to +6$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\"><strong>$8$</strong> ($2\\times 4$)</td></tr></table><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin-top:8px;\"><strong>Iodometry Lock:</strong> $2Na_2S_2O_3 + I_2 \\to Na_2S_4O_6 + 2NaI \\implies n(S_2O_3^{2-}) = 2\\,n(I_2)$ (since $n_f(I_2)=2$, $n_f(\\text{hypo})=1$).</div>",
+      "yaadRakhna": "$I_2$ ke saath tetrathionate ($n_f=1$ per hypo), $Cl_2/Br_2$ water ke saath sulphate ($n_f=8$ per hypo)!"
+    },
+    {
+      "id": "mole-27",
+      "chapterId": "equivalents-titration",
+      "type": "Formula",
+      "topic": "Disproportionation n-Factor Formula [⚡ 2-4 PYQs]",
+      "prompt": "Disproportionation reaction me reactant ka **effective $n$-factor** kaise nikalte hain? ($P_4$ aur $Cl_2$ example)",
+      "hint": "Parallel resistance jaisa: 1/n_eff = 1/n1 + 1/n2!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\">$$\\frac{1}{n_{\\text{eff}}} = \\frac{1}{n_1} + \\frac{1}{n_2} \\implies n_{\\text{eff}} = \\frac{n_1 \\cdot n_2}{n_1 + n_2}$$</div><p><strong>1.</strong> <strong>$P_4$ in NaOH:</strong> $P_4 \\to PH_3$ ($n_1 = 4\\times 3 = 12$) and $P_4 \\to H_2PO_2^-$ ($n_2 = 4\\times 1 = 4$).</p><p><strong>•</strong> $n_{\\text{eff}}(P_4) = \\dfrac{12 \\times 4}{12 + 4} = \\dfrac{48}{16} = \\mathbf{3}$.</p><p><strong>2.</strong> <strong>$Cl_2$ in cold dil. NaOH:</strong> $Cl_2 \\to Cl^-$ ($n_1 = 2$) & $ClO^-$ ($n_2 = 2$) $\\implies n_{\\text{eff}} = \\frac{2\\times 2}{2+2} = \\mathbf{1}$.</p><p><strong>3.</strong> <strong>$Cl_2$ in hot conc. NaOH:</strong> $Cl_2 \\to Cl^-$ ($n_1 = 2$) & $ClO_3^-$ ($n_2 = 10$) $\\implies n_{\\text{eff}} = \\frac{20}{12} = \\mathbf{5/3}$.</p>",
+      "yaadRakhna": "Parallel resistance formula: $\\frac{1}{n_{\\text{eff}}} = \\frac{1}{n_1} + \\frac{1}{n_2}$. Always take $n_1, n_2$ per FULL molecule of reactant!"
+    },
+    {
+      "id": "mole-28",
+      "chapterId": "equivalents-titration",
+      "type": "Formula",
+      "topic": "Common Oxidant/Reductant n-Factor Quick Table [⚡ 2-4 PYQs]",
+      "prompt": "JEE ke 6 favorite reductants/oxidants ($FeC_2O_4, H_2C_2O_4, FeSO_4, H_2O_2, Cu_2S, FeS_2$) ke exact $n$-factors kya hain?",
+      "hint": "FeC2O4 me dono oxidize hote hain: Fe2+ (1) + C2O4^2- (2) = 3!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;font-size:0.89em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">Species</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Half-Change</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">$n_f$</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$FeC_2O_4$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Fe^{2+}\\to Fe^{3+}$ (1) $+ C_2O_4^{2-}\\to 2CO_2$ (2)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\"><strong>$3$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$H_2C_2O_4$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$C_2O_4^{2-} \\to 2CO_2$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\"><strong>$2$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$FeSO_4$ / Mohr's salt</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Fe^{2+} \\to Fe^{3+}$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\"><strong>$1$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$H_2O_2$ (ox or red)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$\\to O_2(0)$ or $\\to H_2O(-2)$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\"><strong>$2$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Cu_2S$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$2Cu^+\\to 2Cu^{2+}$ (2) $+ S^{2-}\\to SO_2$ (6)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\"><strong>$8$</strong></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$FeS_2$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Fe^{2+}\\to Fe^{3+}$ (1) $+ S_2^{2-}\\to 2SO_2$ (10)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\"><strong>$11$</strong></td></tr></table>",
+      "yaadRakhna": "$FeC_2O_4$ me dono oxidize hote hain ($1+2=3$). $Cu_2S$ me $2+6=8$ aur $FeS_2$ me $1+10=11$!"
+    },
+    {
+      "id": "mole-29",
+      "chapterId": "equivalents-titration",
+      "type": "Process",
+      "topic": "Double Indicator Titration (NaOH + Na2CO3 / NaHCO3) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Phenolphthalein (**HPh**) aur Methyl Orange (**MO**) double indicator titration se $NaOH+Na_2CO_3$ aur $Na_2CO_3+NaHCO_3$ kaise alag karte hain?",
+      "hint": "HPh stops at pH ~8.3 (NaHCO3); MO stops at pH ~4.2 (H2CO3).",
+      "answerHtml": "<div style=\"display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:0.84em;margin-bottom:8px;\"><span style=\"background:#fce7f3;color:#9d174d;padding:3px 7px;border-radius:4px;font-weight:700;\">HPh (V₁, pH 8.3)</span> → <span style=\"background:#dbeafe;color:#1d4ed8;padding:3px 7px;border-radius:4px;font-weight:700;\">All NaOH + ½ Na₂CO₃</span> → <span style=\"background:#fef3c7;color:#b45309;padding:3px 7px;border-radius:4px;font-weight:700;\">MO (V₂, pH 4.2)</span> → <span style=\"background:#f0fdf4;color:#15803d;padding:3px 7px;border-radius:4px;font-weight:700;\">½ Na₂CO₃ + All NaHCO₃</span></div><table style=\"width:100%;border-collapse:collapse;font-size:0.88em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">Mixture (with acid added: $V_1$ then $V_2$)</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Check</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Acid Volume Lock</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$NaOH + Na_2CO_3$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$V_1 &gt; V_2$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$V_{Na_2CO_3} = 2V_2$, &nbsp;$V_{NaOH} = V_1 - V_2$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">$Na_2CO_3 + NaHCO_3$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$V_2 &gt; V_1$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">$V_{Na_2CO_3} = 2V_1$, &nbsp;$V_{NaHCO_3} = V_2 - V_1$</td></tr></table><p style=\"margin-top:6px;\"><strong>•</strong> Note: $V_2$ here is the <strong>extra</strong> acid added after HPh end point (not total from start!).</p>",
+      "yaadRakhna": "$V_1 > V_2$ toh $NaOH+Na_2CO_3$ ($2V_2$, $V_1-V_2$). $V_2 > V_1$ toh $Na_2CO_3+NaHCO_3$ ($2V_1$, $V_2-V_1$)!"
+    },
+    {
+      "id": "mole-30",
+      "chapterId": "equivalents-titration",
+      "type": "Formula",
+      "topic": "Back Titration & Iodometric vs Iodimetric [⚡ 2-4 PYQs]",
+      "prompt": "**Back Titration** equation kya hai aur **Iodometry vs Iodimetry** me kya difference hai?",
+      "hint": "Iodometry me I2 liberate hota hai; Iodimetry me I2 direct titrant hota hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:8px 10px;border-radius:4px;margin-bottom:8px;\"><strong>Back Titration:</strong> $$\\text{eq}_{\\text{sample}} = \\text{eq}_{\\text{reagent added (excess)}} - \\text{eq}_{\\text{left (back-titrated)}}$$</div><table style=\"width:100%;border-collapse:collapse;font-size:0.89em;\"><tr style=\"background:#f1f5f9;\"><th style=\"border:1px solid #cbd5e1;padding:4px;\">Feature</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Iodimetry (Direct)</th><th style=\"border:1px solid #cbd5e1;padding:4px;\">Iodometry (Indirect)</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Role of $I_2$</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Direct titrant (added)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Liberated from $KI$ by analyte</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Estimates</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Reducing agents ($S_2O_3^{2-}, SO_2$)</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Oxidizing agents ($Cu^{2+}, Cr_2O_7^{2-}, Cl_2$)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:4px;\">Key step</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Starch indicator: blue $\\to$ colourless</td><td style=\"border:1px solid #cbd5e1;padding:4px;\">Titrate liberated $I_2$ w/ hypo ($N_1V_1$)</td></tr></table>",
+      "yaadRakhna": "Iod**o**-metry me $I_2$ product ban ke nikalta hai ($Cu^{2+} + KI \\to I_2$). Iod**i**-metry me direct $I_2$ titrant hota hai!"
+    }
+  ]
+}
