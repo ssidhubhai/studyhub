@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "studyhub-recall-v1",
+  "version": 1,
+  "mode": "quick-revise",
+  "subject": "Physical & Inorganic",
+  "folder": "Physical & Inorganic/PC Recall Master",
+  "deckId": "pc-07-ionic-equilibrium",
+  "title": "Ionic Equilibrium",
+  "subtitle": "JEE Main 2027 PYQ-Calibrated Recall Deck (104 PYQs: 2019–2026) · Ostwald, Extreme pH, Polyprotic, Hydrolysis, Buffers, Titrations & Ksp",
+  "chapters": [
+    {
+      "id": "ostwald-water",
+      "title": "Ostwald, K_w & Extreme pH"
+    },
+    {
+      "id": "acids-bases-mix",
+      "title": "Polyprotic Acids, Mixing & Amphiprotic"
+    },
+    {
+      "id": "hydrolysis-buffer",
+      "title": "Salt Hydrolysis & Buffers"
+    },
+    {
+      "id": "titrations-indicators",
+      "title": "Titration Curves & Indicators"
+    },
+    {
+      "id": "ksp-precipitation",
+      "title": "K_sp, Common Ion & Selective Ppt"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ionic-01",
+      "chapterId": "ostwald-water",
+      "type": "Formula",
+      "topic": "Ostwald Dilution Law & 5% Approximation Rule [🔥 5+ PYQs]",
+      "prompt": "Weak acid $HA$ (concentration $c$) ke liye Ostwald Dilution Law, 5% validity check, aur approximate $[H^+]$ / $\\text{pH}$ formula kya hai?",
+      "hint": "Pehle $\\alpha = \\sqrt{K_a/c}$ nikalo aur $0.05$ se compare karo.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Exact Ostwald Law:</strong> $$K_a = \\frac{c\\alpha^2}{1 - \\alpha}, \\qquad [H^+] = c\\alpha$$</p><p><strong>Weak Base ($BOH$):</strong> $$K_b = \\frac{c\\alpha^2}{1 - \\alpha}, \\qquad [OH^-] = c\\alpha$$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>5% Approximation Check:</strong></p><p><strong>• If $\\alpha = \\sqrt{\\frac{K_a}{c}} \\le 0.05$:</strong> $(1-\\alpha) \\approx 1 \\implies [H^+] = \\sqrt{K_a \\cdot c}$, $\\text{pH} = \\frac{1}{2}(pK_a - \\log c)$.</p><p><strong>• If $\\alpha > 0.05$:</strong> Approximation FAIL! Exact quadratic solve karo: $c\\alpha^2 + K_a\\alpha - K_a = 0$.</p></div><p><strong>Unit Lock:</strong> $c$ strictly $\\text{mol/L}$ me. Dilution par ($c \\downarrow$) $\\alpha \\uparrow$ aur $\\alpha \\propto 1/\\sqrt{c}$ (infinite dilution pe $\\alpha \\to 1$).</p>",
+      "yaadRakhna": "Pehle $\\sqrt{K_a/c}$ check karo: agar $\\le 0.05$ toh shortcut valid! Agar $> 0.05$ ho toh quadratic lagao — warna option trap me fas jaoge."
+    },
+    {
+      "id": "ionic-02",
+      "chapterId": "ostwald-water",
+      "type": "Formula",
+      "topic": "Concentrated Weak Electrolyte A_xB_y (Apr 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "General weak electrolyte $A_x B_y \\rightleftharpoons x A^{y+} + y B^{x-}$ ke liye ionization constant $K$ aur $\\alpha$ ka direct formula kya hai (assuming $\\alpha \\ll 1$)?",
+      "hint": "$K_{sp}$ jaisa hi $x^x y^y$ coefficient factor aata hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p>$$K = \\frac{(xc\\alpha)^x (yc\\alpha)^y}{c(1-\\alpha)} \\approx x^x \\cdot y^y \\cdot c^{x+y-1} \\cdot \\alpha^{x+y}$$</p><p>$$\\alpha = \\left[ \\frac{K}{x^x \\cdot y^y \\cdot c^{x+y-1}} \\right]^{\\frac{1}{x+y}}$$</p></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Type</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Approx $K$</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">$\\alpha$ Formula</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$AB$ ($1:1$)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$c\\alpha^2$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$(K/c)^{1/2}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$AB_2$ ($1:2$)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$4c^2\\alpha^3$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$(K/4c^2)^{1/3}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$AB_3$ ($1:3$)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$27c^3\\alpha^4$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$(K/27c^3)^{1/4}$</td></tr></table>",
+      "yaadRakhna": "Apr 2026 sniper: General $A_x B_y$ ke liye $x^x \\cdot y^y$ factor aur power $c^{x+y-1}$ mat bhoolna (denominator me ek $c$ cut jaata hai!)."
+    },
+    {
+      "id": "ionic-03",
+      "chapterId": "ostwald-water",
+      "type": "Formula",
+      "topic": "Ostwald K_a Bridge Across PC (Electrochem/Solutions/Ionic) [⚡ 2-4 PYQs]",
+      "prompt": "Same Ostwald formula $K_a = \\frac{c\\alpha^2}{1-\\alpha}$ Electrochemistry aur Solutions chapters me kaise connect hota hai?",
+      "hint": "Teeno chapters me sirf $\\alpha$ nikaalne ka source alag hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Universal Bridge:</strong> $$K_a = \\frac{c\\alpha^2}{1 - \\alpha} \\quad (\\text{5\\% rule: } \\alpha \\le 0.05)$$</p></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Chapter</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">How to find $\\alpha$</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Card Link</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>Ionic Eq.</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\alpha = [H^+]/c \\approx \\sqrt{K_a/c}$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><code>ionic-01</code></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>Electrochem</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\alpha = \\Lambda_m / \\Lambda_m^\\circ$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><code>elec-19</code></td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>Solutions</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\alpha = (i - 1)/(n - 1)$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><code>sol-25</code></td></tr></table><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>2-Sec Check:</strong> Electrochem me $K_a = \\frac{c \\Lambda_m^2}{\\Lambda_m^\\circ (\\Lambda_m^\\circ - \\Lambda_m)}$ direct laga sakte ho — bas $c$ in $\\text{mol/L}$ lock rakho!</p></div>",
+      "yaadRakhna": "Same Ostwald formula teen chapters me aata hai: Ionic, Electrochem, aur Solutions — pehle $\\alpha$ nikalo, phir $c\\alpha^2/(1-\\alpha)$ me daalo!"
+    },
+    {
+      "id": "ionic-04",
+      "chapterId": "ostwald-water",
+      "type": "Formula",
+      "topic": "Ionic Product of Water (K_w) & Hot Water pH < 7 Trap [🔥 5+ PYQs]",
+      "prompt": "Pure water ka ionic product $K_w$ kya hai, aur temperature badhane par neutral $\\text{pH}$ 7 se kam kyun ho jaata hai?",
+      "hint": "Water self-ionization endothermic ($\\Delta H > 0$) reaction hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p>$$K_w = [H^+][OH^-], \\qquad pK_w = \\text{pH} + \\text{pOH}$$</p><p><strong>At $298\\text{ K}$ ($25^\\circ\\text{C}$):</strong> $K_w = 10^{-14} \\implies pK_w = 14$, neutral $\\text{pH} = 7$.</p><p><strong>Neutral condition (ANY $T$):</strong> $[H^+] = [OH^-] = \\sqrt{K_w} \\implies \\text{pH}_{\\text{neutral}} = \\frac{pK_w}{2}$.</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Temperature Trap:</strong> $H_2O \\rightleftharpoons H^+ + OH^-$ endothermic hai ($\\Delta H > 0$).</p><p>$T \\uparrow \\implies K_w \\uparrow \\implies pK_w \\downarrow \\implies \\text{pH}_{\\text{neutral}} < 7$ (e.g. $90^\\circ\\text{C}$ pe $K_w \\approx 5.5\\times 10^{-13}$, neutral $\\text{pH} \\approx 6.13$).</p></div>",
+      "yaadRakhna": "90°C pe pure water ka pH ≈ 6.13 hai — phir bhi woh NEUTRAL hai kyunki $[H^+] = [OH^-]$! pH = 7 sirf 25°C ka rule hai."
+    },
+    {
+      "id": "ionic-05",
+      "chapterId": "ostwald-water",
+      "type": "Trap",
+      "topic": "Extreme Dilution pH: 10⁻⁸ M HCl & 10⁻⁸ M NaOH [🔥 5+ PYQs]",
+      "prompt": "$10^{-8}\\text{ M HCl}$ aur $10^{-8}\\text{ M NaOH}$ ka $\\text{pH}$ kya hoga? Water ka $[H^+]$ kab add karna zaroori hai?",
+      "hint": "Strong acid ka pH kabhi 7 se upar (basic) nahi ho sakta!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Fatal Trap:</strong> $10^{-8}\\text{ M HCl}$ ka $\\text{pH} = 8$ ❌ (GALAT! Acid basic nahi ban sakta).</p><p><strong>When $C_{\\text{acid}} \\le 10^{-6}\\text{ M}$:</strong> Water ka contribution include karo!</p></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Exact Quadratic ($H^+$ from acid + water):</strong> $$[H^+]^2 - C[H^+] - K_w = 0 \\implies [H^+] = \\frac{C + \\sqrt{C^2 + 4K_w}}{2}$$</p><p><strong>Quick Exam Values (at $25^\\circ\\text{C}$):</strong></p><p><strong>• $10^{-7}\\text{ M HCl}$:</strong> $[H^+] = 1.62\\times 10^{-7} \\implies \\text{pH} \\approx 6.79$.</p><p><strong>• $10^{-8}\\text{ M HCl}$:</strong> Approx $10^{-8} + 10^{-7} = 1.1\\times 10^{-7} \\implies \\text{pH} \\approx 6.96$ (exact quad: $6.98$).</p><p><strong>• $10^{-8}\\text{ M NaOH}$:</strong> $\\text{pOH} \\approx 6.98 \\implies \\text{pH} \\approx 7.02$.</p></div>",
+      "yaadRakhna": "Acid ka pH 7 se upar kabhi nahi jaata! $10^{-8}\\text{ M HCl} \\implies \\text{pH} \\approx 6.98$ (exact quadratic) ya $6.96$ (quick add), aur $10^{-8}\\text{ M NaOH} \\implies 7.02$."
+    },
+    {
+      "id": "ionic-06",
+      "chapterId": "ostwald-water",
+      "type": "Formula",
+      "topic": "Conjugate Acid-Base Relation & Arrhenius/Bronsted/Lewis [⚡ 2-4 PYQs]",
+      "prompt": "Conjugate acid-base pair ke liye $K_a$ aur $K_b$ ka relation kya hai, aur Lewis acid vs base kaise pehchante hain?",
+      "hint": "$K_a \\cdot K_b$ multiply karne par $H_2O$ self-ionization banta hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>ONLY for Conjugate Pair ($HA / A^-$ ya $B / BH^+$):</strong></p><p>$$K_a \\cdot K_b = K_w, \\qquad pK_a + pK_b = pK_w = 14 \\text{ (at } 298\\text{ K)}$$</p></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Theory</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Acid</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Base</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>Arrhenius</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$H^+$ donor (aq)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$OH^-$ donor (aq)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>Brønsted–Lowry</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Proton ($H^+$) donor</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Proton ($H^+$) acceptor</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>Lewis</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$e^-$ pair acceptor ($BF_3, AlCl_3, H^+$)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$e^-$ pair donor ($NH_3, H_2O, OH^-$)</td></tr></table><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Non-conjugate pair (e.g. $CH_3COOH$ aur $NH_3$) pe $K_a \\cdot K_b = K_w$ mat lagana!</p></div>",
+      "yaadRakhna": "Strong acid ka conjugate base ultra-weak hota hai! $K_a \\cdot K_b = K_w$ sirf conjugate pair ($HA/A^-$) ke liye lagta hai."
+    },
+    {
+      "id": "ionic-07",
+      "chapterId": "acids-bases-mix",
+      "type": "Formula",
+      "topic": "Pure Diprotic Acid H2X: [X²⁻] ≈ K_a2 (Jan 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Pure diprotic weak acid $H_2X$ (like $H_2S, H_2CO_3$) jisme $K_{a1} \\gg K_{a2}$ ho, usme $[H^+], [HX^-]$ aur $[X^{2-}]$ kitna hota hai?",
+      "hint": "2nd dissociation constant $K_{a2}$ me $[H^+]$ aur $[HX^-]$ cancel ho jaate hain!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Step 1 ($K_{a1} \\gg K_{a2}$):</strong> $$[H^+] \\approx [HX^-] \\approx \\sqrt{K_{a1} \\cdot c}$$</p><p><strong>Step 2 (Substitute in $K_{a2}$):</strong> $$K_{a2} = \\frac{[H^+][X^{2-}]}{[HX^-]} \\implies \\mathbf{[X^{2-}] \\approx K_{a2}}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Jan 2026 Direct Hit:</strong> Pure $H_2CO_3$ ya $H_2S$ solution me $[CO_3^{2-}]$ ya $[S^{2-}]$ concentration $c$ se <strong>INDEPENDENT</strong> hota hai — seedha $K_{a2}$ mark karo!</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Note:</strong> Ye trick sirf <em>pure</em> $H_2X$ ke liye hai! Agar strong acid ($H^+$) added ho (like $H_2S + HCl$), tab $[S^{2-}] = \\frac{K_{a1}K_{a2}[H_2S]}{[H^+]^2}$ lagao.</p></div>",
+      "yaadRakhna": "Jan 2026 direct sniper! Pure $H_2S$ ya $H_2CO_3$ me $[S^{2-}]/[CO_3^{2-}] \\approx K_{a2}$, concentration $c$ cut jaata hai!"
+    },
+    {
+      "id": "ionic-08",
+      "chapterId": "acids-bases-mix",
+      "type": "Formula",
+      "topic": "4-Case Acid-Base Mixing Decision Tree [🔥 5+ PYQs]",
+      "prompt": "Do acid aur base ko mix karne ke baad beaker ka final $\\text{pH}$ kaise decide karte hain? (SA/SB aur WA/SB dono cases)",
+      "hint": "Sabse pehle millimoles ($M \\times V_{\\text{mL}}$) ya equivalents ($N \\times V$) nikalo!",
+      "answerHtml": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0;font-size:12px;\"><span style=\"background:#dbeafe;border:1px solid #1d4ed8;color:#1e3a8a;padding:3px 7px;border-radius:4px;font-weight:600;\">1. Find mmol (M&#215;V)</span><span style=\"color:#475569;font-weight:700;\">&#8594;</span><span style=\"background:#fef3c7;border:1px solid #b45309;color:#78350f;padding:3px 7px;border-radius:4px;font-weight:600;\">2. Subtract LR</span><span style=\"color:#475569;font-weight:700;\">&#8594;</span><span style=\"background:#dcfce7;border:1px solid #15803d;color:#14532d;padding:3px 7px;border-radius:4px;font-weight:600;\">3. Identify what's left</span></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Leftover in Beaker</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">System</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">pH Formula</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Excess $H^+$ or $OH^-$ (SA+SB)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Strong</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\frac{|n_H - n_{OH}|}{V_{\\text{total}}}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">WA + Salt (Excess WA)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Acidic Buffer</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$pK_a + \\log\\frac{n_{\\text{salt}}}{n_{\\text{WA}}}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Only Salt (WA = SB)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Hydrolysis</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$7 + \\frac{1}{2}(pK_a + \\log C_{\\text{salt}})$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Excess SB (SB &gt; WA)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Strong Base</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$[OH^-] = \\frac{n_{SB}-n_{WA}}{V_{\\text{total}}}$</td></tr></table>",
+      "yaadRakhna": "Sabse pehle millimoles ($M \\times V$) nikalo! Limiting reagent khatam karo aur dekho beaker me kya bacha: acid, base, buffer ya sirf salt."
+    },
+    {
+      "id": "ionic-09",
+      "chapterId": "acids-bases-mix",
+      "type": "Formula",
+      "topic": "Mixture of Two Weak Acids (Common Ion Effect) [⚡ 2-4 PYQs]",
+      "prompt": "Mixture of two weak acids ($HA_1, HA_2$) aur mixture of Strong + Weak acid me net $[H^+]$ aur weak acid ka $\\alpha$ kaise nikaalte hain?",
+      "hint": "Charge/proton balance se dono acids ke $K_a \\cdot c$ terms add ho jaate hain.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Two Weak Acids ($HA_1 + HA_2$):</strong></p><p>$$[H^+] = \\sqrt{K_{a1} c_1 + K_{a2} c_2}, \\qquad \\alpha_1 = \\frac{K_{a1}}{[H^+]}, \\quad \\alpha_2 = \\frac{K_{a2}}{[H^+]}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Weak Acid ($c_w, K_a$) + Strong Acid ($c_s$):</strong></p><p>$$[H^+] \\approx c_s, \\qquad \\alpha_{\\text{weak}} = \\frac{K_a}{c_s} \\ll \\sqrt{\\frac{K_a}{c_w}}$$</p></div><p><strong>•</strong> Total volume badhe toh pehle $c_1, c_2$ ko dilute ($M_1V_1/V_{\\text{total}}$) karo!</p>",
+      "yaadRakhna": "Strong acid ki presence me weak acid ki dissociation dab jaati hai (common ion $H^+$) — direct $\\alpha_{\\text{weak}} = K_a / c_{\\text{strong}}$!"
+    },
+    {
+      "id": "ionic-10",
+      "chapterId": "acids-bases-mix",
+      "type": "Formula",
+      "topic": "Amphiprotic Salt pH (NaHCO3, NaHS, NaH2PO4) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Amphiprotic salts ($NaHCO_3, NaHS, NaH_2PO_4, Na_2HPO_4$) ka exact moderate-concentration $\\text{pH}$ formula kya hai?",
+      "hint": "Donon flanking $pK_a$ values ka average lo!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Amphiprotic Ion $HX^-$ (from $H_2X$):</strong> $$\\text{pH} = \\frac{1}{2}(pK_{a1} + pK_{a2})$$</p><p><strong>•</strong> $NaH_2PO_4$ ($H_2PO_4^-$): $\\text{pH} = \\frac{1}{2}(pK_{a1} + pK_{a2})$.</p><p><strong>•</strong> $Na_2HPO_4$ ($HPO_4^{2-}$): $\\text{pH} = \\frac{1}{2}(pK_{a2} + pK_{a3})$.</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Classic Value:</strong> $NaHCO_3 \\implies \\text{pH} \\approx \\frac{1}{2}(6.35 + 10.33) = 8.34$ (independent of salt conc. $c$!).</p></div>",
+      "yaadRakhna": "Amphiprotic salt ka pH concentration $c$ se independent hota hai — bas species ke dono taraf ke $pK_a$ ka average $\\frac{1}{2}(pK_{a,\\text{prev}}+pK_{a,\\text{next}})$!"
+    },
+    {
+      "id": "ionic-11",
+      "chapterId": "acids-bases-mix",
+      "type": "Trap",
+      "topic": "Polyvalent Acid Total pH & pK_a1 vs pK_a2 Gap [⚡ 2-4 PYQs]",
+      "prompt": "Polyprotic acids ($H_3PO_4, H_2CO_3$) me $K_{a1}, K_{a2}, K_{a3}$ ka order kya hota hai, aur $H_2SO_4$ me kya khaas trap hai?",
+      "hint": "Negative ion se agla $H^+$ nikaalna mushkil hota jaata hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Universal Order:</strong> $$K_{a1} \\gg K_{a2} \\gg K_{a3} \\quad \\Longleftrightarrow \\quad pK_{a1} < pK_{a2} < pK_{a3}$$</p><p><strong>Reason:</strong> Anion ($HX^-, X^{2-}$) par negative charge badhne se $H^+$ ko tightly hold karta hai.</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>$H_2SO_4$ Special Trap:</strong> 1st step STRONG (100%), 2nd step WEAK ($K_{a2} \\approx 0.012$).</p><p><strong>•</strong> $c \\ge 0.1\\text{ M}$: $[H^+] \\approx c$ (or $2c$ only when question assumes complete dissociation).</p><p><strong>•</strong> Moderate/dilute ($c \\sim 0.01\\text{ M}$): 2nd step partial hoti hai $\\implies [H^+] = c + x$ where $\\frac{(c+x)x}{c-x} = K_{a2}$.</p></div>",
+      "yaadRakhna": "Polyprotic acid me total pH almost sirf $K_{a1}$ decide karta hai — except $H_2SO_4$, jisme 1st strong aur 2nd weak ($K_{a2}\\approx 0.012$) hai!"
+    },
+    {
+      "id": "ionic-12",
+      "chapterId": "hydrolysis-buffer",
+      "type": "Formula",
+      "topic": "Salt Hydrolysis Table: SA-SB, WA-SB, SA-WB, WA-WB [🔥 5+ PYQs]",
+      "prompt": "Charon types ke salts ($SA\\text{-}SB, WA\\text{-}SB, SA\\text{-}WB, WA\\text{-}WB$) ke liye nature aur $\\text{pH}$ formula kya hai?",
+      "hint": "Jo component STRONG hai wahi solution ka nature (pH > 7 ya < 7) decide karega!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Salt Type</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Hydrolysis</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">pH Formula (298 K)</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>SA + SB</strong> (NaCl)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">None (Neutral)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\text{pH} = 7$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>WA + SB</strong> (CH3COONa)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Anionic (Basic)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$7 + \\frac{1}{2}(pK_a + \\log c)$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>SA + WB</strong> (NH4Cl)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Cationic (Acidic)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$7 - \\frac{1}{2}(pK_b + \\log c)$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>WA + WB</strong> (CH3COONH4)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Both (C+A)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$7 + \\frac{1}{2}(pK_a - pK_b)$</td></tr></table><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>WA+WB Magic:</strong> $\\text{pH}$ aur $h = \\sqrt{\\frac{K_w}{K_a K_b}}$ <strong>DONO concentration $c$ se independent hain!</strong> If $pK_a > pK_b \\implies$ basic; $pK_a < pK_b \\implies$ acidic.</p></div>",
+      "yaadRakhna": "WA+SB me $+$ sign (basic), SA+WB me $-$ sign (acidic), aur WA+WB me $\\log c$ hi nahi hai — direct $7 + \\frac{1}{2}(pK_a - pK_b)$!"
+    },
+    {
+      "id": "ionic-13",
+      "chapterId": "hydrolysis-buffer",
+      "type": "Trap",
+      "topic": "Polyvalent Salt Conc. in Hydrolysis (e.g. Ca(lactate)2) [📌 2027 Sniper / Edge Case]",
+      "prompt": "$0.1\\text{ M } \\text{Ca(lactate)}_2$ jaise polyvalent salt ke hydrolysis me $\\log c$ me $c = 0.1\\text{ M}$ daalte hain ya kuch aur?",
+      "hint": "Sirf wahi ion hydrolyze hota hai jo weak acid/base se aaya hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>NTA Classic Trap:</strong> Formula me salt molarity nahi, <strong>hydrolyzing ion ki ACTUAL concentration</strong> daalte hain!</p></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p>$$\\text{Ca(lactate)}_2 \\longrightarrow \\text{Ca}^{2+} + \\mathbf{2\\,\\text{lactate}^-}$$</p><p>If $[\\text{Ca(lactate)}_2] = 0.1\\text{ M} \\implies [\\text{lactate}^-] = 2 \\times 0.1 = \\mathbf{0.2\\text{ M}}$</p><p>$$\\text{pH} = 7 + \\frac{1}{2}\\left(pK_a + \\log(\\mathbf{0.2})\\right) \\quad \\text{(NOT } \\log 0.1\\text{!)}$$</p></div>",
+      "yaadRakhna": "Jo ion hydrolyze ho raha hai uski actual concentration formula me daalo ($2\\times$ ya $3\\times$ multiply check karna mat bhoolna)!"
+    },
+    {
+      "id": "ionic-14",
+      "chapterId": "hydrolysis-buffer",
+      "type": "Formula",
+      "topic": "Hydrolysis Constant (K_h) & Degree of Hydrolysis (h) [🔥 5+ PYQs]",
+      "prompt": "Tinon hydrolyzing salt types ke liye hydrolysis constant $K_h$ aur degree of hydrolysis $h$ ke exact relations kya hain?",
+      "hint": "Jitna kamzor acid/base, utna zyada hydrolysis ($K_h \\propto 1/K_a$).",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Salt Type</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">$K_h$</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Degree of Hydrolysis $h$</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>WA + SB</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\frac{K_w}{K_a}$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\sqrt{\\frac{K_h}{c}} = \\sqrt{\\frac{K_w}{K_a c}}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>SA + WB</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\frac{K_w}{K_b}$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\sqrt{\\frac{K_h}{c}} = \\sqrt{\\frac{K_w}{K_b c}}$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>WA + WB</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\frac{K_w}{K_a K_b}$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\sqrt{K_h} = \\sqrt{\\frac{K_w}{K_a K_b}}$</td></tr></table><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Approx Check:</strong> $h = \\sqrt{K_h/c}$ valid when $h \\ll 1$ ($\\le 0.05$). Dilution pe ($c \\downarrow$) WA-SB aur SA-WB ka $h \\uparrow$, par WA-WB ka $h$ constant rehta hai!</p></div>",
+      "yaadRakhna": "Weak acid jitna kamzor (chhota $K_a$), uska salt utna zyada hydrolyze karega (bada $K_h = K_w/K_a$)!"
+    },
+    {
+      "id": "ionic-15",
+      "chapterId": "hydrolysis-buffer",
+      "type": "Formula",
+      "topic": "Henderson-Hasselbalch Buffer Equations [🔥 5+ PYQs]",
+      "prompt": "Acidic buffer aur Basic buffer ke liye Henderson-Hasselbalch equations kya hain? Dilution se pH kyun nahi badalta?",
+      "hint": "Ratio me volume $V$ cancel ho jaata hai — moles ratio = conc. ratio!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Acidic Buffer ($HA + A^-$):</strong> $$\\text{pH} = pK_a + \\log\\frac{[\\text{Salt}]}{[\\text{Acid}]} = pK_a + \\log\\frac{n_{\\text{salt}}}{n_{\\text{acid}}}$$</p><p><strong>Basic Buffer ($BOH + B^+$):</strong> $$\\text{pOH} = pK_b + \\log\\frac{[\\text{Salt}]}{[\\text{Base}]}, \\qquad \\text{pH} = 14 - \\text{pOH}$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Dilution Rule:</strong> Water add karne se dono concentrations same factor se girti hain $\\implies$ ratio unchanged $\\implies$ <strong>buffer pH constant!</strong> (Bas capacity ghat jaati hai).</p></div>",
+      "yaadRakhna": "Henderson equation me $[\\text{Salt}]/[\\text{Acid}] = n_{\\text{salt}}/n_{\\text{acid}}$ (volume $V$ kat jaata hai). Moderate dilution se buffer pH change nahi hota!"
+    },
+    {
+      "id": "ionic-16",
+      "chapterId": "hydrolysis-buffer",
+      "type": "Formula",
+      "topic": "Half-Equivalence Point & Max Buffer Capacity (Apr 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Buffer capacity ki definition, maximum capacity ki condition, aur effective buffer pH range kya hoti hai?",
+      "hint": "Jab $[\\text{Salt}] = [\\text{Acid}]$ ho (titration ka half-equivalence point)!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Buffer Capacity ($\\beta$):</strong> $$\\beta = \\frac{d(\\text{mol of SA/SB added per L})}{d(\\text{pH})}$$</p><p><strong>Max Buffer Capacity Condition:</strong> $$[\\text{Salt}] = [\\text{Acid}] \\implies \\mathbf{\\text{pH} = pK_a} \\quad (\\text{Basic: } \\text{pOH} = pK_b \\implies \\text{pH} = 14 - pK_b)$$</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Effective Buffer Range:</strong> Ratio $\\frac{[\\text{Salt}]}{[\\text{Acid}]} \\in \\left[\\frac{1}{10},\\, 10\\right] \\implies \\mathbf{\\text{pH} = pK_a \\pm 1}$.</p><p><strong>•</strong> Apr 2026 direct hit: Titration ke <strong>half-equivalence point</strong> par exactly 50% acid salt me convert ho jaata hai $\\implies \\text{pH} = pK_a$ &amp; $\\beta$ is MAX!</p></div>",
+      "yaadRakhna": "Half-equivalence point = $[\\text{Salt}]=[\\text{Acid}] \\implies \\text{pH} = pK_a$ (basic me $14-pK_b$) aur buffer capacity MAX! Range: $pK_a \\pm 1$."
+    },
+    {
+      "id": "ionic-17",
+      "chapterId": "hydrolysis-buffer",
+      "type": "Trap",
+      "topic": "Polyprotic Salt Normality Trap in Buffer Ratio [⚡ 2-4 PYQs]",
+      "prompt": "Agar acidic buffer me $CH_3COOH$ ke saath $(CH_3COO)_2Ca$ ya $(NH_4)_2SO_4$ (with $NH_4OH$) diya ho, toh Henderson ratio me kaunsa factor lagta hai?",
+      "hint": "Formula unit me conjugate ion kitni baar hai, utna multiply karo!",
+      "answerHtml": "<div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Trap:</strong> Salt molarity direct mat daalo — <strong>conjugate ion molarity</strong> daalo!</p></div><div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>•</strong> $CH_3COOH + (CH_3COO)_2Ca$: $$[CH_3COO^-] = \\mathbf{2} \\times [(CH_3COO)_2Ca]$$</p><p><strong>•</strong> $NH_4OH + (NH_4)_2SO_4$: $$[NH_4^+] = \\mathbf{2} \\times [(NH_4)_2SO_4]$$</p><p><strong>•</strong> So $\\text{pH} = pK_a + \\log\\frac{2[\\text{Salt}]}{[\\text{Acid}]}$.</p></div>",
+      "yaadRakhna": "Salt ka formula dekho — ek $(CH_3COO)_2Ca$ do acetate ions deta hai! Buffer ratio me $2\\times$ multiply karna mat bhoolna."
+    },
+    {
+      "id": "ionic-18",
+      "chapterId": "hydrolysis-buffer",
+      "type": "Formula",
+      "topic": "Buffer Action: Adding Small Strong Acid/Base [⚡ 2-4 PYQs]",
+      "prompt": "Acidic buffer ($n_s$ mol salt $A^-$, $n_a$ mol acid $HA$) me $x$ mol strong acid ($H^+$) ya strong base ($OH^-$) daalne par naya $\\text{pH}$ kya hoga?",
+      "hint": "Strong species poora react karke weak species me convert ho jaata hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Adding $x$ mol Strong Acid ($H^+$):</strong> $A^- + H^+ \\to HA$</p><p>$$\\text{pH}_{\\text{new}} = pK_a + \\log\\frac{n_s - x}{n_a + x}$$</p><p><strong>Adding $x$ mol Strong Base ($OH^-$):</strong> $HA + OH^- \\to A^- + H_2O$</p><p>$$\\text{pH}_{\\text{new}} = pK_a + \\log\\frac{n_s + x}{n_a - x}$$</p></div><p><strong>•</strong> Basic buffer ($B + BH^+$) me same logic $\\text{pOH}$ ke liye lagao: acid add $\\implies [BH^+]+x, [B]-x$.</p>",
+      "yaadRakhna": "Buffer me strong acid/base neutralize hoke weak component ban jaate hain — upar/neeche $\\pm x$ karo aur Henderson me daalo!"
+    },
+    {
+      "id": "ionic-19",
+      "chapterId": "titrations-indicators",
+      "type": "Formula",
+      "topic": "Acid-Base Titration pH Curves (SA-SB, WA-SB, SA-WB) [🔥 5+ PYQs]",
+      "prompt": "SA-SB, WA-SB aur SA-WB titration curves ki key shapes, equivalence point $\\text{pH}$, half-eq point, aur indicator bands kya hain?",
+      "hint": "Vertical jump jitna bada aur jis $\\text{pH}$ zone me ho, wahi indicator choose hota hai.",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><rect x=\"46\" y=\"68\" width=\"296\" height=\"21\" fill=\"#fce7f3\" fill-opacity=\"0.75\"/><text x=\"346\" y=\"82\" font-size=\"9.5\" fill=\"#9d174d\" font-weight=\"700\" text-anchor=\"start\">HPh 8.3-10</text><rect x=\"46\" y=\"137\" width=\"296\" height=\"17\" fill=\"#fef3c7\" fill-opacity=\"0.8\"/><text x=\"346\" y=\"149\" font-size=\"9.5\" fill=\"#b45309\" font-weight=\"700\" text-anchor=\"start\">MO 3.1-4.4</text><line x1=\"46\" y1=\"105\" x2=\"342\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><text x=\"346\" y=\"108\" font-size=\"9.5\" fill=\"#475569\" font-weight=\"600\" text-anchor=\"start\">pH = 7</text><line x1=\"194\" y1=\"18\" x2=\"194\" y2=\"192\" stroke=\"#64748b\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><text x=\"194\" y=\"206\" font-size=\"9.5\" fill=\"#334155\" font-weight=\"700\" text-anchor=\"middle\">V_eq</text><line x1=\"46\" y1=\"192\" x2=\"346\" y2=\"192\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"46\" y1=\"192\" x2=\"46\" y2=\"14\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"346,192 340,189 340,195\" fill=\"#0f172a\"/><polygon points=\"46,14 43,20 49,20\" fill=\"#0f172a\"/><text x=\"27\" y=\"108\" font-size=\"10.5\" fill=\"#0f172a\" font-weight=\"700\" text-anchor=\"middle\" transform=\"rotate(-90 27 108)\">pH</text><text x=\"300\" y=\"210\" font-size=\"10\" fill=\"#0f172a\" font-weight=\"700\" text-anchor=\"middle\">Vol. titrant</text><text x=\"41\" y=\"195\" font-size=\"9\" fill=\"#334155\" text-anchor=\"end\">0</text><text x=\"41\" y=\"108\" font-size=\"9\" fill=\"#334155\" text-anchor=\"end\">7</text><text x=\"41\" y=\"24\" font-size=\"9\" fill=\"#334155\" text-anchor=\"end\">14</text><path d=\"M 48 180 C 110 176, 172 170, 185 154 C 191 142, 193 122, 194 105 C 195 88, 197 68, 203 55 C 216 40, 275 35, 340 32\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.1\"/><path d=\"M 48 156 C 68 140, 95 136, 120 132 C 148 128, 176 123, 188 109 C 192 98, 193 90, 194 84 C 195 75, 198 63, 205 55 C 222 42, 278 37, 340 34\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.0\"/><path d=\"M 48 179 C 115 174, 172 167, 186 151 C 191 140, 193 132, 194 126 C 195 117, 197 104, 204 94 C 220 82, 278 76, 340 73\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.9\" stroke-dasharray=\"5,3\"/><circle cx=\"120\" cy=\"132\" r=\"3.2\" fill=\"#dc2626\"/><text x=\"120\" y=\"124\" font-size=\"9\" fill=\"#991b1b\" font-weight=\"700\" text-anchor=\"middle\">pH = pK_a</text><circle cx=\"194\" cy=\"105\" r=\"3.2\" fill=\"#1d4ed8\"/><circle cx=\"194\" cy=\"84\" r=\"3.2\" fill=\"#dc2626\"/><circle cx=\"194\" cy=\"126\" r=\"3.2\" fill=\"#15803d\"/><rect x=\"54\" y=\"20\" width=\"118\" height=\"44\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"0.9\" rx=\"4\"/><line x1=\"61\" y1=\"31\" x2=\"77\" y2=\"31\" stroke=\"#1d4ed8\" stroke-width=\"2.1\"/><text x=\"82\" y=\"34\" font-size=\"9\" fill=\"#0f172a\" font-weight=\"600\">SA-SB (eq pH=7)</text><line x1=\"61\" y1=\"43\" x2=\"77\" y2=\"43\" stroke=\"#dc2626\" stroke-width=\"2.0\"/><text x=\"82\" y=\"46\" font-size=\"9\" fill=\"#0f172a\" font-weight=\"600\">WA-SB (eq pH&gt;7)</text><line x1=\"61\" y1=\"55\" x2=\"77\" y2=\"55\" stroke=\"#15803d\" stroke-width=\"1.9\" stroke-dasharray=\"4,2\"/><text x=\"82\" y=\"58\" font-size=\"9\" fill=\"#0f172a\" font-weight=\"600\">SA-WB (eq pH&lt;7)</text><text x=\"346\" y=\"36\" font-size=\"9\" fill=\"#1d4ed8\" font-weight=\"700\" text-anchor=\"start\">Strong base</text><text x=\"346\" y=\"70\" font-size=\"9\" fill=\"#15803d\" font-weight=\"700\" text-anchor=\"start\">Weak base</text><text x=\"120\" y=\"146\" font-size=\"8.5\" fill=\"#7f1d1d\" text-anchor=\"middle\">(half-eq)</text></svg></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Titration</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Eq. pH</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Vertical Jump</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Best Indicator</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>SA + SB</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$= 7$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\sim 3 - 11$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Both HPh &amp; MO</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>WA + SB</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$&gt; 7$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\sim 6.5 - 10.5$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">HPh only</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>SA + WB</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$&lt; 7$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$\\sim 3 - 7$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">MO only</td></tr></table>",
+      "yaadRakhna": "WA-SB curve me pehle flat buffer region (mid-point = $pK_a$), phir vertical jump $\\text{pH } 6.5$–$10.5$ — isliye sirf HPh fit baith-ta hai!"
+    },
+    {
+      "id": "ionic-20",
+      "chapterId": "titrations-indicators",
+      "type": "Formula",
+      "topic": "Indicator Theory & Working pH Range [⚡ 2-4 PYQs]",
+      "prompt": "Acid-base indicator $HIn \\rightleftharpoons H^+ + In^-$ ka color-change equation, working $\\text{pH}$ range, aur HPh vs Methyl Orange ranges kya hain?",
+      "hint": "Human eye ko ek color tabhi dikhta hai jab dusre se kam se kam 10× zyada ho.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Henderson Form:</strong> $$\\text{pH} = pK_{In} + \\log\\frac{[In^-]}{[HIn]}$$</p><p><strong>Working Range (Transition Interval):</strong> $$\\mathbf{\\text{pH} = pK_{In} \\pm 1} \\quad \\left(\\frac{[In^-]}{[HIn]} \\in \\left[\\frac{1}{10}, 10\\right]\\right)$$</p></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Indicator</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">pH Range</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Acidic Color</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Basic Color</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>Methyl Orange (MO)</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$3.1 - 4.4$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Red / Pink</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Yellow</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>Phenolphthalein (HPh)</strong></td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$8.3 - 10.0$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Colorless</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Pink</td></tr></table>",
+      "yaadRakhna": "Working range hamesha $pK_{In} \\pm 1$! MO = $3.1$–$4.4$ (SA-WB &amp; SA-SB), HPh = $8.3$–$10.0$ (WA-SB &amp; SA-SB), WA-WB = no sharp indicator!"
+    },
+    {
+      "id": "ionic-21",
+      "chapterId": "titrations-indicators",
+      "type": "Trap",
+      "topic": "Methyl Orange Quinonoid vs Benzenoid Forms (2025/2026 Fact) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Methyl Orange ke acidic (red) aur basic (yellow) media me kaunse structural forms exist karte hain?",
+      "hint": "Protonation se ring conjugation shift hokar quinonoid ban jaati hai.",
+      "answerHtml": "<div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>• Acidic medium ($\\text{pH} < 3.1$):</strong> <strong>Quinonoid form</strong> $\\longrightarrow$ <span style='color:#dc2626;font-weight:700;'>Red</span> color.</p><p><strong>• Basic medium ($\\text{pH} > 4.4$):</strong> <strong>Benzenoid form</strong> $\\longrightarrow$ <span style='color:#b45309;font-weight:700;'>Yellow</span> color.</p></div><p><strong>• Phenolphthalein note:</strong> Acidic = lactone/benzenoid (colorless); Basic ($\\text{pH} > 8.3$) = quinonoid dianion (pink).</p>",
+      "yaadRakhna": "NCERT color-mechanism trap: Methyl Orange me Acid = Red = Quinonoid, Base = Yellow = Benzenoid!"
+    },
+    {
+      "id": "ionic-22",
+      "chapterId": "titrations-indicators",
+      "type": "Process",
+      "topic": "Indicator Selection Decision Tree [⚡ 2-4 PYQs]",
+      "prompt": "Exam me koi bhi acid-base titration diya ho toh sahi indicator kaise select karein? (3-step flowchain)",
+      "hint": "Indicator ki range titration ke vertical jump ke andar girni chahiye.",
+      "answerHtml": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0;font-size:12px;\"><span style=\"background:#dbeafe;border:1px solid #1d4ed8;color:#1e3a8a;padding:3px 7px;border-radius:4px;font-weight:600;\">1. Classify Acid &amp; Base</span><span style=\"color:#475569;font-weight:700;\">&#8594;</span><span style=\"background:#fef3c7;border:1px solid #b45309;color:#78350f;padding:3px 7px;border-radius:4px;font-weight:600;\">2. Find Eq. Jump Range</span><span style=\"color:#475569;font-weight:700;\">&#8594;</span><span style=\"background:#dcfce7;border:1px solid #15803d;color:#14532d;padding:3px 7px;border-radius:4px;font-weight:600;\">3. Match pK_In &#177; 1</span></div><p><strong>1.</strong> <strong>SA + SB:</strong> Jump $3$–$11$ $\\implies$ MO, HPh, Bromothymol blue — <strong>dono/sab chalenge!</strong></p><p><strong>2.</strong> <strong>WA + SB:</strong> Jump $6.5$–$10.5$ (eq $\\text{pH} > 7$) $\\implies$ <strong>sirf HPh</strong> ($8.3$–$10.0$).</p><p><strong>3.</strong> <strong>SA + WB:</strong> Jump $3$–$7$ (eq $\\text{pH} < 7$) $\\implies$ <strong>sirf MO</strong> ($3.1$–$4.4$).</p><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>WA + WB:</strong> Koi sharp vertical jump nahi $\\implies$ <strong>NO standard indicator works</strong> (use pH meter / conductometric titration)!</p></div>",
+      "yaadRakhna": "SA-SB = dono, WA-SB = sirf HPh, SA-WB = sirf MO, WA-WB = koi indicator nahi (no sharp jump)!"
+    },
+    {
+      "id": "ionic-23",
+      "chapterId": "ksp-precipitation",
+      "type": "Formula",
+      "topic": "Solubility Product (K_sp) & Molar Solubility (S) [🔥 5+ PYQs]",
+      "prompt": "$AB, AB_2/A_2B, AB_3, A_3B_2$ aur general salt $A_x B_y$ ke liye $K_{sp}$ aur molar solubility $S$ ka exact relation kya hai?",
+      "hint": "$K_{sp}$ sirf temperature par depend karta hai; alag stoichiometry me $S$ nikaal ke compare karo.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>General Salt ($A_x B_y \\rightleftharpoons xA^{y+} + yB^{x-}$):</strong> $$K_{sp} = x^x \\cdot y^y \\cdot S^{x+y}$$</p></div><table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Salt Type</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Example</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">$K_{sp}$ in terms of $S$</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$AB$ ($1:1$)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">AgCl, BaSO4</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$S^2$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$AB_2 / A_2B$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">PbI2, Ag2CrO4</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$4S^3$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$AB_3 / A_3B$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Al(OH)3, Ag3PO4</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$27S^4$</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$A_3B_2 / A_2B_3$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Ca3(PO4)2, Bi2S3</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$108S^5$</td></tr></table>",
+      "yaadRakhna": "Direct $K_{sp}$ comparison sirf SAME stoichiometry ($AB$ vs $AB$) me valid hai! Alag type ho toh hamesha $S$ nikaal ke compare karo."
+    },
+    {
+      "id": "ionic-24",
+      "chapterId": "ksp-precipitation",
+      "type": "Formula",
+      "topic": "[A³⁻] / K_sp Ratio for M3A2 (Apr 2026 Sniper) [📌 2027 Sniper / Edge Case]",
+      "prompt": "Salt $M_3 A_2 \\rightleftharpoons 3M^{2+} + 2A^{3-}$ ke liye $[A^{3-}]/K_{sp}$ ka exact expression molar solubility $S$ ke terms me kya hoga?",
+      "hint": "$[A^{3-}] = 2S$ aur $K_{sp} = 108 S^5$ divide karo.",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p>$$M_3 A_2(s) \\rightleftharpoons 3M^{2+} + 2A^{3-}$$</p><p>$$[M^{2+}] = 3S, \\quad [A^{3-}] = 2S, \\quad K_{sp} = (3S)^3(2S)^2 = 108 S^5$$</p><p>$$\\frac{[A^{3-}]}{K_{sp}} = \\frac{2S}{108 S^5} = \\mathbf{\\frac{1}{54 S^4}}$$</p></div><p><strong>•</strong> Similarly, $\\frac{[M^{2+}]}{K_{sp}} = \\frac{3S}{108 S^5} = \\frac{1}{36 S^4}$.</p>",
+      "yaadRakhna": "Apr 2026 direct manipulation! $2S / (108 S^5) = 1 / (54 S^4)$ — coefficient aur power carefully cancel karo."
+    },
+    {
+      "id": "ionic-25",
+      "chapterId": "ksp-precipitation",
+      "type": "Formula",
+      "topic": "Ionic Product (Q_sp) Precipitation Criterion [🔥 5+ PYQs]",
+      "prompt": "Ionic product $Q_{ip}$ ($Q_{sp}$) aur $K_{sp}$ compare karke precipitation kaise predict karte hain? Mixing me sabse bada trap kya hai?",
+      "hint": "Do equal volumes mix karne par har ion ki concentration aadhi ($\\div 2$) ho jaati hai!",
+      "answerHtml": "<table style=\"width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px;\"><tr><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Condition</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Solution State</th><th style=\"border:1px solid #cbd5e1;background:#e2e8f0;color:#0f172a;padding:5px 7px;text-align:left;font-weight:700;\">Precipitation?</th></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$Q_{ip} &lt; K_{sp}$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Unsaturated</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">No PPT (more can dissolve)</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$Q_{ip} = K_{sp}$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Saturated (Eq.)</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Just starts / boundary</td></tr><tr><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">$Q_{ip} &gt; K_{sp}$</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\">Supersaturated</td><td style=\"border:1px solid #cbd5e1;padding:5px 7px;color:#1e293b;\"><strong>PPT Forms!</strong></td></tr></table><div style=\"border-left:3px solid #dc2626;background:#fef2f2;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Dilution Trap:</strong> Do solutions mix karne par total volume $V_1 + V_2$ ho jaata hai! Hamesha $C_{\\text{new}} = \\frac{C_1 V_1}{V_1 + V_2}$ karke $Q_{ip}$ nikalo!</p></div>",
+      "yaadRakhna": "Mixing ke baad pehle $[\\text{ion}]$ ko total volume se divide karo (equal vol pe $\\div 2$), tab $Q_{ip} > K_{sp}$ check karo!"
+    },
+    {
+      "id": "ionic-26",
+      "chapterId": "ksp-precipitation",
+      "type": "Formula",
+      "topic": "Solubility Hyperbola Plot: [X] vs [Y] [⚡ 2-4 PYQs]",
+      "prompt": "$[X^+]$ vs $[Y^-]$ graph par $K_{sp}$ curve ki shape kya hoti hai, aur precipitation vs unsaturated regions kahan lie karte hain?",
+      "hint": "$[X][Y] = \\text{constant} \\implies$ rectangular hyperbola!",
+      "answerHtml": "<div style=\"background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin:8px auto;max-width:480px;\"><svg viewBox=\"0 0 420 220\" style=\"display:block;width:100%;max-width:460px;height:auto;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"220\" fill=\"#ffffff\"/><path d=\"M 78 24 Q 108 118, 174 148 Q 250 172, 368 178 L 368 24 Z\" fill=\"#fee2e2\" fill-opacity=\"0.55\"/><path d=\"M 52 190 L 52 24 L 78 24 Q 108 118, 174 148 Q 250 172, 368 178 L 368 190 Z\" fill=\"#dcfce7\" fill-opacity=\"0.48\"/><path d=\"M 78 24 Q 108 118, 174 148 Q 250 172, 368 178\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><line x1=\"52\" y1=\"190\" x2=\"380\" y2=\"190\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><line x1=\"52\" y1=\"190\" x2=\"52\" y2=\"16\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"380,190 374,187 374,193\" fill=\"#0f172a\"/><polygon points=\"52,16 49,22 55,22\" fill=\"#0f172a\"/><text x=\"29\" y=\"104\" font-size=\"11\" fill=\"#0f172a\" font-weight=\"700\" text-anchor=\"middle\" transform=\"rotate(-90 29 104)\">[Y&#8315;]</text><text x=\"218\" y=\"210\" font-size=\"11\" fill=\"#0f172a\" font-weight=\"700\" text-anchor=\"middle\">[X&#8314;]</text><text x=\"262\" y=\"138\" font-size=\"10.5\" fill=\"#1d4ed8\" font-weight=\"700\" text-anchor=\"middle\">[X][Y] = K_sp</text><text x=\"262\" y=\"151\" font-size=\"9\" fill=\"#1e3a8a\" text-anchor=\"middle\">(Saturated Equilibrium)</text><rect x=\"176\" y=\"42\" width=\"166\" height=\"40\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"1.1\" rx=\"5\"/><text x=\"259\" y=\"59\" font-size=\"10.5\" fill=\"#991b1b\" font-weight=\"700\" text-anchor=\"middle\">Precipitation Region</text><text x=\"259\" y=\"74\" font-size=\"9.5\" fill=\"#b91c1c\" text-anchor=\"middle\">Q_sp &gt; K_sp (Supersaturated)</text><text x=\"128\" y=\"177\" font-size=\"9.5\" fill=\"#14532d\" font-weight=\"700\" text-anchor=\"middle\">Unsaturated (Q_sp &lt; K_sp)</text><circle cx=\"152\" cy=\"136\" r=\"3.5\" fill=\"#1d4ed8\"/><text x=\"148\" y=\"128\" font-size=\"9\" fill=\"#1e3a8a\" font-weight=\"700\" text-anchor=\"end\">Sat.</text><circle cx=\"215\" cy=\"96\" r=\"3.5\" fill=\"#dc2626\"/><text x=\"223\" y=\"99\" font-size=\"9\" fill=\"#991b1b\" font-weight=\"700\" text-anchor=\"start\">PPT!</text><circle cx=\"96\" cy=\"154\" r=\"3.5\" fill=\"#15803d\"/><text x=\"90\" y=\"148\" font-size=\"9\" fill=\"#14532d\" font-weight=\"700\" text-anchor=\"end\">Clear</text><text x=\"372\" y=\"173\" font-size=\"8.5\" fill=\"#475569\" text-anchor=\"end\">asymptote</text></svg></div><p><strong>• On curve:</strong> $[X][Y] = K_{sp}$ (saturated equilibrium).</p><p><strong>• Above/Right of curve:</strong> $Q_{sp} > K_{sp}$ $\\implies$ <strong>Precipitation occurs</strong>.</p><p><strong>• Below/Left of curve:</strong> $Q_{sp} < K_{sp}$ $\\implies$ <strong>Clear unsaturated solution</strong>.</p>",
+      "yaadRakhna": "Rectangular hyperbola boundary equilibrium hai: curve ke upar PPT, curve ke neeche clear solution!"
+    },
+    {
+      "id": "ionic-27",
+      "chapterId": "ksp-precipitation",
+      "type": "Formula",
+      "topic": "Common Ion Effect on Solubility [🔥 5+ PYQs]",
+      "prompt": "$C\\text{ M}$ common ion (e.g. $AgCl$ in $C\\text{ M NaCl}$) ki presence me molar solubility $S$ kaise badalti hai? Kya $K_{sp}$ badalta hai?",
+      "hint": "Le Chatelier: extra $Cl^-$ reaction ko backward (solid ki taraf) push karega!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>AgCl in $C\\text{ M NaCl}$ ($C \\gg S$):</strong> $$K_{sp} = S(S + C) \\approx S \\cdot C \\implies \\mathbf{S = \\frac{K_{sp}}{C}}$$</p><p><strong>General $AB_2$ in $C\\text{ M } B^-$:</strong> $K_{sp} = S(2S + C)^2 \\approx S \\cdot C^2 \\implies S = \\frac{K_{sp}}{C^2}$.</p></div><div style=\"border-left:3px solid #b45309;background:#fffbeb;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Lock:</strong> Common ion hamesha solubility $S$ ko <strong>strictly drop</strong> karta hai ($S_{\\text{new}} \\ll S_{\\text{pure}}$). Lekin $K_{sp}$ sirf <strong>temperature ($T$)</strong> se badalta hai, ion add karne se nahi!</p></div>",
+      "yaadRakhna": "Common ion $S$ ko gira deta hai ($S = K_{sp}/C$), par $K_{sp}$ constant rehta hai jab tak $T$ constant hai!"
+    },
+    {
+      "id": "ionic-28",
+      "chapterId": "ksp-precipitation",
+      "type": "Formula",
+      "topic": "Selective Sulphide Precipitation w/ H2S Fixed pH (Jan 2026) [📌 2027 Sniper / Edge Case]",
+      "prompt": "$H_2S$ ke saturated solution ($0.1\\text{ M}$) me fixed $\\text{pH}$ par $[S^{2-}]$ aur weak-acid salt $MA$ ki pH-dependent solubility kaise nikaalte hain?",
+      "hint": "$[S^{2-}]$ inversely proportional to $[H^+]^2$ hota hai; weak-acid salt me acid add karne se $S$ badhta hai!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>$H_2S$ at Fixed pH ($[H_2S]_{\\text{sat}} \\approx 0.1\\text{ M}$):</strong></p><p>$$[S^{2-}] = \\frac{K_{a1} K_{a2} [H_2S]}{[H^+]^2} \\approx \\frac{10^{-23}}{[H^+]^2}$$</p><p><strong>pH-Dependent Solubility of Weak-Acid Salt ($MA$, e.g. $CaCO_3, AgCN$):</strong></p><p>$$S = \\sqrt{K_{sp}\\left(1 + \\frac{[H^+]}{K_a}\\right)} \\quad (\\text{Acid } \\uparrow \\implies S \\uparrow)$$</p></div><div style=\"border-left:3px solid #15803d;background:#f0fdf4;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Selective Ppt:</strong> <strong>Group II</strong> (low $K_{sp}$: $CuS, PbS, CdS$) $\\to$ <strong>Acidic</strong> medium ($HCl$, low $[S^{2-}]$). <strong>Group IV</strong> (high $K_{sp}$: $ZnS, MnS, CoS$) $\\to$ <strong>Basic</strong> medium ($NH_4OH$, high $[S^{2-}]$).</p></div>",
+      "yaadRakhna": "Jan 2026 sniper: Group II ($CuS, PbS$) acidic me ppt (kam $[S^{2-}]$), Group IV ($ZnS, MnS$) basic me ppt (zyada $[S^{2-}]$)! Acid badhne pe weak-acid salt ki solubility badhti hai."
+    },
+    {
+      "id": "ionic-29",
+      "chapterId": "ksp-precipitation",
+      "type": "Formula",
+      "topic": "Simultaneous Solubility of Two Salts w/ Common Ion [⚡ 2-4 PYQs]",
+      "prompt": "Do sparingly soluble salts ($AgCl$ with $K_1$ aur $AgBr$ with $K_2$) ek saath water me gholein toh common ion $[Ag^+]$ aur ratio $S_1/S_2$ kaise nikaalte hain?",
+      "hint": "Dono $K_{sp}$ equations ko seedha ADD kar do!",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p>$$K_1 = (S_1 + S_2) S_1, \\qquad K_2 = (S_1 + S_2) S_2$$</p><p><strong>Add both:</strong> $$K_1 + K_2 = (S_1 + S_2)^2 \\implies \\mathbf{[Ag^+] = S_1 + S_2 = \\sqrt{K_1 + K_2}}$$</p><p><strong>Individual Solubilities:</strong> $$S_1 = \\frac{K_1}{\\sqrt{K_1 + K_2}}, \\qquad S_2 = \\frac{K_2}{\\sqrt{K_1 + K_2}}, \\qquad \\frac{S_1}{S_2} = \\frac{K_1}{K_2}$$</p></div>",
+      "yaadRakhna": "Simultaneous solubility me seedha $K_1 + K_2$ ka under-root lo: $[Ag^+] = \\sqrt{K_1 + K_2}$, uske baad $S_1 = K_1/[Ag^+]$!"
+    },
+    {
+      "id": "ionic-30",
+      "chapterId": "ksp-precipitation",
+      "type": "Formula",
+      "topic": "K_sp Bridge to Electrochemistry (Metal-Insoluble Salt) [⚡ 2-4 PYQs]",
+      "prompt": "Metal-insoluble salt half-cell ($Cl^- | AgCl | Ag$) ke $E^\\circ$ se $K_{sp}(AgCl)$ aur conductivity $\\kappa_{\\text{sat}}$ se solubility $S$ kaise nikaalte hain?",
+      "hint": "Nernst equation me $[Ag^+] = K_{sp}/[Cl^-]$ put karo (synced with Electrochem elec-03 & elec-19).",
+      "answerHtml": "<div style=\"border-left:3px solid #1d4ed8;background:#eff6ff;padding:7px 10px;border-radius:4px;margin:6px 0;\"><p><strong>Standard Potential Bridge (298 K):</strong></p><p>$$E^\\circ_{\\text{Cl}^-|\\text{AgCl}|\\text{Ag}} = E^\\circ_{\\text{Ag}^+|\\text{Ag}} + 0.0591 \\log K_{sp}(\\text{AgCl})$$</p><p><strong>Conductivity Bridge:</strong> $$S = \\frac{1000\\,\\kappa_{\\text{sat}}}{\\Lambda_m^\\circ} \\quad (\\kappa \\text{ in S/cm}, \\; \\Lambda_m^\\circ \\text{ in S}\\cdot\\text{cm}^2\\cdot\\text{mol}^{-1})$$</p></div><p><strong>• Cross-deck sync:</strong> Paired with <code>elec-03</code> &amp; <code>elec-19</code> in <em>Electrochemistry</em>. Note: $\\log K_{sp} < 0$, so $E^\\circ_{\\text{Cl}^-|\\text{AgCl}|\\text{Ag}} < E^\\circ_{\\text{Ag}^+|\\text{Ag}}$ (sanity check!).</p>",
+      "yaadRakhna": "Electrochem se $K_{sp}$ nikaalna classic JEE numerical hai: $E^\\circ_{\\text{Cl}^-|\\text{AgCl}|\\text{Ag}} = E^\\circ_{\\text{Ag}^+|\\text{Ag}} + 0.0591 \\log K_{sp}$ (note: answer hamesha $E^\\circ_{\\text{Ag}^+|\\text{Ag}}$ se chhota aayega)!"
+    }
+  ]
+}
